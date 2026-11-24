@@ -1,0 +1,335 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.port_in_request_account_type import check_port_in_request_account_type
+from ..models.port_in_request_account_type import PortInRequestAccountType
+from ..models.port_in_request_contact_type import check_port_in_request_contact_type
+from ..models.port_in_request_contact_type import PortInRequestContactType
+from ..models.port_in_request_port_type import check_port_in_request_port_type
+from ..models.port_in_request_port_type import PortInRequestPortType
+from ..types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder
+  from ..models.port_in_request_consents import PortInRequestConsents
+
+
+
+
+
+T = TypeVar("T", bound="PortInRequest")
+
+
+
+@_attrs_define
+class PortInRequest:
+    """ A port-in request, as the portal's port request form takes it.
+
+        Attributes:
+            port_type (PortInRequestPortType):
+            numbers (list[str]): The numbers to port, in E.164 or national form. One, except on `CatC`. Example:
+                ['0299990001'].
+            trunk (str): The `sipUsername` of the trunk the numbers land on.
+            emergency_address_id (UUID): The emergency address the numbers are listed at.
+            end_user_name (str): The legal holder of the numbers with the losing provider.
+            end_user_address (str):
+            contact_name (str): Who we email about the port.
+            contact_email (str):
+            contact_type (PortInRequestContactType): `sp` the service provider, `cr` the customer's representative.
+            losing_provider (str):  Example: Telstra.
+            consents (PortInRequestConsents):
+            end_user_abn (None | str | Unset):
+            contact_number (None | str | Unset):
+            preferred_cutover_on (datetime.date | None | Unset): A cutover date you would like, after today on your
+                account's time zone (or the one you sent in `CN-Time-Zone`). The carriers set the real one.
+            account_type (PortInRequestAccountType | Unset): Mobile only, and required there.
+            account_number (str | Unset): Mobile postpaid only, and required there.
+            date_of_birth (datetime.date | Unset): Mobile prepaid only, and required there.
+            authority_holder (PortInRequestAuthorityHolder | Unset): Send the port to the number's holder to give the
+                Porting Authority, instead of giving it in `consents`. Any port but `Mob`. The port is saved in
+                `awaiting_authority` and the holder emailed a link on your end-user portal.
+     """
+
+    port_type: PortInRequestPortType
+    numbers: list[str]
+    trunk: str
+    emergency_address_id: UUID
+    end_user_name: str
+    end_user_address: str
+    contact_name: str
+    contact_email: str
+    contact_type: PortInRequestContactType
+    losing_provider: str
+    consents: PortInRequestConsents
+    end_user_abn: None | str | Unset = UNSET
+    contact_number: None | str | Unset = UNSET
+    preferred_cutover_on: datetime.date | None | Unset = UNSET
+    account_type: PortInRequestAccountType | Unset = UNSET
+    account_number: str | Unset = UNSET
+    date_of_birth: datetime.date | Unset = UNSET
+    authority_holder: PortInRequestAuthorityHolder | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder # noqa: PLC0415
+        from ..models.port_in_request_consents import PortInRequestConsents # noqa: PLC0415
+        port_type: str = self.port_type
+
+        numbers = self.numbers
+
+
+
+        trunk = self.trunk
+
+        emergency_address_id = str(self.emergency_address_id)
+
+        end_user_name = self.end_user_name
+
+        end_user_address = self.end_user_address
+
+        contact_name = self.contact_name
+
+        contact_email = self.contact_email
+
+        contact_type: str = self.contact_type
+
+        losing_provider = self.losing_provider
+
+        consents = self.consents.to_dict()
+
+        end_user_abn: None | str | Unset
+        if isinstance(self.end_user_abn, Unset):
+            end_user_abn = UNSET
+        else:
+            end_user_abn = self.end_user_abn
+
+        contact_number: None | str | Unset
+        if isinstance(self.contact_number, Unset):
+            contact_number = UNSET
+        else:
+            contact_number = self.contact_number
+
+        preferred_cutover_on: None | str | Unset
+        if isinstance(self.preferred_cutover_on, Unset):
+            preferred_cutover_on = UNSET
+        elif isinstance(self.preferred_cutover_on, datetime.date):
+            preferred_cutover_on = self.preferred_cutover_on.isoformat()
+        else:
+            preferred_cutover_on = self.preferred_cutover_on
+
+        account_type: str | Unset = UNSET
+        if not isinstance(self.account_type, Unset):
+            account_type = self.account_type
+
+
+        account_number = self.account_number
+
+        date_of_birth: str | Unset = UNSET
+        if not isinstance(self.date_of_birth, Unset):
+            date_of_birth = self.date_of_birth.isoformat()
+
+        authority_holder: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.authority_holder, Unset):
+            authority_holder = self.authority_holder.to_dict()
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "portType": port_type,
+            "numbers": numbers,
+            "trunk": trunk,
+            "emergencyAddressId": emergency_address_id,
+            "endUserName": end_user_name,
+            "endUserAddress": end_user_address,
+            "contactName": contact_name,
+            "contactEmail": contact_email,
+            "contactType": contact_type,
+            "losingProvider": losing_provider,
+            "consents": consents,
+        })
+        if end_user_abn is not UNSET:
+            field_dict["endUserAbn"] = end_user_abn
+        if contact_number is not UNSET:
+            field_dict["contactNumber"] = contact_number
+        if preferred_cutover_on is not UNSET:
+            field_dict["preferredCutoverOn"] = preferred_cutover_on
+        if account_type is not UNSET:
+            field_dict["accountType"] = account_type
+        if account_number is not UNSET:
+            field_dict["accountNumber"] = account_number
+        if date_of_birth is not UNSET:
+            field_dict["dateOfBirth"] = date_of_birth
+        if authority_holder is not UNSET:
+            field_dict["authorityHolder"] = authority_holder
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder # noqa: PLC0415
+        from ..models.port_in_request_consents import PortInRequestConsents # noqa: PLC0415
+        d = dict(src_dict)
+        port_type = check_port_in_request_port_type(d.pop("portType"))
+
+
+
+
+        numbers = cast(list[str], d.pop("numbers"))
+
+
+        trunk = d.pop("trunk")
+
+        emergency_address_id = UUID(d.pop("emergencyAddressId"))
+
+
+
+
+        end_user_name = d.pop("endUserName")
+
+        end_user_address = d.pop("endUserAddress")
+
+        contact_name = d.pop("contactName")
+
+        contact_email = d.pop("contactEmail")
+
+        contact_type = check_port_in_request_contact_type(d.pop("contactType"))
+
+
+
+
+        losing_provider = d.pop("losingProvider")
+
+        consents = PortInRequestConsents.from_dict(d.pop("consents"))
+
+
+
+
+        def _parse_end_user_abn(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user_abn = _parse_end_user_abn(d.pop("endUserAbn", UNSET))
+
+
+        def _parse_contact_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_number = _parse_contact_number(d.pop("contactNumber", UNSET))
+
+
+        def _parse_preferred_cutover_on(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                preferred_cutover_on_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return preferred_cutover_on_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        preferred_cutover_on = _parse_preferred_cutover_on(d.pop("preferredCutoverOn", UNSET))
+
+
+        _account_type = d.pop("accountType", UNSET)
+        account_type: PortInRequestAccountType | Unset
+        if isinstance(_account_type,  Unset):
+            account_type = UNSET
+        else:
+            account_type = check_port_in_request_account_type(_account_type)
+
+
+
+
+        account_number = d.pop("accountNumber", UNSET)
+
+        _date_of_birth = d.pop("dateOfBirth", UNSET)
+        date_of_birth: datetime.date | Unset
+        if isinstance(_date_of_birth,  Unset):
+            date_of_birth = UNSET
+        else:
+            date_of_birth = datetime.date.fromisoformat(_date_of_birth)
+
+
+
+
+        _authority_holder = d.pop("authorityHolder", UNSET)
+        authority_holder: PortInRequestAuthorityHolder | Unset
+        if isinstance(_authority_holder,  Unset):
+            authority_holder = UNSET
+        else:
+            authority_holder = PortInRequestAuthorityHolder.from_dict(_authority_holder)
+
+
+
+
+        port_in_request = cls(
+            port_type=port_type,
+            numbers=numbers,
+            trunk=trunk,
+            emergency_address_id=emergency_address_id,
+            end_user_name=end_user_name,
+            end_user_address=end_user_address,
+            contact_name=contact_name,
+            contact_email=contact_email,
+            contact_type=contact_type,
+            losing_provider=losing_provider,
+            consents=consents,
+            end_user_abn=end_user_abn,
+            contact_number=contact_number,
+            preferred_cutover_on=preferred_cutover_on,
+            account_type=account_type,
+            account_number=account_number,
+            date_of_birth=date_of_birth,
+            authority_holder=authority_holder,
+        )
+
+
+        port_in_request.additional_properties = d
+        return port_in_request
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

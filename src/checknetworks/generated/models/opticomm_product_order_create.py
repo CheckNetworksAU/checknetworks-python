@@ -1,0 +1,245 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.opticomm_product_order_create_order_type import check_opticomm_product_order_create_order_type
+from ..models.opticomm_product_order_create_order_type import OpticommProductOrderCreateOrderType
+from ..types import UNSET, Unset
+from typing import cast
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.opticomm_product_order_create_appointment import OpticommProductOrderCreateAppointment
+  from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem
+  from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace
+  from ..models.opticomm_realized_entry import OpticommRealizedEntry
+
+
+
+
+
+T = TypeVar("T", bound="OpticommProductOrderCreate")
+
+
+
+@_attrs_define
+class OpticommProductOrderCreate:
+    """ The Opticomm `ProductOrder` create body, as the carrier's own API takes it — an integration built against npis-
+    product-order submits the same document here. Check Networks sets the carrier account fields itself
+    (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and interconnect identifiers such as
+    `ovcId`); a request carrying any of them is rejected with `400` rather than silently overridden. `externalId` is
+    YOUR reference — Check Networks presents its own reference to the carrier.
+
+        Attributes:
+            order_type (OpticommProductOrderCreateOrderType): Connect a new service (including a Service Transfer), Modify
+                an existing service's bandwidth product, or Disconnect an existing service. A Disconnect additionally requires
+                the `data:delete` scope.
+            external_id (str): Your reference for the order. Example: PO-2026-04821.
+            planned_completion_date (datetime.date | Unset): The earliest completion date requested (optional).
+            related_place (OpticommProductOrderCreateRelatedPlace | Unset): The property (required for a Connect): the
+                Opticomm Property ID.
+            appointment (OpticommProductOrderCreateAppointment | Unset): A reserved appointment to attach (new installs
+                require one).
+            order_item (OpticommProductOrderCreateOrderItem | Unset): The order line item. A Connect carries the end-user
+                facts; a Modify or Disconnect names the Product Instance (OPI #) in `product.id`.
+            realized_resource (list[OpticommRealizedEntry] | Unset): Physical resource requests — a Connect may name the NTD
+                port (productSpecification `OUID` + `portId`).
+            realized_service (list[OpticommRealizedEntry] | Unset): Service requests — a Connect or Modify names the
+                requested `bandwidthProfile` (the Bandwidth Product SKU) here.
+     """
+
+    order_type: OpticommProductOrderCreateOrderType
+    external_id: str
+    planned_completion_date: datetime.date | Unset = UNSET
+    related_place: OpticommProductOrderCreateRelatedPlace | Unset = UNSET
+    appointment: OpticommProductOrderCreateAppointment | Unset = UNSET
+    order_item: OpticommProductOrderCreateOrderItem | Unset = UNSET
+    realized_resource: list[OpticommRealizedEntry] | Unset = UNSET
+    realized_service: list[OpticommRealizedEntry] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.opticomm_product_order_create_appointment import OpticommProductOrderCreateAppointment # noqa: PLC0415
+        from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem # noqa: PLC0415
+        from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace # noqa: PLC0415
+        from ..models.opticomm_realized_entry import OpticommRealizedEntry # noqa: PLC0415
+        order_type: str = self.order_type
+
+        external_id = self.external_id
+
+        planned_completion_date: str | Unset = UNSET
+        if not isinstance(self.planned_completion_date, Unset):
+            planned_completion_date = self.planned_completion_date.isoformat()
+
+        related_place: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.related_place, Unset):
+            related_place = self.related_place.to_dict()
+
+        appointment: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.appointment, Unset):
+            appointment = self.appointment.to_dict()
+
+        order_item: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.order_item, Unset):
+            order_item = self.order_item.to_dict()
+
+        realized_resource: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.realized_resource, Unset):
+            realized_resource = []
+            for realized_resource_item_data in self.realized_resource:
+                realized_resource_item = realized_resource_item_data.to_dict()
+                realized_resource.append(realized_resource_item)
+
+
+
+        realized_service: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.realized_service, Unset):
+            realized_service = []
+            for realized_service_item_data in self.realized_service:
+                realized_service_item = realized_service_item_data.to_dict()
+                realized_service.append(realized_service_item)
+
+
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "orderType": order_type,
+            "externalId": external_id,
+        })
+        if planned_completion_date is not UNSET:
+            field_dict["plannedCompletionDate"] = planned_completion_date
+        if related_place is not UNSET:
+            field_dict["relatedPlace"] = related_place
+        if appointment is not UNSET:
+            field_dict["appointment"] = appointment
+        if order_item is not UNSET:
+            field_dict["orderItem"] = order_item
+        if realized_resource is not UNSET:
+            field_dict["realizedResource"] = realized_resource
+        if realized_service is not UNSET:
+            field_dict["realizedService"] = realized_service
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.opticomm_product_order_create_appointment import OpticommProductOrderCreateAppointment # noqa: PLC0415
+        from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem # noqa: PLC0415
+        from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace # noqa: PLC0415
+        from ..models.opticomm_realized_entry import OpticommRealizedEntry # noqa: PLC0415
+        d = dict(src_dict)
+        order_type = check_opticomm_product_order_create_order_type(d.pop("orderType"))
+
+
+
+
+        external_id = d.pop("externalId")
+
+        _planned_completion_date = d.pop("plannedCompletionDate", UNSET)
+        planned_completion_date: datetime.date | Unset
+        if isinstance(_planned_completion_date,  Unset):
+            planned_completion_date = UNSET
+        else:
+            planned_completion_date = datetime.date.fromisoformat(_planned_completion_date)
+
+
+
+
+        _related_place = d.pop("relatedPlace", UNSET)
+        related_place: OpticommProductOrderCreateRelatedPlace | Unset
+        if isinstance(_related_place,  Unset):
+            related_place = UNSET
+        else:
+            related_place = OpticommProductOrderCreateRelatedPlace.from_dict(_related_place)
+
+
+
+
+        _appointment = d.pop("appointment", UNSET)
+        appointment: OpticommProductOrderCreateAppointment | Unset
+        if isinstance(_appointment,  Unset):
+            appointment = UNSET
+        else:
+            appointment = OpticommProductOrderCreateAppointment.from_dict(_appointment)
+
+
+
+
+        _order_item = d.pop("orderItem", UNSET)
+        order_item: OpticommProductOrderCreateOrderItem | Unset
+        if isinstance(_order_item,  Unset):
+            order_item = UNSET
+        else:
+            order_item = OpticommProductOrderCreateOrderItem.from_dict(_order_item)
+
+
+
+
+        _realized_resource = d.pop("realizedResource", UNSET)
+        realized_resource: list[OpticommRealizedEntry] | Unset = UNSET
+        if _realized_resource is not UNSET:
+            realized_resource = []
+            for realized_resource_item_data in _realized_resource:
+                realized_resource_item = OpticommRealizedEntry.from_dict(realized_resource_item_data)
+
+
+
+                realized_resource.append(realized_resource_item)
+
+
+        _realized_service = d.pop("realizedService", UNSET)
+        realized_service: list[OpticommRealizedEntry] | Unset = UNSET
+        if _realized_service is not UNSET:
+            realized_service = []
+            for realized_service_item_data in _realized_service:
+                realized_service_item = OpticommRealizedEntry.from_dict(realized_service_item_data)
+
+
+
+                realized_service.append(realized_service_item)
+
+
+        opticomm_product_order_create = cls(
+            order_type=order_type,
+            external_id=external_id,
+            planned_completion_date=planned_completion_date,
+            related_place=related_place,
+            appointment=appointment,
+            order_item=order_item,
+            realized_resource=realized_resource,
+            realized_service=realized_service,
+        )
+
+
+        opticomm_product_order_create.additional_properties = d
+        return opticomm_product_order_create
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

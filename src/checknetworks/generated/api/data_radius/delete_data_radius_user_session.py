@@ -1,0 +1,308 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.delete_data_radius_user_session_response_202 import DeleteDataRadiusUserSessionResponse202
+from ...models.error import Error
+from ...types import UNSET, Unset
+from typing import cast
+
+
+
+def _get_kwargs(
+    ref: str,
+    *,
+    idempotency_key: str | Unset = UNSET,
+
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
+
+
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "delete",
+        "url": "/data/radius/{ref}/session".format(ref=quote(str(ref), safe=""),),
+    }
+
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DeleteDataRadiusUserSessionResponse202 | Error | None:
+    if response.status_code == 202:
+        response_202 = DeleteDataRadiusUserSessionResponse202.from_dict(response.json())
+
+
+
+        return response_202
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
+
+
+
+        return response_502
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[DeleteDataRadiusUserSessionResponse202 | Error]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    ref: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[DeleteDataRadiusUserSessionResponse202 | Error]:
+    """ Reset the Current Session
+
+     Drop the user's live session, so the service connects again on its own
+    and picks up a new password or plan. For a live service on our own
+    network; a service on a carrier's RADIUS keeps its session there. A
+    suspended account cannot reset a session.
+
+    Limit: 2 a second and 30 a minute for the account, shared with GET
+    /data/radius/{ref}/online. Past it the answer is `429` with
+    `Retry-After`.
+
+    `202` says the session was dropped. `409` with `no_live_session` says
+    nothing is connected. `422` with `session_not_resettable` says the
+    session is on a network where it cannot be reset (the legacy NAS, a
+    carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here), and a plain `422` that the service is not live.
+
+    Args:
+        ref (str):
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[DeleteDataRadiusUserSessionResponse202 | Error]
+     """
+
+
+    kwargs = _get_kwargs(
+        ref=ref,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    ref: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> DeleteDataRadiusUserSessionResponse202 | Error | None:
+    """ Reset the Current Session
+
+     Drop the user's live session, so the service connects again on its own
+    and picks up a new password or plan. For a live service on our own
+    network; a service on a carrier's RADIUS keeps its session there. A
+    suspended account cannot reset a session.
+
+    Limit: 2 a second and 30 a minute for the account, shared with GET
+    /data/radius/{ref}/online. Past it the answer is `429` with
+    `Retry-After`.
+
+    `202` says the session was dropped. `409` with `no_live_session` says
+    nothing is connected. `422` with `session_not_resettable` says the
+    session is on a network where it cannot be reset (the legacy NAS, a
+    carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here), and a plain `422` that the service is not live.
+
+    Args:
+        ref (str):
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        DeleteDataRadiusUserSessionResponse202 | Error
+     """
+
+
+    return sync_detailed(
+        ref=ref,
+client=client,
+idempotency_key=idempotency_key,
+
+    ).parsed
+
+async def asyncio_detailed(
+    ref: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[DeleteDataRadiusUserSessionResponse202 | Error]:
+    """ Reset the Current Session
+
+     Drop the user's live session, so the service connects again on its own
+    and picks up a new password or plan. For a live service on our own
+    network; a service on a carrier's RADIUS keeps its session there. A
+    suspended account cannot reset a session.
+
+    Limit: 2 a second and 30 a minute for the account, shared with GET
+    /data/radius/{ref}/online. Past it the answer is `429` with
+    `Retry-After`.
+
+    `202` says the session was dropped. `409` with `no_live_session` says
+    nothing is connected. `422` with `session_not_resettable` says the
+    session is on a network where it cannot be reset (the legacy NAS, a
+    carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here), and a plain `422` that the service is not live.
+
+    Args:
+        ref (str):
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[DeleteDataRadiusUserSessionResponse202 | Error]
+     """
+
+
+    kwargs = _get_kwargs(
+        ref=ref,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    ref: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> DeleteDataRadiusUserSessionResponse202 | Error | None:
+    """ Reset the Current Session
+
+     Drop the user's live session, so the service connects again on its own
+    and picks up a new password or plan. For a live service on our own
+    network; a service on a carrier's RADIUS keeps its session there. A
+    suspended account cannot reset a session.
+
+    Limit: 2 a second and 30 a minute for the account, shared with GET
+    /data/radius/{ref}/online. Past it the answer is `429` with
+    `Retry-After`.
+
+    `202` says the session was dropped. `409` with `no_live_session` says
+    nothing is connected. `422` with `session_not_resettable` says the
+    session is on a network where it cannot be reset (the legacy NAS, a
+    carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here), and a plain `422` that the service is not live.
+
+    Args:
+        ref (str):
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        DeleteDataRadiusUserSessionResponse202 | Error
+     """
+
+
+    return (await asyncio_detailed(
+        ref=ref,
+client=client,
+idempotency_key=idempotency_key,
+
+    )).parsed

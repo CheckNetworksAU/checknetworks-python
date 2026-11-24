@@ -1,0 +1,384 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.get_events_response_200 import GetEventsResponse200
+from ...types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+
+
+
+def _get_kwargs(
+    *,
+    type_: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+    after: UUID | Unset = UNSET,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+    cursor: str | Unset = UNSET,
+    created_from: str | Unset = UNSET,
+    created_to: str | Unset = UNSET,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    params: dict[str, Any] = {}
+
+    params["type"] = type_
+
+    params["since"] = since
+
+    json_after: str | Unset = UNSET
+    if not isinstance(after, Unset):
+        json_after = str(after)
+    params["after"] = json_after
+
+    params["page"] = page
+
+    params["perPage"] = per_page
+
+    params["cursor"] = cursor
+
+    params["createdFrom"] = created_from
+
+    params["createdTo"] = created_to
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/events",
+        "params": params,
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetEventsResponse200 | None:
+    if response.status_code == 200:
+        response_200 = GetEventsResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetEventsResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+    type_: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+    after: UUID | Unset = UNSET,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+    cursor: str | Unset = UNSET,
+    created_from: str | Unset = UNSET,
+    created_to: str | Unset = UNSET,
+
+) -> Response[Error | GetEventsResponse200]:
+    """ List Events
+
+     Every webhook event of the last 30 days on your account that one of your
+    endpoints subscribed to when it happened, oldest first, in the body a
+    delivery carries. An event no endpoint subscribed to, of any type, is not
+    kept and never appears here; an endpoint that is turned off still
+    counts. Use it to catch up after your receiver was down.
+
+    To catch up, pass the `eventId` of the last event you handled as
+    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
+    `null`. Events then arrive in the order they happened. Each carries the
+    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `eventId` treats an event read here and one delivered as one. An event
+    older than 30 days is gone.
+
+    Args:
+        type_ (str | Unset):
+        since (str | Unset):
+        after (UUID | Unset):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+        cursor (str | Unset):
+        created_from (str | Unset):
+        created_to (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetEventsResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        type_=type_,
+since=since,
+after=after,
+page=page,
+per_page=per_page,
+cursor=cursor,
+created_from=created_from,
+created_to=created_to,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+    type_: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+    after: UUID | Unset = UNSET,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+    cursor: str | Unset = UNSET,
+    created_from: str | Unset = UNSET,
+    created_to: str | Unset = UNSET,
+
+) -> Error | GetEventsResponse200 | None:
+    """ List Events
+
+     Every webhook event of the last 30 days on your account that one of your
+    endpoints subscribed to when it happened, oldest first, in the body a
+    delivery carries. An event no endpoint subscribed to, of any type, is not
+    kept and never appears here; an endpoint that is turned off still
+    counts. Use it to catch up after your receiver was down.
+
+    To catch up, pass the `eventId` of the last event you handled as
+    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
+    `null`. Events then arrive in the order they happened. Each carries the
+    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `eventId` treats an event read here and one delivered as one. An event
+    older than 30 days is gone.
+
+    Args:
+        type_ (str | Unset):
+        since (str | Unset):
+        after (UUID | Unset):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+        cursor (str | Unset):
+        created_from (str | Unset):
+        created_to (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetEventsResponse200
+     """
+
+
+    return sync_detailed(
+        client=client,
+type_=type_,
+since=since,
+after=after,
+page=page,
+per_page=per_page,
+cursor=cursor,
+created_from=created_from,
+created_to=created_to,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    type_: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+    after: UUID | Unset = UNSET,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+    cursor: str | Unset = UNSET,
+    created_from: str | Unset = UNSET,
+    created_to: str | Unset = UNSET,
+
+) -> Response[Error | GetEventsResponse200]:
+    """ List Events
+
+     Every webhook event of the last 30 days on your account that one of your
+    endpoints subscribed to when it happened, oldest first, in the body a
+    delivery carries. An event no endpoint subscribed to, of any type, is not
+    kept and never appears here; an endpoint that is turned off still
+    counts. Use it to catch up after your receiver was down.
+
+    To catch up, pass the `eventId` of the last event you handled as
+    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
+    `null`. Events then arrive in the order they happened. Each carries the
+    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `eventId` treats an event read here and one delivered as one. An event
+    older than 30 days is gone.
+
+    Args:
+        type_ (str | Unset):
+        since (str | Unset):
+        after (UUID | Unset):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+        cursor (str | Unset):
+        created_from (str | Unset):
+        created_to (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetEventsResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        type_=type_,
+since=since,
+after=after,
+page=page,
+per_page=per_page,
+cursor=cursor,
+created_from=created_from,
+created_to=created_to,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    type_: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+    after: UUID | Unset = UNSET,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+    cursor: str | Unset = UNSET,
+    created_from: str | Unset = UNSET,
+    created_to: str | Unset = UNSET,
+
+) -> Error | GetEventsResponse200 | None:
+    """ List Events
+
+     Every webhook event of the last 30 days on your account that one of your
+    endpoints subscribed to when it happened, oldest first, in the body a
+    delivery carries. An event no endpoint subscribed to, of any type, is not
+    kept and never appears here; an endpoint that is turned off still
+    counts. Use it to catch up after your receiver was down.
+
+    To catch up, pass the `eventId` of the last event you handled as
+    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
+    `null`. Events then arrive in the order they happened. Each carries the
+    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `eventId` treats an event read here and one delivered as one. An event
+    older than 30 days is gone.
+
+    Args:
+        type_ (str | Unset):
+        since (str | Unset):
+        after (UUID | Unset):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+        cursor (str | Unset):
+        created_from (str | Unset):
+        created_to (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetEventsResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+type_=type_,
+since=since,
+after=after,
+page=page,
+per_page=per_page,
+cursor=cursor,
+created_from=created_from,
+created_to=created_to,
+
+    )).parsed

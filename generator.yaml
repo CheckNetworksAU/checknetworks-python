@@ -1,0 +1,9 @@
+# openapi-python-client's config, read by ops/release/build-clients.sh (#4916).
+# It writes the package only (--meta none) into src/checknetworks/generated.
+package_name_override: generated
+# Plain string literals, not Enum classes: some enums in the spec repeat a
+# value under two spellings, which an Enum cannot hold, and a Literal also
+# keeps working when a new value is added within v2.
+literal_enums: true
+# No ruff on the build box; the generated code is not reformatted.
+post_hooks: []

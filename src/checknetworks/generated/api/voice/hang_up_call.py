@@ -1,0 +1,298 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.hang_up_call_response_202 import HangUpCallResponse202
+from typing import cast
+
+
+
+def _get_kwargs(
+    call_id: str,
+    *,
+    idempotency_key: str,
+
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    headers["Idempotency-Key"] = idempotency_key
+
+
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": "/voice/calls/{call_id}/hangup".format(call_id=quote(str(call_id), safe=""),),
+    }
+
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | HangUpCallResponse202 | None:
+    if response.status_code == 202:
+        response_202 = HangUpCallResponse202.from_dict(response.json())
+
+
+
+        return response_202
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
+
+
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | HangUpCallResponse202]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    call_id: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str,
+
+) -> Response[Error | HangUpCallResponse202]:
+    """ Hang Up a Live Call
+
+     >**Required Scope(s):** voice:update
+
+    Ends one live call on one of your trunks: both parties are disconnected.
+    The call is billed for the time it was up. The hang-up is audited with
+    the API key that sent it.
+
+    **An emergency call (000, 112 or 106) is never hung up.** It answers
+    `422` with `error.code` `emergency_call`, and nothing is sent to the
+    network.
+
+    A call that has already ended, or is not on one of your trunks, answers
+    `404`.
+
+    Args:
+        call_id (str):
+        idempotency_key (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | HangUpCallResponse202]
+     """
+
+
+    kwargs = _get_kwargs(
+        call_id=call_id,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    call_id: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str,
+
+) -> Error | HangUpCallResponse202 | None:
+    """ Hang Up a Live Call
+
+     >**Required Scope(s):** voice:update
+
+    Ends one live call on one of your trunks: both parties are disconnected.
+    The call is billed for the time it was up. The hang-up is audited with
+    the API key that sent it.
+
+    **An emergency call (000, 112 or 106) is never hung up.** It answers
+    `422` with `error.code` `emergency_call`, and nothing is sent to the
+    network.
+
+    A call that has already ended, or is not on one of your trunks, answers
+    `404`.
+
+    Args:
+        call_id (str):
+        idempotency_key (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | HangUpCallResponse202
+     """
+
+
+    return sync_detailed(
+        call_id=call_id,
+client=client,
+idempotency_key=idempotency_key,
+
+    ).parsed
+
+async def asyncio_detailed(
+    call_id: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str,
+
+) -> Response[Error | HangUpCallResponse202]:
+    """ Hang Up a Live Call
+
+     >**Required Scope(s):** voice:update
+
+    Ends one live call on one of your trunks: both parties are disconnected.
+    The call is billed for the time it was up. The hang-up is audited with
+    the API key that sent it.
+
+    **An emergency call (000, 112 or 106) is never hung up.** It answers
+    `422` with `error.code` `emergency_call`, and nothing is sent to the
+    network.
+
+    A call that has already ended, or is not on one of your trunks, answers
+    `404`.
+
+    Args:
+        call_id (str):
+        idempotency_key (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | HangUpCallResponse202]
+     """
+
+
+    kwargs = _get_kwargs(
+        call_id=call_id,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    call_id: str,
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str,
+
+) -> Error | HangUpCallResponse202 | None:
+    """ Hang Up a Live Call
+
+     >**Required Scope(s):** voice:update
+
+    Ends one live call on one of your trunks: both parties are disconnected.
+    The call is billed for the time it was up. The hang-up is audited with
+    the API key that sent it.
+
+    **An emergency call (000, 112 or 106) is never hung up.** It answers
+    `422` with `error.code` `emergency_call`, and nothing is sent to the
+    network.
+
+    A call that has already ended, or is not on one of your trunks, answers
+    `404`.
+
+    Args:
+        call_id (str):
+        idempotency_key (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | HangUpCallResponse202
+     """
+
+
+    return (await asyncio_detailed(
+        call_id=call_id,
+client=client,
+idempotency_key=idempotency_key,
+
+    )).parsed

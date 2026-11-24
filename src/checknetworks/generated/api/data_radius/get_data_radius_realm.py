@@ -1,0 +1,239 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.get_data_radius_realm_response_200 import GetDataRadiusRealmResponse200
+from typing import cast
+
+
+
+def _get_kwargs(
+    realm: str,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/data/radius/realms/{realm}".format(realm=quote(str(realm), safe=""),),
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetDataRadiusRealmResponse200 | None:
+    if response.status_code == 200:
+        response_200 = GetDataRadiusRealmResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetDataRadiusRealmResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    realm: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetDataRadiusRealmResponse200]:
+    """ Retrieve a Realm
+
+     Your realm and how many active users sit in it, or a realm you have
+    requested and where that request stands.
+
+    This is the resource the `Location` header of *Request a Realm* points
+    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
+    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
+    neither yours nor requested by you is a `404`.
+
+    Args:
+        realm (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetDataRadiusRealmResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        realm=realm,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    realm: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetDataRadiusRealmResponse200 | None:
+    """ Retrieve a Realm
+
+     Your realm and how many active users sit in it, or a realm you have
+    requested and where that request stands.
+
+    This is the resource the `Location` header of *Request a Realm* points
+    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
+    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
+    neither yours nor requested by you is a `404`.
+
+    Args:
+        realm (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetDataRadiusRealmResponse200
+     """
+
+
+    return sync_detailed(
+        realm=realm,
+client=client,
+
+    ).parsed
+
+async def asyncio_detailed(
+    realm: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetDataRadiusRealmResponse200]:
+    """ Retrieve a Realm
+
+     Your realm and how many active users sit in it, or a realm you have
+    requested and where that request stands.
+
+    This is the resource the `Location` header of *Request a Realm* points
+    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
+    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
+    neither yours nor requested by you is a `404`.
+
+    Args:
+        realm (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetDataRadiusRealmResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        realm=realm,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    realm: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetDataRadiusRealmResponse200 | None:
+    """ Retrieve a Realm
+
+     Your realm and how many active users sit in it, or a realm you have
+    requested and where that request stands.
+
+    This is the resource the `Location` header of *Request a Realm* points
+    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
+    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
+    neither yours nor requested by you is a `404`.
+
+    Args:
+        realm (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetDataRadiusRealmResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        realm=realm,
+client=client,
+
+    )).parsed

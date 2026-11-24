@@ -1,0 +1,115 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+
+
+
+
+
+
+T = TypeVar("T", bound="PostVpnUsersBody")
+
+
+
+@_attrs_define
+class PostVpnUsersBody:
+    """ 
+        Attributes:
+            group_id (UUID): The group the users join.
+            names (list[str]): Each user's name, one user per name.
+            end_user (None | str | Unset): The end user the seats are for, by its number. They then appear on that end
+                user's own portal, where it downloads and resets its profiles.
+     """
+
+    group_id: UUID
+    names: list[str]
+    end_user: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        group_id = str(self.group_id)
+
+        names = self.names
+
+
+
+        end_user: None | str | Unset
+        if isinstance(self.end_user, Unset):
+            end_user = UNSET
+        else:
+            end_user = self.end_user
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "groupId": group_id,
+            "names": names,
+        })
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        group_id = UUID(d.pop("groupId"))
+
+
+
+
+        names = cast(list[str], d.pop("names"))
+
+
+        def _parse_end_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user = _parse_end_user(d.pop("endUser", UNSET))
+
+
+        post_vpn_users_body = cls(
+            group_id=group_id,
+            names=names,
+            end_user=end_user,
+        )
+
+
+        post_vpn_users_body.additional_properties = d
+        return post_vpn_users_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

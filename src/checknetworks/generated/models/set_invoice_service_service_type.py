@@ -1,0 +1,10 @@
+from typing import Literal
+
+SetInvoiceServiceServiceType = Literal['data_service', 'fax_plan', 'transit_service', 'trunk', 'vpn_user']
+
+SET_INVOICE_SERVICE_SERVICE_TYPE_VALUES: set[SetInvoiceServiceServiceType] = { 'data_service', 'fax_plan', 'transit_service', 'trunk', 'vpn_user',  }
+
+def check_set_invoice_service_service_type(value: str) -> SetInvoiceServiceServiceType:
+    if value in SET_INVOICE_SERVICE_SERVICE_TYPE_VALUES:
+        return value
+    raise TypeError(f"Unexpected value {value!r}. Expected one of {SET_INVOICE_SERVICE_SERVICE_TYPE_VALUES!r}")

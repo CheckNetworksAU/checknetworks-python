@@ -1,0 +1,261 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.vpn_user_state import check_vpn_user_state
+from ..models.vpn_user_state import VpnUserState
+from typing import cast
+from uuid import UUID
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.vpn_user_group_type_0 import VpnUserGroupType0
+
+
+
+
+
+T = TypeVar("T", bound="VpnUser")
+
+
+
+@_attrs_define
+class VpnUser:
+    """ A VPN user, with its own certificate and profile, billed monthly.
+
+        Attributes:
+            id (UUID): The user's id.
+            display_name (None | str):  Example: Jane Citizen.
+            cn (str): The certificate's name. It never changes, through a rename or a move. Example: 551234-jane-citizen.
+            state (VpnUserState): `provisioning` until its profile is ready, then `active`. `suspended` while we hold it
+                (for an unpaid account): its profile is not released.
+            group (None | VpnUserGroupType0):
+            end_user (None | str): The number of the end user the seat is for, when you resell VPN; null when none.
+            end_user_name (None | str): That end user's name; null when none.
+            vpn_ip (None | str): The user's address inside the tunnel, once issued.
+            profile_ready (bool): Whether GET /vpn/users/{id}/profile will give a link now.
+            created_at (datetime.datetime | None):
+            activated_at (datetime.datetime | None):
+     """
+
+    id: UUID
+    display_name: None | str
+    cn: str
+    state: VpnUserState
+    group: None | VpnUserGroupType0
+    end_user: None | str
+    end_user_name: None | str
+    vpn_ip: None | str
+    profile_ready: bool
+    created_at: datetime.datetime | None
+    activated_at: datetime.datetime | None
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.vpn_user_group_type_0 import VpnUserGroupType0 # noqa: PLC0415
+        id = str(self.id)
+
+        display_name: None | str
+        display_name = self.display_name
+
+        cn = self.cn
+
+        state: str = self.state
+
+        group: dict[str, Any] | None
+        if isinstance(self.group, VpnUserGroupType0):
+            group = self.group.to_dict()
+        else:
+            group = self.group
+
+        end_user: None | str
+        end_user = self.end_user
+
+        end_user_name: None | str
+        end_user_name = self.end_user_name
+
+        vpn_ip: None | str
+        vpn_ip = self.vpn_ip
+
+        profile_ready = self.profile_ready
+
+        created_at: None | str
+        if isinstance(self.created_at, datetime.datetime):
+            created_at = self.created_at.isoformat()
+        else:
+            created_at = self.created_at
+
+        activated_at: None | str
+        if isinstance(self.activated_at, datetime.datetime):
+            activated_at = self.activated_at.isoformat()
+        else:
+            activated_at = self.activated_at
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "id": id,
+            "displayName": display_name,
+            "cn": cn,
+            "state": state,
+            "group": group,
+            "endUser": end_user,
+            "endUserName": end_user_name,
+            "vpnIp": vpn_ip,
+            "profileReady": profile_ready,
+            "createdAt": created_at,
+            "activatedAt": activated_at,
+        })
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.vpn_user_group_type_0 import VpnUserGroupType0 # noqa: PLC0415
+        d = dict(src_dict)
+        id = UUID(d.pop("id"))
+
+
+
+
+        def _parse_display_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        display_name = _parse_display_name(d.pop("displayName"))
+
+
+        cn = d.pop("cn")
+
+        state = check_vpn_user_state(d.pop("state"))
+
+
+
+
+        def _parse_group(data: object) -> None | VpnUserGroupType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                group_type_0 = VpnUserGroupType0.from_dict(data)
+
+
+
+                return group_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | VpnUserGroupType0, data)
+
+        group = _parse_group(d.pop("group"))
+
+
+        def _parse_end_user(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        end_user = _parse_end_user(d.pop("endUser"))
+
+
+        def _parse_end_user_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        end_user_name = _parse_end_user_name(d.pop("endUserName"))
+
+
+        def _parse_vpn_ip(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        vpn_ip = _parse_vpn_ip(d.pop("vpnIp"))
+
+
+        profile_ready = d.pop("profileReady")
+
+        def _parse_created_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                created_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return created_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        created_at = _parse_created_at(d.pop("createdAt"))
+
+
+        def _parse_activated_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                activated_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return activated_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        activated_at = _parse_activated_at(d.pop("activatedAt"))
+
+
+        vpn_user = cls(
+            id=id,
+            display_name=display_name,
+            cn=cn,
+            state=state,
+            group=group,
+            end_user=end_user,
+            end_user_name=end_user_name,
+            vpn_ip=vpn_ip,
+            profile_ready=profile_ready,
+            created_at=created_at,
+            activated_at=activated_at,
+        )
+
+
+        vpn_user.additional_properties = d
+        return vpn_user
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -1,0 +1,330 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.list_xero_queue_response_200 import ListXeroQueueResponse200
+from ...models.list_xero_queue_state import check_list_xero_queue_state
+from ...models.list_xero_queue_state import ListXeroQueueState
+from ...types import UNSET, Unset
+from typing import cast
+
+
+
+def _get_kwargs(
+    *,
+    state: ListXeroQueueState,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    params: dict[str, Any] = {}
+
+    json_state: str = state
+    params["state"] = json_state
+
+    params["page"] = page
+
+    params["perPage"] = per_page
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/integrations/xero/queue",
+        "params": params,
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListXeroQueueResponse200 | None:
+    if response.status_code == 200:
+        response_200 = ListXeroQueueResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 501:
+        response_501 = Error.from_dict(response.json())
+
+
+
+        return response_501
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListXeroQueueResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+    state: ListXeroQueueState,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+
+) -> Response[Error | ListXeroQueueResponse200]:
+    """ List Entries Not in Xero
+
+     >**Required Scope(s):** integrations:read
+
+    The end-user ledger entries behind one of the counts in Get Xero Status,
+    newest first, each with the end user, the invoice, credit note or payment
+    it is for, and why it is not in Xero:
+
+      - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
+      - `unmatched`: the end user has no Xero contact yet. Link one with Link
+        Xero Contact, or create one.
+      - `partial`: sent in part. The next push finishes them.
+      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
+        and the next push tries again.
+
+    Answers `409` while the account has no working Xero connection.
+
+    Args:
+        state (ListXeroQueueState):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | ListXeroQueueResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        state=state,
+page=page,
+per_page=per_page,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+    state: ListXeroQueueState,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+
+) -> Error | ListXeroQueueResponse200 | None:
+    """ List Entries Not in Xero
+
+     >**Required Scope(s):** integrations:read
+
+    The end-user ledger entries behind one of the counts in Get Xero Status,
+    newest first, each with the end user, the invoice, credit note or payment
+    it is for, and why it is not in Xero:
+
+      - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
+      - `unmatched`: the end user has no Xero contact yet. Link one with Link
+        Xero Contact, or create one.
+      - `partial`: sent in part. The next push finishes them.
+      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
+        and the next push tries again.
+
+    Answers `409` while the account has no working Xero connection.
+
+    Args:
+        state (ListXeroQueueState):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | ListXeroQueueResponse200
+     """
+
+
+    return sync_detailed(
+        client=client,
+state=state,
+page=page,
+per_page=per_page,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    state: ListXeroQueueState,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+
+) -> Response[Error | ListXeroQueueResponse200]:
+    """ List Entries Not in Xero
+
+     >**Required Scope(s):** integrations:read
+
+    The end-user ledger entries behind one of the counts in Get Xero Status,
+    newest first, each with the end user, the invoice, credit note or payment
+    it is for, and why it is not in Xero:
+
+      - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
+      - `unmatched`: the end user has no Xero contact yet. Link one with Link
+        Xero Contact, or create one.
+      - `partial`: sent in part. The next push finishes them.
+      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
+        and the next push tries again.
+
+    Answers `409` while the account has no working Xero connection.
+
+    Args:
+        state (ListXeroQueueState):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | ListXeroQueueResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        state=state,
+page=page,
+per_page=per_page,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    state: ListXeroQueueState,
+    page: int | Unset = 1,
+    per_page: int | Unset = 50,
+
+) -> Error | ListXeroQueueResponse200 | None:
+    """ List Entries Not in Xero
+
+     >**Required Scope(s):** integrations:read
+
+    The end-user ledger entries behind one of the counts in Get Xero Status,
+    newest first, each with the end user, the invoice, credit note or payment
+    it is for, and why it is not in Xero:
+
+      - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
+      - `unmatched`: the end user has no Xero contact yet. Link one with Link
+        Xero Contact, or create one.
+      - `partial`: sent in part. The next push finishes them.
+      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
+        and the next push tries again.
+
+    Answers `409` while the account has no working Xero connection.
+
+    Args:
+        state (ListXeroQueueState):
+        page (int | Unset):  Default: 1.
+        per_page (int | Unset):  Default: 50.
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | ListXeroQueueResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+state=state,
+page=page,
+per_page=per_page,
+
+    )).parsed

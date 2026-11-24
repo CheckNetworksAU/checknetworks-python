@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "checknetworks"
+dynamic = ["version"]
+description = "The official Python client for the Check Networks API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["checknetworks", "nbn", "opticomm", "sip", "api", "sdk"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+# The generated client's own two (openapi-python-client 0.29), and nothing else.
+dependencies = [
+    "httpx>=0.23.1,<0.29.0",
+    "attrs>=22.2.0",
+]
+
+[project.urls]
+Documentation = "https://api.checknetworks.tools/docs"
+Help = "https://help.checknetworks.tools/api/overview/"
+
+# ops/release/build-clients.sh writes the spec's info.version here.
+[tool.hatch.version]
+path = "src/checknetworks/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/checknetworks"]

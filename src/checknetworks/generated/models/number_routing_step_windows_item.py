@@ -1,0 +1,282 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.number_routing_step_windows_item_disconnect_response_type_1 import check_number_routing_step_windows_item_disconnect_response_type_1
+from ..models.number_routing_step_windows_item_disconnect_response_type_1 import NumberRoutingStepWindowsItemDisconnectResponseType1
+from ..models.number_routing_step_windows_item_disconnect_response_type_2_type_1 import check_number_routing_step_windows_item_disconnect_response_type_2_type_1
+from ..models.number_routing_step_windows_item_disconnect_response_type_2_type_1 import NumberRoutingStepWindowsItemDisconnectResponseType2Type1
+from ..models.number_routing_step_windows_item_disconnect_response_type_3_type_1 import check_number_routing_step_windows_item_disconnect_response_type_3_type_1
+from ..models.number_routing_step_windows_item_disconnect_response_type_3_type_1 import NumberRoutingStepWindowsItemDisconnectResponseType3Type1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_1 import check_number_routing_step_windows_item_redirect_caller_id_type_1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_1 import NumberRoutingStepWindowsItemRedirectCallerIdType1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_2_type_1 import check_number_routing_step_windows_item_redirect_caller_id_type_2_type_1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_2_type_1 import NumberRoutingStepWindowsItemRedirectCallerIdType2Type1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_3_type_1 import check_number_routing_step_windows_item_redirect_caller_id_type_3_type_1
+from ..models.number_routing_step_windows_item_redirect_caller_id_type_3_type_1 import NumberRoutingStepWindowsItemRedirectCallerIdType3Type1
+from ..models.number_routing_step_windows_item_route_type import check_number_routing_step_windows_item_route_type
+from ..models.number_routing_step_windows_item_route_type import NumberRoutingStepWindowsItemRouteType
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
+
+T = TypeVar("T", bound="NumberRoutingStepWindowsItem")
+
+
+
+@_attrs_define
+class NumberRoutingStepWindowsItem:
+    """ 
+        Attributes:
+            days (list[int]): The days of the week, 0 (Sunday) to 6 (Saturday). Example: [1, 2, 3, 4, 5].
+            start (str): HH:MM, 24-hour. A window may cross midnight (22:00 to 06:00). Example: 09:00.
+            end (str):  Example: 17:00.
+            route_type (NumberRoutingStepWindowsItemRouteType):
+            route_target (None | str | Unset):
+            disconnect_response (None | NumberRoutingStepWindowsItemDisconnectResponseType1 |
+                NumberRoutingStepWindowsItemDisconnectResponseType2Type1 |
+                NumberRoutingStepWindowsItemDisconnectResponseType3Type1 | Unset):
+            redirect_caller_id (None | NumberRoutingStepWindowsItemRedirectCallerIdType1 |
+                NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1
+                | Unset):
+            label (None | str | Unset):
+     """
+
+    days: list[int]
+    start: str
+    end: str
+    route_type: NumberRoutingStepWindowsItemRouteType
+    route_target: None | str | Unset = UNSET
+    disconnect_response: None | NumberRoutingStepWindowsItemDisconnectResponseType1 | NumberRoutingStepWindowsItemDisconnectResponseType2Type1 | NumberRoutingStepWindowsItemDisconnectResponseType3Type1 | Unset = UNSET
+    redirect_caller_id: None | NumberRoutingStepWindowsItemRedirectCallerIdType1 | NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1 | Unset = UNSET
+    label: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        days = self.days
+
+
+
+        start = self.start
+
+        end = self.end
+
+        route_type: str = self.route_type
+
+        route_target: None | str | Unset
+        if isinstance(self.route_target, Unset):
+            route_target = UNSET
+        else:
+            route_target = self.route_target
+
+        disconnect_response: None | str | Unset
+        if isinstance(self.disconnect_response, Unset):
+            disconnect_response = UNSET
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        else:
+            disconnect_response = self.disconnect_response
+
+        redirect_caller_id: None | str | Unset
+        if isinstance(self.redirect_caller_id, Unset):
+            redirect_caller_id = UNSET
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        else:
+            redirect_caller_id = self.redirect_caller_id
+
+        label: None | str | Unset
+        if isinstance(self.label, Unset):
+            label = UNSET
+        else:
+            label = self.label
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "days": days,
+            "start": start,
+            "end": end,
+            "routeType": route_type,
+        })
+        if route_target is not UNSET:
+            field_dict["routeTarget"] = route_target
+        if disconnect_response is not UNSET:
+            field_dict["disconnectResponse"] = disconnect_response
+        if redirect_caller_id is not UNSET:
+            field_dict["redirectCallerId"] = redirect_caller_id
+        if label is not UNSET:
+            field_dict["label"] = label
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        days = cast(list[int], d.pop("days"))
+
+
+        start = d.pop("start")
+
+        end = d.pop("end")
+
+        route_type = check_number_routing_step_windows_item_route_type(d.pop("routeType"))
+
+
+
+
+        def _parse_route_target(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        route_target = _parse_route_target(d.pop("routeTarget", UNSET))
+
+
+        def _parse_disconnect_response(data: object) -> None | NumberRoutingStepWindowsItemDisconnectResponseType1 | NumberRoutingStepWindowsItemDisconnectResponseType2Type1 | NumberRoutingStepWindowsItemDisconnectResponseType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_1 = check_number_routing_step_windows_item_disconnect_response_type_1(data)
+
+
+
+                return disconnect_response_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_2_type_1 = check_number_routing_step_windows_item_disconnect_response_type_2_type_1(data)
+
+
+
+                return disconnect_response_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_3_type_1 = check_number_routing_step_windows_item_disconnect_response_type_3_type_1(data)
+
+
+
+                return disconnect_response_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | NumberRoutingStepWindowsItemDisconnectResponseType1 | NumberRoutingStepWindowsItemDisconnectResponseType2Type1 | NumberRoutingStepWindowsItemDisconnectResponseType3Type1 | Unset, data)
+
+        disconnect_response = _parse_disconnect_response(d.pop("disconnectResponse", UNSET))
+
+
+        def _parse_redirect_caller_id(data: object) -> None | NumberRoutingStepWindowsItemRedirectCallerIdType1 | NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_1 = check_number_routing_step_windows_item_redirect_caller_id_type_1(data)
+
+
+
+                return redirect_caller_id_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_2_type_1 = check_number_routing_step_windows_item_redirect_caller_id_type_2_type_1(data)
+
+
+
+                return redirect_caller_id_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_3_type_1 = check_number_routing_step_windows_item_redirect_caller_id_type_3_type_1(data)
+
+
+
+                return redirect_caller_id_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | NumberRoutingStepWindowsItemRedirectCallerIdType1 | NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1 | Unset, data)
+
+        redirect_caller_id = _parse_redirect_caller_id(d.pop("redirectCallerId", UNSET))
+
+
+        def _parse_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        label = _parse_label(d.pop("label", UNSET))
+
+
+        number_routing_step_windows_item = cls(
+            days=days,
+            start=start,
+            end=end,
+            route_type=route_type,
+            route_target=route_target,
+            disconnect_response=disconnect_response,
+            redirect_caller_id=redirect_caller_id,
+            label=label,
+        )
+
+
+        number_routing_step_windows_item.additional_properties = d
+        return number_routing_step_windows_item
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

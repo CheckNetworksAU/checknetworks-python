@@ -1,0 +1,295 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.upload_occupancy_document_body import UploadOccupancyDocumentBody
+from ...models.upload_occupancy_document_response_201 import UploadOccupancyDocumentResponse201
+from ...types import UNSET, Unset
+from typing import cast
+
+
+
+def _get_kwargs(
+    *,
+    body: UploadOccupancyDocumentBody,
+    idempotency_key: str | Unset = UNSET,
+
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
+
+
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": "/data/occupancy-documents",
+    }
+
+    _kwargs["files"] = body.to_multipart()
+
+    headers["Content-Type"] = "multipart/form-data; boundary=+++"
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UploadOccupancyDocumentResponse201 | None:
+    if response.status_code == 201:
+        response_201 = UploadOccupancyDocumentResponse201.from_dict(response.json())
+
+
+
+        return response_201
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UploadOccupancyDocumentResponse201]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: UploadOccupancyDocumentBody,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[Error | UploadOccupancyDocumentResponse201]:
+    """ Upload a proof of occupancy
+
+     >**Required Scope(s):** data:create
+
+    When the end user has moved into premises whose line or port is still in
+    use by someone else, and the old service's id cannot be given, order a
+    Connect Outstanding with a proof of occupancy instead: a lease, a utility
+    bill or similar showing the end user occupies the premises.
+
+    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
+    PNG up to 10 MB. The answer's `id` goes on the order as
+    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
+    routes). Each document is used by one order and kept with it as
+    evidence, for as long as the order record is kept. It is stored
+    privately against your account and never served to anyone outside it.
+
+    A file of another type or over 10 MB is a `422`.
+
+    Args:
+        idempotency_key (str | Unset):
+        body (UploadOccupancyDocumentBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | UploadOccupancyDocumentResponse201]
+     """
+
+
+    kwargs = _get_kwargs(
+        body=body,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+    body: UploadOccupancyDocumentBody,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Error | UploadOccupancyDocumentResponse201 | None:
+    """ Upload a proof of occupancy
+
+     >**Required Scope(s):** data:create
+
+    When the end user has moved into premises whose line or port is still in
+    use by someone else, and the old service's id cannot be given, order a
+    Connect Outstanding with a proof of occupancy instead: a lease, a utility
+    bill or similar showing the end user occupies the premises.
+
+    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
+    PNG up to 10 MB. The answer's `id` goes on the order as
+    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
+    routes). Each document is used by one order and kept with it as
+    evidence, for as long as the order record is kept. It is stored
+    privately against your account and never served to anyone outside it.
+
+    A file of another type or over 10 MB is a `422`.
+
+    Args:
+        idempotency_key (str | Unset):
+        body (UploadOccupancyDocumentBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | UploadOccupancyDocumentResponse201
+     """
+
+
+    return sync_detailed(
+        client=client,
+body=body,
+idempotency_key=idempotency_key,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    body: UploadOccupancyDocumentBody,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[Error | UploadOccupancyDocumentResponse201]:
+    """ Upload a proof of occupancy
+
+     >**Required Scope(s):** data:create
+
+    When the end user has moved into premises whose line or port is still in
+    use by someone else, and the old service's id cannot be given, order a
+    Connect Outstanding with a proof of occupancy instead: a lease, a utility
+    bill or similar showing the end user occupies the premises.
+
+    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
+    PNG up to 10 MB. The answer's `id` goes on the order as
+    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
+    routes). Each document is used by one order and kept with it as
+    evidence, for as long as the order record is kept. It is stored
+    privately against your account and never served to anyone outside it.
+
+    A file of another type or over 10 MB is a `422`.
+
+    Args:
+        idempotency_key (str | Unset):
+        body (UploadOccupancyDocumentBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | UploadOccupancyDocumentResponse201]
+     """
+
+
+    kwargs = _get_kwargs(
+        body=body,
+idempotency_key=idempotency_key,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    body: UploadOccupancyDocumentBody,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Error | UploadOccupancyDocumentResponse201 | None:
+    """ Upload a proof of occupancy
+
+     >**Required Scope(s):** data:create
+
+    When the end user has moved into premises whose line or port is still in
+    use by someone else, and the old service's id cannot be given, order a
+    Connect Outstanding with a proof of occupancy instead: a lease, a utility
+    bill or similar showing the end user occupies the premises.
+
+    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
+    PNG up to 10 MB. The answer's `id` goes on the order as
+    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
+    routes). Each document is used by one order and kept with it as
+    evidence, for as long as the order record is kept. It is stored
+    privately against your account and never served to anyone outside it.
+
+    A file of another type or over 10 MB is a `422`.
+
+    Args:
+        idempotency_key (str | Unset):
+        body (UploadOccupancyDocumentBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | UploadOccupancyDocumentResponse201
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+body=body,
+idempotency_key=idempotency_key,
+
+    )).parsed

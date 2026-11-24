@@ -1,0 +1,10 @@
+from typing import Literal
+
+UpdateNumberBodyRouteType = Literal['disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk']
+
+UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES: set[UpdateNumberBodyRouteType] = { 'disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk',  }
+
+def check_update_number_body_route_type(value: str) -> UpdateNumberBodyRouteType:
+    if value in UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES:
+        return value
+    raise TypeError(f"Unexpected value {value!r}. Expected one of {UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES!r}")

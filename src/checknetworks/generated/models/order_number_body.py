@@ -1,0 +1,294 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.order_number_body_block_size import check_order_number_body_block_size
+from ..models.order_number_body_block_size import OrderNumberBodyBlockSize
+from ..models.order_number_body_route_type import check_order_number_body_route_type
+from ..models.order_number_body_route_type import OrderNumberBodyRouteType
+from ..models.order_number_body_type import check_order_number_body_type
+from ..models.order_number_body_type import OrderNumberBodyType
+from ..types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+
+if TYPE_CHECKING:
+  from ..models.metadata import Metadata
+
+
+
+
+
+T = TypeVar("T", bound="OrderNumberBody")
+
+
+
+@_attrs_define
+class OrderNumberBody:
+    """ 
+        Attributes:
+            type_ (OrderNumberBodyType): The number type: an Australian geographic, mobile, 1300 or 1800 number, or a New
+                Zealand geographic or 0800 number. 13 and premium numbers are by request through your account manager.
+            szu (str | Unset): The numbering area, required for `fixed` and `nz_geographic`. Example: Brisbane.
+            block_size (OrderNumberBodyBlockSize | Unset): Consecutive numbers to order. Blocks are for geographic types
+                only. Default: 1.
+            hold_id (str | Unset): A hold from `POST /numbers/holds`, for a single number, or the `error.holdId` of an order
+                that bought a supplier number but could not be placed, for the same area and block size. A hold that has run out
+                answers `422` with the code `hold_expired`.
+            offer_id (str | Unset): A `supplier` offer from `GET /numbers/available` for the same area and block size. Not
+                with `holdId`, and not in a bundle.
+            spare (bool | Unset): Keep the numbers on no service, routed to Disconnected. Leave `trunk`,
+                `emergencyAddressId` and `routeType` out. Not in a bundle. Default: False.
+            trunk (str | Unset): The `sipUsername` of the trunk the numbers go on. Required unless `spare`. In a `bundle`,
+                the `id` of a trunk drafted in the same bundle puts them on that trunk once it is set up: they always start
+                after it. Example: acme-main.
+            emergency_address_id (UUID | Unset): The emergency address the numbers are listed at. Required unless `spare`.
+            route_type (OrderNumberBodyRouteType | Unset): Where calls go: the trunk, forwarded to a number (`redirect`), or
+                a SIP address (`sip_address`). Time of day, geographic routes and failovers are set on the number once it is
+                live. Default: 'trunk'.
+            route_target (str | Unset): The forward number, or a `sip:`/`sips:` URI that is not a private address. A forward
+                to 000, 112 or 106, in any form, is a `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
+            bundle (UUID | Unset): The bundle to add the order to.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
+                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
+                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
+                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
+                CUST-1042.
+            metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
+                replaces the one held; `{}` or null clears it.
+     """
+
+    type_: OrderNumberBodyType
+    szu: str | Unset = UNSET
+    block_size: OrderNumberBodyBlockSize | Unset = 1
+    hold_id: str | Unset = UNSET
+    offer_id: str | Unset = UNSET
+    spare: bool | Unset = False
+    trunk: str | Unset = UNSET
+    emergency_address_id: UUID | Unset = UNSET
+    route_type: OrderNumberBodyRouteType | Unset = 'trunk'
+    route_target: str | Unset = UNSET
+    bundle: UUID | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        type_: str = self.type_
+
+        szu = self.szu
+
+        block_size: int | Unset = UNSET
+        if not isinstance(self.block_size, Unset):
+            block_size = self.block_size
+
+
+        hold_id = self.hold_id
+
+        offer_id = self.offer_id
+
+        spare = self.spare
+
+        trunk = self.trunk
+
+        emergency_address_id: str | Unset = UNSET
+        if not isinstance(self.emergency_address_id, Unset):
+            emergency_address_id = str(self.emergency_address_id)
+
+        route_type: str | Unset = UNSET
+        if not isinstance(self.route_type, Unset):
+            route_type = self.route_type
+
+
+        route_target = self.route_target
+
+        bundle: str | Unset = UNSET
+        if not isinstance(self.bundle, Unset):
+            bundle = str(self.bundle)
+
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        elif isinstance(self.metadata, Metadata):
+            metadata = self.metadata.to_dict()
+        else:
+            metadata = self.metadata
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "type": type_,
+        })
+        if szu is not UNSET:
+            field_dict["szu"] = szu
+        if block_size is not UNSET:
+            field_dict["blockSize"] = block_size
+        if hold_id is not UNSET:
+            field_dict["holdId"] = hold_id
+        if offer_id is not UNSET:
+            field_dict["offerId"] = offer_id
+        if spare is not UNSET:
+            field_dict["spare"] = spare
+        if trunk is not UNSET:
+            field_dict["trunk"] = trunk
+        if emergency_address_id is not UNSET:
+            field_dict["emergencyAddressId"] = emergency_address_id
+        if route_type is not UNSET:
+            field_dict["routeType"] = route_type
+        if route_target is not UNSET:
+            field_dict["routeTarget"] = route_target
+        if bundle is not UNSET:
+            field_dict["bundle"] = bundle
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        d = dict(src_dict)
+        type_ = check_order_number_body_type(d.pop("type"))
+
+
+
+
+        szu = d.pop("szu", UNSET)
+
+        _block_size = d.pop("blockSize", UNSET)
+        block_size: OrderNumberBodyBlockSize | Unset
+        if isinstance(_block_size,  Unset):
+            block_size = UNSET
+        else:
+            block_size = check_order_number_body_block_size(_block_size)
+
+
+
+
+        hold_id = d.pop("holdId", UNSET)
+
+        offer_id = d.pop("offerId", UNSET)
+
+        spare = d.pop("spare", UNSET)
+
+        trunk = d.pop("trunk", UNSET)
+
+        _emergency_address_id = d.pop("emergencyAddressId", UNSET)
+        emergency_address_id: UUID | Unset
+        if isinstance(_emergency_address_id,  Unset):
+            emergency_address_id = UNSET
+        else:
+            emergency_address_id = UUID(_emergency_address_id)
+
+
+
+
+        _route_type = d.pop("routeType", UNSET)
+        route_type: OrderNumberBodyRouteType | Unset
+        if isinstance(_route_type,  Unset):
+            route_type = UNSET
+        else:
+            route_type = check_order_number_body_route_type(_route_type)
+
+
+
+
+        route_target = d.pop("routeTarget", UNSET)
+
+        _bundle = d.pop("bundle", UNSET)
+        bundle: UUID | Unset
+        if isinstance(_bundle,  Unset):
+            bundle = UNSET
+        else:
+            bundle = UUID(_bundle)
+
+
+
+
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        def _parse_metadata(data: object) -> Metadata | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_metadata_input_type_0 = Metadata.from_dict(data)
+
+
+
+                return componentsschemas_metadata_input_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Metadata | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
+
+
+        order_number_body = cls(
+            type_=type_,
+            szu=szu,
+            block_size=block_size,
+            hold_id=hold_id,
+            offer_id=offer_id,
+            spare=spare,
+            trunk=trunk,
+            emergency_address_id=emergency_address_id,
+            route_type=route_type,
+            route_target=route_target,
+            bundle=bundle,
+            external_ref=external_ref,
+            metadata=metadata,
+        )
+
+
+        order_number_body.additional_properties = d
+        return order_number_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

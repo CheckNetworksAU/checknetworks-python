@@ -1,0 +1,241 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.get_end_user_invoice_service_response_200 import GetEndUserInvoiceServiceResponse200
+from ...models.get_end_user_invoice_service_service_type import check_get_end_user_invoice_service_service_type
+from ...models.get_end_user_invoice_service_service_type import GetEndUserInvoiceServiceServiceType
+from typing import cast
+
+
+
+def _get_kwargs(
+    end_user: str,
+    service_type: GetEndUserInvoiceServiceServiceType,
+    service_ref: str,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/end-users/{end_user}/invoice-services/{service_type}/{service_ref}".format(end_user=quote(str(end_user), safe=""),service_type=quote(str(service_type), safe=""),service_ref=quote(str(service_ref), safe=""),),
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetEndUserInvoiceServiceResponse200 | None:
+    if response.status_code == 200:
+        response_200 = GetEndUserInvoiceServiceResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetEndUserInvoiceServiceResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    end_user: str,
+    service_type: GetEndUserInvoiceServiceServiceType,
+    service_ref: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetEndUserInvoiceServiceResponse200]:
+    """ Get End User Invoice Service
+
+     >**Required Scope(s):** retail:read
+
+    One of this end user's services and its place on their invoices. A
+    service that is not this end user's answers `404`.
+
+    Args:
+        end_user (str):
+        service_type (GetEndUserInvoiceServiceServiceType):
+        service_ref (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetEndUserInvoiceServiceResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        end_user=end_user,
+service_type=service_type,
+service_ref=service_ref,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    end_user: str,
+    service_type: GetEndUserInvoiceServiceServiceType,
+    service_ref: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetEndUserInvoiceServiceResponse200 | None:
+    """ Get End User Invoice Service
+
+     >**Required Scope(s):** retail:read
+
+    One of this end user's services and its place on their invoices. A
+    service that is not this end user's answers `404`.
+
+    Args:
+        end_user (str):
+        service_type (GetEndUserInvoiceServiceServiceType):
+        service_ref (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetEndUserInvoiceServiceResponse200
+     """
+
+
+    return sync_detailed(
+        end_user=end_user,
+service_type=service_type,
+service_ref=service_ref,
+client=client,
+
+    ).parsed
+
+async def asyncio_detailed(
+    end_user: str,
+    service_type: GetEndUserInvoiceServiceServiceType,
+    service_ref: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetEndUserInvoiceServiceResponse200]:
+    """ Get End User Invoice Service
+
+     >**Required Scope(s):** retail:read
+
+    One of this end user's services and its place on their invoices. A
+    service that is not this end user's answers `404`.
+
+    Args:
+        end_user (str):
+        service_type (GetEndUserInvoiceServiceServiceType):
+        service_ref (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetEndUserInvoiceServiceResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        end_user=end_user,
+service_type=service_type,
+service_ref=service_ref,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    end_user: str,
+    service_type: GetEndUserInvoiceServiceServiceType,
+    service_ref: str,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetEndUserInvoiceServiceResponse200 | None:
+    """ Get End User Invoice Service
+
+     >**Required Scope(s):** retail:read
+
+    One of this end user's services and its place on their invoices. A
+    service that is not this end user's answers `404`.
+
+    Args:
+        end_user (str):
+        service_type (GetEndUserInvoiceServiceServiceType):
+        service_ref (str):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetEndUserInvoiceServiceResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        end_user=end_user,
+service_type=service_type,
+service_ref=service_ref,
+client=client,
+
+    )).parsed

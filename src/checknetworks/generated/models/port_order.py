@@ -1,0 +1,791 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.port_order_direction import check_port_order_direction
+from ..models.port_order_direction import PortOrderDirection
+from ..models.port_order_group import check_port_order_group
+from ..models.port_order_group import PortOrderGroup
+from ..models.port_order_port_type_type_1 import check_port_order_port_type_type_1
+from ..models.port_order_port_type_type_1 import PortOrderPortTypeType1
+from ..models.port_order_port_type_type_2_type_1 import check_port_order_port_type_type_2_type_1
+from ..models.port_order_port_type_type_2_type_1 import PortOrderPortTypeType2Type1
+from ..models.port_order_port_type_type_3_type_1 import check_port_order_port_type_type_3_type_1
+from ..models.port_order_port_type_type_3_type_1 import PortOrderPortTypeType3Type1
+from ..models.port_state import check_port_state
+from ..models.port_state import PortState
+from ..models.port_waiting_on_type_1 import check_port_waiting_on_type_1
+from ..models.port_waiting_on_type_1 import PortWaitingOnType1
+from ..models.port_waiting_on_type_2_type_1 import check_port_waiting_on_type_2_type_1
+from ..models.port_waiting_on_type_2_type_1 import PortWaitingOnType2Type1
+from ..models.port_waiting_on_type_3_type_1 import check_port_waiting_on_type_3_type_1
+from ..models.port_waiting_on_type_3_type_1 import PortWaitingOnType3Type1
+from ..types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.port_order_contact_type_0 import PortOrderContactType0
+  from ..models.port_order_history_item import PortOrderHistoryItem
+  from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0
+
+
+
+
+
+T = TypeVar("T", bound="PortOrder")
+
+
+
+@_attrs_define
+class PortOrder:
+    """ A number port, in or out, as the portal's port page shows it: its state, who it is waiting on, its history step by
+    step, the cutover and why it stopped. Named by `reference`. Times are ISO 8601 with an offset; dates are on your
+    account's calendar.
+
+        Attributes:
+            reference (str): The port's reference, as `GET /ports/{reference}` takes it. Example: LNP-7K2M9Q.
+            direction (PortOrderDirection): `in` brings the numbers onto your account; `out` is a number leaving you for
+                another carrier, which our team works with the gaining carrier.
+            numbers (list[str]): The numbers on the port in E.164 digits. A CAT C range keeps its wildcard tail: `#` is 10
+                numbers, `##` is 100. Example: ['61299990001'].
+            state (PortState): A number port's real state: the step it is at, not a summary. The same id
+                is a port's `state` on `GET /ports` and its `step.id` on the port webhooks.
+                Each state waits on one party (`waitingOn`):
+
+                | State | Track | `waitingOn` |
+                |---|---|---|
+                | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the number's holder
+                confirms the Porting Authority by the emailed link; resend it if they need a new one. Cancelled after 14 days
+                without |
+                | `requested` | every port-in | `us`: we check the request and send it to the losing carrier |
+                | `submitted` | fixed line, 13/1300/1800 | `losingCarrier`: with the losing carrier for approval |
+                | `confirmed` | fixed line, 13/1300/1800 | `us`: approved; we book the cutover |
+                | `scheduled` | fixed line, 13/1300/1800 | `losingCarrier`: the cutover is booked; the number moves on the day |
+                | `ppv_sent` | mobile | `wholesaler`: enter the verification code the number's holder was sent |
+                | `ppv_validated` | mobile | `us`: we lodge it with the carrier |
+                | `submitted_upstream` | mobile | `losingCarrier`: lodged; waiting for the number to move |
+                | `port_out_requested` | port-out | `us`: our team reviews the gaining carrier's request |
+                | `port_out_approved` | port-out | `gainingCarrier`: approved; waiting for the gaining carrier to take the
+                number |
+                | `activated` | port-in, finished | null: the number is live on our network |
+                | `ported_away` | port-out, finished | null: the number has left |
+                | `rejected` | finished | null: refused; `statusReason` says why |
+                | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+                 Example: ppv_sent.
+            state_name (str): The state's name, as the portal shows it. Example: PPV Sent.
+            group (PortOrderGroup): The portal's tab for the port: `active` (in flight), `completed` (`activated` or
+                `ported_away`) or `rejected` (`rejected` or `cancelled`).
+            waiting_on (None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1): Who the port is
+                waiting on now, so you can tell whether to act or wait: `wholesaler` (you: a verification code to enter), `us`
+                (Check Networks works the next step), `losingCarrier` (the carrier the numbers are leaving, on a port-in) or
+                `gainingCarrier` (the carrier taking the number, on a port-out). Null once the port has finished. See
+                `PortState` for the party each state waits on. Example: wholesaler.
+            history (list[PortOrderHistoryItem]): What has happened to the port, oldest first, as the portal's port page
+                lists it.
+            port_type (None | PortOrderPortTypeType1 | PortOrderPortTypeType2Type1 | PortOrderPortTypeType3Type1 | Unset):
+                The kind of port-in: `CatA` one fixed-line number, `CatC` a list or range of fixed-line numbers, `Mob` a mobile
+                number, `Inbound` a 13, 1300 or 1800 number. Null on a port-out.
+            next_step (None | str | Unset): The next step in plain words. Null once the port has finished. Example: Enter
+                the verification code the number's holder was sent..
+            attention (None | str | Unset): Why the port needs a person to look at it, or null: a cutover date passed
+                without the number moving, a verification code that lapsed, or a step that has taken longer than it should.
+                Example: PPV code expired without validation.
+            state_entered_at (datetime.datetime | None | Unset): When the port entered its current state; null once
+                finished.
+            requested_at (datetime.datetime | None | Unset):
+            preferred_cutover_on (datetime.date | None | Unset): The cutover date you asked for, if any. The carriers set
+                the real one.
+            scheduled_for (datetime.datetime | None | Unset): The booked cutover, once the carriers have set it; on a port-
+                out, the agreed date.
+            completed_at (datetime.datetime | None | Unset): When the number went live on our network, or left it on a port-
+                out.
+            status_reason (None | str | Unset): Why the port was rejected, withdrawn or cancelled, in plain words. Null
+                otherwise. Example: The account number does not match the losing carrier's records..
+            port_out_response_code (None | str | Unset): On a port-out, the industry response code we gave the gaining
+                carrier: `000` approved, otherwise the reason it was refused. Null on a port-in. Example: 000.
+            losing_provider (None | str | Unset): The provider the numbers are leaving, on a port-in. Example: Telstra.
+            carrier_reference (None | str | Unset): The losing carrier's reference for the port, once it has one.
+            end_user_name (None | str | Unset): The legal holder of the numbers, as given on the request.
+            end_user (None | str | Unset): The end user of the trunk the numbers land on, by its number; null for your own
+                trunk. Example: 100042.
+            trunk (None | str | Unset): The `sipUsername` of the trunk the numbers land on.
+            emergency_address_id (None | Unset | UUID): The emergency address the numbers are listed at once live.
+            contact (None | PortOrderContactType0 | Unset): Who we email about a port-in. Null on a port-out.
+            verification_code (None | PortOrderVerificationCodeType0 | Unset): A mobile port's verification code. Null on
+                every other port. A code lasts 30 minutes; a fresh one can be sent with `POST /ports/{reference}/verification-
+                code`. Five wrong codes per port, counted across every code sent, reject the port.
+     """
+
+    reference: str
+    direction: PortOrderDirection
+    numbers: list[str]
+    state: PortState
+    state_name: str
+    group: PortOrderGroup
+    waiting_on: None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1
+    history: list[PortOrderHistoryItem]
+    port_type: None | PortOrderPortTypeType1 | PortOrderPortTypeType2Type1 | PortOrderPortTypeType3Type1 | Unset = UNSET
+    next_step: None | str | Unset = UNSET
+    attention: None | str | Unset = UNSET
+    state_entered_at: datetime.datetime | None | Unset = UNSET
+    requested_at: datetime.datetime | None | Unset = UNSET
+    preferred_cutover_on: datetime.date | None | Unset = UNSET
+    scheduled_for: datetime.datetime | None | Unset = UNSET
+    completed_at: datetime.datetime | None | Unset = UNSET
+    status_reason: None | str | Unset = UNSET
+    port_out_response_code: None | str | Unset = UNSET
+    losing_provider: None | str | Unset = UNSET
+    carrier_reference: None | str | Unset = UNSET
+    end_user_name: None | str | Unset = UNSET
+    end_user: None | str | Unset = UNSET
+    trunk: None | str | Unset = UNSET
+    emergency_address_id: None | Unset | UUID = UNSET
+    contact: None | PortOrderContactType0 | Unset = UNSET
+    verification_code: None | PortOrderVerificationCodeType0 | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
+        from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
+        from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
+        reference = self.reference
+
+        direction: str = self.direction
+
+        numbers = self.numbers
+
+
+
+        state: str = self.state
+
+        state_name = self.state_name
+
+        group: str = self.group
+
+        waiting_on: None | str
+        if isinstance(self.waiting_on, str):
+            waiting_on = self.waiting_on
+        elif isinstance(self.waiting_on, str):
+            waiting_on = self.waiting_on
+        elif isinstance(self.waiting_on, str):
+            waiting_on = self.waiting_on
+        else:
+            waiting_on = self.waiting_on
+
+        history = []
+        for history_item_data in self.history:
+            history_item = history_item_data.to_dict()
+            history.append(history_item)
+
+
+
+        port_type: None | str | Unset
+        if isinstance(self.port_type, Unset):
+            port_type = UNSET
+        elif isinstance(self.port_type, str):
+            port_type = self.port_type
+        elif isinstance(self.port_type, str):
+            port_type = self.port_type
+        elif isinstance(self.port_type, str):
+            port_type = self.port_type
+        else:
+            port_type = self.port_type
+
+        next_step: None | str | Unset
+        if isinstance(self.next_step, Unset):
+            next_step = UNSET
+        else:
+            next_step = self.next_step
+
+        attention: None | str | Unset
+        if isinstance(self.attention, Unset):
+            attention = UNSET
+        else:
+            attention = self.attention
+
+        state_entered_at: None | str | Unset
+        if isinstance(self.state_entered_at, Unset):
+            state_entered_at = UNSET
+        elif isinstance(self.state_entered_at, datetime.datetime):
+            state_entered_at = self.state_entered_at.isoformat()
+        else:
+            state_entered_at = self.state_entered_at
+
+        requested_at: None | str | Unset
+        if isinstance(self.requested_at, Unset):
+            requested_at = UNSET
+        elif isinstance(self.requested_at, datetime.datetime):
+            requested_at = self.requested_at.isoformat()
+        else:
+            requested_at = self.requested_at
+
+        preferred_cutover_on: None | str | Unset
+        if isinstance(self.preferred_cutover_on, Unset):
+            preferred_cutover_on = UNSET
+        elif isinstance(self.preferred_cutover_on, datetime.date):
+            preferred_cutover_on = self.preferred_cutover_on.isoformat()
+        else:
+            preferred_cutover_on = self.preferred_cutover_on
+
+        scheduled_for: None | str | Unset
+        if isinstance(self.scheduled_for, Unset):
+            scheduled_for = UNSET
+        elif isinstance(self.scheduled_for, datetime.datetime):
+            scheduled_for = self.scheduled_for.isoformat()
+        else:
+            scheduled_for = self.scheduled_for
+
+        completed_at: None | str | Unset
+        if isinstance(self.completed_at, Unset):
+            completed_at = UNSET
+        elif isinstance(self.completed_at, datetime.datetime):
+            completed_at = self.completed_at.isoformat()
+        else:
+            completed_at = self.completed_at
+
+        status_reason: None | str | Unset
+        if isinstance(self.status_reason, Unset):
+            status_reason = UNSET
+        else:
+            status_reason = self.status_reason
+
+        port_out_response_code: None | str | Unset
+        if isinstance(self.port_out_response_code, Unset):
+            port_out_response_code = UNSET
+        else:
+            port_out_response_code = self.port_out_response_code
+
+        losing_provider: None | str | Unset
+        if isinstance(self.losing_provider, Unset):
+            losing_provider = UNSET
+        else:
+            losing_provider = self.losing_provider
+
+        carrier_reference: None | str | Unset
+        if isinstance(self.carrier_reference, Unset):
+            carrier_reference = UNSET
+        else:
+            carrier_reference = self.carrier_reference
+
+        end_user_name: None | str | Unset
+        if isinstance(self.end_user_name, Unset):
+            end_user_name = UNSET
+        else:
+            end_user_name = self.end_user_name
+
+        end_user: None | str | Unset
+        if isinstance(self.end_user, Unset):
+            end_user = UNSET
+        else:
+            end_user = self.end_user
+
+        trunk: None | str | Unset
+        if isinstance(self.trunk, Unset):
+            trunk = UNSET
+        else:
+            trunk = self.trunk
+
+        emergency_address_id: None | str | Unset
+        if isinstance(self.emergency_address_id, Unset):
+            emergency_address_id = UNSET
+        elif isinstance(self.emergency_address_id, UUID):
+            emergency_address_id = str(self.emergency_address_id)
+        else:
+            emergency_address_id = self.emergency_address_id
+
+        contact: dict[str, Any] | None | Unset
+        if isinstance(self.contact, Unset):
+            contact = UNSET
+        elif isinstance(self.contact, PortOrderContactType0):
+            contact = self.contact.to_dict()
+        else:
+            contact = self.contact
+
+        verification_code: dict[str, Any] | None | Unset
+        if isinstance(self.verification_code, Unset):
+            verification_code = UNSET
+        elif isinstance(self.verification_code, PortOrderVerificationCodeType0):
+            verification_code = self.verification_code.to_dict()
+        else:
+            verification_code = self.verification_code
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "reference": reference,
+            "direction": direction,
+            "numbers": numbers,
+            "state": state,
+            "stateName": state_name,
+            "group": group,
+            "waitingOn": waiting_on,
+            "history": history,
+        })
+        if port_type is not UNSET:
+            field_dict["portType"] = port_type
+        if next_step is not UNSET:
+            field_dict["nextStep"] = next_step
+        if attention is not UNSET:
+            field_dict["attention"] = attention
+        if state_entered_at is not UNSET:
+            field_dict["stateEnteredAt"] = state_entered_at
+        if requested_at is not UNSET:
+            field_dict["requestedAt"] = requested_at
+        if preferred_cutover_on is not UNSET:
+            field_dict["preferredCutoverOn"] = preferred_cutover_on
+        if scheduled_for is not UNSET:
+            field_dict["scheduledFor"] = scheduled_for
+        if completed_at is not UNSET:
+            field_dict["completedAt"] = completed_at
+        if status_reason is not UNSET:
+            field_dict["statusReason"] = status_reason
+        if port_out_response_code is not UNSET:
+            field_dict["portOutResponseCode"] = port_out_response_code
+        if losing_provider is not UNSET:
+            field_dict["losingProvider"] = losing_provider
+        if carrier_reference is not UNSET:
+            field_dict["carrierReference"] = carrier_reference
+        if end_user_name is not UNSET:
+            field_dict["endUserName"] = end_user_name
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
+        if trunk is not UNSET:
+            field_dict["trunk"] = trunk
+        if emergency_address_id is not UNSET:
+            field_dict["emergencyAddressId"] = emergency_address_id
+        if contact is not UNSET:
+            field_dict["contact"] = contact
+        if verification_code is not UNSET:
+            field_dict["verificationCode"] = verification_code
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
+        from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
+        from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
+        d = dict(src_dict)
+        reference = d.pop("reference")
+
+        direction = check_port_order_direction(d.pop("direction"))
+
+
+
+
+        numbers = cast(list[str], d.pop("numbers"))
+
+
+        state = check_port_state(d.pop("state"))
+
+
+
+
+        state_name = d.pop("stateName")
+
+        group = check_port_order_group(d.pop("group"))
+
+
+
+
+        def _parse_waiting_on(data: object) -> None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_port_waiting_on_type_1 = check_port_waiting_on_type_1(data)
+
+
+
+                return componentsschemas_port_waiting_on_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_port_waiting_on_type_2_type_1 = check_port_waiting_on_type_2_type_1(data)
+
+
+
+                return componentsschemas_port_waiting_on_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_port_waiting_on_type_3_type_1 = check_port_waiting_on_type_3_type_1(data)
+
+
+
+                return componentsschemas_port_waiting_on_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1, data)
+
+        waiting_on = _parse_waiting_on(d.pop("waitingOn"))
+
+
+        history = []
+        _history = d.pop("history")
+        for history_item_data in (_history):
+            history_item = PortOrderHistoryItem.from_dict(history_item_data)
+
+
+
+            history.append(history_item)
+
+
+        def _parse_port_type(data: object) -> None | PortOrderPortTypeType1 | PortOrderPortTypeType2Type1 | PortOrderPortTypeType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                port_type_type_1 = check_port_order_port_type_type_1(data)
+
+
+
+                return port_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                port_type_type_2_type_1 = check_port_order_port_type_type_2_type_1(data)
+
+
+
+                return port_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                port_type_type_3_type_1 = check_port_order_port_type_type_3_type_1(data)
+
+
+
+                return port_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PortOrderPortTypeType1 | PortOrderPortTypeType2Type1 | PortOrderPortTypeType3Type1 | Unset, data)
+
+        port_type = _parse_port_type(d.pop("portType", UNSET))
+
+
+        def _parse_next_step(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        next_step = _parse_next_step(d.pop("nextStep", UNSET))
+
+
+        def _parse_attention(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        attention = _parse_attention(d.pop("attention", UNSET))
+
+
+        def _parse_state_entered_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_entered_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return state_entered_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        state_entered_at = _parse_state_entered_at(d.pop("stateEnteredAt", UNSET))
+
+
+        def _parse_requested_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                requested_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return requested_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        requested_at = _parse_requested_at(d.pop("requestedAt", UNSET))
+
+
+        def _parse_preferred_cutover_on(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                preferred_cutover_on_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return preferred_cutover_on_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        preferred_cutover_on = _parse_preferred_cutover_on(d.pop("preferredCutoverOn", UNSET))
+
+
+        def _parse_scheduled_for(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                scheduled_for_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return scheduled_for_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        scheduled_for = _parse_scheduled_for(d.pop("scheduledFor", UNSET))
+
+
+        def _parse_completed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                completed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return completed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        completed_at = _parse_completed_at(d.pop("completedAt", UNSET))
+
+
+        def _parse_status_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_reason = _parse_status_reason(d.pop("statusReason", UNSET))
+
+
+        def _parse_port_out_response_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        port_out_response_code = _parse_port_out_response_code(d.pop("portOutResponseCode", UNSET))
+
+
+        def _parse_losing_provider(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        losing_provider = _parse_losing_provider(d.pop("losingProvider", UNSET))
+
+
+        def _parse_carrier_reference(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        carrier_reference = _parse_carrier_reference(d.pop("carrierReference", UNSET))
+
+
+        def _parse_end_user_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user_name = _parse_end_user_name(d.pop("endUserName", UNSET))
+
+
+        def _parse_end_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user = _parse_end_user(d.pop("endUser", UNSET))
+
+
+        def _parse_trunk(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        trunk = _parse_trunk(d.pop("trunk", UNSET))
+
+
+        def _parse_emergency_address_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                emergency_address_id_type_0 = UUID(data)
+
+
+
+                return emergency_address_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        emergency_address_id = _parse_emergency_address_id(d.pop("emergencyAddressId", UNSET))
+
+
+        def _parse_contact(data: object) -> None | PortOrderContactType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                contact_type_0 = PortOrderContactType0.from_dict(data)
+
+
+
+                return contact_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PortOrderContactType0 | Unset, data)
+
+        contact = _parse_contact(d.pop("contact", UNSET))
+
+
+        def _parse_verification_code(data: object) -> None | PortOrderVerificationCodeType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                verification_code_type_0 = PortOrderVerificationCodeType0.from_dict(data)
+
+
+
+                return verification_code_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PortOrderVerificationCodeType0 | Unset, data)
+
+        verification_code = _parse_verification_code(d.pop("verificationCode", UNSET))
+
+
+        port_order = cls(
+            reference=reference,
+            direction=direction,
+            numbers=numbers,
+            state=state,
+            state_name=state_name,
+            group=group,
+            waiting_on=waiting_on,
+            history=history,
+            port_type=port_type,
+            next_step=next_step,
+            attention=attention,
+            state_entered_at=state_entered_at,
+            requested_at=requested_at,
+            preferred_cutover_on=preferred_cutover_on,
+            scheduled_for=scheduled_for,
+            completed_at=completed_at,
+            status_reason=status_reason,
+            port_out_response_code=port_out_response_code,
+            losing_provider=losing_provider,
+            carrier_reference=carrier_reference,
+            end_user_name=end_user_name,
+            end_user=end_user,
+            trunk=trunk,
+            emergency_address_id=emergency_address_id,
+            contact=contact,
+            verification_code=verification_code,
+        )
+
+
+        port_order.additional_properties = d
+        return port_order
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

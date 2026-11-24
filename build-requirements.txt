@@ -1,0 +1,6 @@
+# The tools ops/release/build-clients.sh installs into a fresh venv (#4916):
+# the generator and the sdist/wheel builder. Pinned; not the client's own
+# dependencies (pyproject.toml). twine, for the PyPI upload, is in
+# publish-requirements.txt, hashed (#5194).
+openapi-python-client==0.29.1
+build==1.6.1

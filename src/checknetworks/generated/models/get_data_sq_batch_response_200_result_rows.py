@@ -1,0 +1,119 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.data_sq_batch_row import DataSqBatchRow
+
+
+
+
+
+T = TypeVar("T", bound="GetDataSqBatchResponse200ResultRows")
+
+
+
+@_attrs_define
+class GetDataSqBatchResponse200ResultRows:
+    """ One page of the batch's rows.
+
+        Attributes:
+            total (int):
+            page (int):
+            per_page (int):
+            results (list[DataSqBatchRow]):
+     """
+
+    total: int
+    page: int
+    per_page: int
+    results: list[DataSqBatchRow]
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.data_sq_batch_row import DataSqBatchRow # noqa: PLC0415
+        total = self.total
+
+        page = self.page
+
+        per_page = self.per_page
+
+        results = []
+        for results_item_data in self.results:
+            results_item = results_item_data.to_dict()
+            results.append(results_item)
+
+
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "total": total,
+            "page": page,
+            "perPage": per_page,
+            "results": results,
+        })
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.data_sq_batch_row import DataSqBatchRow # noqa: PLC0415
+        d = dict(src_dict)
+        total = d.pop("total")
+
+        page = d.pop("page")
+
+        per_page = d.pop("perPage")
+
+        results = []
+        _results = d.pop("results")
+        for results_item_data in (_results):
+            results_item = DataSqBatchRow.from_dict(results_item_data)
+
+
+
+            results.append(results_item)
+
+
+        get_data_sq_batch_response_200_result_rows = cls(
+            total=total,
+            page=page,
+            per_page=per_page,
+            results=results,
+        )
+
+
+        get_data_sq_batch_response_200_result_rows.additional_properties = d
+        return get_data_sq_batch_response_200_result_rows
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

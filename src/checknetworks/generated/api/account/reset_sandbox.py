@@ -1,0 +1,273 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.reset_sandbox_response_200 import ResetSandboxResponse200
+from ...types import UNSET, Unset
+from typing import cast
+
+
+
+def _get_kwargs(
+    *,
+    idempotency_key: str | Unset = UNSET,
+
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
+
+
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "post",
+        "url": "/sandbox/reset",
+    }
+
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ResetSandboxResponse200 | None:
+    if response.status_code == 200:
+        response_200 = ResetSandboxResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ResetSandboxResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[Error | ResetSandboxResponse200]:
+    """ Reset The Sandbox
+
+     >**Required Scope(s):** account:update
+
+    **Sandbox only** (`https://api.checknetworks.dev`): production answers
+    `404`.
+
+    Wipes your sandbox account's orders, services, bills and callbacks and
+    starts its test addresses again, so a test run starts clean. Its users,
+    API keys and addresses are kept.
+
+    A sandbox can be reset 3 times in any 24 hours, from here and from API
+    Keys in the production portal together. Past that the reset is refused
+    with `429` and `Retry-After`, the seconds until the next is allowed.
+
+    Args:
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | ResetSandboxResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        idempotency_key=idempotency_key,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Error | ResetSandboxResponse200 | None:
+    """ Reset The Sandbox
+
+     >**Required Scope(s):** account:update
+
+    **Sandbox only** (`https://api.checknetworks.dev`): production answers
+    `404`.
+
+    Wipes your sandbox account's orders, services, bills and callbacks and
+    starts its test addresses again, so a test run starts clean. Its users,
+    API keys and addresses are kept.
+
+    A sandbox can be reset 3 times in any 24 hours, from here and from API
+    Keys in the production portal together. Past that the reset is refused
+    with `429` and `Retry-After`, the seconds until the next is allowed.
+
+    Args:
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | ResetSandboxResponse200
+     """
+
+
+    return sync_detailed(
+        client=client,
+idempotency_key=idempotency_key,
+
+    ).parsed
+
+async def asyncio_detailed(
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Response[Error | ResetSandboxResponse200]:
+    """ Reset The Sandbox
+
+     >**Required Scope(s):** account:update
+
+    **Sandbox only** (`https://api.checknetworks.dev`): production answers
+    `404`.
+
+    Wipes your sandbox account's orders, services, bills and callbacks and
+    starts its test addresses again, so a test run starts clean. Its users,
+    API keys and addresses are kept.
+
+    A sandbox can be reset 3 times in any 24 hours, from here and from API
+    Keys in the production portal together. Past that the reset is refused
+    with `429` and `Retry-After`, the seconds until the next is allowed.
+
+    Args:
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | ResetSandboxResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        idempotency_key=idempotency_key,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    *,
+    client: AuthenticatedClient,
+    idempotency_key: str | Unset = UNSET,
+
+) -> Error | ResetSandboxResponse200 | None:
+    """ Reset The Sandbox
+
+     >**Required Scope(s):** account:update
+
+    **Sandbox only** (`https://api.checknetworks.dev`): production answers
+    `404`.
+
+    Wipes your sandbox account's orders, services, bills and callbacks and
+    starts its test addresses again, so a test run starts clean. Its users,
+    API keys and addresses are kept.
+
+    A sandbox can be reset 3 times in any 24 hours, from here and from API
+    Keys in the production portal together. Past that the reset is refused
+    with `429` and `Retry-After`, the seconds until the next is allowed.
+
+    Args:
+        idempotency_key (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | ResetSandboxResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        client=client,
+idempotency_key=idempotency_key,
+
+    )).parsed

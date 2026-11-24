@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from uuid import UUID
+
+
+
+
+
+
+T = TypeVar("T", bound="PostDataProvisioningLayer2Body")
+
+
+
+@_attrs_define
+class PostDataProvisioningLayer2Body:
+    """ 
+        Attributes:
+            order_number (str): The Order to provision (your PND reference or the carrier order number).
+            handoff (UUID | Unset): (Optional) The interconnect to hand this service off on, from GET
+                /data/layer2/destinations. Omit to use your default destination for the order's POI. The outer VLAN (S-Tag) on
+                it is chosen for you from that POI.
+            c_tag (int | Unset): (Optional) The inner VLAN (C-Tag) to use for this service, if
+                you want to pick it — it only has to be unused on the handoff
+                it lands on.
+
+                Left out, the next free one is allocated and returned to you.
+
+                Either way the tags are allocated as soon as you ask, not when
+                the carrier finishes — so you can configure your own side
+                immediately, and no other order can take the tag meanwhile.
+     """
+
+    order_number: str
+    handoff: UUID | Unset = UNSET
+    c_tag: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        order_number = self.order_number
+
+        handoff: str | Unset = UNSET
+        if not isinstance(self.handoff, Unset):
+            handoff = str(self.handoff)
+
+        c_tag = self.c_tag
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "orderNumber": order_number,
+        })
+        if handoff is not UNSET:
+            field_dict["handoff"] = handoff
+        if c_tag is not UNSET:
+            field_dict["cTag"] = c_tag
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        order_number = d.pop("orderNumber")
+
+        _handoff = d.pop("handoff", UNSET)
+        handoff: UUID | Unset
+        if isinstance(_handoff,  Unset):
+            handoff = UNSET
+        else:
+            handoff = UUID(_handoff)
+
+
+
+
+        c_tag = d.pop("cTag", UNSET)
+
+        post_data_provisioning_layer_2_body = cls(
+            order_number=order_number,
+            handoff=handoff,
+            c_tag=c_tag,
+        )
+
+
+        post_data_provisioning_layer_2_body.additional_properties = d
+        return post_data_provisioning_layer_2_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

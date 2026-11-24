@@ -1,0 +1,411 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.number_routing_step_disconnect_response_type_1 import check_number_routing_step_disconnect_response_type_1
+from ..models.number_routing_step_disconnect_response_type_1 import NumberRoutingStepDisconnectResponseType1
+from ..models.number_routing_step_disconnect_response_type_2_type_1 import check_number_routing_step_disconnect_response_type_2_type_1
+from ..models.number_routing_step_disconnect_response_type_2_type_1 import NumberRoutingStepDisconnectResponseType2Type1
+from ..models.number_routing_step_disconnect_response_type_3_type_1 import check_number_routing_step_disconnect_response_type_3_type_1
+from ..models.number_routing_step_disconnect_response_type_3_type_1 import NumberRoutingStepDisconnectResponseType3Type1
+from ..models.number_routing_step_redirect_caller_id_type_1 import check_number_routing_step_redirect_caller_id_type_1
+from ..models.number_routing_step_redirect_caller_id_type_1 import NumberRoutingStepRedirectCallerIdType1
+from ..models.number_routing_step_redirect_caller_id_type_2_type_1 import check_number_routing_step_redirect_caller_id_type_2_type_1
+from ..models.number_routing_step_redirect_caller_id_type_2_type_1 import NumberRoutingStepRedirectCallerIdType2Type1
+from ..models.number_routing_step_redirect_caller_id_type_3_type_1 import check_number_routing_step_redirect_caller_id_type_3_type_1
+from ..models.number_routing_step_redirect_caller_id_type_3_type_1 import NumberRoutingStepRedirectCallerIdType3Type1
+from ..models.number_routing_step_route_type import check_number_routing_step_route_type
+from ..models.number_routing_step_route_type import NumberRoutingStepRouteType
+from ..models.number_routing_step_timezone import check_number_routing_step_timezone
+from ..models.number_routing_step_timezone import NumberRoutingStepTimezone
+from ..types import UNSET, Unset
+from typing import cast
+
+if TYPE_CHECKING:
+  from ..models.number_routing_step_failover_type_0 import NumberRoutingStepFailoverType0
+  from ..models.number_routing_step_fallback import NumberRoutingStepFallback
+  from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem
+  from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem
+
+
+
+
+
+T = TypeVar("T", bound="NumberRoutingStep")
+
+
+
+@_attrs_define
+class NumberRoutingStep:
+    """ One route in a number's routing chain. The first step takes the call; each step with a `failover` hands it to the
+    next step when it fails. A chain has at most 4 steps. A `time_of_day` step picks a destination by the time, and a
+    `geographic` step by where the caller is (13, 1300 and 1800 numbers only); each falls back to `fallback`. Their
+    destinations are plain routes, not another time-of-day or geographic step. A step read back always carries
+    `routeType`, `routeTarget`, `disconnectResponse`, `redirectCallerId`, `label` and `failover`; a step sent needs only
+    `routeType`, and a field left out is read as null (`disconnectResponse` as `hangup`).
+
+        Attributes:
+            route_type (NumberRoutingStepRouteType): Where this step sends the call. `route_to_server` is set by Check
+                Networks only: a chain that has one is read here but cannot be sent back. `fax2email` needs the number on a fax
+                plan.
+            route_target (None | str | Unset): Per `routeType`: a trunk's `sipUsername` or its `id` (sent as either; read
+                back as the `sipUsername`, or the `id` for a trunk with none, such as an IP-authenticated trunk), a phone
+                number, a SIP URI (`sip:` or `sips:`, not a private or reserved address) or an email address. Null for
+                `disconnected`, `time_of_day` and `geographic`. A phone number is never 000, 112 or 106, in any form (`+61000`,
+                `0061112`, `1831000`): that is a `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
+            disconnect_response (None | NumberRoutingStepDisconnectResponseType1 |
+                NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1 | Unset): For
+                `disconnected`: what the caller hears. `hangup` when you send none. Null for every other route type.
+            redirect_caller_id (None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1
+                | NumberRoutingStepRedirectCallerIdType3Type1 | Unset): For `redirect`: the caller ID the forwarded call shows,
+                the original caller's (the default) or this number. Null for every other route type.
+            label (None | str | Unset): Your name for this step; null for none.
+            failover (None | NumberRoutingStepFailoverType0 | Unset): When the call moves on to the next step. Null on the
+                last step, and on a step that never fails over.
+            timezone (NumberRoutingStepTimezone | Unset): For `time_of_day`, required there and only there; the time zone
+                its windows are in.
+            windows (list[NumberRoutingStepWindowsItem] | Unset): For `time_of_day`, required there and only there; checked
+                in order, the first match takes the call.
+            rules (list[NumberRoutingStepRulesItem] | Unset): For `geographic`, required there and only there; checked in
+                order, the first match takes the call.
+            fallback (NumberRoutingStepFallback | Unset): For `time_of_day` and `geographic`, required there; where the call
+                goes when no window or rule matches.
+     """
+
+    route_type: NumberRoutingStepRouteType
+    route_target: None | str | Unset = UNSET
+    disconnect_response: None | NumberRoutingStepDisconnectResponseType1 | NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1 | Unset = UNSET
+    redirect_caller_id: None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1 | NumberRoutingStepRedirectCallerIdType3Type1 | Unset = UNSET
+    label: None | str | Unset = UNSET
+    failover: None | NumberRoutingStepFailoverType0 | Unset = UNSET
+    timezone: NumberRoutingStepTimezone | Unset = UNSET
+    windows: list[NumberRoutingStepWindowsItem] | Unset = UNSET
+    rules: list[NumberRoutingStepRulesItem] | Unset = UNSET
+    fallback: NumberRoutingStepFallback | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.number_routing_step_failover_type_0 import NumberRoutingStepFailoverType0 # noqa: PLC0415
+        from ..models.number_routing_step_fallback import NumberRoutingStepFallback # noqa: PLC0415
+        from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem # noqa: PLC0415
+        from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem # noqa: PLC0415
+        route_type: str = self.route_type
+
+        route_target: None | str | Unset
+        if isinstance(self.route_target, Unset):
+            route_target = UNSET
+        else:
+            route_target = self.route_target
+
+        disconnect_response: None | str | Unset
+        if isinstance(self.disconnect_response, Unset):
+            disconnect_response = UNSET
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        elif isinstance(self.disconnect_response, str):
+            disconnect_response = self.disconnect_response
+        else:
+            disconnect_response = self.disconnect_response
+
+        redirect_caller_id: None | str | Unset
+        if isinstance(self.redirect_caller_id, Unset):
+            redirect_caller_id = UNSET
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        elif isinstance(self.redirect_caller_id, str):
+            redirect_caller_id = self.redirect_caller_id
+        else:
+            redirect_caller_id = self.redirect_caller_id
+
+        label: None | str | Unset
+        if isinstance(self.label, Unset):
+            label = UNSET
+        else:
+            label = self.label
+
+        failover: dict[str, Any] | None | Unset
+        if isinstance(self.failover, Unset):
+            failover = UNSET
+        elif isinstance(self.failover, NumberRoutingStepFailoverType0):
+            failover = self.failover.to_dict()
+        else:
+            failover = self.failover
+
+        timezone: str | Unset = UNSET
+        if not isinstance(self.timezone, Unset):
+            timezone = self.timezone
+
+
+        windows: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.windows, Unset):
+            windows = []
+            for windows_item_data in self.windows:
+                windows_item = windows_item_data.to_dict()
+                windows.append(windows_item)
+
+
+
+        rules: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.rules, Unset):
+            rules = []
+            for rules_item_data in self.rules:
+                rules_item = rules_item_data.to_dict()
+                rules.append(rules_item)
+
+
+
+        fallback: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.fallback, Unset):
+            fallback = self.fallback.to_dict()
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "routeType": route_type,
+        })
+        if route_target is not UNSET:
+            field_dict["routeTarget"] = route_target
+        if disconnect_response is not UNSET:
+            field_dict["disconnectResponse"] = disconnect_response
+        if redirect_caller_id is not UNSET:
+            field_dict["redirectCallerId"] = redirect_caller_id
+        if label is not UNSET:
+            field_dict["label"] = label
+        if failover is not UNSET:
+            field_dict["failover"] = failover
+        if timezone is not UNSET:
+            field_dict["timezone"] = timezone
+        if windows is not UNSET:
+            field_dict["windows"] = windows
+        if rules is not UNSET:
+            field_dict["rules"] = rules
+        if fallback is not UNSET:
+            field_dict["fallback"] = fallback
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.number_routing_step_failover_type_0 import NumberRoutingStepFailoverType0 # noqa: PLC0415
+        from ..models.number_routing_step_fallback import NumberRoutingStepFallback # noqa: PLC0415
+        from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem # noqa: PLC0415
+        from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem # noqa: PLC0415
+        d = dict(src_dict)
+        route_type = check_number_routing_step_route_type(d.pop("routeType"))
+
+
+
+
+        def _parse_route_target(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        route_target = _parse_route_target(d.pop("routeTarget", UNSET))
+
+
+        def _parse_disconnect_response(data: object) -> None | NumberRoutingStepDisconnectResponseType1 | NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_1 = check_number_routing_step_disconnect_response_type_1(data)
+
+
+
+                return disconnect_response_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_2_type_1 = check_number_routing_step_disconnect_response_type_2_type_1(data)
+
+
+
+                return disconnect_response_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_response_type_3_type_1 = check_number_routing_step_disconnect_response_type_3_type_1(data)
+
+
+
+                return disconnect_response_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | NumberRoutingStepDisconnectResponseType1 | NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1 | Unset, data)
+
+        disconnect_response = _parse_disconnect_response(d.pop("disconnectResponse", UNSET))
+
+
+        def _parse_redirect_caller_id(data: object) -> None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1 | NumberRoutingStepRedirectCallerIdType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_1 = check_number_routing_step_redirect_caller_id_type_1(data)
+
+
+
+                return redirect_caller_id_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_2_type_1 = check_number_routing_step_redirect_caller_id_type_2_type_1(data)
+
+
+
+                return redirect_caller_id_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                redirect_caller_id_type_3_type_1 = check_number_routing_step_redirect_caller_id_type_3_type_1(data)
+
+
+
+                return redirect_caller_id_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1 | NumberRoutingStepRedirectCallerIdType3Type1 | Unset, data)
+
+        redirect_caller_id = _parse_redirect_caller_id(d.pop("redirectCallerId", UNSET))
+
+
+        def _parse_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        label = _parse_label(d.pop("label", UNSET))
+
+
+        def _parse_failover(data: object) -> None | NumberRoutingStepFailoverType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                failover_type_0 = NumberRoutingStepFailoverType0.from_dict(data)
+
+
+
+                return failover_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | NumberRoutingStepFailoverType0 | Unset, data)
+
+        failover = _parse_failover(d.pop("failover", UNSET))
+
+
+        _timezone = d.pop("timezone", UNSET)
+        timezone: NumberRoutingStepTimezone | Unset
+        if isinstance(_timezone,  Unset):
+            timezone = UNSET
+        else:
+            timezone = check_number_routing_step_timezone(_timezone)
+
+
+
+
+        _windows = d.pop("windows", UNSET)
+        windows: list[NumberRoutingStepWindowsItem] | Unset = UNSET
+        if _windows is not UNSET:
+            windows = []
+            for windows_item_data in _windows:
+                windows_item = NumberRoutingStepWindowsItem.from_dict(windows_item_data)
+
+
+
+                windows.append(windows_item)
+
+
+        _rules = d.pop("rules", UNSET)
+        rules: list[NumberRoutingStepRulesItem] | Unset = UNSET
+        if _rules is not UNSET:
+            rules = []
+            for rules_item_data in _rules:
+                rules_item = NumberRoutingStepRulesItem.from_dict(rules_item_data)
+
+
+
+                rules.append(rules_item)
+
+
+        _fallback = d.pop("fallback", UNSET)
+        fallback: NumberRoutingStepFallback | Unset
+        if isinstance(_fallback,  Unset):
+            fallback = UNSET
+        else:
+            fallback = NumberRoutingStepFallback.from_dict(_fallback)
+
+
+
+
+        number_routing_step = cls(
+            route_type=route_type,
+            route_target=route_target,
+            disconnect_response=disconnect_response,
+            redirect_caller_id=redirect_caller_id,
+            label=label,
+            failover=failover,
+            timezone=timezone,
+            windows=windows,
+            rules=rules,
+            fallback=fallback,
+        )
+
+
+        number_routing_step.additional_properties = d
+        return number_routing_step
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

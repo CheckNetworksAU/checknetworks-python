@@ -1,0 +1,317 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.ticket_category import check_ticket_category
+from ..models.ticket_category import TicketCategory
+from ..models.webhook_ticket_event_data_author import check_webhook_ticket_event_data_author
+from ..models.webhook_ticket_event_data_author import WebhookTicketEventDataAuthor
+from ..models.webhook_ticket_event_data_from import check_webhook_ticket_event_data_from
+from ..models.webhook_ticket_event_data_from import WebhookTicketEventDataFrom
+from ..models.webhook_ticket_event_data_priority import check_webhook_ticket_event_data_priority
+from ..models.webhook_ticket_event_data_priority import WebhookTicketEventDataPriority
+from ..models.webhook_ticket_event_data_status import check_webhook_ticket_event_data_status
+from ..models.webhook_ticket_event_data_status import WebhookTicketEventDataStatus
+from ..models.webhook_ticket_event_data_to import check_webhook_ticket_event_data_to
+from ..models.webhook_ticket_event_data_to import WebhookTicketEventDataTo
+from ..types import UNSET, Unset
+from typing import cast
+from uuid import UUID
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.metadata import Metadata
+
+
+
+
+
+T = TypeVar("T", bound="WebhookTicketEventData")
+
+
+
+@_attrs_define
+class WebhookTicketEventData:
+    """ Exactly what every ticket event sends, and the event's own fields. What depends on who reads the ticket
+    (`canResolve`, `actions` and the like) is on the ticket read only.
+
+        Attributes:
+            reference (str): The public ticket reference, as `GET /tickets/{ticketRef}` takes it. Example: INC-7K3F9Q.
+            subject (str):  Example: Service down at Head Office.
+            status (WebhookTicketEventDataStatus): The ticket's status after the event.
+            priority (WebhookTicketEventDataPriority):
+            category (TicketCategory): The ticket's category — what kind of work it is, used for routing and for
+                filtering the list.
+
+                Declared in one place and referenced everywhere a category appears
+                (filter, create, and the ticket body), so the values you may send are
+                always exactly the values you can be returned.
+
+                `security_incident` is a first-class category rather than a technical
+                ticket with a note, because the ticket register doubles as the
+                security-incident register.
+
+                `remote_hands` is on-site hands-and-eyes work at a facility.
+                `scam_traceback` is a scam-call traceback handed to a wholesale client to
+                continue tracing their own end customer; both are raised by us and appear
+                on your tickets, so an integration filtering the list must expect them.
+                `scam_report` is yours to raise: a scam call or SMS, or a spoofed number,
+                reported by you or your customer.
+            created_at (datetime.datetime):
+            last_activity_at (datetime.datetime | None): The ticket's last message or change.
+            external_ref (None | str): Your own reference for this object, such as your customer or job id, so you need not
+                keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for each
+                kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
+                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
+                CUST-1042.
+            metadata (Metadata): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters, digits,
+                `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
+                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
+                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            message_id (UUID | Unset): `ticket.replied` only — the new message's `id`, as `GET /tickets/{ticketRef}` lists
+                it.
+            author (WebhookTicketEventDataAuthor | Unset): `ticket.replied` only — who wrote the reply.
+            from_ (WebhookTicketEventDataFrom | Unset): `ticket.statusChanged` and `ticket.informationRequired` — the
+                previous status.
+            to (WebhookTicketEventDataTo | Unset): `ticket.statusChanged` only — the new status.
+            rating (int | Unset): `ticket.csatSubmitted` only.
+     """
+
+    reference: str
+    subject: str
+    status: WebhookTicketEventDataStatus
+    priority: WebhookTicketEventDataPriority
+    category: TicketCategory
+    created_at: datetime.datetime
+    last_activity_at: datetime.datetime | None
+    external_ref: None | str
+    metadata: Metadata
+    message_id: UUID | Unset = UNSET
+    author: WebhookTicketEventDataAuthor | Unset = UNSET
+    from_: WebhookTicketEventDataFrom | Unset = UNSET
+    to: WebhookTicketEventDataTo | Unset = UNSET
+    rating: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        reference = self.reference
+
+        subject = self.subject
+
+        status: str = self.status
+
+        priority: str = self.priority
+
+        category: str = self.category
+
+        created_at = self.created_at.isoformat()
+
+        last_activity_at: None | str
+        if isinstance(self.last_activity_at, datetime.datetime):
+            last_activity_at = self.last_activity_at.isoformat()
+        else:
+            last_activity_at = self.last_activity_at
+
+        external_ref: None | str
+        external_ref = self.external_ref
+
+        metadata = self.metadata.to_dict()
+
+        message_id: str | Unset = UNSET
+        if not isinstance(self.message_id, Unset):
+            message_id = str(self.message_id)
+
+        author: str | Unset = UNSET
+        if not isinstance(self.author, Unset):
+            author = self.author
+
+
+        from_: str | Unset = UNSET
+        if not isinstance(self.from_, Unset):
+            from_ = self.from_
+
+
+        to: str | Unset = UNSET
+        if not isinstance(self.to, Unset):
+            to = self.to
+
+
+        rating = self.rating
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "reference": reference,
+            "subject": subject,
+            "status": status,
+            "priority": priority,
+            "category": category,
+            "createdAt": created_at,
+            "lastActivityAt": last_activity_at,
+            "externalRef": external_ref,
+            "metadata": metadata,
+        })
+        if message_id is not UNSET:
+            field_dict["messageId"] = message_id
+        if author is not UNSET:
+            field_dict["author"] = author
+        if from_ is not UNSET:
+            field_dict["from"] = from_
+        if to is not UNSET:
+            field_dict["to"] = to
+        if rating is not UNSET:
+            field_dict["rating"] = rating
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        d = dict(src_dict)
+        reference = d.pop("reference")
+
+        subject = d.pop("subject")
+
+        status = check_webhook_ticket_event_data_status(d.pop("status"))
+
+
+
+
+        priority = check_webhook_ticket_event_data_priority(d.pop("priority"))
+
+
+
+
+        category = check_ticket_category(d.pop("category"))
+
+
+
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+
+
+
+        def _parse_last_activity_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_activity_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return last_activity_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        last_activity_at = _parse_last_activity_at(d.pop("lastActivityAt"))
+
+
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
+        metadata = Metadata.from_dict(d.pop("metadata"))
+
+
+
+
+        _message_id = d.pop("messageId", UNSET)
+        message_id: UUID | Unset
+        if isinstance(_message_id,  Unset):
+            message_id = UNSET
+        else:
+            message_id = UUID(_message_id)
+
+
+
+
+        _author = d.pop("author", UNSET)
+        author: WebhookTicketEventDataAuthor | Unset
+        if isinstance(_author,  Unset):
+            author = UNSET
+        else:
+            author = check_webhook_ticket_event_data_author(_author)
+
+
+
+
+        _from_ = d.pop("from", UNSET)
+        from_: WebhookTicketEventDataFrom | Unset
+        if isinstance(_from_,  Unset):
+            from_ = UNSET
+        else:
+            from_ = check_webhook_ticket_event_data_from(_from_)
+
+
+
+
+        _to = d.pop("to", UNSET)
+        to: WebhookTicketEventDataTo | Unset
+        if isinstance(_to,  Unset):
+            to = UNSET
+        else:
+            to = check_webhook_ticket_event_data_to(_to)
+
+
+
+
+        rating = d.pop("rating", UNSET)
+
+        webhook_ticket_event_data = cls(
+            reference=reference,
+            subject=subject,
+            status=status,
+            priority=priority,
+            category=category,
+            created_at=created_at,
+            last_activity_at=last_activity_at,
+            external_ref=external_ref,
+            metadata=metadata,
+            message_id=message_id,
+            author=author,
+            from_=from_,
+            to=to,
+            rating=rating,
+        )
+
+
+        webhook_ticket_event_data.additional_properties = d
+        return webhook_ticket_event_data
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

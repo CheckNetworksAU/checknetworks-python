@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
+
+T = TypeVar("T", bound="PutComplianceComplaintsProcessBody")
+
+
+
+@_attrs_define
+class PutComplianceComplaintsProcessBody:
+    """ 
+        Attributes:
+            process_summary (None | str | Unset):
+            outage_process_summary (None | str | Unset):
+            contact_phone (None | str | Unset):
+            contact_email (None | str | Unset):
+            contact_url (None | str | Unset):
+            contact_postal_address (None | str | Unset):
+            hours (None | str | Unset):
+     """
+
+    process_summary: None | str | Unset = UNSET
+    outage_process_summary: None | str | Unset = UNSET
+    contact_phone: None | str | Unset = UNSET
+    contact_email: None | str | Unset = UNSET
+    contact_url: None | str | Unset = UNSET
+    contact_postal_address: None | str | Unset = UNSET
+    hours: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        process_summary: None | str | Unset
+        if isinstance(self.process_summary, Unset):
+            process_summary = UNSET
+        else:
+            process_summary = self.process_summary
+
+        outage_process_summary: None | str | Unset
+        if isinstance(self.outage_process_summary, Unset):
+            outage_process_summary = UNSET
+        else:
+            outage_process_summary = self.outage_process_summary
+
+        contact_phone: None | str | Unset
+        if isinstance(self.contact_phone, Unset):
+            contact_phone = UNSET
+        else:
+            contact_phone = self.contact_phone
+
+        contact_email: None | str | Unset
+        if isinstance(self.contact_email, Unset):
+            contact_email = UNSET
+        else:
+            contact_email = self.contact_email
+
+        contact_url: None | str | Unset
+        if isinstance(self.contact_url, Unset):
+            contact_url = UNSET
+        else:
+            contact_url = self.contact_url
+
+        contact_postal_address: None | str | Unset
+        if isinstance(self.contact_postal_address, Unset):
+            contact_postal_address = UNSET
+        else:
+            contact_postal_address = self.contact_postal_address
+
+        hours: None | str | Unset
+        if isinstance(self.hours, Unset):
+            hours = UNSET
+        else:
+            hours = self.hours
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+        })
+        if process_summary is not UNSET:
+            field_dict["processSummary"] = process_summary
+        if outage_process_summary is not UNSET:
+            field_dict["outageProcessSummary"] = outage_process_summary
+        if contact_phone is not UNSET:
+            field_dict["contactPhone"] = contact_phone
+        if contact_email is not UNSET:
+            field_dict["contactEmail"] = contact_email
+        if contact_url is not UNSET:
+            field_dict["contactUrl"] = contact_url
+        if contact_postal_address is not UNSET:
+            field_dict["contactPostalAddress"] = contact_postal_address
+        if hours is not UNSET:
+            field_dict["hours"] = hours
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        def _parse_process_summary(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        process_summary = _parse_process_summary(d.pop("processSummary", UNSET))
+
+
+        def _parse_outage_process_summary(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_process_summary = _parse_outage_process_summary(d.pop("outageProcessSummary", UNSET))
+
+
+        def _parse_contact_phone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_phone = _parse_contact_phone(d.pop("contactPhone", UNSET))
+
+
+        def _parse_contact_email(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_email = _parse_contact_email(d.pop("contactEmail", UNSET))
+
+
+        def _parse_contact_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_url = _parse_contact_url(d.pop("contactUrl", UNSET))
+
+
+        def _parse_contact_postal_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_postal_address = _parse_contact_postal_address(d.pop("contactPostalAddress", UNSET))
+
+
+        def _parse_hours(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        hours = _parse_hours(d.pop("hours", UNSET))
+
+
+        put_compliance_complaints_process_body = cls(
+            process_summary=process_summary,
+            outage_process_summary=outage_process_summary,
+            contact_phone=contact_phone,
+            contact_email=contact_email,
+            contact_url=contact_url,
+            contact_postal_address=contact_postal_address,
+            hours=hours,
+        )
+
+
+        put_compliance_complaints_process_body.additional_properties = d
+        return put_compliance_complaints_process_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
