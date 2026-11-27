@@ -93,9 +93,9 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    The end-user portal's name, colour, support details, ticket switch,
-    email logo position and logos, as Portal Branding shows them in the
-    portal.
+    Returns the end-user portal's name, colour, support details, ticket
+    switch, email logo position and logos. These are the same details
+    Portal Branding shows in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,9 +125,9 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    The end-user portal's name, colour, support details, ticket switch,
-    email logo position and logos, as Portal Branding shows them in the
-    portal.
+    Returns the end-user portal's name, colour, support details, ticket
+    switch, email logo position and logos. These are the same details
+    Portal Branding shows in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,9 +152,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    The end-user portal's name, colour, support details, ticket switch,
-    email logo position and logos, as Portal Branding shows them in the
-    portal.
+    Returns the end-user portal's name, colour, support details, ticket
+    switch, email logo position and logos. These are the same details
+    Portal Branding shows in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,9 +184,9 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    The end-user portal's name, colour, support details, ticket switch,
-    email logo position and logos, as Portal Branding shows them in the
-    portal.
+    Returns the end-user portal's name, colour, support details, ticket
+    switch, email logo position and logos. These are the same details
+    Portal Branding shows in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

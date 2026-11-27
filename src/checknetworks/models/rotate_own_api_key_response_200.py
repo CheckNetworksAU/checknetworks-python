@@ -25,8 +25,8 @@ T = TypeVar("T", bound="RotateOwnApiKeyResponse200")
 class RotateOwnApiKeyResponse200:
     """ 
         Attributes:
-            result (ApiKey): The calling API key: its own details, never a secret and never another key. A key belongs to
-                your account, not to the user who made it.
+            result (ApiKey): The API key you called with. It shows the key's own details, never a secret and never another
+                key. A key belongs to your account, not to the user who made it.
             secret (str): The new secret. Shown once.
      """
 

@@ -24,16 +24,16 @@ T = TypeVar("T", bound="ResidentialLineSettings")
 
 @_attrs_define
 class ResidentialLineSettings:
-    """ A residential line's call settings: the same settings its end user can change from the phone with star codes (*72
-    and *73 forwarding, *78 and *79 Do Not Disturb).
+    """ A residential line's call settings. Its end user can change the same settings from the phone with star codes. They
+    are *72 and *73 for forwarding, and *78 and *79 for Do Not Disturb.
 
         Attributes:
             forwarding (ResidentialLineSettingsForwarding | Unset): Forward every call to another number.
             do_not_disturb (bool | Unset): Send every incoming call straight to voicemail.
             anonymous_reject (bool | Unset): Refuse incoming calls that withhold their number.
             call_waiting (bool | Unset): Let a second call through while the line is on a call.
-            calling_permissions (list[str] | Unset): The kinds of number the line may call. Shown for reference; set by us,
-                not changeable here.
+            calling_permissions (list[str] | Unset): The kinds of number the line may call. It is shown for reference. We
+                set it, and you cannot change it here.
      """
 
     forwarding: ResidentialLineSettingsForwarding | Unset = UNSET

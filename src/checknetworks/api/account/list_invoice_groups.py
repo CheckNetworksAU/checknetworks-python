@@ -79,9 +79,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The groups that section our invoice to you, by name. Each group prints
-    as its own section with its PO number and subtotal; lines in no group
-    print under Other.
+    Returns the groups that section our invoice to you, by name. Each group
+    prints as its own section with its PO number and subtotal. Lines in no
+    group print under Other.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,9 +111,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The groups that section our invoice to you, by name. Each group prints
-    as its own section with its PO number and subtotal; lines in no group
-    print under Other.
+    Returns the groups that section our invoice to you, by name. Each group
+    prints as its own section with its PO number and subtotal. Lines in no
+    group print under Other.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,9 +138,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The groups that section our invoice to you, by name. Each group prints
-    as its own section with its PO number and subtotal; lines in no group
-    print under Other.
+    Returns the groups that section our invoice to you, by name. Each group
+    prints as its own section with its PO number and subtotal. Lines in no
+    group print under Other.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,9 +170,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The groups that section our invoice to you, by name. Each group prints
-    as its own section with its PO number and subtotal; lines in no group
-    print under Other.
+    Returns the groups that section our invoice to you, by name. Each group
+    prints as its own section with its PO number and subtotal. Lines in no
+    group print under Other.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

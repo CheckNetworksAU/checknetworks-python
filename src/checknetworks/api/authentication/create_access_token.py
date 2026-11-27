@@ -145,67 +145,72 @@ def sync_detailed(
 ) -> Response[CreateAccessTokenResponse200 | CreateAccessTokenResponse400 | CreateAccessTokenResponse401Type0 | Error | Error]:
     """ Request an Access Token
 
-     Exchange your API Client credentials for an access token. This is the
+     Exchanges your API Client credentials for an access token. This is the
     first call any integration makes, and the only one that does not carry a
     bearer token.
 
-    Tokens are valid for **one hour**. Request a new one when it expires;
-    there is no refresh token in the client-credentials flow.
+    Tokens are valid for **one hour**. Request a new one when it expires.
+    The client-credentials flow has no refresh token.
 
     ### Scopes
 
     Ask for the scopes the token needs, space-separated. A token requested
     **without** a `scope` carries none, and every endpoint refuses it with
-    `403`. Request only the set each job needs, especially for anything
+    `403`. Request only the scopes each job needs, especially for anything
     running unattended.
 
-    Scopes outside your Client's allowance are dropped silently rather than
-    rejected, so **the `scope` field in the response is the source of truth
-    for what your token can actually do**. Check it first when an endpoint
-    answers `403`; that error names the scope it wanted.
+    We drop scopes outside your Client's allowance silently rather than
+    reject them. **The `scope` field in the response is the source of truth
+    for what your token can do.** Check it first when an endpoint answers
+    `403`. That error names the scope it wanted.
 
     ### IP allowlist
 
     A Client with an IP allowlist gets tokens only from an address on it. A
-    request from anywhere else answers `403` with code `ip_not_allowed`
-    before the secret is checked, so the answer says nothing about whether
-    the secret was right.
+    request from anywhere else answers `403` with code `ip_not_allowed`.
+    We answer before we check the secret, so the answer says nothing about
+    whether the secret was right.
 
     ### Rotation and end dates
 
-    While a rotation's overlap runs (`POST /account/api-keys/self/rotate`,
-    or Roll Secret in the portal), both the old and the new secret are
-    accepted here. A token the old secret mints then ends when the overlap
-    does, even if that is under an hour away.
+    While a rotation's overlap runs, we accept both the old and the new
+    secret here. Start a rotation with `POST /account/api-keys/self/rotate`
+    or Roll Secret in the portal. A token the old secret mints ends when the
+    overlap does, even if that is under an hour away.
 
     A key may have an end date. Past it, the right secret answers `401` with
-    code `key_expired`; a wrong one answers as any wrong secret does. Tokens
-    the key minted before then stop at the end date too.
+    code `key_expired`. A wrong secret answers as any wrong secret does.
+    Tokens the key minted before then stop at the end date too.
 
     ### Rate limit
 
-    **30 requests per minute for each `client_id` from one address**, so
-    systems behind one NAT or cloud address each keep their own, and 120 per
-    minute from one address whatever the `client_id`. A token lasts an hour,
-    so a client that reuses its token never comes near either.
+    The limit is **30 requests per minute for each `client_id` from one
+    address**. Systems behind one NAT or cloud address each keep their own
+    limit. A second limit is 120 per minute from one address, whatever the
+    `client_id`. A token lasts an hour, so a client that reuses its token
+    never comes near either.
 
     ### OAuth apps
 
     A registered OAuth app uses this endpoint for the authorization code
-    grant (`grant_type=authorization_code`, with the `code` from the consent
-    screen, the same `redirect_uri` and the PKCE `code_verifier`) and to
-    refresh (`grant_type=refresh_token`). Both send the app's `client_id`
-    and `client_secret`. The response then carries a `refresh_token` as well.
-    Each refresh replaces the refresh token and the access token: use the
-    new ones. A refresh token lasts 30 days from the refresh that issued it,
-    so an app that refreshes at least every 30 days stays connected, and one
-    left idle longer must be connected again. Sending a replaced refresh
-    token again is treated as a stolen copy: it is refused, the app is
-    disconnected from the account with all its tokens, and the account's
-    Owners are emailed. A refresh after the account revoked the app, or
-    after we disabled it, is refused.
+    grant and to refresh. For the authorization code grant, send
+    `grant_type=authorization_code` with the `code` from the consent screen,
+    the same `redirect_uri` and the PKCE `code_verifier`. To refresh, send
+    `grant_type=refresh_token`. Both send the app's `client_id` and
+    `client_secret`. The response then carries a `refresh_token` as well.
+
+    Each refresh replaces the refresh token and the access token, so use the
+    new ones. A refresh token lasts 30 days from the refresh that issued it.
+    An app that refreshes at least every 30 days stays connected. One left
+    idle longer must be connected again.
+
+    Sending a replaced refresh token again is treated as a stolen copy. We
+    refuse it, disconnect the app from the account with all its tokens, and
+    email the account's Owners. We also refuse a refresh after the account
+    revoked the app, or after we disabled it.
+
     An app's client cannot use `client_credentials`. See
-    [OAuth Apps](https://help.checknetworks.tools/api/oauth-apps/).
+    [OAuth apps](https://api.checknetworks.tools/docs/guides/oauth-apps/).
 
     Args:
         body (CreateAccessTokenJsonBody):
@@ -239,67 +244,72 @@ def sync(
 ) -> CreateAccessTokenResponse200 | CreateAccessTokenResponse400 | CreateAccessTokenResponse401Type0 | Error | Error | None:
     """ Request an Access Token
 
-     Exchange your API Client credentials for an access token. This is the
+     Exchanges your API Client credentials for an access token. This is the
     first call any integration makes, and the only one that does not carry a
     bearer token.
 
-    Tokens are valid for **one hour**. Request a new one when it expires;
-    there is no refresh token in the client-credentials flow.
+    Tokens are valid for **one hour**. Request a new one when it expires.
+    The client-credentials flow has no refresh token.
 
     ### Scopes
 
     Ask for the scopes the token needs, space-separated. A token requested
     **without** a `scope` carries none, and every endpoint refuses it with
-    `403`. Request only the set each job needs, especially for anything
+    `403`. Request only the scopes each job needs, especially for anything
     running unattended.
 
-    Scopes outside your Client's allowance are dropped silently rather than
-    rejected, so **the `scope` field in the response is the source of truth
-    for what your token can actually do**. Check it first when an endpoint
-    answers `403`; that error names the scope it wanted.
+    We drop scopes outside your Client's allowance silently rather than
+    reject them. **The `scope` field in the response is the source of truth
+    for what your token can do.** Check it first when an endpoint answers
+    `403`. That error names the scope it wanted.
 
     ### IP allowlist
 
     A Client with an IP allowlist gets tokens only from an address on it. A
-    request from anywhere else answers `403` with code `ip_not_allowed`
-    before the secret is checked, so the answer says nothing about whether
-    the secret was right.
+    request from anywhere else answers `403` with code `ip_not_allowed`.
+    We answer before we check the secret, so the answer says nothing about
+    whether the secret was right.
 
     ### Rotation and end dates
 
-    While a rotation's overlap runs (`POST /account/api-keys/self/rotate`,
-    or Roll Secret in the portal), both the old and the new secret are
-    accepted here. A token the old secret mints then ends when the overlap
-    does, even if that is under an hour away.
+    While a rotation's overlap runs, we accept both the old and the new
+    secret here. Start a rotation with `POST /account/api-keys/self/rotate`
+    or Roll Secret in the portal. A token the old secret mints ends when the
+    overlap does, even if that is under an hour away.
 
     A key may have an end date. Past it, the right secret answers `401` with
-    code `key_expired`; a wrong one answers as any wrong secret does. Tokens
-    the key minted before then stop at the end date too.
+    code `key_expired`. A wrong secret answers as any wrong secret does.
+    Tokens the key minted before then stop at the end date too.
 
     ### Rate limit
 
-    **30 requests per minute for each `client_id` from one address**, so
-    systems behind one NAT or cloud address each keep their own, and 120 per
-    minute from one address whatever the `client_id`. A token lasts an hour,
-    so a client that reuses its token never comes near either.
+    The limit is **30 requests per minute for each `client_id` from one
+    address**. Systems behind one NAT or cloud address each keep their own
+    limit. A second limit is 120 per minute from one address, whatever the
+    `client_id`. A token lasts an hour, so a client that reuses its token
+    never comes near either.
 
     ### OAuth apps
 
     A registered OAuth app uses this endpoint for the authorization code
-    grant (`grant_type=authorization_code`, with the `code` from the consent
-    screen, the same `redirect_uri` and the PKCE `code_verifier`) and to
-    refresh (`grant_type=refresh_token`). Both send the app's `client_id`
-    and `client_secret`. The response then carries a `refresh_token` as well.
-    Each refresh replaces the refresh token and the access token: use the
-    new ones. A refresh token lasts 30 days from the refresh that issued it,
-    so an app that refreshes at least every 30 days stays connected, and one
-    left idle longer must be connected again. Sending a replaced refresh
-    token again is treated as a stolen copy: it is refused, the app is
-    disconnected from the account with all its tokens, and the account's
-    Owners are emailed. A refresh after the account revoked the app, or
-    after we disabled it, is refused.
+    grant and to refresh. For the authorization code grant, send
+    `grant_type=authorization_code` with the `code` from the consent screen,
+    the same `redirect_uri` and the PKCE `code_verifier`. To refresh, send
+    `grant_type=refresh_token`. Both send the app's `client_id` and
+    `client_secret`. The response then carries a `refresh_token` as well.
+
+    Each refresh replaces the refresh token and the access token, so use the
+    new ones. A refresh token lasts 30 days from the refresh that issued it.
+    An app that refreshes at least every 30 days stays connected. One left
+    idle longer must be connected again.
+
+    Sending a replaced refresh token again is treated as a stolen copy. We
+    refuse it, disconnect the app from the account with all its tokens, and
+    email the account's Owners. We also refuse a refresh after the account
+    revoked the app, or after we disabled it.
+
     An app's client cannot use `client_credentials`. See
-    [OAuth Apps](https://help.checknetworks.tools/api/oauth-apps/).
+    [OAuth apps](https://api.checknetworks.tools/docs/guides/oauth-apps/).
 
     Args:
         body (CreateAccessTokenJsonBody):
@@ -328,67 +338,72 @@ async def asyncio_detailed(
 ) -> Response[CreateAccessTokenResponse200 | CreateAccessTokenResponse400 | CreateAccessTokenResponse401Type0 | Error | Error]:
     """ Request an Access Token
 
-     Exchange your API Client credentials for an access token. This is the
+     Exchanges your API Client credentials for an access token. This is the
     first call any integration makes, and the only one that does not carry a
     bearer token.
 
-    Tokens are valid for **one hour**. Request a new one when it expires;
-    there is no refresh token in the client-credentials flow.
+    Tokens are valid for **one hour**. Request a new one when it expires.
+    The client-credentials flow has no refresh token.
 
     ### Scopes
 
     Ask for the scopes the token needs, space-separated. A token requested
     **without** a `scope` carries none, and every endpoint refuses it with
-    `403`. Request only the set each job needs, especially for anything
+    `403`. Request only the scopes each job needs, especially for anything
     running unattended.
 
-    Scopes outside your Client's allowance are dropped silently rather than
-    rejected, so **the `scope` field in the response is the source of truth
-    for what your token can actually do**. Check it first when an endpoint
-    answers `403`; that error names the scope it wanted.
+    We drop scopes outside your Client's allowance silently rather than
+    reject them. **The `scope` field in the response is the source of truth
+    for what your token can do.** Check it first when an endpoint answers
+    `403`. That error names the scope it wanted.
 
     ### IP allowlist
 
     A Client with an IP allowlist gets tokens only from an address on it. A
-    request from anywhere else answers `403` with code `ip_not_allowed`
-    before the secret is checked, so the answer says nothing about whether
-    the secret was right.
+    request from anywhere else answers `403` with code `ip_not_allowed`.
+    We answer before we check the secret, so the answer says nothing about
+    whether the secret was right.
 
     ### Rotation and end dates
 
-    While a rotation's overlap runs (`POST /account/api-keys/self/rotate`,
-    or Roll Secret in the portal), both the old and the new secret are
-    accepted here. A token the old secret mints then ends when the overlap
-    does, even if that is under an hour away.
+    While a rotation's overlap runs, we accept both the old and the new
+    secret here. Start a rotation with `POST /account/api-keys/self/rotate`
+    or Roll Secret in the portal. A token the old secret mints ends when the
+    overlap does, even if that is under an hour away.
 
     A key may have an end date. Past it, the right secret answers `401` with
-    code `key_expired`; a wrong one answers as any wrong secret does. Tokens
-    the key minted before then stop at the end date too.
+    code `key_expired`. A wrong secret answers as any wrong secret does.
+    Tokens the key minted before then stop at the end date too.
 
     ### Rate limit
 
-    **30 requests per minute for each `client_id` from one address**, so
-    systems behind one NAT or cloud address each keep their own, and 120 per
-    minute from one address whatever the `client_id`. A token lasts an hour,
-    so a client that reuses its token never comes near either.
+    The limit is **30 requests per minute for each `client_id` from one
+    address**. Systems behind one NAT or cloud address each keep their own
+    limit. A second limit is 120 per minute from one address, whatever the
+    `client_id`. A token lasts an hour, so a client that reuses its token
+    never comes near either.
 
     ### OAuth apps
 
     A registered OAuth app uses this endpoint for the authorization code
-    grant (`grant_type=authorization_code`, with the `code` from the consent
-    screen, the same `redirect_uri` and the PKCE `code_verifier`) and to
-    refresh (`grant_type=refresh_token`). Both send the app's `client_id`
-    and `client_secret`. The response then carries a `refresh_token` as well.
-    Each refresh replaces the refresh token and the access token: use the
-    new ones. A refresh token lasts 30 days from the refresh that issued it,
-    so an app that refreshes at least every 30 days stays connected, and one
-    left idle longer must be connected again. Sending a replaced refresh
-    token again is treated as a stolen copy: it is refused, the app is
-    disconnected from the account with all its tokens, and the account's
-    Owners are emailed. A refresh after the account revoked the app, or
-    after we disabled it, is refused.
+    grant and to refresh. For the authorization code grant, send
+    `grant_type=authorization_code` with the `code` from the consent screen,
+    the same `redirect_uri` and the PKCE `code_verifier`. To refresh, send
+    `grant_type=refresh_token`. Both send the app's `client_id` and
+    `client_secret`. The response then carries a `refresh_token` as well.
+
+    Each refresh replaces the refresh token and the access token, so use the
+    new ones. A refresh token lasts 30 days from the refresh that issued it.
+    An app that refreshes at least every 30 days stays connected. One left
+    idle longer must be connected again.
+
+    Sending a replaced refresh token again is treated as a stolen copy. We
+    refuse it, disconnect the app from the account with all its tokens, and
+    email the account's Owners. We also refuse a refresh after the account
+    revoked the app, or after we disabled it.
+
     An app's client cannot use `client_credentials`. See
-    [OAuth Apps](https://help.checknetworks.tools/api/oauth-apps/).
+    [OAuth apps](https://api.checknetworks.tools/docs/guides/oauth-apps/).
 
     Args:
         body (CreateAccessTokenJsonBody):
@@ -422,67 +437,72 @@ async def asyncio(
 ) -> CreateAccessTokenResponse200 | CreateAccessTokenResponse400 | CreateAccessTokenResponse401Type0 | Error | Error | None:
     """ Request an Access Token
 
-     Exchange your API Client credentials for an access token. This is the
+     Exchanges your API Client credentials for an access token. This is the
     first call any integration makes, and the only one that does not carry a
     bearer token.
 
-    Tokens are valid for **one hour**. Request a new one when it expires;
-    there is no refresh token in the client-credentials flow.
+    Tokens are valid for **one hour**. Request a new one when it expires.
+    The client-credentials flow has no refresh token.
 
     ### Scopes
 
     Ask for the scopes the token needs, space-separated. A token requested
     **without** a `scope` carries none, and every endpoint refuses it with
-    `403`. Request only the set each job needs, especially for anything
+    `403`. Request only the scopes each job needs, especially for anything
     running unattended.
 
-    Scopes outside your Client's allowance are dropped silently rather than
-    rejected, so **the `scope` field in the response is the source of truth
-    for what your token can actually do**. Check it first when an endpoint
-    answers `403`; that error names the scope it wanted.
+    We drop scopes outside your Client's allowance silently rather than
+    reject them. **The `scope` field in the response is the source of truth
+    for what your token can do.** Check it first when an endpoint answers
+    `403`. That error names the scope it wanted.
 
     ### IP allowlist
 
     A Client with an IP allowlist gets tokens only from an address on it. A
-    request from anywhere else answers `403` with code `ip_not_allowed`
-    before the secret is checked, so the answer says nothing about whether
-    the secret was right.
+    request from anywhere else answers `403` with code `ip_not_allowed`.
+    We answer before we check the secret, so the answer says nothing about
+    whether the secret was right.
 
     ### Rotation and end dates
 
-    While a rotation's overlap runs (`POST /account/api-keys/self/rotate`,
-    or Roll Secret in the portal), both the old and the new secret are
-    accepted here. A token the old secret mints then ends when the overlap
-    does, even if that is under an hour away.
+    While a rotation's overlap runs, we accept both the old and the new
+    secret here. Start a rotation with `POST /account/api-keys/self/rotate`
+    or Roll Secret in the portal. A token the old secret mints ends when the
+    overlap does, even if that is under an hour away.
 
     A key may have an end date. Past it, the right secret answers `401` with
-    code `key_expired`; a wrong one answers as any wrong secret does. Tokens
-    the key minted before then stop at the end date too.
+    code `key_expired`. A wrong secret answers as any wrong secret does.
+    Tokens the key minted before then stop at the end date too.
 
     ### Rate limit
 
-    **30 requests per minute for each `client_id` from one address**, so
-    systems behind one NAT or cloud address each keep their own, and 120 per
-    minute from one address whatever the `client_id`. A token lasts an hour,
-    so a client that reuses its token never comes near either.
+    The limit is **30 requests per minute for each `client_id` from one
+    address**. Systems behind one NAT or cloud address each keep their own
+    limit. A second limit is 120 per minute from one address, whatever the
+    `client_id`. A token lasts an hour, so a client that reuses its token
+    never comes near either.
 
     ### OAuth apps
 
     A registered OAuth app uses this endpoint for the authorization code
-    grant (`grant_type=authorization_code`, with the `code` from the consent
-    screen, the same `redirect_uri` and the PKCE `code_verifier`) and to
-    refresh (`grant_type=refresh_token`). Both send the app's `client_id`
-    and `client_secret`. The response then carries a `refresh_token` as well.
-    Each refresh replaces the refresh token and the access token: use the
-    new ones. A refresh token lasts 30 days from the refresh that issued it,
-    so an app that refreshes at least every 30 days stays connected, and one
-    left idle longer must be connected again. Sending a replaced refresh
-    token again is treated as a stolen copy: it is refused, the app is
-    disconnected from the account with all its tokens, and the account's
-    Owners are emailed. A refresh after the account revoked the app, or
-    after we disabled it, is refused.
+    grant and to refresh. For the authorization code grant, send
+    `grant_type=authorization_code` with the `code` from the consent screen,
+    the same `redirect_uri` and the PKCE `code_verifier`. To refresh, send
+    `grant_type=refresh_token`. Both send the app's `client_id` and
+    `client_secret`. The response then carries a `refresh_token` as well.
+
+    Each refresh replaces the refresh token and the access token, so use the
+    new ones. A refresh token lasts 30 days from the refresh that issued it.
+    An app that refreshes at least every 30 days stays connected. One left
+    idle longer must be connected again.
+
+    Sending a replaced refresh token again is treated as a stolen copy. We
+    refuse it, disconnect the app from the account with all its tokens, and
+    email the account's Owners. We also refuse a refresh after the account
+    revoked the app, or after we disabled it.
+
     An app's client cannot use `client_credentials`. See
-    [OAuth Apps](https://help.checknetworks.tools/api/oauth-apps/).
+    [OAuth apps](https://api.checknetworks.tools/docs/guides/oauth-apps/).
 
     Args:
         body (CreateAccessTokenJsonBody):

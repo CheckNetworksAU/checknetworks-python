@@ -123,12 +123,12 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of your own call plans for your end users, by
-    name, each with its versions and their state. The destinations of a
+    name. Each comes with its versions and their state. The destinations of a
     version are at
     [List Plan Destinations](#tag/End-User-Call-Plans/operation/list_retail_plan_destinations).
 
-    Only for an account that bills its end users: the route answers `404`
-    otherwise.
+    This is only for an account that bills its end users. Otherwise it
+    answers `404`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -167,12 +167,12 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of your own call plans for your end users, by
-    name, each with its versions and their state. The destinations of a
+    name. Each comes with its versions and their state. The destinations of a
     version are at
     [List Plan Destinations](#tag/End-User-Call-Plans/operation/list_retail_plan_destinations).
 
-    Only for an account that bills its end users: the route answers `404`
-    otherwise.
+    This is only for an account that bills its end users. Otherwise it
+    answers `404`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -206,12 +206,12 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of your own call plans for your end users, by
-    name, each with its versions and their state. The destinations of a
+    name. Each comes with its versions and their state. The destinations of a
     version are at
     [List Plan Destinations](#tag/End-User-Call-Plans/operation/list_retail_plan_destinations).
 
-    Only for an account that bills its end users: the route answers `404`
-    otherwise.
+    This is only for an account that bills its end users. Otherwise it
+    answers `404`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -250,12 +250,12 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of your own call plans for your end users, by
-    name, each with its versions and their state. The destinations of a
+    name. Each comes with its versions and their state. The destinations of a
     version are at
     [List Plan Destinations](#tag/End-User-Call-Plans/operation/list_retail_plan_destinations).
 
-    Only for an account that bills its end users: the route answers `404`
-    otherwise.
+    This is only for an account that bills its end users. Otherwise it
+    answers `404`.
 
     Args:
         page (int | Unset):  Default: 1.

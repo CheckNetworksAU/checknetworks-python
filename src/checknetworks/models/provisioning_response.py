@@ -29,7 +29,7 @@ T = TypeVar("T", bound="ProvisioningResponse")
 class ProvisioningResponse:
     """ 
         Attributes:
-            id (str): Check Networks Service ID
+            id (str): Our Service ID
             href (str): URL to retrieve the provisioned service details
             status (str): The status of the Provisioning request
             related_order (RelatedItem):

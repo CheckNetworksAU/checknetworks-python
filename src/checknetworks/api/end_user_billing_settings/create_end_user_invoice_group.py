@@ -110,14 +110,15 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Add a group to this end user's invoices. A name already used by this
-    end user (ignoring case) answers `422`. It applies from the next invoice.
+    Adds a group to this end user's invoices. A name this end user already
+    uses answers `422`, ignoring case. The group applies from the next
+    invoice.
 
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,14 +154,15 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Add a group to this end user's invoices. A name already used by this
-    end user (ignoring case) answers `422`. It applies from the next invoice.
+    Adds a group to this end user's invoices. A name this end user already
+    uses answers `422`, ignoring case. The group applies from the next
+    invoice.
 
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,14 +193,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Add a group to this end user's invoices. A name already used by this
-    end user (ignoring case) answers `422`. It applies from the next invoice.
+    Adds a group to this end user's invoices. A name this end user already
+    uses answers `422`, ignoring case. The group applies from the next
+    invoice.
 
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,14 +237,15 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Add a group to this end user's invoices. A name already used by this
-    end user (ignoring case) answers `422`. It applies from the next invoice.
+    Adds a group to this end user's invoices. A name this end user already
+    uses answers `422`, ignoring case. The group applies from the next
+    invoice.
 
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

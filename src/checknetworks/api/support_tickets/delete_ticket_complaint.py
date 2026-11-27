@@ -130,9 +130,9 @@ def sync_detailed(
 ) -> Response[DeleteTicketComplaintResponse200 | Error]:
     """ Unmark a Complaint
 
-     The ticket was not a complaint after all: removes the complaint and its
-    deadlines and any TIO case logged on it. The ticket itself stays. A
-    ticket that is not a complaint is `409`.
+     Use this when the ticket was not a complaint after all. It removes the
+    complaint, its deadlines and any TIO case logged on it. The ticket itself
+    stays. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -168,9 +168,9 @@ def sync(
 ) -> DeleteTicketComplaintResponse200 | Error | None:
     """ Unmark a Complaint
 
-     The ticket was not a complaint after all: removes the complaint and its
-    deadlines and any TIO case logged on it. The ticket itself stays. A
-    ticket that is not a complaint is `409`.
+     Use this when the ticket was not a complaint after all. It removes the
+    complaint, its deadlines and any TIO case logged on it. The ticket itself
+    stays. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -201,9 +201,9 @@ async def asyncio_detailed(
 ) -> Response[DeleteTicketComplaintResponse200 | Error]:
     """ Unmark a Complaint
 
-     The ticket was not a complaint after all: removes the complaint and its
-    deadlines and any TIO case logged on it. The ticket itself stays. A
-    ticket that is not a complaint is `409`.
+     Use this when the ticket was not a complaint after all. It removes the
+    complaint, its deadlines and any TIO case logged on it. The ticket itself
+    stays. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -239,9 +239,9 @@ async def asyncio(
 ) -> DeleteTicketComplaintResponse200 | Error | None:
     """ Unmark a Complaint
 
-     The ticket was not a complaint after all: removes the complaint and its
-    deadlines and any TIO case logged on it. The ticket itself stays. A
-    ticket that is not a complaint is `409`.
+     Use this when the ticket was not a complaint after all. It removes the
+    complaint, its deadlines and any TIO case logged on it. The ticket itself
+    stays. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):

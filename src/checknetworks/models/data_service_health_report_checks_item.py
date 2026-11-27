@@ -32,7 +32,7 @@ class DataServiceHealthReportChecksItem:
             category (str): The group the measurement is in, as the carrier names it. Example: Connectivity.
             name (str): The measurement, as the carrier names it. Example: Session Status.
             result (DataServiceHealthReportChecksItemResultType1 | DataServiceHealthReportChecksItemResultType2Type1 |
-                DataServiceHealthReportChecksItemResultType3Type1 | None): The measurement's result; null when the carrier gave
+                DataServiceHealthReportChecksItemResultType3Type1 | None): The measurement's result. Null when the carrier gave
                 none.
             value (None | str): The measured value, as text.
             unit (None | str): The value's unit, when it has one.

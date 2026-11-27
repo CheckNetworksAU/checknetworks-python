@@ -122,13 +122,14 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Replaces the assistance you offer. At least six options (s18(1) of the
-    Standard); fewer is a 422. Stored in the catalogue's order.
+    Replaces the assistance you offer. Send at least six options, as s18(1)
+    of the Standard requires. Fewer is a 422. We store them in the
+    catalogue's order.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as setting them in the portal, and you are responsible
-    for meeting them.
+    Standard 2024 as setting them in the portal. You are responsible for
+    meeting them.
 
     Args:
         idempotency_key (str | Unset):
@@ -166,13 +167,14 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Replaces the assistance you offer. At least six options (s18(1) of the
-    Standard); fewer is a 422. Stored in the catalogue's order.
+    Replaces the assistance you offer. Send at least six options, as s18(1)
+    of the Standard requires. Fewer is a 422. We store them in the
+    catalogue's order.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as setting them in the portal, and you are responsible
-    for meeting them.
+    Standard 2024 as setting them in the portal. You are responsible for
+    meeting them.
 
     Args:
         idempotency_key (str | Unset):
@@ -205,13 +207,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Replaces the assistance you offer. At least six options (s18(1) of the
-    Standard); fewer is a 422. Stored in the catalogue's order.
+    Replaces the assistance you offer. Send at least six options, as s18(1)
+    of the Standard requires. Fewer is a 422. We store them in the
+    catalogue's order.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as setting them in the portal, and you are responsible
-    for meeting them.
+    Standard 2024 as setting them in the portal. You are responsible for
+    meeting them.
 
     Args:
         idempotency_key (str | Unset):
@@ -249,13 +252,14 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Replaces the assistance you offer. At least six options (s18(1) of the
-    Standard); fewer is a 422. Stored in the catalogue's order.
+    Replaces the assistance you offer. Send at least six options, as s18(1)
+    of the Standard requires. Fewer is a 422. We store them in the
+    catalogue's order.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as setting them in the portal, and you are responsible
-    for meeting them.
+    Standard 2024 as setting them in the portal. You are responsible for
+    meeting them.
 
     Args:
         idempotency_key (str | Unset):

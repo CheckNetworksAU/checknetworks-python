@@ -27,7 +27,7 @@ T = TypeVar("T", bound="SipTrunkPendingPlanChangeType0")
 @_attrs_define
 class SipTrunkPendingPlanChangeType0:
     """ A plan or channel change booked for the next billing cycle, or null. A downgrade made with `PATCH
-    /trunks/{username}` is booked this way; `DELETE /trunks/{username}/plan-change` cancels it.
+    /trunks/{username}` is booked this way. `DELETE /trunks/{username}/plan-change` cancels it.
 
         Attributes:
             direction (SipTrunkPendingPlanChangeType0Direction): Which way the change moves the trunk from its current plan

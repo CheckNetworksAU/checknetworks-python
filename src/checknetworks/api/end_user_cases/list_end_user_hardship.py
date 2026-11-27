@@ -102,11 +102,11 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    One end user's hardship cases, newest first.
+    Lists one end user's hardship cases, newest first.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
-    Hardship) Industry Standard 2024 as one in the portal, and you are
+    Hardship) Industry Standard 2024 as one in the portal. You are
     responsible for meeting them.
 
     Args:
@@ -142,11 +142,11 @@ def sync(
 
      >**Required Scope(s):** retail-cases:read
 
-    One end user's hardship cases, newest first.
+    Lists one end user's hardship cases, newest first.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
-    Hardship) Industry Standard 2024 as one in the portal, and you are
+    Hardship) Industry Standard 2024 as one in the portal. You are
     responsible for meeting them.
 
     Args:
@@ -177,11 +177,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    One end user's hardship cases, newest first.
+    Lists one end user's hardship cases, newest first.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
-    Hardship) Industry Standard 2024 as one in the portal, and you are
+    Hardship) Industry Standard 2024 as one in the portal. You are
     responsible for meeting them.
 
     Args:
@@ -217,11 +217,11 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:read
 
-    One end user's hardship cases, newest first.
+    Lists one end user's hardship cases, newest first.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
-    Hardship) Industry Standard 2024 as one in the portal, and you are
+    Hardship) Industry Standard 2024 as one in the portal. You are
     responsible for meeting them.
 
     Args:

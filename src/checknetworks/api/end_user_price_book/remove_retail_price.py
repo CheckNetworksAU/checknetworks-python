@@ -122,12 +122,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Take a product out of your price book. Its end users then bill at your
-    markup for its type, else your default markup. While you bill your end
-    users, removing it is `422` on `itemId` when nothing else would price a
-    live service of an end user you bill: the error counts them and names up
-    to five. Price them another way first, or mark the service or the end
-    user not billed.
+    Takes a product out of your price book. Its end users then bill at your
+    markup for its type, or else your default markup.
+
+    While you bill your end users, removing it is `422` on `itemId` when
+    nothing else would price a live service of an end user you bill. The error
+    counts those services and names up to five. Price them another way first,
+    or mark the service or the end user not billed.
 
     Args:
         item_id (UUID):
@@ -165,12 +166,13 @@ def sync(
 
      >**Required Scope(s):** retail:delete
 
-    Take a product out of your price book. Its end users then bill at your
-    markup for its type, else your default markup. While you bill your end
-    users, removing it is `422` on `itemId` when nothing else would price a
-    live service of an end user you bill: the error counts them and names up
-    to five. Price them another way first, or mark the service or the end
-    user not billed.
+    Takes a product out of your price book. Its end users then bill at your
+    markup for its type, or else your default markup.
+
+    While you bill your end users, removing it is `422` on `itemId` when
+    nothing else would price a live service of an end user you bill. The error
+    counts those services and names up to five. Price them another way first,
+    or mark the service or the end user not billed.
 
     Args:
         item_id (UUID):
@@ -203,12 +205,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Take a product out of your price book. Its end users then bill at your
-    markup for its type, else your default markup. While you bill your end
-    users, removing it is `422` on `itemId` when nothing else would price a
-    live service of an end user you bill: the error counts them and names up
-    to five. Price them another way first, or mark the service or the end
-    user not billed.
+    Takes a product out of your price book. Its end users then bill at your
+    markup for its type, or else your default markup.
+
+    While you bill your end users, removing it is `422` on `itemId` when
+    nothing else would price a live service of an end user you bill. The error
+    counts those services and names up to five. Price them another way first,
+    or mark the service or the end user not billed.
 
     Args:
         item_id (UUID):
@@ -246,12 +249,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail:delete
 
-    Take a product out of your price book. Its end users then bill at your
-    markup for its type, else your default markup. While you bill your end
-    users, removing it is `422` on `itemId` when nothing else would price a
-    live service of an end user you bill: the error counts them and names up
-    to five. Price them another way first, or mark the service or the end
-    user not billed.
+    Takes a product out of your price book. Its end users then bill at your
+    markup for its type, or else your default markup.
+
+    While you bill your end users, removing it is `422` on `itemId` when
+    nothing else would price a live service of an end user you bill. The error
+    counts those services and names up to five. Price them another way first,
+    or mark the service or the end user not billed.
 
     Args:
         item_id (UUID):

@@ -29,15 +29,15 @@ class DataServiceUsage:
         Attributes:
             id (str): The service's product reference. Example: PRI000123456789.
             period (str): The month, `YYYY-MM`. Example: 2026-10.
-            from_ (datetime.datetime): The start of the billing month, on your bill's time zone (or the one you sent in `CN-
-                Time-Zone`), with its offset. Example: 2026-10-01T00:00:00+10:00.
-            to (datetime.datetime): The end of the billing month, or now for the current month, on the same zone as `from`.
+            from_ (datetime.datetime): The start of the billing month, in your bill's time zone or the one you sent in `CN-
+                Time-Zone`. It carries the zone's offset. Example: 2026-10-01T00:00:00+10:00.
+            to (datetime.datetime): The end of the billing month, or now for the current month, in the same zone as `from`.
                 Example: 2026-10-31T23:59:59+10:00.
             complete (bool): False for the current month, which is still counting.
             download_bytes (int): Bytes sent to the service.
             upload_bytes (int): Bytes sent from the service.
             total_bytes (int):
-            allowance_bytes (int | None): The plan's included data, if it has a figure; null for unlimited.
+            allowance_bytes (int | None): The plan's included data, if it has a figure. Null for unlimited.
             days (list[DataServiceUsageDaysItem]): One entry per day with usage, oldest first.
      """
 

@@ -25,7 +25,7 @@ T = TypeVar("T", bound="ServiceTypes")
 
 @_attrs_define
 class ServiceTypes:
-    """ Kinetix's Qualify Service Types document.
+    """ The Qualify Service Types document.
 
         Attributes:
             query_date_time (datetime.datetime | Unset): When this query was run

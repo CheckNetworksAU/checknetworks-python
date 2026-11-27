@@ -31,8 +31,8 @@ class OpticommRealizedEntry:
         Attributes:
             id (str | Unset): Identifier of the entry (sequence number where the carrier assigns one).
             action (OpticommRealizedEntryAction | Unset):
-            product (OpticommOrderProduct | Unset): A product / resource / service record inside an Opticomm order — the
-                carrier's own record shape, minus Check Networks' upstream account and interconnect identifiers.
+            product (OpticommOrderProduct | Unset): A product, resource or service record inside an Opticomm order. It has
+                the carrier's own record shape, without our account and interconnect identifiers at Opticomm.
             bandwidth_profile (str | Unset): The requested Bandwidth Product SKU (service entries). Example: Opt-
                 WSL3-500-50.
             osa_id (str | Unset):

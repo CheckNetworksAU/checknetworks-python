@@ -134,9 +134,10 @@ def sync_detailed(
 
     Records money the end user paid you outside the portal against an
     issued invoice, as **Record Payment** does in the portal. It comes off
-    what they owe; more than the invoice's balance stays on their account
-    as credit. Send an `Idempotency-Key`: it names the payment, so a retry
-    with the same key records it once and answers 200 with `duplicate: true`.
+    what they owe. Anything over the invoice's balance stays on their
+    account as credit. Send an `Idempotency-Key`. It names the payment, so a
+    retry with the same key records it once and answers 200 with
+    `duplicate: true`.
 
     Args:
         invoice_id (str):
@@ -179,9 +180,10 @@ def sync(
 
     Records money the end user paid you outside the portal against an
     issued invoice, as **Record Payment** does in the portal. It comes off
-    what they owe; more than the invoice's balance stays on their account
-    as credit. Send an `Idempotency-Key`: it names the payment, so a retry
-    with the same key records it once and answers 200 with `duplicate: true`.
+    what they owe. Anything over the invoice's balance stays on their
+    account as credit. Send an `Idempotency-Key`. It names the payment, so a
+    retry with the same key records it once and answers 200 with
+    `duplicate: true`.
 
     Args:
         invoice_id (str):
@@ -219,9 +221,10 @@ async def asyncio_detailed(
 
     Records money the end user paid you outside the portal against an
     issued invoice, as **Record Payment** does in the portal. It comes off
-    what they owe; more than the invoice's balance stays on their account
-    as credit. Send an `Idempotency-Key`: it names the payment, so a retry
-    with the same key records it once and answers 200 with `duplicate: true`.
+    what they owe. Anything over the invoice's balance stays on their
+    account as credit. Send an `Idempotency-Key`. It names the payment, so a
+    retry with the same key records it once and answers 200 with
+    `duplicate: true`.
 
     Args:
         invoice_id (str):
@@ -264,9 +267,10 @@ async def asyncio(
 
     Records money the end user paid you outside the portal against an
     issued invoice, as **Record Payment** does in the portal. It comes off
-    what they owe; more than the invoice's balance stays on their account
-    as credit. Send an `Idempotency-Key`: it names the payment, so a retry
-    with the same key records it once and answers 200 with `duplicate: true`.
+    what they owe. Anything over the invoice's balance stays on their
+    account as credit. Send an `Idempotency-Key`. It names the payment, so a
+    retry with the same key records it once and answers 200 with
+    `duplicate: true`.
 
     Args:
         invoice_id (str):

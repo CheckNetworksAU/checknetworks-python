@@ -131,8 +131,8 @@ def sync_detailed(
     help page before you use it.
 
     Records that the person confirmed it is safe for them to communicate
-    (s8(1)). Support can be recorded only after this. A closed record is not
-    changed (409).
+    (s8(1)). You can record support only after this. A closed record is not
+    changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -177,8 +177,8 @@ def sync(
     help page before you use it.
 
     Records that the person confirmed it is safe for them to communicate
-    (s8(1)). Support can be recorded only after this. A closed record is not
-    changed (409).
+    (s8(1)). You can record support only after this. A closed record is not
+    changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -218,8 +218,8 @@ async def asyncio_detailed(
     help page before you use it.
 
     Records that the person confirmed it is safe for them to communicate
-    (s8(1)). Support can be recorded only after this. A closed record is not
-    changed (409).
+    (s8(1)). You can record support only after this. A closed record is not
+    changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -264,8 +264,8 @@ async def asyncio(
     help page before you use it.
 
     Records that the person confirmed it is safe for them to communicate
-    (s8(1)). Support can be recorded only after this. A closed record is not
-    changed (409).
+    (s8(1)). You can record support only after this. A closed record is not
+    changed, and the call answers 409.
 
     Args:
         end_user (str):

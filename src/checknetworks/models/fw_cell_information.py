@@ -29,25 +29,21 @@ T = TypeVar("T", bound="FWCellInformation")
 class FWCellInformation:
     """ 
         Attributes:
-            id (str | Unset): Unique Cell ID assigned by NBN. For Service Class 5 locations this will be the predicted Cell
-                ID.
-            site_name (str | Unset): Site name for the base station. For Service Class 5 locations this will be the
-                predicted site name.
-            category (str | Unset): The type of cell.
-                Valid values:
-                - "Predicted" (service class 5).
-                - "Serving" (service class 6).
-            wireless_serving_area (str | Unset): This is the Fixed Wireless Network nodes in a specific area connected via a
-                backhaul network to a fibre access node. This field is only applicable for service class 6.
-            average_busy_hour_throughput_category (str | Unset): Identifies the Average 30 Day Downlink Throughput category
-                of the cells during busy hour. When the value is 'less than 3Mbps' or '3 Mbps to less than 6 Mbps', then either
-                a Forecast Date or Comment will be provided. When the value is 'Above 6 Mbps', then no Forecast Date or Comment
-                will be provided.
-            priority_link (str | Unset): Indicated whether the cell is connected via a priority upgrade link. Valid values:
-                Yes, No, Upgrade. When the value is No, forecastDate and comment is not required. However, when the link is an
-                upgrade, the upgrade has been completed but the link is still reporting an Average 28 Day Busy Hour Link Packet
-                Loss of 0.25% or greater (typically due to the 28 day average not yet reflecting the post-upgrade link
-                performance).
+            id (str | Unset): The unique Cell ID nbn assigns. For Service Class 5 locations it is the predicted Cell ID.
+            site_name (str | Unset): The site name for the base station. For Service Class 5 locations it is the predicted
+                site name.
+            category (str | Unset): The type of cell. It is one of two values.
+                - "Predicted" is for service class 5.
+                - "Serving" is for service class 6.
+            wireless_serving_area (str | Unset): The Fixed Wireless Network nodes in a specific area, connected through a
+                backhaul network to a fibre access node. It applies to service class 6 only.
+            average_busy_hour_throughput_category (str | Unset): The Average 30 Day Downlink Throughput category of the
+                cells during busy hour. When the value is 'less than 3Mbps' or '3 Mbps to less than 6 Mbps', we give either a
+                Forecast Date or a Comment. When the value is 'Above 6 Mbps', we give neither.
+            priority_link (str | Unset): Whether the cell is connected through a priority upgrade link. The values are Yes,
+                No and Upgrade. When the value is No, `forecastDate` and `comment` are not required. Upgrade means the upgrade
+                is complete but the link still reports an Average 28 Day Busy Hour Link Packet Loss of 0.25% or greater. That is
+                typically because the 28 day average does not yet reflect the post-upgrade link performance.
             cell_upgrade_info (FWCellUpgradeInfo | Unset):
             backhaul_upgrade_info (FWBackhaulUpgradeInfo | Unset):
             service (FWService | Unset):

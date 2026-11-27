@@ -103,10 +103,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One number order, the `Location` an order answers with. Poll it from
-    `pending` until it is `completed`, with each number and its route, or
-    `failed`, with `error`. An order in a bundle is `draft` until the bundle
-    is released.
+    Returns one number order. It is the `Location` an order answers with. Poll
+    it until it leaves `pending`. A `completed` order has each number and its
+    route. A `failed` order has `error`. An order in a bundle is `draft`
+    until the bundle is released.
 
     Args:
         id (UUID):
@@ -141,10 +141,10 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    One number order, the `Location` an order answers with. Poll it from
-    `pending` until it is `completed`, with each number and its route, or
-    `failed`, with `error`. An order in a bundle is `draft` until the bundle
-    is released.
+    Returns one number order. It is the `Location` an order answers with. Poll
+    it until it leaves `pending`. A `completed` order has each number and its
+    route. A `failed` order has `error`. An order in a bundle is `draft`
+    until the bundle is released.
 
     Args:
         id (UUID):
@@ -174,10 +174,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One number order, the `Location` an order answers with. Poll it from
-    `pending` until it is `completed`, with each number and its route, or
-    `failed`, with `error`. An order in a bundle is `draft` until the bundle
-    is released.
+    Returns one number order. It is the `Location` an order answers with. Poll
+    it until it leaves `pending`. A `completed` order has each number and its
+    route. A `failed` order has `error`. An order in a bundle is `draft`
+    until the bundle is released.
 
     Args:
         id (UUID):
@@ -212,10 +212,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    One number order, the `Location` an order answers with. Poll it from
-    `pending` until it is `completed`, with each number and its route, or
-    `failed`, with `error`. An order in a bundle is `draft` until the bundle
-    is released.
+    Returns one number order. It is the `Location` an order answers with. Poll
+    it until it leaves `pending`. A `completed` order has each number and its
+    route. A `failed` order has `error`. An order in a bundle is `draft`
+    until the bundle is released.
 
     Args:
         id (UUID):

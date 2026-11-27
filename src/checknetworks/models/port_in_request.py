@@ -50,14 +50,14 @@ class PortInRequest:
             consents (PortInRequestConsents):
             end_user_abn (None | str | Unset):
             contact_number (None | str | Unset):
-            preferred_cutover_on (datetime.date | None | Unset): A cutover date you would like, after today on your
-                account's time zone (or the one you sent in `CN-Time-Zone`). The carriers set the real one.
+            preferred_cutover_on (datetime.date | None | Unset): The cutover date you would like. It must be after today, in
+                your account's time zone or the one you sent in `CN-Time-Zone`. The carriers set the real date.
             account_type (PortInRequestAccountType | Unset): Mobile only, and required there.
             account_number (str | Unset): Mobile postpaid only, and required there.
             date_of_birth (datetime.date | Unset): Mobile prepaid only, and required there.
             authority_holder (PortInRequestAuthorityHolder | Unset): Send the port to the number's holder to give the
-                Porting Authority, instead of giving it in `consents`. Any port but `Mob`. The port is saved in
-                `awaiting_authority` and the holder emailed a link on your end-user portal.
+                Porting Authority, instead of giving it in `consents`. It works for any port but `Mob`. We save the port in
+                `awaiting_authority` and email the holder a link on your end-user portal.
      """
 
     port_type: PortInRequestPortType

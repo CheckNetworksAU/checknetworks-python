@@ -21,8 +21,8 @@ T = TypeVar("T", bound="OpticommServiceHealthAck")
 
 @_attrs_define
 class OpticommServiceHealthAck:
-    """ The carrier-style acknowledgement for a requested health report. The RAG report arrives asynchronously — read it at
-    /opticomm/service_health/{hrId} (or the service's reads).
+    """ The carrier-style acknowledgement for a requested health report. The RAG report arrives later. Read it at
+    `/opticomm/service_health/{hrId}` or in the service's reads.
 
         Attributes:
             id (str | Unset): The health report reference (OHR #). Example: OHR000000105096.

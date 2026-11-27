@@ -24,9 +24,9 @@ T = TypeVar("T", bound="ImpactedServices")
 class ImpactedServices:
     """ 
         Attributes:
-            reference (str | Unset): The reference string of the impacted service
-            type_ (str | Unset): The type of service e.g., AVC, POI, LOC
-            name (None | str | Unset): The full name of the impacted service; null when the carrier has none
+            reference (str | Unset): The reference of the impacted service.
+            type_ (str | Unset): The type of service, such as AVC, POI or LOC.
+            name (None | str | Unset): The full name of the impacted service. Null when the carrier has none.
      """
 
     reference: str | Unset = UNSET

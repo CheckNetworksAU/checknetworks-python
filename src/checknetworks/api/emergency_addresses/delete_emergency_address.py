@@ -122,9 +122,9 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    An address cannot be deleted while any of your numbers are listed at it
-    (`liveNumbers` above zero): the call answers `409`. Move those numbers to
-    another address first.
+    You cannot delete an address while any of your numbers are listed at it.
+    That is when `liveNumbers` is above zero, and the call answers `409`. Move
+    those numbers to another address first.
 
     Args:
         id (UUID):
@@ -162,9 +162,9 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    An address cannot be deleted while any of your numbers are listed at it
-    (`liveNumbers` above zero): the call answers `409`. Move those numbers to
-    another address first.
+    You cannot delete an address while any of your numbers are listed at it.
+    That is when `liveNumbers` is above zero, and the call answers `409`. Move
+    those numbers to another address first.
 
     Args:
         id (UUID):
@@ -197,9 +197,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    An address cannot be deleted while any of your numbers are listed at it
-    (`liveNumbers` above zero): the call answers `409`. Move those numbers to
-    another address first.
+    You cannot delete an address while any of your numbers are listed at it.
+    That is when `liveNumbers` is above zero, and the call answers `409`. Move
+    those numbers to another address first.
 
     Args:
         id (UUID):
@@ -237,9 +237,9 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    An address cannot be deleted while any of your numbers are listed at it
-    (`liveNumbers` above zero): the call answers `409`. Move those numbers to
-    another address first.
+    You cannot delete an address while any of your numbers are listed at it.
+    That is when `liveNumbers` is above zero, and the call answers `409`. Move
+    those numbers to another address first.
 
     Args:
         id (UUID):

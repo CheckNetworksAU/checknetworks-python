@@ -123,8 +123,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returned when the outage affects one of your services or the POIs
-    they ride; impacted-service entries list your own services only.
+    Returns the outage when it affects one of your services, or the POIs they
+    ride. The impacted-service entries list your own services only.
 
     Args:
         outage_ref (str):
@@ -159,8 +159,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Returned when the outage affects one of your services or the POIs
-    they ride; impacted-service entries list your own services only.
+    Returns the outage when it affects one of your services, or the POIs they
+    ride. The impacted-service entries list your own services only.
 
     Args:
         outage_ref (str):
@@ -190,8 +190,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returned when the outage affects one of your services or the POIs
-    they ride; impacted-service entries list your own services only.
+    Returns the outage when it affects one of your services, or the POIs they
+    ride. The impacted-service entries list your own services only.
 
     Args:
         outage_ref (str):
@@ -226,8 +226,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Returned when the outage affects one of your services or the POIs
-    they ride; impacted-service entries list your own services only.
+    Returns the outage when it affects one of your services, or the POIs they
+    ride. The impacted-service entries list your own services only.
 
     Args:
         outage_ref (str):

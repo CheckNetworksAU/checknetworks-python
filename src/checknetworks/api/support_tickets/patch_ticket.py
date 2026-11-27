@@ -136,19 +136,20 @@ def sync_detailed(
 ) -> Response[Error | PatchTicketResponse200]:
     """ Update a Support Ticket
 
-     Self-service status change: mark your ticket `resolved`, or set it
-    back to `open` to re-open a resolved ticket. Tickets are closed by
-    Check Networks; there is no customer delete.
+     Changes your ticket's status yourself. Mark it `resolved`, or set it back
+    to `open` to re-open a resolved ticket. Check Networks closes tickets.
+    There is no customer delete.
 
-    Read `canResolve` and `canReopen` on the ticket first. A resolve the
-    ticket's `resolveBlockedReason` refuses answers 422 with that reason's
-    `code` (`ticket_not_open`).
+    Read `canResolve` and `canReopen` on the ticket first. If the ticket's
+    `resolveBlockedReason` refuses a resolve, the call answers 422 with that
+    reason's `code`, such as `ticket_not_open`.
 
-    Resolving a complaint records its outcome: `complaintOutcome`, default
-    `resolved`. `closed_no_further_action` is recorded by Check Networks only.
+    Resolving a complaint records its outcome in `complaintOutcome`. The
+    default is `resolved`. Only Check Networks records
+    `closed_no_further_action`.
 
-    `comment` is posted as a public reply before the status changes, in
-    the same step.
+    `comment` is posted as a public reply before the status changes, in the
+    same step.
 
     Args:
         ticket_ref (str):
@@ -188,19 +189,20 @@ def sync(
 ) -> Error | PatchTicketResponse200 | None:
     """ Update a Support Ticket
 
-     Self-service status change: mark your ticket `resolved`, or set it
-    back to `open` to re-open a resolved ticket. Tickets are closed by
-    Check Networks; there is no customer delete.
+     Changes your ticket's status yourself. Mark it `resolved`, or set it back
+    to `open` to re-open a resolved ticket. Check Networks closes tickets.
+    There is no customer delete.
 
-    Read `canResolve` and `canReopen` on the ticket first. A resolve the
-    ticket's `resolveBlockedReason` refuses answers 422 with that reason's
-    `code` (`ticket_not_open`).
+    Read `canResolve` and `canReopen` on the ticket first. If the ticket's
+    `resolveBlockedReason` refuses a resolve, the call answers 422 with that
+    reason's `code`, such as `ticket_not_open`.
 
-    Resolving a complaint records its outcome: `complaintOutcome`, default
-    `resolved`. `closed_no_further_action` is recorded by Check Networks only.
+    Resolving a complaint records its outcome in `complaintOutcome`. The
+    default is `resolved`. Only Check Networks records
+    `closed_no_further_action`.
 
-    `comment` is posted as a public reply before the status changes, in
-    the same step.
+    `comment` is posted as a public reply before the status changes, in the
+    same step.
 
     Args:
         ticket_ref (str):
@@ -235,19 +237,20 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchTicketResponse200]:
     """ Update a Support Ticket
 
-     Self-service status change: mark your ticket `resolved`, or set it
-    back to `open` to re-open a resolved ticket. Tickets are closed by
-    Check Networks; there is no customer delete.
+     Changes your ticket's status yourself. Mark it `resolved`, or set it back
+    to `open` to re-open a resolved ticket. Check Networks closes tickets.
+    There is no customer delete.
 
-    Read `canResolve` and `canReopen` on the ticket first. A resolve the
-    ticket's `resolveBlockedReason` refuses answers 422 with that reason's
-    `code` (`ticket_not_open`).
+    Read `canResolve` and `canReopen` on the ticket first. If the ticket's
+    `resolveBlockedReason` refuses a resolve, the call answers 422 with that
+    reason's `code`, such as `ticket_not_open`.
 
-    Resolving a complaint records its outcome: `complaintOutcome`, default
-    `resolved`. `closed_no_further_action` is recorded by Check Networks only.
+    Resolving a complaint records its outcome in `complaintOutcome`. The
+    default is `resolved`. Only Check Networks records
+    `closed_no_further_action`.
 
-    `comment` is posted as a public reply before the status changes, in
-    the same step.
+    `comment` is posted as a public reply before the status changes, in the
+    same step.
 
     Args:
         ticket_ref (str):
@@ -287,19 +290,20 @@ async def asyncio(
 ) -> Error | PatchTicketResponse200 | None:
     """ Update a Support Ticket
 
-     Self-service status change: mark your ticket `resolved`, or set it
-    back to `open` to re-open a resolved ticket. Tickets are closed by
-    Check Networks; there is no customer delete.
+     Changes your ticket's status yourself. Mark it `resolved`, or set it back
+    to `open` to re-open a resolved ticket. Check Networks closes tickets.
+    There is no customer delete.
 
-    Read `canResolve` and `canReopen` on the ticket first. A resolve the
-    ticket's `resolveBlockedReason` refuses answers 422 with that reason's
-    `code` (`ticket_not_open`).
+    Read `canResolve` and `canReopen` on the ticket first. If the ticket's
+    `resolveBlockedReason` refuses a resolve, the call answers 422 with that
+    reason's `code`, such as `ticket_not_open`.
 
-    Resolving a complaint records its outcome: `complaintOutcome`, default
-    `resolved`. `closed_no_further_action` is recorded by Check Networks only.
+    Resolving a complaint records its outcome in `complaintOutcome`. The
+    default is `resolved`. Only Check Networks records
+    `closed_no_further_action`.
 
-    `comment` is posted as a public reply before the status changes, in
-    the same step.
+    `comment` is posted as a public reply before the status changes, in the
+    same step.
 
     Args:
         ticket_ref (str):

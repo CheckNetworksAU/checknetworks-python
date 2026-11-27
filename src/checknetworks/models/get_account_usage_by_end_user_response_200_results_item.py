@@ -23,7 +23,7 @@ T = TypeVar("T", bound="GetAccountUsageByEndUserResponse200ResultsItem")
 class GetAccountUsageByEndUserResponse200ResultsItem:
     """ 
         Attributes:
-            end_user (None | str): The end user's number, as `/end-users` names it; `null` for your own services. Example:
+            end_user (None | str): The end user's number, as `/end-users` names it. `null` for your own services. Example:
                 SA-000123.
             name (str):
             voice_minutes (int):

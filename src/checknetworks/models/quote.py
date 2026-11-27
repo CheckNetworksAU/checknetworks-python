@@ -50,26 +50,25 @@ class Quote:
             category (QuoteCategory | Unset): Type of quote being requested. Example: Connect.
             description (str | Unset): A description of the requested quote
             quote_date (datetime.datetime | Unset): Date on which quote was requested.
-            poi_name (str | Unset): The name of the nbn POI for this connection: its code, then its name, as the carrier
-                writes it. The carrier's own capitalisation is kept, so the name may arrive in capitals ("4TNS - TOWNSVILLE");
-                compare the code. Example: 2ALB - Albury.
+            poi_name (str | Unset): The name of the nbn POI for this connection. It is the code, then the name, as the
+                carrier writes it. We keep the carrier's capitalisation, so the name may arrive in capitals ("4TNS -
+                TOWNSVILLE"). Compare the code. Example: 2ALB - Albury.
             zone (QuoteZone | Unset): The nbn EE Zone for the Address in this Quote Example: CBD.
             region (QuoteRegion | Unset): The nbn EE Region for the Address in this Quote Example: Region 1.
             slr (QuoteSlr | Unset): nbn Service Level Region (SLR) for issue response times Example: Isolated.
             estimated_delivery_time (str | Unset): Number of days (after order acceptance) when service will be activated
-            status (QuoteStatus | Unset): Status of the Quote being requested. `Complete` is the one priced status.
-                `Rejected`, `Cancelled`, `Closed` and `Expired` end the quote without a price, and a new quote can be requested
-                for the location. A status the carrier sends outside this list is published as `InProgress`. Example:
-                Acknowledged.
+            status (QuoteStatus | Unset): The status of the quote. `Complete` is the one priced status. `Rejected`,
+                `Cancelled`, `Closed` and `Expired` end the quote without a price, and you can request a new quote for the
+                location. A status the carrier sends outside this list shows as `InProgress`. Example: Acknowledged.
             sub_status (QuoteSubStatus | Unset): Present only while an `InProgress` quote is held waiting on you ("Action
-                Required"): the carrier's reason is in `eventNote`. Contact support to give the carrier what it needs. The
-                `quote.actionRequired` webhook is sent when it is set. Example: Pending.
+                Required"). The carrier's reason is in `eventNote`. Contact support to give the carrier what it needs. We send
+                the `quote.actionRequired` webhook when it is set. Example: Pending.
             product_offering (ProductOfferingReference | Unset):
             place (PlaceReference | Unset):
-            address (str | Unset): Ours, not the carrier's: the premises address for `place.id`, as the portal shows it.
-                Absent when we hold no address for the location. Example: Lot 708 16 De Vecchi Cl, Edmonton, QLD.
-            fibre_build_category (str | Unset): Ours: the fibre build category the carrier gave for the premises, as the
-                portal shows it. Absent until the carrier gives one. Example: A.
+            address (str | Unset): Our field, not the carrier's. It is the premises address for `place.id`, as the portal
+                shows it. Absent when we hold no address for the location. Example: Lot 708 16 De Vecchi Cl, Edmonton, QLD.
+            fibre_build_category (str | Unset): Our field. It is the fibre build category the carrier gave for the premises,
+                as the portal shows it. Absent until the carrier gives one. Example: A.
             valid_for (DatePeriod | Unset):
             quote_specification (QuoteSpecificationReference | Unset):
             quote_item (list[QuoteItemReference] | Unset):

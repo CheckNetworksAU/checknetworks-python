@@ -29,16 +29,16 @@ T = TypeVar("T", bound="RetailInvoice")
 
 @_attrs_define
 class RetailInvoice:
-    """ An invoice you issued to one of your end users. Never one of the invoices Check Networks issues to you: those are on
-    /account/invoices. Money is a decimal dollar string, each amount as ex-GST, GST and inc-GST.
+    """ An invoice you issued to one of your end users. It is never one of the invoices we issue to you. Those are on
+    `/account/invoices`. Money is a decimal dollar string, each amount as ex-GST, GST and inc-GST.
 
         Attributes:
             id (str):  Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
             type_ (RetailInvoiceType):
             invoice_number (str):  Example: R-000412.
             end_user (str): The end user's number. Example: 482113.
-            status (RetailInvoiceStatus): `held` only on a final invoice that answered held for approval; the lists never
-                carry a held invoice (see /end-users/invoice-approvals).
+            status (RetailInvoiceStatus): `held` only on a final invoice that answered held for approval. The lists never
+                carry a held invoice. See `/end-users/invoice-approvals`.
             total_ex_gst (str):  Example: 45.41.
             total_gst (str):  Example: 4.54.
             total_inc_gst (str):  Example: 49.95.

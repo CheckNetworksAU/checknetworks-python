@@ -21,12 +21,12 @@ T = TypeVar("T", bound="UpdateAccountUserResponse200ResultNewDetails")
 
 @_attrs_define
 class UpdateAccountUserResponse200ResultNewDetails:
-    """ A JSON Object containing the details as they are now stored with Check Networks.
+    """ The details as they are now.
 
         Attributes:
-            first_name (str | Unset): The First Name of the specified user as it is now listed with Check Networks.
-            last_name (str | Unset): The Last Name of the specified user as it is now listed with Check Networks.
-            email (str | Unset): The Email Address of the specified user as it is now listed with Check Networks.
+            first_name (str | Unset): The user's first name now.
+            last_name (str | Unset): The user's last name now.
+            email (str | Unset): The user's email address now.
             role (str | Unset): The user's role now.
      """
 

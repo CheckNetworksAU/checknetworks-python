@@ -33,29 +33,29 @@ T = TypeVar("T", bound="NumberOrder")
 
 @_attrs_define
 class NumberOrder:
-    """ A number order. Accepted is not done: an order is recorded `pending`, the numbers are allocated and routed in the
-    background, usually within a minute, and the order ends `completed` with its numbers or `failed` with `error`. An
+    """ A number order. We accept an order before it is done. It starts `pending`. We allocate and route the numbers in the
+    background, usually within a minute. The order then ends `completed` with its numbers, or `failed` with `error`. An
     order inside a bundle is a `draft`, holding nothing, until the bundle is released.
 
         Attributes:
             id (UUID): The order's id, for `GET /numbers/orders/{id}`.
-            status (NumberOrderStatus): `draft`: in a bundle, waiting for it to be released. `pending`: being set up.
-                `completed`: the numbers are yours, listed in `numbers`. `failed`: nothing was allocated; `error` says why.
-                `cancelled`: taken out of its bundle, or the bundle was abandoned.
+            status (NumberOrderStatus): `draft` is in a bundle, waiting for the bundle to be released. `pending` is being
+                set up. `completed` means the numbers are yours, listed in `numbers`. `failed` means nothing was allocated, and
+                `error` says why. `cancelled` means the order was taken out of its bundle, or the bundle was abandoned.
             type_ (NumberOrderType): The number type ordered.
             szu (None | str): The numbering area of a geographic order; null for other types. Example: Brisbane.
             block_size (NumberOrderBlockSize): How many consecutive numbers the order is for.
-            spare (bool): True when the numbers were ordered spare: on no trunk, routed to Disconnected until you set their
-                route.
+            spare (bool): True when you ordered the numbers spare. They are on no trunk and route to Disconnected until you
+                set their route.
             trunk (None | str): The `sipUsername` of the trunk the numbers go on. Null for a spare order. Example: acme-
                 main.
             emergency_address_id (None | UUID): The emergency address the numbers are listed at; null for a spare order.
-            route_type (NumberOrderRouteType): Where the order said calls go: `trunk` rings the trunk, `redirect` forwards
-                to `routeTarget`, `sip_address` sends to a SIP URI, and a spare order is `disconnected`.
+            route_type (NumberOrderRouteType): Where the order said calls go. `trunk` rings the trunk. `redirect` forwards
+                to `routeTarget`. `sip_address` sends to a SIP URI. A spare order is `disconnected`.
             route_target (None | str): The trunk's `sipUsername`, the forward number or the SIP URI; null when spare.
             bundle (None | UUID): The bundle the order is in, when it was placed in one.
-            error (None | str): Why a `failed` order failed, or why a `cancelled` one was cancelled, in plain words. Null
-                otherwise. Example: No complete block of 10 numbers (e.g. X0–X9) is available..
+            error (None | str): Why a `failed` order failed, or why a `cancelled` one was cancelled. Null otherwise.
+                Example: No complete block of 10 numbers (e.g. X0–X9) is available..
             numbers (list[NumberOrderNumbersItem]): The numbers allocated, once `completed`, each with the route it has now.
                 Empty until then.
             created_at (datetime.datetime | None):

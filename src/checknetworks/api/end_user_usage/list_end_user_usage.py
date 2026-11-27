@@ -149,9 +149,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The usage you rated yourself for one end user, newest usage first, and
-    whether each record is billed yet. Only for an account that bills its
-    end users.
+    Lists the usage you rated yourself for one end user, newest usage first.
+    Each record says whether it is billed yet. This works only for an
+    account that bills its end users.
 
     Args:
         end_user (str):
@@ -201,9 +201,9 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The usage you rated yourself for one end user, newest usage first, and
-    whether each record is billed yet. Only for an account that bills its
-    end users.
+    Lists the usage you rated yourself for one end user, newest usage first.
+    Each record says whether it is billed yet. This works only for an
+    account that bills its end users.
 
     Args:
         end_user (str):
@@ -248,9 +248,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The usage you rated yourself for one end user, newest usage first, and
-    whether each record is billed yet. Only for an account that bills its
-    end users.
+    Lists the usage you rated yourself for one end user, newest usage first.
+    Each record says whether it is billed yet. This works only for an
+    account that bills its end users.
 
     Args:
         end_user (str):
@@ -300,9 +300,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The usage you rated yourself for one end user, newest usage first, and
-    whether each record is billed yet. Only for an account that bills its
-    end users.
+    Lists the usage you rated yourself for one end user, newest usage first.
+    Each record says whether it is billed yet. This works only for an
+    account that bills its end users.
 
     Args:
         end_user (str):

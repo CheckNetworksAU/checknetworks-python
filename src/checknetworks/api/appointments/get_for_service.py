@@ -123,8 +123,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    NOTE: Dates are currently in UTC but will be changed to match the
-    original time zone. The format will still remain.
+    Dates are in UTC for now. We will change them to match the original time
+    zone. The format stays the same.
 
     Args:
         service_ref (str):
@@ -159,8 +159,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    NOTE: Dates are currently in UTC but will be changed to match the
-    original time zone. The format will still remain.
+    Dates are in UTC for now. We will change them to match the original time
+    zone. The format stays the same.
 
     Args:
         service_ref (str):
@@ -190,8 +190,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    NOTE: Dates are currently in UTC but will be changed to match the
-    original time zone. The format will still remain.
+    Dates are in UTC for now. We will change them to match the original time
+    zone. The format stays the same.
 
     Args:
         service_ref (str):
@@ -226,8 +226,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    NOTE: Dates are currently in UTC but will be changed to match the
-    original time zone. The format will still remain.
+    Dates are in UTC for now. We will change them to match the original time
+    zone. The format stays the same.
 
     Args:
         service_ref (str):

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.patch_appointment_body import PatchAppointmentBody
 from ...models.patch_appointment_response_200 import PatchAppointmentResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     appointment_id: str,
     *,
     body: PatchAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -136,7 +138,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchAppointmentResponse200]:
     """ Update an Appointment with NBN
@@ -147,12 +149,12 @@ def sync_detailed(
 
     Updates the end-user contact, site access or slot of one of your
     appointments. The carrier needs the contact on every update. The RSP
-    reference at the carrier is ours: `rspReference` cannot be supplied. This
+    reference at the carrier is ours, so you cannot send `rspReference`. This
     call needs an `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAppointmentBody):
 
     Raises:
@@ -182,7 +184,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchAppointmentResponse200 | None:
     """ Update an Appointment with NBN
@@ -193,12 +195,12 @@ def sync(
 
     Updates the end-user contact, site access or slot of one of your
     appointments. The carrier needs the contact on every update. The RSP
-    reference at the carrier is ours: `rspReference` cannot be supplied. This
+    reference at the carrier is ours, so you cannot send `rspReference`. This
     call needs an `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAppointmentBody):
 
     Raises:
@@ -223,7 +225,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchAppointmentResponse200]:
     """ Update an Appointment with NBN
@@ -234,12 +236,12 @@ async def asyncio_detailed(
 
     Updates the end-user contact, site access or slot of one of your
     appointments. The carrier needs the contact on every update. The RSP
-    reference at the carrier is ours: `rspReference` cannot be supplied. This
+    reference at the carrier is ours, so you cannot send `rspReference`. This
     call needs an `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAppointmentBody):
 
     Raises:
@@ -269,7 +271,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchAppointmentResponse200 | None:
     """ Update an Appointment with NBN
@@ -280,12 +282,12 @@ async def asyncio(
 
     Updates the end-user contact, site access or slot of one of your
     appointments. The carrier needs the contact on every update. The RSP
-    reference at the carrier is ours: `rspReference` cannot be supplied. This
+    reference at the carrier is ours, so you cannot send `rspReference`. This
     call needs an `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAppointmentBody):
 
     Raises:

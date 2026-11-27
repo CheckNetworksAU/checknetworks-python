@@ -33,10 +33,10 @@ class WebhookVoiceCallEventData:
             service_type (WebhookVoiceCallEventDataServiceType | Unset):
             service_id (None | str | Unset): The trunk's sipUsername, as `GET /trunks` and the trunk events name it. Null
                 for a line with no SIP credential.
-            tenant_handle (str | Unset): Deprecated; use `serviceId`. The trunk or line's internal handle. Removed in the
-                next release.
-            direction (WebhookVoiceCallEventDataDirection | Unset): `outbound` — a call your PBX placed to a carrier.
-                `inbound` — a call a carrier delivered to your PBX.
+            tenant_handle (str | Unset): Deprecated. Use `serviceId`. The trunk or line's internal handle. We remove it in
+                the next release.
+            direction (WebhookVoiceCallEventDataDirection | Unset): `outbound` is a call your PBX placed to a carrier.
+                `inbound` is a call a carrier delivered to your PBX.
             dialled_e164 (None | str | Unset):
             cli_e164 (None | str | Unset): The presented caller id.
             start_at (datetime.datetime | None | Unset):
@@ -48,8 +48,8 @@ class WebhookVoiceCallEventData:
             cost_gst (str | Unset): The GST on the charge. Example: 0.03.
             cost_inc_gst (str | Unset): The charge with GST. `costExGst` plus `costGst`. Example: 0.28.
             currency (str | Unset):  Example: AUD.
-            total_cents (int | Unset): Deprecated: use `costExGst`. The rated charge in cents without GST, sent for one more
-                release and then removed.
+            total_cents (int | Unset): Deprecated. Use `costExGst`. The rated charge in cents without GST. We send it for
+                one more release and then remove it.
      """
 
     cgrid: str | Unset = UNSET

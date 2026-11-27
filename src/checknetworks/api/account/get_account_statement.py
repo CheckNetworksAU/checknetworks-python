@@ -132,15 +132,15 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Your statement for a period, the same one the portal's Statement page
-    shows: the opening balance, every invoice, credit note, payment and
-    reversal in date order with the running balance, and the closing
-    balance. Amounts include GST. A debit is what you owed us more; a credit
-    is a payment or credit note.
+    Returns your statement for a period. It is the same statement the portal's
+    Statement page shows. It has the opening balance, then every invoice,
+    credit note, payment and reversal in date order with the running balance,
+    then the closing balance. Amounts include GST. A debit is what you owed us
+    more. A credit is a payment or credit note.
 
-    Dates are in your account's own timezone. Leave both out for the
-    portal's default period. A date that is not a real date, or a `from`
-    after `to`, answers `422`. Set `format=csv` for the portal's CSV export.
+    Dates are in your account's own time zone. Leave both out for the
+    portal's default period. A date that is not real, or a `from` after `to`,
+    answers `422`. Set `format=csv` for the portal's CSV export.
 
     Args:
         from_ (datetime.date | Unset):
@@ -181,15 +181,15 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Your statement for a period, the same one the portal's Statement page
-    shows: the opening balance, every invoice, credit note, payment and
-    reversal in date order with the running balance, and the closing
-    balance. Amounts include GST. A debit is what you owed us more; a credit
-    is a payment or credit note.
+    Returns your statement for a period. It is the same statement the portal's
+    Statement page shows. It has the opening balance, then every invoice,
+    credit note, payment and reversal in date order with the running balance,
+    then the closing balance. Amounts include GST. A debit is what you owed us
+    more. A credit is a payment or credit note.
 
-    Dates are in your account's own timezone. Leave both out for the
-    portal's default period. A date that is not a real date, or a `from`
-    after `to`, answers `422`. Set `format=csv` for the portal's CSV export.
+    Dates are in your account's own time zone. Leave both out for the
+    portal's default period. A date that is not real, or a `from` after `to`,
+    answers `422`. Set `format=csv` for the portal's CSV export.
 
     Args:
         from_ (datetime.date | Unset):
@@ -225,15 +225,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Your statement for a period, the same one the portal's Statement page
-    shows: the opening balance, every invoice, credit note, payment and
-    reversal in date order with the running balance, and the closing
-    balance. Amounts include GST. A debit is what you owed us more; a credit
-    is a payment or credit note.
+    Returns your statement for a period. It is the same statement the portal's
+    Statement page shows. It has the opening balance, then every invoice,
+    credit note, payment and reversal in date order with the running balance,
+    then the closing balance. Amounts include GST. A debit is what you owed us
+    more. A credit is a payment or credit note.
 
-    Dates are in your account's own timezone. Leave both out for the
-    portal's default period. A date that is not a real date, or a `from`
-    after `to`, answers `422`. Set `format=csv` for the portal's CSV export.
+    Dates are in your account's own time zone. Leave both out for the
+    portal's default period. A date that is not real, or a `from` after `to`,
+    answers `422`. Set `format=csv` for the portal's CSV export.
 
     Args:
         from_ (datetime.date | Unset):
@@ -274,15 +274,15 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Your statement for a period, the same one the portal's Statement page
-    shows: the opening balance, every invoice, credit note, payment and
-    reversal in date order with the running balance, and the closing
-    balance. Amounts include GST. A debit is what you owed us more; a credit
-    is a payment or credit note.
+    Returns your statement for a period. It is the same statement the portal's
+    Statement page shows. It has the opening balance, then every invoice,
+    credit note, payment and reversal in date order with the running balance,
+    then the closing balance. Amounts include GST. A debit is what you owed us
+    more. A credit is a payment or credit note.
 
-    Dates are in your account's own timezone. Leave both out for the
-    portal's default period. A date that is not a real date, or a `from`
-    after `to`, answers `422`. Set `format=csv` for the portal's CSV export.
+    Dates are in your account's own time zone. Leave both out for the
+    portal's default period. A date that is not real, or a `from` after `to`,
+    answers `422`. Set `format=csv` for the portal's CSV export.
 
     Args:
         from_ (datetime.date | Unset):

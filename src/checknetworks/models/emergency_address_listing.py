@@ -28,10 +28,10 @@ T = TypeVar("T", bound="EmergencyAddressListing")
 class EmergencyAddressListing:
     """ 
         Attributes:
-            list_code (EmergencyAddressListingListCode | Unset): How the listing appears in directories: `LE` listed entry,
-                `UL` unlisted, `SA` listed with the address suppressed.
-            usage_code (EmergencyAddressListingUsageCode | Unset): Who uses the service: `R` residential, `B` business, `G`
-                government, `C` charity, `N` not available.
+            list_code (EmergencyAddressListingListCode | Unset): How the listing appears in directories. `LE` is a listed
+                entry. `UL` is unlisted. `SA` is listed with the address suppressed.
+            usage_code (EmergencyAddressListingUsageCode | Unset): Who uses the service. `R` is residential. `B` is
+                business. `G` is government. `C` is charity. `N` is not available.
             finding_name_same_as_customer (bool | Unset): Whether the directory finding name is the customer's name. When
                 false on an `LE` or `SA` listing, `findingName1` is required. Default: True.
             finding_name_1 (None | str | Unset):

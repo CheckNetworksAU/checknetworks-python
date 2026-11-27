@@ -134,17 +134,18 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Publishes the plan's draft as a version that never changes, pricing
-    calls from `effectiveFrom` (today when left out) for every service on the
-    plan. A published version it replaces from that date is marked
-    `superseded`, and still prices the calls made before it.
+    Publishes the plan's draft as a version that never changes. It prices
+    calls from `effectiveFrom`, which is today when you leave it out, for
+    every service on the plan. A published version it replaces from that date
+    is marked `superseded`. It still prices the calls made before that date.
 
-    Refused with `422` when:
-      - the plan has no draft, or the draft has no destinations;
-      - the draft, made from a supplier deck, prices some prefix below the
-        deck's buy rate or below its margin floor, and `acknowledgeDrift` is
-        not `true`. See `draftDrift` on
-        [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
+    The call answers `422` in these cases:
+
+    - The plan has no draft, or the draft has no destinations.
+    - The draft was made from a rate deck and prices some prefix below
+      the deck's buy rate or below its margin floor, and `acknowledgeDrift`
+      is not `true`. See `draftDrift` on
+      [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
 
     Args:
         plan_id (UUID):
@@ -185,17 +186,18 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Publishes the plan's draft as a version that never changes, pricing
-    calls from `effectiveFrom` (today when left out) for every service on the
-    plan. A published version it replaces from that date is marked
-    `superseded`, and still prices the calls made before it.
+    Publishes the plan's draft as a version that never changes. It prices
+    calls from `effectiveFrom`, which is today when you leave it out, for
+    every service on the plan. A published version it replaces from that date
+    is marked `superseded`. It still prices the calls made before that date.
 
-    Refused with `422` when:
-      - the plan has no draft, or the draft has no destinations;
-      - the draft, made from a supplier deck, prices some prefix below the
-        deck's buy rate or below its margin floor, and `acknowledgeDrift` is
-        not `true`. See `draftDrift` on
-        [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
+    The call answers `422` in these cases:
+
+    - The plan has no draft, or the draft has no destinations.
+    - The draft was made from a rate deck and prices some prefix below
+      the deck's buy rate or below its margin floor, and `acknowledgeDrift`
+      is not `true`. See `draftDrift` on
+      [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
 
     Args:
         plan_id (UUID):
@@ -231,17 +233,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Publishes the plan's draft as a version that never changes, pricing
-    calls from `effectiveFrom` (today when left out) for every service on the
-    plan. A published version it replaces from that date is marked
-    `superseded`, and still prices the calls made before it.
+    Publishes the plan's draft as a version that never changes. It prices
+    calls from `effectiveFrom`, which is today when you leave it out, for
+    every service on the plan. A published version it replaces from that date
+    is marked `superseded`. It still prices the calls made before that date.
 
-    Refused with `422` when:
-      - the plan has no draft, or the draft has no destinations;
-      - the draft, made from a supplier deck, prices some prefix below the
-        deck's buy rate or below its margin floor, and `acknowledgeDrift` is
-        not `true`. See `draftDrift` on
-        [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
+    The call answers `422` in these cases:
+
+    - The plan has no draft, or the draft has no destinations.
+    - The draft was made from a rate deck and prices some prefix below
+      the deck's buy rate or below its margin floor, and `acknowledgeDrift`
+      is not `true`. See `draftDrift` on
+      [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
 
     Args:
         plan_id (UUID):
@@ -282,17 +285,18 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Publishes the plan's draft as a version that never changes, pricing
-    calls from `effectiveFrom` (today when left out) for every service on the
-    plan. A published version it replaces from that date is marked
-    `superseded`, and still prices the calls made before it.
+    Publishes the plan's draft as a version that never changes. It prices
+    calls from `effectiveFrom`, which is today when you leave it out, for
+    every service on the plan. A published version it replaces from that date
+    is marked `superseded`. It still prices the calls made before that date.
 
-    Refused with `422` when:
-      - the plan has no draft, or the draft has no destinations;
-      - the draft, made from a supplier deck, prices some prefix below the
-        deck's buy rate or below its margin floor, and `acknowledgeDrift` is
-        not `true`. See `draftDrift` on
-        [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
+    The call answers `422` in these cases:
+
+    - The plan has no draft, or the draft has no destinations.
+    - The draft was made from a rate deck and prices some prefix below
+      the deck's buy rate or below its margin floor, and `acknowledgeDrift`
+      is not `true`. See `draftDrift` on
+      [Get a Call Plan](#tag/End-User-Call-Plans/operation/get_retail_plan).
 
     Args:
         plan_id (UUID):

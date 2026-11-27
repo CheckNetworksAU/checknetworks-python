@@ -190,11 +190,11 @@ def sync_detailed(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    credit note); `ndjson` returns `application/x-ndjson` (one JSON object per
-    line, each identical to a `results[]` item). An unrecognised `format`
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    credit note. `ndjson` returns `application/x-ndjson`, with one JSON object
+    per line, each identical to a `results[]` item. An unrecognised `format`
     returns `422`.
 
     Args:
@@ -266,11 +266,11 @@ def sync(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    credit note); `ndjson` returns `application/x-ndjson` (one JSON object per
-    line, each identical to a `results[]` item). An unrecognised `format`
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    credit note. `ndjson` returns `application/x-ndjson`, with one JSON object
+    per line, each identical to a `results[]` item. An unrecognised `format`
     returns `422`.
 
     Args:
@@ -337,11 +337,11 @@ async def asyncio_detailed(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    credit note); `ndjson` returns `application/x-ndjson` (one JSON object per
-    line, each identical to a `results[]` item). An unrecognised `format`
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    credit note. `ndjson` returns `application/x-ndjson`, with one JSON object
+    per line, each identical to a `results[]` item. An unrecognised `format`
     returns `422`.
 
     Args:
@@ -413,11 +413,11 @@ async def asyncio(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    credit note); `ndjson` returns `application/x-ndjson` (one JSON object per
-    line, each identical to a `results[]` item). An unrecognised `format`
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    credit note. `ndjson` returns `application/x-ndjson`, with one JSON object
+    per line, each identical to a `results[]` item. An unrecognised `format`
     returns `422`.
 
     Args:

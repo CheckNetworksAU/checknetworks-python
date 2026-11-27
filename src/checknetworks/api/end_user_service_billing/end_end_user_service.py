@@ -121,9 +121,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    End the end user's billing for the service today, on your account's
-    calendar: it is billed to the end of today and not after. The service
-    itself is not cancelled with us.
+    Ends the end user's billing for the service today, on your account's
+    calendar. The end user is billed to the end of today and not after. We
+    do not cancel the service itself.
 
     A service whose billing has already ended, today or before, keeps its
     end date, so calling this again changes nothing.
@@ -167,9 +167,9 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    End the end user's billing for the service today, on your account's
-    calendar: it is billed to the end of today and not after. The service
-    itself is not cancelled with us.
+    Ends the end user's billing for the service today, on your account's
+    calendar. The end user is billed to the end of today and not after. We
+    do not cancel the service itself.
 
     A service whose billing has already ended, today or before, keeps its
     end date, so calling this again changes nothing.
@@ -208,9 +208,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    End the end user's billing for the service today, on your account's
-    calendar: it is billed to the end of today and not after. The service
-    itself is not cancelled with us.
+    Ends the end user's billing for the service today, on your account's
+    calendar. The end user is billed to the end of today and not after. We
+    do not cancel the service itself.
 
     A service whose billing has already ended, today or before, keeps its
     end date, so calling this again changes nothing.
@@ -254,9 +254,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    End the end user's billing for the service today, on your account's
-    calendar: it is billed to the end of today and not after. The service
-    itself is not cancelled with us.
+    Ends the end user's billing for the service today, on your account's
+    calendar. The end user is billed to the end of today and not after. We
+    do not cancel the service itself.
 
     A service whose billing has already ended, today or before, keeps its
     end date, so calling this again changes nothing.

@@ -33,7 +33,7 @@ class WebhookRadiusSessionEventData:
             source (WebhookRadiusSessionEventDataSource):
             online (bool): Whether Opticomm reported a session up.
             retrieved_at (datetime.datetime): When Opticomm reported it.
-            session (DataRadiusSession | None): The current session, as *Retrieve the Current Session* gives it; null when
+            session (DataRadiusSession | None): The current session, as *Retrieve the Current Session* gives it. Null when
                 nothing is connected.
             username (None | str | Unset):  Example: smith-family@example.net.au.
      """

@@ -52,14 +52,13 @@ class PostReserveAppointmentBody:
             end_user_contact_type (PostReserveAppointmentBodyEndUserContactType): End User, Type of Contact Person.
             end_user_contact_name (str): End User, Name of Contact Person.
             end_user_contact_phone (str): End User, Contact Phone Number.
-            service_restoration_sla (PostReserveAppointmentBodyServiceRestorationSLA | Unset): (Conditional) Product
+            service_restoration_sla (PostReserveAppointmentBodyServiceRestorationSLA | Unset): (Conditional) The Product
                 Instance Service Restoration SLA.
-                Do not specify for Activation appointments for new Orders.
+                Do not send it for Activation appointments for new Orders.
             appointment_slot_type (PostReserveAppointmentBodyAppointmentSlotType | Unset): (Conditional) Type of Appointment
                 Time Slot.
-                This value will be auto-detected for standard 'AM' or 'PM' timeslots, but this field must be specified for 'AHA'
-                and 'CA' timeslots.
-                It is recommended to always set this value.
+                We detect this for standard 'AM' or 'PM' timeslots. You must send it for 'AHA' and 'CA' timeslots. We recommend
+                you always send it.
                 'AM' (morning), 'PM' (afternoon), 'AHA' (after hours), 'CA' (customer appointment)
                 After Hours Appointment (AHA) windows are:
                  • 5pm - 9pm (Monday to Friday)
@@ -70,15 +69,15 @@ class PostReserveAppointmentBody:
                  • Non-Standard Installation
             appointment_sla (PostReserveAppointmentBodyAppointmentSLA | Unset): (Conditional) The Appointment Service Level
                 Agreement (SLA).
-                Field is required for Demand Type "Standard Install".
-                Do not specify for Demand Type "Service Restoration".
-            start_date_time (datetime.datetime | Unset): (Conditional) Set the start time of a new timeslot. Must be a
-                future time, but only up to 90 days.
-                Use /appointments/query/new to find available slots.
+                It is required for Demand Type "Standard Install".
+                Do not send it for Demand Type "Service Restoration".
+            start_date_time (datetime.datetime | Unset): (Conditional) The start time of a new timeslot. It must be a future
+                time, up to 90 days ahead.
+                Find available slots with /appointments/query/new.
                 Example: "2020-07-27T06:52:52+10:00"
-            end_date_time (datetime.datetime | Unset): (Optional) Set the end time of a new timeslot. Must be a future time
-                but only up to 90 days, and must be after the `startDateTime`.
-                Use /appointments/query/new to find available slots.
+            end_date_time (datetime.datetime | Unset): (Optional) The end time of a new timeslot. It must be a future time,
+                up to 90 days ahead, and after the `startDateTime`.
+                Find available slots with /appointments/query/new.
                 Example: "2020-07-27T06:52:52+10:00"
             within_time_window (bool | Unset): (Conditional) Appointment Slot, Within the Time Window.
             end_user_type (PostReserveAppointmentBodyEndUserType | Unset): (Optional) Type of End-User
@@ -91,51 +90,52 @@ class PostReserveAppointmentBody:
             site_access_instructions (str | Unset): (Optional) Site Access Details: Access Instructions.
                 Max length: 500
             site_access_induction (str | Unset): (Conditional) Site Access Details: Induction Requirements.
-                Mandatory if End User Type is "Business". Max length: 500
+                Required if End User Type is "Business". Max length: 500
             site_access_accreditation (str | Unset): (Conditional) Site Access Details: Accreditation Requirements.
-                Mandatory if End User Type is "Business".
+                Required if End User Type is "Business".
                 Allowed values: ('None', 'Unknown', 'Current White Card', 'Elevated Work Platform Rescue', 'Industry Recognised
                 CPR Training Course', 'nbn Safety And Awareness', 'Permit', 'Police Check Required', 'Power Awareness', 'Remove
                 non friable Asbestos', 'Security Clearance', 'Site Induction Essential', 'Site Access Clearance', 'Supervised
                 Asbestos Removal', 'Working At Heights', 'Working With Children', 'Other')
-                If the value "Other" is selected, additional free text can be added to the string.  e.g., "Other Your Details
-                Here".
+                If you pick "Other", you can add free text to the string. For example, "Other Your Details Here".
                 Max length: 500
             site_access_considerations (str | Unset): (Optional) Site Access Details: Site Considerations.
                 Any (comma separated) combination of "Heritage", "Environmental", "Cultural" and additional clarifying free
                 text.
             site_access_operational_hours (str | Unset): (Conditional) Site Access Details: Operational hours of the site.
-                Mandatory if End User Type is "Business"
+                Required if End User Type is "Business"
             site_access_hazards (str | Unset): (Optional) Site Access Details: Information relating to any hazards nbn
                 technicians will need to be aware of.
             site_access_conditions (str | Unset): (Optional) Site Access Details: Special conditions that nbn technicians
                 will need to be aware of.
             site_access_notes (str | Unset): (Optional) Site Access Details: Any other information for the nbn technicians.
                 Max length: 500
-            related_order_id (str | Unset): (Optional) Related Entities, NBN Product Order ID
-                This will relate a Product Order to this Appointment record.
-                IMPORTANT! This will not attach the Appointment to a related Connect Order. You must call the
-                `/orders/add_appointment` API with the resulting APT # to attach to an order.
+            related_order_id (str | Unset): (Optional) The nbn Product Order ID. It relates that Product Order to this
+                Appointment record.
+                It does not attach the Appointment to a related Connect Order. To attach it, call the `/orders/add_appointment`
+                API with the resulting APT #.
             related_product (str | Unset): (Optional) Related Entities, NBN Product ID
             copper_pair_id (str | Unset): (Optional) Related Entities, NBN Copper Pair ID
-            priority_assist (bool | Unset): (Optional) Priority Assist required or not.
-                Priority timeslots will only be returned if "true" and the Appointment SLA value is "Standard".
-                Only specify "true" where the end user is eligible for a Downstream Priority Assistance Service in accordance
-                with NBN Co's Wholesale Broadband Agreement.
-                "true" is accepted only for a customer on our Priority Assistance register (the end user named in `endUser`, or
-                when none is named the account or your own end user); otherwise the reservation is refused with a 422 on
-                `priorityAssist` before the carrier is asked. Default: False.
-            end_user (str | Unset): (Optional) Ours, not the carrier's: the number of the end user the appointment is for,
-                as `POST /data/orders` takes it. With `priorityAssist` true it is that end user's registration that counts; an
-                end user that is not this account's is refused with a 422 on `priorityAssist`. Left out, the account's own
-                registration counts, or the one on your own end user (made when you register yourself); another end user's
-                counts only when named.
+            priority_assist (bool | Unset): (Optional) Whether Priority Assist is required.
+                Priority timeslots come back only if "true" and the Appointment SLA is "Standard".
+                Send "true" only where the end user is eligible for a Downstream Priority Assistance Service under NBN Co's
+                Wholesale Broadband Agreement.
+                We accept "true" only for a customer on our Priority Assistance register. That is the end user named in
+                `endUser`. If you name none, it is the account or your own end user. Otherwise we refuse the reservation with a
+                422 on `priorityAssist` before we ask the carrier. Default: False.
+            end_user (str | Unset): (Optional) The number of the end user the appointment is for, as `POST /data/orders`
+                takes it. This is ours, not the carrier's.
+                With `priorityAssist` true, that end user's registration is the one that counts. An end user that is not this
+                account's is refused with a 422 on `priorityAssist`.
+                If you leave it out, the account's own registration counts, or the one on your own end user (made when you
+                register yourself). Another end user's counts only when you name them.
             trouble_ticket_id (str | Unset): (Optional) ID of an NBN Trouble Ticket relevant to this appointment.
                 e.g., "INC190100002402"
             incident_id (str | Unset): (Optional) ID of an NBN Incident report
             alternative_technology (PostReserveAppointmentBodyAlternativeTechnology | Unset): (Conditional) For FTTN/C Fibre
                 Uplift appointments only.
-                Specify as "Fibre" if uplifting a FTTN or FTTC location to Fibre.
+                Send "Fibre" if you are uplifting a FTTN or FTTC location to
+                Fibre.
      """
 
     loc_id: str

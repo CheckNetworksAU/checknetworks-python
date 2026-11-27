@@ -11,6 +11,7 @@ from ... import errors
 from ...models.add_end_user_usage_batch_body import AddEndUserUsageBatchBody
 from ...models.add_end_user_usage_batch_response_201 import AddEndUserUsageBatchResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: AddEndUserUsageBatchBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,25 +122,26 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AddEndUserUsageBatchBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddEndUserUsageBatchResponse201 | Error]:
     """ Add Own Usage in a Batch
 
      >**Required Scope(s):** retail:create
 
-    Add up to 500 records of usage you rated yourself, across your end
-    users, each naming its end user. All or none: if any row is refused,
-    nothing is added, and the `422` names every bad row by its index from 0
-    (`rows.3.reference`). The rules for each row are those of
-    `POST /end-users/{endUser}/usage`; a reference repeated within the batch
-    is refused too.
+    Adds up to 500 records of usage you rated yourself, across your end
+    users. Each row names its end user.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    It is all or none. If we refuse any row, nothing is added. The `422`
+    names every bad row by its index from 0 (`rows.3.reference`). The rules
+    for each row are those of `POST /end-users/{endUser}/usage`. We refuse a
+    reference repeated within the batch too.
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the batch twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (AddEndUserUsageBatchBody):
 
     Raises:
@@ -166,25 +169,26 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AddEndUserUsageBatchBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> AddEndUserUsageBatchResponse201 | Error | None:
     """ Add Own Usage in a Batch
 
      >**Required Scope(s):** retail:create
 
-    Add up to 500 records of usage you rated yourself, across your end
-    users, each naming its end user. All or none: if any row is refused,
-    nothing is added, and the `422` names every bad row by its index from 0
-    (`rows.3.reference`). The rules for each row are those of
-    `POST /end-users/{endUser}/usage`; a reference repeated within the batch
-    is refused too.
+    Adds up to 500 records of usage you rated yourself, across your end
+    users. Each row names its end user.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    It is all or none. If we refuse any row, nothing is added. The `422`
+    names every bad row by its index from 0 (`rows.3.reference`). The rules
+    for each row are those of `POST /end-users/{endUser}/usage`. We refuse a
+    reference repeated within the batch too.
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the batch twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (AddEndUserUsageBatchBody):
 
     Raises:
@@ -207,25 +211,26 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AddEndUserUsageBatchBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddEndUserUsageBatchResponse201 | Error]:
     """ Add Own Usage in a Batch
 
      >**Required Scope(s):** retail:create
 
-    Add up to 500 records of usage you rated yourself, across your end
-    users, each naming its end user. All or none: if any row is refused,
-    nothing is added, and the `422` names every bad row by its index from 0
-    (`rows.3.reference`). The rules for each row are those of
-    `POST /end-users/{endUser}/usage`; a reference repeated within the batch
-    is refused too.
+    Adds up to 500 records of usage you rated yourself, across your end
+    users. Each row names its end user.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    It is all or none. If we refuse any row, nothing is added. The `422`
+    names every bad row by its index from 0 (`rows.3.reference`). The rules
+    for each row are those of `POST /end-users/{endUser}/usage`. We refuse a
+    reference repeated within the batch too.
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the batch twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (AddEndUserUsageBatchBody):
 
     Raises:
@@ -253,25 +258,26 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AddEndUserUsageBatchBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> AddEndUserUsageBatchResponse201 | Error | None:
     """ Add Own Usage in a Batch
 
      >**Required Scope(s):** retail:create
 
-    Add up to 500 records of usage you rated yourself, across your end
-    users, each naming its end user. All or none: if any row is refused,
-    nothing is added, and the `422` names every bad row by its index from 0
-    (`rows.3.reference`). The rules for each row are those of
-    `POST /end-users/{endUser}/usage`; a reference repeated within the batch
-    is refused too.
+    Adds up to 500 records of usage you rated yourself, across your end
+    users. Each row names its end user.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    It is all or none. If we refuse any row, nothing is added. The `422`
+    names every bad row by its index from 0 (`rows.3.reference`). The rules
+    for each row are those of `POST /end-users/{endUser}/usage`. We refuse a
+    reference repeated within the batch too.
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the batch twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (AddEndUserUsageBatchBody):
 
     Raises:

@@ -24,10 +24,10 @@ T = TypeVar("T", bound="RetailPriceSourced")
 @_attrs_define
 class RetailPriceSourced:
     """ The price that will bill today, ex-GST with its GST, and where it comes
-    from: `service_price` (this service's own price), `retail_book` (your
-    price book), `default_markup` (your markup on what we charge you) or
-    `unpriced` (nothing prices it: it bills nothing and holds the end user's
-    invoice for you to approve).
+    from. `service_price` is this service's own price. `retail_book` is your
+    price book. `default_markup` is your markup on what we charge you.
+    `unpriced` means nothing prices it. It bills nothing and holds the end
+    user's invoice for you to approve.
 
         Attributes:
             source (RetailPriceSourcedSource):

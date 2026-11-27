@@ -39,31 +39,31 @@ class DataRadiusUser:
             realm (None | str | Unset): The realm the username sits in. Null where the service authenticates on its access
                 circuit rather than a login. Example: example.net.au.
             authentication (DataRadiusUserAuthentication | Unset): How the service authenticates. An IPoE service has no
-                password: the access circuit is the identity.
+                password. The access circuit is the identity.
             service_id (None | str | Unset): The service this user belongs to. Example: AVC000248080281.
             detail_source (DataRadiusUserDetailSource | Unset): Whose RADIUS authenticates the service, and so where the
-                detail below comes from. `checknetworks`: our own RADIUS, answered from what we hold. `kinetix`: Kinetix's
-                RADIUS, read live from Kinetix on every request. `carrier`: another carrier's RADIUS, which cannot be read, so
-                the detail is unavailable. `handoff`: the service is handed to you at layer 2 on your interconnect and never
-                logs on to our RADIUS, so there is no detail and `online` is null.
-            detail_available (bool | Unset): False when the detail could not be read (Kinetix did not answer, or the
-                carrier's RADIUS cannot be read). The detail fields are then null; the rest of the record is still given.
+                detail below comes from. `checknetworks` is our own RADIUS. For some services the detail is read live on every
+                request. `carrier` is another carrier's RADIUS. We cannot read it, so the detail is unavailable. `handoff` means
+                the service is handed to you at layer 2 on your interconnect and never logs on to our RADIUS. There is no detail
+                and `online` is null.
+            detail_available (bool | Unset): False when we could not read the detail, because a live read failed or the
+                carrier's RADIUS cannot be read. The detail fields are then null. The rest of the record is still given.
             online (bool | None | Unset): Whether the user has a session up right now. Null when the detail is unavailable.
             ip_address (None | str | Unset): The IPv4 address assigned to the service. Behind CGNAT this is the inner
-                100.64.0.0/10 address; see publicAddress. Example: 100.67.16.96.
+                100.64.0.0/10 address. See `publicAddress`. Example: 100.67.16.96.
             static_ip (bool | None | Unset): Whether the IPv4 address is static.
             public_address (None | str | Unset): The shared public IPv4 address, when the service is behind CGNAT. Null for
                 a service with its own public address. Example: 103.133.55.96.
-            public_port_range (None | str | Unset): The ports of publicAddress this service holds, when behind CGNAT.
+            public_port_range (None | str | Unset): The ports of `publicAddress` this service holds, when behind CGNAT.
                 Example: 16384-17407.
-            ipv_6_address (None | str | Unset): The IPv6 WAN address. On our own RADIUS the service is given a WAN /64
-                instead, given here in CIDR form. Example: 2405:e180:c001:d049::1.
+            ipv_6_address (None | str | Unset): The IPv6 WAN address. On our own RADIUS the service gets a WAN /64 instead,
+                shown here in CIDR form. Example: 2405:e180:c001:d049::1.
             ipv_6_delegated_prefix (None | str | Unset): The IPv6 prefix delegated to the service's router. Example:
                 2405:e180:c1d0:4900::/56.
             last_authentication (DataRadiusUserLastAuthenticationType0 | None | Unset): The latest authentication. Null when
                 none is recorded.
             recent_dropouts (DataRadiusUserRecentDropoutsType0 | None | Unset): Sessions that ended within the recent window
-                (five days).
+                of five days.
      """
 
     id: str | Unset = UNSET

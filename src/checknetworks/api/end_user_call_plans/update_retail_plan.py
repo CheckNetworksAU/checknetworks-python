@@ -133,7 +133,7 @@ def sync_detailed(
      >**Required Scope(s):** retail:update
 
     Changes the plan's name, code, description or currency. Send only the
-    fields to change. These belong to the plan, not a version, so the change
+    fields to change. These belong to the plan, not a version. So the change
     is live at once and opens no draft.
 
     Args:
@@ -176,7 +176,7 @@ def sync(
      >**Required Scope(s):** retail:update
 
     Changes the plan's name, code, description or currency. Send only the
-    fields to change. These belong to the plan, not a version, so the change
+    fields to change. These belong to the plan, not a version. So the change
     is live at once and opens no draft.
 
     Args:
@@ -214,7 +214,7 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:update
 
     Changes the plan's name, code, description or currency. Send only the
-    fields to change. These belong to the plan, not a version, so the change
+    fields to change. These belong to the plan, not a version. So the change
     is live at once and opens no draft.
 
     Args:
@@ -257,7 +257,7 @@ async def asyncio(
      >**Required Scope(s):** retail:update
 
     Changes the plan's name, code, description or currency. Send only the
-    fields to change. These belong to the plan, not a version, so the change
+    fields to change. These belong to the plan, not a version. So the change
     is live at once and opens no draft.
 
     Args:

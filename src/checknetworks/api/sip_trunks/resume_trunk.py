@@ -125,10 +125,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Resume a trunk you suspended, as the portal's Resume Trunk does. Only your
-    own pause can be resumed: a trunk Check Networks suspended
-    (`suspendedBy: checkNetworks`, for example for non-payment) answers `409`
-    with the reason, and stays suspended until we lift the hold.
+    Resumes a trunk you suspended, as the portal's Resume Trunk does. You can
+    resume only your own pause. A trunk Check Networks suspended answers
+    `409` with the reason. It reads `suspendedBy: checkNetworks`, for example
+    for non-payment. It stays suspended until we lift the hold.
 
     Resuming a trunk that is already active answers `200` with the trunk as it
     stands.
@@ -169,10 +169,10 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Resume a trunk you suspended, as the portal's Resume Trunk does. Only your
-    own pause can be resumed: a trunk Check Networks suspended
-    (`suspendedBy: checkNetworks`, for example for non-payment) answers `409`
-    with the reason, and stays suspended until we lift the hold.
+    Resumes a trunk you suspended, as the portal's Resume Trunk does. You can
+    resume only your own pause. A trunk Check Networks suspended answers
+    `409` with the reason. It reads `suspendedBy: checkNetworks`, for example
+    for non-payment. It stays suspended until we lift the hold.
 
     Resuming a trunk that is already active answers `200` with the trunk as it
     stands.
@@ -208,10 +208,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Resume a trunk you suspended, as the portal's Resume Trunk does. Only your
-    own pause can be resumed: a trunk Check Networks suspended
-    (`suspendedBy: checkNetworks`, for example for non-payment) answers `409`
-    with the reason, and stays suspended until we lift the hold.
+    Resumes a trunk you suspended, as the portal's Resume Trunk does. You can
+    resume only your own pause. A trunk Check Networks suspended answers
+    `409` with the reason. It reads `suspendedBy: checkNetworks`, for example
+    for non-payment. It stays suspended until we lift the hold.
 
     Resuming a trunk that is already active answers `200` with the trunk as it
     stands.
@@ -252,10 +252,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Resume a trunk you suspended, as the portal's Resume Trunk does. Only your
-    own pause can be resumed: a trunk Check Networks suspended
-    (`suspendedBy: checkNetworks`, for example for non-payment) answers `409`
-    with the reason, and stays suspended until we lift the hold.
+    Resumes a trunk you suspended, as the portal's Resume Trunk does. You can
+    resume only your own pause. A trunk Check Networks suspended answers
+    `409` with the reason. It reads `suspendedBy: checkNetworks`, for example
+    for non-payment. It stays suspended until we lift the hold.
 
     Resuming a trunk that is already active answers `200` with the trunk as it
     stands.

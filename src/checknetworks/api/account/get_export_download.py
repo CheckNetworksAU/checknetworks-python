@@ -105,10 +105,10 @@ def sync_detailed(
     """ Download an Export
 
      The file of a ready export, through the signed `downloadUrl` that
-    `GET /exports/{exportId}` hands out. It needs no token: the signature is
-    the authority, and it lasts one hour. An expired or altered link is
-    `403`; read the export again for a new one. A file past its 7 days is
-    `410`.
+    `GET /exports/{exportId}` gives you. It needs no token. The signature is
+    the authority, and it lasts one hour. An expired or altered link answers
+    `403`, so read the export again for a new one. A file past its 7 days
+    answers `410`.
 
     Args:
         export_id (UUID):
@@ -148,10 +148,10 @@ def sync(
     """ Download an Export
 
      The file of a ready export, through the signed `downloadUrl` that
-    `GET /exports/{exportId}` hands out. It needs no token: the signature is
-    the authority, and it lasts one hour. An expired or altered link is
-    `403`; read the export again for a new one. A file past its 7 days is
-    `410`.
+    `GET /exports/{exportId}` gives you. It needs no token. The signature is
+    the authority, and it lasts one hour. An expired or altered link answers
+    `403`, so read the export again for a new one. A file past its 7 days
+    answers `410`.
 
     Args:
         export_id (UUID):
@@ -186,10 +186,10 @@ async def asyncio_detailed(
     """ Download an Export
 
      The file of a ready export, through the signed `downloadUrl` that
-    `GET /exports/{exportId}` hands out. It needs no token: the signature is
-    the authority, and it lasts one hour. An expired or altered link is
-    `403`; read the export again for a new one. A file past its 7 days is
-    `410`.
+    `GET /exports/{exportId}` gives you. It needs no token. The signature is
+    the authority, and it lasts one hour. An expired or altered link answers
+    `403`, so read the export again for a new one. A file past its 7 days
+    answers `410`.
 
     Args:
         export_id (UUID):
@@ -229,10 +229,10 @@ async def asyncio(
     """ Download an Export
 
      The file of a ready export, through the signed `downloadUrl` that
-    `GET /exports/{exportId}` hands out. It needs no token: the signature is
-    the authority, and it lasts one hour. An expired or altered link is
-    `403`; read the export again for a new one. A file past its 7 days is
-    `410`.
+    `GET /exports/{exportId}` gives you. It needs no token. The signature is
+    the authority, and it lasts one hour. An expired or altered link answers
+    `403`, so read the export again for a new one. A file past its 7 days
+    answers `410`.
 
     Args:
         export_id (UUID):

@@ -33,47 +33,46 @@ class TicketCreateRequest:
     """ 
         Attributes:
             subject (str):  Example: Service down at Head Office.
-            category (TicketCategory): The ticket's category — what kind of work it is, used for routing and for
-                filtering the list.
+            category (TicketCategory): The ticket's category. It says what kind of work the ticket is. We use it
+                for routing, and you can filter the list by it.
 
-                Declared in one place and referenced everywhere a category appears
-                (filter, create, and the ticket body), so the values you may send are
-                always exactly the values you can be returned.
+                The same values apply everywhere a category appears, which is the filter,
+                create and the ticket body. The values you may send are exactly the values
+                you can be returned.
 
-                `security_incident` is a first-class category rather than a technical
-                ticket with a note, because the ticket register doubles as the
-                security-incident register.
+                `security_incident` is its own category. It is not a technical ticket with a
+                note.
 
                 `remote_hands` is on-site hands-and-eyes work at a facility.
                 `scam_traceback` is a scam-call traceback handed to a wholesale client to
-                continue tracing their own end customer; both are raised by us and appear
-                on your tickets, so an integration filtering the list must expect them.
-                `scam_report` is yours to raise: a scam call or SMS, or a spoofed number,
-                reported by you or your customer.
+                continue tracing their own end customer. We raise both of these, and they
+                appear on your tickets. An integration that filters the list must expect
+                them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
+                spoofed number, reported by you or your customer.
             body (str): The opening message, as Markdown.
             priority (TicketCreateRequestPriority | Unset):  Default: 'normal'.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
-            end_user (None | str | Unset): The end user the ticket is about, by its public number. One of your end users
-                that is not archived; any other number is a 422. Omitted or null raises the ticket as your own. Example: 100042.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            end_user (None | str | Unset): The end user the ticket is about, by its public number. It must be one of your
+                end users that is not archived. Any other number is a 422. Omitted or null raises the ticket as your own.
+                Example: 100042.
             related_service (None | TicketCreateRequestRelatedServiceType0 | Unset): Optionally link the ticket to one of
-                your services, or to one of your invoices for a billing question. The reference is validated against your
-                account.
-            is_complaint (bool | Unset): Raise the ticket as a complaint: its deadlines start from now, as `POST
+                your services, or to one of your invoices for a billing question. We check the reference against your account.
+            is_complaint (bool | Unset): Raise the ticket as a complaint. Its deadlines start from now, as `POST
                 /tickets/{ticketRef}/complaint` would start them. Default: False.
             complaint_urgent (bool | Unset): With `isComplaint`, raise it as an urgent complaint. Ignored without it.
                 Default: False.
             fault (None | TicketCreateRequestFaultType0 | Unset): The fault, on a `technical` ticket about a data service,
-                trunk or number: required there, and refused on any other ticket. There is no limit on open fault tickets for
-                one service unless we set one; a service at it is refused with `fault_ticket_limit`, so add to the open ticket
-                instead.
+                trunk or number. It is required there, and refused on any other ticket. There is no limit on open fault tickets
+                for one service unless we set one. A service at the limit is refused with `fault_ticket_limit`. Add to the open
+                ticket instead.
      """
 
     subject: str

@@ -109,15 +109,15 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    One end user, archived ones included. While a family violence safety
-    record withholds their contacts, the contacts and addresses are null and
-    `contactsMasked` is true.
+    Returns one end user, archived ones included. While a family violence
+    safety record withholds their contacts, the contacts and addresses are
+    null and `contactsMasked` is true.
 
-    It also says whether the end user's final invoice can be issued now,
-    the same check as `GET /end-users/{endUser}/invoices/final` and the
-    portal's Final Invoice button: `finalInvoiceAllowed`,
-    `finalInvoiceEarliestDate` and `finalInvoiceReasons`. The list does not
-    carry these fields.
+    It also says whether you can issue the end user's final invoice now.
+    The fields are `finalInvoiceAllowed`, `finalInvoiceEarliestDate` and
+    `finalInvoiceReasons`. The check is the same as
+    `GET /end-users/{endUser}/invoices/final` and the portal's Final Invoice
+    button. The list does not carry these fields.
 
     Args:
         end_user (str):
@@ -152,15 +152,15 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    One end user, archived ones included. While a family violence safety
-    record withholds their contacts, the contacts and addresses are null and
-    `contactsMasked` is true.
+    Returns one end user, archived ones included. While a family violence
+    safety record withholds their contacts, the contacts and addresses are
+    null and `contactsMasked` is true.
 
-    It also says whether the end user's final invoice can be issued now,
-    the same check as `GET /end-users/{endUser}/invoices/final` and the
-    portal's Final Invoice button: `finalInvoiceAllowed`,
-    `finalInvoiceEarliestDate` and `finalInvoiceReasons`. The list does not
-    carry these fields.
+    It also says whether you can issue the end user's final invoice now.
+    The fields are `finalInvoiceAllowed`, `finalInvoiceEarliestDate` and
+    `finalInvoiceReasons`. The check is the same as
+    `GET /end-users/{endUser}/invoices/final` and the portal's Final Invoice
+    button. The list does not carry these fields.
 
     Args:
         end_user (str):
@@ -190,15 +190,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    One end user, archived ones included. While a family violence safety
-    record withholds their contacts, the contacts and addresses are null and
-    `contactsMasked` is true.
+    Returns one end user, archived ones included. While a family violence
+    safety record withholds their contacts, the contacts and addresses are
+    null and `contactsMasked` is true.
 
-    It also says whether the end user's final invoice can be issued now,
-    the same check as `GET /end-users/{endUser}/invoices/final` and the
-    portal's Final Invoice button: `finalInvoiceAllowed`,
-    `finalInvoiceEarliestDate` and `finalInvoiceReasons`. The list does not
-    carry these fields.
+    It also says whether you can issue the end user's final invoice now.
+    The fields are `finalInvoiceAllowed`, `finalInvoiceEarliestDate` and
+    `finalInvoiceReasons`. The check is the same as
+    `GET /end-users/{endUser}/invoices/final` and the portal's Final Invoice
+    button. The list does not carry these fields.
 
     Args:
         end_user (str):
@@ -233,15 +233,15 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    One end user, archived ones included. While a family violence safety
-    record withholds their contacts, the contacts and addresses are null and
-    `contactsMasked` is true.
+    Returns one end user, archived ones included. While a family violence
+    safety record withholds their contacts, the contacts and addresses are
+    null and `contactsMasked` is true.
 
-    It also says whether the end user's final invoice can be issued now,
-    the same check as `GET /end-users/{endUser}/invoices/final` and the
-    portal's Final Invoice button: `finalInvoiceAllowed`,
-    `finalInvoiceEarliestDate` and `finalInvoiceReasons`. The list does not
-    carry these fields.
+    It also says whether you can issue the end user's final invoice now.
+    The fields are `finalInvoiceAllowed`, `finalInvoiceEarliestDate` and
+    `finalInvoiceReasons`. The check is the same as
+    `GET /end-users/{endUser}/invoices/final` and the portal's Final Invoice
+    button. The list does not carry these fields.
 
     Args:
         end_user (str):

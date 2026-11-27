@@ -141,18 +141,18 @@ def sync_detailed(
 
      >**Required Scope(s):** `data:read` for disconnects, `voice:read` for plan changes; at least one
 
-    Every change booked on your account for a later date, in one list,
-    soonest first: a data service disconnect booked for a later day, and a
-    trunk plan or channel change waiting for the start of the next billing
-    cycle. Each can be cancelled with `DELETE /account/booked-changes/{id}`
+    Returns every change booked on your account for a later date, in one list,
+    soonest first. That covers a data service disconnect booked for a later
+    day, and a trunk plan or channel change waiting for the start of the next
+    billing cycle. You can cancel each with `DELETE /account/booked-changes/{id}`
     before its date. A change that has taken effect, been cancelled or failed
-    on its date is no longer listed; `bookedChange.applied`,
+    on its date is no longer listed. `bookedChange.applied`,
     `bookedChange.cancelled` and `bookedChange.failed` say when that happens.
 
-    A key lists only the kinds it may read: without `voice:read` there are no
-    plan changes, without `data:read` no disconnects. Asking for a `kind` the
-    key may not read is a `403`. The same change shows on the data service
-    and the trunk reads, as their `bookedChange`.
+    A key lists only the kinds it may read. Without `voice:read` there are no
+    plan changes, and without `data:read` there are no disconnects. Asking for
+    a `kind` the key may not read is a `403`. The same change shows on the data
+    service and the trunk reads, as their `bookedChange`.
 
     Args:
         kind (str | Unset):  Example: planChange.
@@ -205,18 +205,18 @@ def sync(
 
      >**Required Scope(s):** `data:read` for disconnects, `voice:read` for plan changes; at least one
 
-    Every change booked on your account for a later date, in one list,
-    soonest first: a data service disconnect booked for a later day, and a
-    trunk plan or channel change waiting for the start of the next billing
-    cycle. Each can be cancelled with `DELETE /account/booked-changes/{id}`
+    Returns every change booked on your account for a later date, in one list,
+    soonest first. That covers a data service disconnect booked for a later
+    day, and a trunk plan or channel change waiting for the start of the next
+    billing cycle. You can cancel each with `DELETE /account/booked-changes/{id}`
     before its date. A change that has taken effect, been cancelled or failed
-    on its date is no longer listed; `bookedChange.applied`,
+    on its date is no longer listed. `bookedChange.applied`,
     `bookedChange.cancelled` and `bookedChange.failed` say when that happens.
 
-    A key lists only the kinds it may read: without `voice:read` there are no
-    plan changes, without `data:read` no disconnects. Asking for a `kind` the
-    key may not read is a `403`. The same change shows on the data service
-    and the trunk reads, as their `bookedChange`.
+    A key lists only the kinds it may read. Without `voice:read` there are no
+    plan changes, and without `data:read` there are no disconnects. Asking for
+    a `kind` the key may not read is a `403`. The same change shows on the data
+    service and the trunk reads, as their `bookedChange`.
 
     Args:
         kind (str | Unset):  Example: planChange.
@@ -264,18 +264,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** `data:read` for disconnects, `voice:read` for plan changes; at least one
 
-    Every change booked on your account for a later date, in one list,
-    soonest first: a data service disconnect booked for a later day, and a
-    trunk plan or channel change waiting for the start of the next billing
-    cycle. Each can be cancelled with `DELETE /account/booked-changes/{id}`
+    Returns every change booked on your account for a later date, in one list,
+    soonest first. That covers a data service disconnect booked for a later
+    day, and a trunk plan or channel change waiting for the start of the next
+    billing cycle. You can cancel each with `DELETE /account/booked-changes/{id}`
     before its date. A change that has taken effect, been cancelled or failed
-    on its date is no longer listed; `bookedChange.applied`,
+    on its date is no longer listed. `bookedChange.applied`,
     `bookedChange.cancelled` and `bookedChange.failed` say when that happens.
 
-    A key lists only the kinds it may read: without `voice:read` there are no
-    plan changes, without `data:read` no disconnects. Asking for a `kind` the
-    key may not read is a `403`. The same change shows on the data service
-    and the trunk reads, as their `bookedChange`.
+    A key lists only the kinds it may read. Without `voice:read` there are no
+    plan changes, and without `data:read` there are no disconnects. Asking for
+    a `kind` the key may not read is a `403`. The same change shows on the data
+    service and the trunk reads, as their `bookedChange`.
 
     Args:
         kind (str | Unset):  Example: planChange.
@@ -328,18 +328,18 @@ async def asyncio(
 
      >**Required Scope(s):** `data:read` for disconnects, `voice:read` for plan changes; at least one
 
-    Every change booked on your account for a later date, in one list,
-    soonest first: a data service disconnect booked for a later day, and a
-    trunk plan or channel change waiting for the start of the next billing
-    cycle. Each can be cancelled with `DELETE /account/booked-changes/{id}`
+    Returns every change booked on your account for a later date, in one list,
+    soonest first. That covers a data service disconnect booked for a later
+    day, and a trunk plan or channel change waiting for the start of the next
+    billing cycle. You can cancel each with `DELETE /account/booked-changes/{id}`
     before its date. A change that has taken effect, been cancelled or failed
-    on its date is no longer listed; `bookedChange.applied`,
+    on its date is no longer listed. `bookedChange.applied`,
     `bookedChange.cancelled` and `bookedChange.failed` say when that happens.
 
-    A key lists only the kinds it may read: without `voice:read` there are no
-    plan changes, without `data:read` no disconnects. Asking for a `kind` the
-    key may not read is a `403`. The same change shows on the data service
-    and the trunk reads, as their `bookedChange`.
+    A key lists only the kinds it may read. Without `voice:read` there are no
+    plan changes, and without `data:read` there are no disconnects. Asking for
+    a `kind` the key may not read is a `403`. The same change shows on the data
+    service and the trunk reads, as their `bookedChange`.
 
     Args:
         kind (str | Unset):  Example: planChange.

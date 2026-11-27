@@ -39,13 +39,13 @@ class BillingInvoiceLine:
             description (str | Unset):  Example: NBN 100/20 — January 2024.
             product (None | str | Unset): The product the line charges for, as the invoice names it. Example: NBN 100/20.
             quantity (int | Unset):
-            unit_price (str | Unset): The unit price without GST, to up to 5 decimal places. Deprecated: read
+            unit_price (str | Unset): The unit price without GST, to up to 5 decimal places. Deprecated. Read
                 `unitPriceExGst`. Example: 49.95.
             unit_price_ex_gst (str | Unset): The unit price without GST, to up to 5 decimal places. Example: 49.95.
-            unit_price_gst (str | Unset): The GST on one unit; `0.00` on a GST-free line. Example: 4.995.
+            unit_price_gst (str | Unset): The GST on one unit. `0.00` on a GST-free line. Example: 4.995.
             unit_price_inc_gst (str | Unset): The unit price with GST. Example: 54.945.
-            total (str | Unset): The line total with GST. Deprecated: read `totalIncGst`. Example: 54.95.
-            tax (str | Unset): The GST on the line. Deprecated: read `totalGst`. Example: 5.00.
+            total (str | Unset): The line total with GST. Deprecated. Read `totalIncGst`. Example: 54.95.
+            tax (str | Unset): The GST on the line. Deprecated. Read `totalGst`. Example: 5.00.
             total_ex_gst (str | Unset): The line total without GST. Example: 49.95.
             total_gst (str | Unset): The GST on the line, as the invoice charged it. Example: 5.00.
             total_inc_gst (str | Unset): The line total with GST. Lines add up to the invoice's `totalIncGst`. Example:
@@ -53,30 +53,31 @@ class BillingInvoiceLine:
             currency (str | Unset):  Example: AUD.
             service_type (BillingInvoiceLineServiceTypeType1 | BillingInvoiceLineServiceTypeType2Type1 |
                 BillingInvoiceLineServiceTypeType3Type1 | None | Unset): The kind of service the line bills. Null for an
-                account-level line, or a service the API does not read.
-            service_ref (None | str | Unset): The service, named as its own routes name it: a data service's `GET
-                /data/services/{ref}`, a trunk's SIP username, a fax plan's or VPN user's id, a transit service's number. Null
-                for an account-level line. Example: AVC000123456789.
+                account-level line or a service the API does not read.
+            service_ref (None | str | Unset): The service, named as its own routes name it. For a data service that is the
+                `{ref}` in `GET /data/services/{ref}`. For a trunk it is the SIP username. For a fax plan or VPN user it is the
+                id. For a transit service it is the number. Null for an account-level line. Example: AVC000123456789.
             service_category (None | str | Unset): The broad category the line bills under.
             end_user (None | str | Unset): The end user's number when the service belongs to one of your end users. Example:
                 E-100045.
             group (None | str | Unset): The section of the invoice the line prints under. Example: voice.
             invoice_group (None | str | Unset): The name of the invoice group you placed the line's service in, as it stood
-                when the invoice was built. Null for a line in no group, which prints under Other. Example: Brisbane office.
-            invoice_group_id (None | Unset | UUID): The invoice group's public id, as GET /account/invoice-groups names it.
-                Null once the group has been removed. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
+                when we built the invoice. Null for a line in no group. That line prints under Other. Example: Brisbane office.
+            invoice_group_id (None | Unset | UUID): The invoice group's public id, as `GET /account/invoice-groups` names
+                it. Null once the group has been removed. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
             invoice_label (None | str | Unset): The service's own billing label when the invoice was built. Example: Level 3
                 reception.
-            po_number (None | str | Unset): The purchase order number in effect for the line, the service's own or else its
-                group's. Example: PO-4471.
-            cost_centre (None | str | Unset): The cost centre in effect for the line, the service's own or else its group's.
-                Example: CC-210.
+            po_number (None | str | Unset): The purchase order number in effect for the line. It is the service's own, or
+                else its group's. Example: PO-4471.
+            cost_centre (None | str | Unset): The cost centre in effect for the line. It is the service's own, or else its
+                group's. Example: CC-210.
             period_start (datetime.date | None | Unset): The first day the line bills for. Null for a one-off charge.
             period_end (datetime.date | None | Unset): The last day the line bills for.
-            detail (list[BillingLineDetailRow] | Unset): The rows behind the line, as the portal opens them: the calls a
-                usage line charges, or a transit burst settlement. At most 50; `detailHref` pages the rest.
+            detail (list[BillingLineDetailRow] | Unset): The rows behind the line, as the portal opens them. For a usage
+                line these are the calls it charges. For a transit burst line it is the burst settlement. At most 50 come here.
+                `detailHref` pages the rest.
             detail_total (int | Unset): How many rows are behind the line in all.
-            detail_href (None | str | Unset): Where to page every row when there are more than `detail` carries; null
+            detail_href (None | str | Unset): Where to page every row when there are more than `detail` carries. Null
                 otherwise.
      """
 

@@ -113,9 +113,10 @@ def sync_detailed(
 ) -> Response[Error | PostVpnGroupsResponse201]:
     """ Create a VPN Group
 
-     Create an access group. A `split` group needs at least one destination,
-    and none may name a reserved or Check Networks network: such a
-    destination is `422` naming `destinations`. A `full` group keeps none.
+     Creates an access group. A `split` group needs at least one destination.
+    No destination may name a reserved or Check Networks network. Such a
+    destination answers `422` naming `destinations`. A `full` group keeps no
+    destinations.
 
     Args:
         idempotency_key (str | Unset):
@@ -151,9 +152,10 @@ def sync(
 ) -> Error | PostVpnGroupsResponse201 | None:
     """ Create a VPN Group
 
-     Create an access group. A `split` group needs at least one destination,
-    and none may name a reserved or Check Networks network: such a
-    destination is `422` naming `destinations`. A `full` group keeps none.
+     Creates an access group. A `split` group needs at least one destination.
+    No destination may name a reserved or Check Networks network. Such a
+    destination answers `422` naming `destinations`. A `full` group keeps no
+    destinations.
 
     Args:
         idempotency_key (str | Unset):
@@ -184,9 +186,10 @@ async def asyncio_detailed(
 ) -> Response[Error | PostVpnGroupsResponse201]:
     """ Create a VPN Group
 
-     Create an access group. A `split` group needs at least one destination,
-    and none may name a reserved or Check Networks network: such a
-    destination is `422` naming `destinations`. A `full` group keeps none.
+     Creates an access group. A `split` group needs at least one destination.
+    No destination may name a reserved or Check Networks network. Such a
+    destination answers `422` naming `destinations`. A `full` group keeps no
+    destinations.
 
     Args:
         idempotency_key (str | Unset):
@@ -222,9 +225,10 @@ async def asyncio(
 ) -> Error | PostVpnGroupsResponse201 | None:
     """ Create a VPN Group
 
-     Create an access group. A `split` group needs at least one destination,
-    and none may name a reserved or Check Networks network: such a
-    destination is `422` naming `destinations`. A `full` group keeps none.
+     Creates an access group. A `split` group needs at least one destination.
+    No destination may name a reserved or Check Networks network. Such a
+    destination answers `422` naming `destinations`. A `full` group keeps no
+    destinations.
 
     Args:
         idempotency_key (str | Unset):

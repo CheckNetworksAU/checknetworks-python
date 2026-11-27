@@ -27,12 +27,12 @@ T = TypeVar("T", bound="DelayedOrderItem")
 class DelayedOrderItem:
     """ 
         Attributes:
-            id (str | Unset): The Check Networks Delayed Order Reference #
+            id (str | Unset): The Check Networks Delayed Order Reference #.
             carrier (str | Unset): The network the order will be placed on when it submits. Example: opticomm.
-            status (DelayedOrderItemStatus | Unset): The status of the Delayed Order Example: Delayed.
-            submit_date_time (datetime.datetime | None | Unset): When this Delayed Order submits; null while it is held for
-                you: it was not sent at its time and needs you (see `heldForAction` on `order.delayed`). Submit it now, give it
-                a new time, or cancel it.
+            status (DelayedOrderItemStatus | Unset): The status of the Delayed Order. Example: Delayed.
+            submit_date_time (datetime.datetime | None | Unset): When this Delayed Order submits. Null while it is held for
+                you. That means it was not sent at its time and needs you (see `heldForAction` on `order.delayed`). Submit it
+                now, give it a new time, or cancel it.
      """
 
     id: str | Unset = UNSET

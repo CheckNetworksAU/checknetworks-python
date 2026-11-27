@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_service_test_avc_body import PostServiceTestAvcBody
 from ...models.post_service_test_avc_response_200 import PostServiceTestAvcResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostServiceTestAvcBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,7 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostServiceTestAvcBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostServiceTestAvcResponse200]:
     """ Request nbn™ run a test for a TC4 Service (AVC #)
@@ -143,18 +145,18 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request nbn™ run a diagnostic test against an Access Virtual Circuit
-    (AVC). Use the /diagnostics/{testRef} endpoint to retrieve the results.
-    A webhook subscribed to `diagnostic.completed` is told once the test
-    finishes, with its result, so you need not poll.
+    Asks nbn™ to run a diagnostic test against an Access Virtual Circuit
+    (AVC). Get the results from the /diagnostics/{testRef} endpoint. You do
+    not need to poll. A webhook subscribed to `diagnostic.completed` gets the
+    result when the test finishes.
 
-    Every request here reaches nbn™, and some tests (a Port Reset, an NTD
-    Reset) drop the end user's service while they run. To try this call
+    Every request here reaches nbn™. Some tests drop the end user's service
+    while they run, such as a Port Reset or an NTD Reset. To try this call
     without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostServiceTestAvcBody):
 
     Raises:
@@ -182,7 +184,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostServiceTestAvcBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostServiceTestAvcResponse200 | None:
     """ Request nbn™ run a test for a TC4 Service (AVC #)
@@ -191,18 +193,18 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request nbn™ run a diagnostic test against an Access Virtual Circuit
-    (AVC). Use the /diagnostics/{testRef} endpoint to retrieve the results.
-    A webhook subscribed to `diagnostic.completed` is told once the test
-    finishes, with its result, so you need not poll.
+    Asks nbn™ to run a diagnostic test against an Access Virtual Circuit
+    (AVC). Get the results from the /diagnostics/{testRef} endpoint. You do
+    not need to poll. A webhook subscribed to `diagnostic.completed` gets the
+    result when the test finishes.
 
-    Every request here reaches nbn™, and some tests (a Port Reset, an NTD
-    Reset) drop the end user's service while they run. To try this call
+    Every request here reaches nbn™. Some tests drop the end user's service
+    while they run, such as a Port Reset or an NTD Reset. To try this call
     without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostServiceTestAvcBody):
 
     Raises:
@@ -225,7 +227,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostServiceTestAvcBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostServiceTestAvcResponse200]:
     """ Request nbn™ run a test for a TC4 Service (AVC #)
@@ -234,18 +236,18 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request nbn™ run a diagnostic test against an Access Virtual Circuit
-    (AVC). Use the /diagnostics/{testRef} endpoint to retrieve the results.
-    A webhook subscribed to `diagnostic.completed` is told once the test
-    finishes, with its result, so you need not poll.
+    Asks nbn™ to run a diagnostic test against an Access Virtual Circuit
+    (AVC). Get the results from the /diagnostics/{testRef} endpoint. You do
+    not need to poll. A webhook subscribed to `diagnostic.completed` gets the
+    result when the test finishes.
 
-    Every request here reaches nbn™, and some tests (a Port Reset, an NTD
-    Reset) drop the end user's service while they run. To try this call
+    Every request here reaches nbn™. Some tests drop the end user's service
+    while they run, such as a Port Reset or an NTD Reset. To try this call
     without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostServiceTestAvcBody):
 
     Raises:
@@ -273,7 +275,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostServiceTestAvcBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostServiceTestAvcResponse200 | None:
     """ Request nbn™ run a test for a TC4 Service (AVC #)
@@ -282,18 +284,18 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request nbn™ run a diagnostic test against an Access Virtual Circuit
-    (AVC). Use the /diagnostics/{testRef} endpoint to retrieve the results.
-    A webhook subscribed to `diagnostic.completed` is told once the test
-    finishes, with its result, so you need not poll.
+    Asks nbn™ to run a diagnostic test against an Access Virtual Circuit
+    (AVC). Get the results from the /diagnostics/{testRef} endpoint. You do
+    not need to poll. A webhook subscribed to `diagnostic.completed` gets the
+    result when the test finishes.
 
-    Every request here reaches nbn™, and some tests (a Port Reset, an NTD
-    Reset) drop the end user's service while they run. To try this call
+    Every request here reaches nbn™. Some tests drop the end user's service
+    while they run, such as a Port Reset or an NTD Reset. To try this call
     without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostServiceTestAvcBody):
 
     Raises:

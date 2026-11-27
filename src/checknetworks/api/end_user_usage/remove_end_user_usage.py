@@ -115,8 +115,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a record no held or issued invoice carries yet. A billed record is
-    refused with `422`: correct the invoice with a credit note instead.
+    Removes a record that no held or issued invoice carries yet. A billed
+    record is refused with `422`. Correct the invoice with a credit note
+    instead.
 
     Args:
         usage_id (UUID):
@@ -154,8 +155,9 @@ def sync(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a record no held or issued invoice carries yet. A billed record is
-    refused with `422`: correct the invoice with a credit note instead.
+    Removes a record that no held or issued invoice carries yet. A billed
+    record is refused with `422`. Correct the invoice with a credit note
+    instead.
 
     Args:
         usage_id (UUID):
@@ -188,8 +190,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a record no held or issued invoice carries yet. A billed record is
-    refused with `422`: correct the invoice with a credit note instead.
+    Removes a record that no held or issued invoice carries yet. A billed
+    record is refused with `422`. Correct the invoice with a credit note
+    instead.
 
     Args:
         usage_id (UUID):
@@ -227,8 +230,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a record no held or issued invoice carries yet. A billed record is
-    refused with `422`: correct the invoice with a credit note instead.
+    Removes a record that no held or issued invoice carries yet. A billed
+    record is refused with `422`. Correct the invoice with a credit note
+    instead.
 
     Args:
         usage_id (UUID):

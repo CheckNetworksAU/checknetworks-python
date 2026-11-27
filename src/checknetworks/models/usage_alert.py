@@ -34,22 +34,22 @@ class UsageAlert:
 
         Attributes:
             id (UUID): The alert's public id. Example: 3b9e6f2c-8a41-4d7e-b5c2-91f0a6d4e8b3.
-            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday`: call charges today, without GST.
-                `callSpendMonth`: call charges this month, without GST. `minutesMonth`: minutes of answered calls this month.
-                `smsMonth`: messages sent this month. Days and months run on the Brisbane calendar our bill runs on. Only the
-                call metrics can be limited to one trunk.
-            trunk (None | str): The SIP trunk the alert watches, by its `sipUsername`; `null` watches the whole account.
+            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday` is call charges today, without GST.
+                `callSpendMonth` is call charges this month, without GST. `minutesMonth` is minutes of answered calls this
+                month. `smsMonth` is messages sent this month. Days and months run on the Brisbane calendar our bill runs on.
+                Only the call metrics can be limited to one trunk.
+            trunk (None | str): The SIP trunk the alert watches, by its `sipUsername`. `null` watches the whole account.
                 Only the call metrics take a trunk. Example: acme-sip-01.
             threshold (str): Dollars without GST for a spend metric (`"50.00"`), otherwise a whole number of minutes or
                 messages (`"1000"`). Example: 50.00.
-            currency (None | str): The threshold's currency for a spend metric; `null` otherwise. Example: AUD.
+            currency (None | str): The threshold's currency for a spend metric. `null` otherwise. Example: AUD.
             channels (list[UsageAlertChannelsItem]): How the alert's recipients are told. Empty sends only the webhook
                 event.
-            recipients (list[UsageAlertRecipient]): Who this alert goes to, oldest first: up to 10 addresses and 10 mobiles.
-                Only these people are told; there is no fallback to your billing contact or your credit alert recipients, so an
-                alert with none sends only the webhook event.
+            recipients (list[UsageAlertRecipient]): Who this alert goes to, oldest first. It takes up to 10 addresses and 10
+                mobiles. We tell only these people. There is no fallback to your billing contact or your credit alert
+                recipients. An alert with none sends only the webhook event.
             enabled (bool):
-            last_fired_at (datetime.datetime | None): When the alert last went off; `null` if it never has.
+            last_fired_at (datetime.datetime | None): When the alert last went off. `null` if it never has.
             last_fired_period (None | str): The day (`YYYY-MM-DD`) or month (`YYYY-MM`) it last went off for.
             created_at (datetime.datetime | None):
      """

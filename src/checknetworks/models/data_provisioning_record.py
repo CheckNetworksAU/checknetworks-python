@@ -34,18 +34,18 @@ class DataProvisioningRecord:
             id (str | Unset): The provisioning request reference. Example: PRQ123456789011.
             href (str | Unset): Link to this provisioning request on the Check Networks API.
             order_id (None | str | Unset): The order this provisioning belongs to. Example: ORD010258996360.
-            status (DataProvisioningRecordStatus | Unset): Pending while the carrier is still working the order; Complete
+            status (DataProvisioningRecordStatus | Unset): Pending while the carrier is still working the order. Complete
                 once the service is built and everything below is final.
             delivery_mode (DataProvisioningRecordDeliveryMode | Unset): How the service is handed to you.
             protocol (DataProvisioningRecordProtocol | Unset): The Layer 3 session protocol. Null for Layer 2.
             static_ip (bool | None | Unset): Whether the IPv4 address is held stable. Null for Layer 2.
             ipv6 (bool | None | Unset): Whether IPv6 is provisioned. Null for Layer 2.
-            handoff (None | str | Unset): Layer 2 only — the interconnect this service hands off on.
-            s_tag (int | None | Unset): Layer 2 only — the outer VLAN.
-            c_tag (int | None | Unset): Layer 2 only — the inner VLAN. Your chosen one while pending, the allocated one once
-                complete.
-            pppoe_username (None | str | Unset): PPPoE only — the login the CPE dials with, once it exists.
-            service_id (None | str | Unset): The service this produced (AVC
+            handoff (None | str | Unset): Layer 2 only. The interconnect this service hands off on.
+            s_tag (int | None | Unset): Layer 2 only. The outer VLAN.
+            c_tag (int | None | Unset): Layer 2 only. The inner VLAN. It is the one you chose while pending, and the one we
+                allocated once complete.
+            pppoe_username (None | str | Unset): PPPoE only. The login the CPE dials with, once it exists.
+            service_id (None | str | Unset): The service this produced, as an AVC or OVC id, once assigned.
      """
 
     id: str | Unset = UNSET

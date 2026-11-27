@@ -22,7 +22,7 @@ T = TypeVar("T", bound="InvoiceGroupInput")
 
 @_attrs_define
 class InvoiceGroupInput:
-    """ A group's fields. On create, `name` is required; on update, only the fields sent change, and a blank or null
+    """ A group's fields. On create, `name` is required. On update, only the fields you send change. A blank or null
     description, PO or cost centre clears it.
 
         Attributes:

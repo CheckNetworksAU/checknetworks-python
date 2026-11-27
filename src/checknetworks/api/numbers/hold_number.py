@@ -122,17 +122,17 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Hold one of our numbers from `GET /numbers/available` (a `stock` single)
-    for 24 hours while you finish the order, as picking a number in the
-    portal does, so nobody else can take it. Order it with `POST /numbers`
-    and the `holdId`. A hold cannot be extended; once `heldUntil` passes, the
-    order answers `422` with the code `hold_expired`, and you can hold the
-    number again if it is still free.
+    Holds one of our numbers from `GET /numbers/available` (a `stock` single)
+    for 24 hours while you finish the order. Picking a number in the portal
+    does the same. Nobody else can take it while it is held. Order it with
+    `POST /numbers` and the `holdId`. A hold cannot be extended. Once
+    `heldUntil` passes, the order answers `422` with the code `hold_expired`.
+    You can hold the number again if it is still free.
 
     Your account may hold 50 numbers at once, counting numbers being
-    ordered. A hold past that answers `409` saying so, until one of them is
-    ordered or its hold ends. Ask us if you need more. A `409` also means
-    somebody else has just taken the number.
+    ordered. A hold past that answers `409` saying so. It keeps answering
+    that until one of them is ordered or its hold ends. Ask us if you need
+    more. A `409` also means somebody else has just taken the number.
 
     Args:
         idempotency_key (str | Unset):
@@ -170,17 +170,17 @@ def sync(
 
      >**Required Scope(s):** voice:create
 
-    Hold one of our numbers from `GET /numbers/available` (a `stock` single)
-    for 24 hours while you finish the order, as picking a number in the
-    portal does, so nobody else can take it. Order it with `POST /numbers`
-    and the `holdId`. A hold cannot be extended; once `heldUntil` passes, the
-    order answers `422` with the code `hold_expired`, and you can hold the
-    number again if it is still free.
+    Holds one of our numbers from `GET /numbers/available` (a `stock` single)
+    for 24 hours while you finish the order. Picking a number in the portal
+    does the same. Nobody else can take it while it is held. Order it with
+    `POST /numbers` and the `holdId`. A hold cannot be extended. Once
+    `heldUntil` passes, the order answers `422` with the code `hold_expired`.
+    You can hold the number again if it is still free.
 
     Your account may hold 50 numbers at once, counting numbers being
-    ordered. A hold past that answers `409` saying so, until one of them is
-    ordered or its hold ends. Ask us if you need more. A `409` also means
-    somebody else has just taken the number.
+    ordered. A hold past that answers `409` saying so. It keeps answering
+    that until one of them is ordered or its hold ends. Ask us if you need
+    more. A `409` also means somebody else has just taken the number.
 
     Args:
         idempotency_key (str | Unset):
@@ -213,17 +213,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Hold one of our numbers from `GET /numbers/available` (a `stock` single)
-    for 24 hours while you finish the order, as picking a number in the
-    portal does, so nobody else can take it. Order it with `POST /numbers`
-    and the `holdId`. A hold cannot be extended; once `heldUntil` passes, the
-    order answers `422` with the code `hold_expired`, and you can hold the
-    number again if it is still free.
+    Holds one of our numbers from `GET /numbers/available` (a `stock` single)
+    for 24 hours while you finish the order. Picking a number in the portal
+    does the same. Nobody else can take it while it is held. Order it with
+    `POST /numbers` and the `holdId`. A hold cannot be extended. Once
+    `heldUntil` passes, the order answers `422` with the code `hold_expired`.
+    You can hold the number again if it is still free.
 
     Your account may hold 50 numbers at once, counting numbers being
-    ordered. A hold past that answers `409` saying so, until one of them is
-    ordered or its hold ends. Ask us if you need more. A `409` also means
-    somebody else has just taken the number.
+    ordered. A hold past that answers `409` saying so. It keeps answering
+    that until one of them is ordered or its hold ends. Ask us if you need
+    more. A `409` also means somebody else has just taken the number.
 
     Args:
         idempotency_key (str | Unset):
@@ -261,17 +261,17 @@ async def asyncio(
 
      >**Required Scope(s):** voice:create
 
-    Hold one of our numbers from `GET /numbers/available` (a `stock` single)
-    for 24 hours while you finish the order, as picking a number in the
-    portal does, so nobody else can take it. Order it with `POST /numbers`
-    and the `holdId`. A hold cannot be extended; once `heldUntil` passes, the
-    order answers `422` with the code `hold_expired`, and you can hold the
-    number again if it is still free.
+    Holds one of our numbers from `GET /numbers/available` (a `stock` single)
+    for 24 hours while you finish the order. Picking a number in the portal
+    does the same. Nobody else can take it while it is held. Order it with
+    `POST /numbers` and the `holdId`. A hold cannot be extended. Once
+    `heldUntil` passes, the order answers `422` with the code `hold_expired`.
+    You can hold the number again if it is still free.
 
     Your account may hold 50 numbers at once, counting numbers being
-    ordered. A hold past that answers `409` saying so, until one of them is
-    ordered or its hold ends. Ask us if you need more. A `409` also means
-    somebody else has just taken the number.
+    ordered. A hold past that answers `409` saying so. It keeps answering
+    that until one of them is ordered or its hold ends. Ask us if you need
+    more. A `409` also means somebody else has just taken the number.
 
     Args:
         idempotency_key (str | Unset):

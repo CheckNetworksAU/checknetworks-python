@@ -23,10 +23,10 @@ T = TypeVar("T", bound="PatchUpdateInstallationDispatchBody")
 class PatchUpdateInstallationDispatchBody:
     """ 
         Attributes:
-            order_id (str): NBN Order ID to update the Dispatch Details for.
+            order_id (str): The nbn Order ID to update the Dispatch Details for.
                 For Example: "ORD000000000000"
-            authority_to_leave (bool): Does NBN have the authority to leave the device?
-            delivery_instructions (str | Unset): Instructions for delivery
+            authority_to_leave (bool): Whether nbn has the authority to leave the device.
+            delivery_instructions (str | Unset): Instructions for the delivery.
             delivery_contact_type (str | Unset): Delivery Contact, Type of Contact
             delivery_contact_name (str | Unset): Delivery Contact, Name of the Contact Person
             delivery_contact_phone (str | Unset): Delivery Contact, Contact Phone Number

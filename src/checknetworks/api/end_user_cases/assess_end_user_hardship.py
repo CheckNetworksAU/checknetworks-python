@@ -134,16 +134,16 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    The outcome of an application under assessment: `approve` makes it an
-    active arrangement and sends the end user the written confirmation;
-    `decline` closes it and tells them the outcome. A case not under
-    assessment is a 409.
+    Records the outcome of an application under assessment. Send `decision`
+    as `approve` to make it an active arrangement. We send the end user the
+    written confirmation. Send `decline` to close it. We tell the end user
+    the outcome. A case that is not under assessment answers 409.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
-    Industry Standard 2024 as one made in the portal, and you are
-    responsible for meeting them. It is recorded as the API key's own
-    decision, with no user.
+    Industry Standard 2024 as one made in the portal. You are responsible
+    for meeting them. We record it as the API key's own decision, with no
+    user.
 
     Args:
         end_user (str):
@@ -187,16 +187,16 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    The outcome of an application under assessment: `approve` makes it an
-    active arrangement and sends the end user the written confirmation;
-    `decline` closes it and tells them the outcome. A case not under
-    assessment is a 409.
+    Records the outcome of an application under assessment. Send `decision`
+    as `approve` to make it an active arrangement. We send the end user the
+    written confirmation. Send `decline` to close it. We tell the end user
+    the outcome. A case that is not under assessment answers 409.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
-    Industry Standard 2024 as one made in the portal, and you are
-    responsible for meeting them. It is recorded as the API key's own
-    decision, with no user.
+    Industry Standard 2024 as one made in the portal. You are responsible
+    for meeting them. We record it as the API key's own decision, with no
+    user.
 
     Args:
         end_user (str):
@@ -235,16 +235,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    The outcome of an application under assessment: `approve` makes it an
-    active arrangement and sends the end user the written confirmation;
-    `decline` closes it and tells them the outcome. A case not under
-    assessment is a 409.
+    Records the outcome of an application under assessment. Send `decision`
+    as `approve` to make it an active arrangement. We send the end user the
+    written confirmation. Send `decline` to close it. We tell the end user
+    the outcome. A case that is not under assessment answers 409.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
-    Industry Standard 2024 as one made in the portal, and you are
-    responsible for meeting them. It is recorded as the API key's own
-    decision, with no user.
+    Industry Standard 2024 as one made in the portal. You are responsible
+    for meeting them. We record it as the API key's own decision, with no
+    user.
 
     Args:
         end_user (str):
@@ -288,16 +288,16 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    The outcome of an application under assessment: `approve` makes it an
-    active arrangement and sends the end user the written confirmation;
-    `decline` closes it and tells them the outcome. A case not under
-    assessment is a 409.
+    Records the outcome of an application under assessment. Send `decision`
+    as `approve` to make it an active arrangement. We send the end user the
+    written confirmation. Send `decline` to close it. We tell the end user
+    the outcome. A case that is not under assessment answers 409.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
-    Industry Standard 2024 as one made in the portal, and you are
-    responsible for meeting them. It is recorded as the API key's own
-    decision, with no user.
+    Industry Standard 2024 as one made in the portal. You are responsible
+    for meeting them. We record it as the API key's own decision, with no
+    user.
 
     Args:
         end_user (str):

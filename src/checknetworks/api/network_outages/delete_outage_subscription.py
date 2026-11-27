@@ -108,9 +108,9 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Stops our outage notices to one of your subscriptions, pending or
-    active, at once. One your keys did not subscribe is a 404, as an unknown
-    id is.
+    Stops our outage notices to one of your subscriptions at once, whether
+    it is pending or active. A subscription your keys did not create answers
+    `404`, as an unknown id does.
 
     Args:
         id (UUID):
@@ -148,9 +148,9 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Stops our outage notices to one of your subscriptions, pending or
-    active, at once. One your keys did not subscribe is a 404, as an unknown
-    id is.
+    Stops our outage notices to one of your subscriptions at once, whether
+    it is pending or active. A subscription your keys did not create answers
+    `404`, as an unknown id does.
 
     Args:
         id (UUID):
@@ -183,9 +183,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Stops our outage notices to one of your subscriptions, pending or
-    active, at once. One your keys did not subscribe is a 404, as an unknown
-    id is.
+    Stops our outage notices to one of your subscriptions at once, whether
+    it is pending or active. A subscription your keys did not create answers
+    `404`, as an unknown id does.
 
     Args:
         id (UUID):
@@ -223,9 +223,9 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Stops our outage notices to one of your subscriptions, pending or
-    active, at once. One your keys did not subscribe is a 404, as an unknown
-    id is.
+    Stops our outage notices to one of your subscriptions at once, whether
+    it is pending or active. A subscription your keys did not create answers
+    `404`, as an unknown id does.
 
     Args:
         id (UUID):

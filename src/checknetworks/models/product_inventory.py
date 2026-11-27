@@ -48,9 +48,9 @@ class ProductInventory:
             related_place (RelatedPlace | Unset):
             product_ref (list[Product] | Unset):
             product_specification (list[ProductSpecification] | Unset):
-            suspension_takes_effect (ProductInventorySuspensionTakesEffect | Unset): Check Networks' own field, present only
-                while we hold the service suspended (the carrier's product stays Active): how soon the suspension takes effect.
-                Absent otherwise. Example: within 15 minutes.
+            suspension_takes_effect (ProductInventorySuspensionTakesEffect | Unset): Our own field. It is present only while
+                we hold the service suspended, and the carrier's product stays Active. It says how soon the suspension takes
+                effect. Absent otherwise. Example: within 15 minutes.
             type_ (str | Unset):
             base_type (str | Unset):
      """

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_data_service_health_response_202 import PostDataServiceHealthResponse202
 from ...models.post_data_service_health_response_409 import PostDataServiceHealthResponse409
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -124,29 +126,30 @@ def sync_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceHealthResponse202 | PostDataServiceHealthResponse409]:
     """ Request a Service Health Report
 
-     Ask the carrier for a new health report on the service, as the portal's
-    service page does. The same call for an NBN and an Opticomm service.
-    This is a request to the carrier, so it needs `data:update`.
+     Asks the carrier for a new health report on the service, as the portal's
+    service page does. The call is the same for an NBN and an Opticomm
+    service. This is a request to the carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the report is asked for, and gives its `id`. It is on GET
-    /data/health/{id} once the carrier answers, and the
+    `202` says we asked for the report, and gives its `id`. Once the carrier
+    answers, the report is on GET /data/health/{id}, and the
     `serviceHealth.reportReady` webhook says when. `409` says a report is
-    already on its way: `error.reportId` names it. A report still not
+    already on its way, and `error.reportId` names it. A report still not
     answered after an hour no longer blocks a new one.
 
-    The carrier's own calls (POST /nbn/service_health/service/{serviceRef},
-    POST /opticomm/serviceHealth) still work, with the carrier's bodies.
+    The carrier's own calls still work, with the carrier's bodies. They are
+    POST /nbn/service_health/service/{serviceRef} and
+    POST /opticomm/serviceHealth.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,29 +176,30 @@ def sync(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceHealthResponse202 | PostDataServiceHealthResponse409 | None:
     """ Request a Service Health Report
 
-     Ask the carrier for a new health report on the service, as the portal's
-    service page does. The same call for an NBN and an Opticomm service.
-    This is a request to the carrier, so it needs `data:update`.
+     Asks the carrier for a new health report on the service, as the portal's
+    service page does. The call is the same for an NBN and an Opticomm
+    service. This is a request to the carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the report is asked for, and gives its `id`. It is on GET
-    /data/health/{id} once the carrier answers, and the
+    `202` says we asked for the report, and gives its `id`. Once the carrier
+    answers, the report is on GET /data/health/{id}, and the
     `serviceHealth.reportReady` webhook says when. `409` says a report is
-    already on its way: `error.reportId` names it. A report still not
+    already on its way, and `error.reportId` names it. A report still not
     answered after an hour no longer blocks a new one.
 
-    The carrier's own calls (POST /nbn/service_health/service/{serviceRef},
-    POST /opticomm/serviceHealth) still work, with the carrier's bodies.
+    The carrier's own calls still work, with the carrier's bodies. They are
+    POST /nbn/service_health/service/{serviceRef} and
+    POST /opticomm/serviceHealth.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,29 +221,30 @@ async def asyncio_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceHealthResponse202 | PostDataServiceHealthResponse409]:
     """ Request a Service Health Report
 
-     Ask the carrier for a new health report on the service, as the portal's
-    service page does. The same call for an NBN and an Opticomm service.
-    This is a request to the carrier, so it needs `data:update`.
+     Asks the carrier for a new health report on the service, as the portal's
+    service page does. The call is the same for an NBN and an Opticomm
+    service. This is a request to the carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the report is asked for, and gives its `id`. It is on GET
-    /data/health/{id} once the carrier answers, and the
+    `202` says we asked for the report, and gives its `id`. Once the carrier
+    answers, the report is on GET /data/health/{id}, and the
     `serviceHealth.reportReady` webhook says when. `409` says a report is
-    already on its way: `error.reportId` names it. A report still not
+    already on its way, and `error.reportId` names it. A report still not
     answered after an hour no longer blocks a new one.
 
-    The carrier's own calls (POST /nbn/service_health/service/{serviceRef},
-    POST /opticomm/serviceHealth) still work, with the carrier's bodies.
+    The carrier's own calls still work, with the carrier's bodies. They are
+    POST /nbn/service_health/service/{serviceRef} and
+    POST /opticomm/serviceHealth.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -266,29 +271,30 @@ async def asyncio(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceHealthResponse202 | PostDataServiceHealthResponse409 | None:
     """ Request a Service Health Report
 
-     Ask the carrier for a new health report on the service, as the portal's
-    service page does. The same call for an NBN and an Opticomm service.
-    This is a request to the carrier, so it needs `data:update`.
+     Asks the carrier for a new health report on the service, as the portal's
+    service page does. The call is the same for an NBN and an Opticomm
+    service. This is a request to the carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the report is asked for, and gives its `id`. It is on GET
-    /data/health/{id} once the carrier answers, and the
+    `202` says we asked for the report, and gives its `id`. Once the carrier
+    answers, the report is on GET /data/health/{id}, and the
     `serviceHealth.reportReady` webhook says when. `409` says a report is
-    already on its way: `error.reportId` names it. A report still not
+    already on its way, and `error.reportId` names it. A report still not
     answered after an hour no longer blocks a new one.
 
-    The carrier's own calls (POST /nbn/service_health/service/{serviceRef},
-    POST /opticomm/serviceHealth) still work, with the carrier's bodies.
+    The carrier's own calls still work, with the carrier's bodies. They are
+    POST /nbn/service_health/service/{serviceRef} and
+    POST /opticomm/serviceHealth.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

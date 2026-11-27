@@ -26,8 +26,8 @@ T = TypeVar("T", bound="ServiceDegradation")
 
 @_attrs_define
 class ServiceDegradation:
-    """ A Potential Service Degradation: the link at the service's point of interconnect is near capacity, so the service
-    may be slower at peak, but is not down. It is not an outage under the Standard, so it carries no register fields.
+    """ A Potential Service Degradation. The link at the service's point of interconnect is near capacity. The service may
+    be slower at peak, but it is not down. It is not an outage under the Standard, so it carries no register fields.
 
         Attributes:
             reference (str):  Example: SD-3KQ7ZP.
@@ -36,7 +36,7 @@ class ServiceDegradation:
             status (ServiceDegradationStatus):
             started_at (datetime.datetime): When we opened it, in UTC.
             resolved_at (datetime.datetime | None):
-            estimated_restoration_at (datetime.datetime | None): When we expect the extra capacity to be in place; null
+            estimated_restoration_at (datetime.datetime | None): When we expect the extra capacity to be in place. Null
                 until we have a date.
             timezone (str):  Example: Australia/Sydney.
             area (str): The affected points of interconnect, e.g. `Sandbox (0SND)`.

@@ -25,8 +25,8 @@ T = TypeVar("T", bound="GetNumberOrderResponse200")
 class GetNumberOrderResponse200:
     """ 
         Attributes:
-            result (NumberOrder): A number order. Accepted is not done: an order is recorded `pending`, the numbers are
-                allocated and routed in the background, usually within a minute, and the order ends `completed` with its numbers
+            result (NumberOrder): A number order. We accept an order before it is done. It starts `pending`. We allocate and
+                route the numbers in the background, usually within a minute. The order then ends `completed` with its numbers,
                 or `failed` with `error`. An order inside a bundle is a `draft`, holding nothing, until the bundle is released.
      """
 

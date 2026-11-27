@@ -116,16 +116,17 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    **Sandbox only** (`https://api.checknetworks.dev`): production answers
-    `404`.
+    **Sandbox only.** Call it on `https://api.checknetworks.dev`. Production
+    answers `404`.
 
-    Wipes your sandbox account's orders, services, bills and callbacks and
-    starts its test addresses again, so a test run starts clean. Its users,
+    Wipes your sandbox account's orders, services, bills and callbacks, and
+    starts its test addresses again. A test run then starts clean. Its users,
     API keys and addresses are kept.
 
-    A sandbox can be reset 3 times in any 24 hours, from here and from API
-    Keys in the production portal together. Past that the reset is refused
-    with `429` and `Retry-After`, the seconds until the next is allowed.
+    You can reset a sandbox 3 times in any 24 hours, counting resets from
+    here and from API Keys in the production portal together. Past that we
+    refuse the reset with `429`. `Retry-After` gives the seconds until the
+    next one is allowed.
 
     Args:
         idempotency_key (str | Unset):
@@ -160,16 +161,17 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    **Sandbox only** (`https://api.checknetworks.dev`): production answers
-    `404`.
+    **Sandbox only.** Call it on `https://api.checknetworks.dev`. Production
+    answers `404`.
 
-    Wipes your sandbox account's orders, services, bills and callbacks and
-    starts its test addresses again, so a test run starts clean. Its users,
+    Wipes your sandbox account's orders, services, bills and callbacks, and
+    starts its test addresses again. A test run then starts clean. Its users,
     API keys and addresses are kept.
 
-    A sandbox can be reset 3 times in any 24 hours, from here and from API
-    Keys in the production portal together. Past that the reset is refused
-    with `429` and `Retry-After`, the seconds until the next is allowed.
+    You can reset a sandbox 3 times in any 24 hours, counting resets from
+    here and from API Keys in the production portal together. Past that we
+    refuse the reset with `429`. `Retry-After` gives the seconds until the
+    next one is allowed.
 
     Args:
         idempotency_key (str | Unset):
@@ -199,16 +201,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    **Sandbox only** (`https://api.checknetworks.dev`): production answers
-    `404`.
+    **Sandbox only.** Call it on `https://api.checknetworks.dev`. Production
+    answers `404`.
 
-    Wipes your sandbox account's orders, services, bills and callbacks and
-    starts its test addresses again, so a test run starts clean. Its users,
+    Wipes your sandbox account's orders, services, bills and callbacks, and
+    starts its test addresses again. A test run then starts clean. Its users,
     API keys and addresses are kept.
 
-    A sandbox can be reset 3 times in any 24 hours, from here and from API
-    Keys in the production portal together. Past that the reset is refused
-    with `429` and `Retry-After`, the seconds until the next is allowed.
+    You can reset a sandbox 3 times in any 24 hours, counting resets from
+    here and from API Keys in the production portal together. Past that we
+    refuse the reset with `429`. `Retry-After` gives the seconds until the
+    next one is allowed.
 
     Args:
         idempotency_key (str | Unset):
@@ -243,16 +246,17 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    **Sandbox only** (`https://api.checknetworks.dev`): production answers
-    `404`.
+    **Sandbox only.** Call it on `https://api.checknetworks.dev`. Production
+    answers `404`.
 
-    Wipes your sandbox account's orders, services, bills and callbacks and
-    starts its test addresses again, so a test run starts clean. Its users,
+    Wipes your sandbox account's orders, services, bills and callbacks, and
+    starts its test addresses again. A test run then starts clean. Its users,
     API keys and addresses are kept.
 
-    A sandbox can be reset 3 times in any 24 hours, from here and from API
-    Keys in the production portal together. Past that the reset is refused
-    with `429` and `Retry-After`, the seconds until the next is allowed.
+    You can reset a sandbox 3 times in any 24 hours, counting resets from
+    here and from API Keys in the production portal together. Past that we
+    refuse the reset with `429`. `Retry-After` gives the seconds until the
+    next one is allowed.
 
     Args:
         idempotency_key (str | Unset):

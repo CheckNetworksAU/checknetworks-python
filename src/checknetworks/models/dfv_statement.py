@@ -25,9 +25,10 @@ T = TypeVar("T", bound="DfvStatement")
 
 @_attrs_define
 class DfvStatement:
-    """ Your own domestic and family violence statement (F2025L00664, ss16-18), shown
-    on your end-user portal once published, else ours. Approval by your most
-    senior executive and publishing are done in the portal, at `portalUrl`.
+    """ Your own domestic and family violence statement, under F2025L00664
+    (ss16-18). Your end-user portal shows yours once it is published, and ours
+    until then. Approval by your most senior executive and publishing both
+    happen in the portal, at `portalUrl`.
 
         Attributes:
             safety_commitment (None | str): s17(2)(a), your safety policies and procedures.
@@ -36,7 +37,7 @@ class DfvStatement:
             contact_instructions (None | str): s17(2)(d), how to contact you for assistance.
             support_organisations (None | str): Your own wording, shown beside the six statutory support services.
             accessibility_note (None | str):
-            interim_notice (None | str): Shown until `supportAvailableFrom`; changing it keeps approval.
+            interim_notice (None | str): Shown until `supportAvailableFrom`. Changing it keeps approval.
             support_available_from (datetime.date | None):
             channels (list[DfvSupportChannel]):
             approval (DfvStatementApprovalType0 | None): Null until approved, and again after a wording change.

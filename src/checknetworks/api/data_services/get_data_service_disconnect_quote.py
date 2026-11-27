@@ -122,14 +122,15 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceDisconnectQuoteResponse200]:
     """ Price a Disconnect
 
-     What disconnecting the service would charge if it ceased on `ceaseOn`,
-    from the same early termination quotes the cease bills, so you can tell
-    your customer before you place it. One line per open subscription: the
-    plan and each add-on; a line past its term charges nothing.
+     Prices what disconnecting the service would charge if it ceased on
+    `ceaseOn`. It uses the same early termination quotes the cease bills, so
+    you can tell your customer before you place the disconnect. There is one
+    line per open subscription, which is the plan and each add-on. A line
+    past its term charges nothing.
 
-    `ceaseOn` is a Sydney calendar day from today to 90 days ahead, the
-    window a disconnect accepts; today by default. Reading the quote books
-    nothing and changes nothing.
+    `ceaseOn` is a Sydney calendar day from today to 90 days ahead. That is
+    the window a disconnect accepts. It defaults to today. Reading the quote
+    books nothing and changes nothing.
 
     Args:
         ref (str):
@@ -165,14 +166,15 @@ def sync(
 ) -> Error | GetDataServiceDisconnectQuoteResponse200 | None:
     """ Price a Disconnect
 
-     What disconnecting the service would charge if it ceased on `ceaseOn`,
-    from the same early termination quotes the cease bills, so you can tell
-    your customer before you place it. One line per open subscription: the
-    plan and each add-on; a line past its term charges nothing.
+     Prices what disconnecting the service would charge if it ceased on
+    `ceaseOn`. It uses the same early termination quotes the cease bills, so
+    you can tell your customer before you place the disconnect. There is one
+    line per open subscription, which is the plan and each add-on. A line
+    past its term charges nothing.
 
-    `ceaseOn` is a Sydney calendar day from today to 90 days ahead, the
-    window a disconnect accepts; today by default. Reading the quote books
-    nothing and changes nothing.
+    `ceaseOn` is a Sydney calendar day from today to 90 days ahead. That is
+    the window a disconnect accepts. It defaults to today. Reading the quote
+    books nothing and changes nothing.
 
     Args:
         ref (str):
@@ -203,14 +205,15 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceDisconnectQuoteResponse200]:
     """ Price a Disconnect
 
-     What disconnecting the service would charge if it ceased on `ceaseOn`,
-    from the same early termination quotes the cease bills, so you can tell
-    your customer before you place it. One line per open subscription: the
-    plan and each add-on; a line past its term charges nothing.
+     Prices what disconnecting the service would charge if it ceased on
+    `ceaseOn`. It uses the same early termination quotes the cease bills, so
+    you can tell your customer before you place the disconnect. There is one
+    line per open subscription, which is the plan and each add-on. A line
+    past its term charges nothing.
 
-    `ceaseOn` is a Sydney calendar day from today to 90 days ahead, the
-    window a disconnect accepts; today by default. Reading the quote books
-    nothing and changes nothing.
+    `ceaseOn` is a Sydney calendar day from today to 90 days ahead. That is
+    the window a disconnect accepts. It defaults to today. Reading the quote
+    books nothing and changes nothing.
 
     Args:
         ref (str):
@@ -246,14 +249,15 @@ async def asyncio(
 ) -> Error | GetDataServiceDisconnectQuoteResponse200 | None:
     """ Price a Disconnect
 
-     What disconnecting the service would charge if it ceased on `ceaseOn`,
-    from the same early termination quotes the cease bills, so you can tell
-    your customer before you place it. One line per open subscription: the
-    plan and each add-on; a line past its term charges nothing.
+     Prices what disconnecting the service would charge if it ceased on
+    `ceaseOn`. It uses the same early termination quotes the cease bills, so
+    you can tell your customer before you place the disconnect. There is one
+    line per open subscription, which is the plan and each add-on. A line
+    past its term charges nothing.
 
-    `ceaseOn` is a Sydney calendar day from today to 90 days ahead, the
-    window a disconnect accepts; today by default. Reading the quote books
-    nothing and changes nothing.
+    `ceaseOn` is a Sydney calendar day from today to 90 days ahead. That is
+    the window a disconnect accepts. It defaults to today. Reading the quote
+    books nothing and changes nothing.
 
     Args:
         ref (str):

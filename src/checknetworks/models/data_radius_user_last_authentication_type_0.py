@@ -28,8 +28,8 @@ class DataRadiusUserLastAuthenticationType0:
         Attributes:
             result (None | str | Unset): Accept or Reject. Example: Accept.
             at (datetime.datetime | None | Unset):  Example: 2026-10-13T00:15:53Z.
-            reason (None | str | Unset): Why a reject happened (for example no_live_service or bad_credential), on our own
-                RADIUS. Null on an accept, and from Kinetix.
+            reason (None | str | Unset): Why a reject happened on our own RADIUS, such as `no_live_service` or
+                `bad_credential`. Null on an accept, and for a service read live.
      """
 
     result: None | str | Unset = UNSET

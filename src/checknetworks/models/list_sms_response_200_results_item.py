@@ -39,7 +39,7 @@ class ListSmsResponse200ResultsItem:
                 sending..
             sent_at (datetime.datetime | Unset):
             created_at (datetime.datetime | None | Unset): When the message was recorded, in UTC.
-            updated_at (datetime.datetime | None | Unset): When the message last changed (its status), in UTC.
+            updated_at (datetime.datetime | None | Unset): When the message last changed, which is its status, in UTC.
      """
 
     id: str | Unset = UNSET

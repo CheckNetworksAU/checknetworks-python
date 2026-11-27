@@ -27,8 +27,8 @@ class ListAccountNoticesResponse200:
     """ 
         Attributes:
             per_page (int):
-            next_cursor (None | str): Pass back as `cursor` for the next page; `null` on the last page or a page that was
-                not full.
+            next_cursor (None | str): Pass it back as `cursor` for the next page. It is `null` on the last page, or on a
+                page that was not full.
             results (list[Notice]):
             total (int | Unset): Notices matching the query. Absent on a cursor page.
             page (int | Unset): The page returned. Absent on a cursor page.

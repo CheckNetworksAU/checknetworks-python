@@ -131,10 +131,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Move an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period; the new one starts
-    today. A line that is not active, or a change onto the plan it is
-    already on, is a 422.
+    Moves an active line to the other plan, from today. The old plan's
+    monthly charge still applies to this billing period. The new one starts
+    today. A line that is not active is a 422. So is a change onto the plan
+    it is already on.
 
     Args:
         username (str):
@@ -175,10 +175,10 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Move an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period; the new one starts
-    today. A line that is not active, or a change onto the plan it is
-    already on, is a 422.
+    Moves an active line to the other plan, from today. The old plan's
+    monthly charge still applies to this billing period. The new one starts
+    today. A line that is not active is a 422. So is a change onto the plan
+    it is already on.
 
     Args:
         username (str):
@@ -214,10 +214,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Move an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period; the new one starts
-    today. A line that is not active, or a change onto the plan it is
-    already on, is a 422.
+    Moves an active line to the other plan, from today. The old plan's
+    monthly charge still applies to this billing period. The new one starts
+    today. A line that is not active is a 422. So is a change onto the plan
+    it is already on.
 
     Args:
         username (str):
@@ -258,10 +258,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Move an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period; the new one starts
-    today. A line that is not active, or a change onto the plan it is
-    already on, is a 422.
+    Moves an active line to the other plan, from today. The old plan's
+    monthly charge still applies to this billing period. The new one starts
+    today. A line that is not active is a 422. So is a change onto the plan
+    it is already on.
 
     Args:
         username (str):

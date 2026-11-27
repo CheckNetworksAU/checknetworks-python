@@ -140,12 +140,12 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Your end users, by name. Archived end users are left out unless you ask
-    for them with `status`.
+    Lists your end users by name. Archived end users are left out unless you
+    ask for them with `status`.
 
-    `q` matches part of the name, the number, or the email. The email of an
-    end user whose contacts a family violence safety record withholds is
-    never matched, so the search cannot confirm it.
+    `q` matches part of the name, the number or the email. It never matches
+    the email of an end user whose contacts a family violence safety record
+    withholds, so the search cannot confirm that email.
 
     Args:
         status (ListEndUsersStatus | Unset):
@@ -192,12 +192,12 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    Your end users, by name. Archived end users are left out unless you ask
-    for them with `status`.
+    Lists your end users by name. Archived end users are left out unless you
+    ask for them with `status`.
 
-    `q` matches part of the name, the number, or the email. The email of an
-    end user whose contacts a family violence safety record withholds is
-    never matched, so the search cannot confirm it.
+    `q` matches part of the name, the number or the email. It never matches
+    the email of an end user whose contacts a family violence safety record
+    withholds, so the search cannot confirm that email.
 
     Args:
         status (ListEndUsersStatus | Unset):
@@ -239,12 +239,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Your end users, by name. Archived end users are left out unless you ask
-    for them with `status`.
+    Lists your end users by name. Archived end users are left out unless you
+    ask for them with `status`.
 
-    `q` matches part of the name, the number, or the email. The email of an
-    end user whose contacts a family violence safety record withholds is
-    never matched, so the search cannot confirm it.
+    `q` matches part of the name, the number or the email. It never matches
+    the email of an end user whose contacts a family violence safety record
+    withholds, so the search cannot confirm that email.
 
     Args:
         status (ListEndUsersStatus | Unset):
@@ -291,12 +291,12 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    Your end users, by name. Archived end users are left out unless you ask
-    for them with `status`.
+    Lists your end users by name. Archived end users are left out unless you
+    ask for them with `status`.
 
-    `q` matches part of the name, the number, or the email. The email of an
-    end user whose contacts a family violence safety record withholds is
-    never matched, so the search cannot confirm it.
+    `q` matches part of the name, the number or the email. It never matches
+    the email of an end user whose contacts a family violence safety record
+    withholds, so the search cannot confirm that email.
 
     Args:
         status (ListEndUsersStatus | Unset):

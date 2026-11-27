@@ -34,13 +34,13 @@ class TransitBlackhole:
             service_number (str): The IP transit service the address belongs to. Example: IPT612021859279.
             address (str): The blackholed address, IPv4 or IPv6. Example: 203.0.113.5.
             route (str): The address as the host route that is dropped, a `/32` or a `/128`. Example: 203.0.113.5/32.
-            placed_by (TransitBlackholePlacedBy): `customer` when your portal user or API key placed it, `staff` when Check
-                Networks did.
+            placed_by (TransitBlackholePlacedBy): `customer` means your portal user or API key placed it. `staff` means we
+                did.
             placed_at (datetime.datetime):
-            reason (None | str | Unset): The reason you gave when you placed it. Always `null` on one Check Networks placed.
-                Example: Volumetric attack.
+            reason (None | str | Unset): The reason you gave when you placed it. Always `null` on one we placed. Example:
+                Volumetric attack.
             expires_at (datetime.datetime | None | Unset): When the blackhole lifts by itself. One you place always has an
-                expiry; one Check Networks places may have none.
+                expiry. One we place may have none.
             released_at (datetime.datetime | None | Unset): When it was released or expired. `null` while it is in force.
      """
 

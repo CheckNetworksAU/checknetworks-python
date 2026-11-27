@@ -101,7 +101,7 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Add one person to receive credit warnings: send `email` or `mobile`, not
+    Adds one person to receive credit warnings. Send `email` or `mobile`, not
     both. A mobile that is not an Australian mobile answers `422`.
 
     Args:
@@ -140,7 +140,7 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Add one person to receive credit warnings: send `email` or `mobile`, not
+    Adds one person to receive credit warnings. Send `email` or `mobile`, not
     both. A mobile that is not an Australian mobile answers `422`.
 
     Args:
@@ -174,7 +174,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Add one person to receive credit warnings: send `email` or `mobile`, not
+    Adds one person to receive credit warnings. Send `email` or `mobile`, not
     both. A mobile that is not an Australian mobile answers `422`.
 
     Args:
@@ -213,7 +213,7 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Add one person to receive credit warnings: send `email` or `mobile`, not
+    Adds one person to receive credit warnings. Send `email` or `mobile`, not
     both. A mobile that is not an Australian mobile answers `422`.
 
     Args:

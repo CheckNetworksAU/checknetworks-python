@@ -107,17 +107,14 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get your Account Details. This can be handy for ensuring that we have the most
-    up-to-date
-    details on file for you.
+    Returns your account details, so you can check that we hold the right ones for you.
 
-    The credit position (`amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`,
-    `creditUsedPercent`,
-    and the deprecated `credit` or `balance`) and `billingEmail` in `billingDetails` are billing data:
-    they
-    are returned only when your token also holds **billing:read**. Without it, `billingDetails` carries
-    only
-    `accountType` and `currency`. The fields mean the same as on
+    The credit position and `billingEmail` in `billingDetails` are billing data. The credit position is
+    `amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`, `creditUsedPercent` and the deprecated
+    `credit`
+    or `balance`. We return them only when your token also holds **billing:read**. Without it,
+    `billingDetails`
+    carries only `accountType` and `currency`. The fields mean the same as on
     [Get Account Balance](#tag/Account/operation/get_account_balance).
 
     Raises:
@@ -148,17 +145,14 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get your Account Details. This can be handy for ensuring that we have the most
-    up-to-date
-    details on file for you.
+    Returns your account details, so you can check that we hold the right ones for you.
 
-    The credit position (`amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`,
-    `creditUsedPercent`,
-    and the deprecated `credit` or `balance`) and `billingEmail` in `billingDetails` are billing data:
-    they
-    are returned only when your token also holds **billing:read**. Without it, `billingDetails` carries
-    only
-    `accountType` and `currency`. The fields mean the same as on
+    The credit position and `billingEmail` in `billingDetails` are billing data. The credit position is
+    `amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`, `creditUsedPercent` and the deprecated
+    `credit`
+    or `balance`. We return them only when your token also holds **billing:read**. Without it,
+    `billingDetails`
+    carries only `accountType` and `currency`. The fields mean the same as on
     [Get Account Balance](#tag/Account/operation/get_account_balance).
 
     Raises:
@@ -184,17 +178,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get your Account Details. This can be handy for ensuring that we have the most
-    up-to-date
-    details on file for you.
+    Returns your account details, so you can check that we hold the right ones for you.
 
-    The credit position (`amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`,
-    `creditUsedPercent`,
-    and the deprecated `credit` or `balance`) and `billingEmail` in `billingDetails` are billing data:
-    they
-    are returned only when your token also holds **billing:read**. Without it, `billingDetails` carries
-    only
-    `accountType` and `currency`. The fields mean the same as on
+    The credit position and `billingEmail` in `billingDetails` are billing data. The credit position is
+    `amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`, `creditUsedPercent` and the deprecated
+    `credit`
+    or `balance`. We return them only when your token also holds **billing:read**. Without it,
+    `billingDetails`
+    carries only `accountType` and `currency`. The fields mean the same as on
     [Get Account Balance](#tag/Account/operation/get_account_balance).
 
     Raises:
@@ -225,17 +216,14 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get your Account Details. This can be handy for ensuring that we have the most
-    up-to-date
-    details on file for you.
+    Returns your account details, so you can check that we hold the right ones for you.
 
-    The credit position (`amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`,
-    `creditUsedPercent`,
-    and the deprecated `credit` or `balance`) and `billingEmail` in `billingDetails` are billing data:
-    they
-    are returned only when your token also holds **billing:read**. Without it, `billingDetails` carries
-    only
-    `accountType` and `currency`. The fields mean the same as on
+    The credit position and `billingEmail` in `billingDetails` are billing data. The credit position is
+    `amountOwed`, `creditLimit`, `creditUsed`, `availableCredit`, `creditUsedPercent` and the deprecated
+    `credit`
+    or `balance`. We return them only when your token also holds **billing:read**. Without it,
+    `billingDetails`
+    carries only `accountType` and `currency`. The fields mean the same as on
     [Get Account Balance](#tag/Account/operation/get_account_balance).
 
     Raises:

@@ -25,25 +25,25 @@ T = TypeVar("T", bound="DataRadiusSession")
 
 @_attrs_define
 class DataRadiusSession:
-    """ A live RADIUS session. Traffic is named from the end user's point of view: what they sent is the upload.
+    """ A live RADIUS session. Traffic is named from the end user's point of view. What they sent is the upload.
 
         Attributes:
             id (str | Unset): The RADIUS user reference this session belongs to. Example: USR123456789011.
             username (str | Unset): The username the session authenticated with. Example: smith-family@example.net.au.
-            source (DataRadiusSessionSource | Unset): Where the session was read from. `checknetworks`: our own RADIUS
-                accounting. `kinetix`: Kinetix's RADIUS, read live on this request. `opticomm`: Opticomm's session history from
-                the latest session check, as at `lastSeenAt`.
+            source (DataRadiusSessionSource | Unset): Where we read the session from. `checknetworks` is our own RADIUS. For
+                some services it is read live on this request. `opticomm` is Opticomm's session history from the latest session
+                check, as at `lastSeenAt`.
             started_at (datetime.datetime | None | Unset): When the session came up. Null if the carrier does not give it.
-            last_seen_at (datetime.datetime | Unset): When we last heard accounting for the session. For a `kinetix`
-                session, the time of this read. For an `opticomm` session, when Opticomm reported it.
-            duration_seconds (int | None | Unset): How long the session has been up. For a `kinetix` session, counted from
-                `startedAt`, and null when that is. For an `opticomm` session, as Opticomm reported it. Example: 86400.
+            last_seen_at (datetime.datetime | Unset): When we last heard accounting for the session. For a session read live
+                this is the time of the read. For an `opticomm` session it is when Opticomm reported the session.
+            duration_seconds (int | None | Unset): How long the session has been up. For a session read live we count it
+                from `startedAt`, and it is null when `startedAt` is. For an `opticomm` session it is as Opticomm reported it.
+                Example: 86400.
             ip_address (None | str | Unset): The address assigned to the session. Example: 100.64.12.19.
-            upload_bytes (int | None | Unset): Traffic sent by the end user. Kinetix reports traffic to two decimal places
-                of a unit (27.38 GB), so a `kinetix` figure is that amount in bytes, with GB taken as 10^9. Null if the carrier
-                gives no figure.
-            download_bytes (int | None | Unset): Traffic sent to the end user, converted from Kinetix's figure the same way
-                as `uploadBytes`.
+            upload_bytes (int | None | Unset): Traffic sent by the end user. For a session read live, traffic is reported to
+                two decimal places of a unit, such as 27.38 GB, and this is that amount in bytes, with GB taken as 10^9. Null if
+                there is no figure.
+            download_bytes (int | None | Unset): Traffic sent to the end user, converted the same way as `uploadBytes`.
      """
 
     id: str | Unset = UNSET

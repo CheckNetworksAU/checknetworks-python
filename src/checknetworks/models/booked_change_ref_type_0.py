@@ -25,8 +25,8 @@ T = TypeVar("T", bound="BookedChangeRefType0")
 
 @_attrs_define
 class BookedChangeRefType0:
-    """ The change booked on this service or trunk for a later date, as `GET /account/booked-changes` lists it in full, or
-    null when none is. `DELETE /account/booked-changes/{id}` cancels it.
+    """ The change booked on this service or trunk for a later date, or null when there is none. `GET /account/booked-
+    changes` lists it in full. `DELETE /account/booked-changes/{id}` cancels it.
 
         Attributes:
             id (UUID): The booked change's id.

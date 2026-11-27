@@ -31,25 +31,25 @@ class CreateResidentialLineResponse201Result:
     """ 
         Attributes:
             name (str): A friendly name for the line. Example: Smith Home Line.
-            username (str): The line's SIP username, which its phone registers with. This is the line's identifier: every
-                `/residential-lines/{username}` endpoint addresses it by this value, and call records and numbers name it in
+            username (str): The line's SIP username, which its phone registers with. It is the line's identifier. Every
+                `/residential-lines/{username}` endpoint addresses the line by this value. Call records and numbers name it in
                 their `trunk` field with `trunkType: residentialLine`. Example: r800321-3fa9c1.
-            plan (ResidentialLinePlan): The line's plan. `payg` meters calls; `ultimate` includes Australian calls to
-                landlines and mobiles in a higher monthly price.
+            plan (ResidentialLinePlan): The line's plan. `payg` meters calls. `ultimate` includes Australian calls to
+                landlines and mobiles, for a higher monthly price.
             status (ResidentialLineStatus): The line's status. A suspended line makes and receives no calls, except 000 and
                 an emergency callback within the hour.
             numbers (list[str]): The line's live numbers, E.164 digits without the `+`.
-            awaiting_number (bool): True while the line has no live number. It bills from the day it is ordered but cannot
-                make or receive calls until its number is ordered, as the portal's Residential Lines list shows with Awaiting
-                Number.
+            awaiting_number (bool): True while the line has no live number. It bills from the day it is ordered, but it
+                cannot make or receive calls until its number is ordered. The portal's Residential Lines list shows this as
+                Awaiting Number.
             sip_domain (None | str | Unset): The SIP domain the line's phone registers to. Example: res.checknetworks.tel.
-            end_user (None | str | Unset): The end user this line is for, by its public number; null for a line that is your
+            end_user (None | str | Unset): The end user this line is for, by its public number. Null for a line that is your
                 own. Example: 100042.
-            numbers_routed_here (list[str] | Unset): Of `numbers`, the ones whose route sends calls to this line. A number
-                can be on the line, and billed there, while it is routed somewhere else; empty while `numbers` is not means no
-                call reaches the line.
-            default_caller_id (None | str | Unset): The number the line presents on outbound calls. It is set to the line's
-                own number when that number lands on the line; null until then.
+            numbers_routed_here (list[str] | Unset): The numbers in `numbers` whose route sends calls to this line. A number
+                can be on the line, and billed there, while it is routed somewhere else. If this is empty while `numbers` is
+                not, no call reaches the line.
+            default_caller_id (None | str | Unset): The number the line presents on outbound calls. We set it to the line's
+                own number when that number lands on the line. Null until then.
             created_at (datetime.datetime | None | Unset):
             sip_password (str | Unset): The line's SIP password. Shown only in this response.
             emergency_address_id (UUID | Unset): The address sent, to order the line's number against.

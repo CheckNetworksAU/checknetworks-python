@@ -103,7 +103,7 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Change any of `enabled`, `thresholds` and `channels`; what you leave out
+    Changes any of `enabled`, `thresholds` and `channels`. What you leave out
     stays as it is. Thresholds come from `availableThresholds`. A setting the
     portal would refuse answers `422`.
 
@@ -143,7 +143,7 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Change any of `enabled`, `thresholds` and `channels`; what you leave out
+    Changes any of `enabled`, `thresholds` and `channels`. What you leave out
     stays as it is. Thresholds come from `availableThresholds`. A setting the
     portal would refuse answers `422`.
 
@@ -178,7 +178,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Change any of `enabled`, `thresholds` and `channels`; what you leave out
+    Changes any of `enabled`, `thresholds` and `channels`. What you leave out
     stays as it is. Thresholds come from `availableThresholds`. A setting the
     portal would refuse answers `422`.
 
@@ -218,7 +218,7 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Change any of `enabled`, `thresholds` and `channels`; what you leave out
+    Changes any of `enabled`, `thresholds` and `channels`. What you leave out
     stays as it is. Thresholds come from `availableThresholds`. A setting the
     portal would refuse answers `422`.
 

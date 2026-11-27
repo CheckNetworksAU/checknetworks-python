@@ -26,9 +26,9 @@ T = TypeVar("T", bound="PauseEndUserInvoiceRemindersResponse200")
 class PauseEndUserInvoiceRemindersResponse200:
     """ 
         Attributes:
-            result (RetailInvoice | Unset): An invoice you issued to one of your end users. Never one of the invoices Check
-                Networks issues to you: those are on /account/invoices. Money is a decimal dollar string, each amount as ex-GST,
-                GST and inc-GST.
+            result (RetailInvoice | Unset): An invoice you issued to one of your end users. It is never one of the invoices
+                we issue to you. Those are on `/account/invoices`. Money is a decimal dollar string, each amount as ex-GST, GST
+                and inc-GST.
      """
 
     result: RetailInvoice | Unset = UNSET

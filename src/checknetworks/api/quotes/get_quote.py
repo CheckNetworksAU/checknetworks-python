@@ -114,12 +114,12 @@ def sync_detailed(
 ) -> Response[Error | GetQuoteResponse200]:
     """ Get details of an EE FBC Quote
 
-     One quote attributed to your account, in any status: still being worked, held waiting on you
-    (`subStatus` Pending), priced, or ended. A quote not attributed to your account answers 404, as a
-    missing one does.
+     Returns one quote attributed to your account, in any status. It may be still being worked, held
+    waiting on you (`subStatus` Pending), priced, or ended. A quote not attributed to your account
+    answers 404, as a missing one does.
 
-    The quote is read from what the carrier last told us, which its callbacks and an hourly re-read keep
-    current, so this never waits on the carrier.
+    We answer from what the carrier last told us. Its callbacks and an hourly re-read keep that current,
+    so this call never waits on the carrier.
 
     Args:
         quote_id (str):
@@ -152,12 +152,12 @@ def sync(
 ) -> Error | GetQuoteResponse200 | None:
     """ Get details of an EE FBC Quote
 
-     One quote attributed to your account, in any status: still being worked, held waiting on you
-    (`subStatus` Pending), priced, or ended. A quote not attributed to your account answers 404, as a
-    missing one does.
+     Returns one quote attributed to your account, in any status. It may be still being worked, held
+    waiting on you (`subStatus` Pending), priced, or ended. A quote not attributed to your account
+    answers 404, as a missing one does.
 
-    The quote is read from what the carrier last told us, which its callbacks and an hourly re-read keep
-    current, so this never waits on the carrier.
+    We answer from what the carrier last told us. Its callbacks and an hourly re-read keep that current,
+    so this call never waits on the carrier.
 
     Args:
         quote_id (str):
@@ -185,12 +185,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetQuoteResponse200]:
     """ Get details of an EE FBC Quote
 
-     One quote attributed to your account, in any status: still being worked, held waiting on you
-    (`subStatus` Pending), priced, or ended. A quote not attributed to your account answers 404, as a
-    missing one does.
+     Returns one quote attributed to your account, in any status. It may be still being worked, held
+    waiting on you (`subStatus` Pending), priced, or ended. A quote not attributed to your account
+    answers 404, as a missing one does.
 
-    The quote is read from what the carrier last told us, which its callbacks and an hourly re-read keep
-    current, so this never waits on the carrier.
+    We answer from what the carrier last told us. Its callbacks and an hourly re-read keep that current,
+    so this call never waits on the carrier.
 
     Args:
         quote_id (str):
@@ -223,12 +223,12 @@ async def asyncio(
 ) -> Error | GetQuoteResponse200 | None:
     """ Get details of an EE FBC Quote
 
-     One quote attributed to your account, in any status: still being worked, held waiting on you
-    (`subStatus` Pending), priced, or ended. A quote not attributed to your account answers 404, as a
-    missing one does.
+     Returns one quote attributed to your account, in any status. It may be still being worked, held
+    waiting on you (`subStatus` Pending), priced, or ended. A quote not attributed to your account
+    answers 404, as a missing one does.
 
-    The quote is read from what the carrier last told us, which its callbacks and an hourly re-read keep
-    current, so this never waits on the carrier.
+    We answer from what the carrier last told us. Its callbacks and an hourly re-read keep that current,
+    so this call never waits on the carrier.
 
     Args:
         quote_id (str):

@@ -21,7 +21,8 @@ T = TypeVar("T", bound="GetDataServiceIncidentsResponse200ResultOutagesItemServi
 
 @_attrs_define
 class GetDataServiceIncidentsResponse200ResultOutagesItemServiceCounts:
-    """ The count of services the outage hit, by each of its `affectedServiceTypes`; null for a type we have no count of.
+    """ The count of services the outage hit, by each of its `affectedServiceTypes`. It is null for a type we have no count
+    of.
 
         Example:
             {'fixed_broadband': 40, 'fttp': None}

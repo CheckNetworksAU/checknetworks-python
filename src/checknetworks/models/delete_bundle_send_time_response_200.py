@@ -25,8 +25,8 @@ T = TypeVar("T", bound="DeleteBundleSendTimeResponse200")
 class DeleteBundleSendTimeResponse200:
     """ 
         Attributes:
-            result (Bundle): A bundle: data orders, numbers and a voice trunk ordered together, in sequence, as the portal's
-                Bundles page.
+            result (Bundle): A bundle of data orders, numbers and a voice trunk, ordered together in sequence. It matches
+                the portal's Bundles page.
      """
 
     result: Bundle

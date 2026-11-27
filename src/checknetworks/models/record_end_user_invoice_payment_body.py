@@ -26,9 +26,8 @@ class RecordEndUserInvoicePaymentBody:
     """ 
         Attributes:
             amount (str): Inc. GST, as a dollar string. Example: 49.95.
-            paid_on (datetime.date): The day the money was received: today or earlier, on
-                Brisbane's calendar. A later day is refused with a 422 on
-                `paidOn`.
+            paid_on (datetime.date): The day the money was received. It must be today or earlier,
+                on Brisbane's calendar. A later day answers 422 on `paidOn`.
             reference (None | str | Unset):
      """
 

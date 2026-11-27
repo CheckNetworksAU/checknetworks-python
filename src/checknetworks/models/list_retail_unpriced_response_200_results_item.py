@@ -30,10 +30,10 @@ class ListRetailUnpricedResponse200ResultsItem:
             product (str):  Example: nbn 100/20 Home.
             sku (str):  Example: NBN-100-20.
             end_users (int): How many live services of your end users are on it. Example: 3.
-            bills (bool): True when it bills at your default markup; false when it holds invoices.
+            bills (bool): True when it bills at your default markup. False when it holds invoices.
             proposed_price (ListRetailUnpricedResponse200ResultsItemProposedPriceType0 | None): The default markup's price,
-                ex-GST with its GST under the product's GST treatment (none on a GST-free product), as the price it becomes when
-                accepted. Null when nothing prices it.
+                which becomes the product's price when you accept it. It gives the price ex-GST and its GST under the product's
+                GST treatment. A GST-free product has no GST. It is null when nothing prices the product.
             currency (str):  Example: AUD.
      """
 

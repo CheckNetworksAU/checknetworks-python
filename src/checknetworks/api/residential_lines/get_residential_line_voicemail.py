@@ -111,7 +111,7 @@ def sync_detailed(
 
     Returns whether the line's mailbox is on, where its messages are
     emailed, and what happens to a message once it is emailed. The PIN is
-    the end user's own and is not returned.
+    the end user's own, so it is not returned.
 
     Args:
         username (str):
@@ -148,7 +148,7 @@ def sync(
 
     Returns whether the line's mailbox is on, where its messages are
     emailed, and what happens to a message once it is emailed. The PIN is
-    the end user's own and is not returned.
+    the end user's own, so it is not returned.
 
     Args:
         username (str):
@@ -180,7 +180,7 @@ async def asyncio_detailed(
 
     Returns whether the line's mailbox is on, where its messages are
     emailed, and what happens to a message once it is emailed. The PIN is
-    the end user's own and is not returned.
+    the end user's own, so it is not returned.
 
     Args:
         username (str):
@@ -217,7 +217,7 @@ async def asyncio(
 
     Returns whether the line's mailbox is on, where its messages are
     emailed, and what happens to a message once it is emailed. The PIN is
-    the end user's own and is not returned.
+    the end user's own, so it is not returned.
 
     Args:
         username (str):

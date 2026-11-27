@@ -113,7 +113,8 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Webhook Endpoint
 
-     Removes the endpoint. Pending deliveries settle without being sent; delivery history is retained.
+     Removes the endpoint. Pending deliveries settle without being sent. We keep the delivery history. A
+    key limited to one end user removes only that end user's endpoints. Any other endpoint is `404`.
 
     Args:
         webhook_id (UUID):
@@ -149,7 +150,8 @@ def sync(
 ) -> Any | Error | None:
     """ Remove a Webhook Endpoint
 
-     Removes the endpoint. Pending deliveries settle without being sent; delivery history is retained.
+     Removes the endpoint. Pending deliveries settle without being sent. We keep the delivery history. A
+    key limited to one end user removes only that end user's endpoints. Any other endpoint is `404`.
 
     Args:
         webhook_id (UUID):
@@ -180,7 +182,8 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Webhook Endpoint
 
-     Removes the endpoint. Pending deliveries settle without being sent; delivery history is retained.
+     Removes the endpoint. Pending deliveries settle without being sent. We keep the delivery history. A
+    key limited to one end user removes only that end user's endpoints. Any other endpoint is `404`.
 
     Args:
         webhook_id (UUID):
@@ -216,7 +219,8 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Remove a Webhook Endpoint
 
-     Removes the endpoint. Pending deliveries settle without being sent; delivery history is retained.
+     Removes the endpoint. Pending deliveries settle without being sent. We keep the delivery history. A
+    key limited to one end user removes only that end user's endpoints. Any other endpoint is `404`.
 
     Args:
         webhook_id (UUID):

@@ -25,15 +25,15 @@ T = TypeVar("T", bound="SmsSender")
 
 @_attrs_define
 class SmsSender:
-    """ A sender your account has asked for or holds: a number you control, or a sender ID (3 to 11 letters and digits).
-    Numbers you hold with us are approved automatically; anything else is checked by our team first.
+    """ A sender your account has asked for or holds. It is a number you control, or a sender ID of 3 to 11 letters and
+    digits. We approve numbers you hold with us automatically. Our team checks anything else first.
 
         Attributes:
             id (UUID): The request's public id, for `DELETE /sms/senders/{id}`. Example:
                 3e6a9d2f-7b14-4c58-9f03-b2d8e1a6c47f.
             sender (str):  Example: HarbourCafe.
-            status (SmsSenderStatus): `pending` until our team decides it; only an `approved` sender can be used with `POST
-                /sms`. `revoked` is a sender that left your account; `withdrawn` is a request you took back.
+            status (SmsSenderStatus): `pending` until our team decides it. Only an `approved` sender can be used with `POST
+                /sms`. `revoked` is a sender that left your account. `withdrawn` is a request you took back.
             end_user (None | str): The end user the sender belongs to, by its public number. Null when it is your own.
             requested_at (datetime.datetime | None):
             approved_at (datetime.datetime | None):

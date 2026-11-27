@@ -108,8 +108,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Every end-user import on the account, newest first: the ones sent by API
-    and the ones uploaded in the portal, partners' included.
+    Lists every end-user import on the account, newest first. It includes
+    imports sent by API and imports uploaded in the portal, partners'
+    included.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -147,8 +148,9 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    Every end-user import on the account, newest first: the ones sent by API
-    and the ones uploaded in the portal, partners' included.
+    Lists every end-user import on the account, newest first. It includes
+    imports sent by API and imports uploaded in the portal, partners'
+    included.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -181,8 +183,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Every end-user import on the account, newest first: the ones sent by API
-    and the ones uploaded in the portal, partners' included.
+    Lists every end-user import on the account, newest first. It includes
+    imports sent by API and imports uploaded in the portal, partners'
+    included.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -220,8 +223,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    Every end-user import on the account, newest first: the ones sent by API
-    and the ones uploaded in the portal, partners' included.
+    Lists every end-user import on the account, newest first. It includes
+    imports sent by API and imports uploaded in the portal, partners'
+    included.
 
     Args:
         page (int | Unset):  Default: 1.

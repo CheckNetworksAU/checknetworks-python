@@ -22,9 +22,9 @@ T = TypeVar("T", bound="PatchAddAppointmentBody")
 class PatchAddAppointmentBody:
     """ 
         Attributes:
-            order_id (str): NBN Order ID to have the appointment attached to it.
+            order_id (str): The nbn Order ID to attach the appointment to.
                 For Example: "ORD000000000000"
-            appointment_id (str): NBN Appointment ID to be attached to this order.
+            appointment_id (str): The nbn Appointment ID to attach to this order.
                 For Example: "APT000000000000"
      """
 

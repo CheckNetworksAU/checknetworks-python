@@ -33,10 +33,10 @@ class PublishRetailPlanResponse200Result:
             name (str | Unset):  Example: Mobile Benefits.
             description (None | str | Unset):
             currency (str | Unset):  Example: AUD.
-            archived (bool | Unset): An archived plan cannot be given to another service. Services already on it keep being
+            archived (bool | Unset): You cannot give an archived plan to another service. Services already on it keep being
                 rated by it.
-            working_version (int | None | Unset): The version an edit starts from: the draft, else the version in effect,
-                else the latest. Null for a plan with no version yet. Example: 2.
+            working_version (int | None | Unset): The version an edit starts from. It is the draft, else the version in
+                effect, else the latest. Null for a plan with no version yet. Example: 2.
             effective_version (int | None | Unset): The published version that prices calls today, or null. Example: 1.
             draft_version (int | None | Unset): The open draft, or null when there is none. Example: 2.
             assigned_services (int | Unset): How many of your end users' services the plan is pinned to. Example: 12.

@@ -39,12 +39,12 @@ class AuditLogEntry:
             action_label (str): The action in words, as the portal shows it. The wording can change. Example: Signed In.
             actor (AuditLogEntryActor): Who did it.
             target (AuditLogEntryTargetType0 | None): What it was done to, when the entry names one. `ref` is its public id
-                where it has one (an end user's number, a trunk's or user's id, an invoice's id, a ticket's reference), else
-                `null`.
-            ip (None | str): The address the action came from. `null` when our support staff did it, and when none was
+                where it has one. That is an end user's number, a trunk's or user's id, an invoice's id or a ticket's reference.
+                Otherwise `ref` is `null`.
+            ip (None | str): The address the action came from. `null` when our support staff did it or when none was
                 recorded.
-            changes (AuditLogEntryChanges): What changed, by field: each value has the `from` and `to` as text, `—` where a
-                value was not set. Empty when the entry records no change.
+            changes (AuditLogEntryChanges): What changed, by field. Each value has a `from` and a `to`, as text. Either is
+                `—` where a value was not set. Empty when the entry records no change.
             context (AuditLogEntryContext): Further detail, by label, as text. Internal identifiers are never included.
                 Empty when there is none.
             created_at (datetime.datetime): When it happened, in UTC.

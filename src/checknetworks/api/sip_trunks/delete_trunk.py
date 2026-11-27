@@ -130,23 +130,24 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Permanently delete a SIP trunk from your account.
+    Permanently deletes a SIP trunk from your account.
 
     **Warning:** This action cannot be undone. Re-route or cancel the trunk's
-    numbers first; until then the request answers `422`. New calls are
+    numbers first. Until then the request answers `422`. New calls are
     refused at once, and calls already in progress are ended within a minute.
-    The one exception is the trunk's `defaultCallerId`, which cannot be
-    cancelled while the trunk is up: when it is the trunk's only number, the
-    delete releases it with the trunk. If that number can't be released just
-    then, the answer is `503` and nothing changes; try again shortly.
+
+    The one exception is the trunk's `defaultCallerId`. It cannot be cancelled
+    while the trunk is up. When it is the trunk's only number, the delete
+    releases it with the trunk. If we cannot release that number just then,
+    the answer is `503` and nothing changes. Try again shortly.
 
     A trunk still in contract has an early termination charge. The first
     request answers `422` with the code `charge_acknowledgement_required` and
-    the charge in `error.charge`; send `acknowledgeEarlyTermination=true` to
-    accept it and delete the trunk. The accepted charge is billed shortly
-    after, on your next invoice. If the charge can't be recorded just then,
-    the answer is `503` and nothing changes: the trunk is not deleted and
-    nothing is billed; try again shortly.
+    the charge in `error.charge`. Send `acknowledgeEarlyTermination=true` to
+    accept it and delete the trunk. We bill the accepted charge shortly after,
+    on your next invoice. If we cannot record the charge just then, the answer
+    is `503` and nothing changes. The trunk is not deleted and nothing is
+    billed. Try again shortly.
 
     Args:
         username (str):
@@ -187,23 +188,24 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    Permanently delete a SIP trunk from your account.
+    Permanently deletes a SIP trunk from your account.
 
     **Warning:** This action cannot be undone. Re-route or cancel the trunk's
-    numbers first; until then the request answers `422`. New calls are
+    numbers first. Until then the request answers `422`. New calls are
     refused at once, and calls already in progress are ended within a minute.
-    The one exception is the trunk's `defaultCallerId`, which cannot be
-    cancelled while the trunk is up: when it is the trunk's only number, the
-    delete releases it with the trunk. If that number can't be released just
-    then, the answer is `503` and nothing changes; try again shortly.
+
+    The one exception is the trunk's `defaultCallerId`. It cannot be cancelled
+    while the trunk is up. When it is the trunk's only number, the delete
+    releases it with the trunk. If we cannot release that number just then,
+    the answer is `503` and nothing changes. Try again shortly.
 
     A trunk still in contract has an early termination charge. The first
     request answers `422` with the code `charge_acknowledgement_required` and
-    the charge in `error.charge`; send `acknowledgeEarlyTermination=true` to
-    accept it and delete the trunk. The accepted charge is billed shortly
-    after, on your next invoice. If the charge can't be recorded just then,
-    the answer is `503` and nothing changes: the trunk is not deleted and
-    nothing is billed; try again shortly.
+    the charge in `error.charge`. Send `acknowledgeEarlyTermination=true` to
+    accept it and delete the trunk. We bill the accepted charge shortly after,
+    on your next invoice. If we cannot record the charge just then, the answer
+    is `503` and nothing changes. The trunk is not deleted and nothing is
+    billed. Try again shortly.
 
     Args:
         username (str):
@@ -239,23 +241,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Permanently delete a SIP trunk from your account.
+    Permanently deletes a SIP trunk from your account.
 
     **Warning:** This action cannot be undone. Re-route or cancel the trunk's
-    numbers first; until then the request answers `422`. New calls are
+    numbers first. Until then the request answers `422`. New calls are
     refused at once, and calls already in progress are ended within a minute.
-    The one exception is the trunk's `defaultCallerId`, which cannot be
-    cancelled while the trunk is up: when it is the trunk's only number, the
-    delete releases it with the trunk. If that number can't be released just
-    then, the answer is `503` and nothing changes; try again shortly.
+
+    The one exception is the trunk's `defaultCallerId`. It cannot be cancelled
+    while the trunk is up. When it is the trunk's only number, the delete
+    releases it with the trunk. If we cannot release that number just then,
+    the answer is `503` and nothing changes. Try again shortly.
 
     A trunk still in contract has an early termination charge. The first
     request answers `422` with the code `charge_acknowledgement_required` and
-    the charge in `error.charge`; send `acknowledgeEarlyTermination=true` to
-    accept it and delete the trunk. The accepted charge is billed shortly
-    after, on your next invoice. If the charge can't be recorded just then,
-    the answer is `503` and nothing changes: the trunk is not deleted and
-    nothing is billed; try again shortly.
+    the charge in `error.charge`. Send `acknowledgeEarlyTermination=true` to
+    accept it and delete the trunk. We bill the accepted charge shortly after,
+    on your next invoice. If we cannot record the charge just then, the answer
+    is `503` and nothing changes. The trunk is not deleted and nothing is
+    billed. Try again shortly.
 
     Args:
         username (str):
@@ -296,23 +299,24 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    Permanently delete a SIP trunk from your account.
+    Permanently deletes a SIP trunk from your account.
 
     **Warning:** This action cannot be undone. Re-route or cancel the trunk's
-    numbers first; until then the request answers `422`. New calls are
+    numbers first. Until then the request answers `422`. New calls are
     refused at once, and calls already in progress are ended within a minute.
-    The one exception is the trunk's `defaultCallerId`, which cannot be
-    cancelled while the trunk is up: when it is the trunk's only number, the
-    delete releases it with the trunk. If that number can't be released just
-    then, the answer is `503` and nothing changes; try again shortly.
+
+    The one exception is the trunk's `defaultCallerId`. It cannot be cancelled
+    while the trunk is up. When it is the trunk's only number, the delete
+    releases it with the trunk. If we cannot release that number just then,
+    the answer is `503` and nothing changes. Try again shortly.
 
     A trunk still in contract has an early termination charge. The first
     request answers `422` with the code `charge_acknowledgement_required` and
-    the charge in `error.charge`; send `acknowledgeEarlyTermination=true` to
-    accept it and delete the trunk. The accepted charge is billed shortly
-    after, on your next invoice. If the charge can't be recorded just then,
-    the answer is `503` and nothing changes: the trunk is not deleted and
-    nothing is billed; try again shortly.
+    the charge in `error.charge`. Send `acknowledgeEarlyTermination=true` to
+    accept it and delete the trunk. We bill the accepted charge shortly after,
+    on your next invoice. If we cannot record the charge just then, the answer
+    is `503` and nothing changes. The trunk is not deleted and nothing is
+    billed. Try again shortly.
 
     Args:
         username (str):

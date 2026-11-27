@@ -115,17 +115,18 @@ def sync_detailed(
 
      >**Required Scope(s):** data:create
 
-    When the end user has moved into premises whose line or port is still in
-    use by someone else, and the old service's id cannot be given, order a
-    Connect Outstanding with a proof of occupancy instead: a lease, a utility
-    bill or similar showing the end user occupies the premises.
+    Use this when the end user has moved into premises whose line or port is
+    still in use by someone else, and you can't give the old service's id.
+    Order a Connect Outstanding with a proof of occupancy instead. That is a
+    lease, a utility bill or similar showing the end user occupies the
+    premises.
 
-    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
-    PNG up to 10 MB. The answer's `id` goes on the order as
-    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
-    routes). Each document is used by one order and kept with it as
-    evidence, for as long as the order record is kept. It is stored
-    privately against your account and never served to anyone outside it.
+    Send `multipart/form-data` with the document as `file`. It must be a
+    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
+    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
+    Each document is used by one order. We keep it with the order as
+    evidence, for as long as we keep the order record. We store it privately
+    against your account and never serve it to anyone outside it.
 
     A file of another type or over 10 MB is a `422`.
 
@@ -165,17 +166,18 @@ def sync(
 
      >**Required Scope(s):** data:create
 
-    When the end user has moved into premises whose line or port is still in
-    use by someone else, and the old service's id cannot be given, order a
-    Connect Outstanding with a proof of occupancy instead: a lease, a utility
-    bill or similar showing the end user occupies the premises.
+    Use this when the end user has moved into premises whose line or port is
+    still in use by someone else, and you can't give the old service's id.
+    Order a Connect Outstanding with a proof of occupancy instead. That is a
+    lease, a utility bill or similar showing the end user occupies the
+    premises.
 
-    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
-    PNG up to 10 MB. The answer's `id` goes on the order as
-    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
-    routes). Each document is used by one order and kept with it as
-    evidence, for as long as the order record is kept. It is stored
-    privately against your account and never served to anyone outside it.
+    Send `multipart/form-data` with the document as `file`. It must be a
+    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
+    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
+    Each document is used by one order. We keep it with the order as
+    evidence, for as long as we keep the order record. We store it privately
+    against your account and never serve it to anyone outside it.
 
     A file of another type or over 10 MB is a `422`.
 
@@ -210,17 +212,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:create
 
-    When the end user has moved into premises whose line or port is still in
-    use by someone else, and the old service's id cannot be given, order a
-    Connect Outstanding with a proof of occupancy instead: a lease, a utility
-    bill or similar showing the end user occupies the premises.
+    Use this when the end user has moved into premises whose line or port is
+    still in use by someone else, and you can't give the old service's id.
+    Order a Connect Outstanding with a proof of occupancy instead. That is a
+    lease, a utility bill or similar showing the end user occupies the
+    premises.
 
-    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
-    PNG up to 10 MB. The answer's `id` goes on the order as
-    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
-    routes). Each document is used by one order and kept with it as
-    evidence, for as long as the order record is kept. It is stored
-    privately against your account and never served to anyone outside it.
+    Send `multipart/form-data` with the document as `file`. It must be a
+    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
+    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
+    Each document is used by one order. We keep it with the order as
+    evidence, for as long as we keep the order record. We store it privately
+    against your account and never serve it to anyone outside it.
 
     A file of another type or over 10 MB is a `422`.
 
@@ -260,17 +263,18 @@ async def asyncio(
 
      >**Required Scope(s):** data:create
 
-    When the end user has moved into premises whose line or port is still in
-    use by someone else, and the old service's id cannot be given, order a
-    Connect Outstanding with a proof of occupancy instead: a lease, a utility
-    bill or similar showing the end user occupies the premises.
+    Use this when the end user has moved into premises whose line or port is
+    still in use by someone else, and you can't give the old service's id.
+    Order a Connect Outstanding with a proof of occupancy instead. That is a
+    lease, a utility bill or similar showing the end user occupies the
+    premises.
 
-    Send `multipart/form-data` with the document as `file`, a PDF, JPEG or
-    PNG up to 10 MB. The answer's `id` goes on the order as
-    `occupancyDocumentId` (on `POST /data/orders` and the NBN Connect
-    routes). Each document is used by one order and kept with it as
-    evidence, for as long as the order record is kept. It is stored
-    privately against your account and never served to anyone outside it.
+    Send `multipart/form-data` with the document as `file`. It must be a
+    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
+    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
+    Each document is used by one order. We keep it with the order as
+    evidence, for as long as we keep the order record. We store it privately
+    against your account and never serve it to anyone outside it.
 
     A file of another type or over 10 MB is a `422`.
 

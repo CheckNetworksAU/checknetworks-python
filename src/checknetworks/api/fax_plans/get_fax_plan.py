@@ -108,9 +108,12 @@ def sync_detailed(
 ) -> Response[Error | GetFaxPlanResponse200]:
     """ Get a Fax Plan
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns one fax plan, with the pages it has sent this month.
+
+    A key for one end user gets only that end user's plans. Any other plan is
+    `404`.
 
     Args:
         plan_id (UUID):
@@ -143,9 +146,12 @@ def sync(
 ) -> Error | GetFaxPlanResponse200 | None:
     """ Get a Fax Plan
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns one fax plan, with the pages it has sent this month.
+
+    A key for one end user gets only that end user's plans. Any other plan is
+    `404`.
 
     Args:
         plan_id (UUID):
@@ -173,9 +179,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetFaxPlanResponse200]:
     """ Get a Fax Plan
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns one fax plan, with the pages it has sent this month.
+
+    A key for one end user gets only that end user's plans. Any other plan is
+    `404`.
 
     Args:
         plan_id (UUID):
@@ -208,9 +217,12 @@ async def asyncio(
 ) -> Error | GetFaxPlanResponse200 | None:
     """ Get a Fax Plan
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns one fax plan, with the pages it has sent this month.
+
+    A key for one end user gets only that end user's plans. Any other plan is
+    `404`.
 
     Args:
         plan_id (UUID):

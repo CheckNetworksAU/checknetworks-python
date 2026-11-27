@@ -107,10 +107,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Products you have given your end users that your price book does not
-    price. One billing at your default markup carries that price as
-    `proposedPrice`, to accept in one call. One nothing prices
-    (`bills: false`) holds its end users' invoices until you price it.
+    Returns the products you have given your end users that your price book
+    does not price. One billing at your default markup carries that price as
+    `proposedPrice`, which you can accept in one call. One that nothing prices
+    has `bills: false`. It holds its end users' invoices until you price it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -140,10 +140,10 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Products you have given your end users that your price book does not
-    price. One billing at your default markup carries that price as
-    `proposedPrice`, to accept in one call. One nothing prices
-    (`bills: false`) holds its end users' invoices until you price it.
+    Returns the products you have given your end users that your price book
+    does not price. One billing at your default markup carries that price as
+    `proposedPrice`, which you can accept in one call. One that nothing prices
+    has `bills: false`. It holds its end users' invoices until you price it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,10 +168,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Products you have given your end users that your price book does not
-    price. One billing at your default markup carries that price as
-    `proposedPrice`, to accept in one call. One nothing prices
-    (`bills: false`) holds its end users' invoices until you price it.
+    Returns the products you have given your end users that your price book
+    does not price. One billing at your default markup carries that price as
+    `proposedPrice`, which you can accept in one call. One that nothing prices
+    has `bills: false`. It holds its end users' invoices until you price it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -201,10 +201,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Products you have given your end users that your price book does not
-    price. One billing at your default markup carries that price as
-    `proposedPrice`, to accept in one call. One nothing prices
-    (`bills: false`) holds its end users' invoices until you price it.
+    Returns the products you have given your end users that your price book
+    does not price. One billing at your default markup carries that price as
+    `proposedPrice`, which you can accept in one call. One that nothing prices
+    has `bills: false`. It holds its end users' invoices until you price it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -28,12 +28,13 @@ class DataServiceDetailSessionType0:
     """ Whether the service is connected right now. Null for a service that is not Live.
 
         Attributes:
-            status (DataServiceDetailSessionType0Status): `Available`: `online` answers. `Unavailable`: the network did not
-                answer just now; try again. `OnRequest`: this network has no live status we can read without starting a test
-                there; ask GET /data/radius/{ref}/online with the service's `radiusUser`. `NotOnOurRadius`: the service is
-                handed to you at layer 2 on your interconnect and never logs on to our RADIUS, so it has no live status here.
+            status (DataServiceDetailSessionType0Status): `Available` means `online` answers. `Unavailable` means the
+                network did not answer just now. Try again. `OnRequest` means this network has no live status we can read
+                without starting a test there. Ask `GET /data/radius/{ref}/online` with the service's `radiusUser`.
+                `NotOnOurRadius` means the service is handed to you at layer 2 on your interconnect and never logs on to our
+                RADIUS, so it has no live status here.
             online (bool | None): Whether a session is up. Null unless `status` is Available.
-            source (DataServiceDetailSessionType0Source): Where the status was read.
+            source (DataServiceDetailSessionType0Source): Where we read the status.
      """
 
     status: DataServiceDetailSessionType0Status

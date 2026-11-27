@@ -144,8 +144,8 @@ def sync_detailed(
     help page before you use it.
 
     Records whether the person wants further information and support
-    (s8(3)). Refused (409) until it is confirmed safe to communicate, and on
-    a closed record.
+    (s8(3)). The call answers 409 until it is confirmed safe to communicate,
+    and on a closed record.
 
     Args:
         end_user (str):
@@ -193,8 +193,8 @@ def sync(
     help page before you use it.
 
     Records whether the person wants further information and support
-    (s8(3)). Refused (409) until it is confirmed safe to communicate, and on
-    a closed record.
+    (s8(3)). The call answers 409 until it is confirmed safe to communicate,
+    and on a closed record.
 
     Args:
         end_user (str):
@@ -237,8 +237,8 @@ async def asyncio_detailed(
     help page before you use it.
 
     Records whether the person wants further information and support
-    (s8(3)). Refused (409) until it is confirmed safe to communicate, and on
-    a closed record.
+    (s8(3)). The call answers 409 until it is confirmed safe to communicate,
+    and on a closed record.
 
     Args:
         end_user (str):
@@ -286,8 +286,8 @@ async def asyncio(
     help page before you use it.
 
     Records whether the person wants further information and support
-    (s8(3)). Refused (409) until it is confirmed safe to communicate, and on
-    a closed record.
+    (s8(3)). The call answers 409 until it is confirmed safe to communicate,
+    and on a closed record.
 
     Args:
         end_user (str):

@@ -108,6 +108,10 @@ def sync_detailed(
 ) -> Response[Error | GetWebhookResponse200]:
     """ Get a Webhook Endpoint
 
+     One of your endpoints. A key limited to one end user reads only that end user's endpoints. Any other
+    endpoint answers `404`, as a missing one does. Any other key reads only your own, and an end user's
+    endpoint is `404`.
+
     Args:
         webhook_id (UUID):
 
@@ -139,6 +143,10 @@ def sync(
 ) -> Error | GetWebhookResponse200 | None:
     """ Get a Webhook Endpoint
 
+     One of your endpoints. A key limited to one end user reads only that end user's endpoints. Any other
+    endpoint answers `404`, as a missing one does. Any other key reads only your own, and an end user's
+    endpoint is `404`.
+
     Args:
         webhook_id (UUID):
 
@@ -164,6 +172,10 @@ async def asyncio_detailed(
 
 ) -> Response[Error | GetWebhookResponse200]:
     """ Get a Webhook Endpoint
+
+     One of your endpoints. A key limited to one end user reads only that end user's endpoints. Any other
+    endpoint answers `404`, as a missing one does. Any other key reads only your own, and an end user's
+    endpoint is `404`.
 
     Args:
         webhook_id (UUID):
@@ -195,6 +207,10 @@ async def asyncio(
 
 ) -> Error | GetWebhookResponse200 | None:
     """ Get a Webhook Endpoint
+
+     One of your endpoints. A key limited to one end user reads only that end user's endpoints. Any other
+    endpoint answers `404`, as a missing one does. Any other key reads only your own, and an end user's
+    endpoint is `404`.
 
     Args:
         webhook_id (UUID):

@@ -28,8 +28,8 @@ class TicketMessageAttachmentsItem:
             filename (str):  Example: modem-lights.jpg.
             mime_type (str | Unset):  Example: image/jpeg.
             size_bytes (int | Unset):  Example: 482113.
-            is_inline (bool | Unset): True when the file is embedded in the message body (referenced as `cid:<id>`), rather
-                than listed alongside it.
+            is_inline (bool | Unset): True when the file is embedded in the message body, referenced as `cid:<id>`. False
+                when it is listed alongside the message.
      """
 
     id: UUID

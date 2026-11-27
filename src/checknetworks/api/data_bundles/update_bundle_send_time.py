@@ -146,14 +146,14 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    Move everything a bundle's submit holds for later (`sendAt` on
-    `POST /bundles/{id}/submit`), its orders, number orders and trunk, to a
-    new time, together: at least 15 minutes and at most 30 days away.
-    Nothing goes to a carrier and nothing is provisioned. An order already
-    sent is left as it is.
+    Moves everything a bundle's submit holds for later to a new time, all
+    together. That is its orders, number orders and trunk, held with `sendAt`
+    on `POST /bundles/{id}/submit`. The new time must be at least 15 minutes
+    and at most 30 days away. Nothing goes to a carrier and nothing is
+    provisioned. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`, and a time
-    outside the window a `422` on `sendAt`.
+    A bundle holding nothing for a later time answers `409`. A time outside
+    the window answers `422` on `sendAt`.
 
     Args:
         id (UUID):
@@ -194,14 +194,14 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    Move everything a bundle's submit holds for later (`sendAt` on
-    `POST /bundles/{id}/submit`), its orders, number orders and trunk, to a
-    new time, together: at least 15 minutes and at most 30 days away.
-    Nothing goes to a carrier and nothing is provisioned. An order already
-    sent is left as it is.
+    Moves everything a bundle's submit holds for later to a new time, all
+    together. That is its orders, number orders and trunk, held with `sendAt`
+    on `POST /bundles/{id}/submit`. The new time must be at least 15 minutes
+    and at most 30 days away. Nothing goes to a carrier and nothing is
+    provisioned. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`, and a time
-    outside the window a `422` on `sendAt`.
+    A bundle holding nothing for a later time answers `409`. A time outside
+    the window answers `422` on `sendAt`.
 
     Args:
         id (UUID):
@@ -237,14 +237,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    Move everything a bundle's submit holds for later (`sendAt` on
-    `POST /bundles/{id}/submit`), its orders, number orders and trunk, to a
-    new time, together: at least 15 minutes and at most 30 days away.
-    Nothing goes to a carrier and nothing is provisioned. An order already
-    sent is left as it is.
+    Moves everything a bundle's submit holds for later to a new time, all
+    together. That is its orders, number orders and trunk, held with `sendAt`
+    on `POST /bundles/{id}/submit`. The new time must be at least 15 minutes
+    and at most 30 days away. Nothing goes to a carrier and nothing is
+    provisioned. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`, and a time
-    outside the window a `422` on `sendAt`.
+    A bundle holding nothing for a later time answers `409`. A time outside
+    the window answers `422` on `sendAt`.
 
     Args:
         id (UUID):
@@ -285,14 +285,14 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    Move everything a bundle's submit holds for later (`sendAt` on
-    `POST /bundles/{id}/submit`), its orders, number orders and trunk, to a
-    new time, together: at least 15 minutes and at most 30 days away.
-    Nothing goes to a carrier and nothing is provisioned. An order already
-    sent is left as it is.
+    Moves everything a bundle's submit holds for later to a new time, all
+    together. That is its orders, number orders and trunk, held with `sendAt`
+    on `POST /bundles/{id}/submit`. The new time must be at least 15 minutes
+    and at most 30 days away. Nothing goes to a carrier and nothing is
+    provisioned. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`, and a time
-    outside the window a `422` on `sendAt`.
+    A bundle holding nothing for a later time answers `409`. A time outside
+    the window answers `422` on `sendAt`.
 
     Args:
         id (UUID):

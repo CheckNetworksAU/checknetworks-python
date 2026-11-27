@@ -140,18 +140,19 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single invoice: what is paid, owed and held
-    by a dispute, any card or direct debit charge still processing, and every
-    line with the service, end user and period it bills and the rows behind it.
+    Returns the full details of one invoice. It shows what is paid, what is
+    owed and what a dispute holds. It shows any card or direct debit charge
+    still processing. It lists every line, with the service, end user and
+    period it bills and the rows behind it.
 
     `amountDue` is what is still owed now. While `amountInFlight` is more than
-    zero, a charge is already under way: do not pay the same invoice again in
+    zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
     ### One invoice as CSV
 
-    Set `format=csv` for the invoice's lines as `text/csv`, one row per line,
-    with the invoice number and dates on each row and the money as
+    Set `format=csv` for the invoice's lines as `text/csv`, one row per line.
+    Each row has the invoice number and dates. The money is in
     `unitPriceExGst`, `unitPriceGst`, `unitPriceIncGst`, `totalExGst`,
     `totalGst` and `totalIncGst`. The lines' `totalIncGst` add up to the
     invoice's. No cell begins with a character a spreadsheet reads as a
@@ -193,18 +194,19 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single invoice: what is paid, owed and held
-    by a dispute, any card or direct debit charge still processing, and every
-    line with the service, end user and period it bills and the rows behind it.
+    Returns the full details of one invoice. It shows what is paid, what is
+    owed and what a dispute holds. It shows any card or direct debit charge
+    still processing. It lists every line, with the service, end user and
+    period it bills and the rows behind it.
 
     `amountDue` is what is still owed now. While `amountInFlight` is more than
-    zero, a charge is already under way: do not pay the same invoice again in
+    zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
     ### One invoice as CSV
 
-    Set `format=csv` for the invoice's lines as `text/csv`, one row per line,
-    with the invoice number and dates on each row and the money as
+    Set `format=csv` for the invoice's lines as `text/csv`, one row per line.
+    Each row has the invoice number and dates. The money is in
     `unitPriceExGst`, `unitPriceGst`, `unitPriceIncGst`, `totalExGst`,
     `totalGst` and `totalIncGst`. The lines' `totalIncGst` add up to the
     invoice's. No cell begins with a character a spreadsheet reads as a
@@ -241,18 +243,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single invoice: what is paid, owed and held
-    by a dispute, any card or direct debit charge still processing, and every
-    line with the service, end user and period it bills and the rows behind it.
+    Returns the full details of one invoice. It shows what is paid, what is
+    owed and what a dispute holds. It shows any card or direct debit charge
+    still processing. It lists every line, with the service, end user and
+    period it bills and the rows behind it.
 
     `amountDue` is what is still owed now. While `amountInFlight` is more than
-    zero, a charge is already under way: do not pay the same invoice again in
+    zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
     ### One invoice as CSV
 
-    Set `format=csv` for the invoice's lines as `text/csv`, one row per line,
-    with the invoice number and dates on each row and the money as
+    Set `format=csv` for the invoice's lines as `text/csv`, one row per line.
+    Each row has the invoice number and dates. The money is in
     `unitPriceExGst`, `unitPriceGst`, `unitPriceIncGst`, `totalExGst`,
     `totalGst` and `totalIncGst`. The lines' `totalIncGst` add up to the
     invoice's. No cell begins with a character a spreadsheet reads as a
@@ -294,18 +297,19 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single invoice: what is paid, owed and held
-    by a dispute, any card or direct debit charge still processing, and every
-    line with the service, end user and period it bills and the rows behind it.
+    Returns the full details of one invoice. It shows what is paid, what is
+    owed and what a dispute holds. It shows any card or direct debit charge
+    still processing. It lists every line, with the service, end user and
+    period it bills and the rows behind it.
 
     `amountDue` is what is still owed now. While `amountInFlight` is more than
-    zero, a charge is already under way: do not pay the same invoice again in
+    zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
     ### One invoice as CSV
 
-    Set `format=csv` for the invoice's lines as `text/csv`, one row per line,
-    with the invoice number and dates on each row and the money as
+    Set `format=csv` for the invoice's lines as `text/csv`, one row per line.
+    Each row has the invoice number and dates. The money is in
     `unitPriceExGst`, `unitPriceGst`, `unitPriceIncGst`, `totalExGst`,
     `totalGst` and `totalIncGst`. The lines' `totalIncGst` add up to the
     invoice's. No cell begins with a character a spreadsheet reads as a

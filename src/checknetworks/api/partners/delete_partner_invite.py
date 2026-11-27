@@ -114,7 +114,7 @@ def sync_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Withdraws an open partner invitation: its link stops working at once.
+    Withdraws an open partner invitation. Its link stops working at once.
 
     Args:
         invite_id (str):
@@ -152,7 +152,7 @@ def sync(
 
      >**Required Scope(s):** account:delete
 
-    Withdraws an open partner invitation: its link stops working at once.
+    Withdraws an open partner invitation. Its link stops working at once.
 
     Args:
         invite_id (str):
@@ -185,7 +185,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Withdraws an open partner invitation: its link stops working at once.
+    Withdraws an open partner invitation. Its link stops working at once.
 
     Args:
         invite_id (str):
@@ -223,7 +223,7 @@ async def asyncio(
 
      >**Required Scope(s):** account:delete
 
-    Withdraws an open partner invitation: its link stops working at once.
+    Withdraws an open partner invitation. Its link stops working at once.
 
     Args:
         invite_id (str):

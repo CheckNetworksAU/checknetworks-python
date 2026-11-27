@@ -130,17 +130,18 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Send what is waiting to Xero now, rather than at the nightly push: the
-    same push as Send Now in the portal, which also retries anything failed,
-    sent in part or waiting on a contact. It is queued, and the answer is
-    `202` at once; Get Xero Status shows the counts and any error once it has
-    run, usually within a minute. A second ask while one is queued is the same
-    push. Each ask is in the account's Audit Log against the API key that
-    made it.
+    Sends what is waiting to Xero now, rather than at the nightly push. It is
+    the same push as Send Now in the portal. It also retries anything failed,
+    sent in part or waiting on a contact.
 
-    Answers `409` while the account has no working Xero connection, and `503`
-    when the push could not be queued just now: nothing was sent, so ask
-    again shortly.
+    The push is queued and the call answers `202` at once. Get Xero Status
+    shows the counts and any error once the push has run, usually within a
+    minute. A second call while one is queued is the same push. The account's
+    Audit Log records each call against the API key that made it.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `503` when we could not queue the push just now. Nothing was
+    sent, so call again shortly.
 
     Args:
         idempotency_key (str | Unset):
@@ -175,17 +176,18 @@ def sync(
 
      >**Required Scope(s):** integrations:update
 
-    Send what is waiting to Xero now, rather than at the nightly push: the
-    same push as Send Now in the portal, which also retries anything failed,
-    sent in part or waiting on a contact. It is queued, and the answer is
-    `202` at once; Get Xero Status shows the counts and any error once it has
-    run, usually within a minute. A second ask while one is queued is the same
-    push. Each ask is in the account's Audit Log against the API key that
-    made it.
+    Sends what is waiting to Xero now, rather than at the nightly push. It is
+    the same push as Send Now in the portal. It also retries anything failed,
+    sent in part or waiting on a contact.
 
-    Answers `409` while the account has no working Xero connection, and `503`
-    when the push could not be queued just now: nothing was sent, so ask
-    again shortly.
+    The push is queued and the call answers `202` at once. Get Xero Status
+    shows the counts and any error once the push has run, usually within a
+    minute. A second call while one is queued is the same push. The account's
+    Audit Log records each call against the API key that made it.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `503` when we could not queue the push just now. Nothing was
+    sent, so call again shortly.
 
     Args:
         idempotency_key (str | Unset):
@@ -215,17 +217,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Send what is waiting to Xero now, rather than at the nightly push: the
-    same push as Send Now in the portal, which also retries anything failed,
-    sent in part or waiting on a contact. It is queued, and the answer is
-    `202` at once; Get Xero Status shows the counts and any error once it has
-    run, usually within a minute. A second ask while one is queued is the same
-    push. Each ask is in the account's Audit Log against the API key that
-    made it.
+    Sends what is waiting to Xero now, rather than at the nightly push. It is
+    the same push as Send Now in the portal. It also retries anything failed,
+    sent in part or waiting on a contact.
 
-    Answers `409` while the account has no working Xero connection, and `503`
-    when the push could not be queued just now: nothing was sent, so ask
-    again shortly.
+    The push is queued and the call answers `202` at once. Get Xero Status
+    shows the counts and any error once the push has run, usually within a
+    minute. A second call while one is queued is the same push. The account's
+    Audit Log records each call against the API key that made it.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `503` when we could not queue the push just now. Nothing was
+    sent, so call again shortly.
 
     Args:
         idempotency_key (str | Unset):
@@ -260,17 +263,18 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:update
 
-    Send what is waiting to Xero now, rather than at the nightly push: the
-    same push as Send Now in the portal, which also retries anything failed,
-    sent in part or waiting on a contact. It is queued, and the answer is
-    `202` at once; Get Xero Status shows the counts and any error once it has
-    run, usually within a minute. A second ask while one is queued is the same
-    push. Each ask is in the account's Audit Log against the API key that
-    made it.
+    Sends what is waiting to Xero now, rather than at the nightly push. It is
+    the same push as Send Now in the portal. It also retries anything failed,
+    sent in part or waiting on a contact.
 
-    Answers `409` while the account has no working Xero connection, and `503`
-    when the push could not be queued just now: nothing was sent, so ask
-    again shortly.
+    The push is queued and the call answers `202` at once. Get Xero Status
+    shows the counts and any error once the push has run, usually within a
+    minute. A second call while one is queued is the same push. The account's
+    Audit Log records each call against the API key that made it.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `503` when we could not queue the push just now. Nothing was
+    sent, so call again shortly.
 
     Args:
         idempotency_key (str | Unset):

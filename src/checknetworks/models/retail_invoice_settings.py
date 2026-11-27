@@ -32,8 +32,8 @@ class RetailInvoiceSettings:
         Attributes:
             display_name (None | str | Unset): The business name your end-user invoices are issued by. Null for your
                 account's name. Example: Brandy Telecom.
-            abn (None | str | Unset): Your ABN, printed on each tax invoice: 11 digits, which must pass the ATO check digit.
-                Spaces are accepted on a write and stored as bare digits. Example: 51824753556.
+            abn (None | str | Unset): Your ABN, printed on each tax invoice. It is 11 digits and must pass the ATO check
+                digit. You may send spaces when you write it. We store bare digits. Example: 51824753556.
             default_terms_days (int | None | Unset): Days to pay for an end user with no terms of its own. Null for 14 days.
                 Example: 30.
             default_invoice_delivery (RetailInvoiceSettingsDefaultInvoiceDelivery | Unset): The invoice delivery a new end
@@ -44,9 +44,9 @@ class RetailInvoiceSettings:
                 end user with no choice of its own. Detailed lists each call under its usage line. Example: summary.
             invoice_number_prefix (None | str | Unset): Leads every end-user invoice and credit note number. Null for none.
                 Example: BT-.
-            invoice_next_number (int | None | Unset): The next number of one running sequence across all your end users,
-                shared by invoices and credit notes. Null numbers each invoice by end user and month. Each bill run moves it on.
-                Example: 1042.
+            invoice_next_number (int | None | Unset): The next number of one running sequence across all your end users. It
+                is shared by invoices and credit notes. Null numbers each invoice by end user and month. Each bill run moves it
+                on. Example: 1042.
             remittance_text (None | str | Unset): The bank transfer details printed on each invoice. Example: BSB 062-000,
                 account 1234 5678, reference your invoice number..
             bpay_biller_code (None | str | Unset): Your own BPAY biller code, 3 to 10 digits. Example: 123456.

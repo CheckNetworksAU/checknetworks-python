@@ -141,14 +141,13 @@ def sync_detailed(
 ) -> Response[Error | NbnFibreUpliftQualification]:
     """ Fibre Uplift Site Qualification query
 
-     Return information about the Fibre Uplift product available to an eligible location: nbn's own body,
-    as Kinetix returns it and without a `result` wrapper. Its `siteRestriction` is one object, not a
-    list.
+     Returns information about the Fibre Uplift product available to an eligible location. The body is
+    nbn's own, without a `result` wrapper. Its `siteRestriction` is one object, not a list.
 
     To be eligible, the $.siteRestriction.supportingTechnology.alternativeTechnology field in the single
-    site qualification must be "Fibre"
+    site qualification must be "Fibre".
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -210,14 +209,13 @@ def sync(
 ) -> Error | NbnFibreUpliftQualification | None:
     """ Fibre Uplift Site Qualification query
 
-     Return information about the Fibre Uplift product available to an eligible location: nbn's own body,
-    as Kinetix returns it and without a `result` wrapper. Its `siteRestriction` is one object, not a
-    list.
+     Returns information about the Fibre Uplift product available to an eligible location. The body is
+    nbn's own, without a `result` wrapper. Its `siteRestriction` is one object, not a list.
 
     To be eligible, the $.siteRestriction.supportingTechnology.alternativeTechnology field in the single
-    site qualification must be "Fibre"
+    site qualification must be "Fibre".
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -274,14 +272,13 @@ async def asyncio_detailed(
 ) -> Response[Error | NbnFibreUpliftQualification]:
     """ Fibre Uplift Site Qualification query
 
-     Return information about the Fibre Uplift product available to an eligible location: nbn's own body,
-    as Kinetix returns it and without a `result` wrapper. Its `siteRestriction` is one object, not a
-    list.
+     Returns information about the Fibre Uplift product available to an eligible location. The body is
+    nbn's own, without a `result` wrapper. Its `siteRestriction` is one object, not a list.
 
     To be eligible, the $.siteRestriction.supportingTechnology.alternativeTechnology field in the single
-    site qualification must be "Fibre"
+    site qualification must be "Fibre".
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -343,14 +340,13 @@ async def asyncio(
 ) -> Error | NbnFibreUpliftQualification | None:
     """ Fibre Uplift Site Qualification query
 
-     Return information about the Fibre Uplift product available to an eligible location: nbn's own body,
-    as Kinetix returns it and without a `result` wrapper. Its `siteRestriction` is one object, not a
-    list.
+     Returns information about the Fibre Uplift product available to an eligible location. The body is
+    nbn's own, without a `result` wrapper. Its `siteRestriction` is one object, not a list.
 
     To be eligible, the $.siteRestriction.supportingTechnology.alternativeTechnology field in the single
-    site qualification must be "Fibre"
+    site qualification must be "Fibre".
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|

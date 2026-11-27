@@ -131,8 +131,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Your own notes on the end user, as on the Notes tab of their page in the
-    portal: pinned first, then newest. The end user never sees them.
+    Lists your own notes on the end user, pinned first, then newest. The
+    Notes tab on their page in the portal shows the same. The end user never
+    sees them.
 
     Args:
         end_user (str):
@@ -173,8 +174,9 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    Your own notes on the end user, as on the Notes tab of their page in the
-    portal: pinned first, then newest. The end user never sees them.
+    Lists your own notes on the end user, pinned first, then newest. The
+    Notes tab on their page in the portal shows the same. The end user never
+    sees them.
 
     Args:
         end_user (str):
@@ -210,8 +212,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    Your own notes on the end user, as on the Notes tab of their page in the
-    portal: pinned first, then newest. The end user never sees them.
+    Lists your own notes on the end user, pinned first, then newest. The
+    Notes tab on their page in the portal shows the same. The end user never
+    sees them.
 
     Args:
         end_user (str):
@@ -252,8 +255,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    Your own notes on the end user, as on the Notes tab of their page in the
-    portal: pinned first, then newest. The end user never sees them.
+    Lists your own notes on the end user, pinned first, then newest. The
+    Notes tab on their page in the portal shows the same. The end user never
+    sees them.
 
     Args:
         end_user (str):

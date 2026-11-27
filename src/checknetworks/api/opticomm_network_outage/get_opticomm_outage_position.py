@@ -116,11 +116,12 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The outage position for one of your services — a LIVE carrier read
-    (there is no callback feed for positions). Answers upstream's
-    `NoOutage`, `CurrentOutage` or `FutureOutage` body verbatim; the id
-    arrays name planned (OCR) and unplanned (OTT) outages readable at
-    their own endpoints. An OAC you do not hold answers 404.
+    Returns the outage position for one of your services. We read it live
+    from the carrier, because the carrier sends no callback feed for
+    positions. The answer is the carrier's `NoOutage`, `CurrentOutage` or
+    `FutureOutage` body as it is. The id arrays name planned (OCR) and
+    unplanned (OTT) outages, which you can read at their own endpoints. An
+    OAC you do not hold answers 404.
 
     Args:
         oac_id (str):
@@ -155,11 +156,12 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The outage position for one of your services — a LIVE carrier read
-    (there is no callback feed for positions). Answers upstream's
-    `NoOutage`, `CurrentOutage` or `FutureOutage` body verbatim; the id
-    arrays name planned (OCR) and unplanned (OTT) outages readable at
-    their own endpoints. An OAC you do not hold answers 404.
+    Returns the outage position for one of your services. We read it live
+    from the carrier, because the carrier sends no callback feed for
+    positions. The answer is the carrier's `NoOutage`, `CurrentOutage` or
+    `FutureOutage` body as it is. The id arrays name planned (OCR) and
+    unplanned (OTT) outages, which you can read at their own endpoints. An
+    OAC you do not hold answers 404.
 
     Args:
         oac_id (str):
@@ -189,11 +191,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The outage position for one of your services — a LIVE carrier read
-    (there is no callback feed for positions). Answers upstream's
-    `NoOutage`, `CurrentOutage` or `FutureOutage` body verbatim; the id
-    arrays name planned (OCR) and unplanned (OTT) outages readable at
-    their own endpoints. An OAC you do not hold answers 404.
+    Returns the outage position for one of your services. We read it live
+    from the carrier, because the carrier sends no callback feed for
+    positions. The answer is the carrier's `NoOutage`, `CurrentOutage` or
+    `FutureOutage` body as it is. The id arrays name planned (OCR) and
+    unplanned (OTT) outages, which you can read at their own endpoints. An
+    OAC you do not hold answers 404.
 
     Args:
         oac_id (str):
@@ -228,11 +231,12 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The outage position for one of your services — a LIVE carrier read
-    (there is no callback feed for positions). Answers upstream's
-    `NoOutage`, `CurrentOutage` or `FutureOutage` body verbatim; the id
-    arrays name planned (OCR) and unplanned (OTT) outages readable at
-    their own endpoints. An OAC you do not hold answers 404.
+    Returns the outage position for one of your services. We read it live
+    from the carrier, because the carrier sends no callback feed for
+    positions. The answer is the carrier's `NoOutage`, `CurrentOutage` or
+    `FutureOutage` body as it is. The id arrays name planned (OCR) and
+    unplanned (OTT) outages, which you can read at their own endpoints. An
+    OAC you do not hold answers 404.
 
     Args:
         oac_id (str):

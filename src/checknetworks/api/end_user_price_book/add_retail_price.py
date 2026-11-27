@@ -129,8 +129,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Price a product for your end users. The product must be one of ours on
-    sale, and not already in your book: change its price instead.
+    Prices a product for your end users. The product must be one of ours on
+    sale, and not already in your book. If it is, change its price instead.
 
     `price` and `setupFee` are **ex-GST** dollar amounts, as the portal takes
     them. GST is added on the end user's invoice under your tax settings.
@@ -171,8 +171,8 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Price a product for your end users. The product must be one of ours on
-    sale, and not already in your book: change its price instead.
+    Prices a product for your end users. The product must be one of ours on
+    sale, and not already in your book. If it is, change its price instead.
 
     `price` and `setupFee` are **ex-GST** dollar amounts, as the portal takes
     them. GST is added on the end user's invoice under your tax settings.
@@ -208,8 +208,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Price a product for your end users. The product must be one of ours on
-    sale, and not already in your book: change its price instead.
+    Prices a product for your end users. The product must be one of ours on
+    sale, and not already in your book. If it is, change its price instead.
 
     `price` and `setupFee` are **ex-GST** dollar amounts, as the portal takes
     them. GST is added on the end user's invoice under your tax settings.
@@ -250,8 +250,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Price a product for your end users. The product must be one of ours on
-    sale, and not already in your book: change its price instead.
+    Prices a product for your end users. The product must be one of ours on
+    sale, and not already in your book. If it is, change its price instead.
 
     `price` and `setupFee` are **ex-GST** dollar amounts, as the portal takes
     them. GST is added on the end user's invoice under your tax settings.

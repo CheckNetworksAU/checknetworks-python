@@ -130,15 +130,16 @@ def sync_detailed(
 ) -> Response[Error | str]:
     """ Export Support Tickets
 
-     The rows behind `GET /tickets/summary`, as the CSV the portal's Support
-    Reports page downloads: one row per ticket raised in the range, oldest
-    first, with the columns `reference`, `subject`, `status`, `priority`,
-    `category`, `is_complaint`, `created_utc`, `first_response_utc`,
-    `first_response_due_utc`, `resolved_utc`, `resolution_due_utc`,
-    `closed_utc` and `csat_rating`. Times are ISO 8601. A cell that would
-    open as a spreadsheet formula starts with `'`. Without `from` and `to`
-    the range is the last 90 days to today. The days are calendar days in
-    your account's time zone (Australia/Brisbane unless you set another).
+     Returns the rows behind `GET /tickets/summary`, as the CSV the portal's
+    Support Reports page downloads. You get one row per ticket raised in the
+    range, oldest first. The columns are `reference`, `subject`, `status`,
+    `priority`, `category`, `is_complaint`, `created_utc`,
+    `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
+    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
+    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `from` and `to`, the range is the last 90 days to today. The days are
+    calendar days in your account's time zone. That is Australia/Brisbane
+    unless you set another.
 
     Args:
         from_ (datetime.date | Unset):
@@ -174,15 +175,16 @@ def sync(
 ) -> Error | str | None:
     """ Export Support Tickets
 
-     The rows behind `GET /tickets/summary`, as the CSV the portal's Support
-    Reports page downloads: one row per ticket raised in the range, oldest
-    first, with the columns `reference`, `subject`, `status`, `priority`,
-    `category`, `is_complaint`, `created_utc`, `first_response_utc`,
-    `first_response_due_utc`, `resolved_utc`, `resolution_due_utc`,
-    `closed_utc` and `csat_rating`. Times are ISO 8601. A cell that would
-    open as a spreadsheet formula starts with `'`. Without `from` and `to`
-    the range is the last 90 days to today. The days are calendar days in
-    your account's time zone (Australia/Brisbane unless you set another).
+     Returns the rows behind `GET /tickets/summary`, as the CSV the portal's
+    Support Reports page downloads. You get one row per ticket raised in the
+    range, oldest first. The columns are `reference`, `subject`, `status`,
+    `priority`, `category`, `is_complaint`, `created_utc`,
+    `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
+    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
+    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `from` and `to`, the range is the last 90 days to today. The days are
+    calendar days in your account's time zone. That is Australia/Brisbane
+    unless you set another.
 
     Args:
         from_ (datetime.date | Unset):
@@ -213,15 +215,16 @@ async def asyncio_detailed(
 ) -> Response[Error | str]:
     """ Export Support Tickets
 
-     The rows behind `GET /tickets/summary`, as the CSV the portal's Support
-    Reports page downloads: one row per ticket raised in the range, oldest
-    first, with the columns `reference`, `subject`, `status`, `priority`,
-    `category`, `is_complaint`, `created_utc`, `first_response_utc`,
-    `first_response_due_utc`, `resolved_utc`, `resolution_due_utc`,
-    `closed_utc` and `csat_rating`. Times are ISO 8601. A cell that would
-    open as a spreadsheet formula starts with `'`. Without `from` and `to`
-    the range is the last 90 days to today. The days are calendar days in
-    your account's time zone (Australia/Brisbane unless you set another).
+     Returns the rows behind `GET /tickets/summary`, as the CSV the portal's
+    Support Reports page downloads. You get one row per ticket raised in the
+    range, oldest first. The columns are `reference`, `subject`, `status`,
+    `priority`, `category`, `is_complaint`, `created_utc`,
+    `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
+    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
+    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `from` and `to`, the range is the last 90 days to today. The days are
+    calendar days in your account's time zone. That is Australia/Brisbane
+    unless you set another.
 
     Args:
         from_ (datetime.date | Unset):
@@ -257,15 +260,16 @@ async def asyncio(
 ) -> Error | str | None:
     """ Export Support Tickets
 
-     The rows behind `GET /tickets/summary`, as the CSV the portal's Support
-    Reports page downloads: one row per ticket raised in the range, oldest
-    first, with the columns `reference`, `subject`, `status`, `priority`,
-    `category`, `is_complaint`, `created_utc`, `first_response_utc`,
-    `first_response_due_utc`, `resolved_utc`, `resolution_due_utc`,
-    `closed_utc` and `csat_rating`. Times are ISO 8601. A cell that would
-    open as a spreadsheet formula starts with `'`. Without `from` and `to`
-    the range is the last 90 days to today. The days are calendar days in
-    your account's time zone (Australia/Brisbane unless you set another).
+     Returns the rows behind `GET /tickets/summary`, as the CSV the portal's
+    Support Reports page downloads. You get one row per ticket raised in the
+    range, oldest first. The columns are `reference`, `subject`, `status`,
+    `priority`, `category`, `is_complaint`, `created_utc`,
+    `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
+    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
+    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `from` and `to`, the range is the last 90 days to today. The days are
+    calendar days in your account's time zone. That is Australia/Brisbane
+    unless you set another.
 
     Args:
         from_ (datetime.date | Unset):

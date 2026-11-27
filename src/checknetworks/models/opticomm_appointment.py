@@ -31,10 +31,10 @@ T = TypeVar("T", bound="OpticommAppointment")
 
 @_attrs_define
 class OpticommAppointment:
-    """ The carrier's own npis-appointments `Appointment` document — an integration built against Opticomm reads it
-    unchanged. `externalId` carries YOUR reference for the appointment (supplied on create, renamed via PATCH); the
-    carrier-side correlation key is Check Networks' own and never appears. `accessSeekerContact` is server-owned and
-    omitted. Hrefs point at this API's own resources.
+    """ The carrier's own npis-appointments `Appointment` document. An integration built against Opticomm reads it
+    unchanged. `externalId` carries your reference for the appointment. You supply it on create and rename it with
+    PATCH. The key we use with the carrier never appears. `accessSeekerContact` is set by us and left out. Hrefs point
+    at this API's own resources.
 
         Attributes:
             id (str | Unset): The carrier appointment id (OAT #). Example: OAT000000042611.

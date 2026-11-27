@@ -138,22 +138,21 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Use this endpoint to change the name or role of a user on your Wholesale Account.
+    Changes the name or role of a user on your wholesale account.
 
-    Supply the new name or role for the user to be updated. A request to update without any changes will
-    be rejected.
+    Send the new name or role. A request that changes nothing is rejected.
 
-    A key acts as an Admin: it may give a user the Admin, Billing or Read
-    Only role, never Owner or Partner, and cannot change an Owner. Any
-    change to an Owner (name, email or role) is `403` with `error.code`
-    `owner_protected`; a role it may not give is `422`, as in the portal.
-    Names and role change together or not at all.
+    A key acts as an Admin. It may give a user the Admin, Billing or Read
+    Only role. It may never give Owner or Partner, and it cannot change an
+    Owner. Any change to an Owner (name, email or role) is `403` with
+    `error.code` `owner_protected`. A role the key may not give is `422`, as
+    in the portal. Names and role change together or not at all.
 
-    A login's email address cannot be changed through the API: its own user
+    You cannot change a login's email address through the API. Its own user
     changes it in the portal. A request that sends `email` is refused with
-    `422` (`403 owner_protected` for an Owner).
+    `422`, or with `403 owner_protected` for an Owner.
 
-    This is to be used to update staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -194,22 +193,21 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Use this endpoint to change the name or role of a user on your Wholesale Account.
+    Changes the name or role of a user on your wholesale account.
 
-    Supply the new name or role for the user to be updated. A request to update without any changes will
-    be rejected.
+    Send the new name or role. A request that changes nothing is rejected.
 
-    A key acts as an Admin: it may give a user the Admin, Billing or Read
-    Only role, never Owner or Partner, and cannot change an Owner. Any
-    change to an Owner (name, email or role) is `403` with `error.code`
-    `owner_protected`; a role it may not give is `422`, as in the portal.
-    Names and role change together or not at all.
+    A key acts as an Admin. It may give a user the Admin, Billing or Read
+    Only role. It may never give Owner or Partner, and it cannot change an
+    Owner. Any change to an Owner (name, email or role) is `403` with
+    `error.code` `owner_protected`. A role the key may not give is `422`, as
+    in the portal. Names and role change together or not at all.
 
-    A login's email address cannot be changed through the API: its own user
+    You cannot change a login's email address through the API. Its own user
     changes it in the portal. A request that sends `email` is refused with
-    `422` (`403 owner_protected` for an Owner).
+    `422`, or with `403 owner_protected` for an Owner.
 
-    This is to be used to update staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -245,22 +243,21 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Use this endpoint to change the name or role of a user on your Wholesale Account.
+    Changes the name or role of a user on your wholesale account.
 
-    Supply the new name or role for the user to be updated. A request to update without any changes will
-    be rejected.
+    Send the new name or role. A request that changes nothing is rejected.
 
-    A key acts as an Admin: it may give a user the Admin, Billing or Read
-    Only role, never Owner or Partner, and cannot change an Owner. Any
-    change to an Owner (name, email or role) is `403` with `error.code`
-    `owner_protected`; a role it may not give is `422`, as in the portal.
-    Names and role change together or not at all.
+    A key acts as an Admin. It may give a user the Admin, Billing or Read
+    Only role. It may never give Owner or Partner, and it cannot change an
+    Owner. Any change to an Owner (name, email or role) is `403` with
+    `error.code` `owner_protected`. A role the key may not give is `422`, as
+    in the portal. Names and role change together or not at all.
 
-    A login's email address cannot be changed through the API: its own user
+    You cannot change a login's email address through the API. Its own user
     changes it in the portal. A request that sends `email` is refused with
-    `422` (`403 owner_protected` for an Owner).
+    `422`, or with `403 owner_protected` for an Owner.
 
-    This is to be used to update staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -301,22 +298,21 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Use this endpoint to change the name or role of a user on your Wholesale Account.
+    Changes the name or role of a user on your wholesale account.
 
-    Supply the new name or role for the user to be updated. A request to update without any changes will
-    be rejected.
+    Send the new name or role. A request that changes nothing is rejected.
 
-    A key acts as an Admin: it may give a user the Admin, Billing or Read
-    Only role, never Owner or Partner, and cannot change an Owner. Any
-    change to an Owner (name, email or role) is `403` with `error.code`
-    `owner_protected`; a role it may not give is `422`, as in the portal.
-    Names and role change together or not at all.
+    A key acts as an Admin. It may give a user the Admin, Billing or Read
+    Only role. It may never give Owner or Partner, and it cannot change an
+    Owner. Any change to an Owner (name, email or role) is `403` with
+    `error.code` `owner_protected`. A role the key may not give is `422`, as
+    in the portal. Names and role change together or not at all.
 
-    A login's email address cannot be changed through the API: its own user
+    You cannot change a login's email address through the API. Its own user
     changes it in the portal. A request that sends `email` is refused with
-    `422` (`403 owner_protected` for an Owner).
+    `422`, or with `403 owner_protected` for an Owner.
 
-    This is to be used to update staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):

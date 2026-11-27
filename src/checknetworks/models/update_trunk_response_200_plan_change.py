@@ -31,10 +31,10 @@ class UpdateTrunkResponse200PlanChange:
 
         Attributes:
             direction (UpdateTrunkResponse200PlanChangeDirection | Unset): Which way the change moves your entitlement.
-            applied_immediately (bool | Unset): True for an upgrade (already live). False for a downgrade, which starts on
-                `effectiveOn`.
-            effective_on (datetime.date | Unset): The date the new plan applies from — today for an upgrade, the first day
-                of your next billing cycle for a downgrade.
+            applied_immediately (bool | Unset): True for an upgrade, which is already live. False for a downgrade, which
+                starts on `effectiveOn`.
+            effective_on (datetime.date | Unset): The date the new plan applies from. It is today for an upgrade, and the
+                first day of your next billing cycle for a downgrade.
             type_ (UpdateTrunkResponse200PlanChangeType | Unset): The plan the trunk moves to.
             channels (int | Unset): The billed channel count the trunk moves to (0 on `payg`).
      """

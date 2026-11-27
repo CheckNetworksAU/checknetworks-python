@@ -31,9 +31,9 @@ class PortalDomain:
 
         Attributes:
             domain (str):  Example: portal.yourbrand.com.au.
-            status (PortalDomainStatus): `pending` until both records check out; `verified` once they have and
-                the portal answers on the domain; `failed` when the claim expired
-                unverified (claim the domain again for a new TXT record).
+            status (PortalDomainStatus): `pending` until both records check out. `verified` once they have and
+                the portal answers on the domain. `failed` when the claim expired
+                unverified. Claim the domain again for a new TXT record.
             live (bool): Whether the end-user portal is served on this domain now.
             records (list[PortalDomainRecordsItem]): The records to publish at your DNS host.
             checked_at (datetime.datetime | None): When the records were last checked.

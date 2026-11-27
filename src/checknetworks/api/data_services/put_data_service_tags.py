@@ -122,16 +122,17 @@ def sync_detailed(
 ) -> Response[Error | PutDataServiceTagsResponse200]:
     """ Set a Service's Tags
 
-     Your own tags on the service, so you can map it to your sites, cost
-    centres or customers. The list you send replaces the whole list; `[]`
-    clears it. Filter the services and orders lists by tag with `tag`.
+     Sets your own tags on the service. Use them to map it to your sites, cost
+    centres or customers. The list you send replaces the whole list, and
+    `[]` clears it. Filter the services and orders lists by tag with `tag`.
 
-    Each tag is trimmed, at most 255 characters, and matched ignoring case:
-    `Brisbane Office` and `brisbane office` are one tag, kept as first
-    written. A service carries at most 20. Anything else is `422`.
+    We trim each tag. A tag is at most 255 characters, and case does not
+    matter when we match it. `Brisbane Office` and `brisbane office` are one
+    tag, kept as first written. A service carries at most 20. Anything else
+    is `422`.
 
-    Tags you send with POST /data/orders are carried to the service the
-    order builds.
+    Tags you send with POST /data/orders carry over to the service the order
+    builds.
 
     Args:
         ref (str):
@@ -170,16 +171,17 @@ def sync(
 ) -> Error | PutDataServiceTagsResponse200 | None:
     """ Set a Service's Tags
 
-     Your own tags on the service, so you can map it to your sites, cost
-    centres or customers. The list you send replaces the whole list; `[]`
-    clears it. Filter the services and orders lists by tag with `tag`.
+     Sets your own tags on the service. Use them to map it to your sites, cost
+    centres or customers. The list you send replaces the whole list, and
+    `[]` clears it. Filter the services and orders lists by tag with `tag`.
 
-    Each tag is trimmed, at most 255 characters, and matched ignoring case:
-    `Brisbane Office` and `brisbane office` are one tag, kept as first
-    written. A service carries at most 20. Anything else is `422`.
+    We trim each tag. A tag is at most 255 characters, and case does not
+    matter when we match it. `Brisbane Office` and `brisbane office` are one
+    tag, kept as first written. A service carries at most 20. Anything else
+    is `422`.
 
-    Tags you send with POST /data/orders are carried to the service the
-    order builds.
+    Tags you send with POST /data/orders carry over to the service the order
+    builds.
 
     Args:
         ref (str):
@@ -213,16 +215,17 @@ async def asyncio_detailed(
 ) -> Response[Error | PutDataServiceTagsResponse200]:
     """ Set a Service's Tags
 
-     Your own tags on the service, so you can map it to your sites, cost
-    centres or customers. The list you send replaces the whole list; `[]`
-    clears it. Filter the services and orders lists by tag with `tag`.
+     Sets your own tags on the service. Use them to map it to your sites, cost
+    centres or customers. The list you send replaces the whole list, and
+    `[]` clears it. Filter the services and orders lists by tag with `tag`.
 
-    Each tag is trimmed, at most 255 characters, and matched ignoring case:
-    `Brisbane Office` and `brisbane office` are one tag, kept as first
-    written. A service carries at most 20. Anything else is `422`.
+    We trim each tag. A tag is at most 255 characters, and case does not
+    matter when we match it. `Brisbane Office` and `brisbane office` are one
+    tag, kept as first written. A service carries at most 20. Anything else
+    is `422`.
 
-    Tags you send with POST /data/orders are carried to the service the
-    order builds.
+    Tags you send with POST /data/orders carry over to the service the order
+    builds.
 
     Args:
         ref (str):
@@ -261,16 +264,17 @@ async def asyncio(
 ) -> Error | PutDataServiceTagsResponse200 | None:
     """ Set a Service's Tags
 
-     Your own tags on the service, so you can map it to your sites, cost
-    centres or customers. The list you send replaces the whole list; `[]`
-    clears it. Filter the services and orders lists by tag with `tag`.
+     Sets your own tags on the service. Use them to map it to your sites, cost
+    centres or customers. The list you send replaces the whole list, and
+    `[]` clears it. Filter the services and orders lists by tag with `tag`.
 
-    Each tag is trimmed, at most 255 characters, and matched ignoring case:
-    `Brisbane Office` and `brisbane office` are one tag, kept as first
-    written. A service carries at most 20. Anything else is `422`.
+    We trim each tag. A tag is at most 255 characters, and case does not
+    matter when we match it. `Brisbane Office` and `brisbane office` are one
+    tag, kept as first written. A service carries at most 20. Anything else
+    is `422`.
 
-    Tags you send with POST /data/orders are carried to the service the
-    order builds.
+    Tags you send with POST /data/orders carry over to the service the order
+    builds.
 
     Args:
         ref (str):

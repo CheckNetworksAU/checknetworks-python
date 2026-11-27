@@ -22,8 +22,8 @@ T = TypeVar("T", bound="ApiKey")
 
 @_attrs_define
 class ApiKey:
-    """ The calling API key: its own details, never a secret and never another key. A key belongs to your account, not to
-    the user who made it.
+    """ The API key you called with. It shows the key's own details, never a secret and never another key. A key belongs to
+    your account, not to the user who made it.
 
         Attributes:
             client_id (str): The key's client id, the one you send to `POST /oauth/token`. Example:
@@ -32,10 +32,10 @@ class ApiKey:
             scopes (list[str]): The scopes the key may ask for. Example: ['account:read', 'data:read'].
             ip_allowlist (list[str]): The addresses and CIDR blocks the key may be used from. Empty is anywhere. Example:
                 ['203.0.113.0/24'].
-            expires_at (datetime.datetime | None): When the key stops working, in UTC; `null` for a key with no end date. An
-                Owner or Admin sets it in the portal. The account's Owners are emailed 14 days and 1 day before.
+            expires_at (datetime.datetime | None): When the key stops working, in UTC. `null` for a key with no end date. An
+                Owner or Admin sets it in the portal. We email the account's Owners 14 days and 1 day before.
             previous_secret_expires_at (datetime.datetime | None): While a rotation's overlap runs, when the old secret and
-                its tokens stop working, in UTC; otherwise `null`.
+                its tokens stop working, in UTC. Otherwise `null`.
             last_used_at (datetime.datetime | None):
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):

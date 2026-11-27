@@ -121,8 +121,8 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Stop the link working at once. A used link cannot be cancelled (`409`);
-    cancelling one already cancelled answers `200` with it.
+    Stops the link working at once. A used link cannot be cancelled. That is a
+    `409`. Cancelling a link already cancelled answers `200` with it.
 
     Args:
         reference (str):
@@ -163,8 +163,8 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Stop the link working at once. A used link cannot be cancelled (`409`);
-    cancelling one already cancelled answers `200` with it.
+    Stops the link working at once. A used link cannot be cancelled. That is a
+    `409`. Cancelling a link already cancelled answers `200` with it.
 
     Args:
         reference (str):
@@ -200,8 +200,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Stop the link working at once. A used link cannot be cancelled (`409`);
-    cancelling one already cancelled answers `200` with it.
+    Stops the link working at once. A used link cannot be cancelled. That is a
+    `409`. Cancelling a link already cancelled answers `200` with it.
 
     Args:
         reference (str):
@@ -242,8 +242,8 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Stop the link working at once. A used link cannot be cancelled (`409`);
-    cancelling one already cancelled answers `200` with it.
+    Stops the link working at once. A used link cannot be cancelled. That is a
+    `409`. Cancelling a link already cancelled answers `200` with it.
 
     Args:
         reference (str):

@@ -115,9 +115,9 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceHealthResponse200]:
     """ List a Service's Health Reports
 
-     The service's health reports, newest first, pending ones included, in
-    the same shape on every network. `overall` is the result the portal's
-    service page shows.
+     Lists the service's health reports, newest first, pending ones included.
+    The shape is the same on every network. `overall` is the result the
+    portal's service page shows.
 
     Args:
         ref (str):
@@ -156,9 +156,9 @@ def sync(
 ) -> Error | GetDataServiceHealthResponse200 | None:
     """ List a Service's Health Reports
 
-     The service's health reports, newest first, pending ones included, in
-    the same shape on every network. `overall` is the result the portal's
-    service page shows.
+     Lists the service's health reports, newest first, pending ones included.
+    The shape is the same on every network. `overall` is the result the
+    portal's service page shows.
 
     Args:
         ref (str):
@@ -192,9 +192,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceHealthResponse200]:
     """ List a Service's Health Reports
 
-     The service's health reports, newest first, pending ones included, in
-    the same shape on every network. `overall` is the result the portal's
-    service page shows.
+     Lists the service's health reports, newest first, pending ones included.
+    The shape is the same on every network. `overall` is the result the
+    portal's service page shows.
 
     Args:
         ref (str):
@@ -233,9 +233,9 @@ async def asyncio(
 ) -> Error | GetDataServiceHealthResponse200 | None:
     """ List a Service's Health Reports
 
-     The service's health reports, newest first, pending ones included, in
-    the same shape on every network. `overall` is the result the portal's
-    service page shows.
+     Lists the service's health reports, newest first, pending ones included.
+    The shape is the same on every network. `overall` is the result the
+    portal's service page shows.
 
     Args:
         ref (str):

@@ -26,10 +26,10 @@ T = TypeVar("T", bound="SetTrunkSourceRestrictionsResponse200")
 class SetTrunkSourceRestrictionsResponse200:
     """ 
         Attributes:
-            result (TrunkSourceRestrictions | Unset): Where a trunk's SIP credentials may be used from. A call that
-                authenticates with the credentials from anywhere else is refused, so a stolen password is no use elsewhere. Both
-                lists empty means no restriction. The trunk's IP list (`/trunks/{username}/ips`) is separate: it lets calls in
-                without registering.
+            result (TrunkSourceRestrictions | Unset): Where a trunk's SIP credentials may be used from. We refuse a call
+                that authenticates with the credentials from anywhere else. A stolen password is no use elsewhere. Both lists
+                empty means no restriction. The trunk's IP list (`/trunks/{username}/ips`) is separate. It lets calls in without
+                registering.
      """
 
     result: TrunkSourceRestrictions | Unset = UNSET

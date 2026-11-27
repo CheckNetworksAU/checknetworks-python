@@ -32,8 +32,8 @@ class ListCdrsResponse200:
                 cursor page.
             page (int | Unset): The current page number. Absent on a cursor page.
             per_page (int | Unset): The number of records returned per page.
-            next_cursor (None | str | Unset): Pass back as `cursor` for the next page; `null` when this is the last page,
-                the page was not full, or the list was sorted.
+            next_cursor (None | str | Unset): Pass back as `cursor` for the next page. It is `null` when this is the last
+                page, the page was not full, or the list was sorted.
             window (ListCdrsResponse200Window | Unset): The window the records were read over. `from` is null for an invoice
                 with no `from`.
             results (list[Cdr] | Unset):

@@ -109,8 +109,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One product order by its Opticomm Order ID — the carrier's own
-    `ProductOrder` document, kept current from the carrier's order
+    Returns one product order by its Opticomm Order ID, as the carrier's own
+    `ProductOrder` document. We keep it current from the carrier's order
     lifecycle notifications.
 
     Args:
@@ -146,8 +146,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One product order by its Opticomm Order ID — the carrier's own
-    `ProductOrder` document, kept current from the carrier's order
+    Returns one product order by its Opticomm Order ID, as the carrier's own
+    `ProductOrder` document. We keep it current from the carrier's order
     lifecycle notifications.
 
     Args:
@@ -178,8 +178,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One product order by its Opticomm Order ID — the carrier's own
-    `ProductOrder` document, kept current from the carrier's order
+    Returns one product order by its Opticomm Order ID, as the carrier's own
+    `ProductOrder` document. We keep it current from the carrier's order
     lifecycle notifications.
 
     Args:
@@ -215,8 +215,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One product order by its Opticomm Order ID — the carrier's own
-    `ProductOrder` document, kept current from the carrier's order
+    Returns one product order by its Opticomm Order ID, as the carrier's own
+    `ProductOrder` document. We keep it current from the carrier's order
     lifecycle notifications.
 
     Args:

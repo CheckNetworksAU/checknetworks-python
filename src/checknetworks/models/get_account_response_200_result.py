@@ -35,23 +35,23 @@ T = TypeVar("T", bound="GetAccountResponse200Result")
 class GetAccountResponse200Result:
     """ 
         Attributes:
-            client_number (str | Unset): Your Client Number with Check Networks
-            status (GetAccountResponse200ResultStatus | Unset): Your Current Account Status
+            client_number (str | Unset): Your client number with Check Networks.
+            status (GetAccountResponse200ResultStatus | Unset): Your account status.
             is_suspended (bool | Unset): True while the account is suspended. A suspended account can read but not change
-                anything: every write answers 403 with code `account_suspended` until it is restored.
-            entity_details (GetAccountResponse200ResultEntityDetails | Unset): Your Legal Entity Details as recorded with
-                Check Networks
-            address (GetAccountResponse200ResultAddress | Unset): Your Primary Address as we have it on file.
-            billing_address (AccountBillingAddress | Unset): The address printed on our invoices to you (#4891), in the same
-                shape as the account's `address`. Each line is null when not on file.
-            billing_contact (AccountBillingContact | Unset): Your billing contact (#4891), where invoices and billing
-                notices go. Each field is null when not on file.
-            features (GetAccountResponse200ResultFeatures | Unset): What your account may order and use, so a call that
-                would be refused can be predicted from this read. An order is accepted only when its product is `true` in
-                `orderable`, `orderChecksOutstanding` is empty and `ordersHeld` is false; otherwise every order answers 403.
+                anything. Every write answers 403 with code `account_suspended` until we restore it.
+            entity_details (GetAccountResponse200ResultEntityDetails | Unset): Your legal entity details as recorded with
+                Check Networks.
+            address (GetAccountResponse200ResultAddress | Unset): Your primary address as we have it on file.
+            billing_address (AccountBillingAddress | Unset): The address printed on our invoices to you, in the same shape
+                as the account's `address`. Each line is null when not on file.
+            billing_contact (AccountBillingContact | Unset): Your billing contact, where invoices and billing notices go.
+                Each field is null when not on file.
+            features (GetAccountResponse200ResultFeatures | Unset): What your account may order and use. You can tell from
+                this whether a call would be refused. We accept an order only when its product is `true` in `orderable`,
+                `orderChecksOutstanding` is empty and `ordersHeld` is false. Otherwise every order answers 403.
             caller_scopes (GetAccountResponse200ResultCallerScopes | Unset): The scopes of the token making this call, and
-                the scopes its API key may ask for. A call needing a scope outside `token` answers 403 with code
-                `missing_scope`; one in `key` but not `token` needs a new token that asks for it.
+                the scopes its API key may ask for. A call that needs a scope outside `token` answers 403 with code
+                `missing_scope`. If the scope is in `key` but not `token`, request a new token that asks for it.
             created_at (datetime.datetime | None | Unset): When the account was opened, in UTC.
             updated_at (datetime.datetime | None | Unset): When the account's details last changed, in UTC.
             billing_details (CreditPosition | Unset):

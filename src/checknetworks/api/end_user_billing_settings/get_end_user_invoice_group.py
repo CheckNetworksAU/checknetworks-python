@@ -91,7 +91,7 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's groups, with the services in it.
+    Returns one of this end user's groups, with the services in it.
 
     Args:
         end_user (str):
@@ -129,7 +129,7 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's groups, with the services in it.
+    Returns one of this end user's groups, with the services in it.
 
     Args:
         end_user (str):
@@ -162,7 +162,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's groups, with the services in it.
+    Returns one of this end user's groups, with the services in it.
 
     Args:
         end_user (str):
@@ -200,7 +200,7 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's groups, with the services in it.
+    Returns one of this end user's groups, with the services in it.
 
     Args:
         end_user (str):

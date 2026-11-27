@@ -116,15 +116,16 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the live SIP registration status for this trunk, read from the
-    platform's real-time registration state.
+    Returns the live SIP registration status for this trunk. We read it from
+    the real-time registration state.
 
-    A registration-based trunk lists its currently active contacts (the SIP
-    devices/gateways registered against it). An IP-ACL-only trunk authenticates
-    by source IP rather than registering, so it has no registrations
-    (`registered` is `false`).
+    A registration-based trunk lists its currently active contacts. Those are
+    the SIP devices and gateways registered against it. An IP-ACL-only trunk
+    authenticates by source IP rather than registering, so it has no
+    registrations and `registered` is `false`.
 
-    This data is live and reflects the current state of the trunk in real time.
+    This data is live and reflects the current state of the trunk in real
+    time.
 
     Args:
         username (str):
@@ -159,15 +160,16 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Returns the live SIP registration status for this trunk, read from the
-    platform's real-time registration state.
+    Returns the live SIP registration status for this trunk. We read it from
+    the real-time registration state.
 
-    A registration-based trunk lists its currently active contacts (the SIP
-    devices/gateways registered against it). An IP-ACL-only trunk authenticates
-    by source IP rather than registering, so it has no registrations
-    (`registered` is `false`).
+    A registration-based trunk lists its currently active contacts. Those are
+    the SIP devices and gateways registered against it. An IP-ACL-only trunk
+    authenticates by source IP rather than registering, so it has no
+    registrations and `registered` is `false`.
 
-    This data is live and reflects the current state of the trunk in real time.
+    This data is live and reflects the current state of the trunk in real
+    time.
 
     Args:
         username (str):
@@ -197,15 +199,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the live SIP registration status for this trunk, read from the
-    platform's real-time registration state.
+    Returns the live SIP registration status for this trunk. We read it from
+    the real-time registration state.
 
-    A registration-based trunk lists its currently active contacts (the SIP
-    devices/gateways registered against it). An IP-ACL-only trunk authenticates
-    by source IP rather than registering, so it has no registrations
-    (`registered` is `false`).
+    A registration-based trunk lists its currently active contacts. Those are
+    the SIP devices and gateways registered against it. An IP-ACL-only trunk
+    authenticates by source IP rather than registering, so it has no
+    registrations and `registered` is `false`.
 
-    This data is live and reflects the current state of the trunk in real time.
+    This data is live and reflects the current state of the trunk in real
+    time.
 
     Args:
         username (str):
@@ -240,15 +243,16 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Returns the live SIP registration status for this trunk, read from the
-    platform's real-time registration state.
+    Returns the live SIP registration status for this trunk. We read it from
+    the real-time registration state.
 
-    A registration-based trunk lists its currently active contacts (the SIP
-    devices/gateways registered against it). An IP-ACL-only trunk authenticates
-    by source IP rather than registering, so it has no registrations
-    (`registered` is `false`).
+    A registration-based trunk lists its currently active contacts. Those are
+    the SIP devices and gateways registered against it. An IP-ACL-only trunk
+    authenticates by source IP rather than registering, so it has no
+    registrations and `registered` is `false`.
 
-    This data is live and reflects the current state of the trunk in real time.
+    This data is live and reflects the current state of the trunk in real
+    time.
 
     Args:
         username (str):

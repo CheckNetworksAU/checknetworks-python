@@ -122,13 +122,14 @@ def sync_detailed(
 ) -> Response[Error | PatchDataServiceResponse200]:
     """ Set a Service's Own Reference
 
-     Your own `externalRef` and `metadata` on the service, so you can find it
-    by your customer or job id without keeping a map of ours. Send either or
-    both; one you leave out is kept, and null clears it. Everything else on
-    a data service is the carrier's, and changes through an order.
+     Sets your own `externalRef` and `metadata` on the service. You can then
+    find it by your customer or job id without keeping a map of ours. Send
+    either or both. We keep one you leave out, and null clears it.
+    Everything else on a data service is the carrier's, and changes through
+    an order.
 
-    An `externalRef` another of your data services holds is `422`. Find the
-    service again with `GET /data/services?externalRef=`.
+    An `externalRef` that another of your data services holds is `422`. Find
+    the service again with `GET /data/services?externalRef=`.
 
     Args:
         ref (str):
@@ -167,13 +168,14 @@ def sync(
 ) -> Error | PatchDataServiceResponse200 | None:
     """ Set a Service's Own Reference
 
-     Your own `externalRef` and `metadata` on the service, so you can find it
-    by your customer or job id without keeping a map of ours. Send either or
-    both; one you leave out is kept, and null clears it. Everything else on
-    a data service is the carrier's, and changes through an order.
+     Sets your own `externalRef` and `metadata` on the service. You can then
+    find it by your customer or job id without keeping a map of ours. Send
+    either or both. We keep one you leave out, and null clears it.
+    Everything else on a data service is the carrier's, and changes through
+    an order.
 
-    An `externalRef` another of your data services holds is `422`. Find the
-    service again with `GET /data/services?externalRef=`.
+    An `externalRef` that another of your data services holds is `422`. Find
+    the service again with `GET /data/services?externalRef=`.
 
     Args:
         ref (str):
@@ -207,13 +209,14 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchDataServiceResponse200]:
     """ Set a Service's Own Reference
 
-     Your own `externalRef` and `metadata` on the service, so you can find it
-    by your customer or job id without keeping a map of ours. Send either or
-    both; one you leave out is kept, and null clears it. Everything else on
-    a data service is the carrier's, and changes through an order.
+     Sets your own `externalRef` and `metadata` on the service. You can then
+    find it by your customer or job id without keeping a map of ours. Send
+    either or both. We keep one you leave out, and null clears it.
+    Everything else on a data service is the carrier's, and changes through
+    an order.
 
-    An `externalRef` another of your data services holds is `422`. Find the
-    service again with `GET /data/services?externalRef=`.
+    An `externalRef` that another of your data services holds is `422`. Find
+    the service again with `GET /data/services?externalRef=`.
 
     Args:
         ref (str):
@@ -252,13 +255,14 @@ async def asyncio(
 ) -> Error | PatchDataServiceResponse200 | None:
     """ Set a Service's Own Reference
 
-     Your own `externalRef` and `metadata` on the service, so you can find it
-    by your customer or job id without keeping a map of ours. Send either or
-    both; one you leave out is kept, and null clears it. Everything else on
-    a data service is the carrier's, and changes through an order.
+     Sets your own `externalRef` and `metadata` on the service. You can then
+    find it by your customer or job id without keeping a map of ours. Send
+    either or both. We keep one you leave out, and null clears it.
+    Everything else on a data service is the carrier's, and changes through
+    an order.
 
-    An `externalRef` another of your data services holds is `422`. Find the
-    service again with `GET /data/services?externalRef=`.
+    An `externalRef` that another of your data services holds is `422`. Find
+    the service again with `GET /data/services?externalRef=`.
 
     Args:
         ref (str):

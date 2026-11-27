@@ -14,6 +14,7 @@ from ...models.import_end_users_json_body import ImportEndUsersJsonBody
 from ...models.import_end_users_response_200 import ImportEndUsersResponse200
 from ...models.import_end_users_response_201 import ImportEndUsersResponse201
 from ...models.import_end_users_response_202 import ImportEndUsersResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -21,11 +22,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -135,43 +137,45 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202]:
     """ Import End Users
 
      >**Required Scope(s):** end-users:create
 
-    Make many end users at once, as the portal's End User import does, with
-    the same checks, duplicate rules and welcome email. Send the portal's
-    CSV file as `file` (multipart), or the same columns as JSON `rows`, up
-    to 2,000 rows.
+    Makes many end users at once. It works as the portal's End User import
+    does, with the same checks, duplicate rules and welcome email. Send the
+    portal's CSV file as `file` (multipart), or the same columns as JSON
+    `rows`, up to 2,000 rows.
 
-    Columns: `name` (required), `type` (`residential`, the default, or
-    `business`), `business_name` (required for a business), `email`,
-    `phone`, `external_ref` (your own reference) and `invite` (`yes` sends a
-    login invite to the end-user portal to `email`). In `rows`, the API's
-    camelCase names (`businessName`, `externalRef`) are taken too.
+    The columns are `name` (required), `type`, `business_name`, `email`,
+    `phone`, `external_ref` and `invite`. `type` is `residential` (the
+    default) or `business`. `business_name` is required for a business.
+    `external_ref` is your own reference. `invite` set to `yes` sends a
+    login invite to the end-user portal at `email`. In `rows` you can also
+    use the API's camelCase names, `businessName` and `externalRef`.
 
-    A row is passed over (`skipped`) when an end user with its email is
-    already there, or one with its name and external reference when it has
-    no email, or a row earlier in the file is the same. A row that fails a
-    check is `failed`, with the reason. The other rows are still made.
+    We skip a row (`skipped`) when an end user with its email is already
+    there. When the row has no email, we skip it when an end user has the
+    same name and external reference. We also skip a row when an earlier row
+    in the file is the same. A row that fails a check is `failed`, with the
+    reason. We still make the other rows.
 
-    `validateOnly: true` runs every check and makes nothing (the portal's
-    Check File), answering `200` with what an import would do.
-    `sendWelcome: false` holds the welcome email to each new end user.
+    `validateOnly: true` runs every check and makes nothing. This is the
+    portal's Check File. It answers `200` with what an import would do.
+    `sendWelcome: false` holds back the welcome email to each new end user.
 
-    Up to 200 rows run at once and answer `201` with each row's outcome.
-    More run on the queue and answer `202` with the import `processing`:
-    read it with `GET /end-users/imports/{importId}` until it is `finished`,
-    or `failed` if its run stopped part-way.
+    We run up to 200 rows at once and answer `201` with each row's outcome.
+    We run more rows on the queue and answer `202` with the import
+    `processing`. Read it with `GET /end-users/imports/{importId}` until it
+    is `finished`, or `failed` if its run stopped part-way.
 
-    An `Idempotency-Key` is required: a retry with the same key answers the
+    An `Idempotency-Key` is required. A retry with the same key answers the
     first import and never imports the rows twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
 
@@ -200,43 +204,45 @@ def sync(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202 | None:
     """ Import End Users
 
      >**Required Scope(s):** end-users:create
 
-    Make many end users at once, as the portal's End User import does, with
-    the same checks, duplicate rules and welcome email. Send the portal's
-    CSV file as `file` (multipart), or the same columns as JSON `rows`, up
-    to 2,000 rows.
+    Makes many end users at once. It works as the portal's End User import
+    does, with the same checks, duplicate rules and welcome email. Send the
+    portal's CSV file as `file` (multipart), or the same columns as JSON
+    `rows`, up to 2,000 rows.
 
-    Columns: `name` (required), `type` (`residential`, the default, or
-    `business`), `business_name` (required for a business), `email`,
-    `phone`, `external_ref` (your own reference) and `invite` (`yes` sends a
-    login invite to the end-user portal to `email`). In `rows`, the API's
-    camelCase names (`businessName`, `externalRef`) are taken too.
+    The columns are `name` (required), `type`, `business_name`, `email`,
+    `phone`, `external_ref` and `invite`. `type` is `residential` (the
+    default) or `business`. `business_name` is required for a business.
+    `external_ref` is your own reference. `invite` set to `yes` sends a
+    login invite to the end-user portal at `email`. In `rows` you can also
+    use the API's camelCase names, `businessName` and `externalRef`.
 
-    A row is passed over (`skipped`) when an end user with its email is
-    already there, or one with its name and external reference when it has
-    no email, or a row earlier in the file is the same. A row that fails a
-    check is `failed`, with the reason. The other rows are still made.
+    We skip a row (`skipped`) when an end user with its email is already
+    there. When the row has no email, we skip it when an end user has the
+    same name and external reference. We also skip a row when an earlier row
+    in the file is the same. A row that fails a check is `failed`, with the
+    reason. We still make the other rows.
 
-    `validateOnly: true` runs every check and makes nothing (the portal's
-    Check File), answering `200` with what an import would do.
-    `sendWelcome: false` holds the welcome email to each new end user.
+    `validateOnly: true` runs every check and makes nothing. This is the
+    portal's Check File. It answers `200` with what an import would do.
+    `sendWelcome: false` holds back the welcome email to each new end user.
 
-    Up to 200 rows run at once and answer `201` with each row's outcome.
-    More run on the queue and answer `202` with the import `processing`:
-    read it with `GET /end-users/imports/{importId}` until it is `finished`,
-    or `failed` if its run stopped part-way.
+    We run up to 200 rows at once and answer `201` with each row's outcome.
+    We run more rows on the queue and answer `202` with the import
+    `processing`. Read it with `GET /end-users/imports/{importId}` until it
+    is `finished`, or `failed` if its run stopped part-way.
 
-    An `Idempotency-Key` is required: a retry with the same key answers the
+    An `Idempotency-Key` is required. A retry with the same key answers the
     first import and never imports the rows twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
 
@@ -260,43 +266,45 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202]:
     """ Import End Users
 
      >**Required Scope(s):** end-users:create
 
-    Make many end users at once, as the portal's End User import does, with
-    the same checks, duplicate rules and welcome email. Send the portal's
-    CSV file as `file` (multipart), or the same columns as JSON `rows`, up
-    to 2,000 rows.
+    Makes many end users at once. It works as the portal's End User import
+    does, with the same checks, duplicate rules and welcome email. Send the
+    portal's CSV file as `file` (multipart), or the same columns as JSON
+    `rows`, up to 2,000 rows.
 
-    Columns: `name` (required), `type` (`residential`, the default, or
-    `business`), `business_name` (required for a business), `email`,
-    `phone`, `external_ref` (your own reference) and `invite` (`yes` sends a
-    login invite to the end-user portal to `email`). In `rows`, the API's
-    camelCase names (`businessName`, `externalRef`) are taken too.
+    The columns are `name` (required), `type`, `business_name`, `email`,
+    `phone`, `external_ref` and `invite`. `type` is `residential` (the
+    default) or `business`. `business_name` is required for a business.
+    `external_ref` is your own reference. `invite` set to `yes` sends a
+    login invite to the end-user portal at `email`. In `rows` you can also
+    use the API's camelCase names, `businessName` and `externalRef`.
 
-    A row is passed over (`skipped`) when an end user with its email is
-    already there, or one with its name and external reference when it has
-    no email, or a row earlier in the file is the same. A row that fails a
-    check is `failed`, with the reason. The other rows are still made.
+    We skip a row (`skipped`) when an end user with its email is already
+    there. When the row has no email, we skip it when an end user has the
+    same name and external reference. We also skip a row when an earlier row
+    in the file is the same. A row that fails a check is `failed`, with the
+    reason. We still make the other rows.
 
-    `validateOnly: true` runs every check and makes nothing (the portal's
-    Check File), answering `200` with what an import would do.
-    `sendWelcome: false` holds the welcome email to each new end user.
+    `validateOnly: true` runs every check and makes nothing. This is the
+    portal's Check File. It answers `200` with what an import would do.
+    `sendWelcome: false` holds back the welcome email to each new end user.
 
-    Up to 200 rows run at once and answer `201` with each row's outcome.
-    More run on the queue and answer `202` with the import `processing`:
-    read it with `GET /end-users/imports/{importId}` until it is `finished`,
-    or `failed` if its run stopped part-way.
+    We run up to 200 rows at once and answer `201` with each row's outcome.
+    We run more rows on the queue and answer `202` with the import
+    `processing`. Read it with `GET /end-users/imports/{importId}` until it
+    is `finished`, or `failed` if its run stopped part-way.
 
-    An `Idempotency-Key` is required: a retry with the same key answers the
+    An `Idempotency-Key` is required. A retry with the same key answers the
     first import and never imports the rows twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
 
@@ -325,43 +333,45 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202 | None:
     """ Import End Users
 
      >**Required Scope(s):** end-users:create
 
-    Make many end users at once, as the portal's End User import does, with
-    the same checks, duplicate rules and welcome email. Send the portal's
-    CSV file as `file` (multipart), or the same columns as JSON `rows`, up
-    to 2,000 rows.
+    Makes many end users at once. It works as the portal's End User import
+    does, with the same checks, duplicate rules and welcome email. Send the
+    portal's CSV file as `file` (multipart), or the same columns as JSON
+    `rows`, up to 2,000 rows.
 
-    Columns: `name` (required), `type` (`residential`, the default, or
-    `business`), `business_name` (required for a business), `email`,
-    `phone`, `external_ref` (your own reference) and `invite` (`yes` sends a
-    login invite to the end-user portal to `email`). In `rows`, the API's
-    camelCase names (`businessName`, `externalRef`) are taken too.
+    The columns are `name` (required), `type`, `business_name`, `email`,
+    `phone`, `external_ref` and `invite`. `type` is `residential` (the
+    default) or `business`. `business_name` is required for a business.
+    `external_ref` is your own reference. `invite` set to `yes` sends a
+    login invite to the end-user portal at `email`. In `rows` you can also
+    use the API's camelCase names, `businessName` and `externalRef`.
 
-    A row is passed over (`skipped`) when an end user with its email is
-    already there, or one with its name and external reference when it has
-    no email, or a row earlier in the file is the same. A row that fails a
-    check is `failed`, with the reason. The other rows are still made.
+    We skip a row (`skipped`) when an end user with its email is already
+    there. When the row has no email, we skip it when an end user has the
+    same name and external reference. We also skip a row when an earlier row
+    in the file is the same. A row that fails a check is `failed`, with the
+    reason. We still make the other rows.
 
-    `validateOnly: true` runs every check and makes nothing (the portal's
-    Check File), answering `200` with what an import would do.
-    `sendWelcome: false` holds the welcome email to each new end user.
+    `validateOnly: true` runs every check and makes nothing. This is the
+    portal's Check File. It answers `200` with what an import would do.
+    `sendWelcome: false` holds back the welcome email to each new end user.
 
-    Up to 200 rows run at once and answer `201` with each row's outcome.
-    More run on the queue and answer `202` with the import `processing`:
-    read it with `GET /end-users/imports/{importId}` until it is `finished`,
-    or `failed` if its run stopped part-way.
+    We run up to 200 rows at once and answer `201` with each row's outcome.
+    We run more rows on the queue and answer `202` with the import
+    `processing`. Read it with `GET /end-users/imports/{importId}` until it
+    is `finished`, or `failed` if its run stopped part-way.
 
-    An `Idempotency-Key` is required: a retry with the same key answers the
+    An `Idempotency-Key` is required. A retry with the same key answers the
     first import and never imports the rows twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
 

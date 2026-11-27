@@ -21,8 +21,8 @@ T = TypeVar("T", bound="DataServiceQualificationSiteRestrictionErrorType0")
 
 @_attrs_define
 class DataServiceQualificationSiteRestrictionErrorType0:
-    """ (NBN Service Transfer) The carrier's rejection of the supplied serviceRef (RJ002003…), null when the transfer
-    validated or no serviceRef was supplied.
+    """ NBN Service Transfer only. The carrier's rejection of the `serviceRef` you supplied, with a code such as RJ002003.
+    Null when the transfer validated or you supplied no `serviceRef`.
 
         Attributes:
             code (str | Unset):  Example: RJ002003.

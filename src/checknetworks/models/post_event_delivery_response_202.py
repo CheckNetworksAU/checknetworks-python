@@ -25,9 +25,9 @@ T = TypeVar("T", bound="PostEventDeliveryResponse202")
 class PostEventDeliveryResponse202:
     """ 
         Attributes:
-            result (WebhookDelivery): One attempted delivery of one event to one endpoint. Rows are written before
-                the delivery is attempted and are never removed, so the history survives a
-                failed endpoint — and the endpoint being deleted.
+            result (WebhookDelivery): One attempted delivery of one event to one endpoint. We record each delivery
+                before we attempt it, and we never remove it. The history survives a failed
+                endpoint, and it survives the endpoint being deleted.
      """
 
     result: WebhookDelivery

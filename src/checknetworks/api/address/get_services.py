@@ -116,10 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Lists your account's own NBN services provisioned at this location
-    (keyed by the NBN LOC id). Services at this location managed by other
-    providers are not listed. A location you hold no service at returns an
-    empty list.
+    Lists your account's own NBN services provisioned at this location, keyed
+    by the NBN LOC id. Services at this location managed by other providers are
+    not listed. A location where you hold no service returns an empty list.
 
     Args:
         loc_id (str):
@@ -154,10 +153,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Lists your account's own NBN services provisioned at this location
-    (keyed by the NBN LOC id). Services at this location managed by other
-    providers are not listed. A location you hold no service at returns an
-    empty list.
+    Lists your account's own NBN services provisioned at this location, keyed
+    by the NBN LOC id. Services at this location managed by other providers are
+    not listed. A location where you hold no service returns an empty list.
 
     Args:
         loc_id (str):
@@ -187,10 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Lists your account's own NBN services provisioned at this location
-    (keyed by the NBN LOC id). Services at this location managed by other
-    providers are not listed. A location you hold no service at returns an
-    empty list.
+    Lists your account's own NBN services provisioned at this location, keyed
+    by the NBN LOC id. Services at this location managed by other providers are
+    not listed. A location where you hold no service returns an empty list.
 
     Args:
         loc_id (str):
@@ -225,10 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Lists your account's own NBN services provisioned at this location
-    (keyed by the NBN LOC id). Services at this location managed by other
-    providers are not listed. A location you hold no service at returns an
-    empty list.
+    Lists your account's own NBN services provisioned at this location, keyed
+    by the NBN LOC id. Services at this location managed by other providers are
+    not listed. A location where you hold no service returns an empty list.
 
     Args:
         loc_id (str):

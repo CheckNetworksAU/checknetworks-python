@@ -23,7 +23,7 @@ T = TypeVar("T", bound="GetAccountPricingResponse200ResultProducts")
 
 @_attrs_define
 class GetAccountPricingResponse200ResultProducts:
-    """ A JSON Object containing separate arrays for each Product Type your account has access to.
+    """ One array for each product type your account has access to.
 
      """
 

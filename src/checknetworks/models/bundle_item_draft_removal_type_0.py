@@ -22,13 +22,13 @@ T = TypeVar("T", bound="BundleItemDraftRemovalType0")
 
 @_attrs_define
 class BundleItemDraftRemovalType0:
-    """ When this draft is removed if it is not checked out. Null for anything that is never removed: a delayed order, an
-    order the carrier already has, a draft that has been checked out, a number order or a trunk.
+    """ When this draft is removed if you do not check it out. Null for anything we never remove. That is a delayed order,
+    an order the carrier already has, a draft that has been checked out, a number order or a trunk.
 
         Attributes:
             removes_at (datetime.datetime):
-            keep_limit (datetime.datetime): The latest Keep (`POST /bundles/{id}/keep`) can take it to, 90 days from when it
-                was made.
+            keep_limit (datetime.datetime): The latest date Keep (`POST /bundles/{id}/keep`) can move it to. That is 90 days
+                from when the draft was made.
             can_keep (bool): Whether Keep would move `removesAt` later.
      """
 

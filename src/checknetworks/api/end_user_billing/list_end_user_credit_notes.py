@@ -141,8 +141,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The credit notes you issued to your end users, newest first. The
-    credit notes Check Networks issues to you are on /account/credit-notes.
+    Lists the credit notes you issued to your end users, newest first. The
+    credit notes Check Networks issues to you are on `/account/credit-notes`.
 
     Args:
         end_user (str | Unset):
@@ -189,8 +189,8 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The credit notes you issued to your end users, newest first. The
-    credit notes Check Networks issues to you are on /account/credit-notes.
+    Lists the credit notes you issued to your end users, newest first. The
+    credit notes Check Networks issues to you are on `/account/credit-notes`.
 
     Args:
         end_user (str | Unset):
@@ -232,8 +232,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The credit notes you issued to your end users, newest first. The
-    credit notes Check Networks issues to you are on /account/credit-notes.
+    Lists the credit notes you issued to your end users, newest first. The
+    credit notes Check Networks issues to you are on `/account/credit-notes`.
 
     Args:
         end_user (str | Unset):
@@ -280,8 +280,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The credit notes you issued to your end users, newest first. The
-    credit notes Check Networks issues to you are on /account/credit-notes.
+    Lists the credit notes you issued to your end users, newest first. The
+    credit notes Check Networks issues to you are on `/account/credit-notes`.
 
     Args:
         end_user (str | Unset):

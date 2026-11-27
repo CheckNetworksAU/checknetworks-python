@@ -123,9 +123,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Removes the login: it can no longer sign in. Removing their only Owner
-    while other logins remain is refused (422); removing the last login of
-    all is allowed.
+    Removes the login. It can no longer sign in. Removing their only Owner
+    while other logins remain answers 422. Removing the last login of all is
+    allowed.
 
     Args:
         end_user (str):
@@ -166,9 +166,9 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Removes the login: it can no longer sign in. Removing their only Owner
-    while other logins remain is refused (422); removing the last login of
-    all is allowed.
+    Removes the login. It can no longer sign in. Removing their only Owner
+    while other logins remain answers 422. Removing the last login of all is
+    allowed.
 
     Args:
         end_user (str):
@@ -204,9 +204,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Removes the login: it can no longer sign in. Removing their only Owner
-    while other logins remain is refused (422); removing the last login of
-    all is allowed.
+    Removes the login. It can no longer sign in. Removing their only Owner
+    while other logins remain answers 422. Removing the last login of all is
+    allowed.
 
     Args:
         end_user (str):
@@ -247,9 +247,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Removes the login: it can no longer sign in. Removing their only Owner
-    while other logins remain is refused (422); removing the last login of
-    all is allowed.
+    Removes the login. It can no longer sign in. Removing their only Owner
+    while other logins remain answers 422. Removing the last login of all is
+    allowed.
 
     Args:
         end_user (str):

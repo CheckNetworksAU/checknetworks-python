@@ -23,9 +23,9 @@ T = TypeVar("T", bound="AppointmentReference")
 class AppointmentReference:
     """ 
         Attributes:
-            href (str | Unset): Hyperlink to access the appointment
-            id (str | Unset): NBN ID for the appointment.
-            referred_type (str | Unset): Indicates the (class) type of resource.
+            href (str | Unset): A link to the appointment.
+            id (str | Unset): The NBN ID of the appointment.
+            referred_type (str | Unset): The class type of the resource.
      """
 
     href: str | Unset = UNSET

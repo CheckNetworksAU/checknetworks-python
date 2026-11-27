@@ -124,8 +124,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a charge no invoice carries. An invoiced charge is refused (422):
-    end a recurring one with `PATCH` and `endsOn` instead.
+    Removes a charge that no invoice carries. An invoiced charge answers 422.
+    To end a recurring one, use `PATCH` with `endsOn` instead.
 
     Args:
         end_user (str):
@@ -166,8 +166,8 @@ def sync(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a charge no invoice carries. An invoiced charge is refused (422):
-    end a recurring one with `PATCH` and `endsOn` instead.
+    Removes a charge that no invoice carries. An invoiced charge answers 422.
+    To end a recurring one, use `PATCH` with `endsOn` instead.
 
     Args:
         end_user (str):
@@ -203,8 +203,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a charge no invoice carries. An invoiced charge is refused (422):
-    end a recurring one with `PATCH` and `endsOn` instead.
+    Removes a charge that no invoice carries. An invoiced charge answers 422.
+    To end a recurring one, use `PATCH` with `endsOn` instead.
 
     Args:
         end_user (str):
@@ -245,8 +245,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:delete
 
-    Remove a charge no invoice carries. An invoiced charge is refused (422):
-    end a recurring one with `PATCH` and `endsOn` instead.
+    Removes a charge that no invoice carries. An invoiced charge answers 422.
+    To end a recurring one, use `PATCH` with `endsOn` instead.
 
     Args:
         end_user (str):

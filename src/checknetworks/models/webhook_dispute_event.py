@@ -27,19 +27,19 @@ T = TypeVar("T", bound="WebhookDisputeEvent")
 
 @_attrs_define
 class WebhookDisputeEvent:
-    """ The delivery envelope for `dispute.raised` and `dispute.decided`: a dispute on one of our invoices to you, raised by
-    you (in the portal or by API) or by our staff for you. While it is open, the disputed amount is not collected or
-    chased. Disputes your end users raise on your bills to them never send these; they send `endUser.dispute.raised` and
-    `endUser.dispute.decided`.
+    """ The delivery envelope for `dispute.raised` and `dispute.decided`. They cover a dispute on one of our invoices to
+    you. You raise it in the portal or by API, or our staff raise it for you. While it is open, we do not collect or
+    chase the disputed amount. Disputes your end users raise on your bills to them never send these. They send
+    `endUser.dispute.raised` and `endUser.dispute.decided`.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookDisputeEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookDisputeEventData):
      """

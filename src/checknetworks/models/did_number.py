@@ -49,55 +49,55 @@ class DidNumber:
             number (str): The E.164 formatted phone number. Example: 61299999999.
             description (None | str): A label or description for this number. Null when you have not set one.
             route_type (DidNumberRouteTypeType1 | DidNumberRouteTypeType2Type1 | DidNumberRouteTypeType3Type1 | None): How
-                incoming calls to this number are routed first: the first step of `routing`. Null for unrouted numbers.
+                incoming calls to this number are routed first. It is the first step of `routing`. Null for unrouted numbers.
                 `route_to_server` is not yet generally available.
-            route_target (None | str): The target for the first route (trunk sipUsername, redirect number, SIP URI or fax
-                email); null for disconnected, unrouted and composite routes.
-            routing_steps (int): How many routes the number's chain has: the first route and its failovers. 0 for an
-                unrouted number. Example: 1.
+            route_target (None | str): The target for the first route. It is a trunk's `sipUsername`, a redirect number, a
+                SIP URI or a fax email. Null for disconnected, unrouted and composite routes.
+            routing_steps (int): How many routes the number's chain has. That counts the first route and its failovers. 0
+                for an unrouted number. Example: 1.
             has_advanced_routing (bool): True when the chain has a failover, or its first route is time of day or
                 geographic. A `PATCH` with `routeType` on such a number answers `409` unless it sends `replaceRouting: true`.
             routing (list[DidNumberRoutingItem]): The whole routing chain, first route first, as the portal shows it. Send
                 it back, changed, as `routing` on `PATCH /numbers/{number}`.
-            fax_enabled (bool): Whether this number takes faxes: true while it is on one of your fax plans (`faxPlanId`).
-                Only such a number can be routed to `fax2email`.
-            fax_plan_id (None | UUID): The `id` of the fax plan this number is on (`GET /fax/plans`); null when it is on
+            fax_enabled (bool): Whether this number takes faxes. It is true while the number is on one of your fax plans
+                (`faxPlanId`). Only such a number can be routed to `fax2email`.
+            fax_plan_id (None | UUID): The `id` of the fax plan this number is on, from `GET /fax/plans`. Null when it is on
                 none.
-            sms_enabled (bool): Whether this number can send and receive SMS (a mobile number you hold).
+            sms_enabled (bool): Whether this number can send and receive SMS. That applies to a mobile number you hold.
             sms_delivery (None | SmsDelivery): Where this mobile number's inbound SMS are delivered. Null for any number
                 that is not a mobile number.
-            status (DidNumberStatus): `releasing` while a release is being carried out; once it is done the number is gone.
+            status (DidNumberStatus): `releasing` while we carry out a release. Once it is done the number is gone.
             emergency_address_id (None | UUID): The `id` of the emergency address this number is listed at (`GET /emergency-
                 addresses`). Null until one is linked. A change to a number in use shows here once the register has been
                 updated, a moment after the call.
-            ipnd (DidNumberIpndType0 | None): The last IPND record sent for this number and what the IPND said about it;
-                null when none has been sent. The IPND record is the number's address, uploaded to the national database after
-                the fact: it never changes how a call is routed or connected, and a call to 000 goes through whatever it says. A
-                rejected record needs the emergency address fixed so emergency services are given the right one.
+            ipnd (DidNumberIpndType0 | None): The last IPND record we sent for this number and what the IPND said about it.
+                Null when we have sent none. The IPND record is the number's address. We upload it to the national database
+                after the fact. It never changes how a call is routed or connected, and a call to 000 goes through whatever it
+                says. A rejected record needs the emergency address fixed, so emergency services get the right one.
             port_out_code (None | str): A mobile number's port-out code from the carrier. Your end user gives it to their
                 new provider to move the number away. It is an identifier, not a password. Null on a fixed number, or when the
                 carrier has not given one. Example: MOB123456.
-            end_user (None | str): The end user who holds this number, by its public number: the one it is tagged to, or
-                else the end user of the trunk it is on. Null when the number is your own. Example: 100042.
+            end_user (None | str): The end user who holds this number, by its public number. It is the end user the number
+                is tagged to, or else the end user of the trunk it is on. Null when the number is your own. Example: 100042.
             monthly_cost (None | str): Monthly recurring cost for this number as a decimal dollar amount, without GST. Null
-                when no hosting product prices this number's category, which is not the same as free. Deprecated: read
+                when no hosting product prices this number's category. That is not the same as free. Deprecated. Read
                 `monthlyCostExGst`, `monthlyCostGst` and `monthlyCostIncGst` instead. Example: 4.95.
             currency (str): The currency for `monthlyCost`. Example: AUD.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             trunk_type (DidNumberTrunkTypeType1 | DidNumberTrunkTypeType2Type1 | DidNumberTrunkTypeType3Type1 | None |
-                Unset): On a `trunk` route, where `routeTarget` is found: `trunk` at `GET /trunks/{username}`, `residentialLine`
-                at `GET /residential-lines/{username}`. Null on every other route.
+                Unset): On a `trunk` route, where to find `routeTarget`. `trunk` is at `GET /trunks/{username}`.
+                `residentialLine` is at `GET /residential-lines/{username}`. Null on every other route.
             monthly_cost_ex_gst (None | str | Unset): The monthly cost without GST, as a decimal dollar amount. Null, with
                 the other two, when nothing prices this number. Example: 4.95.
-            monthly_cost_gst (None | str | Unset): The GST on the monthly cost; `0.00` on a GST-free account. Example: 0.50.
+            monthly_cost_gst (None | str | Unset): The GST on the monthly cost. `0.00` on a GST-free account. Example: 0.50.
             monthly_cost_inc_gst (None | str | Unset): The monthly cost with GST. Example: 5.45.
             created_at (datetime.datetime | None | Unset): When the number was added to the account's stock, in UTC.
             updated_at (datetime.datetime | None | Unset): When the number last changed, in UTC.

@@ -27,18 +27,18 @@ T = TypeVar("T", bound="WebhookCreditNoteEvent")
 
 @_attrs_define
 class WebhookCreditNoteEvent:
-    """ The delivery envelope for `creditNote.issued`: a credit note we issued against one of your invoices, whether by our
-    staff or as the outcome of a dispute. The credit is on your account balance from that moment. Credit notes you issue
-    to your own end users never send this; they send `endUser.creditNote.issued`.
+    """ The delivery envelope for `creditNote.issued`. It covers a credit note we issued against one of your invoices,
+    whether by our staff or as the outcome of a dispute. The credit is on your account balance from that moment. Credit
+    notes you issue to your own end users never send this. They send `endUser.creditNote.issued`.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookCreditNoteEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookCreditNoteEventData):
      """

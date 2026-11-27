@@ -27,8 +27,8 @@ class GetXeroMappingResponse200:
     """ 
         Attributes:
             result (XeroMapping | Unset): Which of your Xero organisation's accounts and tax rates your end-user documents
-                use. Every value is an account code or tax type from your own chart of accounts (`choices`); nothing is assumed,
-                so nothing is sent until the mapping is complete.
+                use. Every value is an account code or tax type from your own chart of accounts (`choices`). We assume nothing,
+                so we send nothing until the mapping is complete.
      """
 
     result: XeroMapping | Unset = UNSET

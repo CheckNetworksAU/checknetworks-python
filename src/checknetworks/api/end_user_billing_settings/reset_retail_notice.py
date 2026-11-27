@@ -111,7 +111,7 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Remove your own wording, so the notice is sent with the Check Networks
+    Removes your own wording, so we send the notice with the Check Networks
     default. A notice you have not reworded is unchanged.
 
     Args:
@@ -150,7 +150,7 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Remove your own wording, so the notice is sent with the Check Networks
+    Removes your own wording, so we send the notice with the Check Networks
     default. A notice you have not reworded is unchanged.
 
     Args:
@@ -184,7 +184,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Remove your own wording, so the notice is sent with the Check Networks
+    Removes your own wording, so we send the notice with the Check Networks
     default. A notice you have not reworded is unchanged.
 
     Args:
@@ -223,7 +223,7 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Remove your own wording, so the notice is sent with the Check Networks
+    Removes your own wording, so we send the notice with the Check Networks
     default. A notice you have not reworded is unchanged.
 
     Args:

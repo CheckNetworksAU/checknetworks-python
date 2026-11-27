@@ -109,9 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's most recent health request, wrapping the carrier's own
-    report from the latest callback. 404 when no health checks have been
-    run for the service.
+    Returns the service's most recent health request, wrapping the carrier's
+    own report from the latest callback. It is 404 when no health checks
+    have been run for the service.
 
     Args:
         service_ref (str):
@@ -146,9 +146,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The service's most recent health request, wrapping the carrier's own
-    report from the latest callback. 404 when no health checks have been
-    run for the service.
+    Returns the service's most recent health request, wrapping the carrier's
+    own report from the latest callback. It is 404 when no health checks
+    have been run for the service.
 
     Args:
         service_ref (str):
@@ -178,9 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's most recent health request, wrapping the carrier's own
-    report from the latest callback. 404 when no health checks have been
-    run for the service.
+    Returns the service's most recent health request, wrapping the carrier's
+    own report from the latest callback. It is 404 when no health checks
+    have been run for the service.
 
     Args:
         service_ref (str):
@@ -215,9 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The service's most recent health request, wrapping the carrier's own
-    report from the latest callback. 404 when no health checks have been
-    run for the service.
+    Returns the service's most recent health request, wrapping the carrier's
+    own report from the latest callback. It is 404 when no health checks
+    have been run for the service.
 
     Args:
         service_ref (str):

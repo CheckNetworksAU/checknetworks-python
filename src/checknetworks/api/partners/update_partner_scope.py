@@ -140,12 +140,12 @@ def sync_detailed(
      >**Required Scope(s):** account:update
 
     Replaces what a partner may reach. `endUsers` and `products` are both
-    required and replace the whole list (`[]` empties it). `permissions`,
-    when sent, replaces the partner's permissions; left out, they stay as
-    they are.
+    required, and each replaces the whole list. Send `[]` to empty it.
+    `permissions`, when sent, replaces the partner's permissions. Leave it
+    out and they stay as they are.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`.
 
     Args:
         partner_id (UUID):
@@ -187,12 +187,12 @@ def sync(
      >**Required Scope(s):** account:update
 
     Replaces what a partner may reach. `endUsers` and `products` are both
-    required and replace the whole list (`[]` empties it). `permissions`,
-    when sent, replaces the partner's permissions; left out, they stay as
-    they are.
+    required, and each replaces the whole list. Send `[]` to empty it.
+    `permissions`, when sent, replaces the partner's permissions. Leave it
+    out and they stay as they are.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`.
 
     Args:
         partner_id (UUID):
@@ -229,12 +229,12 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:update
 
     Replaces what a partner may reach. `endUsers` and `products` are both
-    required and replace the whole list (`[]` empties it). `permissions`,
-    when sent, replaces the partner's permissions; left out, they stay as
-    they are.
+    required, and each replaces the whole list. Send `[]` to empty it.
+    `permissions`, when sent, replaces the partner's permissions. Leave it
+    out and they stay as they are.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`.
 
     Args:
         partner_id (UUID):
@@ -276,12 +276,12 @@ async def asyncio(
      >**Required Scope(s):** account:update
 
     Replaces what a partner may reach. `endUsers` and `products` are both
-    required and replace the whole list (`[]` empties it). `permissions`,
-    when sent, replaces the partner's permissions; left out, they stay as
-    they are.
+    required, and each replaces the whole list. Send `[]` to empty it.
+    `permissions`, when sent, replaces the partner's permissions. Leave it
+    out and they stay as they are.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`.
 
     Args:
         partner_id (UUID):

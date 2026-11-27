@@ -109,8 +109,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Your own charges on the end user's bill, newest first, in one response.
-    Answers 404 unless your account bills its end users.
+    Lists your own charges on the end user's bill, newest first, in one
+    response. It answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -145,8 +145,8 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Your own charges on the end user's bill, newest first, in one response.
-    Answers 404 unless your account bills its end users.
+    Lists your own charges on the end user's bill, newest first, in one
+    response. It answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -176,8 +176,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Your own charges on the end user's bill, newest first, in one response.
-    Answers 404 unless your account bills its end users.
+    Lists your own charges on the end user's bill, newest first, in one
+    response. It answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -212,8 +212,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Your own charges on the end user's bill, newest first, in one response.
-    Answers 404 unless your account bills its end users.
+    Lists your own charges on the end user's bill, newest first, in one
+    response. It answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):

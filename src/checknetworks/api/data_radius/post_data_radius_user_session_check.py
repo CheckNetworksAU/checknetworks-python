@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.post_data_radius_user_session_check_response_202 import PostDataRadiusUserSessionCheckResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -123,29 +125,29 @@ def sync_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataRadiusUserSessionCheckResponse202]:
     """ Check a User's Session at Opticomm
 
-     Ask Opticomm for the user's session now, by starting a Session History
-    test there. For a live service on Opticomm's RADIUS only: the other
-    services' GET /data/radius/{ref}/online and /session are read live. This
-    is a request to the carrier, so it needs `data:update`, and a suspended
-    account cannot make it.
+     Asks Opticomm for the user's session now, by starting a Session History
+    test there. It works only for a live service on Opticomm's RADIUS. For
+    other services, GET /data/radius/{ref}/online and /session are read
+    live. This is a request to the carrier, so it needs `data:update`, and a
+    suspended account can't make it.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the check is on its way; a check already on its way is
-    reused, not asked for twice. The answer is on GET
-    /data/radius/{ref}/online and /session once Opticomm gives it, usually
-    within a minute or two, and the `data.radius.sessionRetrieved` webhook
-    says when. If Opticomm refused the last check under five minutes ago,
-    or does not answer, this fails with a 502.
+    `202` says the check is on its way. If a check is already on its way, we
+    reuse it and don't ask twice. Once Opticomm gives the answer, it is on
+    GET /data/radius/{ref}/online and /session. That is usually within a
+    minute or two, and the `data.radius.sessionRetrieved` webhook says when.
+    If Opticomm refused the last check under five minutes ago, or does not
+    answer, this fails with a 502.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,29 +174,29 @@ def sync(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataRadiusUserSessionCheckResponse202 | None:
     """ Check a User's Session at Opticomm
 
-     Ask Opticomm for the user's session now, by starting a Session History
-    test there. For a live service on Opticomm's RADIUS only: the other
-    services' GET /data/radius/{ref}/online and /session are read live. This
-    is a request to the carrier, so it needs `data:update`, and a suspended
-    account cannot make it.
+     Asks Opticomm for the user's session now, by starting a Session History
+    test there. It works only for a live service on Opticomm's RADIUS. For
+    other services, GET /data/radius/{ref}/online and /session are read
+    live. This is a request to the carrier, so it needs `data:update`, and a
+    suspended account can't make it.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the check is on its way; a check already on its way is
-    reused, not asked for twice. The answer is on GET
-    /data/radius/{ref}/online and /session once Opticomm gives it, usually
-    within a minute or two, and the `data.radius.sessionRetrieved` webhook
-    says when. If Opticomm refused the last check under five minutes ago,
-    or does not answer, this fails with a 502.
+    `202` says the check is on its way. If a check is already on its way, we
+    reuse it and don't ask twice. Once Opticomm gives the answer, it is on
+    GET /data/radius/{ref}/online and /session. That is usually within a
+    minute or two, and the `data.radius.sessionRetrieved` webhook says when.
+    If Opticomm refused the last check under five minutes ago, or does not
+    answer, this fails with a 502.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,29 +218,29 @@ async def asyncio_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataRadiusUserSessionCheckResponse202]:
     """ Check a User's Session at Opticomm
 
-     Ask Opticomm for the user's session now, by starting a Session History
-    test there. For a live service on Opticomm's RADIUS only: the other
-    services' GET /data/radius/{ref}/online and /session are read live. This
-    is a request to the carrier, so it needs `data:update`, and a suspended
-    account cannot make it.
+     Asks Opticomm for the user's session now, by starting a Session History
+    test there. It works only for a live service on Opticomm's RADIUS. For
+    other services, GET /data/radius/{ref}/online and /session are read
+    live. This is a request to the carrier, so it needs `data:update`, and a
+    suspended account can't make it.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the check is on its way; a check already on its way is
-    reused, not asked for twice. The answer is on GET
-    /data/radius/{ref}/online and /session once Opticomm gives it, usually
-    within a minute or two, and the `data.radius.sessionRetrieved` webhook
-    says when. If Opticomm refused the last check under five minutes ago,
-    or does not answer, this fails with a 502.
+    `202` says the check is on its way. If a check is already on its way, we
+    reuse it and don't ask twice. Once Opticomm gives the answer, it is on
+    GET /data/radius/{ref}/online and /session. That is usually within a
+    minute or two, and the `data.radius.sessionRetrieved` webhook says when.
+    If Opticomm refused the last check under five minutes ago, or does not
+    answer, this fails with a 502.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -265,29 +267,29 @@ async def asyncio(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataRadiusUserSessionCheckResponse202 | None:
     """ Check a User's Session at Opticomm
 
-     Ask Opticomm for the user's session now, by starting a Session History
-    test there. For a live service on Opticomm's RADIUS only: the other
-    services' GET /data/radius/{ref}/online and /session are read live. This
-    is a request to the carrier, so it needs `data:update`, and a suspended
-    account cannot make it.
+     Asks Opticomm for the user's session now, by starting a Session History
+    test there. It works only for a live service on Opticomm's RADIUS. For
+    other services, GET /data/radius/{ref}/online and /session are read
+    live. This is a request to the carrier, so it needs `data:update`, and a
+    suspended account can't make it.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the check is on its way; a check already on its way is
-    reused, not asked for twice. The answer is on GET
-    /data/radius/{ref}/online and /session once Opticomm gives it, usually
-    within a minute or two, and the `data.radius.sessionRetrieved` webhook
-    says when. If Opticomm refused the last check under five minutes ago,
-    or does not answer, this fails with a 502.
+    `202` says the check is on its way. If a check is already on its way, we
+    reuse it and don't ask twice. Once Opticomm gives the answer, it is on
+    GET /data/radius/{ref}/online and /session. That is usually within a
+    minute or two, and the `data.radius.sessionRetrieved` webhook says when.
+    If Opticomm refused the last check under five minutes ago, or does not
+    answer, this fails with a 502.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

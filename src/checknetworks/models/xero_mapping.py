@@ -29,7 +29,7 @@ T = TypeVar("T", bound="XeroMapping")
 @_attrs_define
 class XeroMapping:
     """ Which of your Xero organisation's accounts and tax rates your end-user documents use. Every value is an account code
-    or tax type from your own chart of accounts (`choices`); nothing is assumed, so nothing is sent until the mapping is
+    or tax type from your own chart of accounts (`choices`). We assume nothing, so we send nothing until the mapping is
     complete.
 
         Attributes:
@@ -37,8 +37,8 @@ class XeroMapping:
                 `revenueDefault`. Example: {'12': '220'}.
             charges (XeroMappingCharges): A sales account for one of your own charges, by charge ID, in place of
                 `revenueDefault`.
-            payments (XeroMappingPayments): A clearing account per way an end user pays (`manual`, `stripe`, `square`,
-                `gocardless`), in place of `paymentDefault`. Example: {'stripe': '611'}.
+            payments (XeroMappingPayments): A clearing account for each way an end user pays, which is `manual`, `stripe`,
+                `square` or `gocardless`. It replaces `paymentDefault`. Example: {'stripe': '611'}.
             tax (XeroMappingTax): The Xero tax rate for GST lines (`taxed`), GST-free lines (`free`) and lines with no GST
                 (`none`).
             push_payments (bool): Whether payments you record are sent to Xero too.

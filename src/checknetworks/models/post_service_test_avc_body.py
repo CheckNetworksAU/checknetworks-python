@@ -34,38 +34,35 @@ class PostServiceTestAvcBody:
         Attributes:
             service_ref (str): Access Virtual Circuit (AVC) ID Reference.
                 For Example: "AVC000000000000"
-            test (PostServiceTestAvcBodyTest): The test to be run against this AVC service
-            traffic_class (PostServiceTestAvcBodyTrafficClass | Unset): This field is for the "Network Performance Test"
-                test only. It is mandatory for that test.
-                The traffic class on which to perform the test:
+            test (PostServiceTestAvcBodyTest): The test to run against this AVC service.
+            traffic_class (PostServiceTestAvcBodyTrafficClass | Unset): For the "Network Performance Test" only. That test
+                requires it.
+                The traffic class to run the test on:
                   - "TC-1" - Traffic Class #1
                   - "TC-2" - Traffic Class #2
-            resync_type (PostServiceTestAvcBodyResyncType | Unset): This field is for the "Line Quality Diagnostic" test
-                only. It is mandatory for that test.
-                  - "No Resync" - the test will run without resynchronisation;
-                  - "Normal" - the test will run with resynchronisation in Normal Initialisation mode, collecting the HLOG and
-                QLN;
-                  - "Robust" - the test will run with resynchronisation in Robust Initialisation mode, collecting the HLOG and
-                QLN and provide a longer initialisation time with less strict parameters;
-            monitoring_duration (int | Unset): (Optional) This field is for the "Line Quality Diagnostic" test only.
-                The monitoring duration in minutes. If not provided, the test will run with the default duration of 6 minutes.
+            resync_type (PostServiceTestAvcBodyResyncType | Unset): For the "Line Quality Diagnostic" test only. That test
+                requires it.
+                  - "No Resync" - the test runs without resynchronisation.
+                  - "Normal" - the test runs with resynchronisation in Normal Initialisation mode, and collects the HLOG and
+                QLN.
+                  - "Robust" - the test runs with resynchronisation in Robust Initialisation mode. It collects the HLOG and QLN,
+                and gives a longer initialisation time with less strict parameters.
+            monitoring_duration (int | Unset): (Optional) For the "Line Quality Diagnostic" test only.
+                The monitoring duration in minutes. If you leave it out, the test runs for the default 6 minutes.
                  Default: 6.
-            packet_size (int | Unset): (Optional) This field is for the "Loopback" test only.
-                The packet size for performing a loopback test, if not provided the test will be run with a pre-configured
-                default packet size.
-                The minimum accepted value is 64 and the maximum accepted value is 1500.
-            force_test (bool | Unset): This field is for the "Metallic Line Test" test only. It is mandatory if the AVC is
-                on a NFAS (Fibre) line, but must not be specified if the AVC is on a NCAS (FTTB, FTTC, FTTN) line.
-                Whether or not to force a test if there is a call in progress on the target line:
-                  - "true" - the test will run even if there is a call in progress, resulting in the call being dropped.
-                  - "false" - the test will not be progressed if there is a call in progress.
-            technology (PostServiceTestAvcBodyTechnology | Unset): This field is for the "Metallic Line Test" test only.
-                The test parameters differ based off the line technology. If this AVC is known to Check Networks the technology
-                will be detected automatically, if the AVC is unknown to Check Networks you must specify the line technology
-                here, otherwise the test request will be rejected.
-            force_measurement (bool | Unset): This field is for the "Single End Line Test" test only. It is mandatory for
-                that test.
-                Forces the testing platform to provide detailed measurements on the associated Copper Loop.
+            packet_size (int | Unset): (Optional) For the "Loopback" test only.
+                The packet size for the loopback test. If you leave it out, the test runs with a preset default packet size.
+                The minimum is 64 and the maximum is 1500.
+            force_test (bool | Unset): For the "Metallic Line Test" only. It is required if the AVC is on a NFAS (Fibre)
+                line. Do not send it if the AVC is on a NCAS (FTTB, FTTC, FTTN) line.
+                Whether to force a test if there is a call in progress on the target line:
+                  - "true" - the test runs even if there is a call in progress, and the call is dropped.
+                  - "false" - the test does not go ahead if there is a call in progress.
+            technology (PostServiceTestAvcBodyTechnology | Unset): For the "Metallic Line Test" only.
+                The test parameters differ by line technology. If we know the AVC, we detect the technology. If we do not, you
+                must send the line technology here, or we reject the test request.
+            force_measurement (bool | Unset): For the "Single End Line Test" only. That test requires it.
+                Forces the testing platform to give detailed measurements on the associated Copper Loop.
      """
 
     service_ref: str

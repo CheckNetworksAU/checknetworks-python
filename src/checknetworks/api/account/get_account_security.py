@@ -100,10 +100,10 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Whether staff must use two-factor, and the addresses they may sign in to
-    the portal from: Company Settings > Security. Read only: an Owner or
-    Admin changes them in the portal. Each API key's own IP allowlist is on
-    `GET /account/api-keys/self`.
+    Returns whether staff must use two-factor, and the addresses they may sign
+    in to the portal from. They are under Company Settings > Security. You can
+    only read them here. An Owner or Admin changes them in the portal. Each API
+    key's own IP allowlist is on `GET /account/api-keys/self`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,10 +133,10 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Whether staff must use two-factor, and the addresses they may sign in to
-    the portal from: Company Settings > Security. Read only: an Owner or
-    Admin changes them in the portal. Each API key's own IP allowlist is on
-    `GET /account/api-keys/self`.
+    Returns whether staff must use two-factor, and the addresses they may sign
+    in to the portal from. They are under Company Settings > Security. You can
+    only read them here. An Owner or Admin changes them in the portal. Each API
+    key's own IP allowlist is on `GET /account/api-keys/self`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,10 +161,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Whether staff must use two-factor, and the addresses they may sign in to
-    the portal from: Company Settings > Security. Read only: an Owner or
-    Admin changes them in the portal. Each API key's own IP allowlist is on
-    `GET /account/api-keys/self`.
+    Returns whether staff must use two-factor, and the addresses they may sign
+    in to the portal from. They are under Company Settings > Security. You can
+    only read them here. An Owner or Admin changes them in the portal. Each API
+    key's own IP allowlist is on `GET /account/api-keys/self`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,10 +194,10 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Whether staff must use two-factor, and the addresses they may sign in to
-    the portal from: Company Settings > Security. Read only: an Owner or
-    Admin changes them in the portal. Each API key's own IP allowlist is on
-    `GET /account/api-keys/self`.
+    Returns whether staff must use two-factor, and the addresses they may sign
+    in to the portal from. They are under Company Settings > Security. You can
+    only read them here. An Owner or Admin changes them in the portal. Each API
+    key's own IP allowlist is on `GET /account/api-keys/self`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

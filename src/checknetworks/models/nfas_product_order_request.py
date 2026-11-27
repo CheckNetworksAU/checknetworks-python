@@ -41,99 +41,92 @@ class NfasProductOrderRequest:
     """ 
         Attributes:
             loc_id (str): The NBN Location ID for the premises the order is for.
-            bandwidth_product_sku (str): Product SKU of the Bandwidth Product being ordered.
-                This controls which Service Layer (Layer 2 or Layer 3) this Order can be Provisioned with.
-                Use the Product Qualification > Eligible Bandwidth Products API to find selectable options for the Location (LOC
-                #)
-            order_reference (str): Your Reference Number for this order. Max of 35 characters.
-                Only alphabetic characters ("a-Z"), numbers ("0-9"), underscores ("_"), hyphens ("-") and periods (".") are
-                allowed.
+            bandwidth_product_sku (str): The product SKU of the Bandwidth Product you are ordering.
+                It sets which Service Layer (Layer 2 or Layer 3) the order can be provisioned with.
+                Use the Product Qualification > Eligible Bandwidth Products API to find the options for the Location (LOC #).
+            order_reference (str): Your reference number for this order, up to 35 characters.
+                Use only letters ("a-Z"), numbers ("0-9"), underscores ("_"), hyphens ("-") and periods (".").
 
                 EXAMPLES:
                  - "New.Foo_BAR-2020-09-20"
                  - "ExampleCompanyName"
                  - "JaneCitizen-123456"
                  - "Reseller.EndUser.123456"
-            ntd_id (str): The Reference Number of the Network Termination Device (NTD) to place the order against.
-                Specify "NEW" in this field to order a New NTD, but only if there are no free ports on any existing NTDs at the
-                premises.
-            informed_consent (bool): Verification that the End User has provided Informed Consent for this order to be
-                placed.
-            restoration_sla_sku (str | Unset): (Optional) Product SKU of the Service Restoration SLA.
-                If omitted, the Standard SLA ("NBN-SLA-TC4-STD") is applied.
-                Indicates how quick NBN responds should this service be affected by an issue, depending upon the SLA Region.
-                Response times are Business Hours unless a (24/7) SLA is selected.
-                Enhanced or Premium SLAs may incur an additional monthly cost.
-                Bundled SLA Product SKUs will only be accepted when provided with an eligible Bandwidth Product SKU.
+            ntd_id (str): The reference number of the Network Termination Device (NTD) to place the order against.
+                Send "NEW" to order a new NTD. Do that only when no existing NTD at the premises has a free port.
+            informed_consent (bool): Confirms the End User has given Informed Consent for this order.
+            restoration_sla_sku (str | Unset): Optional. The product SKU of the Service Restoration SLA.
+                If you leave it out, the Standard SLA ("NBN-SLA-TC4-STD") applies.
+                The SLA sets how quickly NBN responds when an issue affects the service. It depends on the SLA Region.
+                Response times are Business Hours unless you pick a (24/7) SLA.
+                Enhanced or Premium SLAs may cost an additional monthly amount.
+                A bundled SLA Product SKU is accepted only with an eligible Bandwidth Product SKU.
                 Use the Product Qualification > Eligible Restoration SLA Products API to find selectable options for the
                 Location (LOC #).
-            end_user_ref (str | Unset): NOT ACCEPTED: supplying this field returns 422. The platform assigns the End User;
-                this API has no End User (Party) records.
-                The Reference (EUP #) of the End User to associate this Order to.
+            end_user_ref (str | Unset): Not accepted. Sending this field returns 422. We assign the End User, and this API
+                has no End User (Party) records.
+                It is the carrier's reference (EUP #) of the End User to associate the order with.
 
                 EXAMPLES:
                  - "EUP000000000000"
-            priority_assist (bool | Unset): (Optional) Whether Priority Assistance is required.
-                Defaults to "false" if value not set.
-                Only specify "true" where the end user is eligible for a Downstream Priority Assistance Service in accordance
-                with NBN Co's Wholesale Broadband Agreement.
-                "true" is accepted only for a customer on our Priority Assistance register (the end user named in `endUser`, or
-                when none is named the account or your own end user, never another end user's); otherwise the order is refused
-                with a 422 on `priorityAssist` before anything is drafted. Default: False.
-            end_user (str | Unset): (Optional) Ours, not the carrier's `endUserRef`: the number of the end user the order is
-                for, as `POST /data/orders` takes it. The order and its service are that end user's. With `priorityAssist` true
-                it is that end user's registration that counts; an end user that is not this account's is refused with a 422 on
-                `priorityAssist`, or on `endUser` without the flag.
-            appointment_id (str | Unset): (Conditional) NBN Appointment ID to attach to this order.
-                An Appointment with Demand Type "Standard Install" is required
-                when `ntdId` is "NEW" — a technician attends to install the NTD.
-                Taking a port on an NTD that is already installed requires no
-                appointment.
+            priority_assist (bool | Unset): Optional. Whether Priority Assistance is required.
+                It defaults to "false".
+                Send "true" only where the end user is eligible for a Downstream Priority Assistance Service under NBN Co's
+                Wholesale Broadband Agreement.
+                We accept "true" only for a customer on our Priority Assistance register. That is the end user named in
+                `endUser`. When none is named, it is the account or your own end user, never another end user. Any other order
+                is refused with a 422 on `priorityAssist` before anything is drafted. Default: False.
+            end_user (str | Unset): Optional. This is our end user number, not the carrier's `endUserRef`. It is the number
+                of the end user the order is for, as `POST /data/orders` takes it. The order and its service belong to that end
+                user. With `priorityAssist` true, that end user's registration is the one that counts. An end user that is not
+                on this account is refused with a 422 on `priorityAssist`, or on `endUser` when the flag is not set.
+            appointment_id (str | Unset): The NBN Appointment ID to attach to this order. Required when `ntdId`
+                is "NEW", because a technician attends to install the NTD. It must be
+                an Appointment with Demand Type "Standard Install". Taking a port on
+                an NTD that is already installed needs no appointment.
             unid_port_id (NfasProductOrderRequestUnidPortIdType1 | NfasProductOrderRequestUnidPortIdType2Type1 |
-                NfasProductOrderRequestUnidPortIdType3Type1 | None | Unset): (Conditional) The Port ID for the UNI-D Resource.
-                Required for Service Transfers or where you want to specify an exact port.
-                NBN will assign the next available port where this field is not supplied or is `null`.
-            transfer_type (NfasProductOrderRequestTransferType | Unset): (Conditional) Service Transfer Type.
-                Only applicable to, and is mandatory for Service Transfers.
+                NfasProductOrderRequestUnidPortIdType3Type1 | None | Unset): The Port ID for the UNI-D Resource. Required for
+                Service Transfers, or when you want an exact port.
+                NBN assigns the next available port when you leave this out or send `null`.
+            transfer_type (NfasProductOrderRequestTransferType | Unset): The Service Transfer type. It applies only to
+                Service Transfers, and
+                is required for them.
                  - "Service Transfer" - transfer an existing nbn service from another provider to you.
                  - "Service Transfer Reversal" - recover an existing service that was incorrectly transferred away from you.
                  - "Connect Outstanding" - connect a new service over a line that still has an existing active service not
-                controlled by the End User.  This requires time to legally cancel the existing service.
-            occupancy_document_id (UUID | Unset): (Optional, ours) On a Connect Outstanding, the `id` of a proof of
-                occupancy uploaded with `POST /data/occupancy-documents`: evidence that the End User occupies the premises. It
-                is kept with the order and used by that order only: a retry with the same `orderReference` may name it again.
-                Another account's, or one another order used, is a 422.
-            service_ref (str | Unset): (Conditional) Service ID (AVC #) for Service Transfer.
-                Only applicable to, and is mandatory for, Service Transfers.
+                controlled by the End User.  This needs time to legally cancel the existing service.
+            occupancy_document_id (UUID | Unset): Optional, and ours. On a Connect Outstanding, send the `id` of a proof of
+                occupancy you uploaded with `POST /data/occupancy-documents`. It is evidence that the End User occupies the
+                premises. We keep it with the order, and only that order may use it. A retry with the same `orderReference` may
+                name it again. A document from another account, or one that another order used, is a 422.
+            service_ref (str | Unset): The Service ID (AVC #) for a Service Transfer. It applies only to Service Transfers,
+                and is required for them.
 
-                IMPORTANT > Validate the AVC # against the CPI # or NTD + UNI Port using the SQ Single Site API first.
-            customer_authority_date (datetime.date | datetime.datetime | Unset): (Conditional) Date the Customer authorised
-                this order, as `YYYY-MM-DD` (a date-time is read as its date). Must be within the last 45 calendar days only.
-                This is only applicable to Service Transfers and required if `transferType` is "Service Transfer" or "Connect
+                Validate the AVC # against the CPI # or NTD + UNI Port with the SQ Single Site API first.
+            customer_authority_date (datetime.date | datetime.datetime | Unset): The date the Customer authorised this
+                order, as `YYYY-MM-DD`. A date-time is read as its date. It must be within the last 45 calendar days.
+                It applies only to Service Transfers. It is required when `transferType` is "Service Transfer" or "Connect
                 Outstanding".
-            overlap_period (NfasProductOrderRequestOverlapPeriod | Unset): (Optional) The overlap period for Service
+            overlap_period (NfasProductOrderRequestOverlapPeriod | Unset): Optional. The overlap period for Service
                 Transfers.
-                For use when transferring a service to a new UNI-D Port.  The number of hours after Order Completion during
-                which the service will be active on both the old and new ports.  The End User infrastructure should be updated
-                during this period.
-                Only applicable to Service Transfers.
-            from_port_id (NfasProductOrderRequestFromPortId | Unset): (Conditional) The UNI-D Port ID of the existing
-                service. Specify the new Port ID via `unidPortId`.
-                Only applicable to Service Transfers and is mandatory if the `overlapPeriod` value is "4".
-            vlan_mode (NfasProductOrderRequestVlanMode | Unset): (Optional) The VLAN Mode determines which Product Template
-                will be used when ordering this connection.
+                Use it when you transfer a service to a new UNI-D Port. It is the number of hours after Order Completion during
+                which the service is active on both the old and new ports. Update the End User's infrastructure in that time.
+                It applies only to Service Transfers.
+            from_port_id (NfasProductOrderRequestFromPortId | Unset): The UNI-D Port ID of the existing service. Send the
+                new Port ID in `unidPortId`.
+                It applies only to Service Transfers. It is required when `overlapPeriod` is "4".
+            vlan_mode (NfasProductOrderRequestVlanMode | Unset): Optional. The VLAN Mode sets which Product Template is used
+                when ordering this connection.
 
-                IMPORTANT> Do not specify unless explicitly needed.
+                Do not send it unless you need it.
 
-                When this field is not specified, "Default-Mapped" will be the assumed value.
-                Intended mainly for transitioning existing "Tagged" PPPoE services without needing to change the client CPE
-                configuration.
+                When you leave it out, we assume "Default-Mapped".
+                It is meant mainly for moving existing "Tagged" PPPoE services without changing the client CPE configuration.
 
-                IMPORTANT> You cannot change this value with a Modify Order. Instead, the service must be cancelled and
-                reordered, potentially bringing the service down for 24-48 hours.
-            uni_vlan_id (int | Unset): (Conditional) Required if `vlanMode` is "Tagged"
-                The UNI VLAN ID # used to tag the service traffic.
-                The value should be between 1 and 4094.
+                You cannot change this value with a Modify Order. You must cancel and reorder the service, which can bring it
+                down for 24-48 hours.
+            uni_vlan_id (int | Unset): The UNI VLAN ID # used to tag the service traffic. Required when
+                `vlanMode` is "Tagged". Send a value from 1 to 4094.
      """
 
     loc_id: str

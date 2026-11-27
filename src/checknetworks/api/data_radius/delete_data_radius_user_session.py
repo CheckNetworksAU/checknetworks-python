@@ -130,20 +130,20 @@ def sync_detailed(
 ) -> Response[DeleteDataRadiusUserSessionResponse202 | Error]:
     """ Reset the Current Session
 
-     Drop the user's live session, so the service connects again on its own
-    and picks up a new password or plan. For a live service on our own
-    network; a service on a carrier's RADIUS keeps its session there. A
-    suspended account cannot reset a session.
+     Drops the user's live session. The service then connects again on its
+    own and picks up a new password or plan. It works for a live service on
+    our own network. A service on a carrier's RADIUS keeps its session
+    there. A suspended account can't reset a session.
 
     Limit: 2 a second and 30 a minute for the account, shared with GET
-    /data/radius/{ref}/online. Past it the answer is `429` with
+    /data/radius/{ref}/online. Past it, the answer is `429` with
     `Retry-After`.
 
-    `202` says the session was dropped. `409` with `no_live_session` says
+    `202` says we dropped the session. `409` with `no_live_session` says
     nothing is connected. `422` with `session_not_resettable` says the
-    session is on a network where it cannot be reset (the legacy NAS, a
-    carrier's RADIUS, or a service handed to you at layer 2, which has no
-    session here), and a plain `422` that the service is not live.
+    session is on a network where it can't be reset. That is the legacy NAS,
+    a carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here. A plain `422` says the service is not live.
 
     Args:
         ref (str):
@@ -179,20 +179,20 @@ def sync(
 ) -> DeleteDataRadiusUserSessionResponse202 | Error | None:
     """ Reset the Current Session
 
-     Drop the user's live session, so the service connects again on its own
-    and picks up a new password or plan. For a live service on our own
-    network; a service on a carrier's RADIUS keeps its session there. A
-    suspended account cannot reset a session.
+     Drops the user's live session. The service then connects again on its
+    own and picks up a new password or plan. It works for a live service on
+    our own network. A service on a carrier's RADIUS keeps its session
+    there. A suspended account can't reset a session.
 
     Limit: 2 a second and 30 a minute for the account, shared with GET
-    /data/radius/{ref}/online. Past it the answer is `429` with
+    /data/radius/{ref}/online. Past it, the answer is `429` with
     `Retry-After`.
 
-    `202` says the session was dropped. `409` with `no_live_session` says
+    `202` says we dropped the session. `409` with `no_live_session` says
     nothing is connected. `422` with `session_not_resettable` says the
-    session is on a network where it cannot be reset (the legacy NAS, a
-    carrier's RADIUS, or a service handed to you at layer 2, which has no
-    session here), and a plain `422` that the service is not live.
+    session is on a network where it can't be reset. That is the legacy NAS,
+    a carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here. A plain `422` says the service is not live.
 
     Args:
         ref (str):
@@ -223,20 +223,20 @@ async def asyncio_detailed(
 ) -> Response[DeleteDataRadiusUserSessionResponse202 | Error]:
     """ Reset the Current Session
 
-     Drop the user's live session, so the service connects again on its own
-    and picks up a new password or plan. For a live service on our own
-    network; a service on a carrier's RADIUS keeps its session there. A
-    suspended account cannot reset a session.
+     Drops the user's live session. The service then connects again on its
+    own and picks up a new password or plan. It works for a live service on
+    our own network. A service on a carrier's RADIUS keeps its session
+    there. A suspended account can't reset a session.
 
     Limit: 2 a second and 30 a minute for the account, shared with GET
-    /data/radius/{ref}/online. Past it the answer is `429` with
+    /data/radius/{ref}/online. Past it, the answer is `429` with
     `Retry-After`.
 
-    `202` says the session was dropped. `409` with `no_live_session` says
+    `202` says we dropped the session. `409` with `no_live_session` says
     nothing is connected. `422` with `session_not_resettable` says the
-    session is on a network where it cannot be reset (the legacy NAS, a
-    carrier's RADIUS, or a service handed to you at layer 2, which has no
-    session here), and a plain `422` that the service is not live.
+    session is on a network where it can't be reset. That is the legacy NAS,
+    a carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here. A plain `422` says the service is not live.
 
     Args:
         ref (str):
@@ -272,20 +272,20 @@ async def asyncio(
 ) -> DeleteDataRadiusUserSessionResponse202 | Error | None:
     """ Reset the Current Session
 
-     Drop the user's live session, so the service connects again on its own
-    and picks up a new password or plan. For a live service on our own
-    network; a service on a carrier's RADIUS keeps its session there. A
-    suspended account cannot reset a session.
+     Drops the user's live session. The service then connects again on its
+    own and picks up a new password or plan. It works for a live service on
+    our own network. A service on a carrier's RADIUS keeps its session
+    there. A suspended account can't reset a session.
 
     Limit: 2 a second and 30 a minute for the account, shared with GET
-    /data/radius/{ref}/online. Past it the answer is `429` with
+    /data/radius/{ref}/online. Past it, the answer is `429` with
     `Retry-After`.
 
-    `202` says the session was dropped. `409` with `no_live_session` says
+    `202` says we dropped the session. `409` with `no_live_session` says
     nothing is connected. `422` with `session_not_resettable` says the
-    session is on a network where it cannot be reset (the legacy NAS, a
-    carrier's RADIUS, or a service handed to you at layer 2, which has no
-    session here), and a plain `422` that the service is not live.
+    session is on a network where it can't be reset. That is the legacy NAS,
+    a carrier's RADIUS, or a service handed to you at layer 2, which has no
+    session here. A plain `422` says the service is not live.
 
     Args:
         ref (str):

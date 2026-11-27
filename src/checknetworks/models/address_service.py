@@ -23,11 +23,11 @@ T = TypeVar("T", bound="AddressService")
 class AddressService:
     """ 
         Attributes:
-            pri (str): The Primary Reference Identifier for the NBN Service Example: PRI000000000000.
-            avc (str): The AVC Reference Identifier for the NBN Service Example: AVC000000000000.
-            bandwidth (None | str): The bandwidth of the NBN Service; null when the service carries no plan. Example:
+            pri (str): The Primary Reference Identifier for the NBN Service. Example: PRI000000000000.
+            avc (str): The AVC Reference Identifier for the NBN Service. Example: AVC000000000000.
+            bandwidth (None | str): The bandwidth of the NBN Service. Null when the service carries no plan. Example:
                 D25-100_U5-40_Mbps_TC4_P.
-            reference (None | str): Your reference for the NBN Service; null when you have not set one.
+            reference (None | str): Your reference for the NBN Service. Null when you have not set one.
      """
 
     pri: str

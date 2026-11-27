@@ -27,22 +27,22 @@ T = TypeVar("T", bound="WebhookPaymentEventData")
 class WebhookPaymentEventData:
     """ 
         Attributes:
-            payment_id (None | UUID): The payment's `id`, as `GET /account/payments` lists it. Null until the money is in,
-                so on `payment.failed`, and on a top-up.
+            payment_id (None | UUID): The payment's `id`, as `GET /account/payments` lists it. Null until the money is in.
+                That means null on `payment.failed` and on a top-up.
             invoice_id (None | str): The `id` of the invoice this payment was applied to, as `GET /account/invoices` gives
-                it. Null for a payment not made against an invoice, so on a top-up.
+                it. Null for a payment not made against an invoice. That means null on a top-up.
             invoice_number (None | str):  Example: INV-000123.
-            amount (str): The amount charged, GST-inclusive, as a dollar string. A payment has no GST split of its own: the
+            amount (str): The amount charged, GST-inclusive, as a dollar string. A payment has no GST split of its own. The
                 GST is on the invoices it pays. Example: 110.00.
             currency (str):  Example: AUD.
             gateway (None | str): The payment gateway that processed the charge. Example: ezidebit.
-            source (WebhookPaymentEventDataSource): `charge`: a stored method charged against an invoice. `topup`: credit
-                bought for the account, with no invoice behind it.
-            failure_code (None | str): `payment.failed` and `payment.reversed` only: the gateway's decline, error or
-                dishonour code.
-            failure_message (None | str): `payment.failed` and `payment.reversed` only: a human-readable reason.
-            amount_cents (int | Unset): Deprecated: use `amount`. The charged amount in cents, sent for one more release and
-                then removed.
+            source (WebhookPaymentEventDataSource): `charge` is a stored method charged against an invoice. `topup` is
+                credit bought for the account, with no invoice behind it.
+            failure_code (None | str): The gateway's decline, error or dishonour code. On `payment.failed` and
+                `payment.reversed` only.
+            failure_message (None | str): A reason a person can read. On `payment.failed` and `payment.reversed` only.
+            amount_cents (int | Unset): Deprecated. Use `amount`. The charged amount in cents. We send it for one more
+                release and then remove it.
      """
 
     payment_id: None | UUID

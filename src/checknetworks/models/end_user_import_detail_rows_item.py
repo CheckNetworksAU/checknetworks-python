@@ -31,8 +31,8 @@ class EndUserImportDetailRowsItem:
             name (None | str):
             email (None | str): The row's email. Null while a family violence safety record withholds the contacts of the
                 end user made from it.
-            reason (None | str): Why it was skipped or failed, or what went wrong after it was made (an invite that could
-                not be sent).
+            reason (None | str): Why it was skipped or failed, or what went wrong after we made it, such as an invite we
+                could not send.
      """
 
     row_number: int

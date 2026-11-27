@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.nfas_product_order_request import NfasProductOrderRequest
 from ...models.post_product_orders_nfas_response_200 import PostProductOrdersNfasResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: NfasProductOrderRequest,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -127,47 +129,50 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: NfasProductOrderRequest,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNfasResponse200]:
     """ Submit an Order to NBN for a NFAS Product
 
-     NFAS Products include: Fibre and FTTP
+     Places an order with nbn for an NFAS product. NFAS products include Fibre
+    and FTTP.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`), taking a spare port on an installed
-    NTD (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTP — use the order endpoint for its access
@@ -202,7 +207,7 @@ def sync_detailed(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (NfasProductOrderRequest):
 
     Raises:
@@ -230,47 +235,50 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: NfasProductOrderRequest,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNfasResponse200 | None:
     """ Submit an Order to NBN for a NFAS Product
 
-     NFAS Products include: Fibre and FTTP
+     Places an order with nbn for an NFAS product. NFAS products include Fibre
+    and FTTP.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`), taking a spare port on an installed
-    NTD (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTP — use the order endpoint for its access
@@ -305,7 +313,7 @@ def sync(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (NfasProductOrderRequest):
 
     Raises:
@@ -328,47 +336,50 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: NfasProductOrderRequest,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNfasResponse200]:
     """ Submit an Order to NBN for a NFAS Product
 
-     NFAS Products include: Fibre and FTTP
+     Places an order with nbn for an NFAS product. NFAS products include Fibre
+    and FTTP.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`), taking a spare port on an installed
-    NTD (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTP — use the order endpoint for its access
@@ -403,7 +414,7 @@ async def asyncio_detailed(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (NfasProductOrderRequest):
 
     Raises:
@@ -431,47 +442,50 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: NfasProductOrderRequest,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNfasResponse200 | None:
     """ Submit an Order to NBN for a NFAS Product
 
-     NFAS Products include: Fibre and FTTP
+     Places an order with nbn for an NFAS product. NFAS products include Fibre
+    and FTTP.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`), taking a spare port on an installed
-    NTD (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTP — use the order endpoint for its access
@@ -506,7 +520,7 @@ async def asyncio(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (NfasProductOrderRequest):
 
     Raises:

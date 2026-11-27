@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.patch_data_delayed_order_submit_response_200 import PatchDataDelayedOrderSubmitResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     delayed_order_ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -137,7 +139,7 @@ def sync_detailed(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDataDelayedOrderSubmitResponse200]:
     """ Submit a Delayed Order Immediately
@@ -151,7 +153,7 @@ def sync_detailed(
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,7 +180,7 @@ def sync(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDataDelayedOrderSubmitResponse200 | None:
     """ Submit a Delayed Order Immediately
@@ -192,7 +194,7 @@ def sync(
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -214,7 +216,7 @@ async def asyncio_detailed(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDataDelayedOrderSubmitResponse200]:
     """ Submit a Delayed Order Immediately
@@ -228,7 +230,7 @@ async def asyncio_detailed(
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -255,7 +257,7 @@ async def asyncio(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDataDelayedOrderSubmitResponse200 | None:
     """ Submit a Delayed Order Immediately
@@ -269,7 +271,7 @@ async def asyncio(
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

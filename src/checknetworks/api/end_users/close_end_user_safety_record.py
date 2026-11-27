@@ -130,9 +130,9 @@ def sync_detailed(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    Closes the record. It is never deleted: `retentionExpiresAt` is set to
-    the earliest it may be disposed of (s31). A record already closed is not
-    changed (409).
+    Closes the record. We never delete it. `retentionExpiresAt` is set to
+    the earliest date it may be disposed of (s31). A record that is already
+    closed is not changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -176,9 +176,9 @@ def sync(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    Closes the record. It is never deleted: `retentionExpiresAt` is set to
-    the earliest it may be disposed of (s31). A record already closed is not
-    changed (409).
+    Closes the record. We never delete it. `retentionExpiresAt` is set to
+    the earliest date it may be disposed of (s31). A record that is already
+    closed is not changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -217,9 +217,9 @@ async def asyncio_detailed(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    Closes the record. It is never deleted: `retentionExpiresAt` is set to
-    the earliest it may be disposed of (s31). A record already closed is not
-    changed (409).
+    Closes the record. We never delete it. `retentionExpiresAt` is set to
+    the earliest date it may be disposed of (s31). A record that is already
+    closed is not changed, and the call answers 409.
 
     Args:
         end_user (str):
@@ -263,9 +263,9 @@ async def asyncio(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    Closes the record. It is never deleted: `retentionExpiresAt` is set to
-    the earliest it may be disposed of (s31). A record already closed is not
-    changed (409).
+    Closes the record. We never delete it. `retentionExpiresAt` is set to
+    the earliest date it may be disposed of (s31). A record that is already
+    closed is not changed, and the call answers 409.
 
     Args:
         end_user (str):

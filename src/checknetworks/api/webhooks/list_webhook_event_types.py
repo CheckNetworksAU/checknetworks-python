@@ -103,12 +103,15 @@ def sync_detailed(
     The values `events` accepts when you register or update a webhook. `*`
     subscribes to every event, including ones added later.
 
-    Fetch this rather than hardcoding a list: it grows as we add events, and a
-    value that is not on it is rejected. `ping` is not listed because you never
-    subscribe to it; the test call sends it to any webhook.
+    Fetch this list rather than hardcoding one. It grows as we add events, and
+    we reject a value that is not on it. `ping` is not listed. You never
+    subscribe to it, and the test call sends it to any webhook.
 
     Each item has the shape `GET /watch/event-types` uses, with a label to show
     a reader. `referenceType` is always null here.
+
+    A key limited to one end user is shown only the SMS and fax events it may
+    subscribe to, and not `*`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,12 +144,15 @@ def sync(
     The values `events` accepts when you register or update a webhook. `*`
     subscribes to every event, including ones added later.
 
-    Fetch this rather than hardcoding a list: it grows as we add events, and a
-    value that is not on it is rejected. `ping` is not listed because you never
-    subscribe to it; the test call sends it to any webhook.
+    Fetch this list rather than hardcoding one. It grows as we add events, and
+    we reject a value that is not on it. `ping` is not listed. You never
+    subscribe to it, and the test call sends it to any webhook.
 
     Each item has the shape `GET /watch/event-types` uses, with a label to show
     a reader. `referenceType` is always null here.
+
+    A key limited to one end user is shown only the SMS and fax events it may
+    subscribe to, and not `*`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,12 +180,15 @@ async def asyncio_detailed(
     The values `events` accepts when you register or update a webhook. `*`
     subscribes to every event, including ones added later.
 
-    Fetch this rather than hardcoding a list: it grows as we add events, and a
-    value that is not on it is rejected. `ping` is not listed because you never
-    subscribe to it; the test call sends it to any webhook.
+    Fetch this list rather than hardcoding one. It grows as we add events, and
+    we reject a value that is not on it. `ping` is not listed. You never
+    subscribe to it, and the test call sends it to any webhook.
 
     Each item has the shape `GET /watch/event-types` uses, with a label to show
     a reader. `referenceType` is always null here.
+
+    A key limited to one end user is shown only the SMS and fax events it may
+    subscribe to, and not `*`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,12 +221,15 @@ async def asyncio(
     The values `events` accepts when you register or update a webhook. `*`
     subscribes to every event, including ones added later.
 
-    Fetch this rather than hardcoding a list: it grows as we add events, and a
-    value that is not on it is rejected. `ping` is not listed because you never
-    subscribe to it; the test call sends it to any webhook.
+    Fetch this list rather than hardcoding one. It grows as we add events, and
+    we reject a value that is not on it. `ping` is not listed. You never
+    subscribe to it, and the test call sends it to any webhook.
 
     Each item has the shape `GET /watch/event-types` uses, with a label to show
     a reader. `referenceType` is always null here.
+
+    A key limited to one end user is shown only the SMS and fax events it may
+    subscribe to, and not `*`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

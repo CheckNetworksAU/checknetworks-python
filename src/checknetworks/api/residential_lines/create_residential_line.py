@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_residential_line_body import CreateResidentialLineBody
 from ...models.create_residential_line_response_201 import CreateResidentialLineResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateResidentialLineBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,24 +122,24 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateResidentialLineBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateResidentialLineResponse201 | Error]:
     """ Order a Residential Line
 
      >**Required Scope(s):** voice:create
 
-    Order a residential line on a plan. Every residential number is lodged
-    with the emergency register against a service address, so the order
-    needs one of your emergency addresses; the answer gives it back for
-    ordering the line's number.
+    Orders a residential line on a plan. We lodge every residential number
+    with the emergency register against a service address. So the order needs
+    one of your emergency addresses. The answer gives it back for ordering the
+    line's number.
 
     **The line bills from now.** It cannot make or receive calls until its
-    number is ordered, and reads `awaitingNumber: true` until then. The
-    answer carries the line's SIP password, once: it cannot be read again.
+    number is ordered. It reads `awaitingNumber: true` until then. The answer
+    carries the line's SIP password once. You cannot read it again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
 
     Raises:
@@ -165,24 +167,24 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateResidentialLineBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateResidentialLineResponse201 | Error | None:
     """ Order a Residential Line
 
      >**Required Scope(s):** voice:create
 
-    Order a residential line on a plan. Every residential number is lodged
-    with the emergency register against a service address, so the order
-    needs one of your emergency addresses; the answer gives it back for
-    ordering the line's number.
+    Orders a residential line on a plan. We lodge every residential number
+    with the emergency register against a service address. So the order needs
+    one of your emergency addresses. The answer gives it back for ordering the
+    line's number.
 
     **The line bills from now.** It cannot make or receive calls until its
-    number is ordered, and reads `awaitingNumber: true` until then. The
-    answer carries the line's SIP password, once: it cannot be read again.
+    number is ordered. It reads `awaitingNumber: true` until then. The answer
+    carries the line's SIP password once. You cannot read it again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
 
     Raises:
@@ -205,24 +207,24 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateResidentialLineBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateResidentialLineResponse201 | Error]:
     """ Order a Residential Line
 
      >**Required Scope(s):** voice:create
 
-    Order a residential line on a plan. Every residential number is lodged
-    with the emergency register against a service address, so the order
-    needs one of your emergency addresses; the answer gives it back for
-    ordering the line's number.
+    Orders a residential line on a plan. We lodge every residential number
+    with the emergency register against a service address. So the order needs
+    one of your emergency addresses. The answer gives it back for ordering the
+    line's number.
 
     **The line bills from now.** It cannot make or receive calls until its
-    number is ordered, and reads `awaitingNumber: true` until then. The
-    answer carries the line's SIP password, once: it cannot be read again.
+    number is ordered. It reads `awaitingNumber: true` until then. The answer
+    carries the line's SIP password once. You cannot read it again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
 
     Raises:
@@ -250,24 +252,24 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateResidentialLineBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateResidentialLineResponse201 | Error | None:
     """ Order a Residential Line
 
      >**Required Scope(s):** voice:create
 
-    Order a residential line on a plan. Every residential number is lodged
-    with the emergency register against a service address, so the order
-    needs one of your emergency addresses; the answer gives it back for
-    ordering the line's number.
+    Orders a residential line on a plan. We lodge every residential number
+    with the emergency register against a service address. So the order needs
+    one of your emergency addresses. The answer gives it back for ordering the
+    line's number.
 
     **The line bills from now.** It cannot make or receive calls until its
-    number is ordered, and reads `awaitingNumber: true` until then. The
-    answer carries the line's SIP password, once: it cannot be read again.
+    number is ordered. It reads `awaitingNumber: true` until then. The answer
+    carries the line's SIP password once. You cannot read it again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
 
     Raises:

@@ -107,10 +107,11 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceDiagnosticTypesResponse200]:
     """ List the Line Tests a Service Allows
 
-     The line tests the carrier allows for this service now, on either
-    network, as your portal's Run Test offers them. Each says when to use it
-    (`description`), when to raise a fault ticket rather than test again
-    (`escalateIf`), and the inputs it takes. Asking reads the carrier live.
+     Lists the line tests the carrier allows for this service now, on either
+    network, as your portal's Run Test offers them. Each test says when to
+    use it (`description`). It says when to raise a fault ticket rather than
+    test again (`escalateIf`). It also lists the inputs it takes. We read the
+    carrier live when you ask.
 
     Args:
         ref (str):
@@ -143,10 +144,11 @@ def sync(
 ) -> Error | GetDataServiceDiagnosticTypesResponse200 | None:
     """ List the Line Tests a Service Allows
 
-     The line tests the carrier allows for this service now, on either
-    network, as your portal's Run Test offers them. Each says when to use it
-    (`description`), when to raise a fault ticket rather than test again
-    (`escalateIf`), and the inputs it takes. Asking reads the carrier live.
+     Lists the line tests the carrier allows for this service now, on either
+    network, as your portal's Run Test offers them. Each test says when to
+    use it (`description`). It says when to raise a fault ticket rather than
+    test again (`escalateIf`). It also lists the inputs it takes. We read the
+    carrier live when you ask.
 
     Args:
         ref (str):
@@ -174,10 +176,11 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceDiagnosticTypesResponse200]:
     """ List the Line Tests a Service Allows
 
-     The line tests the carrier allows for this service now, on either
-    network, as your portal's Run Test offers them. Each says when to use it
-    (`description`), when to raise a fault ticket rather than test again
-    (`escalateIf`), and the inputs it takes. Asking reads the carrier live.
+     Lists the line tests the carrier allows for this service now, on either
+    network, as your portal's Run Test offers them. Each test says when to
+    use it (`description`). It says when to raise a fault ticket rather than
+    test again (`escalateIf`). It also lists the inputs it takes. We read the
+    carrier live when you ask.
 
     Args:
         ref (str):
@@ -210,10 +213,11 @@ async def asyncio(
 ) -> Error | GetDataServiceDiagnosticTypesResponse200 | None:
     """ List the Line Tests a Service Allows
 
-     The line tests the carrier allows for this service now, on either
-    network, as your portal's Run Test offers them. Each says when to use it
-    (`description`), when to raise a fault ticket rather than test again
-    (`escalateIf`), and the inputs it takes. Asking reads the carrier live.
+     Lists the line tests the carrier allows for this service now, on either
+    network, as your portal's Run Test offers them. Each test says when to
+    use it (`description`). It says when to raise a fault ticket rather than
+    test again (`escalateIf`). It also lists the inputs it takes. We read the
+    carrier live when you ask.
 
     Args:
         ref (str):

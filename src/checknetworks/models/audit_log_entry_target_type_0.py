@@ -21,8 +21,8 @@ T = TypeVar("T", bound="AuditLogEntryTargetType0")
 
 @_attrs_define
 class AuditLogEntryTargetType0:
-    """ What it was done to, when the entry names one. `ref` is its public id where it has one (an end user's number, a
-    trunk's or user's id, an invoice's id, a ticket's reference), else `null`.
+    """ What it was done to, when the entry names one. `ref` is its public id where it has one. That is an end user's
+    number, a trunk's or user's id, an invoice's id or a ticket's reference. Otherwise `ref` is `null`.
 
         Attributes:
             type_ (str):  Example: endUser.

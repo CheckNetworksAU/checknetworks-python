@@ -135,16 +135,16 @@ def sync_detailed(
 ) -> Response[Error | GetDataUsageResponse200]:
     """ List Every Service's Usage for a Month
 
-     One month of data usage for every data service on your account, one row
-    per service, paged: what you need to bill or warn your end users, in one
-    call rather than one per service. Each row's totals are the ones
-    `GET /data/services/{ref}/usage` gives for the same month. Usage is
-    reported, never charged.
+     Returns one month of data usage for every data service on your account,
+    one row per service, paged. It gives you what you need to bill or warn
+    your end users in one call, not one call per service. Each row's totals
+    are the ones `GET /data/services/{ref}/usage` gives for the same month.
+    We report usage and never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false). Months follow your
-    bill's calendar, as on the per-service read. A service disconnected
-    before the month began has no row.
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false). Months
+    follow your bill's calendar, as on the per-service read. A service
+    disconnected before the month began has no row.
 
     Args:
         period (str | Unset):
@@ -189,16 +189,16 @@ def sync(
 ) -> Error | GetDataUsageResponse200 | None:
     """ List Every Service's Usage for a Month
 
-     One month of data usage for every data service on your account, one row
-    per service, paged: what you need to bill or warn your end users, in one
-    call rather than one per service. Each row's totals are the ones
-    `GET /data/services/{ref}/usage` gives for the same month. Usage is
-    reported, never charged.
+     Returns one month of data usage for every data service on your account,
+    one row per service, paged. It gives you what you need to bill or warn
+    your end users in one call, not one call per service. Each row's totals
+    are the ones `GET /data/services/{ref}/usage` gives for the same month.
+    We report usage and never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false). Months follow your
-    bill's calendar, as on the per-service read. A service disconnected
-    before the month began has no row.
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false). Months
+    follow your bill's calendar, as on the per-service read. A service
+    disconnected before the month began has no row.
 
     Args:
         period (str | Unset):
@@ -238,16 +238,16 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataUsageResponse200]:
     """ List Every Service's Usage for a Month
 
-     One month of data usage for every data service on your account, one row
-    per service, paged: what you need to bill or warn your end users, in one
-    call rather than one per service. Each row's totals are the ones
-    `GET /data/services/{ref}/usage` gives for the same month. Usage is
-    reported, never charged.
+     Returns one month of data usage for every data service on your account,
+    one row per service, paged. It gives you what you need to bill or warn
+    your end users in one call, not one call per service. Each row's totals
+    are the ones `GET /data/services/{ref}/usage` gives for the same month.
+    We report usage and never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false). Months follow your
-    bill's calendar, as on the per-service read. A service disconnected
-    before the month began has no row.
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false). Months
+    follow your bill's calendar, as on the per-service read. A service
+    disconnected before the month began has no row.
 
     Args:
         period (str | Unset):
@@ -292,16 +292,16 @@ async def asyncio(
 ) -> Error | GetDataUsageResponse200 | None:
     """ List Every Service's Usage for a Month
 
-     One month of data usage for every data service on your account, one row
-    per service, paged: what you need to bill or warn your end users, in one
-    call rather than one per service. Each row's totals are the ones
-    `GET /data/services/{ref}/usage` gives for the same month. Usage is
-    reported, never charged.
+     Returns one month of data usage for every data service on your account,
+    one row per service, paged. It gives you what you need to bill or warn
+    your end users in one call, not one call per service. Each row's totals
+    are the ones `GET /data/services/{ref}/usage` gives for the same month.
+    We report usage and never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false). Months follow your
-    bill's calendar, as on the per-service read. A service disconnected
-    before the month began has no row.
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false). Months
+    follow your bill's calendar, as on the per-service read. A service
+    disconnected before the month began has no row.
 
     Args:
         period (str | Unset):

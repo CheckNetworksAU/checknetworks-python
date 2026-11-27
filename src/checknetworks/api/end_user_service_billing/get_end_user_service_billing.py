@@ -112,9 +112,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The call plan pinned to the service, its own price and setup fee, whether
-    it is billed, and the price that will bill with where it comes from.
-    Answers 404 unless your account bills its end users.
+    Returns the service's billing. You get the call plan pinned to the
+    service, its own price and setup fee, and whether it is billed. You also
+    get the price that will bill, and where that price comes from. It
+    answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -152,9 +153,10 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The call plan pinned to the service, its own price and setup fee, whether
-    it is billed, and the price that will bill with where it comes from.
-    Answers 404 unless your account bills its end users.
+    Returns the service's billing. You get the call plan pinned to the
+    service, its own price and setup fee, and whether it is billed. You also
+    get the price that will bill, and where that price comes from. It
+    answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -187,9 +189,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The call plan pinned to the service, its own price and setup fee, whether
-    it is billed, and the price that will bill with where it comes from.
-    Answers 404 unless your account bills its end users.
+    Returns the service's billing. You get the call plan pinned to the
+    service, its own price and setup fee, and whether it is billed. You also
+    get the price that will bill, and where that price comes from. It
+    answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):
@@ -227,9 +230,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The call plan pinned to the service, its own price and setup fee, whether
-    it is billed, and the price that will bill with where it comes from.
-    Answers 404 unless your account bills its end users.
+    Returns the service's billing. You get the call plan pinned to the
+    service, its own price and setup fee, and whether it is billed. You also
+    get the price that will bill, and where that price comes from. It
+    answers 404 unless your account bills its end users.
 
     Args:
         end_user (str):

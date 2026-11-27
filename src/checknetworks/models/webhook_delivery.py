@@ -26,9 +26,9 @@ T = TypeVar("T", bound="WebhookDelivery")
 
 @_attrs_define
 class WebhookDelivery:
-    """ One attempted delivery of one event to one endpoint. Rows are written before
-    the delivery is attempted and are never removed, so the history survives a
-    failed endpoint — and the endpoint being deleted.
+    """ One attempted delivery of one event to one endpoint. We record each delivery
+    before we attempt it, and we never remove it. The history survives a failed
+    endpoint, and it survives the endpoint being deleted.
 
         Attributes:
             id (UUID): The delivery id. Use it to redeliver. Opaque.
@@ -42,16 +42,17 @@ class WebhookDelivery:
             created_at (datetime.datetime):
             webhook_id (UUID | Unset): The endpoint it went to, as `GET /webhooks` names it.
             test (bool | Unset): `true` for a delivery sent by `POST /webhooks/{webhookId}/test`.
-            sequence (int | Unset): A counter for the deliveries to this endpoint: each delivery queued for it takes the
+            sequence (int | Unset): A counter for the deliveries to this endpoint. Each delivery queued for it takes the
                 next number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             response_code (int | None | Unset): HTTP status your endpoint returned on the last attempt, if it answered.
-            last_error (None | str | Unset): Why the last attempt failed — the transport or HTTP error we saw.
+            last_error (None | str | Unset): Why the last attempt failed. It is the transport or HTTP error we saw.
             payload (Any | Unset): The event body that was POSTed to your endpoint.
             last_attempt_at (datetime.datetime | None | Unset):
             delivered_at (datetime.datetime | None | Unset):
-            updated_at (datetime.datetime | None | Unset): When the delivery record last changed (an attempt), in UTC.
+            updated_at (datetime.datetime | None | Unset): When the delivery record last changed, which is an attempt, in
+                UTC.
      """
 
     id: UUID

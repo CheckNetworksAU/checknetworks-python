@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_trunk_body import CreateTrunkBody
 from ...models.create_trunk_response_201 import CreateTrunkResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateTrunkBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,35 +122,39 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTrunkBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTrunkResponse201 | Error]:
     """ Create SIP Trunk
 
      >**Required Scope(s):** voice:create
 
-    Create a new SIP trunk on your account.
+    Creates a new SIP trunk on your account.
 
-    The SIP domain, username and password are platform-assigned: the trunk
-    is created on the shared wholesale SIP domain and the generated
-    credentials are returned in the response. The password is revealed
-    **only once**, in the `201` response — store it securely.
+    We assign the SIP domain, username and password. We create the trunk on
+    the shared wholesale SIP domain and return the generated credentials in
+    the response. The password is revealed **only once**, in the `201`
+    response. Store it securely.
 
-    With `bundleId`, the trunk is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): it is set up when the bundle is
-    submitted, and the answer is the bundle item, with the bundle at
-    `Location`. Order numbers onto it in the same bundle with the item's `id`
-    as `trunk`. Once it is set up, its `href` reads it; take its password with
-    `POST /trunks/{username}/credential/rotate`. A description, recording,
-    number formats and calling limits are set on the trunk then, so a request
-    in a bundle that sends them is a 422. `externalRef` and `metadata` are
-    taken now and held for the trunk: a reference another trunk holds, or one
-    another open order holds for its trunk, is a 422 now, and one another
-    trunk takes before the bundle sets this one up is left off it, with the
-    reason in the bundle item's `outcomeReason`.
+    With `bundleId`, we check the trunk the same way and it joins that bundle
+    as a draft instead. See `POST /bundles`. We set it up when the bundle is
+    submitted. The answer is the bundle item, with the bundle at `Location`.
+    Order numbers onto it in the same bundle, with the item's `id` as
+    `trunk`. Once it is set up, its `href` reads it. Take its password with
+    `POST /trunks/{username}/credential/rotate`.
+
+    A description, recording, number formats and calling limits are set on
+    the trunk after it is set up. So a request in a bundle that sends them is
+    a 422.
+
+    `externalRef` and `metadata` are taken now and held for the trunk. A
+    reference another trunk holds is a 422 now. So is one another open order
+    holds for its trunk. If another trunk takes the reference before the
+    bundle sets this one up, we leave it off this trunk. The reason is in the
+    bundle item's `outcomeReason`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateTrunkBody): `sipUsername`, `sipDomain`, `cpsLimit` and `faxEnabled` are set by
             Check Networks; a request that sends any of them is refused.
 
@@ -177,35 +183,39 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateTrunkBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTrunkResponse201 | Error | None:
     """ Create SIP Trunk
 
      >**Required Scope(s):** voice:create
 
-    Create a new SIP trunk on your account.
+    Creates a new SIP trunk on your account.
 
-    The SIP domain, username and password are platform-assigned: the trunk
-    is created on the shared wholesale SIP domain and the generated
-    credentials are returned in the response. The password is revealed
-    **only once**, in the `201` response — store it securely.
+    We assign the SIP domain, username and password. We create the trunk on
+    the shared wholesale SIP domain and return the generated credentials in
+    the response. The password is revealed **only once**, in the `201`
+    response. Store it securely.
 
-    With `bundleId`, the trunk is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): it is set up when the bundle is
-    submitted, and the answer is the bundle item, with the bundle at
-    `Location`. Order numbers onto it in the same bundle with the item's `id`
-    as `trunk`. Once it is set up, its `href` reads it; take its password with
-    `POST /trunks/{username}/credential/rotate`. A description, recording,
-    number formats and calling limits are set on the trunk then, so a request
-    in a bundle that sends them is a 422. `externalRef` and `metadata` are
-    taken now and held for the trunk: a reference another trunk holds, or one
-    another open order holds for its trunk, is a 422 now, and one another
-    trunk takes before the bundle sets this one up is left off it, with the
-    reason in the bundle item's `outcomeReason`.
+    With `bundleId`, we check the trunk the same way and it joins that bundle
+    as a draft instead. See `POST /bundles`. We set it up when the bundle is
+    submitted. The answer is the bundle item, with the bundle at `Location`.
+    Order numbers onto it in the same bundle, with the item's `id` as
+    `trunk`. Once it is set up, its `href` reads it. Take its password with
+    `POST /trunks/{username}/credential/rotate`.
+
+    A description, recording, number formats and calling limits are set on
+    the trunk after it is set up. So a request in a bundle that sends them is
+    a 422.
+
+    `externalRef` and `metadata` are taken now and held for the trunk. A
+    reference another trunk holds is a 422 now. So is one another open order
+    holds for its trunk. If another trunk takes the reference before the
+    bundle sets this one up, we leave it off this trunk. The reason is in the
+    bundle item's `outcomeReason`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateTrunkBody): `sipUsername`, `sipDomain`, `cpsLimit` and `faxEnabled` are set by
             Check Networks; a request that sends any of them is refused.
 
@@ -229,35 +239,39 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTrunkBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTrunkResponse201 | Error]:
     """ Create SIP Trunk
 
      >**Required Scope(s):** voice:create
 
-    Create a new SIP trunk on your account.
+    Creates a new SIP trunk on your account.
 
-    The SIP domain, username and password are platform-assigned: the trunk
-    is created on the shared wholesale SIP domain and the generated
-    credentials are returned in the response. The password is revealed
-    **only once**, in the `201` response — store it securely.
+    We assign the SIP domain, username and password. We create the trunk on
+    the shared wholesale SIP domain and return the generated credentials in
+    the response. The password is revealed **only once**, in the `201`
+    response. Store it securely.
 
-    With `bundleId`, the trunk is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): it is set up when the bundle is
-    submitted, and the answer is the bundle item, with the bundle at
-    `Location`. Order numbers onto it in the same bundle with the item's `id`
-    as `trunk`. Once it is set up, its `href` reads it; take its password with
-    `POST /trunks/{username}/credential/rotate`. A description, recording,
-    number formats and calling limits are set on the trunk then, so a request
-    in a bundle that sends them is a 422. `externalRef` and `metadata` are
-    taken now and held for the trunk: a reference another trunk holds, or one
-    another open order holds for its trunk, is a 422 now, and one another
-    trunk takes before the bundle sets this one up is left off it, with the
-    reason in the bundle item's `outcomeReason`.
+    With `bundleId`, we check the trunk the same way and it joins that bundle
+    as a draft instead. See `POST /bundles`. We set it up when the bundle is
+    submitted. The answer is the bundle item, with the bundle at `Location`.
+    Order numbers onto it in the same bundle, with the item's `id` as
+    `trunk`. Once it is set up, its `href` reads it. Take its password with
+    `POST /trunks/{username}/credential/rotate`.
+
+    A description, recording, number formats and calling limits are set on
+    the trunk after it is set up. So a request in a bundle that sends them is
+    a 422.
+
+    `externalRef` and `metadata` are taken now and held for the trunk. A
+    reference another trunk holds is a 422 now. So is one another open order
+    holds for its trunk. If another trunk takes the reference before the
+    bundle sets this one up, we leave it off this trunk. The reason is in the
+    bundle item's `outcomeReason`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateTrunkBody): `sipUsername`, `sipDomain`, `cpsLimit` and `faxEnabled` are set by
             Check Networks; a request that sends any of them is refused.
 
@@ -286,35 +300,39 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateTrunkBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTrunkResponse201 | Error | None:
     """ Create SIP Trunk
 
      >**Required Scope(s):** voice:create
 
-    Create a new SIP trunk on your account.
+    Creates a new SIP trunk on your account.
 
-    The SIP domain, username and password are platform-assigned: the trunk
-    is created on the shared wholesale SIP domain and the generated
-    credentials are returned in the response. The password is revealed
-    **only once**, in the `201` response — store it securely.
+    We assign the SIP domain, username and password. We create the trunk on
+    the shared wholesale SIP domain and return the generated credentials in
+    the response. The password is revealed **only once**, in the `201`
+    response. Store it securely.
 
-    With `bundleId`, the trunk is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): it is set up when the bundle is
-    submitted, and the answer is the bundle item, with the bundle at
-    `Location`. Order numbers onto it in the same bundle with the item's `id`
-    as `trunk`. Once it is set up, its `href` reads it; take its password with
-    `POST /trunks/{username}/credential/rotate`. A description, recording,
-    number formats and calling limits are set on the trunk then, so a request
-    in a bundle that sends them is a 422. `externalRef` and `metadata` are
-    taken now and held for the trunk: a reference another trunk holds, or one
-    another open order holds for its trunk, is a 422 now, and one another
-    trunk takes before the bundle sets this one up is left off it, with the
-    reason in the bundle item's `outcomeReason`.
+    With `bundleId`, we check the trunk the same way and it joins that bundle
+    as a draft instead. See `POST /bundles`. We set it up when the bundle is
+    submitted. The answer is the bundle item, with the bundle at `Location`.
+    Order numbers onto it in the same bundle, with the item's `id` as
+    `trunk`. Once it is set up, its `href` reads it. Take its password with
+    `POST /trunks/{username}/credential/rotate`.
+
+    A description, recording, number formats and calling limits are set on
+    the trunk after it is set up. So a request in a bundle that sends them is
+    a 422.
+
+    `externalRef` and `metadata` are taken now and held for the trunk. A
+    reference another trunk holds is a 422 now. So is one another open order
+    holds for its trunk. If another trunk takes the reference before the
+    bundle sets this one up, we leave it off this trunk. The reason is in the
+    bundle item's `outcomeReason`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateTrunkBody): `sipUsername`, `sipDomain`, `cpsLimit` and `faxEnabled` are set by
             Check Networks; a request that sends any of them is refused.
 

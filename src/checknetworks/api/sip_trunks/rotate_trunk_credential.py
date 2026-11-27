@@ -125,13 +125,13 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Rolls a new, platform-generated SIP password onto the trunk's credential
-    and returns it **once**. The username does not change.
+    Rolls a new, generated SIP password onto the trunk's credential and
+    returns it **once**. The username does not change.
 
-    **The old password stops working at once**: a PBX still using it fails
+    **The old password stops working at once.** A PBX still using it fails
     its next registration or call until it has the new one.
 
-    Send an `Idempotency-Key`: a retry with the same key replays the first
+    Send an `Idempotency-Key`. A retry with the same key replays the first
     answer, with the same password, rather than rotating twice. A cancelled
     trunk answers 422.
 
@@ -171,13 +171,13 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Rolls a new, platform-generated SIP password onto the trunk's credential
-    and returns it **once**. The username does not change.
+    Rolls a new, generated SIP password onto the trunk's credential and
+    returns it **once**. The username does not change.
 
-    **The old password stops working at once**: a PBX still using it fails
+    **The old password stops working at once.** A PBX still using it fails
     its next registration or call until it has the new one.
 
-    Send an `Idempotency-Key`: a retry with the same key replays the first
+    Send an `Idempotency-Key`. A retry with the same key replays the first
     answer, with the same password, rather than rotating twice. A cancelled
     trunk answers 422.
 
@@ -212,13 +212,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Rolls a new, platform-generated SIP password onto the trunk's credential
-    and returns it **once**. The username does not change.
+    Rolls a new, generated SIP password onto the trunk's credential and
+    returns it **once**. The username does not change.
 
-    **The old password stops working at once**: a PBX still using it fails
+    **The old password stops working at once.** A PBX still using it fails
     its next registration or call until it has the new one.
 
-    Send an `Idempotency-Key`: a retry with the same key replays the first
+    Send an `Idempotency-Key`. A retry with the same key replays the first
     answer, with the same password, rather than rotating twice. A cancelled
     trunk answers 422.
 
@@ -258,13 +258,13 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Rolls a new, platform-generated SIP password onto the trunk's credential
-    and returns it **once**. The username does not change.
+    Rolls a new, generated SIP password onto the trunk's credential and
+    returns it **once**. The username does not change.
 
-    **The old password stops working at once**: a PBX still using it fails
+    **The old password stops working at once.** A PBX still using it fails
     its next registration or call until it has the new one.
 
-    Send an `Idempotency-Key`: a retry with the same key replays the first
+    Send an `Idempotency-Key`. A retry with the same key replays the first
     answer, with the same password, rather than rotating twice. A cancelled
     trunk answers 422.
 

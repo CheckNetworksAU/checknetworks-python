@@ -33,10 +33,10 @@ class DataDiagnosticTest:
             service (str): The service's product reference. Example: PRI000123456789.
             test (str): The test's code, as `GET /data/services/{ref}/diagnostics/types` lists it. Example: NTD_STATUS.
             name (str):  Example: NTD Status.
-            status (DataDiagnosticTestStatus): Where the test is, from either carrier's own states: `accepted` (asked for,
-                not yet started), `in_progress`, `completed`, `cancelled` (also a test whose result never came) or `rejected`
-                (the carrier refused it).
-            result (DataDiagnosticTestResult): `passed` or `failed` once the carrier says; `none` until then, or for a test
+            status (DataDiagnosticTestStatus): Where the test is, taken from either carrier's own states. `accepted` means
+                it was asked for and has not started. `in_progress` and `completed` are what they say. `cancelled` also covers a
+                test whose result never came. `rejected` means the carrier refused it.
+            result (DataDiagnosticTestResult): `passed` or `failed` once the carrier says. `none` until then, or for a test
                 with no pass or fail.
             requested_at (datetime.datetime | None):
             completed_at (datetime.datetime | None):

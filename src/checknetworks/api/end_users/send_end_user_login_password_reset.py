@@ -127,14 +127,19 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Emails the login a password reset link, in your brand: the answer to
-    "I'm locked out". No call ever sets a password. When a link was sent a
-    moment ago, `sent` is false: that link is still live, and no second one
-    goes. Where the end user has a family violence safety record, the link
-    goes to the safe contact on it (`outcome` is `sent_to_safe_contact`), or
-    is held when the agreed contact method allows no email (`outcome` is
-    `held`, `sent` is false, and our staff are alerted to contact them the
-    agreed way). 409 when your end-user portal is off or has no domain yet.
+    Emails the login a password reset link, in your brand. Use it when the
+    end user is locked out. No call ever sets a password.
+
+    When we sent a link a moment ago, `sent` is false. That link is still
+    live, and we send no second one.
+
+    Where the end user has a family violence safety record, the link goes to
+    the safe contact on it, and `outcome` is `sent_to_safe_contact`. When
+    the agreed contact method allows no email, we hold the link. Then
+    `outcome` is `held`, `sent` is false, and we alert our staff to contact
+    them the agreed way.
+
+    It answers 409 when your end-user portal is off or has no domain yet.
 
     Args:
         end_user (str):
@@ -175,14 +180,19 @@ def sync(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Emails the login a password reset link, in your brand: the answer to
-    "I'm locked out". No call ever sets a password. When a link was sent a
-    moment ago, `sent` is false: that link is still live, and no second one
-    goes. Where the end user has a family violence safety record, the link
-    goes to the safe contact on it (`outcome` is `sent_to_safe_contact`), or
-    is held when the agreed contact method allows no email (`outcome` is
-    `held`, `sent` is false, and our staff are alerted to contact them the
-    agreed way). 409 when your end-user portal is off or has no domain yet.
+    Emails the login a password reset link, in your brand. Use it when the
+    end user is locked out. No call ever sets a password.
+
+    When we sent a link a moment ago, `sent` is false. That link is still
+    live, and we send no second one.
+
+    Where the end user has a family violence safety record, the link goes to
+    the safe contact on it, and `outcome` is `sent_to_safe_contact`. When
+    the agreed contact method allows no email, we hold the link. Then
+    `outcome` is `held`, `sent` is false, and we alert our staff to contact
+    them the agreed way.
+
+    It answers 409 when your end-user portal is off or has no domain yet.
 
     Args:
         end_user (str):
@@ -218,14 +228,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Emails the login a password reset link, in your brand: the answer to
-    "I'm locked out". No call ever sets a password. When a link was sent a
-    moment ago, `sent` is false: that link is still live, and no second one
-    goes. Where the end user has a family violence safety record, the link
-    goes to the safe contact on it (`outcome` is `sent_to_safe_contact`), or
-    is held when the agreed contact method allows no email (`outcome` is
-    `held`, `sent` is false, and our staff are alerted to contact them the
-    agreed way). 409 when your end-user portal is off or has no domain yet.
+    Emails the login a password reset link, in your brand. Use it when the
+    end user is locked out. No call ever sets a password.
+
+    When we sent a link a moment ago, `sent` is false. That link is still
+    live, and we send no second one.
+
+    Where the end user has a family violence safety record, the link goes to
+    the safe contact on it, and `outcome` is `sent_to_safe_contact`. When
+    the agreed contact method allows no email, we hold the link. Then
+    `outcome` is `held`, `sent` is false, and we alert our staff to contact
+    them the agreed way.
+
+    It answers 409 when your end-user portal is off or has no domain yet.
 
     Args:
         end_user (str):
@@ -266,14 +281,19 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Emails the login a password reset link, in your brand: the answer to
-    "I'm locked out". No call ever sets a password. When a link was sent a
-    moment ago, `sent` is false: that link is still live, and no second one
-    goes. Where the end user has a family violence safety record, the link
-    goes to the safe contact on it (`outcome` is `sent_to_safe_contact`), or
-    is held when the agreed contact method allows no email (`outcome` is
-    `held`, `sent` is false, and our staff are alerted to contact them the
-    agreed way). 409 when your end-user portal is off or has no domain yet.
+    Emails the login a password reset link, in your brand. Use it when the
+    end user is locked out. No call ever sets a password.
+
+    When we sent a link a moment ago, `sent` is false. That link is still
+    live, and we send no second one.
+
+    Where the end user has a family violence safety record, the link goes to
+    the safe contact on it, and `outcome` is `sent_to_safe_contact`. When
+    the agreed contact method allows no email, we hold the link. Then
+    `outcome` is `held`, `sent` is false, and we alert our staff to contact
+    them the agreed way.
+
+    It answers 409 when your end-user portal is off or has no domain yet.
 
     Args:
         end_user (str):

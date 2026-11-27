@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_disconnect_product_body import PostDisconnectProductBody
 from ...models.post_disconnect_product_response_200 import PostDisconnectProductResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostDisconnectProductBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,24 +136,25 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDisconnectProductBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDisconnectProductResponse200]:
     """ Submit a Disconnect order for a specific Product Instance
 
-     Submit an order to disconnect one of your active services.
+     Submits an order to disconnect one of your active services.
 
     Limit: 30 per minute for the account (carrier write).
 
-    The order is accepted immediately and processed in the background, so the
-    service is not disconnected at the moment this call returns. The response
-    contains the order number and its current status.
+    We accept the order at once and process it in the background. The service
+    is not disconnected when this call returns. The response has the order
+    number and its current status.
 
-    A service still in its contract term is charged early termination. To
-    see what before you disconnect, GET /data/services/{ref}/disconnect-quote.
+    A service still in its contract term is charged early termination. To see
+    the charge before you disconnect, call
+    GET /data/services/{ref}/disconnect-quote.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDisconnectProductBody):
 
     Raises:
@@ -179,24 +182,25 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDisconnectProductBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDisconnectProductResponse200 | None:
     """ Submit a Disconnect order for a specific Product Instance
 
-     Submit an order to disconnect one of your active services.
+     Submits an order to disconnect one of your active services.
 
     Limit: 30 per minute for the account (carrier write).
 
-    The order is accepted immediately and processed in the background, so the
-    service is not disconnected at the moment this call returns. The response
-    contains the order number and its current status.
+    We accept the order at once and process it in the background. The service
+    is not disconnected when this call returns. The response has the order
+    number and its current status.
 
-    A service still in its contract term is charged early termination. To
-    see what before you disconnect, GET /data/services/{ref}/disconnect-quote.
+    A service still in its contract term is charged early termination. To see
+    the charge before you disconnect, call
+    GET /data/services/{ref}/disconnect-quote.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDisconnectProductBody):
 
     Raises:
@@ -219,24 +223,25 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDisconnectProductBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDisconnectProductResponse200]:
     """ Submit a Disconnect order for a specific Product Instance
 
-     Submit an order to disconnect one of your active services.
+     Submits an order to disconnect one of your active services.
 
     Limit: 30 per minute for the account (carrier write).
 
-    The order is accepted immediately and processed in the background, so the
-    service is not disconnected at the moment this call returns. The response
-    contains the order number and its current status.
+    We accept the order at once and process it in the background. The service
+    is not disconnected when this call returns. The response has the order
+    number and its current status.
 
-    A service still in its contract term is charged early termination. To
-    see what before you disconnect, GET /data/services/{ref}/disconnect-quote.
+    A service still in its contract term is charged early termination. To see
+    the charge before you disconnect, call
+    GET /data/services/{ref}/disconnect-quote.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDisconnectProductBody):
 
     Raises:
@@ -264,24 +269,25 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDisconnectProductBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDisconnectProductResponse200 | None:
     """ Submit a Disconnect order for a specific Product Instance
 
-     Submit an order to disconnect one of your active services.
+     Submits an order to disconnect one of your active services.
 
     Limit: 30 per minute for the account (carrier write).
 
-    The order is accepted immediately and processed in the background, so the
-    service is not disconnected at the moment this call returns. The response
-    contains the order number and its current status.
+    We accept the order at once and process it in the background. The service
+    is not disconnected when this call returns. The response has the order
+    number and its current status.
 
-    A service still in its contract term is charged early termination. To
-    see what before you disconnect, GET /data/services/{ref}/disconnect-quote.
+    A service still in its contract term is charged early termination. To see
+    the charge before you disconnect, call
+    GET /data/services/{ref}/disconnect-quote.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDisconnectProductBody):
 
     Raises:

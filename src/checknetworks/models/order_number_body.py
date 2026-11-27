@@ -33,36 +33,37 @@ T = TypeVar("T", bound="OrderNumberBody")
 class OrderNumberBody:
     """ 
         Attributes:
-            type_ (OrderNumberBodyType): The number type: an Australian geographic, mobile, 1300 or 1800 number, or a New
-                Zealand geographic or 0800 number. 13 and premium numbers are by request through your account manager.
+            type_ (OrderNumberBodyType): The number type. It is an Australian geographic, mobile, 1300 or 1800 number, or a
+                New Zealand geographic or 0800 number. 13 and premium numbers are by request through your account manager.
             szu (str | Unset): The numbering area, required for `fixed` and `nz_geographic`. Example: Brisbane.
             block_size (OrderNumberBodyBlockSize | Unset): Consecutive numbers to order. Blocks are for geographic types
                 only. Default: 1.
             hold_id (str | Unset): A hold from `POST /numbers/holds`, for a single number, or the `error.holdId` of an order
-                that bought a supplier number but could not be placed, for the same area and block size. A hold that has run out
+                that took an offered number but could not be placed, for the same area and block size. A hold that has run out
                 answers `422` with the code `hold_expired`.
-            offer_id (str | Unset): A `supplier` offer from `GET /numbers/available` for the same area and block size. Not
-                with `holdId`, and not in a bundle.
+            offer_id (str | Unset): An `offer` from `GET /numbers/available` for the same area and block size. Not with
+                `holdId`, and not in a bundle.
             spare (bool | Unset): Keep the numbers on no service, routed to Disconnected. Leave `trunk`,
                 `emergencyAddressId` and `routeType` out. Not in a bundle. Default: False.
             trunk (str | Unset): The `sipUsername` of the trunk the numbers go on. Required unless `spare`. In a `bundle`,
-                the `id` of a trunk drafted in the same bundle puts them on that trunk once it is set up: they always start
-                after it. Example: acme-main.
+                you can send the `id` of a trunk drafted in the same bundle. The numbers go on that trunk once it is set up, and
+                they always start after it. Example: acme-main.
             emergency_address_id (UUID | Unset): The emergency address the numbers are listed at. Required unless `spare`.
-            route_type (OrderNumberBodyRouteType | Unset): Where calls go: the trunk, forwarded to a number (`redirect`), or
-                a SIP address (`sip_address`). Time of day, geographic routes and failovers are set on the number once it is
-                live. A Res Line always has a number that rings it, so its first number must be `trunk`: `redirect` or
-                `sip_address` on a line with no number ringing it, and none on order to, is a `422`. Default: 'trunk'.
+            route_type (OrderNumberBodyRouteType | Unset): Where calls go. `trunk` sends them to the trunk. `redirect`
+                forwards them to a number. `sip_address` sends them to a SIP address. You set time of day, geographic routes and
+                failovers on the number once it is live. A Res Line always has a number that rings it, so its first number must
+                be `trunk`. Sending `redirect` or `sip_address` is a `422` on a line with no number ringing it and none on order
+                to ring it. Default: 'trunk'.
             route_target (str | Unset): The forward number, or a `sip:`/`sips:` URI that is not a private address. A forward
                 to 000, 112 or 106, in any form, is a `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
             bundle (UUID | Unset): The bundle to add the order to.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
-                replaces the one held; `{}` or null clears it.
+                replaces the one we hold. `{}` or null clears it.
      """
 
     type_: OrderNumberBodyType

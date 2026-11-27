@@ -34,8 +34,8 @@ class WebhookOrderDelayedEventData:
             order_type (WebhookOrderDelayedEventDataOrderType | Unset):
             network (WebhookOrderDelayedEventDataNetwork | Unset):
             order_reference (None | str | Unset): Your own reference, as supplied when the order was placed.
-            submit_date_time (datetime.datetime | None | Unset): When the order will be sent; null while it is held for you.
-            held_for_action (bool | Unset): True when the order was not sent at its time and needs you: fix the cause and
+            submit_date_time (datetime.datetime | None | Unset): When the order will be sent. Null while it is held for you.
+            held_for_action (bool | Unset): True when the order was not sent at its time and needs you. Fix the cause and
                 submit it now, give it a new time, or cancel it.
             held_reason (None | str | Unset): Why the order was not sent, while heldForAction is true.
      """

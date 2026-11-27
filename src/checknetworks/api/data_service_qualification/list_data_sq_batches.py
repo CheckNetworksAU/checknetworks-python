@@ -141,9 +141,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your qualification batches, newest first: the ones sent here and the
-    ones uploaded on the portal's Batch Qualification page. `q` searches the
-    batch's reference. Each batch's rows are on `GET /data/sq/batches/{id}`.
+    Lists your qualification batches, newest first. That includes the ones
+    you sent here and the ones you uploaded on the portal's Batch
+    Qualification page. `q` searches the batch's reference. Each batch's rows
+    are on `GET /data/sq/batches/{id}`.
 
     Args:
         q (str | Unset):
@@ -196,9 +197,10 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Your qualification batches, newest first: the ones sent here and the
-    ones uploaded on the portal's Batch Qualification page. `q` searches the
-    batch's reference. Each batch's rows are on `GET /data/sq/batches/{id}`.
+    Lists your qualification batches, newest first. That includes the ones
+    you sent here and the ones you uploaded on the portal's Batch
+    Qualification page. `q` searches the batch's reference. Each batch's rows
+    are on `GET /data/sq/batches/{id}`.
 
     Args:
         q (str | Unset):
@@ -246,9 +248,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your qualification batches, newest first: the ones sent here and the
-    ones uploaded on the portal's Batch Qualification page. `q` searches the
-    batch's reference. Each batch's rows are on `GET /data/sq/batches/{id}`.
+    Lists your qualification batches, newest first. That includes the ones
+    you sent here and the ones you uploaded on the portal's Batch
+    Qualification page. `q` searches the batch's reference. Each batch's rows
+    are on `GET /data/sq/batches/{id}`.
 
     Args:
         q (str | Unset):
@@ -301,9 +304,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Your qualification batches, newest first: the ones sent here and the
-    ones uploaded on the portal's Batch Qualification page. `q` searches the
-    batch's reference. Each batch's rows are on `GET /data/sq/batches/{id}`.
+    Lists your qualification batches, newest first. That includes the ones
+    you sent here and the ones you uploaded on the portal's Batch
+    Qualification page. `q` searches the batch's reference. Each batch's rows
+    are on `GET /data/sq/batches/{id}`.
 
     Args:
         q (str | Unset):

@@ -31,9 +31,9 @@ class WebhookCallerIdEventData:
             id (UUID): The request's public id, as `GET /caller-id-authorisations/{id}` takes it. Example:
                 2e8b4c17-9f3a-4d60-8b1e-7c5a2f9d0e63.
             caller_id (str): The number asked for, E.164 digits without the `+`. Example: 61299990000.
-            status (WebhookCallerIdEventDataStatus): `approved`: the number can now be set as a trunk's default caller ID.
-                `rejected`: it cannot; `reason` says why.
-            reason (str | Unset): `rejected` only — why the request was refused.
+            status (WebhookCallerIdEventDataStatus): `approved` means the number can now be set as a trunk's default caller
+                ID. `rejected` means it cannot, and `reason` says why.
+            reason (str | Unset): Why the request was refused. On `rejected` only.
             decided_at (datetime.datetime | Unset):
      """
 

@@ -133,11 +133,12 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Checks the code the person read back. A right code answers `verified:
-    true` and records `lastVerifiedAt`. A wrong code, one already used, one
-    expired, one with five wrong tries, or an unknown verification all
-    answer the same `verified: false`. Each check is audited with its
-    outcome and this key's name, never the code.
+    Checks the code the person read back. A right code answers
+    `verified: true` and records `lastVerifiedAt`. All of these answer the
+    same `verified: false`. They are a wrong code, a code already used, an
+    expired code, a code with five wrong tries, and an unknown verification.
+    We audit each check with its outcome and this key's name, never the
+    code.
 
     Args:
         end_user (str):
@@ -181,11 +182,12 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Checks the code the person read back. A right code answers `verified:
-    true` and records `lastVerifiedAt`. A wrong code, one already used, one
-    expired, one with five wrong tries, or an unknown verification all
-    answer the same `verified: false`. Each check is audited with its
-    outcome and this key's name, never the code.
+    Checks the code the person read back. A right code answers
+    `verified: true` and records `lastVerifiedAt`. All of these answer the
+    same `verified: false`. They are a wrong code, a code already used, an
+    expired code, a code with five wrong tries, and an unknown verification.
+    We audit each check with its outcome and this key's name, never the
+    code.
 
     Args:
         end_user (str):
@@ -224,11 +226,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Checks the code the person read back. A right code answers `verified:
-    true` and records `lastVerifiedAt`. A wrong code, one already used, one
-    expired, one with five wrong tries, or an unknown verification all
-    answer the same `verified: false`. Each check is audited with its
-    outcome and this key's name, never the code.
+    Checks the code the person read back. A right code answers
+    `verified: true` and records `lastVerifiedAt`. All of these answer the
+    same `verified: false`. They are a wrong code, a code already used, an
+    expired code, a code with five wrong tries, and an unknown verification.
+    We audit each check with its outcome and this key's name, never the
+    code.
 
     Args:
         end_user (str):
@@ -272,11 +275,12 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Checks the code the person read back. A right code answers `verified:
-    true` and records `lastVerifiedAt`. A wrong code, one already used, one
-    expired, one with five wrong tries, or an unknown verification all
-    answer the same `verified: false`. Each check is audited with its
-    outcome and this key's name, never the code.
+    Checks the code the person read back. A right code answers
+    `verified: true` and records `lastVerifiedAt`. All of these answer the
+    same `verified: false`. They are a wrong code, a code already used, an
+    expired code, a code with five wrong tries, and an unknown verification.
+    We audit each check with its outcome and this key's name, never the
+    code.
 
     Args:
         end_user (str):

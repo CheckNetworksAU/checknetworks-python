@@ -114,11 +114,11 @@ def sync_detailed(
 
      >**Required Scope(s):** watch:delete
 
-    Stop watching. No further emails are sent.
+    Stops watching. We send no further emails.
 
-    The watch is marked `disabled` rather than erased, so it still appears
-    under `GET /watch?status=all` and creating a watch on the same reference
-    again re-enables this one.
+    We mark the watch `disabled` rather than erase it. It still appears under
+    `GET /watch?status=all`, and creating a watch on the same reference again
+    re-enables this one.
 
     Args:
         watch_id (str):
@@ -156,11 +156,11 @@ def sync(
 
      >**Required Scope(s):** watch:delete
 
-    Stop watching. No further emails are sent.
+    Stops watching. We send no further emails.
 
-    The watch is marked `disabled` rather than erased, so it still appears
-    under `GET /watch?status=all` and creating a watch on the same reference
-    again re-enables this one.
+    We mark the watch `disabled` rather than erase it. It still appears under
+    `GET /watch?status=all`, and creating a watch on the same reference again
+    re-enables this one.
 
     Args:
         watch_id (str):
@@ -193,11 +193,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** watch:delete
 
-    Stop watching. No further emails are sent.
+    Stops watching. We send no further emails.
 
-    The watch is marked `disabled` rather than erased, so it still appears
-    under `GET /watch?status=all` and creating a watch on the same reference
-    again re-enables this one.
+    We mark the watch `disabled` rather than erase it. It still appears under
+    `GET /watch?status=all`, and creating a watch on the same reference again
+    re-enables this one.
 
     Args:
         watch_id (str):
@@ -235,11 +235,11 @@ async def asyncio(
 
      >**Required Scope(s):** watch:delete
 
-    Stop watching. No further emails are sent.
+    Stops watching. We send no further emails.
 
-    The watch is marked `disabled` rather than erased, so it still appears
-    under `GET /watch?status=all` and creating a watch on the same reference
-    again re-enables this one.
+    We mark the watch `disabled` rather than erase it. It still appears under
+    `GET /watch?status=all`, and creating a watch on the same reference again
+    re-enables this one.
 
     Args:
         watch_id (str):

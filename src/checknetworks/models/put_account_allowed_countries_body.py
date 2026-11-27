@@ -23,8 +23,8 @@ T = TypeVar("T", bound="PutAccountAllowedCountriesBody")
 class PutAccountAllowedCountriesBody:
     """ 
         Attributes:
-            allowed_countries (list[str]): ISO 3166 alpha-2 codes, each one of `availableCountries` (the United Kingdom is
-                `GB`, not `UK`). Example: ['GB', 'US'].
+            allowed_countries (list[str]): ISO 3166 alpha-2 codes, each one of `availableCountries`. The United Kingdom is
+                `GB`, not `UK`. Example: ['GB', 'US'].
      """
 
     allowed_countries: list[str]

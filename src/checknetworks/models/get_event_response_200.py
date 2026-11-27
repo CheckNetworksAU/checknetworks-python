@@ -25,11 +25,11 @@ T = TypeVar("T", bound="GetEventResponse200")
 class GetEventResponse200:
     """ 
         Attributes:
-            result (WebhookFeedEvent): One event from the feed (`GET /events`): the body a delivery of it
-                carries, with the same `eventId`, so a handler that de-duplicates on
+            result (WebhookFeedEvent): One event from the feed (`GET /events`). It has the body a delivery of it
+                carries, with the same `eventId`. A handler that de-duplicates on
                 `eventId` treats a feed event and a delivery of it as one. `sequence` is
-                `null`: each endpoint numbers its own deliveries. Kept for 30 days, and
-                only when one of your endpoints subscribed to it.
+                `null`, because each endpoint numbers its own deliveries. We keep it for
+                30 days, and only when one of your endpoints subscribed to it.
      """
 
     result: WebhookFeedEvent

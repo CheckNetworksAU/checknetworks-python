@@ -147,7 +147,8 @@ def sync_detailed(
     """ List Webhook Endpoints
 
      Lists your account's registered webhook endpoints, oldest first, paged like every list. `q` searches
-    the URL.
+    the URL. A key limited to one end user lists only the endpoints that end user's keys registered. Any
+    other key lists only your own. `GET /end-users/{endUser}/webhooks` lists an end user's.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -199,7 +200,8 @@ def sync(
     """ List Webhook Endpoints
 
      Lists your account's registered webhook endpoints, oldest first, paged like every list. `q` searches
-    the URL.
+    the URL. A key limited to one end user lists only the endpoints that end user's keys registered. Any
+    other key lists only your own. `GET /end-users/{endUser}/webhooks` lists an end user's.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -246,7 +248,8 @@ async def asyncio_detailed(
     """ List Webhook Endpoints
 
      Lists your account's registered webhook endpoints, oldest first, paged like every list. `q` searches
-    the URL.
+    the URL. A key limited to one end user lists only the endpoints that end user's keys registered. Any
+    other key lists only your own. `GET /end-users/{endUser}/webhooks` lists an end user's.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -298,7 +301,8 @@ async def asyncio(
     """ List Webhook Endpoints
 
      Lists your account's registered webhook endpoints, oldest first, paged like every list. `q` searches
-    the URL.
+    the URL. A key limited to one end user lists only the endpoints that end user's keys registered. Any
+    other key lists only your own. `GET /end-users/{endUser}/webhooks` lists an end user's.
 
     Args:
         page (int | Unset):  Default: 1.

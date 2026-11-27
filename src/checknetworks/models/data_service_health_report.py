@@ -38,8 +38,8 @@ class DataServiceHealthReport:
     service page shows.
 
         Attributes:
-            id (str): The report's id. Read it again on GET /data/health/{id}. Example: HRI000000004847.
-            service_id (str): The service's product reference (PRI, Opticomm product). Example: PRI000123456789.
+            id (str): The report's id. Read it again with `GET /data/health/{id}`. Example: HRI000000004847.
+            service_id (str): The service's product reference. It is a PRI or an Opticomm product. Example: PRI000123456789.
             network (DataServiceHealthReportNetwork): The access network the service is on.
             status (DataServiceHealthReportStatus): `pending` until the carrier answers. The `serviceHealth.reportReady`
                 webhook says when a report is complete.
@@ -49,7 +49,7 @@ class DataServiceHealthReport:
             summary (None | str): The carrier's summary of the report, when it gives one.
             alert_message (None | str): The carrier's alert, when the report raised one.
             requested_at (datetime.datetime | None): When the report was asked for.
-            checks (list[DataServiceHealthReportChecksItem]): Each measurement in the report, empty while pending. An NBN
+            checks (list[DataServiceHealthReportChecksItem]): Each measurement in the report. Empty while pending. An NBN
                 report lists its Connectivity, Performance and Stability roll-up first, under `Overview`.
      """
 

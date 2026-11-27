@@ -127,10 +127,10 @@ def sync_detailed(
      >**Required Scope(s):** account:update
 
     Replace a logo. Send the image as the multipart field `logo`. The light
-    logo is PNG or JPEG, as it is also your invoice logo; the dark logo is
-    PNG, JPEG or WebP. SVG is never accepted. The format is read from the
-    file's content, not its name, and the size cap is the portal's (1 MB
-    unless we have told you otherwise).
+    logo is PNG or JPEG, because it is also your invoice logo. The dark logo
+    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    file's content, not its name. The size limit is the portal's, which is
+    1 MB unless we have told you otherwise.
 
     Args:
         variant (PutEndUserPortalLogoVariant):
@@ -172,10 +172,10 @@ def sync(
      >**Required Scope(s):** account:update
 
     Replace a logo. Send the image as the multipart field `logo`. The light
-    logo is PNG or JPEG, as it is also your invoice logo; the dark logo is
-    PNG, JPEG or WebP. SVG is never accepted. The format is read from the
-    file's content, not its name, and the size cap is the portal's (1 MB
-    unless we have told you otherwise).
+    logo is PNG or JPEG, because it is also your invoice logo. The dark logo
+    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    file's content, not its name. The size limit is the portal's, which is
+    1 MB unless we have told you otherwise.
 
     Args:
         variant (PutEndUserPortalLogoVariant):
@@ -212,10 +212,10 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:update
 
     Replace a logo. Send the image as the multipart field `logo`. The light
-    logo is PNG or JPEG, as it is also your invoice logo; the dark logo is
-    PNG, JPEG or WebP. SVG is never accepted. The format is read from the
-    file's content, not its name, and the size cap is the portal's (1 MB
-    unless we have told you otherwise).
+    logo is PNG or JPEG, because it is also your invoice logo. The dark logo
+    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    file's content, not its name. The size limit is the portal's, which is
+    1 MB unless we have told you otherwise.
 
     Args:
         variant (PutEndUserPortalLogoVariant):
@@ -257,10 +257,10 @@ async def asyncio(
      >**Required Scope(s):** account:update
 
     Replace a logo. Send the image as the multipart field `logo`. The light
-    logo is PNG or JPEG, as it is also your invoice logo; the dark logo is
-    PNG, JPEG or WebP. SVG is never accepted. The format is read from the
-    file's content, not its name, and the size cap is the portal's (1 MB
-    unless we have told you otherwise).
+    logo is PNG or JPEG, because it is also your invoice logo. The dark logo
+    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    file's content, not its name. The size limit is the portal's, which is
+    1 MB unless we have told you otherwise.
 
     Args:
         variant (PutEndUserPortalLogoVariant):

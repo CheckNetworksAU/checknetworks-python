@@ -32,19 +32,19 @@ T = TypeVar("T", bound="AvailableTimeSlot")
 class AvailableTimeSlot:
     """ 
         Attributes:
-            appointment_slot_type (AvailableTimeSlotAppointmentSlotType | Unset): Appointment Slot Type.
+            appointment_slot_type (AvailableTimeSlotAppointmentSlotType | Unset): The type of appointment slot.
                 - AM - Morning
                 - PM - Afternoon
                 - AHA - After-Hours Appointment
                 - CA - Customer Appointment
                  Example: AM.
             valid_for (TimePeriod | Unset):
-            within_time_window (AvailableTimeSlotWithinTimeWindow | Unset): Is the timeslot is within the Order/Incident SLA
-                period?.
-                Only reliable for FTTN, FTTB, and Satellite technologies with Demand Types other than 'Service Restoration'.
-                Otherwise, this information is deprecated and should be ignored. Example: true.
-            appointment_lead_time (AvailableTimeSlotAppointmentLeadTime | Unset): Lead Time for the Time Slot listed as a
-                result of looking for available slots Example: Standard.
+            within_time_window (AvailableTimeSlotWithinTimeWindow | Unset): Whether the time slot is within the order or
+                incident SLA period.
+                This is reliable only for FTTN, FTTB and Satellite, with Demand Types other than 'Service Restoration'.
+                Otherwise it is deprecated. Ignore it. Example: true.
+            appointment_lead_time (AvailableTimeSlotAppointmentLeadTime | Unset): The lead time for this time slot. Example:
+                Standard.
      """
 
     appointment_slot_type: AvailableTimeSlotAppointmentSlotType | Unset = UNSET

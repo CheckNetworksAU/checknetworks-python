@@ -176,22 +176,29 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Every number port on your account, in and out, newest request first, as
-    the portal's Number Ports page lists them. A port-out (`direction: out`)
-    is a number leaving you for another carrier: it takes its customer's
-    calls with it when it goes, so filter on `direction=out` to watch them.
+    Returns every number port on your account, in and out, newest request
+    first, as the portal's Number Ports page lists them. A port-out
+    (`direction: out`) is a number leaving you for another carrier. It takes
+    its customer's calls with it when it goes. Filter on `direction=out` to
+    watch them.
 
-    Filter by `direction`, by `group` (the portal's tabs: `active`,
-    `completed`, `rejected`), by `state`, by `number` (any number on the
-    port, including one inside a CAT C range) and by `needsAttention=true`
-    (ports stalled past their step's usual time, or past a date they carry:
-    a cutover that passed, a verification code that lapsed).
+    You can filter by these:
 
-    For a download, set `format=csv` or `format=ndjson` to stream every
-    matching port instead of paged JSON; `page`/`perPage` are then ignored.
-    `csv` has the portal's export columns (`reference`, `requested`,
+    - `direction`.
+    - `group`, which is the portal's tabs: `active`, `completed` and
+      `rejected`.
+    - `state`.
+    - `number`, which is any number on the port, including one inside a CAT C
+      range.
+    - `needsAttention=true`, which is ports stalled past their step's usual
+      time, or past a date they carry. That is a cutover that passed or a
+      verification code that lapsed.
+
+    For a download, set `format=csv` or `format=ndjson`. The response streams
+    every matching port instead of paged JSON, and `page` and `perPage` are
+    ignored. `csv` has the portal's export columns: `reference`, `requested`,
     `direction`, `numbers`, `state`, `losing_provider`, `end_user`,
-    `scheduled_for`, `completed`), with dates on your account's calendar, so
+    `scheduled_for` and `completed`. Dates are on your account's calendar. So
     `group=active&format=csv` is the portal's export of its Active tab.
     `ndjson` is one `results[]` item per line.
 
@@ -278,22 +285,29 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Every number port on your account, in and out, newest request first, as
-    the portal's Number Ports page lists them. A port-out (`direction: out`)
-    is a number leaving you for another carrier: it takes its customer's
-    calls with it when it goes, so filter on `direction=out` to watch them.
+    Returns every number port on your account, in and out, newest request
+    first, as the portal's Number Ports page lists them. A port-out
+    (`direction: out`) is a number leaving you for another carrier. It takes
+    its customer's calls with it when it goes. Filter on `direction=out` to
+    watch them.
 
-    Filter by `direction`, by `group` (the portal's tabs: `active`,
-    `completed`, `rejected`), by `state`, by `number` (any number on the
-    port, including one inside a CAT C range) and by `needsAttention=true`
-    (ports stalled past their step's usual time, or past a date they carry:
-    a cutover that passed, a verification code that lapsed).
+    You can filter by these:
 
-    For a download, set `format=csv` or `format=ndjson` to stream every
-    matching port instead of paged JSON; `page`/`perPage` are then ignored.
-    `csv` has the portal's export columns (`reference`, `requested`,
+    - `direction`.
+    - `group`, which is the portal's tabs: `active`, `completed` and
+      `rejected`.
+    - `state`.
+    - `number`, which is any number on the port, including one inside a CAT C
+      range.
+    - `needsAttention=true`, which is ports stalled past their step's usual
+      time, or past a date they carry. That is a cutover that passed or a
+      verification code that lapsed.
+
+    For a download, set `format=csv` or `format=ndjson`. The response streams
+    every matching port instead of paged JSON, and `page` and `perPage` are
+    ignored. `csv` has the portal's export columns: `reference`, `requested`,
     `direction`, `numbers`, `state`, `losing_provider`, `end_user`,
-    `scheduled_for`, `completed`), with dates on your account's calendar, so
+    `scheduled_for` and `completed`. Dates are on your account's calendar. So
     `group=active&format=csv` is the portal's export of its Active tab.
     `ndjson` is one `results[]` item per line.
 
@@ -375,22 +389,29 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Every number port on your account, in and out, newest request first, as
-    the portal's Number Ports page lists them. A port-out (`direction: out`)
-    is a number leaving you for another carrier: it takes its customer's
-    calls with it when it goes, so filter on `direction=out` to watch them.
+    Returns every number port on your account, in and out, newest request
+    first, as the portal's Number Ports page lists them. A port-out
+    (`direction: out`) is a number leaving you for another carrier. It takes
+    its customer's calls with it when it goes. Filter on `direction=out` to
+    watch them.
 
-    Filter by `direction`, by `group` (the portal's tabs: `active`,
-    `completed`, `rejected`), by `state`, by `number` (any number on the
-    port, including one inside a CAT C range) and by `needsAttention=true`
-    (ports stalled past their step's usual time, or past a date they carry:
-    a cutover that passed, a verification code that lapsed).
+    You can filter by these:
 
-    For a download, set `format=csv` or `format=ndjson` to stream every
-    matching port instead of paged JSON; `page`/`perPage` are then ignored.
-    `csv` has the portal's export columns (`reference`, `requested`,
+    - `direction`.
+    - `group`, which is the portal's tabs: `active`, `completed` and
+      `rejected`.
+    - `state`.
+    - `number`, which is any number on the port, including one inside a CAT C
+      range.
+    - `needsAttention=true`, which is ports stalled past their step's usual
+      time, or past a date they carry. That is a cutover that passed or a
+      verification code that lapsed.
+
+    For a download, set `format=csv` or `format=ndjson`. The response streams
+    every matching port instead of paged JSON, and `page` and `perPage` are
+    ignored. `csv` has the portal's export columns: `reference`, `requested`,
     `direction`, `numbers`, `state`, `losing_provider`, `end_user`,
-    `scheduled_for`, `completed`), with dates on your account's calendar, so
+    `scheduled_for` and `completed`. Dates are on your account's calendar. So
     `group=active&format=csv` is the portal's export of its Active tab.
     `ndjson` is one `results[]` item per line.
 
@@ -477,22 +498,29 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Every number port on your account, in and out, newest request first, as
-    the portal's Number Ports page lists them. A port-out (`direction: out`)
-    is a number leaving you for another carrier: it takes its customer's
-    calls with it when it goes, so filter on `direction=out` to watch them.
+    Returns every number port on your account, in and out, newest request
+    first, as the portal's Number Ports page lists them. A port-out
+    (`direction: out`) is a number leaving you for another carrier. It takes
+    its customer's calls with it when it goes. Filter on `direction=out` to
+    watch them.
 
-    Filter by `direction`, by `group` (the portal's tabs: `active`,
-    `completed`, `rejected`), by `state`, by `number` (any number on the
-    port, including one inside a CAT C range) and by `needsAttention=true`
-    (ports stalled past their step's usual time, or past a date they carry:
-    a cutover that passed, a verification code that lapsed).
+    You can filter by these:
 
-    For a download, set `format=csv` or `format=ndjson` to stream every
-    matching port instead of paged JSON; `page`/`perPage` are then ignored.
-    `csv` has the portal's export columns (`reference`, `requested`,
+    - `direction`.
+    - `group`, which is the portal's tabs: `active`, `completed` and
+      `rejected`.
+    - `state`.
+    - `number`, which is any number on the port, including one inside a CAT C
+      range.
+    - `needsAttention=true`, which is ports stalled past their step's usual
+      time, or past a date they carry. That is a cutover that passed or a
+      verification code that lapsed.
+
+    For a download, set `format=csv` or `format=ndjson`. The response streams
+    every matching port instead of paged JSON, and `page` and `perPage` are
+    ignored. `csv` has the portal's export columns: `reference`, `requested`,
     `direction`, `numbers`, `state`, `losing_provider`, `end_user`,
-    `scheduled_for`, `completed`), with dates on your account's calendar, so
+    `scheduled_for` and `completed`. Dates are on your account's calendar. So
     `group=active&format=csv` is the portal's export of its Active tab.
     `ndjson` is one `results[]` item per line.
 

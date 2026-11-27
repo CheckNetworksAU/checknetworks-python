@@ -79,10 +79,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Your credit warning settings, as the portal's Credit Alerts page holds
-    them: whether warnings are on, the percentages of your credit limit they
-    are sent at, the channels, and who receives them. With no recipients,
-    warnings go to `fallbackEmail`, your billing contact.
+    Returns your credit warning settings, as the portal's Credit Alerts page
+    holds them. They are whether warnings are on, the percentages of your
+    credit limit they are sent at, the channels, and who receives them. With
+    no recipients, warnings go to `fallbackEmail`, your billing contact.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,10 +112,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Your credit warning settings, as the portal's Credit Alerts page holds
-    them: whether warnings are on, the percentages of your credit limit they
-    are sent at, the channels, and who receives them. With no recipients,
-    warnings go to `fallbackEmail`, your billing contact.
+    Returns your credit warning settings, as the portal's Credit Alerts page
+    holds them. They are whether warnings are on, the percentages of your
+    credit limit they are sent at, the channels, and who receives them. With
+    no recipients, warnings go to `fallbackEmail`, your billing contact.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -140,10 +140,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Your credit warning settings, as the portal's Credit Alerts page holds
-    them: whether warnings are on, the percentages of your credit limit they
-    are sent at, the channels, and who receives them. With no recipients,
-    warnings go to `fallbackEmail`, your billing contact.
+    Returns your credit warning settings, as the portal's Credit Alerts page
+    holds them. They are whether warnings are on, the percentages of your
+    credit limit they are sent at, the channels, and who receives them. With
+    no recipients, warnings go to `fallbackEmail`, your billing contact.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,10 +173,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Your credit warning settings, as the portal's Credit Alerts page holds
-    them: whether warnings are on, the percentages of your credit limit they
-    are sent at, the channels, and who receives them. With no recipients,
-    warnings go to `fallbackEmail`, your billing contact.
+    Returns your credit warning settings, as the portal's Credit Alerts page
+    holds them. They are whether warnings are on, the percentages of your
+    credit limit they are sent at, the channels, and who receives them. With
+    no recipients, warnings go to `fallbackEmail`, your billing contact.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -25,7 +25,7 @@ class OpticommProductOrderRelatedPlace:
 
         Attributes:
             id (str | Unset): The Opticomm Property ID (OPC #). Example: OPC000000016441.
-            href (str | Unset): Link to the property on the Check Networks API.
+            href (str | Unset): Link to the property on this API.
             name (str | Unset):
             referred_type (str | Unset):
      """

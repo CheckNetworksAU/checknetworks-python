@@ -24,13 +24,14 @@ T = TypeVar("T", bound="InvoiceGroup")
 
 @_attrs_define
 class InvoiceGroup:
-    """ A named section of an invoice: a site, a department or a cost centre. The account's own groups section our invoice
-    to you; an end user's section the invoices you send that end user. Changes apply from the next invoice; an issued
-    invoice keeps the groups as they were.
+    """ A named section of an invoice, such as a site, a department or a cost centre. The account's own groups section our
+    invoice to you. An end user's groups section the invoices you send that end user. Changes apply from the next
+    invoice. An issued invoice keeps the groups as they were.
 
         Attributes:
             id (UUID): The group's public id. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
-            name (str): Unique among the owner's groups, ignoring case. At most 100 characters. Example: Brisbane office.
+            name (str): The group's name. It is unique among the owner's groups, ignoring case. It can be at most 100
+                characters. Example: Brisbane office.
             service_count (int): How many services are in the group. Example: 3.
             description (None | str | Unset): The billing description printed under the group's heading. Example: Level 3,
                 100 Eagle St.

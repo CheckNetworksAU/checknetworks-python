@@ -122,18 +122,18 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change the address printed on our invoices to you, your billing contact,
-    or both, as the Company Details page does in the portal and with the same
-    rules: a state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA, a postcode
-    is four digits, and an email is a valid address.
+    Changes the address printed on our invoices to you, your billing contact,
+    or both. It works as the Company Details page does in the portal, with the
+    same rules. A state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA. A
+    postcode is four digits. An email is a valid address.
 
-    Only what you send changes. A field left out of `billingAddress` or
-    `billingContact` keeps its value; a field sent as `null` clears it. A
-    billing contact with every field cleared is removed. Each change is
-    recorded in your account's audit log against this API key.
+    Only what you send changes. A field you leave out of `billingAddress` or
+    `billingContact` keeps its value. A field you send as `null` is cleared. A
+    billing contact with every field cleared is removed. We record each change
+    in your account's audit log against this API key.
 
-    Your legal name, ABN, ACN and trading name are changed through support,
-    not here: sending `entityDetails` is refused with 422.
+    You change your legal name, ABN, ACN and trading name through support, not
+    here. Sending `entityDetails` is refused with 422.
 
     Args:
         idempotency_key (str | Unset):
@@ -171,18 +171,18 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Change the address printed on our invoices to you, your billing contact,
-    or both, as the Company Details page does in the portal and with the same
-    rules: a state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA, a postcode
-    is four digits, and an email is a valid address.
+    Changes the address printed on our invoices to you, your billing contact,
+    or both. It works as the Company Details page does in the portal, with the
+    same rules. A state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA. A
+    postcode is four digits. An email is a valid address.
 
-    Only what you send changes. A field left out of `billingAddress` or
-    `billingContact` keeps its value; a field sent as `null` clears it. A
-    billing contact with every field cleared is removed. Each change is
-    recorded in your account's audit log against this API key.
+    Only what you send changes. A field you leave out of `billingAddress` or
+    `billingContact` keeps its value. A field you send as `null` is cleared. A
+    billing contact with every field cleared is removed. We record each change
+    in your account's audit log against this API key.
 
-    Your legal name, ABN, ACN and trading name are changed through support,
-    not here: sending `entityDetails` is refused with 422.
+    You change your legal name, ABN, ACN and trading name through support, not
+    here. Sending `entityDetails` is refused with 422.
 
     Args:
         idempotency_key (str | Unset):
@@ -215,18 +215,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change the address printed on our invoices to you, your billing contact,
-    or both, as the Company Details page does in the portal and with the same
-    rules: a state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA, a postcode
-    is four digits, and an email is a valid address.
+    Changes the address printed on our invoices to you, your billing contact,
+    or both. It works as the Company Details page does in the portal, with the
+    same rules. A state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA. A
+    postcode is four digits. An email is a valid address.
 
-    Only what you send changes. A field left out of `billingAddress` or
-    `billingContact` keeps its value; a field sent as `null` clears it. A
-    billing contact with every field cleared is removed. Each change is
-    recorded in your account's audit log against this API key.
+    Only what you send changes. A field you leave out of `billingAddress` or
+    `billingContact` keeps its value. A field you send as `null` is cleared. A
+    billing contact with every field cleared is removed. We record each change
+    in your account's audit log against this API key.
 
-    Your legal name, ABN, ACN and trading name are changed through support,
-    not here: sending `entityDetails` is refused with 422.
+    You change your legal name, ABN, ACN and trading name through support, not
+    here. Sending `entityDetails` is refused with 422.
 
     Args:
         idempotency_key (str | Unset):
@@ -264,18 +264,18 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Change the address printed on our invoices to you, your billing contact,
-    or both, as the Company Details page does in the portal and with the same
-    rules: a state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA, a postcode
-    is four digits, and an email is a valid address.
+    Changes the address printed on our invoices to you, your billing contact,
+    or both. It works as the Company Details page does in the portal, with the
+    same rules. A state is one of ACT, NSW, NT, QLD, SA, TAS, VIC or WA. A
+    postcode is four digits. An email is a valid address.
 
-    Only what you send changes. A field left out of `billingAddress` or
-    `billingContact` keeps its value; a field sent as `null` clears it. A
-    billing contact with every field cleared is removed. Each change is
-    recorded in your account's audit log against this API key.
+    Only what you send changes. A field you leave out of `billingAddress` or
+    `billingContact` keeps its value. A field you send as `null` is cleared. A
+    billing contact with every field cleared is removed. We record each change
+    in your account's audit log against this API key.
 
-    Your legal name, ABN, ACN and trading name are changed through support,
-    not here: sending `entityDetails` is refused with 422.
+    You change your legal name, ABN, ACN and trading name through support, not
+    here. Sending `entityDetails` is refused with 422.
 
     Args:
         idempotency_key (str | Unset):

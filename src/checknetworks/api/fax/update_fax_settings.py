@@ -127,14 +127,14 @@ def sync_detailed(
 ) -> Response[Error | UpdateFaxSettingsResponse200]:
     """ Update Fax Settings
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
-    Set your fax domain or cover page; a field left out keeps its value.
-    `domain: null` goes back to the platform's domain. Check a new domain
-    with `POST /fax/settings/domain-check`.
+    Sets your fax domain or cover page. A field you leave out keeps its
+    value. Send `domain: null` to go back to the platform's domain. Check a
+    new domain with `POST /fax/settings/domain-check`.
 
-    `422` when the domain is not a hostname, is a shared platform domain, or
-    is held by another account.
+    The call answers `422` when the domain is not a hostname, is a shared
+    platform domain, or is held by another account.
 
     Args:
         idempotency_key (str | Unset):
@@ -170,14 +170,14 @@ def sync(
 ) -> Error | UpdateFaxSettingsResponse200 | None:
     """ Update Fax Settings
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
-    Set your fax domain or cover page; a field left out keeps its value.
-    `domain: null` goes back to the platform's domain. Check a new domain
-    with `POST /fax/settings/domain-check`.
+    Sets your fax domain or cover page. A field you leave out keeps its
+    value. Send `domain: null` to go back to the platform's domain. Check a
+    new domain with `POST /fax/settings/domain-check`.
 
-    `422` when the domain is not a hostname, is a shared platform domain, or
-    is held by another account.
+    The call answers `422` when the domain is not a hostname, is a shared
+    platform domain, or is held by another account.
 
     Args:
         idempotency_key (str | Unset):
@@ -208,14 +208,14 @@ async def asyncio_detailed(
 ) -> Response[Error | UpdateFaxSettingsResponse200]:
     """ Update Fax Settings
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
-    Set your fax domain or cover page; a field left out keeps its value.
-    `domain: null` goes back to the platform's domain. Check a new domain
-    with `POST /fax/settings/domain-check`.
+    Sets your fax domain or cover page. A field you leave out keeps its
+    value. Send `domain: null` to go back to the platform's domain. Check a
+    new domain with `POST /fax/settings/domain-check`.
 
-    `422` when the domain is not a hostname, is a shared platform domain, or
-    is held by another account.
+    The call answers `422` when the domain is not a hostname, is a shared
+    platform domain, or is held by another account.
 
     Args:
         idempotency_key (str | Unset):
@@ -251,14 +251,14 @@ async def asyncio(
 ) -> Error | UpdateFaxSettingsResponse200 | None:
     """ Update Fax Settings
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
-    Set your fax domain or cover page; a field left out keeps its value.
-    `domain: null` goes back to the platform's domain. Check a new domain
-    with `POST /fax/settings/domain-check`.
+    Sets your fax domain or cover page. A field you leave out keeps its
+    value. Send `domain: null` to go back to the platform's domain. Check a
+    new domain with `POST /fax/settings/domain-check`.
 
-    `422` when the domain is not a hostname, is a shared platform domain, or
-    is held by another account.
+    The call answers `422` when the domain is not a hostname, is a shared
+    platform domain, or is held by another account.
 
     Args:
         idempotency_key (str | Unset):

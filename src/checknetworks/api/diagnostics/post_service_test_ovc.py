@@ -145,9 +145,9 @@ def sync_detailed(
 
     >**Required Scope(s):** data:update
 
-    This will let you develop your own systems to talk to this API in
-    advance of the official release. To try a call without reaching the
-    carrier, use the [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    You can build your systems against this API before the official release.
+    To try a call without reaching the carrier, use the
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
         idempotency_key (str | Unset):
@@ -187,9 +187,9 @@ def sync(
 
     >**Required Scope(s):** data:update
 
-    This will let you develop your own systems to talk to this API in
-    advance of the official release. To try a call without reaching the
-    carrier, use the [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    You can build your systems against this API before the official release.
+    To try a call without reaching the carrier, use the
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
         idempotency_key (str | Unset):
@@ -224,9 +224,9 @@ async def asyncio_detailed(
 
     >**Required Scope(s):** data:update
 
-    This will let you develop your own systems to talk to this API in
-    advance of the official release. To try a call without reaching the
-    carrier, use the [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    You can build your systems against this API before the official release.
+    To try a call without reaching the carrier, use the
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
         idempotency_key (str | Unset):
@@ -266,9 +266,9 @@ async def asyncio(
 
     >**Required Scope(s):** data:update
 
-    This will let you develop your own systems to talk to this API in
-    advance of the official release. To try a call without reaching the
-    carrier, use the [sandbox](https://help.checknetworks.tools/api/sandbox/).
+    You can build your systems against this API before the official release.
+    To try a call without reaching the carrier, use the
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
     Args:
         idempotency_key (str | Unset):

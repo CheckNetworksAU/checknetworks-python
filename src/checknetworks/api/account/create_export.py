@@ -131,12 +131,12 @@ def sync_detailed(
     `billing:read` for `invoiceLines`, `data:read` for `dataUsage`
 
     Writes a large export in the background instead of one long streamed
-    response, and answers `202` with the export at once. Follow it with
-    `GET /exports/{exportId}`, or wait for `export.ready` (or
-    `export.failed`); a ready export carries a signed `downloadUrl`, good
-    for an hour, and its file is kept 7 days.
+    response. The call answers `202` with the export at once. Follow it with
+    `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
+    A ready export carries a signed `downloadUrl`, good for an hour. We keep
+    its file for 7 days.
 
-    The rows are the streamed reads' own, so a file holds what `?format=` on
+    The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
@@ -151,10 +151,10 @@ def sync_detailed(
       are cut in. The export runs in the background, so `CN-Time-Zone`
       sets how `from` and `to` are read, not the days.
 
-    `from` is required and `to` defaults to now; the window is at most 93
+    `from` is required and `to` defaults to now. The window is at most 93
     days. A filter the type does not take, or a value the list would refuse,
-    is `422`. At most 3 exports run at once on an account: a fourth, while
-    3 are queued or running, is `409`.
+    answers `422`. At most 3 exports run at once on an account. A fourth,
+    while 3 are queued or running, answers `409`.
 
     Args:
         idempotency_key (str | Unset):
@@ -194,12 +194,12 @@ def sync(
     `billing:read` for `invoiceLines`, `data:read` for `dataUsage`
 
     Writes a large export in the background instead of one long streamed
-    response, and answers `202` with the export at once. Follow it with
-    `GET /exports/{exportId}`, or wait for `export.ready` (or
-    `export.failed`); a ready export carries a signed `downloadUrl`, good
-    for an hour, and its file is kept 7 days.
+    response. The call answers `202` with the export at once. Follow it with
+    `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
+    A ready export carries a signed `downloadUrl`, good for an hour. We keep
+    its file for 7 days.
 
-    The rows are the streamed reads' own, so a file holds what `?format=` on
+    The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
@@ -214,10 +214,10 @@ def sync(
       are cut in. The export runs in the background, so `CN-Time-Zone`
       sets how `from` and `to` are read, not the days.
 
-    `from` is required and `to` defaults to now; the window is at most 93
+    `from` is required and `to` defaults to now. The window is at most 93
     days. A filter the type does not take, or a value the list would refuse,
-    is `422`. At most 3 exports run at once on an account: a fourth, while
-    3 are queued or running, is `409`.
+    answers `422`. At most 3 exports run at once on an account. A fourth,
+    while 3 are queued or running, answers `409`.
 
     Args:
         idempotency_key (str | Unset):
@@ -252,12 +252,12 @@ async def asyncio_detailed(
     `billing:read` for `invoiceLines`, `data:read` for `dataUsage`
 
     Writes a large export in the background instead of one long streamed
-    response, and answers `202` with the export at once. Follow it with
-    `GET /exports/{exportId}`, or wait for `export.ready` (or
-    `export.failed`); a ready export carries a signed `downloadUrl`, good
-    for an hour, and its file is kept 7 days.
+    response. The call answers `202` with the export at once. Follow it with
+    `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
+    A ready export carries a signed `downloadUrl`, good for an hour. We keep
+    its file for 7 days.
 
-    The rows are the streamed reads' own, so a file holds what `?format=` on
+    The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
@@ -272,10 +272,10 @@ async def asyncio_detailed(
       are cut in. The export runs in the background, so `CN-Time-Zone`
       sets how `from` and `to` are read, not the days.
 
-    `from` is required and `to` defaults to now; the window is at most 93
+    `from` is required and `to` defaults to now. The window is at most 93
     days. A filter the type does not take, or a value the list would refuse,
-    is `422`. At most 3 exports run at once on an account: a fourth, while
-    3 are queued or running, is `409`.
+    answers `422`. At most 3 exports run at once on an account. A fourth,
+    while 3 are queued or running, answers `409`.
 
     Args:
         idempotency_key (str | Unset):
@@ -315,12 +315,12 @@ async def asyncio(
     `billing:read` for `invoiceLines`, `data:read` for `dataUsage`
 
     Writes a large export in the background instead of one long streamed
-    response, and answers `202` with the export at once. Follow it with
-    `GET /exports/{exportId}`, or wait for `export.ready` (or
-    `export.failed`); a ready export carries a signed `downloadUrl`, good
-    for an hour, and its file is kept 7 days.
+    response. The call answers `202` with the export at once. Follow it with
+    `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
+    A ready export carries a signed `downloadUrl`, good for an hour. We keep
+    its file for 7 days.
 
-    The rows are the streamed reads' own, so a file holds what `?format=` on
+    The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
@@ -335,10 +335,10 @@ async def asyncio(
       are cut in. The export runs in the background, so `CN-Time-Zone`
       sets how `from` and `to` are read, not the days.
 
-    `from` is required and `to` defaults to now; the window is at most 93
+    `from` is required and `to` defaults to now. The window is at most 93
     days. A filter the type does not take, or a value the list would refuse,
-    is `422`. At most 3 exports run at once on an account: a fourth, while
-    3 are queued or running, is `409`.
+    answers `422`. At most 3 exports run at once on an account. A fourth,
+    while 3 are queued or running, answers `409`.
 
     Args:
         idempotency_key (str | Unset):

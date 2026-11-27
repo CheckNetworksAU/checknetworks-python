@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.patch_add_appointment_body import PatchAddAppointmentBody
 from ...models.patch_add_appointment_response_200 import PatchAddAppointmentResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PatchAddAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,7 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchAddAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchAddAppointmentResponse200]:
     """ Add an Appointment to an in-flight Product Order
@@ -144,13 +146,13 @@ def sync_detailed(
     Limit: 30 per minute for the account (carrier write).
 
     Attaches one of your reserved appointments to one of your orders already
-    placed with the carrier, and answers the order. To book an appointment
-    on a new order, name it on the Connect instead. The carrier cannot
-    simulate this call, so it answers 503 while our carrier testing mode is
-    on. This call needs an `Idempotency-Key` header.
+    placed with the carrier, and answers the order. To book an appointment on
+    a new order, name it on the Connect instead. The carrier cannot simulate
+    this call, so it answers 503 while our carrier testing mode is on. This
+    call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAddAppointmentBody):
 
     Raises:
@@ -178,7 +180,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchAddAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchAddAppointmentResponse200 | None:
     """ Add an Appointment to an in-flight Product Order
@@ -188,13 +190,13 @@ def sync(
     Limit: 30 per minute for the account (carrier write).
 
     Attaches one of your reserved appointments to one of your orders already
-    placed with the carrier, and answers the order. To book an appointment
-    on a new order, name it on the Connect instead. The carrier cannot
-    simulate this call, so it answers 503 while our carrier testing mode is
-    on. This call needs an `Idempotency-Key` header.
+    placed with the carrier, and answers the order. To book an appointment on
+    a new order, name it on the Connect instead. The carrier cannot simulate
+    this call, so it answers 503 while our carrier testing mode is on. This
+    call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAddAppointmentBody):
 
     Raises:
@@ -217,7 +219,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchAddAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchAddAppointmentResponse200]:
     """ Add an Appointment to an in-flight Product Order
@@ -227,13 +229,13 @@ async def asyncio_detailed(
     Limit: 30 per minute for the account (carrier write).
 
     Attaches one of your reserved appointments to one of your orders already
-    placed with the carrier, and answers the order. To book an appointment
-    on a new order, name it on the Connect instead. The carrier cannot
-    simulate this call, so it answers 503 while our carrier testing mode is
-    on. This call needs an `Idempotency-Key` header.
+    placed with the carrier, and answers the order. To book an appointment on
+    a new order, name it on the Connect instead. The carrier cannot simulate
+    this call, so it answers 503 while our carrier testing mode is on. This
+    call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAddAppointmentBody):
 
     Raises:
@@ -261,7 +263,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchAddAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchAddAppointmentResponse200 | None:
     """ Add an Appointment to an in-flight Product Order
@@ -271,13 +273,13 @@ async def asyncio(
     Limit: 30 per minute for the account (carrier write).
 
     Attaches one of your reserved appointments to one of your orders already
-    placed with the carrier, and answers the order. To book an appointment
-    on a new order, name it on the Connect instead. The carrier cannot
-    simulate this call, so it answers 503 while our carrier testing mode is
-    on. This call needs an `Idempotency-Key` header.
+    placed with the carrier, and answers the order. To book an appointment on
+    a new order, name it on the Connect instead. The carrier cannot simulate
+    this call, so it answers 503 while our carrier testing mode is on. This
+    call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchAddAppointmentBody):
 
     Raises:

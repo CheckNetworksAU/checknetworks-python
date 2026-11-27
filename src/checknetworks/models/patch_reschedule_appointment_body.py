@@ -36,13 +36,13 @@ class PatchRescheduleAppointmentBody:
                 AHA will apply to the following demand types:
                  • Standard Installation
                  • Non-Standard Installation
-            start_date_time (datetime.datetime): Set the start time of the new timeslot.
-                Must be a future time, but only up to 90 days.
-                Use /appointments/query/reschedule to find available slots.
+            start_date_time (datetime.datetime): The start time of the new timeslot.
+                It must be a future time, up to 90 days ahead.
+                Find available slots with /appointments/query/reschedule.
                 Example: "2020-07-27T06:52:52+10:00"
-            end_date_time (datetime.datetime | Unset): (Optional) Set the end time of the new timeslot.
-                Must be a future time but only up to 90 days, and must be after the `startDateTime`.
-                Use /appointments/query/reschedule to find available slots.
+            end_date_time (datetime.datetime | Unset): (Optional) The end time of the new timeslot.
+                It must be a future time, up to 90 days ahead, and after the `startDateTime`.
+                Find available slots with /appointments/query/reschedule.
                 Example: "2020-07-27T06:52:52+10:00"
      """
 

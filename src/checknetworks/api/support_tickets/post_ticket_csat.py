@@ -143,9 +143,9 @@ def sync_detailed(
 ) -> Response[Error | PostTicketCsatResponse200]:
     """ Rate a Support Ticket
 
-     Submits a satisfaction rating for a resolved or closed ticket. A
-    ticket can be rated once; a `409` is returned if it is still open
-    or has already been rated.
+     Submits a satisfaction rating for a resolved or closed ticket. A ticket
+    can be rated once. The call answers `409` if the ticket is still open or
+    has already been rated.
 
     Args:
         ticket_ref (str):
@@ -184,9 +184,9 @@ def sync(
 ) -> Error | PostTicketCsatResponse200 | None:
     """ Rate a Support Ticket
 
-     Submits a satisfaction rating for a resolved or closed ticket. A
-    ticket can be rated once; a `409` is returned if it is still open
-    or has already been rated.
+     Submits a satisfaction rating for a resolved or closed ticket. A ticket
+    can be rated once. The call answers `409` if the ticket is still open or
+    has already been rated.
 
     Args:
         ticket_ref (str):
@@ -220,9 +220,9 @@ async def asyncio_detailed(
 ) -> Response[Error | PostTicketCsatResponse200]:
     """ Rate a Support Ticket
 
-     Submits a satisfaction rating for a resolved or closed ticket. A
-    ticket can be rated once; a `409` is returned if it is still open
-    or has already been rated.
+     Submits a satisfaction rating for a resolved or closed ticket. A ticket
+    can be rated once. The call answers `409` if the ticket is still open or
+    has already been rated.
 
     Args:
         ticket_ref (str):
@@ -261,9 +261,9 @@ async def asyncio(
 ) -> Error | PostTicketCsatResponse200 | None:
     """ Rate a Support Ticket
 
-     Submits a satisfaction rating for a resolved or closed ticket. A
-    ticket can be rated once; a `409` is returned if it is still open
-    or has already been rated.
+     Submits a satisfaction rating for a resolved or closed ticket. A ticket
+    can be rated once. The call answers `409` if the ticket is still open or
+    has already been rated.
 
     Args:
         ticket_ref (str):

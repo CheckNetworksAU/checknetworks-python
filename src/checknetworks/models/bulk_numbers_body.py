@@ -29,9 +29,9 @@ class BulkNumbersBody:
         Attributes:
             action (BulkNumbersBodyAction):
             numbers (list[str]): The numbers, E.164 (`61299999999`, with or without `+`).
-            trunk (str | Unset): For `route`, required there and only there; the trunk's `sipUsername`.
-            emergency_address_id (UUID | Unset): For `emergencyAddress`, required there and only there; one of your
-                emergency addresses.
+            trunk (str | Unset): The trunk's `sipUsername`. Required for `route`, and only for `route`.
+            emergency_address_id (UUID | Unset): One of your emergency addresses. Required for `emergencyAddress`, and only
+                for `emergencyAddress`.
      """
 
     action: BulkNumbersBodyAction

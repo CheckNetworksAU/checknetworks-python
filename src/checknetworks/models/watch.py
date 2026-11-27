@@ -29,22 +29,23 @@ class Watch:
     webhook.
 
         Attributes:
-            id (str | Unset): The watch's identifier — use this to fetch or remove it. Example: 01J9ZC8Q6H0000000000000000.
-            reference (str | Unset): What is being watched: an order reference (the carrier's, e.g. `OPO000000230683`, or
-                ours, `PND…` — both address the same order), a technician appointment reference, a service identifier (a carrier
-                service id, or a trunk's SIP username), or an outage reference. Example: OPO000000230683.
-            reference_type (str | Unset): The kind of thing `reference` names, worked out from the reference itself — you
+            id (str | Unset): The watch's identifier. Use it to fetch or remove the watch. Example:
+                01J9ZC8Q6H0000000000000000.
+            reference (str | Unset): What is being watched. It is an order reference, a technician appointment reference, a
+                service identifier or an outage reference. An order reference is either the carrier's, such as
+                `OPO000000230683`, or ours, `PND…`. Both address the same order. A service identifier is a carrier service id or
+                a trunk's SIP username. Example: OPO000000230683.
+            reference_type (str | Unset): The kind of thing `reference` names. We work it out from the reference, so you
                 never send it. It tells you which group in `GET /watch/event-types` applies to this watch. Treat it as an open
-                set rather than an enum you switch on exhaustively: more kinds land on this same endpoint over time. Example:
-                order.
+                set. Do not switch on it exhaustively, because we add more kinds over time. Example: order.
             supplier (None | str | Unset): The carrier the watched reference belongs to, filled in from the order. Null on a
                 watch that is not carrier-specific. Example: opticomm.
-            event_types (list[str] | None | Unset): Which events this watch notifies on. Null — the default — means every
-                event.
-            emails (list[str] | Unset): Where notifications are sent. Lowercased and de-duplicated on save. Example:
+            event_types (list[str] | None | Unset): Which events this watch notifies on. Null means every event. Null is the
+                default.
+            emails (list[str] | Unset): Where we send notifications. We lowercase and de-duplicate them on save. Example:
                 ['noc@example.com'].
-            status (WatchStatus | Unset): `disabled` is what removing a watch produces — the record is kept, and watching
-                the same reference again re-enables it. Example: active.
+            status (WatchStatus | Unset): Removing a watch sets it to `disabled`. We keep the record, and watching the same
+                reference again re-enables it. Example: active.
             last_notified_at (datetime.datetime | None | Unset): When this watch last caused an email to be sent.
             created_at (datetime.datetime | Unset):
             updated_at (datetime.datetime | None | Unset): When the watch last changed, in UTC.

@@ -34,7 +34,7 @@ T = TypeVar("T", bound="ServiceType")
 class ServiceType:
     """ 
         Attributes:
-            name (ServiceTypeName | Unset): Name of the Service Type, as Kinetix names it. Example: Layer 3 - IPoE.
+            name (ServiceTypeName | Unset): Name of the Service Type, as nbn names it. Example: Layer 3 - IPoE.
             layer (ServiceTypeLayer | Unset): OSI Layer the Service operates on
             protocol (ServiceTypeProtocol | Unset): Session protocol of the Service Type.
             product_type (ServiceTypeProductType | Unset): Product Type of the Service

@@ -161,24 +161,24 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The Enterprise Ethernet Fibre Build Contribution quotes attributed to your
-    account that are still in date: the ones you requested, and any our staff
-    attributed to you. A build cost belongs to the location, so a quote someone
-    else requested for the same location is listed only once it is attributed
-    to you. Expired quotes are not listed; request a new one with
-    `POST /nbn/quotes`.
+    Lists the Enterprise Ethernet Fibre Build Contribution quotes attributed to
+    your account that are still in date. These are the quotes you requested,
+    and any our staff attributed to you. A build cost belongs to the location.
+    So a quote someone else requested for the same location is listed only once
+    it is attributed to you.
 
+    Expired quotes are not listed. Request a new one with `POST /nbn/quotes`.
     An account with no in-date quote gets an empty list.
 
-    Search, filter and sort it as the portal's NBN Quotes page does: the same
-    choice gives the same quotes in the same order. Soonest to expire first
-    unless you ask for another order; the quote id breaks every tie, so the
-    order is stable between pages. Paged by `page` and `perPage` like every
-    list of your own records.
+    You can search, filter and sort the list as the portal's NBN Quotes page
+    does. The same choice gives the same quotes in the same order. The order is
+    soonest to expire first, unless you ask for another. The quote id breaks
+    every tie, so the order is stable between pages. The list is paged by
+    `page` and `perPage`, like every list of your own records.
 
-    The search, filters, sort and paging are ours, not the carrier's: the
-    carrier has no list of quotes, so this list is our own register of yours
-    rather than a relay.
+    The search, filters, sort and paging are ours, not the carrier's. The
+    carrier has no list of quotes. This list is our own register of your
+    quotes, not a relay.
 
     Args:
         q (str | Unset):
@@ -231,24 +231,24 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The Enterprise Ethernet Fibre Build Contribution quotes attributed to your
-    account that are still in date: the ones you requested, and any our staff
-    attributed to you. A build cost belongs to the location, so a quote someone
-    else requested for the same location is listed only once it is attributed
-    to you. Expired quotes are not listed; request a new one with
-    `POST /nbn/quotes`.
+    Lists the Enterprise Ethernet Fibre Build Contribution quotes attributed to
+    your account that are still in date. These are the quotes you requested,
+    and any our staff attributed to you. A build cost belongs to the location.
+    So a quote someone else requested for the same location is listed only once
+    it is attributed to you.
 
+    Expired quotes are not listed. Request a new one with `POST /nbn/quotes`.
     An account with no in-date quote gets an empty list.
 
-    Search, filter and sort it as the portal's NBN Quotes page does: the same
-    choice gives the same quotes in the same order. Soonest to expire first
-    unless you ask for another order; the quote id breaks every tie, so the
-    order is stable between pages. Paged by `page` and `perPage` like every
-    list of your own records.
+    You can search, filter and sort the list as the portal's NBN Quotes page
+    does. The same choice gives the same quotes in the same order. The order is
+    soonest to expire first, unless you ask for another. The quote id breaks
+    every tie, so the order is stable between pages. The list is paged by
+    `page` and `perPage`, like every list of your own records.
 
-    The search, filters, sort and paging are ours, not the carrier's: the
-    carrier has no list of quotes, so this list is our own register of yours
-    rather than a relay.
+    The search, filters, sort and paging are ours, not the carrier's. The
+    carrier has no list of quotes. This list is our own register of your
+    quotes, not a relay.
 
     Args:
         q (str | Unset):
@@ -296,24 +296,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The Enterprise Ethernet Fibre Build Contribution quotes attributed to your
-    account that are still in date: the ones you requested, and any our staff
-    attributed to you. A build cost belongs to the location, so a quote someone
-    else requested for the same location is listed only once it is attributed
-    to you. Expired quotes are not listed; request a new one with
-    `POST /nbn/quotes`.
+    Lists the Enterprise Ethernet Fibre Build Contribution quotes attributed to
+    your account that are still in date. These are the quotes you requested,
+    and any our staff attributed to you. A build cost belongs to the location.
+    So a quote someone else requested for the same location is listed only once
+    it is attributed to you.
 
+    Expired quotes are not listed. Request a new one with `POST /nbn/quotes`.
     An account with no in-date quote gets an empty list.
 
-    Search, filter and sort it as the portal's NBN Quotes page does: the same
-    choice gives the same quotes in the same order. Soonest to expire first
-    unless you ask for another order; the quote id breaks every tie, so the
-    order is stable between pages. Paged by `page` and `perPage` like every
-    list of your own records.
+    You can search, filter and sort the list as the portal's NBN Quotes page
+    does. The same choice gives the same quotes in the same order. The order is
+    soonest to expire first, unless you ask for another. The quote id breaks
+    every tie, so the order is stable between pages. The list is paged by
+    `page` and `perPage`, like every list of your own records.
 
-    The search, filters, sort and paging are ours, not the carrier's: the
-    carrier has no list of quotes, so this list is our own register of yours
-    rather than a relay.
+    The search, filters, sort and paging are ours, not the carrier's. The
+    carrier has no list of quotes. This list is our own register of your
+    quotes, not a relay.
 
     Args:
         q (str | Unset):
@@ -366,24 +366,24 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The Enterprise Ethernet Fibre Build Contribution quotes attributed to your
-    account that are still in date: the ones you requested, and any our staff
-    attributed to you. A build cost belongs to the location, so a quote someone
-    else requested for the same location is listed only once it is attributed
-    to you. Expired quotes are not listed; request a new one with
-    `POST /nbn/quotes`.
+    Lists the Enterprise Ethernet Fibre Build Contribution quotes attributed to
+    your account that are still in date. These are the quotes you requested,
+    and any our staff attributed to you. A build cost belongs to the location.
+    So a quote someone else requested for the same location is listed only once
+    it is attributed to you.
 
+    Expired quotes are not listed. Request a new one with `POST /nbn/quotes`.
     An account with no in-date quote gets an empty list.
 
-    Search, filter and sort it as the portal's NBN Quotes page does: the same
-    choice gives the same quotes in the same order. Soonest to expire first
-    unless you ask for another order; the quote id breaks every tie, so the
-    order is stable between pages. Paged by `page` and `perPage` like every
-    list of your own records.
+    You can search, filter and sort the list as the portal's NBN Quotes page
+    does. The same choice gives the same quotes in the same order. The order is
+    soonest to expire first, unless you ask for another. The quote id breaks
+    every tie, so the order is stable between pages. The list is paged by
+    `page` and `perPage`, like every list of your own records.
 
-    The search, filters, sort and paging are ours, not the carrier's: the
-    carrier has no list of quotes, so this list is our own register of yours
-    rather than a relay.
+    The search, filters, sort and paging are ours, not the carrier's. The
+    carrier has no list of quotes. This list is our own register of your
+    quotes, not a relay.
 
     Args:
         q (str | Unset):

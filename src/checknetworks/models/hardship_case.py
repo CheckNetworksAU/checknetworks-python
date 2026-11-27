@@ -28,23 +28,23 @@ T = TypeVar("T", bound="HardshipCase")
 
 @_attrs_define
 class HardshipCase:
-    """ An end user's financial hardship case: an arrangement in force, or an application under assessment. Money is a
+    """ An end user's financial hardship case. It is an arrangement in force, or an application under assessment. Money is a
     decimal dollar string.
 
         Attributes:
             id (UUID): The case's public id, as `/end-users/{endUser}/hardship/{caseId}` takes it.
             type_ (HardshipCaseType):
             end_user (str):
-            status (HardshipCaseStatus): `proposed` is an application under assessment; `active` an arrangement in force.
-            options (list[str]): The assistance agreed, from the options you offer (/retail/hardship-options).
+            status (HardshipCaseStatus): `proposed` is an application under assessment. `active` is an arrangement in force.
+            options (list[str]): The assistance agreed, from the options you offer at `/retail/hardship-options`.
             end_user_name (None | str | Unset):
-            pause_autopay (bool | Unset): Whether automatic payments are paused while it is open.
+            pause_autopay (bool | Unset): Whether automatic payments are paused while the case is open.
             opened_at (datetime.datetime | None | Unset):
             starts_on (datetime.date | None | Unset):
             review_on (datetime.date | None | Unset):
             ends_on (datetime.date | None | Unset):
-            assessment_due_at (datetime.datetime | None | Unset): The deadline to assess an application, in business days on
-                your calendar.
+            assessment_due_at (datetime.datetime | None | Unset): The deadline to assess an application. It counts business
+                days on your calendar.
             assessed_at (datetime.datetime | None | Unset):
             closed_at (datetime.datetime | None | Unset):
             reason (None | str | Unset):

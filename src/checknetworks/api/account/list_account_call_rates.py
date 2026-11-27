@@ -125,14 +125,13 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    What you pay us per call by destination, from the rate card on your
-    account, as the portal's Pricing page lists it. One row per destination
-    with the dialling prefixes it covers. With no rate card, `results` is
-    empty. Set `format=csv` for one row per prefix, as the portal's CSV
-    export gives it.
+    Returns what you pay us per call by destination, from the rate card on your
+    account, as the portal's Pricing page lists it. There is one row per
+    destination, with the dialling prefixes it covers. With no rate card,
+    `results` is empty. Set `format=csv` for one row per prefix, as the
+    portal's CSV export gives it.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         region (ListAccountCallRatesRegion | Unset):
@@ -179,14 +178,13 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    What you pay us per call by destination, from the rate card on your
-    account, as the portal's Pricing page lists it. One row per destination
-    with the dialling prefixes it covers. With no rate card, `results` is
-    empty. Set `format=csv` for one row per prefix, as the portal's CSV
-    export gives it.
+    Returns what you pay us per call by destination, from the rate card on your
+    account, as the portal's Pricing page lists it. There is one row per
+    destination, with the dialling prefixes it covers. With no rate card,
+    `results` is empty. Set `format=csv` for one row per prefix, as the
+    portal's CSV export gives it.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         region (ListAccountCallRatesRegion | Unset):
@@ -228,14 +226,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    What you pay us per call by destination, from the rate card on your
-    account, as the portal's Pricing page lists it. One row per destination
-    with the dialling prefixes it covers. With no rate card, `results` is
-    empty. Set `format=csv` for one row per prefix, as the portal's CSV
-    export gives it.
+    Returns what you pay us per call by destination, from the rate card on your
+    account, as the portal's Pricing page lists it. There is one row per
+    destination, with the dialling prefixes it covers. With no rate card,
+    `results` is empty. Set `format=csv` for one row per prefix, as the
+    portal's CSV export gives it.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         region (ListAccountCallRatesRegion | Unset):
@@ -282,14 +279,13 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    What you pay us per call by destination, from the rate card on your
-    account, as the portal's Pricing page lists it. One row per destination
-    with the dialling prefixes it covers. With no rate card, `results` is
-    empty. Set `format=csv` for one row per prefix, as the portal's CSV
-    export gives it.
+    Returns what you pay us per call by destination, from the rate card on your
+    account, as the portal's Pricing page lists it. There is one row per
+    destination, with the dialling prefixes it covers. With no rate card,
+    `results` is empty. Set `format=csv` for one row per prefix, as the
+    portal's CSV export gives it.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         region (ListAccountCallRatesRegion | Unset):

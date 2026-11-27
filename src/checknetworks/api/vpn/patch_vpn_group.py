@@ -123,9 +123,9 @@ def sync_detailed(
 ) -> Response[Error | PatchVpnGroupResponse200]:
     """ Update a VPN Group
 
-     Change a group's name, access mode, destinations or notes; a field left
-    out is kept. Every user in the group takes the change, and no profile
-    has to be downloaded again.
+     Changes a group's name, access mode, destinations or notes. A field you
+    leave out is kept. Every user in the group takes the change, and no
+    profile has to be downloaded again.
 
     Args:
         id (UUID):
@@ -164,9 +164,9 @@ def sync(
 ) -> Error | PatchVpnGroupResponse200 | None:
     """ Update a VPN Group
 
-     Change a group's name, access mode, destinations or notes; a field left
-    out is kept. Every user in the group takes the change, and no profile
-    has to be downloaded again.
+     Changes a group's name, access mode, destinations or notes. A field you
+    leave out is kept. Every user in the group takes the change, and no
+    profile has to be downloaded again.
 
     Args:
         id (UUID):
@@ -200,9 +200,9 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchVpnGroupResponse200]:
     """ Update a VPN Group
 
-     Change a group's name, access mode, destinations or notes; a field left
-    out is kept. Every user in the group takes the change, and no profile
-    has to be downloaded again.
+     Changes a group's name, access mode, destinations or notes. A field you
+    leave out is kept. Every user in the group takes the change, and no
+    profile has to be downloaded again.
 
     Args:
         id (UUID):
@@ -241,9 +241,9 @@ async def asyncio(
 ) -> Error | PatchVpnGroupResponse200 | None:
     """ Update a VPN Group
 
-     Change a group's name, access mode, destinations or notes; a field left
-    out is kept. Every user in the group takes the change, and no profile
-    has to be downloaded again.
+     Changes a group's name, access mode, destinations or notes. A field you
+    leave out is kept. Every user in the group takes the change, and no
+    profile has to be downloaded again.
 
     Args:
         id (UUID):

@@ -129,13 +129,13 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Adds a usage alert, up to 25 on an account. `recipients` lists who the
-    alert goes to (up to 10 addresses and 10 mobiles); only they are told.
+    Adds a usage alert. An account can have up to 25. `recipients` lists who
+    the alert goes to, up to 10 addresses and 10 mobiles. Only they are told.
     One bad recipient refuses the whole request with `422`. Each channel in
-    `channels` needs someone on it: `email` at least one address, `sms` at
-    least one mobile, or the request is `422`. Left out, `channels` is the
-    ones your `recipients` reach; an empty list sends only the webhook
-    event.
+    `channels` needs someone on it. `email` needs at least one address and
+    `sms` needs at least one mobile, or the request is `422`. If you leave
+    out `channels`, it is the channels your `recipients` reach. An empty list
+    sends only the webhook event.
 
     Args:
         idempotency_key (str | Unset):
@@ -173,13 +173,13 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Adds a usage alert, up to 25 on an account. `recipients` lists who the
-    alert goes to (up to 10 addresses and 10 mobiles); only they are told.
+    Adds a usage alert. An account can have up to 25. `recipients` lists who
+    the alert goes to, up to 10 addresses and 10 mobiles. Only they are told.
     One bad recipient refuses the whole request with `422`. Each channel in
-    `channels` needs someone on it: `email` at least one address, `sms` at
-    least one mobile, or the request is `422`. Left out, `channels` is the
-    ones your `recipients` reach; an empty list sends only the webhook
-    event.
+    `channels` needs someone on it. `email` needs at least one address and
+    `sms` needs at least one mobile, or the request is `422`. If you leave
+    out `channels`, it is the channels your `recipients` reach. An empty list
+    sends only the webhook event.
 
     Args:
         idempotency_key (str | Unset):
@@ -212,13 +212,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Adds a usage alert, up to 25 on an account. `recipients` lists who the
-    alert goes to (up to 10 addresses and 10 mobiles); only they are told.
+    Adds a usage alert. An account can have up to 25. `recipients` lists who
+    the alert goes to, up to 10 addresses and 10 mobiles. Only they are told.
     One bad recipient refuses the whole request with `422`. Each channel in
-    `channels` needs someone on it: `email` at least one address, `sms` at
-    least one mobile, or the request is `422`. Left out, `channels` is the
-    ones your `recipients` reach; an empty list sends only the webhook
-    event.
+    `channels` needs someone on it. `email` needs at least one address and
+    `sms` needs at least one mobile, or the request is `422`. If you leave
+    out `channels`, it is the channels your `recipients` reach. An empty list
+    sends only the webhook event.
 
     Args:
         idempotency_key (str | Unset):
@@ -256,13 +256,13 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Adds a usage alert, up to 25 on an account. `recipients` lists who the
-    alert goes to (up to 10 addresses and 10 mobiles); only they are told.
+    Adds a usage alert. An account can have up to 25. `recipients` lists who
+    the alert goes to, up to 10 addresses and 10 mobiles. Only they are told.
     One bad recipient refuses the whole request with `422`. Each channel in
-    `channels` needs someone on it: `email` at least one address, `sms` at
-    least one mobile, or the request is `422`. Left out, `channels` is the
-    ones your `recipients` reach; an empty list sends only the webhook
-    event.
+    `channels` needs someone on it. `email` needs at least one address and
+    `sms` needs at least one mobile, or the request is `422`. If you leave
+    out `channels`, it is the channels your `recipients` reach. An empty list
+    sends only the webhook event.
 
     Args:
         idempotency_key (str | Unset):

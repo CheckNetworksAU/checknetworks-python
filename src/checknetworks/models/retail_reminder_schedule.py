@@ -20,15 +20,16 @@ T = TypeVar("T", bound="RetailReminderSchedule")
 
 @_attrs_define
 class RetailReminderSchedule:
-    """ When your end users are reminded of an overdue invoice. Reminders only: no end user is suspended automatically.
+    """ When your end users are reminded of an overdue invoice. These are reminders only. We never suspend an end user
+    automatically.
 
         Attributes:
             enabled (bool): Whether overdue end users are reminded at all. Off until you turn it on. Example: True.
             reminder_days (int): Days after the due date the first reminder is sent. Example: 7.
             final_notice_days (int): Days after the due date the final notice is sent. Must be after the first reminder.
                 Example: 14.
-            send_notices (bool): Whether the reminders are emailed to the end user. Off for a wholesaler that chases its end
-                users through its own system: the reminder stages are still recorded. Example: True.
+            send_notices (bool): Whether we email the reminders to the end user. Turn it off if you chase your end users
+                through your own system. We still record the reminder stages. Example: True.
      """
 
     enabled: bool

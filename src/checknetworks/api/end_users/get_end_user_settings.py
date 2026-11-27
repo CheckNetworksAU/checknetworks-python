@@ -109,9 +109,10 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The end user's default screening of international calls to their lines,
-    as they see it on their Profile page in the end-user portal, whether
-    they get billing texts, and whether you bill them through the platform.
+    Returns the end user's default screening of international calls to
+    their lines. It also says whether they get billing texts, and whether
+    you bill them through the platform. The end user sees the screening on
+    their Profile page in the end-user portal.
 
     Args:
         end_user (str):
@@ -146,9 +147,10 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    The end user's default screening of international calls to their lines,
-    as they see it on their Profile page in the end-user portal, whether
-    they get billing texts, and whether you bill them through the platform.
+    Returns the end user's default screening of international calls to
+    their lines. It also says whether they get billing texts, and whether
+    you bill them through the platform. The end user sees the screening on
+    their Profile page in the end-user portal.
 
     Args:
         end_user (str):
@@ -178,9 +180,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The end user's default screening of international calls to their lines,
-    as they see it on their Profile page in the end-user portal, whether
-    they get billing texts, and whether you bill them through the platform.
+    Returns the end user's default screening of international calls to
+    their lines. It also says whether they get billing texts, and whether
+    you bill them through the platform. The end user sees the screening on
+    their Profile page in the end-user portal.
 
     Args:
         end_user (str):
@@ -215,9 +218,10 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    The end user's default screening of international calls to their lines,
-    as they see it on their Profile page in the end-user portal, whether
-    they get billing texts, and whether you bill them through the platform.
+    Returns the end user's default screening of international calls to
+    their lines. It also says whether they get billing texts, and whether
+    you bill them through the platform. The end user sees the screening on
+    their Profile page in the end-user portal.
 
     Args:
         end_user (str):

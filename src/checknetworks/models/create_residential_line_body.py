@@ -28,11 +28,12 @@ class CreateResidentialLineBody:
     """ 
         Attributes:
             plan (CreateResidentialLineBodyPlan):
-            emergency_address_id (UUID): One of your emergency addresses (`GET /emergency-addresses`): where the line's
-                number will be lodged. Another account's address, or an unknown one, is a 422.
+            emergency_address_id (UUID): One of your emergency addresses, from `GET /emergency-addresses`. It is where the
+                line's number will be lodged. Another account's address, or an unknown one, is a 422.
             name (None | str | Unset): A friendly name for the line. Example: Smith Home Line.
-            end_user (None | str | Unset): The end user this line is for, by its public number. One of your end users that
-                is not archived; any other number is a 422. Omitted or null makes the line your own. Example: 100042.
+            end_user (None | str | Unset): The end user this line is for, by its public number. It must be one of your end
+                users, and not archived. Any other number is a 422. Leave it out, or send null, to make the line your own.
+                Example: 100042.
      """
 
     plan: CreateResidentialLineBodyPlan

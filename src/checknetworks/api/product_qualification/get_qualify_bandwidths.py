@@ -154,11 +154,11 @@ def sync_detailed(
 ) -> Response[BandwidthProductSKUs | Error]:
     """ Eligible Bandwidth Products
 
-     Retrieve eligible Bandwidth Product SKUs for a Location and Service Type, in Kinetix's Qualify
+     Returns the eligible Bandwidth Product SKUs for a Location and Service Type, in the Qualify
     Bandwidths document and without a `result` wrapper.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `loc_id` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `loc_id`
+    first. That keeps the results accurate.
 
     Args:
         location_ref (str | Unset):
@@ -209,11 +209,11 @@ def sync(
 ) -> BandwidthProductSKUs | Error | None:
     """ Eligible Bandwidth Products
 
-     Retrieve eligible Bandwidth Product SKUs for a Location and Service Type, in Kinetix's Qualify
+     Returns the eligible Bandwidth Product SKUs for a Location and Service Type, in the Qualify
     Bandwidths document and without a `result` wrapper.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `loc_id` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `loc_id`
+    first. That keeps the results accurate.
 
     Args:
         location_ref (str | Unset):
@@ -259,11 +259,11 @@ async def asyncio_detailed(
 ) -> Response[BandwidthProductSKUs | Error]:
     """ Eligible Bandwidth Products
 
-     Retrieve eligible Bandwidth Product SKUs for a Location and Service Type, in Kinetix's Qualify
+     Returns the eligible Bandwidth Product SKUs for a Location and Service Type, in the Qualify
     Bandwidths document and without a `result` wrapper.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `loc_id` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `loc_id`
+    first. That keeps the results accurate.
 
     Args:
         location_ref (str | Unset):
@@ -314,11 +314,11 @@ async def asyncio(
 ) -> BandwidthProductSKUs | Error | None:
     """ Eligible Bandwidth Products
 
-     Retrieve eligible Bandwidth Product SKUs for a Location and Service Type, in Kinetix's Qualify
+     Returns the eligible Bandwidth Product SKUs for a Location and Service Type, in the Qualify
     Bandwidths document and without a `result` wrapper.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `loc_id` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `loc_id`
+    first. That keeps the results accurate.
 
     Args:
         location_ref (str | Unset):

@@ -25,17 +25,18 @@ class PostDataProvisioningLayer2Body:
     """ 
         Attributes:
             order_number (str): The Order to provision (your PND reference or the carrier order number).
-            handoff (UUID | Unset): (Optional) The interconnect to hand this service off on, from GET
-                /data/layer2/destinations. Omit to use your default destination for the order's POI. The outer VLAN (S-Tag) on
-                it is chosen for you from that POI.
-            c_tag (int | Unset): (Optional) The inner VLAN (C-Tag) to use for this service, if
-                you want to pick it — it only has to be unused on the handoff
-                it lands on.
+            handoff (UUID | Unset): The interconnect to hand this service off on, from GET /data/layer2/destinations. Leave
+                it out to use your default destination for the order's POI. We choose the outer VLAN (S-Tag) on it from that
+                POI.
+            c_tag (int | Unset): The inner VLAN (C-Tag) to use for this service, if you want
+                to pick it. It only has to be unused on the handoff it lands
+                on.
 
-                Left out, the next free one is allocated and returned to you.
+                If you leave it out, we allocate the next free one and return
+                it to you.
 
-                Either way the tags are allocated as soon as you ask, not when
-                the carrier finishes — so you can configure your own side
+                Either way, we allocate the tags as soon as you ask, not when
+                the carrier finishes. You can configure your own side
                 immediately, and no other order can take the tag meanwhile.
      """
 

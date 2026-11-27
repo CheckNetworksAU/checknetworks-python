@@ -100,10 +100,11 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    When your end users are reminded of an overdue invoice, as Company
+    Returns when your end users are reminded of an overdue invoice. Company
     Settings → Payment Reminders sets it in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,10 +134,11 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    When your end users are reminded of an overdue invoice, as Company
+    Returns when your end users are reminded of an overdue invoice. Company
     Settings → Payment Reminders sets it in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,10 +163,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    When your end users are reminded of an overdue invoice, as Company
+    Returns when your end users are reminded of an overdue invoice. Company
     Settings → Payment Reminders sets it in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,10 +197,11 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    When your end users are reminded of an overdue invoice, as Company
+    Returns when your end users are reminded of an overdue invoice. Company
     Settings → Payment Reminders sets it in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

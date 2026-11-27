@@ -107,9 +107,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Returns the cards a new plan may start from, by name, in one response:
-    your own plans, and the cards you are billed on. Pass one's `id` as
-    `baseCardId` to
+    Returns the cards a new plan may start from, by name, in one response.
+    They are your own plans and the cards you are billed on. Pass one's `id`
+    as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
     Raises:
@@ -140,9 +140,9 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Returns the cards a new plan may start from, by name, in one response:
-    your own plans, and the cards you are billed on. Pass one's `id` as
-    `baseCardId` to
+    Returns the cards a new plan may start from, by name, in one response.
+    They are your own plans and the cards you are billed on. Pass one's `id`
+    as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
     Raises:
@@ -168,9 +168,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Returns the cards a new plan may start from, by name, in one response:
-    your own plans, and the cards you are billed on. Pass one's `id` as
-    `baseCardId` to
+    Returns the cards a new plan may start from, by name, in one response.
+    They are your own plans and the cards you are billed on. Pass one's `id`
+    as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
     Raises:
@@ -201,9 +201,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Returns the cards a new plan may start from, by name, in one response:
-    your own plans, and the cards you are billed on. Pass one's `id` as
-    `baseCardId` to
+    Returns the cards a new plan may start from, by name, in one response.
+    They are your own plans and the cards you are billed on. Pass one's `id`
+    as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
     Raises:

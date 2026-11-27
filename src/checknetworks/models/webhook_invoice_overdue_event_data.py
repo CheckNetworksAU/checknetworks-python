@@ -26,16 +26,16 @@ T = TypeVar("T", bound="WebhookInvoiceOverdueEventData")
 class WebhookInvoiceOverdueEventData:
     """ 
         Attributes:
-            invoice_id (str): The invoice's `id` (a ULID), matching the /account/invoices endpoints. Example:
+            invoice_id (str): The invoice's `id`, a ULID. It matches the /account/invoices endpoints. Example:
                 01jd3z6r9k2m4n8p0q5s7t1v3w.
             invoice_number (str):  Example: INV-000123.
-            amount_due (str): What the reminder asks you to pay on this invoice, GST-inclusive, as a dollar string: the
-                amount due less anything held by an open dispute. Example: 110.00.
+            amount_due (str): What the reminder asks you to pay on this invoice, GST-inclusive, as a dollar string. It is
+                the amount due less anything held by an open dispute. Example: 110.00.
             currency (str):  Example: AUD.
             due_date (datetime.date | None):
             days_overdue (int | None): Days past the due date, on the Brisbane calendar. Example: 7.
-            reminder_stage (WebhookInvoiceOverdueEventDataReminderStage): `reminder`: the first overdue notice. `warning`:
-                the later notice that services may be suspended.
+            reminder_stage (WebhookInvoiceOverdueEventDataReminderStage): `reminder` is the first overdue notice. `warning`
+                is the later notice that services may be suspended.
      """
 
     invoice_id: str

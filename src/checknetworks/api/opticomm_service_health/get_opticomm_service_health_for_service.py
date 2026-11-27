@@ -136,11 +136,11 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's health requests, newest first — a Check Networks
-    extension (upstream has no read; reports arrive only by callback).
+    Lists the service's health requests, newest first. This is an extension
+    we add. The carrier has no read, and sends reports only by callback.
     Each entry wraps the carrier's own report from the latest callback.
 
-    The body is a bare array, as upstream's reads are, so the page is given
+    The body is a bare array, as the carrier's reads are. So the page comes
     in headers: `X-Total-Count`, `X-Page` and `X-Per-Page`.
 
     Args:
@@ -182,11 +182,11 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The service's health requests, newest first — a Check Networks
-    extension (upstream has no read; reports arrive only by callback).
+    Lists the service's health requests, newest first. This is an extension
+    we add. The carrier has no read, and sends reports only by callback.
     Each entry wraps the carrier's own report from the latest callback.
 
-    The body is a bare array, as upstream's reads are, so the page is given
+    The body is a bare array, as the carrier's reads are. So the page comes
     in headers: `X-Total-Count`, `X-Page` and `X-Per-Page`.
 
     Args:
@@ -223,11 +223,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's health requests, newest first — a Check Networks
-    extension (upstream has no read; reports arrive only by callback).
+    Lists the service's health requests, newest first. This is an extension
+    we add. The carrier has no read, and sends reports only by callback.
     Each entry wraps the carrier's own report from the latest callback.
 
-    The body is a bare array, as upstream's reads are, so the page is given
+    The body is a bare array, as the carrier's reads are. So the page comes
     in headers: `X-Total-Count`, `X-Page` and `X-Per-Page`.
 
     Args:
@@ -269,11 +269,11 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The service's health requests, newest first — a Check Networks
-    extension (upstream has no read; reports arrive only by callback).
+    Lists the service's health requests, newest first. This is an extension
+    we add. The carrier has no read, and sends reports only by callback.
     Each entry wraps the carrier's own report from the latest callback.
 
-    The body is a bare array, as upstream's reads are, so the page is given
+    The body is a bare array, as the carrier's reads are. So the page comes
     in headers: `X-Total-Count`, `X-Page` and `X-Per-Page`.
 
     Args:

@@ -21,13 +21,13 @@ T = TypeVar("T", bound="TrunkSourceRestrictions")
 
 @_attrs_define
 class TrunkSourceRestrictions:
-    """ Where a trunk's SIP credentials may be used from. A call that authenticates with the credentials from anywhere else
-    is refused, so a stolen password is no use elsewhere. Both lists empty means no restriction. The trunk's IP list
-    (`/trunks/{username}/ips`) is separate: it lets calls in without registering.
+    """ Where a trunk's SIP credentials may be used from. We refuse a call that authenticates with the credentials from
+    anywhere else. A stolen password is no use elsewhere. Both lists empty means no restriction. The trunk's IP list
+    (`/trunks/{username}/ips`) is separate. It lets calls in without registering.
 
         Attributes:
-            cidrs (list[str]): Public source addresses or CIDR ranges, IPv4 no wider than `/24` and IPv6 single hosts
-                (`/128`). A bare address is stored as `/32` or `/128`. Example: ['203.0.113.10/32'].
+            cidrs (list[str]): Public source addresses or CIDR ranges. IPv4 ranges are no wider than `/24`. IPv6 entries are
+                single hosts (`/128`). We store a bare address as `/32` or `/128`. Example: ['203.0.113.10/32'].
             countries (list[str]): ISO 3166-1 alpha-2 country codes, upper case. The United Kingdom is `GB`, not `UK`.
                 Example: ['AU', 'NZ'].
      """

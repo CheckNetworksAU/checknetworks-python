@@ -101,7 +101,7 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every dispute you have raised on our invoices, newest first. While
+    Returns every dispute you have raised on our invoices, newest first. While
     invoice disputes are switched off, this answers `404`.
 
     Args:
@@ -140,7 +140,7 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Every dispute you have raised on our invoices, newest first. While
+    Returns every dispute you have raised on our invoices, newest first. While
     invoice disputes are switched off, this answers `404`.
 
     Args:
@@ -174,7 +174,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every dispute you have raised on our invoices, newest first. While
+    Returns every dispute you have raised on our invoices, newest first. While
     invoice disputes are switched off, this answers `404`.
 
     Args:
@@ -213,7 +213,7 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Every dispute you have raised on our invoices, newest first. While
+    Returns every dispute you have raised on our invoices, newest first. While
     invoice disputes are switched off, this answers `404`.
 
     Args:

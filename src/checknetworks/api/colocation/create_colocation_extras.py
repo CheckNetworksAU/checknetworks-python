@@ -132,13 +132,16 @@ def sync_detailed(
 
      >**Required Scope(s):** colocation:create
 
-    Ask for another power outlet, cross-connect or network port, or a
+    Asks for another power outlet, cross-connect or network port, or a
     bandwidth uplift, as the portal's Extras request does. We quote and
-    bill it. The request is a support ticket with the service linked: it is
-    answered with the new ticket, which you follow on `/tickets`, and it
+    bill it.
+
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow on `/tickets`. It also
     shows on the portal's Support page.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -179,13 +182,16 @@ def sync(
 
      >**Required Scope(s):** colocation:create
 
-    Ask for another power outlet, cross-connect or network port, or a
+    Asks for another power outlet, cross-connect or network port, or a
     bandwidth uplift, as the portal's Extras request does. We quote and
-    bill it. The request is a support ticket with the service linked: it is
-    answered with the new ticket, which you follow on `/tickets`, and it
+    bill it.
+
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow on `/tickets`. It also
     shows on the portal's Support page.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -221,13 +227,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** colocation:create
 
-    Ask for another power outlet, cross-connect or network port, or a
+    Asks for another power outlet, cross-connect or network port, or a
     bandwidth uplift, as the portal's Extras request does. We quote and
-    bill it. The request is a support ticket with the service linked: it is
-    answered with the new ticket, which you follow on `/tickets`, and it
+    bill it.
+
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow on `/tickets`. It also
     shows on the portal's Support page.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -268,13 +277,16 @@ async def asyncio(
 
      >**Required Scope(s):** colocation:create
 
-    Ask for another power outlet, cross-connect or network port, or a
+    Asks for another power outlet, cross-connect or network port, or a
     bandwidth uplift, as the portal's Extras request does. We quote and
-    bill it. The request is a support ticket with the service linked: it is
-    answered with the new ticket, which you follow on `/tickets`, and it
+    bill it.
+
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow on `/tickets`. It also
     shows on the portal's Support page.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):

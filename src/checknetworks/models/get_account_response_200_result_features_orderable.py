@@ -21,7 +21,7 @@ T = TypeVar("T", bound="GetAccountResponse200ResultFeaturesOrderable")
 
 @_attrs_define
 class GetAccountResponse200ResultFeaturesOrderable:
-    """ Each product and whether your account may order it. A product that is `false` answers 403 on its order routes; your
+    """ Each product and whether your account may order it. A product that is `false` answers 403 on its order routes. Your
     account manager can enable it. A voice product that needs numbers is `false` while numbers are.
 
         Attributes:

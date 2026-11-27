@@ -114,8 +114,8 @@ def sync_detailed(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    One record, with the time and the person of each step. A step taken by
-    API names no person here; the audit log names the key.
+    Returns one record, with the time and the person of each step. A step
+    taken by API names no person here. The audit log names the key.
 
     Args:
         end_user (str):
@@ -156,8 +156,8 @@ def sync(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    One record, with the time and the person of each step. A step taken by
-    API names no person here; the audit log names the key.
+    Returns one record, with the time and the person of each step. A step
+    taken by API names no person here. The audit log names the key.
 
     Args:
         end_user (str):
@@ -193,8 +193,8 @@ async def asyncio_detailed(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    One record, with the time and the person of each step. A step taken by
-    API names no person here; the audit log names the key.
+    Returns one record, with the time and the person of each step. A step
+    taken by API names no person here. The audit log names the key.
 
     Args:
         end_user (str):
@@ -235,8 +235,8 @@ async def asyncio(
     **Legal obligations attach to this endpoint.** Read the End users safety
     help page before you use it.
 
-    One record, with the time and the person of each step. A step taken by
-    API names no person here; the audit log names the key.
+    Returns one record, with the time and the person of each step. A step
+    taken by API names no person here. The audit log names the key.
 
     Args:
         end_user (str):

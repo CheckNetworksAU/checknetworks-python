@@ -161,8 +161,9 @@ def sync_detailed(
     `stateTerritoryCode` and `postcode` must match exactly. You need `q` or
     at least one of the unit, level or road parameters.
 
-    Each match carries its G-NAF id. Use it for the carrier step: for NBN,
-    `GET /nbn/address/search?gnaf=`; for Opticomm, the match's `opticommOpcId`.
+    Each match carries its G-NAF id. Use it for the carrier step. For NBN,
+    call `GET /nbn/address/search?gnaf=`. For Opticomm, use the match's
+    `opticommOpcId`.
 
     Args:
         q (str | Unset):
@@ -232,8 +233,9 @@ def sync(
     `stateTerritoryCode` and `postcode` must match exactly. You need `q` or
     at least one of the unit, level or road parameters.
 
-    Each match carries its G-NAF id. Use it for the carrier step: for NBN,
-    `GET /nbn/address/search?gnaf=`; for Opticomm, the match's `opticommOpcId`.
+    Each match carries its G-NAF id. Use it for the carrier step. For NBN,
+    call `GET /nbn/address/search?gnaf=`. For Opticomm, use the match's
+    `opticommOpcId`.
 
     Args:
         q (str | Unset):
@@ -298,8 +300,9 @@ async def asyncio_detailed(
     `stateTerritoryCode` and `postcode` must match exactly. You need `q` or
     at least one of the unit, level or road parameters.
 
-    Each match carries its G-NAF id. Use it for the carrier step: for NBN,
-    `GET /nbn/address/search?gnaf=`; for Opticomm, the match's `opticommOpcId`.
+    Each match carries its G-NAF id. Use it for the carrier step. For NBN,
+    call `GET /nbn/address/search?gnaf=`. For Opticomm, use the match's
+    `opticommOpcId`.
 
     Args:
         q (str | Unset):
@@ -369,8 +372,9 @@ async def asyncio(
     `stateTerritoryCode` and `postcode` must match exactly. You need `q` or
     at least one of the unit, level or road parameters.
 
-    Each match carries its G-NAF id. Use it for the carrier step: for NBN,
-    `GET /nbn/address/search?gnaf=`; for Opticomm, the match's `opticommOpcId`.
+    Each match carries its G-NAF id. Use it for the carrier step. For NBN,
+    call `GET /nbn/address/search?gnaf=`. For Opticomm, use the match's
+    `opticommOpcId`.
 
     Args:
         q (str | Unset):

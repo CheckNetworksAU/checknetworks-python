@@ -35,15 +35,15 @@ class WebhookTrunkEventData:
             trunk_id (UUID): The trunk's `id`, which every trunk has.
             last_seen_at (datetime.datetime): When the trunk was last registered or sending OPTIONS. On `trunk.down` that is
                 when it went quiet.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
      """
 
     service_type: WebhookTrunkEventDataServiceType

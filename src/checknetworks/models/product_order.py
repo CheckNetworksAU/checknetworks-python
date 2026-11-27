@@ -39,18 +39,17 @@ T = TypeVar("T", bound="ProductOrder")
 class ProductOrder:
     """ 
         Attributes:
-            id (str | Unset): Unique NBN Order ID, or a Check Networks PND while nbn does not hold the order (Acknowledged
-                before it reaches nbn, or PendingReview).
-            href (str | Unset): Link to this Order on the Check Networks API.
-            order_type (ProductOrderOrderType | Unset): The type of order: Connect a new service, Modify an existing
-                service, or Disconnect an existing service Example: Connect.
-            state (ProductOrderState | Unset): The current state of the order as per the nbn Product Order state model, plus
-                one Check Networks state. PendingReview: the order passed Check Networks' checks but nbn could not accept it as
-                Check Networks sent it. The fault is ours and nothing is needed from you: Check Networks will correct and
-                resubmit it. Until nbn gives it an Order ID its id is a Check Networks PND, which GET
-                /nbn/orders/product/{orderId} accepts and keeps accepting afterwards. It ends Cancelled if it cannot be placed.
-                A genuine refusal (for example informed consent not evidenced, or no NTD capacity) is never PendingReview: the
-                order is refused with a 422. Example: Acknowledged.
+            id (str | Unset): The unique NBN Order ID. While nbn does not hold the order, it is one of our PNDs. That is the
+                case when the order is Acknowledged before it reaches nbn, or is PendingReview.
+            href (str | Unset): Link to this order on this API.
+            order_type (ProductOrderOrderType | Unset): The type of order. It is Connect a new service, Modify an existing
+                service, or Disconnect an existing service. Example: Connect.
+            state (ProductOrderState | Unset): The current state of the order, from the nbn Product Order state model, plus
+                one state of ours. `PendingReview` means the order passed our checks but nbn could not accept it as we sent it.
+                The fault is ours and we need nothing from you. We correct and resubmit it. Until nbn gives it an Order ID, its
+                id is one of our PNDs. `GET /nbn/orders/product/{orderId}` accepts the PND, and keeps accepting it afterwards.
+                The order ends `Cancelled` if it cannot be placed. A genuine refusal is never `PendingReview`. Examples are
+                informed consent not evidenced, or no NTD capacity. The order is refused with a 422. Example: Acknowledged.
             sub_state (ProductOrderSubState | Unset): The current substate of the order as per the nbn Product Order state
                 model. Example: Held.
             order_date (datetime.datetime | Unset): Date when the order was created

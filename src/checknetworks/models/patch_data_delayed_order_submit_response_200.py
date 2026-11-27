@@ -26,7 +26,7 @@ class PatchDataDelayedOrderSubmitResponse200:
     """ 
         Attributes:
             result (PatchDataDelayedOrderSubmitResponse200Result): The submission outcome. The order now has its carrier
-                order id and appears on its carrier group (for Opticomm, /opticomm/productOrders).
+                order id. It also appears with that carrier's orders, for Opticomm at /opticomm/productOrders.
      """
 
     result: PatchDataDelayedOrderSubmitResponse200Result

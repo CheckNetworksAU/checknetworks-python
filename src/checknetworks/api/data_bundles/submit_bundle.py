@@ -21,11 +21,12 @@ def _get_kwargs(
     id: UUID,
     *,
     body: SubmitBundleBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -140,7 +141,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SubmitBundleBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SubmitBundleResponse202]:
     """ Submit a bundle
@@ -149,65 +150,74 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit the bundle, as the portal's Submit All: every item that is ready
-    is sent now, each on its own, and the items that wait are sent as the
-    items above them complete. Read the bundle to follow each item. Sent
-    again, it sends anything added or made ready since.
+    Submits the bundle, as the portal's Submit All does. Every item that is
+    ready is sent now, each on its own. The items that wait are sent as the
+    items above them complete. Read the bundle to follow each item. Submit
+    again to send anything added or made ready since.
 
     To check out only some of the draft data orders, list their ids in
-    `orders`, as the portal's ticked rows. Only those are checked out; every
+    `orders`, as the portal's ticked rows. Only those are checked out. Every
     other draft stays in the bundle as a draft, to check out later, change or
     remove. Without `orders`, every draft that is ready is checked out.
 
-    Each draft the submit was for is answered in `orders`: `submitted`
-    (`scheduled` with `sendAt`), or `refused` with the
-    `checkoutBlockedReason` its item shows on the bundle read and the words
+    Each draft the submit was for is answered in `orders`. It is `submitted`
+    (`scheduled` with `sendAt`), or `refused`. A refusal carries the
+    `checkoutBlockedReason` its item shows on the bundle read, and the words
     for it. One refusal does not stop the rest, and a refused draft stays a
-    draft in the bundle. A draft whose price has gone up since it was added
-    is refused with `price_changed` and its `price` today: accept it with
-    `acceptNewPrice` on `PATCH /bundles/{id}/items/{itemId}`, and submit
-    again. An id in `orders` that is not a data order in this bundle is a
-    `422` on that place in the list, and nothing is sent.
+    draft in the bundle.
 
-    A bundle with nothing ready to send, or one that has finished, is a
-    `409`. Its data orders go to the carrier, so the `Idempotency-Key` is
-    required and the call counts against the write limit.
+    A draft whose price has gone up since it was added is refused with
+    `price_changed` and its `price` today. Accept it with `acceptNewPrice` on
+    `PATCH /bundles/{id}/items/{itemId}`, and submit again.
 
-    On a prepaid account, the chosen ready data orders' up-front cost together
-    (each one's setup and first charge, ex GST) must fit your balance less
-    what orders already sent hold. If it does not, the call is a `422` and
-    nothing is sent: the `reason` names the total, the shortfall and what is
-    held.
+    An id in `orders` that is not a data order in this bundle answers `422`
+    on that place in the list, and nothing is sent.
 
-    To send the bundle later instead, give `sendAt`: at least 15 minutes
-    and at most 30 days away. The whole bundle waits for that time: each
-    draft is held for it, and its number orders and trunk wait with them,
-    so nothing goes to a carrier and nothing is provisioned until then.
-    `released` is empty (but for the drafts placed now, below), the waiting items are in `waiting`, and
-    the
-    bundle's `sendAt` is the time. The prepay check is made once, now, for
-    the whole checkout. At the time the drafts go, each checked again as a
-    delayed order is, then the numbers and trunk as an immediate submit
-    would have released them; one that fails is held for a person with the
-    reason, and the rest still go. Change the time for all of them with
-    `PATCH /bundles/{id}/send-time`, or cancel it with
-    `DELETE /bundles/{id}/send-time`, which returns the bundle to how it was
-    before the submit. A time outside the window is a `422` on `sendAt`.
+    A bundle with nothing ready to send, or one that has finished, answers
+    `409`. Its data orders go to the carrier. The `Idempotency-Key` is
+    required, and the call counts against the write limit.
 
-    An nbn draft a technician attends (a new NTD, a Fibre Uplift, or no NTD
-    chosen) is not held for `sendAt`: its day is its install appointment, so
-    it is placed with nbn now with the appointment booked on it, which locks
-    the slot in, as `POST /nbn/orders/delayed` places one. It is answered
-    `placed` in `orders` and listed in `released`; the rest are held. If such
-    a draft has no appointment booked, the call is a `422` naming the drafts
-    that need one, and nothing is held or placed: book the appointments and
-    submit again. The bundle's send time changes and cancels only the drafts
-    it holds. A placed order is with nbn: move its appointment to change its
-    day, and cancelling it asks our team, who withdraw it with nbn by hand.
+    On a prepaid account, the chosen ready data orders' up-front cost
+    together must fit your balance less what orders already sent hold. That
+    cost is each one's setup and first charge, ex GST. If it does not fit,
+    the call answers `422` and nothing is sent. The `reason` names the total,
+    the shortfall and what is held.
+
+    To send the bundle later instead, give `sendAt`. It must be at least 15
+    minutes and at most 30 days away. The whole bundle waits for that time.
+    Each draft is held for it, and its number orders and trunk wait with
+    them. Nothing goes to a carrier and nothing is provisioned until then.
+    `released` is empty, except for the drafts placed now (see below). The
+    waiting items are in `waiting`, and the bundle's `sendAt` is the time.
+
+    We make the prepay check once, now, for the whole checkout. At the time,
+    the drafts go. We check each again as a delayed order is checked, then
+    release the numbers and trunk as an immediate submit would have. One
+    that fails is held for a person with the reason, and the rest still go.
+
+    Change the time for all of them with `PATCH /bundles/{id}/send-time`.
+    Cancel it with `DELETE /bundles/{id}/send-time`, which returns the bundle
+    to how it was before the submit. A time outside the window answers `422`
+    on `sendAt`.
+
+    An nbn draft a technician attends is not held for `sendAt`. That is a new
+    NTD, a Fibre Uplift, or no NTD chosen. Its day is its install
+    appointment, so we place it with nbn now with the appointment booked on
+    it, which locks the slot in, as `POST /nbn/orders/delayed` places one.
+    It is answered `placed` in `orders` and listed in `released`. The rest
+    are held.
+
+    If such a draft has no appointment booked, the call answers `422` naming
+    the drafts that need one, and nothing is held or placed. Book the
+    appointments and submit again.
+
+    The bundle's send time changes and cancels only the drafts it holds. A
+    placed order is with nbn. Move its appointment to change its day.
+    Cancelling it asks our team, who withdraw it with nbn by hand.
 
     Args:
         id (UUID):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SubmitBundleBody | Unset):
 
     Raises:
@@ -237,7 +247,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SubmitBundleBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SubmitBundleResponse202 | None:
     """ Submit a bundle
@@ -246,65 +256,74 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit the bundle, as the portal's Submit All: every item that is ready
-    is sent now, each on its own, and the items that wait are sent as the
-    items above them complete. Read the bundle to follow each item. Sent
-    again, it sends anything added or made ready since.
+    Submits the bundle, as the portal's Submit All does. Every item that is
+    ready is sent now, each on its own. The items that wait are sent as the
+    items above them complete. Read the bundle to follow each item. Submit
+    again to send anything added or made ready since.
 
     To check out only some of the draft data orders, list their ids in
-    `orders`, as the portal's ticked rows. Only those are checked out; every
+    `orders`, as the portal's ticked rows. Only those are checked out. Every
     other draft stays in the bundle as a draft, to check out later, change or
     remove. Without `orders`, every draft that is ready is checked out.
 
-    Each draft the submit was for is answered in `orders`: `submitted`
-    (`scheduled` with `sendAt`), or `refused` with the
-    `checkoutBlockedReason` its item shows on the bundle read and the words
+    Each draft the submit was for is answered in `orders`. It is `submitted`
+    (`scheduled` with `sendAt`), or `refused`. A refusal carries the
+    `checkoutBlockedReason` its item shows on the bundle read, and the words
     for it. One refusal does not stop the rest, and a refused draft stays a
-    draft in the bundle. A draft whose price has gone up since it was added
-    is refused with `price_changed` and its `price` today: accept it with
-    `acceptNewPrice` on `PATCH /bundles/{id}/items/{itemId}`, and submit
-    again. An id in `orders` that is not a data order in this bundle is a
-    `422` on that place in the list, and nothing is sent.
+    draft in the bundle.
 
-    A bundle with nothing ready to send, or one that has finished, is a
-    `409`. Its data orders go to the carrier, so the `Idempotency-Key` is
-    required and the call counts against the write limit.
+    A draft whose price has gone up since it was added is refused with
+    `price_changed` and its `price` today. Accept it with `acceptNewPrice` on
+    `PATCH /bundles/{id}/items/{itemId}`, and submit again.
 
-    On a prepaid account, the chosen ready data orders' up-front cost together
-    (each one's setup and first charge, ex GST) must fit your balance less
-    what orders already sent hold. If it does not, the call is a `422` and
-    nothing is sent: the `reason` names the total, the shortfall and what is
-    held.
+    An id in `orders` that is not a data order in this bundle answers `422`
+    on that place in the list, and nothing is sent.
 
-    To send the bundle later instead, give `sendAt`: at least 15 minutes
-    and at most 30 days away. The whole bundle waits for that time: each
-    draft is held for it, and its number orders and trunk wait with them,
-    so nothing goes to a carrier and nothing is provisioned until then.
-    `released` is empty (but for the drafts placed now, below), the waiting items are in `waiting`, and
-    the
-    bundle's `sendAt` is the time. The prepay check is made once, now, for
-    the whole checkout. At the time the drafts go, each checked again as a
-    delayed order is, then the numbers and trunk as an immediate submit
-    would have released them; one that fails is held for a person with the
-    reason, and the rest still go. Change the time for all of them with
-    `PATCH /bundles/{id}/send-time`, or cancel it with
-    `DELETE /bundles/{id}/send-time`, which returns the bundle to how it was
-    before the submit. A time outside the window is a `422` on `sendAt`.
+    A bundle with nothing ready to send, or one that has finished, answers
+    `409`. Its data orders go to the carrier. The `Idempotency-Key` is
+    required, and the call counts against the write limit.
 
-    An nbn draft a technician attends (a new NTD, a Fibre Uplift, or no NTD
-    chosen) is not held for `sendAt`: its day is its install appointment, so
-    it is placed with nbn now with the appointment booked on it, which locks
-    the slot in, as `POST /nbn/orders/delayed` places one. It is answered
-    `placed` in `orders` and listed in `released`; the rest are held. If such
-    a draft has no appointment booked, the call is a `422` naming the drafts
-    that need one, and nothing is held or placed: book the appointments and
-    submit again. The bundle's send time changes and cancels only the drafts
-    it holds. A placed order is with nbn: move its appointment to change its
-    day, and cancelling it asks our team, who withdraw it with nbn by hand.
+    On a prepaid account, the chosen ready data orders' up-front cost
+    together must fit your balance less what orders already sent hold. That
+    cost is each one's setup and first charge, ex GST. If it does not fit,
+    the call answers `422` and nothing is sent. The `reason` names the total,
+    the shortfall and what is held.
+
+    To send the bundle later instead, give `sendAt`. It must be at least 15
+    minutes and at most 30 days away. The whole bundle waits for that time.
+    Each draft is held for it, and its number orders and trunk wait with
+    them. Nothing goes to a carrier and nothing is provisioned until then.
+    `released` is empty, except for the drafts placed now (see below). The
+    waiting items are in `waiting`, and the bundle's `sendAt` is the time.
+
+    We make the prepay check once, now, for the whole checkout. At the time,
+    the drafts go. We check each again as a delayed order is checked, then
+    release the numbers and trunk as an immediate submit would have. One
+    that fails is held for a person with the reason, and the rest still go.
+
+    Change the time for all of them with `PATCH /bundles/{id}/send-time`.
+    Cancel it with `DELETE /bundles/{id}/send-time`, which returns the bundle
+    to how it was before the submit. A time outside the window answers `422`
+    on `sendAt`.
+
+    An nbn draft a technician attends is not held for `sendAt`. That is a new
+    NTD, a Fibre Uplift, or no NTD chosen. Its day is its install
+    appointment, so we place it with nbn now with the appointment booked on
+    it, which locks the slot in, as `POST /nbn/orders/delayed` places one.
+    It is answered `placed` in `orders` and listed in `released`. The rest
+    are held.
+
+    If such a draft has no appointment booked, the call answers `422` naming
+    the drafts that need one, and nothing is held or placed. Book the
+    appointments and submit again.
+
+    The bundle's send time changes and cancels only the drafts it holds. A
+    placed order is with nbn. Move its appointment to change its day.
+    Cancelling it asks our team, who withdraw it with nbn by hand.
 
     Args:
         id (UUID):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SubmitBundleBody | Unset):
 
     Raises:
@@ -329,7 +348,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SubmitBundleBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SubmitBundleResponse202]:
     """ Submit a bundle
@@ -338,65 +357,74 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit the bundle, as the portal's Submit All: every item that is ready
-    is sent now, each on its own, and the items that wait are sent as the
-    items above them complete. Read the bundle to follow each item. Sent
-    again, it sends anything added or made ready since.
+    Submits the bundle, as the portal's Submit All does. Every item that is
+    ready is sent now, each on its own. The items that wait are sent as the
+    items above them complete. Read the bundle to follow each item. Submit
+    again to send anything added or made ready since.
 
     To check out only some of the draft data orders, list their ids in
-    `orders`, as the portal's ticked rows. Only those are checked out; every
+    `orders`, as the portal's ticked rows. Only those are checked out. Every
     other draft stays in the bundle as a draft, to check out later, change or
     remove. Without `orders`, every draft that is ready is checked out.
 
-    Each draft the submit was for is answered in `orders`: `submitted`
-    (`scheduled` with `sendAt`), or `refused` with the
-    `checkoutBlockedReason` its item shows on the bundle read and the words
+    Each draft the submit was for is answered in `orders`. It is `submitted`
+    (`scheduled` with `sendAt`), or `refused`. A refusal carries the
+    `checkoutBlockedReason` its item shows on the bundle read, and the words
     for it. One refusal does not stop the rest, and a refused draft stays a
-    draft in the bundle. A draft whose price has gone up since it was added
-    is refused with `price_changed` and its `price` today: accept it with
-    `acceptNewPrice` on `PATCH /bundles/{id}/items/{itemId}`, and submit
-    again. An id in `orders` that is not a data order in this bundle is a
-    `422` on that place in the list, and nothing is sent.
+    draft in the bundle.
 
-    A bundle with nothing ready to send, or one that has finished, is a
-    `409`. Its data orders go to the carrier, so the `Idempotency-Key` is
-    required and the call counts against the write limit.
+    A draft whose price has gone up since it was added is refused with
+    `price_changed` and its `price` today. Accept it with `acceptNewPrice` on
+    `PATCH /bundles/{id}/items/{itemId}`, and submit again.
 
-    On a prepaid account, the chosen ready data orders' up-front cost together
-    (each one's setup and first charge, ex GST) must fit your balance less
-    what orders already sent hold. If it does not, the call is a `422` and
-    nothing is sent: the `reason` names the total, the shortfall and what is
-    held.
+    An id in `orders` that is not a data order in this bundle answers `422`
+    on that place in the list, and nothing is sent.
 
-    To send the bundle later instead, give `sendAt`: at least 15 minutes
-    and at most 30 days away. The whole bundle waits for that time: each
-    draft is held for it, and its number orders and trunk wait with them,
-    so nothing goes to a carrier and nothing is provisioned until then.
-    `released` is empty (but for the drafts placed now, below), the waiting items are in `waiting`, and
-    the
-    bundle's `sendAt` is the time. The prepay check is made once, now, for
-    the whole checkout. At the time the drafts go, each checked again as a
-    delayed order is, then the numbers and trunk as an immediate submit
-    would have released them; one that fails is held for a person with the
-    reason, and the rest still go. Change the time for all of them with
-    `PATCH /bundles/{id}/send-time`, or cancel it with
-    `DELETE /bundles/{id}/send-time`, which returns the bundle to how it was
-    before the submit. A time outside the window is a `422` on `sendAt`.
+    A bundle with nothing ready to send, or one that has finished, answers
+    `409`. Its data orders go to the carrier. The `Idempotency-Key` is
+    required, and the call counts against the write limit.
 
-    An nbn draft a technician attends (a new NTD, a Fibre Uplift, or no NTD
-    chosen) is not held for `sendAt`: its day is its install appointment, so
-    it is placed with nbn now with the appointment booked on it, which locks
-    the slot in, as `POST /nbn/orders/delayed` places one. It is answered
-    `placed` in `orders` and listed in `released`; the rest are held. If such
-    a draft has no appointment booked, the call is a `422` naming the drafts
-    that need one, and nothing is held or placed: book the appointments and
-    submit again. The bundle's send time changes and cancels only the drafts
-    it holds. A placed order is with nbn: move its appointment to change its
-    day, and cancelling it asks our team, who withdraw it with nbn by hand.
+    On a prepaid account, the chosen ready data orders' up-front cost
+    together must fit your balance less what orders already sent hold. That
+    cost is each one's setup and first charge, ex GST. If it does not fit,
+    the call answers `422` and nothing is sent. The `reason` names the total,
+    the shortfall and what is held.
+
+    To send the bundle later instead, give `sendAt`. It must be at least 15
+    minutes and at most 30 days away. The whole bundle waits for that time.
+    Each draft is held for it, and its number orders and trunk wait with
+    them. Nothing goes to a carrier and nothing is provisioned until then.
+    `released` is empty, except for the drafts placed now (see below). The
+    waiting items are in `waiting`, and the bundle's `sendAt` is the time.
+
+    We make the prepay check once, now, for the whole checkout. At the time,
+    the drafts go. We check each again as a delayed order is checked, then
+    release the numbers and trunk as an immediate submit would have. One
+    that fails is held for a person with the reason, and the rest still go.
+
+    Change the time for all of them with `PATCH /bundles/{id}/send-time`.
+    Cancel it with `DELETE /bundles/{id}/send-time`, which returns the bundle
+    to how it was before the submit. A time outside the window answers `422`
+    on `sendAt`.
+
+    An nbn draft a technician attends is not held for `sendAt`. That is a new
+    NTD, a Fibre Uplift, or no NTD chosen. Its day is its install
+    appointment, so we place it with nbn now with the appointment booked on
+    it, which locks the slot in, as `POST /nbn/orders/delayed` places one.
+    It is answered `placed` in `orders` and listed in `released`. The rest
+    are held.
+
+    If such a draft has no appointment booked, the call answers `422` naming
+    the drafts that need one, and nothing is held or placed. Book the
+    appointments and submit again.
+
+    The bundle's send time changes and cancels only the drafts it holds. A
+    placed order is with nbn. Move its appointment to change its day.
+    Cancelling it asks our team, who withdraw it with nbn by hand.
 
     Args:
         id (UUID):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SubmitBundleBody | Unset):
 
     Raises:
@@ -426,7 +454,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SubmitBundleBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SubmitBundleResponse202 | None:
     """ Submit a bundle
@@ -435,65 +463,74 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit the bundle, as the portal's Submit All: every item that is ready
-    is sent now, each on its own, and the items that wait are sent as the
-    items above them complete. Read the bundle to follow each item. Sent
-    again, it sends anything added or made ready since.
+    Submits the bundle, as the portal's Submit All does. Every item that is
+    ready is sent now, each on its own. The items that wait are sent as the
+    items above them complete. Read the bundle to follow each item. Submit
+    again to send anything added or made ready since.
 
     To check out only some of the draft data orders, list their ids in
-    `orders`, as the portal's ticked rows. Only those are checked out; every
+    `orders`, as the portal's ticked rows. Only those are checked out. Every
     other draft stays in the bundle as a draft, to check out later, change or
     remove. Without `orders`, every draft that is ready is checked out.
 
-    Each draft the submit was for is answered in `orders`: `submitted`
-    (`scheduled` with `sendAt`), or `refused` with the
-    `checkoutBlockedReason` its item shows on the bundle read and the words
+    Each draft the submit was for is answered in `orders`. It is `submitted`
+    (`scheduled` with `sendAt`), or `refused`. A refusal carries the
+    `checkoutBlockedReason` its item shows on the bundle read, and the words
     for it. One refusal does not stop the rest, and a refused draft stays a
-    draft in the bundle. A draft whose price has gone up since it was added
-    is refused with `price_changed` and its `price` today: accept it with
-    `acceptNewPrice` on `PATCH /bundles/{id}/items/{itemId}`, and submit
-    again. An id in `orders` that is not a data order in this bundle is a
-    `422` on that place in the list, and nothing is sent.
+    draft in the bundle.
 
-    A bundle with nothing ready to send, or one that has finished, is a
-    `409`. Its data orders go to the carrier, so the `Idempotency-Key` is
-    required and the call counts against the write limit.
+    A draft whose price has gone up since it was added is refused with
+    `price_changed` and its `price` today. Accept it with `acceptNewPrice` on
+    `PATCH /bundles/{id}/items/{itemId}`, and submit again.
 
-    On a prepaid account, the chosen ready data orders' up-front cost together
-    (each one's setup and first charge, ex GST) must fit your balance less
-    what orders already sent hold. If it does not, the call is a `422` and
-    nothing is sent: the `reason` names the total, the shortfall and what is
-    held.
+    An id in `orders` that is not a data order in this bundle answers `422`
+    on that place in the list, and nothing is sent.
 
-    To send the bundle later instead, give `sendAt`: at least 15 minutes
-    and at most 30 days away. The whole bundle waits for that time: each
-    draft is held for it, and its number orders and trunk wait with them,
-    so nothing goes to a carrier and nothing is provisioned until then.
-    `released` is empty (but for the drafts placed now, below), the waiting items are in `waiting`, and
-    the
-    bundle's `sendAt` is the time. The prepay check is made once, now, for
-    the whole checkout. At the time the drafts go, each checked again as a
-    delayed order is, then the numbers and trunk as an immediate submit
-    would have released them; one that fails is held for a person with the
-    reason, and the rest still go. Change the time for all of them with
-    `PATCH /bundles/{id}/send-time`, or cancel it with
-    `DELETE /bundles/{id}/send-time`, which returns the bundle to how it was
-    before the submit. A time outside the window is a `422` on `sendAt`.
+    A bundle with nothing ready to send, or one that has finished, answers
+    `409`. Its data orders go to the carrier. The `Idempotency-Key` is
+    required, and the call counts against the write limit.
 
-    An nbn draft a technician attends (a new NTD, a Fibre Uplift, or no NTD
-    chosen) is not held for `sendAt`: its day is its install appointment, so
-    it is placed with nbn now with the appointment booked on it, which locks
-    the slot in, as `POST /nbn/orders/delayed` places one. It is answered
-    `placed` in `orders` and listed in `released`; the rest are held. If such
-    a draft has no appointment booked, the call is a `422` naming the drafts
-    that need one, and nothing is held or placed: book the appointments and
-    submit again. The bundle's send time changes and cancels only the drafts
-    it holds. A placed order is with nbn: move its appointment to change its
-    day, and cancelling it asks our team, who withdraw it with nbn by hand.
+    On a prepaid account, the chosen ready data orders' up-front cost
+    together must fit your balance less what orders already sent hold. That
+    cost is each one's setup and first charge, ex GST. If it does not fit,
+    the call answers `422` and nothing is sent. The `reason` names the total,
+    the shortfall and what is held.
+
+    To send the bundle later instead, give `sendAt`. It must be at least 15
+    minutes and at most 30 days away. The whole bundle waits for that time.
+    Each draft is held for it, and its number orders and trunk wait with
+    them. Nothing goes to a carrier and nothing is provisioned until then.
+    `released` is empty, except for the drafts placed now (see below). The
+    waiting items are in `waiting`, and the bundle's `sendAt` is the time.
+
+    We make the prepay check once, now, for the whole checkout. At the time,
+    the drafts go. We check each again as a delayed order is checked, then
+    release the numbers and trunk as an immediate submit would have. One
+    that fails is held for a person with the reason, and the rest still go.
+
+    Change the time for all of them with `PATCH /bundles/{id}/send-time`.
+    Cancel it with `DELETE /bundles/{id}/send-time`, which returns the bundle
+    to how it was before the submit. A time outside the window answers `422`
+    on `sendAt`.
+
+    An nbn draft a technician attends is not held for `sendAt`. That is a new
+    NTD, a Fibre Uplift, or no NTD chosen. Its day is its install
+    appointment, so we place it with nbn now with the appointment booked on
+    it, which locks the slot in, as `POST /nbn/orders/delayed` places one.
+    It is answered `placed` in `orders` and listed in `released`. The rest
+    are held.
+
+    If such a draft has no appointment booked, the call answers `422` naming
+    the drafts that need one, and nothing is held or placed. Book the
+    appointments and submit again.
+
+    The bundle's send time changes and cancels only the drafts it holds. A
+    placed order is with nbn. Move its appointment to change its day.
+    Cancelling it asks our team, who withdraw it with nbn by hand.
 
     Args:
         id (UUID):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SubmitBundleBody | Unset):
 
     Raises:

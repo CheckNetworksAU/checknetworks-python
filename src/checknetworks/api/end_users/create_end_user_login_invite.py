@@ -139,10 +139,11 @@ def sync_detailed(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so it needs `end-users:sign-in`
-    as well as `end-users:update`, as a portal session does. Refused (422) when a login or an open
-    invite already has that
-    email. 409 when your end-user portal is off or has no domain yet.
+    portal. A login is a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. A portal session
+    needs both too. The call answers 422 when a login or an open invite
+    already has that email. It answers 409 when your end-user portal is off
+    or has no domain yet.
 
     Args:
         end_user (str):
@@ -184,10 +185,11 @@ def sync(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so it needs `end-users:sign-in`
-    as well as `end-users:update`, as a portal session does. Refused (422) when a login or an open
-    invite already has that
-    email. 409 when your end-user portal is off or has no domain yet.
+    portal. A login is a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. A portal session
+    needs both too. The call answers 422 when a login or an open invite
+    already has that email. It answers 409 when your end-user portal is off
+    or has no domain yet.
 
     Args:
         end_user (str):
@@ -224,10 +226,11 @@ async def asyncio_detailed(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so it needs `end-users:sign-in`
-    as well as `end-users:update`, as a portal session does. Refused (422) when a login or an open
-    invite already has that
-    email. 409 when your end-user portal is off or has no domain yet.
+    portal. A login is a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. A portal session
+    needs both too. The call answers 422 when a login or an open invite
+    already has that email. It answers 409 when your end-user portal is off
+    or has no domain yet.
 
     Args:
         end_user (str):
@@ -269,10 +272,11 @@ async def asyncio(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so it needs `end-users:sign-in`
-    as well as `end-users:update`, as a portal session does. Refused (422) when a login or an open
-    invite already has that
-    email. 409 when your end-user portal is off or has no domain yet.
+    portal. A login is a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. A portal session
+    needs both too. The call answers 422 when a login or an open invite
+    already has that email. It answers 409 when your end-user portal is off
+    or has no domain yet.
 
     Args:
         end_user (str):

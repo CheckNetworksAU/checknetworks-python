@@ -29,25 +29,26 @@ T = TypeVar("T", bound="StepDelegation")
 
 @_attrs_define
 class StepDelegation:
-    """ One step of a port or a data order handed to a named person by a one-use emailed link. The link and the email code
-    are never returned: only the person they were sent to can use them.
+    """ One step of a port or a data order handed to a named person by a one-use emailed link. We never return the link or
+    the email code. Only the person they were sent to can use them.
 
         Attributes:
             delegation_id (UUID):  Example: 9a7b6c5d-4e3f-4a2b-9c1d-0e8f7a6b5c4d.
-            action (StepDelegationAction): The one step the link allows. `confirmPort`: the mobile number's holder enters
-                the verification code texted to it, on a mobile port-in waiting for it (`ppv_sent`). `pickAppointment`: someone
-                at the site picks the install time, on a data order with no appointment yet. `confirmAuthority`: the fixed-line
-                number's holder confirms the Porting Authority with their name and position, on a port waiting for it
-                (`awaiting_authority`).
-            port_reference (None | str): The port, for `confirmPort` and `confirmAuthority`; null otherwise. Example:
+            action (StepDelegationAction): The one step the link allows. With `confirmPort`, the mobile number's holder
+                enters the verification code texted to it, on a mobile port-in waiting for it (`ppv_sent`). With
+                `pickAppointment`, someone at the site picks the install time, on a data order with no appointment yet. With
+                `confirmAuthority`, the fixed-line number's holder confirms the Porting Authority with their name and position,
+                on a port waiting for it (`awaiting_authority`).
+            port_reference (None | str): The port, for `confirmPort` and `confirmAuthority`. Null otherwise. Example:
                 LNP-7K2M9Q.
-            order_id (None | str): The data order, for `pickAppointment`; null otherwise.
+            order_id (None | str): The data order, for `pickAppointment`. Null otherwise.
             name (str): The person's name, as you gave it. Example: Sam Taylor.
             email (str): Where the link and the code went. Example: sam@example.com.
-            status (StepDelegationStatus): `sent`: the link works. `used`: the person did the step; the link works no more.
-                `cancelled`: you cancelled it. `expired`: 7 days passed unused; resend it for a new link.
+            status (StepDelegationStatus): `sent` means the link works. `used` means the person did the step, and the link
+                no longer works. `cancelled` means you cancelled it. `expired` means 7 days passed unused. Resend it for a new
+                link.
             created_by (StepDelegationCreatedBy):
-            sent_at (datetime.datetime): When the current link was sent (the last resend).
+            sent_at (datetime.datetime): When the current link was sent, which is the last resend.
             expires_at (datetime.datetime): When the current link stops working, 7 days after it was sent.
             resend_count (int): How many times the link was sent again.
             code_passed_at (datetime.datetime | None): When the person last passed the email code on the current link.

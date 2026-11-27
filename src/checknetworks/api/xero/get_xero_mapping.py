@@ -130,8 +130,10 @@ def sync_detailed(
 
     The accounts and tax rates your end-user documents go to in Xero, the
     choices your chart of accounts offers for each, and what still stops a
-    push. Answers `409` while the account has no working Xero connection, and
-    `502` when Xero cannot be read just now.
+    push.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,8 +165,10 @@ def sync(
 
     The accounts and tax rates your end-user documents go to in Xero, the
     choices your chart of accounts offers for each, and what still stops a
-    push. Answers `409` while the account has no working Xero connection, and
-    `502` when Xero cannot be read just now.
+    push.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,8 +195,10 @@ async def asyncio_detailed(
 
     The accounts and tax rates your end-user documents go to in Xero, the
     choices your chart of accounts offers for each, and what still stops a
-    push. Answers `409` while the account has no working Xero connection, and
-    `502` when Xero cannot be read just now.
+    push.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,8 +230,10 @@ async def asyncio(
 
     The accounts and tax rates your end-user documents go to in Xero, the
     choices your chart of accounts offers for each, and what still stops a
-    push. Answers `409` while the account has no working Xero connection, and
-    `502` when Xero cannot be read just now.
+    push.
+
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

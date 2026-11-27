@@ -159,8 +159,9 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceDiagnosticsResponse200]:
     """ List a Service's Line Tests
 
-     The service's line tests, newest first, paged, on either network.
-    Session History is not listed: it is `GET /data/services/{ref}/sessions`.
+     Lists the service's line tests on either network, newest first and
+    paged. Session History is not listed here. Use
+    `GET /data/services/{ref}/sessions` for it.
 
     Args:
         ref (str):
@@ -208,8 +209,9 @@ def sync(
 ) -> Error | GetDataServiceDiagnosticsResponse200 | None:
     """ List a Service's Line Tests
 
-     The service's line tests, newest first, paged, on either network.
-    Session History is not listed: it is `GET /data/services/{ref}/sessions`.
+     Lists the service's line tests on either network, newest first and
+    paged. Session History is not listed here. Use
+    `GET /data/services/{ref}/sessions` for it.
 
     Args:
         ref (str):
@@ -252,8 +254,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceDiagnosticsResponse200]:
     """ List a Service's Line Tests
 
-     The service's line tests, newest first, paged, on either network.
-    Session History is not listed: it is `GET /data/services/{ref}/sessions`.
+     Lists the service's line tests on either network, newest first and
+    paged. Session History is not listed here. Use
+    `GET /data/services/{ref}/sessions` for it.
 
     Args:
         ref (str):
@@ -301,8 +304,9 @@ async def asyncio(
 ) -> Error | GetDataServiceDiagnosticsResponse200 | None:
     """ List a Service's Line Tests
 
-     The service's line tests, newest first, paged, on either network.
-    Session History is not listed: it is `GET /data/services/{ref}/sessions`.
+     Lists the service's line tests on either network, newest first and
+    paged. Session History is not listed here. Use
+    `GET /data/services/{ref}/sessions` for it.
 
     Args:
         ref (str):

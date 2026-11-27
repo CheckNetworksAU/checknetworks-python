@@ -129,21 +129,21 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Creates a call plan as a draft, one of three ways, as the portal's New
-    Plan page does:
+    Creates a call plan as a draft, as the portal's New Plan page does. Pick
+    one of three modes:
 
-      - **`blank`**: an empty plan. Add destinations, or import a CSV.
-      - **`clone`**: a copy of a base card's version in effect (else its
-        latest).
-      - **`margin`**: your sell rates worked out from a base card you are
-        billed on (your buy rates), with the `margin` you give. The connection
-        fee is marked up too with a `percent` margin; a `fixed` margin adds to
-        the per-minute rate only.
+    - **`blank`** is an empty plan. Add destinations, or import a CSV.
+    - **`clone`** is a copy of a base card's version in effect, or its
+      latest if none is in effect.
+    - **`margin`** works out your sell rates from a base card you are billed
+      on, which gives your buy rates, with the `margin` you send. A `percent`
+      margin marks up the connection fee too. A `fixed` margin adds to the
+      per-minute rate only.
 
     The base card is one from
-    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards):
-    one of your own plans, or a card you are billed on. Any other is refused
-    with `422`.
+    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards).
+    It is one of your own plans, or a card you are billed on. Any other is
+    refused with `422`.
 
     Nothing prices calls until you publish the draft with
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
@@ -184,21 +184,21 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Creates a call plan as a draft, one of three ways, as the portal's New
-    Plan page does:
+    Creates a call plan as a draft, as the portal's New Plan page does. Pick
+    one of three modes:
 
-      - **`blank`**: an empty plan. Add destinations, or import a CSV.
-      - **`clone`**: a copy of a base card's version in effect (else its
-        latest).
-      - **`margin`**: your sell rates worked out from a base card you are
-        billed on (your buy rates), with the `margin` you give. The connection
-        fee is marked up too with a `percent` margin; a `fixed` margin adds to
-        the per-minute rate only.
+    - **`blank`** is an empty plan. Add destinations, or import a CSV.
+    - **`clone`** is a copy of a base card's version in effect, or its
+      latest if none is in effect.
+    - **`margin`** works out your sell rates from a base card you are billed
+      on, which gives your buy rates, with the `margin` you send. A `percent`
+      margin marks up the connection fee too. A `fixed` margin adds to the
+      per-minute rate only.
 
     The base card is one from
-    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards):
-    one of your own plans, or a card you are billed on. Any other is refused
-    with `422`.
+    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards).
+    It is one of your own plans, or a card you are billed on. Any other is
+    refused with `422`.
 
     Nothing prices calls until you publish the draft with
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
@@ -234,21 +234,21 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Creates a call plan as a draft, one of three ways, as the portal's New
-    Plan page does:
+    Creates a call plan as a draft, as the portal's New Plan page does. Pick
+    one of three modes:
 
-      - **`blank`**: an empty plan. Add destinations, or import a CSV.
-      - **`clone`**: a copy of a base card's version in effect (else its
-        latest).
-      - **`margin`**: your sell rates worked out from a base card you are
-        billed on (your buy rates), with the `margin` you give. The connection
-        fee is marked up too with a `percent` margin; a `fixed` margin adds to
-        the per-minute rate only.
+    - **`blank`** is an empty plan. Add destinations, or import a CSV.
+    - **`clone`** is a copy of a base card's version in effect, or its
+      latest if none is in effect.
+    - **`margin`** works out your sell rates from a base card you are billed
+      on, which gives your buy rates, with the `margin` you send. A `percent`
+      margin marks up the connection fee too. A `fixed` margin adds to the
+      per-minute rate only.
 
     The base card is one from
-    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards):
-    one of your own plans, or a card you are billed on. Any other is refused
-    with `422`.
+    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards).
+    It is one of your own plans, or a card you are billed on. Any other is
+    refused with `422`.
 
     Nothing prices calls until you publish the draft with
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
@@ -289,21 +289,21 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Creates a call plan as a draft, one of three ways, as the portal's New
-    Plan page does:
+    Creates a call plan as a draft, as the portal's New Plan page does. Pick
+    one of three modes:
 
-      - **`blank`**: an empty plan. Add destinations, or import a CSV.
-      - **`clone`**: a copy of a base card's version in effect (else its
-        latest).
-      - **`margin`**: your sell rates worked out from a base card you are
-        billed on (your buy rates), with the `margin` you give. The connection
-        fee is marked up too with a `percent` margin; a `fixed` margin adds to
-        the per-minute rate only.
+    - **`blank`** is an empty plan. Add destinations, or import a CSV.
+    - **`clone`** is a copy of a base card's version in effect, or its
+      latest if none is in effect.
+    - **`margin`** works out your sell rates from a base card you are billed
+      on, which gives your buy rates, with the `margin` you send. A `percent`
+      margin marks up the connection fee too. A `fixed` margin adds to the
+      per-minute rate only.
 
     The base card is one from
-    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards):
-    one of your own plans, or a card you are billed on. Any other is refused
-    with `422`.
+    [List Base Cards](#tag/End-User-Call-Plans/operation/list_retail_plan_base_cards).
+    It is one of your own plans, or a card you are billed on. Any other is
+    refused with `422`.
 
     Nothing prices calls until you publish the draft with
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).

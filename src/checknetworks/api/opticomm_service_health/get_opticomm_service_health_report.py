@@ -109,9 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One health request/report — a Check Networks extension wrapping the
-    carrier's own report from the latest callback. Unknown and other
-    accounts' references both answer 404.
+    Returns one health request and report. This is an extension we add,
+    wrapping the carrier's own report from the latest callback. An unknown
+    reference and another account's reference both answer 404.
 
     Args:
         hr_id (str):
@@ -146,9 +146,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One health request/report — a Check Networks extension wrapping the
-    carrier's own report from the latest callback. Unknown and other
-    accounts' references both answer 404.
+    Returns one health request and report. This is an extension we add,
+    wrapping the carrier's own report from the latest callback. An unknown
+    reference and another account's reference both answer 404.
 
     Args:
         hr_id (str):
@@ -178,9 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One health request/report — a Check Networks extension wrapping the
-    carrier's own report from the latest callback. Unknown and other
-    accounts' references both answer 404.
+    Returns one health request and report. This is an extension we add,
+    wrapping the carrier's own report from the latest callback. An unknown
+    reference and another account's reference both answer 404.
 
     Args:
         hr_id (str):
@@ -215,9 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One health request/report — a Check Networks extension wrapping the
-    carrier's own report from the latest callback. Unknown and other
-    accounts' references both answer 404.
+    Returns one health request and report. This is an extension we add,
+    wrapping the carrier's own report from the latest callback. An unknown
+    reference and another account's reference both answer 404.
 
     Args:
         hr_id (str):

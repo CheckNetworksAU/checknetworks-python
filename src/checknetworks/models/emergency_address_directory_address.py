@@ -27,9 +27,10 @@ class EmergencyAddressDirectoryAddress:
 
         Attributes:
             same_as_service (bool | Unset):  Default: True.
-            gnaf_pid (None | str | Unset): The `gnafId` of a `GET /addresses/search` result. Sent, it fills the directory
-                address's street number, street name and type, locality, state and postcode from that address and sets
-                `sameAsService` to false, unless those fields are sent beside it. An unknown PID answers `422` on this field.
+            gnaf_pid (None | str | Unset): The `gnafId` of a `GET /addresses/search` result. Send it and it fills the
+                directory address's street number, street name and type, locality, state and postcode from that address. It also
+                sets `sameAsService` to false. It does neither if you send those fields beside it. An unknown PID answers `422`
+                on this field.
             building_property (None | str | Unset):
             house_number (None | str | Unset):
             street_name (None | str | Unset):

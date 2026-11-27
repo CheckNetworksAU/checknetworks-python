@@ -26,7 +26,7 @@ T = TypeVar("T", bound="UpdateAccountUserResponse200")
 class UpdateAccountUserResponse200:
     """ 
         Attributes:
-            result (UpdateAccountUserResponse200Result | Unset): JSON Object containing the request result.
+            result (UpdateAccountUserResponse200Result | Unset): The result of the change.
      """
 
     result: UpdateAccountUserResponse200Result | Unset = UNSET

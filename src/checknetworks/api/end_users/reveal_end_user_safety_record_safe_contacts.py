@@ -124,11 +124,12 @@ def sync_detailed(
     help page before you use it.
 
     Returns the safe number, safe email and safe postal address that every
-    read of the safety record masks. Every call is audited as a reveal of
-    the end user's contacts, naming this key, the record and the contacts
-    shown, never their values, whether or not any is recorded. A closed
-    record's safe contacts are revealed too: it is kept until its retention
-    date. Ask for them only when you need them for the call in front of you.
+    read of the safety record masks. We audit every call as a reveal of the
+    end user's contacts. The audit names this key, the record and the
+    contacts shown, never their values, whether or not any is recorded. A
+    closed record's safe contacts are revealed too, because we keep the
+    record until its retention date. Ask for them only when you need them
+    for the call in front of you.
 
     Args:
         end_user (str):
@@ -173,11 +174,12 @@ def sync(
     help page before you use it.
 
     Returns the safe number, safe email and safe postal address that every
-    read of the safety record masks. Every call is audited as a reveal of
-    the end user's contacts, naming this key, the record and the contacts
-    shown, never their values, whether or not any is recorded. A closed
-    record's safe contacts are revealed too: it is kept until its retention
-    date. Ask for them only when you need them for the call in front of you.
+    read of the safety record masks. We audit every call as a reveal of the
+    end user's contacts. The audit names this key, the record and the
+    contacts shown, never their values, whether or not any is recorded. A
+    closed record's safe contacts are revealed too, because we keep the
+    record until its retention date. Ask for them only when you need them
+    for the call in front of you.
 
     Args:
         end_user (str):
@@ -217,11 +219,12 @@ async def asyncio_detailed(
     help page before you use it.
 
     Returns the safe number, safe email and safe postal address that every
-    read of the safety record masks. Every call is audited as a reveal of
-    the end user's contacts, naming this key, the record and the contacts
-    shown, never their values, whether or not any is recorded. A closed
-    record's safe contacts are revealed too: it is kept until its retention
-    date. Ask for them only when you need them for the call in front of you.
+    read of the safety record masks. We audit every call as a reveal of the
+    end user's contacts. The audit names this key, the record and the
+    contacts shown, never their values, whether or not any is recorded. A
+    closed record's safe contacts are revealed too, because we keep the
+    record until its retention date. Ask for them only when you need them
+    for the call in front of you.
 
     Args:
         end_user (str):
@@ -266,11 +269,12 @@ async def asyncio(
     help page before you use it.
 
     Returns the safe number, safe email and safe postal address that every
-    read of the safety record masks. Every call is audited as a reveal of
-    the end user's contacts, naming this key, the record and the contacts
-    shown, never their values, whether or not any is recorded. A closed
-    record's safe contacts are revealed too: it is kept until its retention
-    date. Ask for them only when you need them for the call in front of you.
+    read of the safety record masks. We audit every call as a reveal of the
+    end user's contacts. The audit names this key, the record and the
+    contacts shown, never their values, whether or not any is recorded. A
+    closed record's safe contacts are revealed too, because we keep the
+    record until its retention date. Ask for them only when you need them
+    for the call in front of you.
 
     Args:
         end_user (str):

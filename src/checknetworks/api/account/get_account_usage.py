@@ -128,29 +128,28 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    What your usage has added to your bill with us for one month so far:
-    call charges, data and numbers, grouped as the bill groups them, with
-    each group's items, plus the month's usage in real units. These are the
-    figures the Usage page in the Wholesale Portal shows, worked out the way
-    the bill run will charge them; the bill itself is on
-    [List Invoices](#tag/Account/operation/list_invoices) once issued.
+    Returns what your usage has added to your bill with us for one month so
+    far. It covers call charges, data and numbers, grouped as the bill groups
+    them, with each group's items. It also gives the month's usage in real
+    units. These are the figures the Usage page in the Wholesale Portal shows,
+    worked out the way the bill run will charge them. Once the bill is issued,
+    find it on [List Invoices](#tag/Account/operation/list_invoices).
 
-    Months run on your bill's calendar: your account's time zone, the zone
-    your invoices are cut in (set in the Wholesale Portal's Company
-    Settings; Brisbane until you set another). A month already billed stays on the zone its invoice was
-    cut
-    in. You can ask for this month or any of the eleven before it;
-    `daysRemaining` is how many days of the month are left after today,
-    `0` for a past month.
+    Months run on your bill's calendar. That is your account's time zone, the
+    zone your invoices are cut in. You set it in the Wholesale Portal's Company
+    Settings, and it is Brisbane until you set another. A month already billed
+    stays on the zone its invoice was cut in. You can ask for this month or any
+    of the eleven before it. `daysRemaining` is how many days of the month are
+    left after today, and `0` for a past month.
 
-    Amounts are dollars as decimal strings: each comes without GST, its
-    GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
+    Amounts are dollars as decimal strings. Each comes three ways: without GST,
+    its GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
 
-    The units count every answered call, inbound and free ones included,
-    which the charges leave out.
+    The units count every answered call, including inbound and free ones.
+    The charges leave those out.
 
-    Set `format=csv` for the Usage page's charges CSV: one row per item, then
-    each group's subtotal.
+    Set `format=csv` for the Usage page's charges CSV. It has one row per item,
+    then each group's subtotal.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -188,29 +187,28 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    What your usage has added to your bill with us for one month so far:
-    call charges, data and numbers, grouped as the bill groups them, with
-    each group's items, plus the month's usage in real units. These are the
-    figures the Usage page in the Wholesale Portal shows, worked out the way
-    the bill run will charge them; the bill itself is on
-    [List Invoices](#tag/Account/operation/list_invoices) once issued.
+    Returns what your usage has added to your bill with us for one month so
+    far. It covers call charges, data and numbers, grouped as the bill groups
+    them, with each group's items. It also gives the month's usage in real
+    units. These are the figures the Usage page in the Wholesale Portal shows,
+    worked out the way the bill run will charge them. Once the bill is issued,
+    find it on [List Invoices](#tag/Account/operation/list_invoices).
 
-    Months run on your bill's calendar: your account's time zone, the zone
-    your invoices are cut in (set in the Wholesale Portal's Company
-    Settings; Brisbane until you set another). A month already billed stays on the zone its invoice was
-    cut
-    in. You can ask for this month or any of the eleven before it;
-    `daysRemaining` is how many days of the month are left after today,
-    `0` for a past month.
+    Months run on your bill's calendar. That is your account's time zone, the
+    zone your invoices are cut in. You set it in the Wholesale Portal's Company
+    Settings, and it is Brisbane until you set another. A month already billed
+    stays on the zone its invoice was cut in. You can ask for this month or any
+    of the eleven before it. `daysRemaining` is how many days of the month are
+    left after today, and `0` for a past month.
 
-    Amounts are dollars as decimal strings: each comes without GST, its
-    GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
+    Amounts are dollars as decimal strings. Each comes three ways: without GST,
+    its GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
 
-    The units count every answered call, inbound and free ones included,
-    which the charges leave out.
+    The units count every answered call, including inbound and free ones.
+    The charges leave those out.
 
-    Set `format=csv` for the Usage page's charges CSV: one row per item, then
-    each group's subtotal.
+    Set `format=csv` for the Usage page's charges CSV. It has one row per item,
+    then each group's subtotal.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -243,29 +241,28 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    What your usage has added to your bill with us for one month so far:
-    call charges, data and numbers, grouped as the bill groups them, with
-    each group's items, plus the month's usage in real units. These are the
-    figures the Usage page in the Wholesale Portal shows, worked out the way
-    the bill run will charge them; the bill itself is on
-    [List Invoices](#tag/Account/operation/list_invoices) once issued.
+    Returns what your usage has added to your bill with us for one month so
+    far. It covers call charges, data and numbers, grouped as the bill groups
+    them, with each group's items. It also gives the month's usage in real
+    units. These are the figures the Usage page in the Wholesale Portal shows,
+    worked out the way the bill run will charge them. Once the bill is issued,
+    find it on [List Invoices](#tag/Account/operation/list_invoices).
 
-    Months run on your bill's calendar: your account's time zone, the zone
-    your invoices are cut in (set in the Wholesale Portal's Company
-    Settings; Brisbane until you set another). A month already billed stays on the zone its invoice was
-    cut
-    in. You can ask for this month or any of the eleven before it;
-    `daysRemaining` is how many days of the month are left after today,
-    `0` for a past month.
+    Months run on your bill's calendar. That is your account's time zone, the
+    zone your invoices are cut in. You set it in the Wholesale Portal's Company
+    Settings, and it is Brisbane until you set another. A month already billed
+    stays on the zone its invoice was cut in. You can ask for this month or any
+    of the eleven before it. `daysRemaining` is how many days of the month are
+    left after today, and `0` for a past month.
 
-    Amounts are dollars as decimal strings: each comes without GST, its
-    GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
+    Amounts are dollars as decimal strings. Each comes three ways: without GST,
+    its GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
 
-    The units count every answered call, inbound and free ones included,
-    which the charges leave out.
+    The units count every answered call, including inbound and free ones.
+    The charges leave those out.
 
-    Set `format=csv` for the Usage page's charges CSV: one row per item, then
-    each group's subtotal.
+    Set `format=csv` for the Usage page's charges CSV. It has one row per item,
+    then each group's subtotal.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -303,29 +300,28 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    What your usage has added to your bill with us for one month so far:
-    call charges, data and numbers, grouped as the bill groups them, with
-    each group's items, plus the month's usage in real units. These are the
-    figures the Usage page in the Wholesale Portal shows, worked out the way
-    the bill run will charge them; the bill itself is on
-    [List Invoices](#tag/Account/operation/list_invoices) once issued.
+    Returns what your usage has added to your bill with us for one month so
+    far. It covers call charges, data and numbers, grouped as the bill groups
+    them, with each group's items. It also gives the month's usage in real
+    units. These are the figures the Usage page in the Wholesale Portal shows,
+    worked out the way the bill run will charge them. Once the bill is issued,
+    find it on [List Invoices](#tag/Account/operation/list_invoices).
 
-    Months run on your bill's calendar: your account's time zone, the zone
-    your invoices are cut in (set in the Wholesale Portal's Company
-    Settings; Brisbane until you set another). A month already billed stays on the zone its invoice was
-    cut
-    in. You can ask for this month or any of the eleven before it;
-    `daysRemaining` is how many days of the month are left after today,
-    `0` for a past month.
+    Months run on your bill's calendar. That is your account's time zone, the
+    zone your invoices are cut in. You set it in the Wholesale Portal's Company
+    Settings, and it is Brisbane until you set another. A month already billed
+    stays on the zone its invoice was cut in. You can ask for this month or any
+    of the eleven before it. `daysRemaining` is how many days of the month are
+    left after today, and `0` for a past month.
 
-    Amounts are dollars as decimal strings: each comes without GST, its
-    GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
+    Amounts are dollars as decimal strings. Each comes three ways: without GST,
+    its GST, and with GST (`...ExGst`, `...Gst`, `...IncGst`).
 
-    The units count every answered call, inbound and free ones included,
-    which the charges leave out.
+    The units count every answered call, including inbound and free ones.
+    The charges leave those out.
 
-    Set `format=csv` for the Usage page's charges CSV: one row per item, then
-    each group's subtotal.
+    Set `format=csv` for the Usage page's charges CSV. It has one row per item,
+    then each group's subtotal.
 
     Args:
         month (str | Unset):  Example: 2026-11.

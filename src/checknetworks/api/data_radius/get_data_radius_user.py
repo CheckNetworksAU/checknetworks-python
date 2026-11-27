@@ -100,17 +100,18 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusUserResponse200]:
     """ Retrieve a RADIUS User
 
-     One RADIUS user.
+     Returns one RADIUS user.
 
-    Address it by its own reference, or by any reference you already hold for
-    the service — the order id, the product reference, or the service id.
-    There is one user per service, so all of them resolve to the same record.
+    Address it by its own reference. Or use any reference you already hold
+    for the service, which is the order id, the product reference or the
+    service id. There is one user per service, so all of them give the same
+    record.
 
-    The record carries the RADIUS detail: whether the address is static, the
-    CGNAT public address and ports, IPv6, the last authentication and recent
-    dropouts. For a service on Kinetix's RADIUS it is read live from Kinetix
-    on each request; if Kinetix does not answer, `detailAvailable` is false
-    and the detail fields are null.
+    The record carries the RADIUS detail. That is whether the address is
+    static, the CGNAT public address and ports, IPv6, the last
+    authentication and recent dropouts. For some services we read it live on
+    each request. If it cannot be read, `detailAvailable` is false and the
+    detail fields are null.
 
     Args:
         ref (str):
@@ -143,17 +144,18 @@ def sync(
 ) -> Error | GetDataRadiusUserResponse200 | None:
     """ Retrieve a RADIUS User
 
-     One RADIUS user.
+     Returns one RADIUS user.
 
-    Address it by its own reference, or by any reference you already hold for
-    the service — the order id, the product reference, or the service id.
-    There is one user per service, so all of them resolve to the same record.
+    Address it by its own reference. Or use any reference you already hold
+    for the service, which is the order id, the product reference or the
+    service id. There is one user per service, so all of them give the same
+    record.
 
-    The record carries the RADIUS detail: whether the address is static, the
-    CGNAT public address and ports, IPv6, the last authentication and recent
-    dropouts. For a service on Kinetix's RADIUS it is read live from Kinetix
-    on each request; if Kinetix does not answer, `detailAvailable` is false
-    and the detail fields are null.
+    The record carries the RADIUS detail. That is whether the address is
+    static, the CGNAT public address and ports, IPv6, the last
+    authentication and recent dropouts. For some services we read it live on
+    each request. If it cannot be read, `detailAvailable` is false and the
+    detail fields are null.
 
     Args:
         ref (str):
@@ -181,17 +183,18 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusUserResponse200]:
     """ Retrieve a RADIUS User
 
-     One RADIUS user.
+     Returns one RADIUS user.
 
-    Address it by its own reference, or by any reference you already hold for
-    the service — the order id, the product reference, or the service id.
-    There is one user per service, so all of them resolve to the same record.
+    Address it by its own reference. Or use any reference you already hold
+    for the service, which is the order id, the product reference or the
+    service id. There is one user per service, so all of them give the same
+    record.
 
-    The record carries the RADIUS detail: whether the address is static, the
-    CGNAT public address and ports, IPv6, the last authentication and recent
-    dropouts. For a service on Kinetix's RADIUS it is read live from Kinetix
-    on each request; if Kinetix does not answer, `detailAvailable` is false
-    and the detail fields are null.
+    The record carries the RADIUS detail. That is whether the address is
+    static, the CGNAT public address and ports, IPv6, the last
+    authentication and recent dropouts. For some services we read it live on
+    each request. If it cannot be read, `detailAvailable` is false and the
+    detail fields are null.
 
     Args:
         ref (str):
@@ -224,17 +227,18 @@ async def asyncio(
 ) -> Error | GetDataRadiusUserResponse200 | None:
     """ Retrieve a RADIUS User
 
-     One RADIUS user.
+     Returns one RADIUS user.
 
-    Address it by its own reference, or by any reference you already hold for
-    the service — the order id, the product reference, or the service id.
-    There is one user per service, so all of them resolve to the same record.
+    Address it by its own reference. Or use any reference you already hold
+    for the service, which is the order id, the product reference or the
+    service id. There is one user per service, so all of them give the same
+    record.
 
-    The record carries the RADIUS detail: whether the address is static, the
-    CGNAT public address and ports, IPv6, the last authentication and recent
-    dropouts. For a service on Kinetix's RADIUS it is read live from Kinetix
-    on each request; if Kinetix does not answer, `detailAvailable` is false
-    and the detail fields are null.
+    The record carries the RADIUS detail. That is whether the address is
+    static, the CGNAT public address and ports, IPv6, the last
+    authentication and recent dropouts. For some services we read it live on
+    each request. If it cannot be read, `detailAvailable` is false and the
+    detail fields are null.
 
     Args:
         ref (str):

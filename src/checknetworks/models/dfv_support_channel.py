@@ -25,7 +25,7 @@ T = TypeVar("T", bound="DfvSupportChannel")
 @_attrs_define
 class DfvSupportChannel:
     """ A way for an affected person to reach you (s18). The statement needs at
-    least two different types, and one that reaches a person.
+    least two different types. At least one must reach a person.
 
         Attributes:
             id (UUID): The channel's public id.

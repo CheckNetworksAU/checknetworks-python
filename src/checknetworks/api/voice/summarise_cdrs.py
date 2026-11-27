@@ -168,9 +168,9 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The figures the portal's call history shows above its table, over the
-    same window and filters as `GET /voice/cdrs`: calls, answered calls,
-    minutes, cost, answer rate and average call length.
+    Returns the figures the portal's call history shows above its table. They
+    cover the same window and filters as `GET /voice/cdrs`. You get calls,
+    answered calls, minutes, cost, answer rate and average call length.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -229,9 +229,9 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    The figures the portal's call history shows above its table, over the
-    same window and filters as `GET /voice/cdrs`: calls, answered calls,
-    minutes, cost, answer rate and average call length.
+    Returns the figures the portal's call history shows above its table. They
+    cover the same window and filters as `GET /voice/cdrs`. You get calls,
+    answered calls, minutes, cost, answer rate and average call length.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -285,9 +285,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The figures the portal's call history shows above its table, over the
-    same window and filters as `GET /voice/cdrs`: calls, answered calls,
-    minutes, cost, answer rate and average call length.
+    Returns the figures the portal's call history shows above its table. They
+    cover the same window and filters as `GET /voice/cdrs`. You get calls,
+    answered calls, minutes, cost, answer rate and average call length.
 
     Args:
         from_ (datetime.datetime | Unset):
@@ -346,9 +346,9 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    The figures the portal's call history shows above its table, over the
-    same window and filters as `GET /voice/cdrs`: calls, answered calls,
-    minutes, cost, answer rate and average call length.
+    Returns the figures the portal's call history shows above its table. They
+    cover the same window and filters as `GET /voice/cdrs`. You get calls,
+    answered calls, minutes, cost, answer rate and average call length.
 
     Args:
         from_ (datetime.datetime | Unset):

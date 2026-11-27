@@ -20,9 +20,10 @@ T = TypeVar("T", bound="Metadata")
 
 @_attrs_define
 class Metadata:
-    """ Your own key-value pairs on this object: at most 20 keys, each up to 40 letters, digits, `_`, `.` or `-`, each value
-    text of up to 255 characters. We store them and send them back on reads and webhooks; we never act on them. A map
-    you send replaces the one held; send `{}` or null to clear it. An empty object when none is set.
+    """ Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to 40 letters, digits, `_`,
+    `.` or `-`. Each value is text of up to 255 characters. We store them and send them back on reads and webhooks. We
+    never act on them. A map you send replaces the one we hold. Send `{}` or null to clear it. An empty object when none
+    is set.
 
         Example:
             {'costCentre': 'BNE-04', 'salesRep': 'jlee'}

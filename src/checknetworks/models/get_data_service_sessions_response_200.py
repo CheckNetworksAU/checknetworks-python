@@ -32,8 +32,8 @@ class GetDataServiceSessionsResponse200:
             page (int):
             per_page (int):
             source (GetDataServiceSessionsResponse200Source): Where the sessions were read.
-            retrieved_at (datetime.datetime | None): For `opticomm`: when Opticomm answered the test these sessions are
-                from; null when none has been answered yet. Null for `checknetworks`, which is current.
+            retrieved_at (datetime.datetime | None): For `opticomm`, when Opticomm answered the test these sessions are
+                from. It is null when none has been answered yet. It is null for `checknetworks`, which is current.
             results (list[GetDataServiceSessionsResponse200ResultsItem]):
      """
 

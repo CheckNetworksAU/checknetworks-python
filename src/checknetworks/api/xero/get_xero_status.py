@@ -107,14 +107,15 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:read
 
-    Whether your own Xero connection works, and why an end-user invoice,
-    credit note or payment has not reached Xero: the mapping problems still to
-    fix, how many entries are waiting, waiting on a contact or failed, and the
-    last push and error. It answers whether or not Xero is connected.
+    Shows whether your own Xero connection works, and why an end-user
+    invoice, credit note or payment has not reached Xero. It lists the
+    mapping problems still to fix and how many entries are waiting, waiting
+    on a contact or failed. It also gives the last push and the last error.
+    It answers whether or not Xero is connected.
 
-    Only for an account that bills its end users: it answers `404` otherwise.
-    Connect and disconnect Xero from Integrations in the portal: they need a
-    browser sign-in to Xero.
+    This is for an account that bills its end users. Any other account gets
+    `404`. Connect and disconnect Xero from Integrations in the portal,
+    because both need a browser sign-in to Xero.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,14 +145,15 @@ def sync(
 
      >**Required Scope(s):** integrations:read
 
-    Whether your own Xero connection works, and why an end-user invoice,
-    credit note or payment has not reached Xero: the mapping problems still to
-    fix, how many entries are waiting, waiting on a contact or failed, and the
-    last push and error. It answers whether or not Xero is connected.
+    Shows whether your own Xero connection works, and why an end-user
+    invoice, credit note or payment has not reached Xero. It lists the
+    mapping problems still to fix and how many entries are waiting, waiting
+    on a contact or failed. It also gives the last push and the last error.
+    It answers whether or not Xero is connected.
 
-    Only for an account that bills its end users: it answers `404` otherwise.
-    Connect and disconnect Xero from Integrations in the portal: they need a
-    browser sign-in to Xero.
+    This is for an account that bills its end users. Any other account gets
+    `404`. Connect and disconnect Xero from Integrations in the portal,
+    because both need a browser sign-in to Xero.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,14 +178,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:read
 
-    Whether your own Xero connection works, and why an end-user invoice,
-    credit note or payment has not reached Xero: the mapping problems still to
-    fix, how many entries are waiting, waiting on a contact or failed, and the
-    last push and error. It answers whether or not Xero is connected.
+    Shows whether your own Xero connection works, and why an end-user
+    invoice, credit note or payment has not reached Xero. It lists the
+    mapping problems still to fix and how many entries are waiting, waiting
+    on a contact or failed. It also gives the last push and the last error.
+    It answers whether or not Xero is connected.
 
-    Only for an account that bills its end users: it answers `404` otherwise.
-    Connect and disconnect Xero from Integrations in the portal: they need a
-    browser sign-in to Xero.
+    This is for an account that bills its end users. Any other account gets
+    `404`. Connect and disconnect Xero from Integrations in the portal,
+    because both need a browser sign-in to Xero.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -213,14 +216,15 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:read
 
-    Whether your own Xero connection works, and why an end-user invoice,
-    credit note or payment has not reached Xero: the mapping problems still to
-    fix, how many entries are waiting, waiting on a contact or failed, and the
-    last push and error. It answers whether or not Xero is connected.
+    Shows whether your own Xero connection works, and why an end-user
+    invoice, credit note or payment has not reached Xero. It lists the
+    mapping problems still to fix and how many entries are waiting, waiting
+    on a contact or failed. It also gives the last push and the last error.
+    It answers whether or not Xero is connected.
 
-    Only for an account that bills its end users: it answers `404` otherwise.
-    Connect and disconnect Xero from Integrations in the portal: they need a
-    browser sign-in to Xero.
+    This is for an account that bills its end users. Any other account gets
+    `404`. Connect and disconnect Xero from Integrations in the portal,
+    because both need a browser sign-in to Xero.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

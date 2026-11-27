@@ -22,7 +22,7 @@ T = TypeVar("T", bound="DataServiceQualificationEnterpriseEthernetType0")
 
 @_attrs_define
 class DataServiceQualificationEnterpriseEthernetType0:
-    """ The NBN Enterprise Ethernet check at the premises — null when no NBN footprint is resolvable or the check was
+    """ The NBN Enterprise Ethernet check at the premises. Null when we cannot resolve an NBN footprint or the check was
     unavailable.
 
         Attributes:

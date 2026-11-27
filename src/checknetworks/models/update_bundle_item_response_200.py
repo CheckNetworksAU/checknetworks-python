@@ -25,7 +25,8 @@ T = TypeVar("T", bound="UpdateBundleItemResponse200")
 class UpdateBundleItemResponse200:
     """ 
         Attributes:
-            result (BundleItem): One item of a bundle: a data order, a number order or a voice trunk, in the bundle's order.
+            result (BundleItem): One item of a bundle, in the bundle's order. It is a data order, a number order or a voice
+                trunk.
      """
 
     result: BundleItem

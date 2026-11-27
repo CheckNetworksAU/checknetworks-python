@@ -51,17 +51,17 @@ class Cdr:
                 the caller withheld it or none was presented. Example: 61299999999.
             destination (str | Unset): The dialled number. Example: 61398765432.
             duration_seconds (int | Unset): Total call duration in seconds.
-            cost (str | Unset): Call cost as a decimal dollar amount, without GST. Deprecated: read `costExGst`, `costGst`
+            cost (str | Unset): Call cost as a decimal dollar amount, without GST. Deprecated. Read `costExGst`, `costGst`
                 and `costIncGst` instead. Example: 0.55.
             cost_ex_gst (str | Unset): The call's cost without GST, as rated. Example: 0.55.
-            cost_gst (str | Unset): The GST on the call; `0.00` on a GST-free account. Example: 0.06.
+            cost_gst (str | Unset): The GST on the call. `0.00` on a GST-free account. Example: 0.06.
             cost_inc_gst (str | Unset): The call's cost with GST. Example: 0.61.
             currency (str | Unset): The currency for `cost`. Example: AUD.
             rerated (bool | Unset): Whether the call was re-rated after it was first priced. A re-rated call is listed once,
                 at its new price in `costExGst`, `costGst` and `costIncGst`, and counted once in the summary.
-            previous_cost_ex_gst (None | str | Unset): The price before the most recent re-rate, without GST: the price the
-                call had just before its current one. A call re-rated more than once has only that one here. Null when it was
-                not re-rated. Example: 0.60.
+            previous_cost_ex_gst (None | str | Unset): The price before the most recent re-rate, without GST. That is the
+                price the call had just before its current one. A call re-rated more than once shows only that one here. Null
+                when it was not re-rated. Example: 0.60.
             previous_cost_gst (None | str | Unset): The GST on `previousCostExGst`. Null when the call was not re-rated.
                 Example: 0.06.
             previous_cost_inc_gst (None | str | Unset): The price before the most recent re-rate, with GST. Null when the
@@ -72,22 +72,22 @@ class Cdr:
             direction (CdrDirectionType1 | CdrDirectionType2Type1 | CdrDirectionType3Type1 | None | Unset): The call's
                 direction.
             disposition (CdrDispositionType1 | CdrDispositionType2Type1 | CdrDispositionType3Type1 | None | Unset): The
-                call's final state. `blocked` means the call never reached a carrier (barred call class, high-risk prefix,
-                account hold or insufficient credit) — distinct from `failed`.
+                call's final state. `blocked` means the call never reached a carrier. A barred call class, a high-risk prefix,
+                an account hold or insufficient credit blocks a call. It is not the same as `failed`.
             sip_cause_code (int | None | Unset): The SIP response code that ended the call, when the call reached SIP
                 signalling.
-            call_class (None | str | Unset): The permission class the dialled destination fell into (e.g. AUMobile,
-                International). Example: AUMobile.
-            trunk (None | str | Unset): The sipUsername of the trunk (as returned by `GET /trunks`) this call belongs to;
-                null for a call with no trunk.
-            trunk_type (CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset): Where `trunk`
-                is found: `trunk` at `GET /trunks/{username}`, `residentialLine` at `GET /residential-lines/{username}`. Null
-                with no trunk.
-            end_user (None | str | Unset): The end user of the call's trunk, by its public number; the call is billed to
-                that end user. Null for your own trunk or a call with no trunk.
+            call_class (None | str | Unset): The permission class the dialled destination fell into, such as `AUMobile` or
+                `International`. Example: AUMobile.
+            trunk (None | str | Unset): The `sipUsername` of the trunk this call belongs to, as `GET /trunks` returns it.
+                Null for a call with no trunk.
+            trunk_type (CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset): Where to find
+                `trunk`. `trunk` is at `GET /trunks/{username}`. `residentialLine` is at `GET /residential-lines/{username}`.
+                Null with no trunk.
+            end_user (None | str | Unset): The end user of the call's trunk, by its public number. We bill the call to that
+                end user. Null for your own trunk or a call with no trunk.
                  Example: 100042.
             created_at (datetime.datetime | None | Unset): When the call record was written, in UTC.
-            updated_at (datetime.datetime | None | Unset): When the call record last changed (a re-rate), in UTC.
+            updated_at (datetime.datetime | None | Unset): When the call record last changed, such as by a re-rate, in UTC.
      """
 
     cgrid: str | Unset = UNSET

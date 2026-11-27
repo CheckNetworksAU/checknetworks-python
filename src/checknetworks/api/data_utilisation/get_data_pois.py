@@ -93,9 +93,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The Points of Interconnect where your account has a live data service,
-    each with how many of your services are live there, as the portal's
-    Utilisation page lists them. Read a POI's utilisation with
+    Lists the Points of Interconnect where your account has a live data
+    service. Each shows how many of your services are live there, as the
+    portal's Utilisation page lists them. Read a POI's utilisation with
     [Get POI Utilisation](#tag/Data-Utilisation/operation/get_data_poi_utilisation).
 
     Raises:
@@ -126,9 +126,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The Points of Interconnect where your account has a live data service,
-    each with how many of your services are live there, as the portal's
-    Utilisation page lists them. Read a POI's utilisation with
+    Lists the Points of Interconnect where your account has a live data
+    service. Each shows how many of your services are live there, as the
+    portal's Utilisation page lists them. Read a POI's utilisation with
     [Get POI Utilisation](#tag/Data-Utilisation/operation/get_data_poi_utilisation).
 
     Raises:
@@ -154,9 +154,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The Points of Interconnect where your account has a live data service,
-    each with how many of your services are live there, as the portal's
-    Utilisation page lists them. Read a POI's utilisation with
+    Lists the Points of Interconnect where your account has a live data
+    service. Each shows how many of your services are live there, as the
+    portal's Utilisation page lists them. Read a POI's utilisation with
     [Get POI Utilisation](#tag/Data-Utilisation/operation/get_data_poi_utilisation).
 
     Raises:
@@ -187,9 +187,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The Points of Interconnect where your account has a live data service,
-    each with how many of your services are live there, as the portal's
-    Utilisation page lists them. Read a POI's utilisation with
+    Lists the Points of Interconnect where your account has a live data
+    service. Each shows how many of your services are live there, as the
+    portal's Utilisation page lists them. Read a POI's utilisation with
     [Get POI Utilisation](#tag/Data-Utilisation/operation/get_data_poi_utilisation).
 
     Raises:

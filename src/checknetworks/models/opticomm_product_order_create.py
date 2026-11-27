@@ -30,32 +30,33 @@ T = TypeVar("T", bound="OpticommProductOrderCreate")
 
 @_attrs_define
 class OpticommProductOrderCreate:
-    """ The Opticomm `ProductOrder` create body, as the carrier's own API takes it — an integration built against npis-
-    product-order submits the same document here. Check Networks sets the carrier account fields itself
-    (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and interconnect identifiers such as
-    `ovcId`); a request carrying any of them is rejected with `400` rather than silently overridden. `externalId` is
-    YOUR reference — Check Networks presents its own reference to the carrier.
+    """ The Opticomm `ProductOrder` create body, as the carrier's own API takes it. An integration built against npis-
+    product-order submits the same document here. We set the carrier account fields ourselves. They are
+    `billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and interconnect identifiers such as
+    `ovcId`. A request carrying any of them is rejected with `400`. We never silently override them. `externalId` is
+    your reference. We present our own reference to the carrier.
 
         Attributes:
             order_type (OpticommProductOrderCreateOrderType): Connect a new service (including a Service Transfer), Modify
-                an existing service's bandwidth product, or Disconnect an existing service. A Disconnect additionally requires
-                the `data:delete` scope.
+                an existing service's bandwidth product, or Disconnect an existing service. A Disconnect also needs the
+                `data:delete` scope.
             external_id (str): Your reference for the order. Example: PO-2026-04821.
             planned_completion_date (datetime.date | Unset): The earliest completion date requested (optional).
-            end_user (str | Unset): (Optional, Connect only) Ours, not the carrier's: the number of the end user the order
-                is for, as `POST /data/orders` takes it. The order and its service are that end user's. With
-                `orderItem.product.priorityAssist` "Yes" it is that end user's registration that counts; an end user that is not
-                this account's is refused with a 422 on `priorityAssist`, or on `endUser` without the flag.
+            end_user (str | Unset): Optional, and for a Connect only. This is our end user number, not the carrier's. It is
+                the number of the end user the order is for, as `POST /data/orders` takes it. The order and its service belong
+                to that end user. With `orderItem.product.priorityAssist` "Yes", that end user's registration is the one that
+                counts. An end user that is not on this account is refused with a 422 on `priorityAssist`, or on `endUser` when
+                the flag is not set.
             related_place (OpticommProductOrderCreateRelatedPlace | Unset): The property (required for a Connect): the
                 Opticomm Property ID.
             appointment (OpticommProductOrderCreateAppointment | Unset): A reserved appointment to attach (new installs
                 require one).
             order_item (OpticommProductOrderCreateOrderItem | Unset): The order line item. A Connect carries the end-user
                 facts; a Modify or Disconnect names the Product Instance (OPI #) in `product.id`.
-            realized_resource (list[OpticommRealizedEntry] | Unset): Physical resource requests — a Connect may name the NTD
-                port (productSpecification `OUID` + `portId`).
-            realized_service (list[OpticommRealizedEntry] | Unset): Service requests — a Connect or Modify names the
-                requested `bandwidthProfile` (the Bandwidth Product SKU) here.
+            realized_resource (list[OpticommRealizedEntry] | Unset): Physical resource requests. A Connect may name the NTD
+                port with productSpecification `OUID` and `portId`.
+            realized_service (list[OpticommRealizedEntry] | Unset): Service requests. A Connect or Modify names the
+                requested `bandwidthProfile`, which is the Bandwidth Product SKU, here.
      """
 
     order_type: OpticommProductOrderCreateOrderType

@@ -23,7 +23,7 @@ dependencies = [
 
 [project.urls]
 Documentation = "https://api.checknetworks.tools/docs"
-Help = "https://help.checknetworks.tools/api/overview/"
+Reference = "https://api.checknetworks.tools/docs/reference/"
 
 # ops/release/build-clients.sh writes the spec's info.version here.
 [tool.hatch.version]

@@ -106,8 +106,9 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Remove a VPN User
 
-     Revoke the user's certificate and stop its monthly charge, as the
-    portal's Remove. This cannot be undone: order a new user to replace it.
+     Revokes the user's certificate and stops its monthly charge, as the
+    portal's Remove does. This cannot be undone. Order a new user to replace
+    it.
 
     Args:
         id (UUID):
@@ -143,8 +144,9 @@ def sync(
 ) -> Any | Error | None:
     """ Remove a VPN User
 
-     Revoke the user's certificate and stop its monthly charge, as the
-    portal's Remove. This cannot be undone: order a new user to replace it.
+     Revokes the user's certificate and stops its monthly charge, as the
+    portal's Remove does. This cannot be undone. Order a new user to replace
+    it.
 
     Args:
         id (UUID):
@@ -175,8 +177,9 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Remove a VPN User
 
-     Revoke the user's certificate and stop its monthly charge, as the
-    portal's Remove. This cannot be undone: order a new user to replace it.
+     Revokes the user's certificate and stops its monthly charge, as the
+    portal's Remove does. This cannot be undone. Order a new user to replace
+    it.
 
     Args:
         id (UUID):
@@ -212,8 +215,9 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Remove a VPN User
 
-     Revoke the user's certificate and stop its monthly charge, as the
-    portal's Remove. This cannot be undone: order a new user to replace it.
+     Revokes the user's certificate and stops its monthly charge, as the
+    portal's Remove does. This cannot be undone. Order a new user to replace
+    it.
 
     Args:
         id (UUID):

@@ -27,18 +27,18 @@ T = TypeVar("T", bound="TicketCreateRequestFaultType0")
 
 @_attrs_define
 class TicketCreateRequestFaultType0:
-    """ The fault, on a `technical` ticket about a data service, trunk or number: required there, and refused on any other
-    ticket. There is no limit on open fault tickets for one service unless we set one; a service at it is refused with
-    `fault_ticket_limit`, so add to the open ticket instead.
+    """ The fault, on a `technical` ticket about a data service, trunk or number. It is required there, and refused on any
+    other ticket. There is no limit on open fault tickets for one service unless we set one. A service at the limit is
+    refused with `fault_ticket_limit`. Add to the open ticket instead.
 
         Attributes:
-            type_ (TicketCreateRequestFaultType0Type): For a data service: `speed`, `dropouts`, `noConnection`, `noService`
-                or `other`. For a trunk or a number: `noDialTone`, `noCalls`, `callQuality`, `noInternational`, `nuisanceCalls`,
-                `hardware` or `other`. Any other is a 422 on `fault.type`.
+            type_ (TicketCreateRequestFaultType0Type): For a data service, one of `speed`, `dropouts`, `noConnection`,
+                `noService` or `other`. For a trunk or a number, one of `noDialTone`, `noCalls`, `callQuality`,
+                `noInternational`, `nuisanceCalls`, `hardware` or `other`. Any other value is a 422 on `fault.type`.
             symptoms (list[str] | Unset):  Example: ['Drops every evening', 'Router shows no sync'].
-            test_refs (list[str] | Unset): Tests and health checks you have run on this data service: a test's `id` from
-                `POST /nbn/diagnostics`, or a health check's `hrId`. One of another service, or unknown, is a 422 on
-                `fault.testRefs.{n}`. A trunk or a number has none to link.
+            test_refs (list[str] | Unset): Tests and health checks you have run on this data service. Send a test's `id`
+                from `POST /nbn/diagnostics`, or a health check's `hrId`. One that belongs to another service, or is unknown, is
+                a 422 on `fault.testRefs.{n}`. A trunk or a number has none to link.
             site_contact (None | TicketCreateRequestFaultType0SiteContactType0 | Unset): Who our technician calls about
                 access to the site.
             access_notes (None | str | Unset):  Example: Side gate, dog on site..

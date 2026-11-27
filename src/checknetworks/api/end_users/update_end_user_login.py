@@ -133,9 +133,10 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so it
-    needs `end-users:sign-in` as well as `end-users:update`. Their portal keeps an Owner while it has
-    other logins, so taking the role from their only Owner is refused (422).
+    Changes the login's role. A role can widen a way into the portal, so you
+    need `end-users:sign-in` as well as `end-users:update`. Their portal
+    keeps an Owner while it has other logins. Taking the role from their
+    only Owner answers 422.
 
     Args:
         end_user (str):
@@ -179,9 +180,10 @@ def sync(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so it
-    needs `end-users:sign-in` as well as `end-users:update`. Their portal keeps an Owner while it has
-    other logins, so taking the role from their only Owner is refused (422).
+    Changes the login's role. A role can widen a way into the portal, so you
+    need `end-users:sign-in` as well as `end-users:update`. Their portal
+    keeps an Owner while it has other logins. Taking the role from their
+    only Owner answers 422.
 
     Args:
         end_user (str):
@@ -220,9 +222,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so it
-    needs `end-users:sign-in` as well as `end-users:update`. Their portal keeps an Owner while it has
-    other logins, so taking the role from their only Owner is refused (422).
+    Changes the login's role. A role can widen a way into the portal, so you
+    need `end-users:sign-in` as well as `end-users:update`. Their portal
+    keeps an Owner while it has other logins. Taking the role from their
+    only Owner answers 422.
 
     Args:
         end_user (str):
@@ -266,9 +269,10 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so it
-    needs `end-users:sign-in` as well as `end-users:update`. Their portal keeps an Owner while it has
-    other logins, so taking the role from their only Owner is refused (422).
+    Changes the login's role. A role can widen a way into the portal, so you
+    need `end-users:sign-in` as well as `end-users:update`. Their portal
+    keeps an Owner while it has other logins. Taking the role from their
+    only Owner answers 422.
 
     Args:
         end_user (str):

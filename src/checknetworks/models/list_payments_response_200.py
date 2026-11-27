@@ -29,8 +29,8 @@ class ListPaymentsResponse200:
             total (int | Unset): Total number of payments matching the query. Absent on a cursor page.
             page (int | Unset): The page number returned. Absent on a cursor page.
             per_page (int | Unset): The number of payments per page.
-            next_cursor (None | str | Unset): Pass back as `cursor` for the next page; `null` on the last page, a page that
-                was not full, or a sorted list.
+            next_cursor (None | str | Unset): Pass it back as `cursor` for the next page. It is `null` on the last page, on
+                a page that was not full, and on a sorted list.
             results (list[BillingPayment] | Unset):
      """
 

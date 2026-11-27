@@ -26,10 +26,10 @@ T = TypeVar("T", bound="PatchAccountBillingDetailsResponse200Result")
 class PatchAccountBillingDetailsResponse200Result:
     """ 
         Attributes:
-            billing_address (AccountBillingAddress): The address printed on our invoices to you (#4891), in the same shape
-                as the account's `address`. Each line is null when not on file.
-            billing_contact (AccountBillingContact): Your billing contact (#4891), where invoices and billing notices go.
-                Each field is null when not on file.
+            billing_address (AccountBillingAddress): The address printed on our invoices to you, in the same shape as the
+                account's `address`. Each line is null when not on file.
+            billing_contact (AccountBillingContact): Your billing contact, where invoices and billing notices go. Each field
+                is null when not on file.
      """
 
     billing_address: AccountBillingAddress

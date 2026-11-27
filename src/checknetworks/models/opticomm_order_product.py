@@ -30,11 +30,11 @@ T = TypeVar("T", bound="OpticommOrderProduct")
 
 @_attrs_define
 class OpticommOrderProduct:
-    """ A product / resource / service record inside an Opticomm order — the carrier's own record shape, minus Check
-    Networks' upstream account and interconnect identifiers.
+    """ A product, resource or service record inside an Opticomm order. It has the carrier's own record shape, without our
+    account and interconnect identifiers at Opticomm.
 
         Attributes:
-            id (str | Unset): Identifier of the product: the Product Instance (OPI #), NTD (OTD #), NTD port (OUI #) or
+            id (str | Unset): The product's identifier. It is the Product Instance (OPI #), NTD (OTD #), NTD port (OUI #) or
                 access service (OAC #).
             referred_type (str | Unset): Indicates the (class) type of resource.
             product_specification (OpticommOrderProductProductSpecification | Unset):
@@ -43,9 +43,9 @@ class OpticommOrderProduct:
             transfer_type (OpticommOrderProductTransferType | Unset):
             customer_authority_date (str | Unset): The date customer authority was obtained (transfers).
             priority_assist (OpticommOrderProductPriorityAssist | Unset): The carrier's priority assist flag. On a Connect,
-                "Yes" is accepted only for a customer on our Priority Assistance register (the end user the order's top-level
-                `endUser` names, or when none is named the account or your own end user, never another end user's); otherwise
-                the order is refused with a 422 on `priorityAssist` before anything is drafted.
+                we accept "Yes" only for a customer on our Priority Assistance register. That is the end user the order's top-
+                level `endUser` names. When none is named, it is the account or your own end user, never another end user. Any
+                other order is refused with a 422 on `priorityAssist` before anything is drafted.
             order_sla (str | Unset):  Example: Standard.
             end_user_type (OpticommOrderProductEndUserType | Unset):
             speed_and_duplex (str | Unset):  Example: 1000Mbps Auto Duplex.

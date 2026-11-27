@@ -32,18 +32,17 @@ class RetailNoticeDetail:
             group (str | Unset): The notices are grouped as in the portal. Example: End-user billing emails.
             description (str | Unset): When the notice is sent. Example: Sent to an end user with each invoice from your
                 bill run, the invoice PDF attached..
-            reworded (bool | Unset): Whether you have saved your own wording. False sends the Check Networks default.
-                Example: False.
+            reworded (bool | Unset): Whether you have saved your own wording. False sends our default. Example: False.
             required_content (list[str] | Unset): The placeholders that must stay in the subject or the body. Example: ['{{
                 invoice_number }}'].
             tokens (list[RetailNoticeTokensItem] | Unset): Every placeholder the notice offers. Any other placeholder is
                 refused.
             subject (str | Unset): The subject in effect. Example: Invoice {{ invoice_number }} from {{ brand }}.
-            body (str | Unset): The body in effect, in Markdown. A statutory footer, where a notice has one, is added on
-                every send and is not part of it. Example: Hi {{ customer_name }},
+            body (str | Unset): The body in effect, in Markdown. A notice with a statutory footer gets it added on every
+                send. The footer is not part of the body. Example: Hi {{ customer_name }},
 
                 Your invoice **{{ invoice_number }}** from {{ brand }} is attached..
-            default (RetailNoticeDetailDefault | Unset): The Check Networks default wording, which a reset goes back to.
+            default (RetailNoticeDetailDefault | Unset): Our default wording, which a reset goes back to.
      """
 
     key: str | Unset = UNSET

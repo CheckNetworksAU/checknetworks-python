@@ -113,7 +113,7 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Close a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
@@ -155,7 +155,7 @@ def sync(
 ) -> Any | Error | None:
     """ Close a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
@@ -192,7 +192,7 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Close a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
@@ -234,7 +234,7 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Close a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is

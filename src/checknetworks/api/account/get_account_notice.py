@@ -117,7 +117,7 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    One notice we sent you or one of your end users, by its `id`.
+    Returns one notice we sent you or one of your end users, by its `id`.
 
     Args:
         notice_id (UUID):
@@ -152,7 +152,7 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    One notice we sent you or one of your end users, by its `id`.
+    Returns one notice we sent you or one of your end users, by its `id`.
 
     Args:
         notice_id (UUID):
@@ -182,7 +182,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    One notice we sent you or one of your end users, by its `id`.
+    Returns one notice we sent you or one of your end users, by its `id`.
 
     Args:
         notice_id (UUID):
@@ -217,7 +217,7 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    One notice we sent you or one of your end users, by its `id`.
+    Returns one notice we sent you or one of your end users, by its `id`.
 
     Args:
         notice_id (UUID):

@@ -125,10 +125,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Cancel the plan or channel change booked for the trunk's next billing
-    cycle (its `pendingPlanChange`), as the portal's Cancel does. The next
-    cycle keeps the trunk's current plan. Answers `404` when nothing is
-    booked. Sends a `trunk.planChangeCancelled` event.
+    Cancels the plan or channel change booked for the trunk's next billing
+    cycle, which is its `pendingPlanChange`. The portal's Cancel does the
+    same. The next cycle keeps the trunk's current plan. The call answers
+    `404` when nothing is booked. We send a `trunk.planChangeCancelled` event.
 
     Args:
         username (str):
@@ -166,10 +166,10 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Cancel the plan or channel change booked for the trunk's next billing
-    cycle (its `pendingPlanChange`), as the portal's Cancel does. The next
-    cycle keeps the trunk's current plan. Answers `404` when nothing is
-    booked. Sends a `trunk.planChangeCancelled` event.
+    Cancels the plan or channel change booked for the trunk's next billing
+    cycle, which is its `pendingPlanChange`. The portal's Cancel does the
+    same. The next cycle keeps the trunk's current plan. The call answers
+    `404` when nothing is booked. We send a `trunk.planChangeCancelled` event.
 
     Args:
         username (str):
@@ -202,10 +202,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Cancel the plan or channel change booked for the trunk's next billing
-    cycle (its `pendingPlanChange`), as the portal's Cancel does. The next
-    cycle keeps the trunk's current plan. Answers `404` when nothing is
-    booked. Sends a `trunk.planChangeCancelled` event.
+    Cancels the plan or channel change booked for the trunk's next billing
+    cycle, which is its `pendingPlanChange`. The portal's Cancel does the
+    same. The next cycle keeps the trunk's current plan. The call answers
+    `404` when nothing is booked. We send a `trunk.planChangeCancelled` event.
 
     Args:
         username (str):
@@ -243,10 +243,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Cancel the plan or channel change booked for the trunk's next billing
-    cycle (its `pendingPlanChange`), as the portal's Cancel does. The next
-    cycle keeps the trunk's current plan. Answers `404` when nothing is
-    booked. Sends a `trunk.planChangeCancelled` event.
+    Cancels the plan or channel change booked for the trunk's next billing
+    cycle, which is its `pendingPlanChange`. The portal's Cancel does the
+    same. The next cycle keeps the trunk's current plan. The call answers
+    `404` when nothing is booked. We send a `trunk.planChangeCancelled` event.
 
     Args:
         username (str):

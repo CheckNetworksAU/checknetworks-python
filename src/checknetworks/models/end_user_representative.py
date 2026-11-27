@@ -36,8 +36,8 @@ class EndUserRepresentative:
             id (UUID): The representative's public id.
             name (str):
             kind (EndUserRepresentativeKind):
-            authorities (list[EndUserRepresentativeAuthoritiesItem]): The areas they may act on. `full` covers every area
-                and is then the only one listed.
+            authorities (list[EndUserRepresentativeAuthoritiesItem]): The areas they may act on. `full` covers every area.
+                When it is present, it is the only one listed.
             status (EndUserRepresentativeStatus):
             email (None | str | Unset):
             phone (None | str | Unset):

@@ -163,14 +163,16 @@ def sync_detailed(
 ) -> Response[Error | ListFaxesResponse200]:
     """ List Faxes
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Every fax sent and received on your numbers, your end users' included,
-    newest first: the portal's **Fax History**. Metadata only, never the
-    document.
+    Returns every fax sent and received on your numbers, your end users'
+    included, newest first. It is the portal's **Fax History**. You get
+    metadata only, never the document.
+
+    A key for one end user gets only that end user's faxes.
 
     A page carries `perPage`, `nextCursor` and `results`. Pass `nextCursor`
-    back as `cursor` for the next page, until it is `null`.
+    back as `cursor` for the next page. Stop when it is `null`.
 
     Args:
         direction (ListFaxesDirection | Unset):
@@ -224,14 +226,16 @@ def sync(
 ) -> Error | ListFaxesResponse200 | None:
     """ List Faxes
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Every fax sent and received on your numbers, your end users' included,
-    newest first: the portal's **Fax History**. Metadata only, never the
-    document.
+    Returns every fax sent and received on your numbers, your end users'
+    included, newest first. It is the portal's **Fax History**. You get
+    metadata only, never the document.
+
+    A key for one end user gets only that end user's faxes.
 
     A page carries `perPage`, `nextCursor` and `results`. Pass `nextCursor`
-    back as `cursor` for the next page, until it is `null`.
+    back as `cursor` for the next page. Stop when it is `null`.
 
     Args:
         direction (ListFaxesDirection | Unset):
@@ -280,14 +284,16 @@ async def asyncio_detailed(
 ) -> Response[Error | ListFaxesResponse200]:
     """ List Faxes
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Every fax sent and received on your numbers, your end users' included,
-    newest first: the portal's **Fax History**. Metadata only, never the
-    document.
+    Returns every fax sent and received on your numbers, your end users'
+    included, newest first. It is the portal's **Fax History**. You get
+    metadata only, never the document.
+
+    A key for one end user gets only that end user's faxes.
 
     A page carries `perPage`, `nextCursor` and `results`. Pass `nextCursor`
-    back as `cursor` for the next page, until it is `null`.
+    back as `cursor` for the next page. Stop when it is `null`.
 
     Args:
         direction (ListFaxesDirection | Unset):
@@ -341,14 +347,16 @@ async def asyncio(
 ) -> Error | ListFaxesResponse200 | None:
     """ List Faxes
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Every fax sent and received on your numbers, your end users' included,
-    newest first: the portal's **Fax History**. Metadata only, never the
-    document.
+    Returns every fax sent and received on your numbers, your end users'
+    included, newest first. It is the portal's **Fax History**. You get
+    metadata only, never the document.
+
+    A key for one end user gets only that end user's faxes.
 
     A page carries `perPage`, `nextCursor` and `results`. Pass `nextCursor`
-    back as `cursor` for the next page, until it is `null`.
+    back as `cursor` for the next page. Stop when it is `null`.
 
     Args:
         direction (ListFaxesDirection | Unset):

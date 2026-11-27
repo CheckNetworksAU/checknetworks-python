@@ -28,12 +28,12 @@ class DataServiceQualificationResourcesItem:
         Attributes:
             type_ (DataServiceQualificationResourcesItemType):
             id (str):  Example: 1-UNI-D1.
-            status (str): A port is `Free` or `Used`. A copper pair is `Line In Use` (a service runs on it) or `Line Not In
-                Use` (a spare pair), in nbn's own words. Example: Used.
-            install_fee_applies (bool | Unset): (Copper pairs) True when a subsequent installation charge applies to
+            status (str): A port is `Free` or `Used`. A copper pair is `Line In Use`, which means a service runs on it, or
+                `Line Not In Use`, which means it is a spare pair. These are nbn's own words. Example: Used.
+            install_fee_applies (bool | Unset): Copper pairs only. True when a subsequent installation charge applies to
                 activating this pair.
-            service_id_match (bool | Unset): Present on NBN Service Transfer queries — true on the one resource carrying the
-                supplied serviceRef.
+            service_id_match (bool | Unset): Present on NBN Service Transfer queries. It is true on the one resource that
+                carries the `serviceRef` you supplied.
      """
 
     type_: DataServiceQualificationResourcesItemType

@@ -24,18 +24,19 @@ class PostDataProvisioningPppoeBody:
     """ 
         Attributes:
             order_number (str): The Order to provision (your PND reference or the carrier order number).
-            static_ip (bool | Unset): Hold the service's IPv4 address stable (and allow custom reverse DNS). Default: False.
-            ipv6 (bool | Unset): Provision IPv6 (a /64 on-link prefix and a delegated prefix). The delegated prefix size is
-                plan-dependent: /56 by default, or /48 where your plan or service is configured for it. Set false for an
-                IPv4-only service. Default: True.
-            username (str | Unset): (Optional) The name part of the PPPoE login — your realm is
-                appended, so do not include "@".
+            static_ip (bool | Unset): Hold the service's IPv4 address stable. This also allows custom reverse DNS. Default:
+                False.
+            ipv6 (bool | Unset): Provision IPv6, which is a /64 on-link prefix and a delegated prefix. The delegated prefix
+                size depends on the plan. It is /56 by default, or /48 where your plan or service is configured for it. Send
+                false for an IPv4-only service. Default: True.
+            username (str | Unset): The name part of the PPPoE login. We append your realm, so
+                don't include "@".
 
-                Letters, numbers, full stops, underscores and hyphens. Must
-                not already be in use.
+                Use letters, numbers, full stops, underscores and hyphens. It
+                must not already be in use.
                  Example: smith-family.
-            password (str | Unset): (Optional) The PPPoE password. Generated for you when not supplied. 8 to 64 printable
-                ASCII characters, with no single quote (') or backslash (\\): the same rule as a later change with PATCH
+            password (str | Unset): The PPPoE password. We generate one if you don't send it. Use 8 to 64 printable ASCII
+                characters, with no single quote (') or backslash (\\). The same rule applies to a later change with PATCH
                 /data/radius/{ref}/password.
      """
 

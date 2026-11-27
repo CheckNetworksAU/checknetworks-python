@@ -111,11 +111,11 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Make the group's services exactly this list. A listed service moves in
-    from any other group (a service is in at most one); a service left off
-    the list leaves groups and prints under Other. An empty list empties the
-    group. A service not on your account answers `422`. It applies from the
-    next invoice.
+    Makes the group's services exactly the list you send. A listed service
+    moves in from any other group, because a service is in at most one. A
+    service you leave off the list leaves its group and prints under Other.
+    An empty list empties the group. A service that is not on your account
+    answers `422`. The change applies from the next invoice.
 
     Args:
         group_id (UUID):
@@ -156,11 +156,11 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Make the group's services exactly this list. A listed service moves in
-    from any other group (a service is in at most one); a service left off
-    the list leaves groups and prints under Other. An empty list empties the
-    group. A service not on your account answers `422`. It applies from the
-    next invoice.
+    Makes the group's services exactly the list you send. A listed service
+    moves in from any other group, because a service is in at most one. A
+    service you leave off the list leaves its group and prints under Other.
+    An empty list empties the group. A service that is not on your account
+    answers `422`. The change applies from the next invoice.
 
     Args:
         group_id (UUID):
@@ -196,11 +196,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Make the group's services exactly this list. A listed service moves in
-    from any other group (a service is in at most one); a service left off
-    the list leaves groups and prints under Other. An empty list empties the
-    group. A service not on your account answers `422`. It applies from the
-    next invoice.
+    Makes the group's services exactly the list you send. A listed service
+    moves in from any other group, because a service is in at most one. A
+    service you leave off the list leaves its group and prints under Other.
+    An empty list empties the group. A service that is not on your account
+    answers `422`. The change applies from the next invoice.
 
     Args:
         group_id (UUID):
@@ -241,11 +241,11 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Make the group's services exactly this list. A listed service moves in
-    from any other group (a service is in at most one); a service left off
-    the list leaves groups and prints under Other. An empty list empties the
-    group. A service not on your account answers `422`. It applies from the
-    next invoice.
+    Makes the group's services exactly the list you send. A listed service
+    moves in from any other group, because a service is in at most one. A
+    service you leave off the list leaves its group and prints under Other.
+    An empty list empties the group. A service that is not on your account
+    answers `422`. The change applies from the next invoice.
 
     Args:
         group_id (UUID):

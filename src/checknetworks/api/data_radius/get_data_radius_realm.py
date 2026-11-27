@@ -100,13 +100,13 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusRealmResponse200]:
     """ Retrieve a Realm
 
-     Your realm and how many active users sit in it, or a realm you have
-    requested and where that request stands.
+     Returns your realm and how many active users sit in it. For a realm you
+    have requested, it shows where that request stands.
 
-    This is the resource the `Location` header of *Request a Realm* points
-    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
-    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
-    neither yours nor requested by you is a `404`.
+    The `Location` header of *Request a Realm* points here. Poll it until
+    `status` leaves `Pending`. `Active` means the realm is yours and you can
+    order PPPoE. `Rejected` carries the reason. A realm that is neither yours
+    nor requested by you is a `404`.
 
     Args:
         realm (str):
@@ -139,13 +139,13 @@ def sync(
 ) -> Error | GetDataRadiusRealmResponse200 | None:
     """ Retrieve a Realm
 
-     Your realm and how many active users sit in it, or a realm you have
-    requested and where that request stands.
+     Returns your realm and how many active users sit in it. For a realm you
+    have requested, it shows where that request stands.
 
-    This is the resource the `Location` header of *Request a Realm* points
-    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
-    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
-    neither yours nor requested by you is a `404`.
+    The `Location` header of *Request a Realm* points here. Poll it until
+    `status` leaves `Pending`. `Active` means the realm is yours and you can
+    order PPPoE. `Rejected` carries the reason. A realm that is neither yours
+    nor requested by you is a `404`.
 
     Args:
         realm (str):
@@ -173,13 +173,13 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusRealmResponse200]:
     """ Retrieve a Realm
 
-     Your realm and how many active users sit in it, or a realm you have
-    requested and where that request stands.
+     Returns your realm and how many active users sit in it. For a realm you
+    have requested, it shows where that request stands.
 
-    This is the resource the `Location` header of *Request a Realm* points
-    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
-    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
-    neither yours nor requested by you is a `404`.
+    The `Location` header of *Request a Realm* points here. Poll it until
+    `status` leaves `Pending`. `Active` means the realm is yours and you can
+    order PPPoE. `Rejected` carries the reason. A realm that is neither yours
+    nor requested by you is a `404`.
 
     Args:
         realm (str):
@@ -212,13 +212,13 @@ async def asyncio(
 ) -> Error | GetDataRadiusRealmResponse200 | None:
     """ Retrieve a Realm
 
-     Your realm and how many active users sit in it, or a realm you have
-    requested and where that request stands.
+     Returns your realm and how many active users sit in it. For a realm you
+    have requested, it shows where that request stands.
 
-    This is the resource the `Location` header of *Request a Realm* points
-    at. Poll it until `status` leaves `Pending`: `Active` means the realm is
-    yours and PPPoE can be ordered; `Rejected` carries the reason. A realm
-    neither yours nor requested by you is a `404`.
+    The `Location` header of *Request a Realm* points here. Poll it until
+    `status` leaves `Pending`. `Active` means the realm is yours and you can
+    order PPPoE. `Rejected` carries the reason. A realm that is neither yours
+    nor requested by you is a `404`.
 
     Args:
         realm (str):

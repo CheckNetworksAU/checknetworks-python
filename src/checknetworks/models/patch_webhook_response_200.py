@@ -26,8 +26,10 @@ T = TypeVar("T", bound="PatchWebhookResponse200")
 class PatchWebhookResponse200:
     """ 
         Attributes:
-            result (WebhookSubscription): A registered webhook endpoint. The signing secret is returned once — at
-                registration or rotation — and is never readable afterwards.
+            result (WebhookSubscription): A registered webhook endpoint. We return the signing secret once, at registration
+                or rotation. You cannot read it afterwards. An endpoint a key limited to one end user registers belongs to that
+                end user. It gets only that end user's SMS and fax events. Under `/webhooks` only keys for that end user see it.
+                You can list and remove it with `/end-users/{endUser}/webhooks`.
             secret (str | Unset): Present only when `rotateSecret` was true — shown once.
      """
 

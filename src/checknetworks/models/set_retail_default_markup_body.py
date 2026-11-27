@@ -28,12 +28,12 @@ class SetRetailDefaultMarkupBody:
         Attributes:
             default_markup_pct (float | None | str | Unset): The markup, a percentage of what we charge you, as a number or
                 a numeric string ("30.00"), from 0 to 9999. Null clears it. Example: 30.
-            markups_by_type (SetRetailDefaultMarkupBodyMarkupsByType | Unset): Your markups by product type, the whole set:
-                a type left out,
-                or sent as null, uses the default markup. Keyed by the
-                product's service category (for example `hosted_pbx`,
+            markups_by_type (SetRetailDefaultMarkupBodyMarkupsByType | Unset): Your markups by product type, the whole set.
+                A type you leave
+                out, or send as null, uses the default markup. Key each markup
+                by the product's service category. Examples are `hosted_pbx`,
                 `data_and_internet`, `payg_sip_channels`,
-                `au_geographic_numbers`, `sms`, `au_mobile_calls`). Example: {'hosted_pbx': 40, 'data_and_internet': '25.00'}.
+                `au_geographic_numbers`, `sms` and `au_mobile_calls`. Example: {'hosted_pbx': 40, 'data_and_internet': '25.00'}.
      """
 
     default_markup_pct: float | None | str | Unset = UNSET

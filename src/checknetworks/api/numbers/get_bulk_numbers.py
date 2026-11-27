@@ -110,7 +110,7 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    What a `POST /numbers/bulk` call did to each number.
+    Returns what a `POST /numbers/bulk` call did to each number.
 
     Args:
         job_id (UUID):
@@ -145,7 +145,7 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    What a `POST /numbers/bulk` call did to each number.
+    Returns what a `POST /numbers/bulk` call did to each number.
 
     Args:
         job_id (UUID):
@@ -175,7 +175,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    What a `POST /numbers/bulk` call did to each number.
+    Returns what a `POST /numbers/bulk` call did to each number.
 
     Args:
         job_id (UUID):
@@ -210,7 +210,7 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    What a `POST /numbers/bulk` call did to each number.
+    Returns what a `POST /numbers/bulk` call did to each number.
 
     Args:
         job_id (UUID):

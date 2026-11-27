@@ -31,7 +31,7 @@ class PatchOpticommAppointmentBody:
             external_id (str | Unset):
             appointment_slot (PatchOpticommAppointmentBodyAppointmentSlot | Unset):
             end_user_contact (list[PatchOpticommAppointmentBodyEndUserContactItem] | Unset):
-            site_access (PatchOpticommAppointmentBodySiteAccess | Unset): The full upstream site-access block.
+            site_access (PatchOpticommAppointmentBodySiteAccess | Unset): The carrier's full site-access block.
      """
 
     external_id: str | Unset = UNSET

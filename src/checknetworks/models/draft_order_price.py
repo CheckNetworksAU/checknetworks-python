@@ -20,8 +20,8 @@ T = TypeVar("T", bound="DraftOrderPrice")
 
 @_attrs_define
 class DraftOrderPrice:
-    """ A draft data order's price today: the monthly charge and the one-off charges it will start, at your prices, each ex
-    GST, GST and inc GST, as a data order's `price`.
+    """ A draft data order's price today. It holds the monthly charge and the one-off charges the order will start, at your
+    prices. Each comes as ex GST, GST and inc GST, as on a data order's `price`.
 
         Attributes:
             currency (str):  Example: AUD.

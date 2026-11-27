@@ -35,8 +35,8 @@ class GetDataSqBatchResponse200Result:
                 https://api.checknetworks.tools/v2/data/sq/batches/0b6f3c1e-5a4d-4d0e-9f7a-1c2b3d4e5f60.
             reference (None | str): Your name for the batch, as you sent it. A batch uploaded in the portal carries its file
                 name. Example: Tender 2026-11.
-            status (DataSqBatchStatus): `completed` once every row has its result. Rows are qualified one by one on our
-                side, usually within minutes; poll this batch to follow it.
+            status (DataSqBatchStatus): `completed` once every row has its result. We qualify rows one by one, usually
+                within minutes. Poll this batch to follow it.
             counts (DataSqBatchCounts):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):

@@ -21,81 +21,75 @@ T = TypeVar("T", bound="GeographicAddress")
 
 @_attrs_define
 class GeographicAddress:
-    """ An nbn address as Kinetix returns it: each field only when nbn holds it, coordinates as strings.
+    """ An nbn address in nbn's own shape. Each field appears only when nbn holds it. Coordinates are strings.
 
         Attributes:
-            id (str | Unset): NBN Location ID
+            id (str | Unset): The NBN Location ID.
             href (str | Unset): Link to this address, `/nbn/address/{locId}`, on this API. Present only when the carrier
                 sent a link.
-            formatted_address (str | Unset): Human-readable single-line form of the address. Example: Lot 708 16 De Vecchi
-                Cl, Edmonton, QLD.
-            lot_number (str | Unset): The Lot number is a reference number allocated to a property for subdivision
-                administration purposes prior to road numbering.
+            formatted_address (str | Unset): The address on a single line, for a person to read. Example: Lot 708 16 De
+                Vecchi Cl, Edmonton, QLD.
+            lot_number (str | Unset): The Lot number. It is a reference number allocated to a property for subdivision
+                administration before road numbering.
 
-                Usage: Where an official Road number has not been assigned, this field may be used for postal purposes as well
-                as the physical identification of an address site.
+                Where an official Road number has not been assigned, this field can be used for postal purposes and to identify
+                the address site.
             plan_number (str | Unset): The deposited plan number allocated to a property for subdivision administration
-                purposes prior to road numbering in addition to the Lot number.
-            road_number_1 (str | Unset): Identifies the number of the address in the road or thoroughfare and for a ranged
-                address is the start number.
-                The data element may include an alphabetic prefix. The data element may include an alphabetic suffix.
-            road_number_2 (str | Unset): Identifies the last number for a ranged address in the road or thoroughfare.
-                The data element may include an alphabetic prefix. The data element may include an alphabetic suffix.
-                This data element is used for ranged street numbers otherwise it is left blank.
-            road_name (str | Unset): The name of the road/thoroughfare applicable to the address site or complex.
-                Only the road name should be stored in this data element.
-            road_type_code (str | Unset): The abbreviation code used to distinguish the type of road/thoroughfare applicable
-                to the address site/complex.
-            road_suffix_code (str | Unset): The abbreviation code used to represent the suffix of road/thoroughfare
-                applicable to the address site/complex.
-            locality_name (str | Unset): The name of the locality/suburb of the address.
+                before road numbering, in addition to the Lot number.
+            road_number_1 (str | Unset): The number of the address in the road or thoroughfare. For a ranged address it is
+                the start number.
+                It can include an alphabetic prefix and an alphabetic suffix.
+            road_number_2 (str | Unset): The last number for a ranged address in the road or thoroughfare.
+                It can include an alphabetic prefix and an alphabetic suffix.
+                It is used for ranged street numbers. Otherwise it is blank.
+            road_name (str | Unset): The name of the road or thoroughfare for the address site or complex.
+                It holds only the road name.
+            road_type_code (str | Unset): The abbreviation code for the type of road or thoroughfare for the address site or
+                complex.
+            road_suffix_code (str | Unset): The abbreviation code for the suffix of the road or thoroughfare for the address
+                site or complex.
+            locality_name (str | Unset): The name of the locality or suburb of the address.
             postcode (str | Unset): The Australian numeric descriptor for a postal delivery area, aligned with locality,
-                suburb or place
+                suburb or place.
 
-                *Mandatory if stateTerritoryCode not provided
+                Required if `stateTerritoryCode` is not provided.
             state_territory_code (str | Unset): The State or Territory code of the address.
 
-                *Mandatory if postcode not provided
-            gnaf_id (str | Unset): Geocoded National Address File (GNAF) ID
+                Required if `postcode` is not provided.
+            gnaf_id (str | Unset): The Geocoded National Address File (GNAF) ID.
             country (str | Unset): Country of the address. Always "Australia".
-            secondary_complex_name (str | Unset): Name associated with a building or area within a complex site.
-                This data element may represent the name given to an entire building within an address site that has its own
-                separate address.
-            unit_type_code (str | Unset): Sub dwelling unit type code.
-                Within a complex, an abbreviation used to distinguish the type of an address found within a building / sub-
-                complex or marina.
-            unit_number (str | Unset): Sub-dwelling unit number.
-                Within a complex, a number used to distinguish an address found within a building / sub-complex or marina.
-                The data element may include a leading alphabetic prefix. The data element may include a trailing alphabetic
-                suffix.
-            level_type_code (str | Unset): Within a complex, an abbreviation used to distinguish the floor or level of a
-                multi-storey building/sub-complex.
-            level_number (str | Unset): Within a complex, the number of the floor or level of a multi-storey building/ sub-
-                complex.
-                The data element may include a leading alphabetic prefix. The data element may include a trailing alphabetic
-                suffix.
-            address_site_name (str | Unset): Synonyms: Building property name, Primary Complex name
+            secondary_complex_name (str | Unset): The name of a building or area within a complex site.
+                It can be the name of an entire building within an address site that has its own separate address.
+            unit_type_code (str | Unset): The sub-dwelling unit type code.
+                Within a complex, an abbreviation for the type of an address found within a building, sub-complex or marina.
+            unit_number (str | Unset): The sub-dwelling unit number.
+                Within a complex, a number that identifies an address found within a building, sub-complex or marina.
+                It can include a leading alphabetic prefix and a trailing alphabetic suffix.
+            level_type_code (str | Unset): Within a complex, an abbreviation for the floor or level of a multi-storey
+                building or sub-complex.
+            level_number (str | Unset): Within a complex, the number of the floor or level of a multi-storey building or
+                sub-complex.
+                It can include a leading alphabetic prefix and a trailing alphabetic suffix.
+            address_site_name (str | Unset): Also known as the Building property name or Primary Complex name.
 
-                The official place name or culturally accepted common usage name for an address site, including the name of a
-                building, homestead, building complex, agricultural property, park or unbounded address site. This data element
-                represents the name given to an entire building or address site
-            complex_road_number_1 (str | Unset): Within a complex, identifies the number of the address in the road or
-                thoroughfare and for a ranged address is the start number.
-            complex_road_number_2 (str | Unset): Within a complex, identifies the last number for a ranged address in the
-                road or thoroughfare.
-            complex_road_name (str | Unset): Within a complex, the name of the road /thoroughfare of the address. Within a
-                Road name it is possible to find what appears to be a Road type (eg. The Boulevard).
-                It is also possible to have a null Road type.
-            complex_road_type_code (str | Unset): Within a complex, an abbreviation used to distinguish the type of road /
+                The official place name, or the name in common use, for an address site. That includes the name of a building,
+                homestead, building complex, agricultural property, park or unbounded address site. It is the name of an entire
+                building or address site.
+            complex_road_number_1 (str | Unset): Within a complex, the number of the address in the road or thoroughfare.
+                For a ranged address it is the start number.
+            complex_road_number_2 (str | Unset): Within a complex, the last number for a ranged address in the road or
+                thoroughfare.
+            complex_road_name (str | Unset): Within a complex, the name of the road or thoroughfare of the address. A road
+                name can look as if it holds a road type, such as The Boulevard.
+                The road type can also be null.
+            complex_road_type_code (str | Unset): Within a complex, an abbreviation for the type of road or thoroughfare of
+                the address.
+            complex_road_suffix_code (str | Unset): Within a complex, an abbreviation for the suffix of the road or
                 thoroughfare of the address.
-            complex_road_suffix_code (str | Unset): Within a complex, an abbreviation representing the suffix of the road/
-                thoroughfare of the address.
-            location_descriptor (str | Unset): Additional descriptor that further identifies the location.
-            geographic_datum (str | Unset): Geographic datum of the address.
-            latitude (str | Unset): Geographic latitude coordinate of the address, as a decimal string. Example:
-                -17.02266881.
-            longitude (str | Unset): Geographic longitude coordinate of the address, as a decimal string. Example:
-                145.72657907.
+            location_descriptor (str | Unset): An extra descriptor that further identifies the location.
+            geographic_datum (str | Unset): The geographic datum of the address.
+            latitude (str | Unset): The latitude of the address, as a decimal string. Example: -17.02266881.
+            longitude (str | Unset): The longitude of the address, as a decimal string. Example: 145.72657907.
      """
 
     id: str | Unset = UNSET

@@ -110,11 +110,11 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Dispute all or part of an invoice, or one line of it, as the portal does.
-    The disputed amount is held off collection and reminders while the
-    dispute is open, and a support ticket is opened. Past the dispute window,
-    or for more than is disputable, this answers `422` naming `amount` or
-    `reason`. This never takes or refunds a payment.
+    Disputes all or part of an invoice, or one line of it, as the portal does.
+    While the dispute is open, we hold the disputed amount off collection and
+    reminders, and we open a support ticket. Past the dispute window, or for
+    more than is disputable, this answers `422` naming `amount` or `reason`.
+    This never takes or refunds a payment.
 
     Args:
         invoice_id (str):
@@ -155,11 +155,11 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Dispute all or part of an invoice, or one line of it, as the portal does.
-    The disputed amount is held off collection and reminders while the
-    dispute is open, and a support ticket is opened. Past the dispute window,
-    or for more than is disputable, this answers `422` naming `amount` or
-    `reason`. This never takes or refunds a payment.
+    Disputes all or part of an invoice, or one line of it, as the portal does.
+    While the dispute is open, we hold the disputed amount off collection and
+    reminders, and we open a support ticket. Past the dispute window, or for
+    more than is disputable, this answers `422` naming `amount` or `reason`.
+    This never takes or refunds a payment.
 
     Args:
         invoice_id (str):
@@ -195,11 +195,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Dispute all or part of an invoice, or one line of it, as the portal does.
-    The disputed amount is held off collection and reminders while the
-    dispute is open, and a support ticket is opened. Past the dispute window,
-    or for more than is disputable, this answers `422` naming `amount` or
-    `reason`. This never takes or refunds a payment.
+    Disputes all or part of an invoice, or one line of it, as the portal does.
+    While the dispute is open, we hold the disputed amount off collection and
+    reminders, and we open a support ticket. Past the dispute window, or for
+    more than is disputable, this answers `422` naming `amount` or `reason`.
+    This never takes or refunds a payment.
 
     Args:
         invoice_id (str):
@@ -240,11 +240,11 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Dispute all or part of an invoice, or one line of it, as the portal does.
-    The disputed amount is held off collection and reminders while the
-    dispute is open, and a support ticket is opened. Past the dispute window,
-    or for more than is disputable, this answers `422` naming `amount` or
-    `reason`. This never takes or refunds a payment.
+    Disputes all or part of an invoice, or one line of it, as the portal does.
+    While the dispute is open, we hold the disputed amount off collection and
+    reminders, and we open a support ticket. Past the dispute window, or for
+    more than is disputable, this answers `422` naming `amount` or `reason`.
+    This never takes or refunds a payment.
 
     Args:
         invoice_id (str):

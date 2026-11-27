@@ -199,26 +199,26 @@ def sync_detailed(
      >**Required Scope(s):** billing:read
 
     Returns a paginated list of the payments received on your account, newest
-    first, each with the invoices it settled and how much of each. Use it with
-    [List Invoices](#tag/Account/operation/list_invoices) and
+    first. Each payment lists the invoices it settled and how much of each. Use
+    it with [List Invoices](#tag/Account/operation/list_invoices) and
     [List Credit Notes](#tag/Account/operation/list_credit_notes) to reconcile
     what you paid against what you were invoiced.
 
-    A payment later dishonoured by your bank stays in the list with
-    `status: reversed`, so the money's return is visible too. Its `invoices`
+    A payment your bank later dishonours stays in the list with
+    `status: reversed`, so you can see the money's return too. Its `invoices`
     are the ones it settled before the reversal.
 
-    To walk every payment while new ones arrive, follow `nextCursor`: pass it
+    To walk every payment while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. `q` searches the payment reference.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    payment, with `invoices` as a JSON array in its cell); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    payment. `invoices` is a JSON array in its cell. `ndjson` returns
+    `application/x-ndjson`, with one JSON object per line, each identical to a
+    `results[]` item. An unrecognised `format` returns `422`.
 
     Args:
         format_ (ListPaymentsFormat | Unset):
@@ -287,26 +287,26 @@ def sync(
      >**Required Scope(s):** billing:read
 
     Returns a paginated list of the payments received on your account, newest
-    first, each with the invoices it settled and how much of each. Use it with
-    [List Invoices](#tag/Account/operation/list_invoices) and
+    first. Each payment lists the invoices it settled and how much of each. Use
+    it with [List Invoices](#tag/Account/operation/list_invoices) and
     [List Credit Notes](#tag/Account/operation/list_credit_notes) to reconcile
     what you paid against what you were invoiced.
 
-    A payment later dishonoured by your bank stays in the list with
-    `status: reversed`, so the money's return is visible too. Its `invoices`
+    A payment your bank later dishonours stays in the list with
+    `status: reversed`, so you can see the money's return too. Its `invoices`
     are the ones it settled before the reversal.
 
-    To walk every payment while new ones arrive, follow `nextCursor`: pass it
+    To walk every payment while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. `q` searches the payment reference.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    payment, with `invoices` as a JSON array in its cell); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    payment. `invoices` is a JSON array in its cell. `ndjson` returns
+    `application/x-ndjson`, with one JSON object per line, each identical to a
+    `results[]` item. An unrecognised `format` returns `422`.
 
     Args:
         format_ (ListPaymentsFormat | Unset):
@@ -370,26 +370,26 @@ async def asyncio_detailed(
      >**Required Scope(s):** billing:read
 
     Returns a paginated list of the payments received on your account, newest
-    first, each with the invoices it settled and how much of each. Use it with
-    [List Invoices](#tag/Account/operation/list_invoices) and
+    first. Each payment lists the invoices it settled and how much of each. Use
+    it with [List Invoices](#tag/Account/operation/list_invoices) and
     [List Credit Notes](#tag/Account/operation/list_credit_notes) to reconcile
     what you paid against what you were invoiced.
 
-    A payment later dishonoured by your bank stays in the list with
-    `status: reversed`, so the money's return is visible too. Its `invoices`
+    A payment your bank later dishonours stays in the list with
+    `status: reversed`, so you can see the money's return too. Its `invoices`
     are the ones it settled before the reversal.
 
-    To walk every payment while new ones arrive, follow `nextCursor`: pass it
+    To walk every payment while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. `q` searches the payment reference.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    payment, with `invoices` as a JSON array in its cell); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    payment. `invoices` is a JSON array in its cell. `ndjson` returns
+    `application/x-ndjson`, with one JSON object per line, each identical to a
+    `results[]` item. An unrecognised `format` returns `422`.
 
     Args:
         format_ (ListPaymentsFormat | Unset):
@@ -458,26 +458,26 @@ async def asyncio(
      >**Required Scope(s):** billing:read
 
     Returns a paginated list of the payments received on your account, newest
-    first, each with the invoices it settled and how much of each. Use it with
-    [List Invoices](#tag/Account/operation/list_invoices) and
+    first. Each payment lists the invoices it settled and how much of each. Use
+    it with [List Invoices](#tag/Account/operation/list_invoices) and
     [List Credit Notes](#tag/Account/operation/list_credit_notes) to reconcile
     what you paid against what you were invoiced.
 
-    A payment later dishonoured by your bank stays in the list with
-    `status: reversed`, so the money's return is visible too. Its `invoices`
+    A payment your bank later dishonours stays in the list with
+    `status: reversed`, so you can see the money's return too. Its `invoices`
     are the ones it settled before the reversal.
 
-    To walk every payment while new ones arrive, follow `nextCursor`: pass it
+    To walk every payment while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. `q` searches the payment reference.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    result set as a single download instead of paged JSON. `page`/`perPage` are
-    ignored in this mode. `csv` returns `text/csv` (header row + one row per
-    payment, with `invoices` as a JSON array in its cell); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    result set as one download instead of paged JSON, and `page` and `perPage`
+    are ignored. `csv` returns `text/csv`, with a header row and one row per
+    payment. `invoices` is a JSON array in its cell. `ndjson` returns
+    `application/x-ndjson`, with one JSON object per line, each identical to a
+    `results[]` item. An unrecognised `format` returns `422`.
 
     Args:
         format_ (ListPaymentsFormat | Unset):

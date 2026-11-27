@@ -132,15 +132,15 @@ def sync_detailed(
 ) -> Response[Error | MoveFaxPlanNumberResponse200]:
     """ Move a Number to Another Fax Plan
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
     Moves the number to another of your open fax plans in one step. Its sender
     addresses and Fax to Email route move with it, and each plan is charged
     for the days it held the number.
 
-    Refused with `422` when the target plan cannot take the number: a Fax
-    Bundle that already has its number, or an end user's plan when the number
-    is not on that end user's services.
+    The call answers `422` when the target plan cannot take the number. That
+    is a Fax Bundle that already has its number, or an end user's plan when
+    the number is not on that end user's services.
 
     Args:
         plan_id (UUID):
@@ -182,15 +182,15 @@ def sync(
 ) -> Error | MoveFaxPlanNumberResponse200 | None:
     """ Move a Number to Another Fax Plan
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
     Moves the number to another of your open fax plans in one step. Its sender
     addresses and Fax to Email route move with it, and each plan is charged
     for the days it held the number.
 
-    Refused with `422` when the target plan cannot take the number: a Fax
-    Bundle that already has its number, or an end user's plan when the number
-    is not on that end user's services.
+    The call answers `422` when the target plan cannot take the number. That
+    is a Fax Bundle that already has its number, or an end user's plan when
+    the number is not on that end user's services.
 
     Args:
         plan_id (UUID):
@@ -227,15 +227,15 @@ async def asyncio_detailed(
 ) -> Response[Error | MoveFaxPlanNumberResponse200]:
     """ Move a Number to Another Fax Plan
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
     Moves the number to another of your open fax plans in one step. Its sender
     addresses and Fax to Email route move with it, and each plan is charged
     for the days it held the number.
 
-    Refused with `422` when the target plan cannot take the number: a Fax
-    Bundle that already has its number, or an end user's plan when the number
-    is not on that end user's services.
+    The call answers `422` when the target plan cannot take the number. That
+    is a Fax Bundle that already has its number, or an end user's plan when
+    the number is not on that end user's services.
 
     Args:
         plan_id (UUID):
@@ -277,15 +277,15 @@ async def asyncio(
 ) -> Error | MoveFaxPlanNumberResponse200 | None:
     """ Move a Number to Another Fax Plan
 
-     >**Required Scope(s):** voice:update
+     >**Required Scope(s):** fax:update
 
     Moves the number to another of your open fax plans in one step. Its sender
     addresses and Fax to Email route move with it, and each plan is charged
     for the days it held the number.
 
-    Refused with `422` when the target plan cannot take the number: a Fax
-    Bundle that already has its number, or an end user's plan when the number
-    is not on that end user's services.
+    The call answers `422` when the target plan cannot take the number. That
+    is a Fax Bundle that already has its number, or an end user's plan when
+    the number is not on that end user's services.
 
     Args:
         plan_id (UUID):

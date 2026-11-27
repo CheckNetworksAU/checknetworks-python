@@ -29,7 +29,8 @@ class GetEndUserInvoiceGroupResponse200Result:
     """ 
         Attributes:
             id (UUID): The group's public id. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
-            name (str): Unique among the owner's groups, ignoring case. At most 100 characters. Example: Brisbane office.
+            name (str): The group's name. It is unique among the owner's groups, ignoring case. It can be at most 100
+                characters. Example: Brisbane office.
             service_count (int): How many services are in the group. Example: 3.
             description (None | str | Unset): The billing description printed under the group's heading. Example: Level 3,
                 100 Eagle St.

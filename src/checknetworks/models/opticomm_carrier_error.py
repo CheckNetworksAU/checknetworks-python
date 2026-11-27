@@ -21,9 +21,9 @@ T = TypeVar("T", bound="OpticommCarrierError")
 
 @_attrs_define
 class OpticommCarrierError:
-    """ Opticomm's own error object, relayed verbatim when the carrier rejected the request — the same shape their API
-    documents, so an integration built against Opticomm reads it unchanged. Errors that originate with Check Networks
-    (authentication, scopes, validation, ownership) use the standard `Error` envelope instead.
+    """ Opticomm's own error object, relayed verbatim when the carrier rejected the request. It has the shape their API
+    documents, so an integration built against Opticomm reads it unchanged. Errors that start with us (authentication,
+    scopes, validation, ownership) use the standard `Error` envelope instead.
 
         Attributes:
             code (float | Unset): The carrier's application error code.

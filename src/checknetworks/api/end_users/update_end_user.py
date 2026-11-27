@@ -138,19 +138,21 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Changes any of the end user's details; a field you leave out stays as
+    Changes any of the end user's details. A field you leave out stays as
     it is. The rules are those of the End User form in the portal.
 
-    - **Addresses** are refused here (422). Change them with
-      `PATCH /end-users/{endUser}/addresses`, which also updates the
+    - **Addresses**: this call refuses them with 422. Change them with
+      `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
       the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused (422).
-    - **Archived** end users are not changed (409). Restore them first.
-    - **Time zone**: their bills are cut on `timezone`, and their portal shows
-      times in it. A change applies from their next billing period: the
-      period already open keeps the zone it started in. Null is your zone.
+      `altContactName` or `altContactPhone` is refused with 422.
+    - **Archived** end users are not changed. The call answers 409. Restore
+      them first.
+    - **Time zone**: we cut their bills on `timezone`, and their portal
+      shows times in it. A change applies from their next billing period.
+      The period already open keeps the zone it started in. Null is your
+      zone.
 
     Args:
         end_user (str):
@@ -191,19 +193,21 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Changes any of the end user's details; a field you leave out stays as
+    Changes any of the end user's details. A field you leave out stays as
     it is. The rules are those of the End User form in the portal.
 
-    - **Addresses** are refused here (422). Change them with
-      `PATCH /end-users/{endUser}/addresses`, which also updates the
+    - **Addresses**: this call refuses them with 422. Change them with
+      `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
       the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused (422).
-    - **Archived** end users are not changed (409). Restore them first.
-    - **Time zone**: their bills are cut on `timezone`, and their portal shows
-      times in it. A change applies from their next billing period: the
-      period already open keeps the zone it started in. Null is your zone.
+      `altContactName` or `altContactPhone` is refused with 422.
+    - **Archived** end users are not changed. The call answers 409. Restore
+      them first.
+    - **Time zone**: we cut their bills on `timezone`, and their portal
+      shows times in it. A change applies from their next billing period.
+      The period already open keeps the zone it started in. Null is your
+      zone.
 
     Args:
         end_user (str):
@@ -239,19 +243,21 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Changes any of the end user's details; a field you leave out stays as
+    Changes any of the end user's details. A field you leave out stays as
     it is. The rules are those of the End User form in the portal.
 
-    - **Addresses** are refused here (422). Change them with
-      `PATCH /end-users/{endUser}/addresses`, which also updates the
+    - **Addresses**: this call refuses them with 422. Change them with
+      `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
       the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused (422).
-    - **Archived** end users are not changed (409). Restore them first.
-    - **Time zone**: their bills are cut on `timezone`, and their portal shows
-      times in it. A change applies from their next billing period: the
-      period already open keeps the zone it started in. Null is your zone.
+      `altContactName` or `altContactPhone` is refused with 422.
+    - **Archived** end users are not changed. The call answers 409. Restore
+      them first.
+    - **Time zone**: we cut their bills on `timezone`, and their portal
+      shows times in it. A change applies from their next billing period.
+      The period already open keeps the zone it started in. Null is your
+      zone.
 
     Args:
         end_user (str):
@@ -292,19 +298,21 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Changes any of the end user's details; a field you leave out stays as
+    Changes any of the end user's details. A field you leave out stays as
     it is. The rules are those of the End User form in the portal.
 
-    - **Addresses** are refused here (422). Change them with
-      `PATCH /end-users/{endUser}/addresses`, which also updates the
+    - **Addresses**: this call refuses them with 422. Change them with
+      `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
       the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused (422).
-    - **Archived** end users are not changed (409). Restore them first.
-    - **Time zone**: their bills are cut on `timezone`, and their portal shows
-      times in it. A change applies from their next billing period: the
-      period already open keeps the zone it started in. Null is your zone.
+      `altContactName` or `altContactPhone` is refused with 422.
+    - **Archived** end users are not changed. The call answers 409. Restore
+      them first.
+    - **Time zone**: we cut their bills on `timezone`, and their portal
+      shows times in it. A change applies from their next billing period.
+      The period already open keeps the zone it started in. Null is your
+      zone.
 
     Args:
         end_user (str):

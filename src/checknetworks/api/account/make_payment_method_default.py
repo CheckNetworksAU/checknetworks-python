@@ -94,8 +94,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Make a stored method the default. A method not on your account answers
-    `404`. This never takes a payment.
+    Makes a stored method the default. A method that is not on your account
+    answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -133,8 +133,8 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Make a stored method the default. A method not on your account answers
-    `404`. This never takes a payment.
+    Makes a stored method the default. A method that is not on your account
+    answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -167,8 +167,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Make a stored method the default. A method not on your account answers
-    `404`. This never takes a payment.
+    Makes a stored method the default. A method that is not on your account
+    answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -206,8 +206,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Make a stored method the default. A method not on your account answers
-    `404`. This never takes a payment.
+    Makes a stored method the default. A method that is not on your account
+    answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):

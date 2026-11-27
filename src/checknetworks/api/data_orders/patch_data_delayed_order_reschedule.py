@@ -145,8 +145,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    Changes when a Delayed Order will be submitted to its carrier. The
-    order remains held (nothing is sent) until the new time.
+    Changes when a Delayed Order is submitted to its carrier. We keep
+    holding the order, and send nothing, until the new time.
 
     Args:
         delayed_order_ref (str):
@@ -187,8 +187,8 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    Changes when a Delayed Order will be submitted to its carrier. The
-    order remains held (nothing is sent) until the new time.
+    Changes when a Delayed Order is submitted to its carrier. We keep
+    holding the order, and send nothing, until the new time.
 
     Args:
         delayed_order_ref (str):
@@ -224,8 +224,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    Changes when a Delayed Order will be submitted to its carrier. The
-    order remains held (nothing is sent) until the new time.
+    Changes when a Delayed Order is submitted to its carrier. We keep
+    holding the order, and send nothing, until the new time.
 
     Args:
         delayed_order_ref (str):
@@ -266,8 +266,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    Changes when a Delayed Order will be submitted to its carrier. The
-    order remains held (nothing is sent) until the new time.
+    Changes when a Delayed Order is submitted to its carrier. We keep
+    holding the order, and send nothing, until the new time.
 
     Args:
         delayed_order_ref (str):

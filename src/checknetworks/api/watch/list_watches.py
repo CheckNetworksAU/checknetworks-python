@@ -164,10 +164,10 @@ def sync_detailed(
 
     Everything your account is currently watching.
 
-    Removed watches are kept as `disabled` records rather than deleted; they
-    are excluded by default. Pass `status=disabled` for them alone, or
-    `status=all` for both. Newest first; `q` searches the reference and its
-    type.
+    We keep a removed watch as a `disabled` record rather than delete it.
+    The list leaves them out by default. Pass `status=disabled` for them
+    alone, or `status=all` for both. The list is newest first. `q` searches
+    the reference and its type.
 
     Args:
         status (list[ListWatchesStatusItem] | Unset):
@@ -225,10 +225,10 @@ def sync(
 
     Everything your account is currently watching.
 
-    Removed watches are kept as `disabled` records rather than deleted; they
-    are excluded by default. Pass `status=disabled` for them alone, or
-    `status=all` for both. Newest first; `q` searches the reference and its
-    type.
+    We keep a removed watch as a `disabled` record rather than delete it.
+    The list leaves them out by default. Pass `status=disabled` for them
+    alone, or `status=all` for both. The list is newest first. `q` searches
+    the reference and its type.
 
     Args:
         status (list[ListWatchesStatusItem] | Unset):
@@ -281,10 +281,10 @@ async def asyncio_detailed(
 
     Everything your account is currently watching.
 
-    Removed watches are kept as `disabled` records rather than deleted; they
-    are excluded by default. Pass `status=disabled` for them alone, or
-    `status=all` for both. Newest first; `q` searches the reference and its
-    type.
+    We keep a removed watch as a `disabled` record rather than delete it.
+    The list leaves them out by default. Pass `status=disabled` for them
+    alone, or `status=all` for both. The list is newest first. `q` searches
+    the reference and its type.
 
     Args:
         status (list[ListWatchesStatusItem] | Unset):
@@ -342,10 +342,10 @@ async def asyncio(
 
     Everything your account is currently watching.
 
-    Removed watches are kept as `disabled` records rather than deleted; they
-    are excluded by default. Pass `status=disabled` for them alone, or
-    `status=all` for both. Newest first; `q` searches the reference and its
-    type.
+    We keep a removed watch as a `disabled` record rather than delete it.
+    The list leaves them out by default. Pass `status=disabled` for them
+    alone, or `status=all` for both. The list is newest first. `q` searches
+    the reference and its type.
 
     Args:
         status (list[ListWatchesStatusItem] | Unset):

@@ -102,8 +102,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One payment we received, with the invoices it settled. Another account's
-    payment answers `404`.
+    Returns one payment we received, with the invoices it settled. Another
+    account's payment answers `404`.
 
     Args:
         payment_id (str):
@@ -138,8 +138,8 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    One payment we received, with the invoices it settled. Another account's
-    payment answers `404`.
+    Returns one payment we received, with the invoices it settled. Another
+    account's payment answers `404`.
 
     Args:
         payment_id (str):
@@ -169,8 +169,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One payment we received, with the invoices it settled. Another account's
-    payment answers `404`.
+    Returns one payment we received, with the invoices it settled. Another
+    account's payment answers `404`.
 
     Args:
         payment_id (str):
@@ -205,8 +205,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    One payment we received, with the invoices it settled. Another account's
-    payment answers `404`.
+    Returns one payment we received, with the invoices it settled. Another
+    account's payment answers `404`.
 
     Args:
         payment_id (str):

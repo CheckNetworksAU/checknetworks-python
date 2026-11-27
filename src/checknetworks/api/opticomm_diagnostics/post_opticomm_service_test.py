@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.opticomm_service_test_ack import OpticommServiceTestAck
 from ...models.post_opticomm_service_test_body import PostOpticommServiceTestBody
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostOpticommServiceTestBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,7 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceTestBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommServiceTestAck]:
     """ Request a Service Test
@@ -143,23 +145,23 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request a diagnostic test — the upstream npis-diagnostics surface's
-    only operation, with its own body shape: name the service
-    (`serviceRef.id`, the OAC #) and the test template
+    Requests a diagnostic test. This is the only operation on the carrier's
+    npis-diagnostics surface, and it has its own body shape. Name the
+    service (`serviceRef.id`, the OAC #) and the test template
     (`testSpecificationRef.id`, from the service's
-    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue).
-    Answers the carrier-style acknowledgement; upstream has no result
-    read — progress and results arrive by callback onto
+    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue). The
+    call answers the carrier-style acknowledgement. The carrier has no
+    result read. Progress and results arrive by callback onto
     `/opticomm/diagnostics/{testRef}`. A webhook subscribed to
     `diagnostic.completed` is told once the test finishes, with its result.
 
-    A test the service's delivery layer cannot run (the RADIUS-side tests
-    on a service where Check Networks provides the Layer 3) is refused
-    synchronously rather than failing later by callback. `externalId` is
-    YOUR reference and is held on the Check Networks side.
+    If the service's delivery layer can't run a test, we refuse it at once
+    instead of failing later by callback. An example is a RADIUS-side test
+    on a service where we provide the Layer 3. `externalId` is your
+    reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceTestBody):
 
     Raises:
@@ -187,7 +189,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceTestBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommServiceTestAck | None:
     """ Request a Service Test
@@ -196,23 +198,23 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request a diagnostic test — the upstream npis-diagnostics surface's
-    only operation, with its own body shape: name the service
-    (`serviceRef.id`, the OAC #) and the test template
+    Requests a diagnostic test. This is the only operation on the carrier's
+    npis-diagnostics surface, and it has its own body shape. Name the
+    service (`serviceRef.id`, the OAC #) and the test template
     (`testSpecificationRef.id`, from the service's
-    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue).
-    Answers the carrier-style acknowledgement; upstream has no result
-    read — progress and results arrive by callback onto
+    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue). The
+    call answers the carrier-style acknowledgement. The carrier has no
+    result read. Progress and results arrive by callback onto
     `/opticomm/diagnostics/{testRef}`. A webhook subscribed to
     `diagnostic.completed` is told once the test finishes, with its result.
 
-    A test the service's delivery layer cannot run (the RADIUS-side tests
-    on a service where Check Networks provides the Layer 3) is refused
-    synchronously rather than failing later by callback. `externalId` is
-    YOUR reference and is held on the Check Networks side.
+    If the service's delivery layer can't run a test, we refuse it at once
+    instead of failing later by callback. An example is a RADIUS-side test
+    on a service where we provide the Layer 3. `externalId` is your
+    reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceTestBody):
 
     Raises:
@@ -235,7 +237,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceTestBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommServiceTestAck]:
     """ Request a Service Test
@@ -244,23 +246,23 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request a diagnostic test — the upstream npis-diagnostics surface's
-    only operation, with its own body shape: name the service
-    (`serviceRef.id`, the OAC #) and the test template
+    Requests a diagnostic test. This is the only operation on the carrier's
+    npis-diagnostics surface, and it has its own body shape. Name the
+    service (`serviceRef.id`, the OAC #) and the test template
     (`testSpecificationRef.id`, from the service's
-    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue).
-    Answers the carrier-style acknowledgement; upstream has no result
-    read — progress and results arrive by callback onto
+    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue). The
+    call answers the carrier-style acknowledgement. The carrier has no
+    result read. Progress and results arrive by callback onto
     `/opticomm/diagnostics/{testRef}`. A webhook subscribed to
     `diagnostic.completed` is told once the test finishes, with its result.
 
-    A test the service's delivery layer cannot run (the RADIUS-side tests
-    on a service where Check Networks provides the Layer 3) is refused
-    synchronously rather than failing later by callback. `externalId` is
-    YOUR reference and is held on the Check Networks side.
+    If the service's delivery layer can't run a test, we refuse it at once
+    instead of failing later by callback. An example is a RADIUS-side test
+    on a service where we provide the Layer 3. `externalId` is your
+    reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceTestBody):
 
     Raises:
@@ -288,7 +290,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceTestBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommServiceTestAck | None:
     """ Request a Service Test
@@ -297,23 +299,23 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Request a diagnostic test — the upstream npis-diagnostics surface's
-    only operation, with its own body shape: name the service
-    (`serviceRef.id`, the OAC #) and the test template
+    Requests a diagnostic test. This is the only operation on the carrier's
+    npis-diagnostics surface, and it has its own body shape. Name the
+    service (`serviceRef.id`, the OAC #) and the test template
     (`testSpecificationRef.id`, from the service's
-    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue).
-    Answers the carrier-style acknowledgement; upstream has no result
-    read — progress and results arrive by callback onto
+    `/opticomm/diagnostics/service/{serviceRef}/test_types` catalogue). The
+    call answers the carrier-style acknowledgement. The carrier has no
+    result read. Progress and results arrive by callback onto
     `/opticomm/diagnostics/{testRef}`. A webhook subscribed to
     `diagnostic.completed` is told once the test finishes, with its result.
 
-    A test the service's delivery layer cannot run (the RADIUS-side tests
-    on a service where Check Networks provides the Layer 3) is refused
-    synchronously rather than failing later by callback. `externalId` is
-    YOUR reference and is held on the Check Networks side.
+    If the service's delivery layer can't run a test, we refuse it at once
+    instead of failing later by callback. An example is a RADIUS-side test
+    on a service where we provide the Layer 3. `externalId` is your
+    reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceTestBody):
 
     Raises:

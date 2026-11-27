@@ -44,15 +44,15 @@ class WebhookOutageData:
             affected_service_types (list[str] | Unset):
             premises_affected (int | None | Unset):
             responsible_party (None | str | Unset):
-            cause (None | str | Unset): `withheld` where the cause is not disclosable — said explicitly rather than sent as
-                null, so it is not mistaken for missing data.
+            cause (None | str | Unset): `withheld` where the cause is not disclosable. We say so explicitly rather than send
+                null, so you do not mistake it for missing data.
             cause_natural (bool | Unset):
             additional_info (None | str | Unset):
             first_published_at (datetime.datetime | None | Unset):
             last_rectified_at (datetime.datetime | None | Unset):
-            your_affected_service_count (int | Unset): How many of YOUR services fall in the outage's scope — including
-                services attributed to your own retail end-customers, which are yours to relay to. Lets you tell "one site" from
-                "everything you have in that area" without cross-referencing your inventory.
+            your_affected_service_count (int | Unset): How many of YOUR services fall in the outage's scope. It includes
+                services attributed to your own retail end customers, which are yours to relay to. Use it to tell "one site"
+                from "everything you have in that area" without cross-referencing your inventory.
             your_affected_service_types (list[str] | Unset): Which service families of yours are affected.
      """
 

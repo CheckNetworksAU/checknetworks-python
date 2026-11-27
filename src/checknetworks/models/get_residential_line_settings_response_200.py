@@ -26,8 +26,9 @@ T = TypeVar("T", bound="GetResidentialLineSettingsResponse200")
 class GetResidentialLineSettingsResponse200:
     """ 
         Attributes:
-            result (ResidentialLineSettings | Unset): A residential line's call settings: the same settings its end user can
-                change from the phone with star codes (*72 and *73 forwarding, *78 and *79 Do Not Disturb).
+            result (ResidentialLineSettings | Unset): A residential line's call settings. Its end user can change the same
+                settings from the phone with star codes. They are *72 and *73 for forwarding, and *78 and *79 for Do Not
+                Disturb.
      """
 
     result: ResidentialLineSettings | Unset = UNSET

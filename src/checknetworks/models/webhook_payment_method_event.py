@@ -27,17 +27,17 @@ T = TypeVar("T", bound="WebhookPaymentMethodEvent")
 
 @_attrs_define
 class WebhookPaymentMethodEvent:
-    """ The delivery envelope for `paymentMethod.expiring`: a card you pay us with expires soon, so add a new one before it
-    does. Sent once for each expiry date, alongside the email. Your end users' cards never send this.
+    """ The delivery envelope for `paymentMethod.expiring`. A card you pay us with expires soon. Add a new one before it
+    does. We send it once for each expiry date, alongside the email. Your end users' cards never send this.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookPaymentMethodEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookPaymentMethodEventData):
      """

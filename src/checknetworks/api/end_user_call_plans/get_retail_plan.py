@@ -111,9 +111,9 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns one of your own plans with its versions. `draftDrift` compares a
-    draft made from a supplier deck with the deck's current buy rates, as the
-    portal's publish step does; it is null for any other plan, and when
-    nothing is below cost.
+    draft made from a rate deck with the deck's current buy rates, as the
+    portal's publish step does. It is null for any other plan. It is also null
+    when nothing is below cost.
 
     Another account's plan, or a card that is not yours, answers `404`.
 
@@ -151,9 +151,9 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns one of your own plans with its versions. `draftDrift` compares a
-    draft made from a supplier deck with the deck's current buy rates, as the
-    portal's publish step does; it is null for any other plan, and when
-    nothing is below cost.
+    draft made from a rate deck with the deck's current buy rates, as the
+    portal's publish step does. It is null for any other plan. It is also null
+    when nothing is below cost.
 
     Another account's plan, or a card that is not yours, answers `404`.
 
@@ -186,9 +186,9 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns one of your own plans with its versions. `draftDrift` compares a
-    draft made from a supplier deck with the deck's current buy rates, as the
-    portal's publish step does; it is null for any other plan, and when
-    nothing is below cost.
+    draft made from a rate deck with the deck's current buy rates, as the
+    portal's publish step does. It is null for any other plan. It is also null
+    when nothing is below cost.
 
     Another account's plan, or a card that is not yours, answers `404`.
 
@@ -226,9 +226,9 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns one of your own plans with its versions. `draftDrift` compares a
-    draft made from a supplier deck with the deck's current buy rates, as the
-    portal's publish step does; it is null for any other plan, and when
-    nothing is below cost.
+    draft made from a rate deck with the deck's current buy rates, as the
+    portal's publish step does. It is null for any other plan. It is also null
+    when nothing is below cost.
 
     Another account's plan, or a card that is not yours, answers `404`.
 

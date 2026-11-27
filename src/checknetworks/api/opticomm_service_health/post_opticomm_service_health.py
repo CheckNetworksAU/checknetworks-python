@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.opticomm_service_health_ack import OpticommServiceHealthAck
 from ...models.post_opticomm_service_health_body import PostOpticommServiceHealthBody
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostOpticommServiceHealthBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,7 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceHealthBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommServiceHealthAck]:
     """ Request a Service Health Report
@@ -143,19 +145,19 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Ask the carrier to produce a fresh health report for a service — the
-    upstream npis-service-health surface's only operation, with its own
-    body (`oacId` + the fixed `specificationType`). Answers `202` with
-    the carrier-style acknowledgement; upstream has no report read — the
-    RAG report arrives by callback onto
+    Asks the carrier to produce a fresh health report for a service. This
+    is the only operation on the carrier's npis-service-health surface, and
+    it has its own body (`oacId` and the fixed `specificationType`). It
+    answers `202` with the carrier-style acknowledgement. The carrier has no
+    report read. The RAG report arrives by callback onto
     `/opticomm/service_health/{hrId}` and the service's reads. A webhook
-    subscribed to `serviceHealth.reportReady` is told once it has landed.
+    subscribed to `serviceHealth.reportReady` is told once the report has
+    landed.
 
-    `externalId` is YOUR reference and is held on the Check Networks
-    side.
+    `externalId` is your reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceHealthBody):
 
     Raises:
@@ -183,7 +185,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceHealthBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommServiceHealthAck | None:
     """ Request a Service Health Report
@@ -192,19 +194,19 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Ask the carrier to produce a fresh health report for a service — the
-    upstream npis-service-health surface's only operation, with its own
-    body (`oacId` + the fixed `specificationType`). Answers `202` with
-    the carrier-style acknowledgement; upstream has no report read — the
-    RAG report arrives by callback onto
+    Asks the carrier to produce a fresh health report for a service. This
+    is the only operation on the carrier's npis-service-health surface, and
+    it has its own body (`oacId` and the fixed `specificationType`). It
+    answers `202` with the carrier-style acknowledgement. The carrier has no
+    report read. The RAG report arrives by callback onto
     `/opticomm/service_health/{hrId}` and the service's reads. A webhook
-    subscribed to `serviceHealth.reportReady` is told once it has landed.
+    subscribed to `serviceHealth.reportReady` is told once the report has
+    landed.
 
-    `externalId` is YOUR reference and is held on the Check Networks
-    side.
+    `externalId` is your reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceHealthBody):
 
     Raises:
@@ -227,7 +229,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceHealthBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommServiceHealthAck]:
     """ Request a Service Health Report
@@ -236,19 +238,19 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Ask the carrier to produce a fresh health report for a service — the
-    upstream npis-service-health surface's only operation, with its own
-    body (`oacId` + the fixed `specificationType`). Answers `202` with
-    the carrier-style acknowledgement; upstream has no report read — the
-    RAG report arrives by callback onto
+    Asks the carrier to produce a fresh health report for a service. This
+    is the only operation on the carrier's npis-service-health surface, and
+    it has its own body (`oacId` and the fixed `specificationType`). It
+    answers `202` with the carrier-style acknowledgement. The carrier has no
+    report read. The RAG report arrives by callback onto
     `/opticomm/service_health/{hrId}` and the service's reads. A webhook
-    subscribed to `serviceHealth.reportReady` is told once it has landed.
+    subscribed to `serviceHealth.reportReady` is told once the report has
+    landed.
 
-    `externalId` is YOUR reference and is held on the Check Networks
-    side.
+    `externalId` is your reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceHealthBody):
 
     Raises:
@@ -276,7 +278,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostOpticommServiceHealthBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommServiceHealthAck | None:
     """ Request a Service Health Report
@@ -285,19 +287,19 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Ask the carrier to produce a fresh health report for a service — the
-    upstream npis-service-health surface's only operation, with its own
-    body (`oacId` + the fixed `specificationType`). Answers `202` with
-    the carrier-style acknowledgement; upstream has no report read — the
-    RAG report arrives by callback onto
+    Asks the carrier to produce a fresh health report for a service. This
+    is the only operation on the carrier's npis-service-health surface, and
+    it has its own body (`oacId` and the fixed `specificationType`). It
+    answers `202` with the carrier-style acknowledgement. The carrier has no
+    report read. The RAG report arrives by callback onto
     `/opticomm/service_health/{hrId}` and the service's reads. A webhook
-    subscribed to `serviceHealth.reportReady` is told once it has landed.
+    subscribed to `serviceHealth.reportReady` is told once the report has
+    landed.
 
-    `externalId` is YOUR reference and is held on the Check Networks
-    side.
+    `externalId` is your reference, and we hold it on our side.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommServiceHealthBody):
 
     Raises:

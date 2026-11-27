@@ -30,10 +30,10 @@ class PostWebhooksBody:
         Attributes:
             url (str):  Example: https://example.com/hooks/checknetworks.
             events (list[WebhookEventType]):
-            filters (WebhookFilters | Unset): Limits an endpoint to some services or end users. An event about a service is
-                sent when its service is in `serviceIds` or its end user is in `endUserIds`. An event about no service or end
-                user (an invoice, a ticket) is sent only when the endpoint names its type in `events`, not through `*`. Empty
-                lists, or no filters, mean every event the endpoint takes.
+            filters (WebhookFilters | Unset): Limits an endpoint to some services or end users. We send an event about a
+                service when its service is in `serviceIds` or its end user is in `endUserIds`. We send an event about no
+                service or end user, such as an invoice or a ticket, only when the endpoint names its type in `events`. `*` does
+                not cover it. Empty lists, or no filters, mean every event the endpoint takes.
      """
 
     url: str

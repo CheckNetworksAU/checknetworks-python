@@ -31,7 +31,7 @@ class UpdateTrunkResponse200:
         Attributes:
             result (SipTrunk | Unset):
             calling_permissions_kept (list[UpdateTrunkResponse200CallingPermissionsKeptItem] | Unset): Present only when
-                `callingPermissions` left out a class that is always on: the trunk keeps it, since 000 and freecall are never
+                `callingPermissions` left out a class that is always on. The trunk keeps it, because 000 and freecall are never
                 barred.
             plan_change (UpdateTrunkResponse200PlanChange | Unset): Present only when the request changed the trunk's plan
                 or its billed channel count. Absent for an ordinary edit.

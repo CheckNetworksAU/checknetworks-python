@@ -27,7 +27,7 @@ class IssueTrunkCredentialResponse201:
     """ 
         Attributes:
             result (TrunkCredential | Unset): A trunk's SIP digest credential, with its password in plain text. Store the
-                password securely: the answers that carry it are not cached.
+                password securely. The answers that carry it are not cached.
      """
 
     result: TrunkCredential | Unset = UNSET

@@ -27,9 +27,9 @@ class AddEndUserUsageResponse201:
     """ 
         Attributes:
             result (EndUserUsageRecord | Unset): A record of usage you rated yourself, billed on your end user's next
-                invoice. Money is a dollar string. The unit price is to up to five decimal places of a dollar; the amount is the
-                quantity times the unit price, rounded up to the cent, as the invoice bills it. GST is worked under your own tax
-                settings and the record's `gst` treatment.
+                invoice. Money is a dollar string. The unit price can have up to five decimal places of a dollar. The amount is
+                the quantity times the unit price, rounded up to the cent, as the invoice bills it. We work out GST under your
+                own tax settings and the record's `gst` treatment.
      """
 
     result: EndUserUsageRecord | Unset = UNSET

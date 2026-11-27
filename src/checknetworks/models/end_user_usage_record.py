@@ -29,8 +29,8 @@ T = TypeVar("T", bound="EndUserUsageRecord")
 @_attrs_define
 class EndUserUsageRecord:
     """ A record of usage you rated yourself, billed on your end user's next invoice. Money is a dollar string. The unit
-    price is to up to five decimal places of a dollar; the amount is the quantity times the unit price, rounded up to
-    the cent, as the invoice bills it. GST is worked under your own tax settings and the record's `gst` treatment.
+    price can have up to five decimal places of a dollar. The amount is the quantity times the unit price, rounded up to
+    the cent, as the invoice bills it. We work out GST under your own tax settings and the record's `gst` treatment.
 
         Attributes:
             id (UUID): The record's public id, for `DELETE /usage/{usageId}`. Example: 3e9a1c57-2b4d-4f80-a6c3-9d1e7b5f2a64.
@@ -46,10 +46,10 @@ class EndUserUsageRecord:
             amount_gst (str): The GST on the amount. Example: 18.00.
             amount_inc_gst (str): The amount with GST. Example: 198.00.
             currency (str):  Example: AUD.
-            gst (EndUserUsageRecordGst): The GST treatment: `gst` adds GST, `free` and `exempt` add none.
+            gst (EndUserUsageRecordGst): The GST treatment. `gst` adds GST. `free` and `exempt` add none.
             reference (str): Your own reference for the record, unique on your account. Example: JOB-20931.
-            service (None | UUID): The end user's service the usage relates to, if you named one: its `assignmentId` from
-                List an End User's Services.
+            service (None | UUID): The end user's service the usage relates to, if you named one. It is the `assignmentId`
+                from List an End User's Services.
             source (EndUserUsageRecordSource): How the record was added.
             billed (bool): Whether a held or issued invoice carries it. A billed record can no longer be removed.
             created_at (datetime.datetime | None | Unset):

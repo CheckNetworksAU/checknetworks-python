@@ -116,10 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Use `testRef` value of "WRI000000000000" to view an example response.
+    For an example response, use the `testRef` "WRI000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         test_ref (str):
@@ -154,10 +153,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Use `testRef` value of "WRI000000000000" to view an example response.
+    For an example response, use the `testRef` "WRI000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         test_ref (str):
@@ -187,10 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Use `testRef` value of "WRI000000000000" to view an example response.
+    For an example response, use the `testRef` "WRI000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         test_ref (str):
@@ -225,10 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Use `testRef` value of "WRI000000000000" to view an example response.
+    For an example response, use the `testRef` "WRI000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         test_ref (str):

@@ -115,9 +115,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Cancel a bundle nothing has left: its drafts are discarded and nothing
-    in it is sent. A bundle that has been submitted, or has an item already
-    sent, is a `409`; contact support for that.
+    Cancels a bundle that nothing has left. Its drafts are discarded and
+    nothing in it is sent. A bundle that has been submitted, or has an item
+    already sent, answers `409`. Contact support for that.
 
     Args:
         id (UUID):
@@ -155,9 +155,9 @@ def sync(
 
      >**Required Scope(s):** data:delete
 
-    Cancel a bundle nothing has left: its drafts are discarded and nothing
-    in it is sent. A bundle that has been submitted, or has an item already
-    sent, is a `409`; contact support for that.
+    Cancels a bundle that nothing has left. Its drafts are discarded and
+    nothing in it is sent. A bundle that has been submitted, or has an item
+    already sent, answers `409`. Contact support for that.
 
     Args:
         id (UUID):
@@ -190,9 +190,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Cancel a bundle nothing has left: its drafts are discarded and nothing
-    in it is sent. A bundle that has been submitted, or has an item already
-    sent, is a `409`; contact support for that.
+    Cancels a bundle that nothing has left. Its drafts are discarded and
+    nothing in it is sent. A bundle that has been submitted, or has an item
+    already sent, answers `409`. Contact support for that.
 
     Args:
         id (UUID):
@@ -230,9 +230,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:delete
 
-    Cancel a bundle nothing has left: its drafts are discarded and nothing
-    in it is sent. A bundle that has been submitted, or has an item already
-    sent, is a `409`; contact support for that.
+    Cancels a bundle that nothing has left. Its drafts are discarded and
+    nothing in it is sent. A bundle that has been submitted, or has an item
+    already sent, answers `409`. Contact support for that.
 
     Args:
         id (UUID):

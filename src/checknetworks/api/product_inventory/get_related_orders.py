@@ -116,9 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Orders are grouped by kind: the Connect Order that created the
-    Product Instance, plus any Modify and Disconnect Orders raised
-    against it. Only orders submitted through this platform appear.
+    Returns the orders grouped by kind. That is the Connect Order that created
+    the Product Instance, plus any Modify and Disconnect Orders raised against
+    it. Only orders submitted through this platform appear.
 
     Args:
         product_ref (str):
@@ -153,9 +153,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Orders are grouped by kind: the Connect Order that created the
-    Product Instance, plus any Modify and Disconnect Orders raised
-    against it. Only orders submitted through this platform appear.
+    Returns the orders grouped by kind. That is the Connect Order that created
+    the Product Instance, plus any Modify and Disconnect Orders raised against
+    it. Only orders submitted through this platform appear.
 
     Args:
         product_ref (str):
@@ -185,9 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Orders are grouped by kind: the Connect Order that created the
-    Product Instance, plus any Modify and Disconnect Orders raised
-    against it. Only orders submitted through this platform appear.
+    Returns the orders grouped by kind. That is the Connect Order that created
+    the Product Instance, plus any Modify and Disconnect Orders raised against
+    it. Only orders submitted through this platform appear.
 
     Args:
         product_ref (str):
@@ -222,9 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Orders are grouped by kind: the Connect Order that created the
-    Product Instance, plus any Modify and Disconnect Orders raised
-    against it. Only orders submitted through this platform appear.
+    Returns the orders grouped by kind. That is the Connect Order that created
+    the Product Instance, plus any Modify and Disconnect Orders raised against
+    it. Only orders submitted through this platform appear.
 
     Args:
         product_ref (str):

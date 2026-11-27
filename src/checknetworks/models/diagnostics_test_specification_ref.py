@@ -22,8 +22,8 @@ T = TypeVar("T", bound="DiagnosticsTestSpecificationRef")
 class DiagnosticsTestSpecificationRef:
     """ 
         Attributes:
-            id (str): The unique identifier for the Diagnostic Template to be invoked. Example: TST000000000000.
-            version (str): The version for the Diagnostic Template to be invoked. Format is Major.Minor. Example: 1.0.
+            id (str): The unique identifier of the Diagnostic Template to run. Example: TST000000000000.
+            version (str): The version of the Diagnostic Template to run, as Major.Minor. Example: 1.0.
      """
 
     id: str

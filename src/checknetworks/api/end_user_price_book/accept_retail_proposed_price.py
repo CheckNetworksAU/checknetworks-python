@@ -126,10 +126,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Write a queued product's proposed price (your default markup's) into your
-    price book from today, as a price of your own. It leaves the queue.
-    A product nothing prices has no proposal, and is refused (422): price it
-    with `POST /retail/price-book/items`.
+    Writes a queued product's proposed price into your price book from today,
+    as a price of your own. The proposed price is your default markup's. The
+    product leaves the queue. A product nothing prices has no proposal, so the
+    call is refused with 422. Price it with `POST /retail/price-book/items`.
 
     Args:
         product_id (UUID):
@@ -167,10 +167,10 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Write a queued product's proposed price (your default markup's) into your
-    price book from today, as a price of your own. It leaves the queue.
-    A product nothing prices has no proposal, and is refused (422): price it
-    with `POST /retail/price-book/items`.
+    Writes a queued product's proposed price into your price book from today,
+    as a price of your own. The proposed price is your default markup's. The
+    product leaves the queue. A product nothing prices has no proposal, so the
+    call is refused with 422. Price it with `POST /retail/price-book/items`.
 
     Args:
         product_id (UUID):
@@ -203,10 +203,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Write a queued product's proposed price (your default markup's) into your
-    price book from today, as a price of your own. It leaves the queue.
-    A product nothing prices has no proposal, and is refused (422): price it
-    with `POST /retail/price-book/items`.
+    Writes a queued product's proposed price into your price book from today,
+    as a price of your own. The proposed price is your default markup's. The
+    product leaves the queue. A product nothing prices has no proposal, so the
+    call is refused with 422. Price it with `POST /retail/price-book/items`.
 
     Args:
         product_id (UUID):
@@ -244,10 +244,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Write a queued product's proposed price (your default markup's) into your
-    price book from today, as a price of your own. It leaves the queue.
-    A product nothing prices has no proposal, and is refused (422): price it
-    with `POST /retail/price-book/items`.
+    Writes a queued product's proposed price into your price book from today,
+    as a price of your own. The proposed price is your default markup's. The
+    product leaves the queue. A product nothing prices has no proposal, so the
+    call is refused with 422. Price it with `POST /retail/price-book/items`.
 
     Args:
         product_id (UUID):

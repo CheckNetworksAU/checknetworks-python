@@ -102,8 +102,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One notice's subject and body in effect (Markdown), and the Check
-    Networks default wording.
+    Returns one notice's subject and body in effect, in Markdown, and the
+    Check Networks default wording.
 
     Args:
         key (str):
@@ -138,8 +138,8 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    One notice's subject and body in effect (Markdown), and the Check
-    Networks default wording.
+    Returns one notice's subject and body in effect, in Markdown, and the
+    Check Networks default wording.
 
     Args:
         key (str):
@@ -169,8 +169,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One notice's subject and body in effect (Markdown), and the Check
-    Networks default wording.
+    Returns one notice's subject and body in effect, in Markdown, and the
+    Check Networks default wording.
 
     Args:
         key (str):
@@ -205,8 +205,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    One notice's subject and body in effect (Markdown), and the Check
-    Networks default wording.
+    Returns one notice's subject and body in effect, in Markdown, and the
+    Check Networks default wording.
 
     Args:
         key (str):

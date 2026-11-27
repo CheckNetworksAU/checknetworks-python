@@ -124,11 +124,14 @@ def sync_detailed(
 ) -> Response[Error | WithdrawSmsSenderResponse200]:
     """ Withdraw an SMS Sender Request
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:delete
 
-    Take back one of your own pending requests; it reads `withdrawn`. A
+    Takes back one of your own pending requests. It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
+
+    A key limited to one end user withdraws only that end user's own requests.
+    Any other request answers `404`, as a missing one does.
 
     Args:
         id (UUID):
@@ -164,11 +167,14 @@ def sync(
 ) -> Error | WithdrawSmsSenderResponse200 | None:
     """ Withdraw an SMS Sender Request
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:delete
 
-    Take back one of your own pending requests; it reads `withdrawn`. A
+    Takes back one of your own pending requests. It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
+
+    A key limited to one end user withdraws only that end user's own requests.
+    Any other request answers `404`, as a missing one does.
 
     Args:
         id (UUID):
@@ -199,11 +205,14 @@ async def asyncio_detailed(
 ) -> Response[Error | WithdrawSmsSenderResponse200]:
     """ Withdraw an SMS Sender Request
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:delete
 
-    Take back one of your own pending requests; it reads `withdrawn`. A
+    Takes back one of your own pending requests. It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
+
+    A key limited to one end user withdraws only that end user's own requests.
+    Any other request answers `404`, as a missing one does.
 
     Args:
         id (UUID):
@@ -239,11 +248,14 @@ async def asyncio(
 ) -> Error | WithdrawSmsSenderResponse200 | None:
     """ Withdraw an SMS Sender Request
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:delete
 
-    Take back one of your own pending requests; it reads `withdrawn`. A
+    Takes back one of your own pending requests. It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
+
+    A key limited to one end user withdraws only that end user's own requests.
+    Any other request answers `404`, as a missing one does.
 
     Args:
         id (UUID):

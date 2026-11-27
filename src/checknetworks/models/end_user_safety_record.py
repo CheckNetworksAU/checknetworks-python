@@ -43,13 +43,14 @@ T = TypeVar("T", bound="EndUserSafetyRecord")
 @_attrs_define
 class EndUserSafetyRecord:
     """ A family violence safety record on an end user (F2025L00664). Legal
-    obligations attach to this data: see the End users safety help page. While
-    one is active with `suppressContactDisclosure`, the end user's contacts are
-    masked on every other read. The record's own safe contacts (the safe
-    number, email and postal address) are masked on every read of it, this one
-    included: `safeContactNumber`, `safeContactEmail` and `safePostalAddress`
-    are always null here, `safeContactsMasked` says whether any is recorded,
-    and only `POST /end-users/{endUser}/safety-records/{recordId}/safe-contacts/reveal`
+    obligations attach to this data. See the End users safety help page. While
+    a record is active with `suppressContactDisclosure`, the end user's
+    contacts are masked on every other read. The record's own safe contacts
+    are the safe number, email and postal address. They are masked on every
+    read of the record, this one included. `safeContactNumber`,
+    `safeContactEmail` and `safePostalAddress` are always null here.
+    `safeContactsMasked` says whether any is recorded. Only
+    `POST /end-users/{endUser}/safety-records/{recordId}/safe-contacts/reveal`
     returns them.
 
         Attributes:
@@ -58,38 +59,38 @@ class EndUserSafetyRecord:
             identified_reason (EndUserSafetyRecordIdentifiedReason):
             suppress_contact_disclosure (bool):
             safe_contacts_masked (bool): Whether the record holds a safe number, safe email or safe postal address. They are
-                masked on this read; the safe-contacts reveal returns them, audited.
+                masked on this read. The safe-contacts reveal returns them, and we audit it.
             agreed_communication_method (EndUserSafetyRecordAgreedCommunicationMethodType1 |
                 EndUserSafetyRecordAgreedCommunicationMethodType2Type1 | EndUserSafetyRecordAgreedCommunicationMethodType3Type1
                 | None | Unset):
             agreed_communication_time (None | str | Unset):
-            safe_contact_number (None | str | Unset): Always null: masked. Read it with the safe-contacts reveal. Write it
-                on the record's create or update; left out of an update, it is kept.
-            safe_contact_email (None | str | Unset): Always null: masked. Read it with the safe-contacts reveal. Write it on
-                the record's create or update; left out of an update, it is kept.
+            safe_contact_number (None | str | Unset): Always null here, because it is masked. Read it with the safe-contacts
+                reveal. Write it on the record's create or update. Left out of an update, it is kept.
+            safe_contact_email (None | str | Unset): Always null here, because it is masked. Read it with the safe-contacts
+                reveal. Write it on the record's create or update. Left out of an update, it is kept.
             safe_postal_address (EndUserAddress | None | Unset): Where their bills are posted under `safe_post`, never the
-                end user's own address. Always null here: masked, as the safe number and email are. Read it with the safe-
-                contacts reveal.
+                end user's own address. Always null here, because it is masked, as the safe number and email are. Read it with
+                the safe-contacts reveal.
             bill_delivery (EndUserSafetyRecordBillDeliveryType1 | EndUserSafetyRecordBillDeliveryType2Type1 |
                 EndUserSafetyRecordBillDeliveryType3Type1 | None | Unset): How the end user wants their bills while the record
-                is active: `safe_email` emails bills and billing notices to `safeContactEmail` only; `safe_post` sends none and
-                alerts you to post them to `safePostalAddress`; `portal_only` sends none, and they read their bills in the
-                portal; `none` sends no bills or billing notices. Null: bills follow `agreedCommunicationMethod`.
+                is active. `safe_email` emails bills and billing notices to `safeContactEmail` only. `safe_post` sends none and
+                alerts you to post them to `safePostalAddress`. `portal_only` sends none, and they read their bills in the
+                portal. `none` sends no bills or billing notices. When it is null, bills follow `agreedCommunicationMethod`.
             bill_delivery_note (None | str | Unset): Anything more about how they want their bills.
-            bill_delivery_request (None | str | Unset): The same as `billDeliveryNote`. Deprecated: read `billDelivery` and
+            bill_delivery_request (None | str | Unset): The same as `billDeliveryNote`. Deprecated. Read `billDelivery` and
                 `billDeliveryNote`.
             notes (None | str | Unset):
             identified_at (datetime.datetime | None | Unset):
-            identified_by (None | str | Unset): The portal user who raised it; null when raised by API (the audit log names
-                the key).
+            identified_by (None | str | Unset): The portal user who raised it. Null when raised by API. The audit log names
+                the key.
             safety_confirmed_at (datetime.datetime | None | Unset):
             support_advised_at (datetime.datetime | None | Unset):
             support_advised_by (None | str | Unset):
             further_support_requested (bool | None | Unset):
             closed_at (datetime.datetime | None | Unset):
             closed_by (None | str | Unset):
-            retention_expires_at (datetime.datetime | None | Unset): Set on close; the earliest the record may be disposed
-                of.
+            retention_expires_at (datetime.datetime | None | Unset): Set when the record closes. It is the earliest the
+                record may be disposed of.
      """
 
     id: UUID

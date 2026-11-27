@@ -130,13 +130,13 @@ def sync_detailed(
 ) -> Response[AddFaxPlanSenderResponse201 | Error]:
     """ Authorise a Sender Address
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Authorises an email address to send faxes by email as one of the plan's
     numbers. Mail from any other address is rejected.
 
-    Refused with `422` when `sendsAs` is not a number on this plan, or the
-    address is already authorised on your account.
+    The call answers `422` when `sendsAs` is not a number on this plan, or
+    the address is already authorised on your account.
 
     Args:
         plan_id (UUID):
@@ -175,13 +175,13 @@ def sync(
 ) -> AddFaxPlanSenderResponse201 | Error | None:
     """ Authorise a Sender Address
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Authorises an email address to send faxes by email as one of the plan's
     numbers. Mail from any other address is rejected.
 
-    Refused with `422` when `sendsAs` is not a number on this plan, or the
-    address is already authorised on your account.
+    The call answers `422` when `sendsAs` is not a number on this plan, or
+    the address is already authorised on your account.
 
     Args:
         plan_id (UUID):
@@ -215,13 +215,13 @@ async def asyncio_detailed(
 ) -> Response[AddFaxPlanSenderResponse201 | Error]:
     """ Authorise a Sender Address
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Authorises an email address to send faxes by email as one of the plan's
     numbers. Mail from any other address is rejected.
 
-    Refused with `422` when `sendsAs` is not a number on this plan, or the
-    address is already authorised on your account.
+    The call answers `422` when `sendsAs` is not a number on this plan, or
+    the address is already authorised on your account.
 
     Args:
         plan_id (UUID):
@@ -260,13 +260,13 @@ async def asyncio(
 ) -> AddFaxPlanSenderResponse201 | Error | None:
     """ Authorise a Sender Address
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Authorises an email address to send faxes by email as one of the plan's
     numbers. Mail from any other address is rejected.
 
-    Refused with `422` when `sendsAs` is not a number on this plan, or the
-    address is already authorised on your account.
+    The call answers `422` when `sendsAs` is not a number on this plan, or
+    the address is already authorised on your account.
 
     Args:
         plan_id (UUID):

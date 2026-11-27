@@ -118,18 +118,19 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceUsageResponse200]:
     """ Retrieve a Service's Usage
 
-     One month of a service's data usage, in total and by day: the figures
-    your portal's usage card shows. Usage is reported, never charged.
+     Returns one month of a service's data usage, in total and by day. These
+    are the figures your portal's usage card shows. We report usage and
+    never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false).
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false).
 
-    Months and days follow your bill's calendar, not UTC: your account's
-    time zone, the zone your invoices are cut in (set in the Wholesale
-    Portal's Company Settings; Brisbane until you set another). A sample at 2 am on the 1st there counts
-    in the new month and on that day. Send `CN-Time-Zone` to have the months
-    and days on your own zone instead. `from` and `to` carry the zone's
-    offset.
+    Months and days follow your bill's calendar, not UTC. That is your
+    account's time zone, the zone your invoices are cut in. You set it in
+    the Wholesale Portal's Company Settings, and it is Brisbane until you
+    set another. A sample at 2 am on the 1st there counts in the new month
+    and on that day. Send `CN-Time-Zone` to have the months and days on your
+    own zone instead. `from` and `to` carry the zone's offset.
 
     Args:
         ref (str):
@@ -165,18 +166,19 @@ def sync(
 ) -> Error | GetDataServiceUsageResponse200 | None:
     """ Retrieve a Service's Usage
 
-     One month of a service's data usage, in total and by day: the figures
-    your portal's usage card shows. Usage is reported, never charged.
+     Returns one month of a service's data usage, in total and by day. These
+    are the figures your portal's usage card shows. We report usage and
+    never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false).
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false).
 
-    Months and days follow your bill's calendar, not UTC: your account's
-    time zone, the zone your invoices are cut in (set in the Wholesale
-    Portal's Company Settings; Brisbane until you set another). A sample at 2 am on the 1st there counts
-    in the new month and on that day. Send `CN-Time-Zone` to have the months
-    and days on your own zone instead. `from` and `to` carry the zone's
-    offset.
+    Months and days follow your bill's calendar, not UTC. That is your
+    account's time zone, the zone your invoices are cut in. You set it in
+    the Wholesale Portal's Company Settings, and it is Brisbane until you
+    set another. A sample at 2 am on the 1st there counts in the new month
+    and on that day. Send `CN-Time-Zone` to have the months and days on your
+    own zone instead. `from` and `to` carry the zone's offset.
 
     Args:
         ref (str):
@@ -207,18 +209,19 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceUsageResponse200]:
     """ Retrieve a Service's Usage
 
-     One month of a service's data usage, in total and by day: the figures
-    your portal's usage card shows. Usage is reported, never charged.
+     Returns one month of a service's data usage, in total and by day. These
+    are the figures your portal's usage card shows. We report usage and
+    never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false).
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false).
 
-    Months and days follow your bill's calendar, not UTC: your account's
-    time zone, the zone your invoices are cut in (set in the Wholesale
-    Portal's Company Settings; Brisbane until you set another). A sample at 2 am on the 1st there counts
-    in the new month and on that day. Send `CN-Time-Zone` to have the months
-    and days on your own zone instead. `from` and `to` carry the zone's
-    offset.
+    Months and days follow your bill's calendar, not UTC. That is your
+    account's time zone, the zone your invoices are cut in. You set it in
+    the Wholesale Portal's Company Settings, and it is Brisbane until you
+    set another. A sample at 2 am on the 1st there counts in the new month
+    and on that day. Send `CN-Time-Zone` to have the months and days on your
+    own zone instead. `from` and `to` carry the zone's offset.
 
     Args:
         ref (str):
@@ -254,18 +257,19 @@ async def asyncio(
 ) -> Error | GetDataServiceUsageResponse200 | None:
     """ Retrieve a Service's Usage
 
-     One month of a service's data usage, in total and by day: the figures
-    your portal's usage card shows. Usage is reported, never charged.
+     Returns one month of a service's data usage, in total and by day. These
+    are the figures your portal's usage card shows. We report usage and
+    never charge for it.
 
-    `period` is a month, `YYYY-MM`, in the last 13 months; the current month
-    by default, counted up to now (`complete` is false).
+    `period` is a month, `YYYY-MM`, in the last 13 months. It defaults to
+    the current month, counted up to now (`complete` is false).
 
-    Months and days follow your bill's calendar, not UTC: your account's
-    time zone, the zone your invoices are cut in (set in the Wholesale
-    Portal's Company Settings; Brisbane until you set another). A sample at 2 am on the 1st there counts
-    in the new month and on that day. Send `CN-Time-Zone` to have the months
-    and days on your own zone instead. `from` and `to` carry the zone's
-    offset.
+    Months and days follow your bill's calendar, not UTC. That is your
+    account's time zone, the zone your invoices are cut in. You set it in
+    the Wholesale Portal's Company Settings, and it is Brisbane until you
+    set another. A sample at 2 am on the 1st there counts in the new month
+    and on that day. Send `CN-Time-Zone` to have the months and days on your
+    own zone instead. `from` and `to` carry the zone's offset.
 
     Args:
         ref (str):

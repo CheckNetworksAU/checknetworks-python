@@ -26,14 +26,15 @@ T = TypeVar("T", bound="ReactivateEndUserResponse200")
 class ReactivateEndUserResponse200:
     """ 
         Attributes:
-            result (EndUser | Unset): One of your end users: a customer of yours who uses your services. Named
-                by its number (`endUser`), which every other end-user call takes.
+            result (EndUser | Unset): One of your end users. This is a customer of yours who uses your services.
+                Its number (`endUser`) names it, and every other end-user call takes that
+                number.
 
                 **Family violence safety.** While an active safety record suppresses the
                 end user's contact details, `contactsMasked` is true and the contacts and
                 both addresses are null, exactly as the portal masks them. Only
-                `POST /end-users/{endUser}/contacts/reveal` returns them, on the
-                `safety:read` scope, and every reveal is audited.
+                `POST /end-users/{endUser}/contacts/reveal` returns them. It needs the
+                `safety:read` scope, and we audit every reveal.
      """
 
     result: EndUser | Unset = UNSET

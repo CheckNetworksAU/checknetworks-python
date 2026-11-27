@@ -134,19 +134,22 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    Put an item at a place in the bundle (`position`, 1 is first; past the
-    end puts it last), and say whether it starts only once every item above
-    it has completed (`waitsForPrevious`). The first item waits for nothing,
-    and numbers on the bundle's own trunk always stay after it and wait for
-    it: a change that breaks either is a `422` and changes nothing. A bundle
-    that has been submitted is a `409`.
+    Puts an item at a place in the bundle with `position`. 1 is first, and a
+    position past the end puts it last. Say whether it starts only once
+    every item above it has completed with `waitsForPrevious`.
+
+    The first item waits for nothing. Numbers on the bundle's own trunk
+    always stay after it and wait for it. A change that breaks either rule
+    answers `422` and changes nothing. A bundle that has been submitted
+    answers `409`.
 
     `acceptNewPrice: true` accepts the price a draft data order costs today
     when its `checkoutBlockedReason` is `price_changed`, as the portal's
-    Accept New Price: the draft then checks out at that price, its `price`
-    on the item. It works on a draft still in a submitted bundle too, but
-    not on one already checked out (a `409`). A draft whose price has not
-    risen is left as it is. Send it on its own, or with a move.
+    Accept New Price does. The draft then checks out at that price, which
+    shows as its `price` on the item. It works on a draft still in a
+    submitted bundle too, but not on one already checked out, which answers
+    `409`. A draft whose price has not risen is left as it is. Send it on
+    its own, or with a move.
 
     Args:
         id (UUID):
@@ -190,19 +193,22 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    Put an item at a place in the bundle (`position`, 1 is first; past the
-    end puts it last), and say whether it starts only once every item above
-    it has completed (`waitsForPrevious`). The first item waits for nothing,
-    and numbers on the bundle's own trunk always stay after it and wait for
-    it: a change that breaks either is a `422` and changes nothing. A bundle
-    that has been submitted is a `409`.
+    Puts an item at a place in the bundle with `position`. 1 is first, and a
+    position past the end puts it last. Say whether it starts only once
+    every item above it has completed with `waitsForPrevious`.
+
+    The first item waits for nothing. Numbers on the bundle's own trunk
+    always stay after it and wait for it. A change that breaks either rule
+    answers `422` and changes nothing. A bundle that has been submitted
+    answers `409`.
 
     `acceptNewPrice: true` accepts the price a draft data order costs today
     when its `checkoutBlockedReason` is `price_changed`, as the portal's
-    Accept New Price: the draft then checks out at that price, its `price`
-    on the item. It works on a draft still in a submitted bundle too, but
-    not on one already checked out (a `409`). A draft whose price has not
-    risen is left as it is. Send it on its own, or with a move.
+    Accept New Price does. The draft then checks out at that price, which
+    shows as its `price` on the item. It works on a draft still in a
+    submitted bundle too, but not on one already checked out, which answers
+    `409`. A draft whose price has not risen is left as it is. Send it on
+    its own, or with a move.
 
     Args:
         id (UUID):
@@ -241,19 +247,22 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    Put an item at a place in the bundle (`position`, 1 is first; past the
-    end puts it last), and say whether it starts only once every item above
-    it has completed (`waitsForPrevious`). The first item waits for nothing,
-    and numbers on the bundle's own trunk always stay after it and wait for
-    it: a change that breaks either is a `422` and changes nothing. A bundle
-    that has been submitted is a `409`.
+    Puts an item at a place in the bundle with `position`. 1 is first, and a
+    position past the end puts it last. Say whether it starts only once
+    every item above it has completed with `waitsForPrevious`.
+
+    The first item waits for nothing. Numbers on the bundle's own trunk
+    always stay after it and wait for it. A change that breaks either rule
+    answers `422` and changes nothing. A bundle that has been submitted
+    answers `409`.
 
     `acceptNewPrice: true` accepts the price a draft data order costs today
     when its `checkoutBlockedReason` is `price_changed`, as the portal's
-    Accept New Price: the draft then checks out at that price, its `price`
-    on the item. It works on a draft still in a submitted bundle too, but
-    not on one already checked out (a `409`). A draft whose price has not
-    risen is left as it is. Send it on its own, or with a move.
+    Accept New Price does. The draft then checks out at that price, which
+    shows as its `price` on the item. It works on a draft still in a
+    submitted bundle too, but not on one already checked out, which answers
+    `409`. A draft whose price has not risen is left as it is. Send it on
+    its own, or with a move.
 
     Args:
         id (UUID):
@@ -297,19 +306,22 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    Put an item at a place in the bundle (`position`, 1 is first; past the
-    end puts it last), and say whether it starts only once every item above
-    it has completed (`waitsForPrevious`). The first item waits for nothing,
-    and numbers on the bundle's own trunk always stay after it and wait for
-    it: a change that breaks either is a `422` and changes nothing. A bundle
-    that has been submitted is a `409`.
+    Puts an item at a place in the bundle with `position`. 1 is first, and a
+    position past the end puts it last. Say whether it starts only once
+    every item above it has completed with `waitsForPrevious`.
+
+    The first item waits for nothing. Numbers on the bundle's own trunk
+    always stay after it and wait for it. A change that breaks either rule
+    answers `422` and changes nothing. A bundle that has been submitted
+    answers `409`.
 
     `acceptNewPrice: true` accepts the price a draft data order costs today
     when its `checkoutBlockedReason` is `price_changed`, as the portal's
-    Accept New Price: the draft then checks out at that price, its `price`
-    on the item. It works on a draft still in a submitted bundle too, but
-    not on one already checked out (a `409`). A draft whose price has not
-    risen is left as it is. Send it on its own, or with a move.
+    Accept New Price does. The draft then checks out at that price, which
+    shows as its `price` on the item. It works on a draft still in a
+    submitted bundle too, but not on one already checked out, which answers
+    `409`. A draft whose price has not risen is left as it is. Send it on
+    its own, or with a move.
 
     Args:
         id (UUID):

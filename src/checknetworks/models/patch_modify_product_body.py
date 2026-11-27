@@ -35,59 +35,60 @@ T = TypeVar("T", bound="PatchModifyProductBody")
 class PatchModifyProductBody:
     """ 
         Attributes:
-            product_sku (str | Unset): (Optional) SKU of the Bandwidth Product to change to. Ignored if empty
+            product_sku (str | Unset): (Optional) The SKU of the Bandwidth Product to change to. We
+                ignore it if empty.
                 For Example: "NBN-BW-TC4-100_20-FTN"
-            service_restoration_sla (str | Unset): (Optional) SKU of the Service Restoration SLA to change to. Ignored if
-                empty
-                There is a cost involved with selecting a Premium or Enhanced SLA.
+            service_restoration_sla (str | Unset): (Optional) The SKU of the Service Restoration SLA to change to. We ignore
+                it if empty.
+                A Premium or Enhanced SLA costs extra.
                 You cannot set an Enhanced SLA for a (NWAS) Fixed Wireless service, or for a residential-grade bandwidth.
                 For Example: "NBN-SLA-TC4-STD"
-            stability_profile (PatchModifyProductBodyStabilityProfile | Unset): (Optional - NCAS (FTTN/FTTB) Only!) The
-                stability profile to use. Ignored if empty.
+            stability_profile (PatchModifyProductBodyStabilityProfile | Unset): (Optional, NCAS (FTTN/FTTB) only) The
+                stability profile to use. We ignore it if empty.
                 For Example: "Stable"
-            vlan_id (int | Unset): (Optional) Only applies to the Tagged services. Ignored if empty.
-                Change the VLAN ID the CPE must supply to the UNI Port.
+            vlan_id (int | Unset): (Optional) Changes the VLAN ID the CPE must supply to the UNI
+                Port. It applies to Tagged services only. We ignore it if
+                empty.
                 For Example: "100"
-            wiring_isolation (bool | Unset): (Optional - NCAS (FTTC) Only!) Request Wiring Isolation.
-                No other attribute can be modified in this order. A Standard Install `appointmentRef` is required. Default:
+            wiring_isolation (bool | Unset): (Optional, NCAS (FTTC) only) Requests Wiring Isolation.
+                You cannot modify any other attribute in this order. You must send a Standard Install `appointmentRef`. Default:
                 False.
-            appointment_ref (str | Unset): (Optional) The nbn Appointment Ref # of an appointment needed for this
-                modification.
-                This must be supplied for the following:
+            appointment_ref (str | Unset): (Optional) The nbn Appointment Ref # of an appointment this modification needs.
+                You must send it for the following:
                  -  FTTC where `wiringIsolation` is true
                  -  FTTP for Hyperfast NTD replacement via NBN Co Install
                  -  HFC for Hyperfast NTD replacement via NBN Co Install
                  -  FW for FW HST NTD replacement via NBN Co Install
-            end_user_ref (str | Unset): (Optional - NFAS/NCAS Only!) Change the End User for this service.
+            end_user_ref (str | Unset): (Optional, NFAS/NCAS only) Changes the End User for this service.
                 For example, "EUP000000000001"
-            customer_required_date (datetime.date | Unset): (Optional) Change the Customer Required Date for this order.
-                Date Format: "YYYY-MM-DD"
-                Only for NTD replacement orders with delivery details.
-            remove_battery_backup (bool | Unset): (Optional - NFAS only!) Set to "true" to disable the Battery Backup for
-                this Product Instance. Ignored if "false".
-                Must have Informed Consent from the End User before using.
+            customer_required_date (datetime.date | Unset): (Optional) Changes the Customer Required Date for this order.
+                Date format: "YYYY-MM-DD"
+                It applies to NTD replacement orders with delivery details only.
+            remove_battery_backup (bool | Unset): (Optional, NFAS only) Send "true" to disable the Battery Backup for this
+                Product Instance. We ignore "false".
+                You need Informed Consent from the End User first.
                  Default: False.
-            installation_workforce (PatchModifyProductBodyInstallationWorkforce | Unset): (Conditional - NHAS Only) The
+            installation_workforce (PatchModifyProductBodyInstallationWorkforce | Unset): (Conditional, NHAS only) The
                 Installation Workforce for the network shortfall and missing devices.
-                Do not specify for HFC SC24 orders against an existing NTD.
-                If device installation is needed, the preferred value is "NBN Co Install".
-            ntd_mac_address (str | Unset): (Conditional - NHAS Only) The MAC Address of the existing NTD.
-                Must be specified if `installationWorkforce` is "RSP Install" or "RSP Install End User".
-                Must not be specified if `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
-            ntd_serial_number (str | Unset): (Conditional - NHAS Only) The Serial Number of the existing NTD.
-                Must be specified if `installationWorkforce` is "RSP Install" or "RSP Install End User".
-                Must not be specified if `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
-            ntd_type (PatchModifyProductBodyNtdType | Unset): (Optional - NFAS Residential Hyperfast Uplift Only) The type
-                of new Hyperfast NTD to upgrade to.
+                Do not send it for HFC SC24 orders against an existing NTD.
+                If a device needs installing, we prefer "NBN Co Install".
+            ntd_mac_address (str | Unset): (Conditional, NHAS only) The MAC Address of the existing NTD.
+                Send it if `installationWorkforce` is "RSP Install" or "RSP Install End User". Do not send it if
+                `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
+            ntd_serial_number (str | Unset): (Conditional, NHAS only) The Serial Number of the existing NTD.
+                Send it if `installationWorkforce` is "RSP Install" or "RSP Install End User". Do not send it if
+                `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
+            ntd_type (PatchModifyProductBodyNtdType | Unset): (Optional, NFAS Residential Hyperfast Uplift only) The type of
+                new Hyperfast NTD to upgrade to.
                  - "1_PORT" - default option
                  - "4_PORT" - additional upgrade fee may apply
-            port_id (PatchModifyProductBodyPortId | Unset): (Optional - NFAS Only!) Not for V3 (1_PORT) NTD.
-                Move the service to a different UNI Port on the NTD.
+            port_id (PatchModifyProductBodyPortId | Unset): (Optional, NFAS only) Moves the service to a different UNI
+                Port on the NTD. It does not apply to a V3 (1_PORT) NTD.
                 The new Port cannot be zero (0), "Used" or reserved.
-            speed_and_duplex (PatchModifyProductBodySpeedAndDuplex | Unset): (Optional - Older NFAS only!) Not for services
-                with V13, V14 or newer Product Templates.
-            after_hours (bool | Unset): For EEAS (Enterprise Ethernet) products only! Request this Modify Order be processed
-                after standard business hours.
+            speed_and_duplex (PatchModifyProductBodySpeedAndDuplex | Unset): (Optional, older NFAS only) It does not apply
+                to services with V13, V14 or newer Product Templates.
+            after_hours (bool | Unset): For EEAS (Enterprise Ethernet) products only. Asks for this Modify Order to be
+                processed after standard business hours.
                  Default: False.
      """
 

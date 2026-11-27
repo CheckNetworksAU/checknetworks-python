@@ -38,7 +38,7 @@ T = TypeVar("T", bound="EndUserSafetyRecordInput")
 
 @_attrs_define
 class EndUserSafetyRecordInput:
-    """ A safety record's own fields, with the portal's rules. On a change, a field left out stays as it is.
+    """ A safety record's own fields, with the portal's rules. On a change, a field you leave out stays as it is.
 
         Attributes:
             identified_reason (EndUserSafetyRecordInputIdentifiedReason | Unset): Required when raising a record.
@@ -47,19 +47,19 @@ class EndUserSafetyRecordInput:
                 EndUserSafetyRecordInputAgreedCommunicationMethodType3Type1 | None | Unset):
             agreed_communication_time (None | str | Unset):
             suppress_contact_disclosure (bool | Unset):  Default: True.
-            safe_contact_number (None | str | Unset): Stored encrypted and masked on every read. On a change, left out keeps
-                it and null clears it.
-            safe_contact_email (None | str | Unset): Stored encrypted and masked on every read. On a change, left out keeps
-                it and null clears it.
+            safe_contact_number (None | str | Unset): We store it encrypted and mask it on every read. On a change, leaving
+                it out keeps it and null clears it.
+            safe_contact_email (None | str | Unset): We store it encrypted and mask it on every read. On a change, leaving
+                it out keeps it and null clears it.
             safe_postal_address (EndUserAddress | None | Unset): Where their bills are posted under `safe_post`. A PO Box is
-                fine. Null clears it. `safe_post` with no safe postal address on the record is refused (422, on
-                `safePostalAddress`).
+                fine. Null clears it. We refuse `safe_post` with no safe postal address on the record. That is a 422 on
+                `safePostalAddress`.
             bill_delivery (EndUserSafetyRecordInputBillDeliveryType1 | EndUserSafetyRecordInputBillDeliveryType2Type1 |
-                EndUserSafetyRecordInputBillDeliveryType3Type1 | None | Unset): How the end user wants their bills; see the
+                EndUserSafetyRecordInputBillDeliveryType3Type1 | None | Unset): How the end user wants their bills. See the
                 record's `billDelivery`. `safe_post` needs a `safePostalAddress`.
             bill_delivery_note (None | str | Unset):
-            bill_delivery_request (None | str | Unset): Sets `billDeliveryNote`. Deprecated: send `billDelivery` and
-                `billDeliveryNote`; ignored when `billDeliveryNote` is sent.
+            bill_delivery_request (None | str | Unset): Sets `billDeliveryNote`. Deprecated. Send `billDelivery` and
+                `billDeliveryNote`. We ignore this field when you send `billDeliveryNote`.
             notes (None | str | Unset):
      """
 

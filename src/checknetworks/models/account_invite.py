@@ -33,7 +33,7 @@ class AccountInvite:
             id (str): The invitation's id. Example: 5b0c8e64-3f0f-4a36-a3b4-6a1f5d0c9e21.
             email (str):  Example: ivy@example.com.
             role (AccountInviteRole): The role the login gets on accepting.
-            status (AccountInviteStatus): `expired` once its link no longer works; resend it for a fresh link.
+            status (AccountInviteStatus): `expired` once its link no longer works. Resend it for a fresh link.
             expires_at (datetime.datetime):
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):

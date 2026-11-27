@@ -124,9 +124,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    No payment reminder about this issued invoice goes out until `until`,
-    when reminders start again. The due date does not change, and the
-    invoice still shows as overdue. Pausing again replaces the date.
+    Pauses payment reminders for this issued invoice. We send none until
+    `until`, when reminders start again. The due date does not change, and
+    the invoice still shows as overdue. Pausing again replaces the date.
 
     Args:
         invoice_id (str):
@@ -167,9 +167,9 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    No payment reminder about this issued invoice goes out until `until`,
-    when reminders start again. The due date does not change, and the
-    invoice still shows as overdue. Pausing again replaces the date.
+    Pauses payment reminders for this issued invoice. We send none until
+    `until`, when reminders start again. The due date does not change, and
+    the invoice still shows as overdue. Pausing again replaces the date.
 
     Args:
         invoice_id (str):
@@ -205,9 +205,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    No payment reminder about this issued invoice goes out until `until`,
-    when reminders start again. The due date does not change, and the
-    invoice still shows as overdue. Pausing again replaces the date.
+    Pauses payment reminders for this issued invoice. We send none until
+    `until`, when reminders start again. The due date does not change, and
+    the invoice still shows as overdue. Pausing again replaces the date.
 
     Args:
         invoice_id (str):
@@ -248,9 +248,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    No payment reminder about this issued invoice goes out until `until`,
-    when reminders start again. The due date does not change, and the
-    invoice still shows as overdue. Pausing again replaces the date.
+    Pauses payment reminders for this issued invoice. We send none until
+    `until`, when reminders start again. The due date does not change, and
+    the invoice still shows as overdue. Pausing again replaces the date.
 
     Args:
         invoice_id (str):

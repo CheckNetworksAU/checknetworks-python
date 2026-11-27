@@ -23,7 +23,8 @@ T = TypeVar("T", bound="FaxSettingsCoverPage")
 class FaxSettingsCoverPage:
     """ 
         Attributes:
-            enabled (bool): Whether a cover page goes ahead of each fax sent. It is a page sent, and billed as one.
+            enabled (bool): Whether a cover page goes ahead of each fax sent. It counts as a page sent, and we bill it as
+                one.
             company (None | str): The company name on the cover page. Example: Harbour Medical.
             footer (None | str): The line at the foot of the cover page. Example: This fax is confidential..
      """

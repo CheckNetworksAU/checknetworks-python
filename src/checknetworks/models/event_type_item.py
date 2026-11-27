@@ -31,13 +31,13 @@ class EventTypeItem:
     shape.
 
         Attributes:
-            value (str): The value to send: in a webhook's `events`, or in a watch's `eventTypes`. Example: outage.closed.
+            value (str): The value to send in a webhook's `events` or a watch's `eventTypes`. Example: outage.closed.
             label (str): How this event is described to a reader, as the notification emails name it. Example: Outage
                 Resolved.
             reference_type (EventTypeItemReferenceTypeType1 | EventTypeItemReferenceTypeType2Type1 |
-                EventTypeItemReferenceTypeType3Type1 | None): The kind of watched thing this event applies to, matching a
-                watch's own `referenceType`. Null on the webhook list: a webhook is not about one kind of reference. Example:
-                outage.
+                EventTypeItemReferenceTypeType3Type1 | None): The kind of watched thing this event applies to. It matches a
+                watch's own `referenceType`. Null on the webhook list, because a webhook is not about one kind of reference.
+                Example: outage.
      """
 
     value: str

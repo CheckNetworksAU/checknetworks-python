@@ -122,15 +122,15 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set the whole schedule. Days are from 1 to 365, and the final notice
+    Sets the whole schedule. Days are from 1 to 365, and the final notice
     must come after the first reminder. The change applies from the next
-    nightly reminder run and is recorded in your audit log as a change in
-    the portal is.
+    nightly reminder run. We record it in your audit log, as we do a change
+    in the portal.
 
     Args:
         idempotency_key (str | Unset):
         body (RetailReminderSchedule): When your end users are reminded of an overdue invoice.
-            Reminders only: no end user is suspended automatically.
+            These are reminders only. We never suspend an end user automatically.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -164,15 +164,15 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Set the whole schedule. Days are from 1 to 365, and the final notice
+    Sets the whole schedule. Days are from 1 to 365, and the final notice
     must come after the first reminder. The change applies from the next
-    nightly reminder run and is recorded in your audit log as a change in
-    the portal is.
+    nightly reminder run. We record it in your audit log, as we do a change
+    in the portal.
 
     Args:
         idempotency_key (str | Unset):
         body (RetailReminderSchedule): When your end users are reminded of an overdue invoice.
-            Reminders only: no end user is suspended automatically.
+            These are reminders only. We never suspend an end user automatically.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -201,15 +201,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set the whole schedule. Days are from 1 to 365, and the final notice
+    Sets the whole schedule. Days are from 1 to 365, and the final notice
     must come after the first reminder. The change applies from the next
-    nightly reminder run and is recorded in your audit log as a change in
-    the portal is.
+    nightly reminder run. We record it in your audit log, as we do a change
+    in the portal.
 
     Args:
         idempotency_key (str | Unset):
         body (RetailReminderSchedule): When your end users are reminded of an overdue invoice.
-            Reminders only: no end user is suspended automatically.
+            These are reminders only. We never suspend an end user automatically.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -243,15 +243,15 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Set the whole schedule. Days are from 1 to 365, and the final notice
+    Sets the whole schedule. Days are from 1 to 365, and the final notice
     must come after the first reminder. The change applies from the next
-    nightly reminder run and is recorded in your audit log as a change in
-    the portal is.
+    nightly reminder run. We record it in your audit log, as we do a change
+    in the portal.
 
     Args:
         idempotency_key (str | Unset):
         body (RetailReminderSchedule): When your end users are reminded of an overdue invoice.
-            Reminders only: no end user is suspended automatically.
+            These are reminders only. We never suspend an end user automatically.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

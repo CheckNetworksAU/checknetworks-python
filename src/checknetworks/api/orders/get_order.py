@@ -121,20 +121,23 @@ def sync_detailed(
 ) -> Response[Error | GetOrderResponse200]:
     """ Retrieve an order using its Order ID
 
-     Retrieve the current detail of one of your orders by its Order ID.
+     Returns the current detail of one of your orders by its Order ID.
 
-    Once an order has completed, its final detail is returned. While an order
-    is still in progress, the latest available detail is returned so you can
-    poll its status through to completion.
+    Once an order has completed, you get its final detail. While an order is
+    in progress, you get the latest available detail, so you can poll its
+    status through to completion.
 
-    An order that nbn does not hold yet is found by its PND and answered from
-    Check Networks' own record, with no nbn detail: `state` Acknowledged while
-    it is on its way to nbn, PendingReview if nbn could not accept it as Check
-    Networks sent it (Check Networks will correct and resubmit it), or
-    Rejected or Cancelled if it ended before reaching nbn. A known order is
-    never a 404. Once nbn holds the order its `id` is the Order ID; a PND that
-    was PendingReview keeps returning nbn's detail, and any other PND then
-    finds nothing, so poll by the Order ID.
+    An order that nbn does not hold yet is found by its PND. We answer from our
+    own record, with no nbn detail. The `state` is one of these:
+
+    - Acknowledged, while the order is on its way to nbn.
+    - PendingReview, if nbn could not accept it as we sent it. We correct and
+      resubmit it.
+    - Rejected or Cancelled, if it ended before reaching nbn.
+
+    A known order is never a 404. Once nbn holds the order, its `id` is the
+    Order ID. A PND that was PendingReview keeps returning nbn's detail. Any
+    other PND then finds nothing. Poll by the Order ID.
 
     Args:
         order_id (str):
@@ -167,20 +170,23 @@ def sync(
 ) -> Error | GetOrderResponse200 | None:
     """ Retrieve an order using its Order ID
 
-     Retrieve the current detail of one of your orders by its Order ID.
+     Returns the current detail of one of your orders by its Order ID.
 
-    Once an order has completed, its final detail is returned. While an order
-    is still in progress, the latest available detail is returned so you can
-    poll its status through to completion.
+    Once an order has completed, you get its final detail. While an order is
+    in progress, you get the latest available detail, so you can poll its
+    status through to completion.
 
-    An order that nbn does not hold yet is found by its PND and answered from
-    Check Networks' own record, with no nbn detail: `state` Acknowledged while
-    it is on its way to nbn, PendingReview if nbn could not accept it as Check
-    Networks sent it (Check Networks will correct and resubmit it), or
-    Rejected or Cancelled if it ended before reaching nbn. A known order is
-    never a 404. Once nbn holds the order its `id` is the Order ID; a PND that
-    was PendingReview keeps returning nbn's detail, and any other PND then
-    finds nothing, so poll by the Order ID.
+    An order that nbn does not hold yet is found by its PND. We answer from our
+    own record, with no nbn detail. The `state` is one of these:
+
+    - Acknowledged, while the order is on its way to nbn.
+    - PendingReview, if nbn could not accept it as we sent it. We correct and
+      resubmit it.
+    - Rejected or Cancelled, if it ended before reaching nbn.
+
+    A known order is never a 404. Once nbn holds the order, its `id` is the
+    Order ID. A PND that was PendingReview keeps returning nbn's detail. Any
+    other PND then finds nothing. Poll by the Order ID.
 
     Args:
         order_id (str):
@@ -208,20 +214,23 @@ async def asyncio_detailed(
 ) -> Response[Error | GetOrderResponse200]:
     """ Retrieve an order using its Order ID
 
-     Retrieve the current detail of one of your orders by its Order ID.
+     Returns the current detail of one of your orders by its Order ID.
 
-    Once an order has completed, its final detail is returned. While an order
-    is still in progress, the latest available detail is returned so you can
-    poll its status through to completion.
+    Once an order has completed, you get its final detail. While an order is
+    in progress, you get the latest available detail, so you can poll its
+    status through to completion.
 
-    An order that nbn does not hold yet is found by its PND and answered from
-    Check Networks' own record, with no nbn detail: `state` Acknowledged while
-    it is on its way to nbn, PendingReview if nbn could not accept it as Check
-    Networks sent it (Check Networks will correct and resubmit it), or
-    Rejected or Cancelled if it ended before reaching nbn. A known order is
-    never a 404. Once nbn holds the order its `id` is the Order ID; a PND that
-    was PendingReview keeps returning nbn's detail, and any other PND then
-    finds nothing, so poll by the Order ID.
+    An order that nbn does not hold yet is found by its PND. We answer from our
+    own record, with no nbn detail. The `state` is one of these:
+
+    - Acknowledged, while the order is on its way to nbn.
+    - PendingReview, if nbn could not accept it as we sent it. We correct and
+      resubmit it.
+    - Rejected or Cancelled, if it ended before reaching nbn.
+
+    A known order is never a 404. Once nbn holds the order, its `id` is the
+    Order ID. A PND that was PendingReview keeps returning nbn's detail. Any
+    other PND then finds nothing. Poll by the Order ID.
 
     Args:
         order_id (str):
@@ -254,20 +263,23 @@ async def asyncio(
 ) -> Error | GetOrderResponse200 | None:
     """ Retrieve an order using its Order ID
 
-     Retrieve the current detail of one of your orders by its Order ID.
+     Returns the current detail of one of your orders by its Order ID.
 
-    Once an order has completed, its final detail is returned. While an order
-    is still in progress, the latest available detail is returned so you can
-    poll its status through to completion.
+    Once an order has completed, you get its final detail. While an order is
+    in progress, you get the latest available detail, so you can poll its
+    status through to completion.
 
-    An order that nbn does not hold yet is found by its PND and answered from
-    Check Networks' own record, with no nbn detail: `state` Acknowledged while
-    it is on its way to nbn, PendingReview if nbn could not accept it as Check
-    Networks sent it (Check Networks will correct and resubmit it), or
-    Rejected or Cancelled if it ended before reaching nbn. A known order is
-    never a 404. Once nbn holds the order its `id` is the Order ID; a PND that
-    was PendingReview keeps returning nbn's detail, and any other PND then
-    finds nothing, so poll by the Order ID.
+    An order that nbn does not hold yet is found by its PND. We answer from our
+    own record, with no nbn detail. The `state` is one of these:
+
+    - Acknowledged, while the order is on its way to nbn.
+    - PendingReview, if nbn could not accept it as we sent it. We correct and
+      resubmit it.
+    - Rejected or Cancelled, if it ended before reaching nbn.
+
+    A known order is never a 404. Once nbn holds the order, its `id` is the
+    Order ID. A PND that was PendingReview keeps returning nbn's detail. Any
+    other PND then finds nothing. Poll by the Order ID.
 
     Args:
         order_id (str):

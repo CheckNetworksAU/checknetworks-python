@@ -28,8 +28,8 @@ class NumberRoutingStepFailoverType0:
         Attributes:
             trigger (NumberRoutingStepFailoverType0Trigger): `afterSeconds`: after `seconds` of ringing unanswered.
                 `whenUnreachable`: when the destination cannot be reached.
-            seconds (int | None): For `afterSeconds`: one of 5, 10, 15, 30, 45, 60, 90, 120 or 180 (or a value Check
-                Networks already set on this chain). Null for `whenUnreachable`. Example: 30.
+            seconds (int | None): For `afterSeconds`, one of 5, 10, 15, 30, 45, 60, 90, 120 or 180, or a value we already
+                set on this chain. Null for `whenUnreachable`. Example: 30.
      """
 
     trigger: NumberRoutingStepFailoverType0Trigger

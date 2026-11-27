@@ -113,10 +113,10 @@ def sync_detailed(
 ) -> Response[Error | GetDataTagsResponse200]:
     """ List Your Tags
 
-     Every tag on your data services and orders, each once (matched ignoring
-    case, in the spelling first written), with how many services and orders
-    carry it, by name. Use a name with `tag` on GET /data/services or GET
-    /data/orders.
+     Lists every tag on your data services and orders, each once. Case does
+    not matter when we match, and we show the spelling first written. Each
+    tag comes with how many services and orders carry it, by name. Use a
+    name with `tag` on GET /data/services or GET /data/orders.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -152,10 +152,10 @@ def sync(
 ) -> Error | GetDataTagsResponse200 | None:
     """ List Your Tags
 
-     Every tag on your data services and orders, each once (matched ignoring
-    case, in the spelling first written), with how many services and orders
-    carry it, by name. Use a name with `tag` on GET /data/services or GET
-    /data/orders.
+     Lists every tag on your data services and orders, each once. Case does
+    not matter when we match, and we show the spelling first written. Each
+    tag comes with how many services and orders carry it, by name. Use a
+    name with `tag` on GET /data/services or GET /data/orders.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -186,10 +186,10 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataTagsResponse200]:
     """ List Your Tags
 
-     Every tag on your data services and orders, each once (matched ignoring
-    case, in the spelling first written), with how many services and orders
-    carry it, by name. Use a name with `tag` on GET /data/services or GET
-    /data/orders.
+     Lists every tag on your data services and orders, each once. Case does
+    not matter when we match, and we show the spelling first written. Each
+    tag comes with how many services and orders carry it, by name. Use a
+    name with `tag` on GET /data/services or GET /data/orders.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -225,10 +225,10 @@ async def asyncio(
 ) -> Error | GetDataTagsResponse200 | None:
     """ List Your Tags
 
-     Every tag on your data services and orders, each once (matched ignoring
-    case, in the spelling first written), with how many services and orders
-    carry it, by name. Use a name with `tag` on GET /data/services or GET
-    /data/orders.
+     Lists every tag on your data services and orders, each once. Case does
+    not matter when we match, and we show the spelling first written. Each
+    tag comes with how many services and orders carry it, by name. Use a
+    name with `tag` on GET /data/services or GET /data/orders.
 
     Args:
         page (int | Unset):  Default: 1.

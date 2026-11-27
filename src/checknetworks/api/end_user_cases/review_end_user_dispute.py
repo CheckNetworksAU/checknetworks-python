@@ -125,14 +125,15 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Shows the end user you are looking at an open dispute. It stays open,
-    so the disputed amount is still held. Runs on our side and answers 202.
-    A dispute not open is a 409; 503 means billing could not be reached.
+    Shows the end user you are looking at an open dispute. The dispute stays
+    open, so the disputed amount is still held. The decision runs on our
+    side, and the call answers 202. A dispute that is not open answers 409.
+    503 means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
-    obligations as one made in the portal (the complaints-handling and
-    financial hardship rules you are bound by as the end user's supplier),
-    and you are responsible for meeting them. It is the API key's own
+    obligations as one made in the portal. These are the complaints-handling
+    and financial hardship rules you are bound by as the end user's
+    supplier. You are responsible for meeting them. It is the API key's own
     decision, and the audit log names the key.
 
     Args:
@@ -171,14 +172,15 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Shows the end user you are looking at an open dispute. It stays open,
-    so the disputed amount is still held. Runs on our side and answers 202.
-    A dispute not open is a 409; 503 means billing could not be reached.
+    Shows the end user you are looking at an open dispute. The dispute stays
+    open, so the disputed amount is still held. The decision runs on our
+    side, and the call answers 202. A dispute that is not open answers 409.
+    503 means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
-    obligations as one made in the portal (the complaints-handling and
-    financial hardship rules you are bound by as the end user's supplier),
-    and you are responsible for meeting them. It is the API key's own
+    obligations as one made in the portal. These are the complaints-handling
+    and financial hardship rules you are bound by as the end user's
+    supplier. You are responsible for meeting them. It is the API key's own
     decision, and the audit log names the key.
 
     Args:
@@ -212,14 +214,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Shows the end user you are looking at an open dispute. It stays open,
-    so the disputed amount is still held. Runs on our side and answers 202.
-    A dispute not open is a 409; 503 means billing could not be reached.
+    Shows the end user you are looking at an open dispute. The dispute stays
+    open, so the disputed amount is still held. The decision runs on our
+    side, and the call answers 202. A dispute that is not open answers 409.
+    503 means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
-    obligations as one made in the portal (the complaints-handling and
-    financial hardship rules you are bound by as the end user's supplier),
-    and you are responsible for meeting them. It is the API key's own
+    obligations as one made in the portal. These are the complaints-handling
+    and financial hardship rules you are bound by as the end user's
+    supplier. You are responsible for meeting them. It is the API key's own
     decision, and the audit log names the key.
 
     Args:
@@ -258,14 +261,15 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Shows the end user you are looking at an open dispute. It stays open,
-    so the disputed amount is still held. Runs on our side and answers 202.
-    A dispute not open is a 409; 503 means billing could not be reached.
+    Shows the end user you are looking at an open dispute. The dispute stays
+    open, so the disputed amount is still held. The decision runs on our
+    side, and the call answers 202. A dispute that is not open answers 409.
+    503 means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
-    obligations as one made in the portal (the complaints-handling and
-    financial hardship rules you are bound by as the end user's supplier),
-    and you are responsible for meeting them. It is the API key's own
+    obligations as one made in the portal. These are the complaints-handling
+    and financial hardship rules you are bound by as the end user's
+    supplier. You are responsible for meeting them. It is the API key's own
     decision, and the audit log names the key.
 
     Args:

@@ -135,10 +135,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+    Cancels a Delayed Order before it submits. We never sent it to the
+    carrier, so cancelling is free. You get a 409 if our scheduler has just
+    submitted the order, because it can no longer be cancelled.
 
     Args:
         delayed_order_ref (str):
@@ -176,10 +175,9 @@ def sync(
 
      >**Required Scope(s):** data:delete
 
-    Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+    Cancels a Delayed Order before it submits. We never sent it to the
+    carrier, so cancelling is free. You get a 409 if our scheduler has just
+    submitted the order, because it can no longer be cancelled.
 
     Args:
         delayed_order_ref (str):
@@ -212,10 +210,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+    Cancels a Delayed Order before it submits. We never sent it to the
+    carrier, so cancelling is free. You get a 409 if our scheduler has just
+    submitted the order, because it can no longer be cancelled.
 
     Args:
         delayed_order_ref (str):
@@ -253,10 +250,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:delete
 
-    Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+    Cancels a Delayed Order before it submits. We never sent it to the
+    carrier, so cancelling is free. You get a 409 if our scheduler has just
+    submitted the order, because it can no longer be cancelled.
 
     Args:
         delayed_order_ref (str):

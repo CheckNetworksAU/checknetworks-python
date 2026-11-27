@@ -26,8 +26,8 @@ T = TypeVar("T", bound="GetAccountPricingResponse200Result")
 class GetAccountPricingResponse200Result:
     """ 
         Attributes:
-            products (GetAccountPricingResponse200ResultProducts | Unset): A JSON Object containing separate arrays for each
-                Product Type your account has access to.
+            products (GetAccountPricingResponse200ResultProducts | Unset): One array for each product type your account has
+                access to.
      """
 
     products: GetAccountPricingResponse200ResultProducts | Unset = UNSET

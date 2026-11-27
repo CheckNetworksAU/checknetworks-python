@@ -119,7 +119,7 @@ def sync_detailed(
      >**Required Scope(s):** end-users:update
 
     Brings an archived end user back as active. An end user that is not
-    archived is answered as it stands.
+    archived comes back as it stands.
 
     Args:
         end_user (str):
@@ -158,7 +158,7 @@ def sync(
      >**Required Scope(s):** end-users:update
 
     Brings an archived end user back as active. An end user that is not
-    archived is answered as it stands.
+    archived comes back as it stands.
 
     Args:
         end_user (str):
@@ -192,7 +192,7 @@ async def asyncio_detailed(
      >**Required Scope(s):** end-users:update
 
     Brings an archived end user back as active. An end user that is not
-    archived is answered as it stands.
+    archived comes back as it stands.
 
     Args:
         end_user (str):
@@ -231,7 +231,7 @@ async def asyncio(
      >**Required Scope(s):** end-users:update
 
     Brings an archived end user back as active. An end user that is not
-    archived is answered as it stands.
+    archived comes back as it stands.
 
     Args:
         end_user (str):

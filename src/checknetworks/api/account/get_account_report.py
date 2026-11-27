@@ -155,32 +155,32 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Runs one business report for your account, the same document the
-    Reports page downloads, as JSON, CSV or PDF. A key not on
+    Runs one business report for your account. It is the same document the
+    Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
     `404`.
 
-    In JSON the report is a table: `columns` are its headings and each of
-    `rows` is one row of cells, already formatted as the download shows them
-    (dollars as decimal strings such as `"1234.50"`). `moneyColumns` lists
-    the indexes of the dollar columns. `kpis` are the headline figures, and
-    `sections` any small tables shown ahead of the main one.
+    In JSON the report is a table. `columns` are its headings. Each of
+    `rows` is one row of cells, formatted as the download shows them, with
+    dollars as decimal strings such as `"1234.50"`. `moneyColumns` lists
+    the indexes of the dollar columns. `kpis` are the headline figures.
+    `sections` are any small tables shown ahead of the main one.
 
-    `from` and `to` are read only by a report that `takesPeriod`; without
-    them it runs from the first of this month to today. They are calendar
-    dates on your account's time zone (Brisbane until you set one), whatever
-    `CN-Time-Zone` says: a day runs from midnight to midnight there, so the
-    end-user bill run at 04:00 on the 1st is in that month. `from` and `to`
-    come back as the dates asked for.
+    Only a report that `takesPeriod` reads `from` and `to`. Without them it
+    runs from the first of this month to today. They are calendar dates in
+    your account's time zone, whatever `CN-Time-Zone` says. The zone is
+    Brisbane until you set one. A day runs from midnight to midnight there,
+    so the end-user bill run at 04:00 on the 1st is in that month. `from` and
+    `to` come back as the dates you asked for.
 
-    `asAt` is read only by `aged_receivables`: the report is as at the end
-    of that day in your account's timezone, leaving out invoices, payments
-    and credits dated after it. Without it the report is as at now.
+    Only `aged_receivables` reads `asAt`. The report is as at the end of that
+    day in your account's time zone. It leaves out invoices, payments and
+    credits dated after it. Without `asAt` the report is as at now.
 
     `estimateRows` lists the indexes into `rows` of the rows that are an
-    estimate rather than invoiced figures: the margin report's "Usage so far
-    (not yet billed)" rows and its "Total with usage so far", which adds them.
-    Empty when no row is an estimate.
+    estimate, not invoiced figures. In the margin report they are the "Usage
+    so far (not yet billed)" rows and the "Total with usage so far" row, which
+    adds them. It is empty when no row is an estimate.
 
     Args:
         key (str):  Example: usage.
@@ -227,32 +227,32 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Runs one business report for your account, the same document the
-    Reports page downloads, as JSON, CSV or PDF. A key not on
+    Runs one business report for your account. It is the same document the
+    Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
     `404`.
 
-    In JSON the report is a table: `columns` are its headings and each of
-    `rows` is one row of cells, already formatted as the download shows them
-    (dollars as decimal strings such as `"1234.50"`). `moneyColumns` lists
-    the indexes of the dollar columns. `kpis` are the headline figures, and
-    `sections` any small tables shown ahead of the main one.
+    In JSON the report is a table. `columns` are its headings. Each of
+    `rows` is one row of cells, formatted as the download shows them, with
+    dollars as decimal strings such as `"1234.50"`. `moneyColumns` lists
+    the indexes of the dollar columns. `kpis` are the headline figures.
+    `sections` are any small tables shown ahead of the main one.
 
-    `from` and `to` are read only by a report that `takesPeriod`; without
-    them it runs from the first of this month to today. They are calendar
-    dates on your account's time zone (Brisbane until you set one), whatever
-    `CN-Time-Zone` says: a day runs from midnight to midnight there, so the
-    end-user bill run at 04:00 on the 1st is in that month. `from` and `to`
-    come back as the dates asked for.
+    Only a report that `takesPeriod` reads `from` and `to`. Without them it
+    runs from the first of this month to today. They are calendar dates in
+    your account's time zone, whatever `CN-Time-Zone` says. The zone is
+    Brisbane until you set one. A day runs from midnight to midnight there,
+    so the end-user bill run at 04:00 on the 1st is in that month. `from` and
+    `to` come back as the dates you asked for.
 
-    `asAt` is read only by `aged_receivables`: the report is as at the end
-    of that day in your account's timezone, leaving out invoices, payments
-    and credits dated after it. Without it the report is as at now.
+    Only `aged_receivables` reads `asAt`. The report is as at the end of that
+    day in your account's time zone. It leaves out invoices, payments and
+    credits dated after it. Without `asAt` the report is as at now.
 
     `estimateRows` lists the indexes into `rows` of the rows that are an
-    estimate rather than invoiced figures: the margin report's "Usage so far
-    (not yet billed)" rows and its "Total with usage so far", which adds them.
-    Empty when no row is an estimate.
+    estimate, not invoiced figures. In the margin report they are the "Usage
+    so far (not yet billed)" rows and the "Total with usage so far" row, which
+    adds them. It is empty when no row is an estimate.
 
     Args:
         key (str):  Example: usage.
@@ -294,32 +294,32 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Runs one business report for your account, the same document the
-    Reports page downloads, as JSON, CSV or PDF. A key not on
+    Runs one business report for your account. It is the same document the
+    Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
     `404`.
 
-    In JSON the report is a table: `columns` are its headings and each of
-    `rows` is one row of cells, already formatted as the download shows them
-    (dollars as decimal strings such as `"1234.50"`). `moneyColumns` lists
-    the indexes of the dollar columns. `kpis` are the headline figures, and
-    `sections` any small tables shown ahead of the main one.
+    In JSON the report is a table. `columns` are its headings. Each of
+    `rows` is one row of cells, formatted as the download shows them, with
+    dollars as decimal strings such as `"1234.50"`. `moneyColumns` lists
+    the indexes of the dollar columns. `kpis` are the headline figures.
+    `sections` are any small tables shown ahead of the main one.
 
-    `from` and `to` are read only by a report that `takesPeriod`; without
-    them it runs from the first of this month to today. They are calendar
-    dates on your account's time zone (Brisbane until you set one), whatever
-    `CN-Time-Zone` says: a day runs from midnight to midnight there, so the
-    end-user bill run at 04:00 on the 1st is in that month. `from` and `to`
-    come back as the dates asked for.
+    Only a report that `takesPeriod` reads `from` and `to`. Without them it
+    runs from the first of this month to today. They are calendar dates in
+    your account's time zone, whatever `CN-Time-Zone` says. The zone is
+    Brisbane until you set one. A day runs from midnight to midnight there,
+    so the end-user bill run at 04:00 on the 1st is in that month. `from` and
+    `to` come back as the dates you asked for.
 
-    `asAt` is read only by `aged_receivables`: the report is as at the end
-    of that day in your account's timezone, leaving out invoices, payments
-    and credits dated after it. Without it the report is as at now.
+    Only `aged_receivables` reads `asAt`. The report is as at the end of that
+    day in your account's time zone. It leaves out invoices, payments and
+    credits dated after it. Without `asAt` the report is as at now.
 
     `estimateRows` lists the indexes into `rows` of the rows that are an
-    estimate rather than invoiced figures: the margin report's "Usage so far
-    (not yet billed)" rows and its "Total with usage so far", which adds them.
-    Empty when no row is an estimate.
+    estimate, not invoiced figures. In the margin report they are the "Usage
+    so far (not yet billed)" rows and the "Total with usage so far" row, which
+    adds them. It is empty when no row is an estimate.
 
     Args:
         key (str):  Example: usage.
@@ -366,32 +366,32 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Runs one business report for your account, the same document the
-    Reports page downloads, as JSON, CSV or PDF. A key not on
+    Runs one business report for your account. It is the same document the
+    Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
     `404`.
 
-    In JSON the report is a table: `columns` are its headings and each of
-    `rows` is one row of cells, already formatted as the download shows them
-    (dollars as decimal strings such as `"1234.50"`). `moneyColumns` lists
-    the indexes of the dollar columns. `kpis` are the headline figures, and
-    `sections` any small tables shown ahead of the main one.
+    In JSON the report is a table. `columns` are its headings. Each of
+    `rows` is one row of cells, formatted as the download shows them, with
+    dollars as decimal strings such as `"1234.50"`. `moneyColumns` lists
+    the indexes of the dollar columns. `kpis` are the headline figures.
+    `sections` are any small tables shown ahead of the main one.
 
-    `from` and `to` are read only by a report that `takesPeriod`; without
-    them it runs from the first of this month to today. They are calendar
-    dates on your account's time zone (Brisbane until you set one), whatever
-    `CN-Time-Zone` says: a day runs from midnight to midnight there, so the
-    end-user bill run at 04:00 on the 1st is in that month. `from` and `to`
-    come back as the dates asked for.
+    Only a report that `takesPeriod` reads `from` and `to`. Without them it
+    runs from the first of this month to today. They are calendar dates in
+    your account's time zone, whatever `CN-Time-Zone` says. The zone is
+    Brisbane until you set one. A day runs from midnight to midnight there,
+    so the end-user bill run at 04:00 on the 1st is in that month. `from` and
+    `to` come back as the dates you asked for.
 
-    `asAt` is read only by `aged_receivables`: the report is as at the end
-    of that day in your account's timezone, leaving out invoices, payments
-    and credits dated after it. Without it the report is as at now.
+    Only `aged_receivables` reads `asAt`. The report is as at the end of that
+    day in your account's time zone. It leaves out invoices, payments and
+    credits dated after it. Without `asAt` the report is as at now.
 
     `estimateRows` lists the indexes into `rows` of the rows that are an
-    estimate rather than invoiced figures: the margin report's "Usage so far
-    (not yet billed)" rows and its "Total with usage so far", which adds them.
-    Empty when no row is an estimate.
+    estimate, not invoiced figures. In the margin report they are the "Usage
+    so far (not yet billed)" rows and the "Total with usage so far" row, which
+    adds them. It is empty when no row is an estimate.
 
     Args:
         key (str):  Example: usage.

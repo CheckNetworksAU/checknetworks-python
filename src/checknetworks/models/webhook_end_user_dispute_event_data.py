@@ -31,24 +31,24 @@ class WebhookEndUserDisputeEventData:
             dispute_id (UUID): The dispute's `id`, matching `GET /end-users/disputes/{id}`. Example:
                 3f6c2a9e-8b1d-4c7a-9e2f-5d4b3a2c1e0f.
             end_user (None | str): The end user who raised it, by its number. Example: 100245.
-            invoice_id (str): The disputed bill's `id` (a ULID), matching `GET /end-users/invoices/{id}`. Example:
+            invoice_id (str): The disputed bill's `id`, a ULID. It matches `GET /end-users/invoices/{id}`. Example:
                 01jd3z6r9k2m4n8p0q5s7t1v3w.
             invoice_number (None | str):  Example: INV-000123.
             invoice_line_id (None | UUID): The line disputed, when the dispute names one, by its public id.
             amount_disputed (str): The amount disputed, GST-inclusive as it appears on the bill, as a dollar string. It has
                 no GST split of its own until it is credited. Example: 55.00.
             currency (str):  Example: AUD.
-            reason (None | str | Unset): `endUser.dispute.raised` only: the reason the end user gave.
+            reason (None | str | Unset): The reason the end user gave. On `endUser.dispute.raised` only.
             raised_at (datetime.datetime | None | Unset): `endUser.dispute.raised` only.
-            outcome (WebhookEndUserDisputeEventDataOutcome | Unset): `endUser.dispute.decided` only. `resolved_credited`: a
-                credit note was issued to the end user (and `endUser.creditNote.issued` sent). `resolved_no_change`: closed with
-                nothing owed either way. `rejected`: the charge stands and is chased as normal.
-            amount_credited_ex_gst (None | str | Unset): `endUser.dispute.decided` only: the credit without GST, or null
-                when nothing was credited. Example: 50.00.
-            amount_credited_gst (None | str | Unset): `endUser.dispute.decided` only: the GST credited. Example: 5.00.
-            amount_credited_inc_gst (None | str | Unset): `endUser.dispute.decided` only: the credit with GST. Example:
+            outcome (WebhookEndUserDisputeEventDataOutcome | Unset): On `endUser.dispute.decided` only. `resolved_credited`
+                means we issued a credit note to the end user and sent `endUser.creditNote.issued`. `resolved_no_change` means
+                it closed with nothing owed either way. `rejected` means the charge stands and is chased as normal.
+            amount_credited_ex_gst (None | str | Unset): The credit without GST. Null when nothing was credited. On
+                `endUser.dispute.decided` only. Example: 50.00.
+            amount_credited_gst (None | str | Unset): The GST credited. On `endUser.dispute.decided` only. Example: 5.00.
+            amount_credited_inc_gst (None | str | Unset): The credit with GST. On `endUser.dispute.decided` only. Example:
                 55.00.
-            credit_note_id (None | str | Unset): `endUser.dispute.decided` only: the credit note issued, when credited.
+            credit_note_id (None | str | Unset): The credit note issued, when credited. On `endUser.dispute.decided` only.
             credit_note_number (None | str | Unset): `endUser.dispute.decided` only.
             decided_at (datetime.datetime | None | Unset): `endUser.dispute.decided` only.
      """

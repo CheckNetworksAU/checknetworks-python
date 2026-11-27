@@ -116,11 +116,11 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Detail for a planned outage — a LIVE carrier read, upstream's
-    `ChangeRequest` document verbatim. Returned only when the outage
-    affects one of your services; its `oacIds` name only your own. An
-    outage touching none of your services answers 404, indistinguishable
-    from an unknown reference.
+    Returns the detail of a planned outage. We read it live from the
+    carrier and return the carrier's `ChangeRequest` document as it is. We
+    return it only when the outage affects one of your services, and its
+    `oacIds` name only your own. An outage touching none of your services
+    answers 404, the same as an unknown reference.
 
     Args:
         ocr_id (str):
@@ -155,11 +155,11 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Detail for a planned outage — a LIVE carrier read, upstream's
-    `ChangeRequest` document verbatim. Returned only when the outage
-    affects one of your services; its `oacIds` name only your own. An
-    outage touching none of your services answers 404, indistinguishable
-    from an unknown reference.
+    Returns the detail of a planned outage. We read it live from the
+    carrier and return the carrier's `ChangeRequest` document as it is. We
+    return it only when the outage affects one of your services, and its
+    `oacIds` name only your own. An outage touching none of your services
+    answers 404, the same as an unknown reference.
 
     Args:
         ocr_id (str):
@@ -189,11 +189,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Detail for a planned outage — a LIVE carrier read, upstream's
-    `ChangeRequest` document verbatim. Returned only when the outage
-    affects one of your services; its `oacIds` name only your own. An
-    outage touching none of your services answers 404, indistinguishable
-    from an unknown reference.
+    Returns the detail of a planned outage. We read it live from the
+    carrier and return the carrier's `ChangeRequest` document as it is. We
+    return it only when the outage affects one of your services, and its
+    `oacIds` name only your own. An outage touching none of your services
+    answers 404, the same as an unknown reference.
 
     Args:
         ocr_id (str):
@@ -228,11 +228,11 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Detail for a planned outage — a LIVE carrier read, upstream's
-    `ChangeRequest` document verbatim. Returned only when the outage
-    affects one of your services; its `oacIds` name only your own. An
-    outage touching none of your services answers 404, indistinguishable
-    from an unknown reference.
+    Returns the detail of a planned outage. We read it live from the
+    carrier and return the carrier's `ChangeRequest` document as it is. We
+    return it only when the outage affects one of your services, and its
+    `oacIds` name only your own. An outage touching none of your services
+    answers 404, the same as an unknown reference.
 
     Args:
         ocr_id (str):

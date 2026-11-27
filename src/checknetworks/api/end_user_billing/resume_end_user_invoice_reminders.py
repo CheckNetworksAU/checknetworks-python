@@ -118,7 +118,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Lifts a pause at once. An invoice that is not paused answers as it is.
+    Lifts a pause at once. An invoice that is not paused comes back as it
+    is.
 
     Args:
         invoice_id (str):
@@ -156,7 +157,8 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Lifts a pause at once. An invoice that is not paused answers as it is.
+    Lifts a pause at once. An invoice that is not paused comes back as it
+    is.
 
     Args:
         invoice_id (str):
@@ -189,7 +191,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Lifts a pause at once. An invoice that is not paused answers as it is.
+    Lifts a pause at once. An invoice that is not paused comes back as it
+    is.
 
     Args:
         invoice_id (str):
@@ -227,7 +230,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Lifts a pause at once. An invoice that is not paused answers as it is.
+    Lifts a pause at once. An invoice that is not paused comes back as it
+    is.
 
     Args:
         invoice_id (str):

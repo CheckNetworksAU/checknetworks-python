@@ -36,51 +36,54 @@ class CreateTrunkBody:
 
         Attributes:
             name (str): A friendly name for this trunk. Example: Head Office Trunk.
-            default_caller_id (str): Default outbound caller ID: a number on your account with an emergency address linked,
-                or one approved through `POST /caller-id-authorisations`. Digits, which may include `+` and spaces. Any other
-                number is a 422 with the code `caller_id_authorisation_required`.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
+            default_caller_id (str): Default outbound caller ID. It is a number on your account with an emergency address
+                linked, or one approved through `POST /caller-id-authorisations`. Send digits, which may include `+` and spaces.
+                Any other number is a 422 with the code `caller_id_authorisation_required`.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
-                replaces the one held; `{}` or null clears it.
+                replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): An optional description for this trunk.
-            type_ (CreateTrunkBodyType | Unset): The plan to provision on. Omitted means `payg`. On `ultimate` each channel
-                is a recurring billed assignment; on `payg` outbound calls are metered per use. Default: 'payg'.
-            channels (int | Unset): Maximum concurrent calls on this trunk. On `ultimate` this is also the number of
-                channels billed, and is required. On `payg` it is a ceiling and defaults to 5.
-            max_international (int | Unset): Maximum concurrent international calls. Only for a trunk that may call
-                internationally: a limit sent without `International` in `callingPermissions` is refused with a 422.
-            calling_permissions (list[CallingPermission] | Unset): The calling-permission classes to enable. Omitted means
-                `AUNational`, `AUMobile` and `AU13`. `AUEmergency` and `AUFreecall` are always on: you may send them, as a
-                fetched trunk lists them, and they cannot be left out.
+            type_ (CreateTrunkBodyType | Unset): The plan to provision on. It is `payg` when you leave it out. On
+                `ultimate`, each channel is a recurring billed assignment. On `payg`, outbound calls are metered per use.
+                Default: 'payg'.
+            channels (int | Unset): Maximum concurrent calls on this trunk. On `ultimate`, it is required and is also the
+                number of channels billed. On `payg`, it is a ceiling and defaults to 5.
+            max_international (int | Unset): Maximum concurrent international calls. It applies only to a trunk that may
+                call internationally. A limit sent without `International` in `callingPermissions` is refused with a 422.
+            calling_permissions (list[CallingPermission] | Unset): The calling-permission classes to enable. If you leave it
+                out, you get `AUNational`, `AUMobile` and `AU13`. `AUEmergency` and `AUFreecall` are always on. You can send
+                them, as a fetched trunk lists them. You cannot leave them out.
             force_outbound_cli (bool | Unset): Present `defaultCallerId` on every outbound call, whatever caller ID the PBX
                 sends. Default: False.
-            recording_enabled (bool | Unset): Order call recording with the trunk, a monthly charge per trunk. Every call is
-                recorded, with no announcement: you are responsible for telling your callers that calls may be recorded. Needs
-                `acknowledgeRecording: true`, and an account that may place orders. Default: False.
-            acknowledge_recording (bool | Unset): With `recordingEnabled: true`, confirms that you accept the monthly
+            recording_enabled (bool | Unset): Order call recording with the trunk, for a monthly charge per trunk. Every
+                call is recorded, with no announcement. You are responsible for telling your callers that calls may be recorded.
+                It needs `acknowledgeRecording: true` and an account that may place orders. Default: False.
+            acknowledge_recording (bool | Unset): With `recordingEnabled: true`, this confirms that you accept the monthly
                 recording charge and are responsible for telling your callers. Without it the request answers `422`
-                `charge_acknowledgement_required`, with `error.consent` (the text you are agreeing to) and `error.charge` (the
-                monthly price). The acknowledgement is kept on the trunk's history with the API key that sent it. A credit hold
-                or a suspended account answers `422` and nothing is ordered. Default: False.
-            end_user (None | str | Unset): The end user this trunk is for, by its public number: the trunk's calls are
-                billed to that end user. One of your end users that is not archived; any other number is a 422. Omitted or null
-                makes the trunk your own. Example: 100042.
+                `charge_acknowledgement_required`. The error carries `error.consent`, the text you are agreeing to, and
+                `error.charge`, the monthly price. We keep the acknowledgement on the trunk's history with the API key that sent
+                it. A credit hold or a suspended account answers `422` and nothing is ordered. Default: False.
+            end_user (None | str | Unset): The end user this trunk is for, by its public number. The trunk's calls are
+                billed to that end user. It must be one of your end users, and not archived. Any other number is a 422. Leave it
+                out, or send null, to make the trunk your own. Example: 100042.
             allowed_countries (list[str] | None | Unset): The trunk's own list of countries it may call, as ISO 3166 alpha-2
-                codes. Omitted or null, the new trunk follows your account's list (Get Allowed Countries), later changes
-                included.
+                codes. If you leave it out or send null, the new trunk follows your account's list, which Get Allowed Countries
+                returns. It follows later changes to that list too.
             daily_spend_cap_ex_gst (None | str | Unset): The most the trunk's outbound calls may cost in a day, ex GST, as a
-                dollar string. Omitted or null is no cap. 000 always connects. Example: 50.00.
+                dollar string. If you leave it out or send null, there is no cap. 000 always connects. Example: 50.00.
             called_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
             caller_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
-            bundle_id (UUID | Unset): An open bundle to add the trunk to, as a draft that is set up when the bundle is
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
+            bundle_id (UUID | Unset): An open bundle to add the trunk to, as a draft. We set it up when the bundle is
                 submitted. A bundle that has been submitted, or is not yours, is a 422.
      """
 

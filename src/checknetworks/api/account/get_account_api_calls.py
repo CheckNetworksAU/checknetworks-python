@@ -156,16 +156,17 @@ def sync_detailed(
 ) -> Response[Error | GetAccountApiCallsResponse200]:
     """ List Recent API Calls
 
-     The calls your API keys made in the last 30 days, newest first, for
-    debugging an integration: which failed, how long each took, and which
-    addresses used each key. The same list as the Recent API Calls panel on
-    the API Keys page. A call refused for its key (revoked, a missing scope,
-    an address not on the key's allowlist) is listed too; a call with no
-    valid token belongs to no account and is not.
+     Returns the calls your API keys made in the last 30 days, newest first.
+    Use it to debug an integration. It shows which calls failed, how long each
+    took, and which addresses used each key. It is the same list as the Recent
+    API Calls panel on the API Keys page. A call refused for its key is listed
+    too. That covers a revoked key, a missing scope, and an address not on the
+    key's allowlist. A call with no valid token belongs to no account, so it is
+    not listed.
 
-    Each entry is a summary only: never the request or response body, the
-    query string or a header. Paged by `page`, or by following `nextCursor`
-    (pass it back as `cursor` until it is `null`); a cursor page carries
+    Each entry is a summary only. It never holds the request or response body,
+    the query string or a header. Page with `page`, or follow `nextCursor` by
+    passing it back as `cursor` until it is `null`. A cursor page carries
     `perPage`, `nextCursor` and `results` only.
 
     Args:
@@ -226,16 +227,17 @@ def sync(
 ) -> Error | GetAccountApiCallsResponse200 | None:
     """ List Recent API Calls
 
-     The calls your API keys made in the last 30 days, newest first, for
-    debugging an integration: which failed, how long each took, and which
-    addresses used each key. The same list as the Recent API Calls panel on
-    the API Keys page. A call refused for its key (revoked, a missing scope,
-    an address not on the key's allowlist) is listed too; a call with no
-    valid token belongs to no account and is not.
+     Returns the calls your API keys made in the last 30 days, newest first.
+    Use it to debug an integration. It shows which calls failed, how long each
+    took, and which addresses used each key. It is the same list as the Recent
+    API Calls panel on the API Keys page. A call refused for its key is listed
+    too. That covers a revoked key, a missing scope, and an address not on the
+    key's allowlist. A call with no valid token belongs to no account, so it is
+    not listed.
 
-    Each entry is a summary only: never the request or response body, the
-    query string or a header. Paged by `page`, or by following `nextCursor`
-    (pass it back as `cursor` until it is `null`); a cursor page carries
+    Each entry is a summary only. It never holds the request or response body,
+    the query string or a header. Page with `page`, or follow `nextCursor` by
+    passing it back as `cursor` until it is `null`. A cursor page carries
     `perPage`, `nextCursor` and `results` only.
 
     Args:
@@ -291,16 +293,17 @@ async def asyncio_detailed(
 ) -> Response[Error | GetAccountApiCallsResponse200]:
     """ List Recent API Calls
 
-     The calls your API keys made in the last 30 days, newest first, for
-    debugging an integration: which failed, how long each took, and which
-    addresses used each key. The same list as the Recent API Calls panel on
-    the API Keys page. A call refused for its key (revoked, a missing scope,
-    an address not on the key's allowlist) is listed too; a call with no
-    valid token belongs to no account and is not.
+     Returns the calls your API keys made in the last 30 days, newest first.
+    Use it to debug an integration. It shows which calls failed, how long each
+    took, and which addresses used each key. It is the same list as the Recent
+    API Calls panel on the API Keys page. A call refused for its key is listed
+    too. That covers a revoked key, a missing scope, and an address not on the
+    key's allowlist. A call with no valid token belongs to no account, so it is
+    not listed.
 
-    Each entry is a summary only: never the request or response body, the
-    query string or a header. Paged by `page`, or by following `nextCursor`
-    (pass it back as `cursor` until it is `null`); a cursor page carries
+    Each entry is a summary only. It never holds the request or response body,
+    the query string or a header. Page with `page`, or follow `nextCursor` by
+    passing it back as `cursor` until it is `null`. A cursor page carries
     `perPage`, `nextCursor` and `results` only.
 
     Args:
@@ -361,16 +364,17 @@ async def asyncio(
 ) -> Error | GetAccountApiCallsResponse200 | None:
     """ List Recent API Calls
 
-     The calls your API keys made in the last 30 days, newest first, for
-    debugging an integration: which failed, how long each took, and which
-    addresses used each key. The same list as the Recent API Calls panel on
-    the API Keys page. A call refused for its key (revoked, a missing scope,
-    an address not on the key's allowlist) is listed too; a call with no
-    valid token belongs to no account and is not.
+     Returns the calls your API keys made in the last 30 days, newest first.
+    Use it to debug an integration. It shows which calls failed, how long each
+    took, and which addresses used each key. It is the same list as the Recent
+    API Calls panel on the API Keys page. A call refused for its key is listed
+    too. That covers a revoked key, a missing scope, and an address not on the
+    key's allowlist. A call with no valid token belongs to no account, so it is
+    not listed.
 
-    Each entry is a summary only: never the request or response body, the
-    query string or a header. Paged by `page`, or by following `nextCursor`
-    (pass it back as `cursor` until it is `null`); a cursor page carries
+    Each entry is a summary only. It never holds the request or response body,
+    the query string or a header. Page with `page`, or follow `nextCursor` by
+    passing it back as `cursor` until it is `null`. A cursor page carries
     `perPage`, `nextCursor` and `results` only.
 
     Args:

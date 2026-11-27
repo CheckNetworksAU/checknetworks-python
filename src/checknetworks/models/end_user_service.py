@@ -36,19 +36,20 @@ class EndUserService:
 
         Attributes:
             kind (EndUserServiceKind):
-            reference (str): The reference the service's own calls take: a data service's service
-                reference, a trunk's SIP username, a number, an IP transit service's
-                number, a fax plan's id, a hosted PBX's id. A closed hosted PBX is not
+            reference (str): The reference the service's own calls take. For a data service it is
+                the service reference. For a trunk it is the SIP username. For a number
+                it is the number. For an IP transit service it is the service number.
+                For a fax plan or a hosted PBX it is the id. A closed hosted PBX is not
                 listed.
                  Example: AVC000123456789.
             label (None | str | Unset): A name that helps tell it apart, such as a data service's username or a number's
                 label.
             status (None | str | Unset): The service's own status, as its own calls show it.
             suspension_takes_effect (None | SuspensionTakesEffectType1 | SuspensionTakesEffectType2Type1 |
-                SuspensionTakesEffectType3Type1 | Unset): On a suspended data service, how soon the suspension takes effect:
-                `within 15 minutes` for a service we cut, a service handed to you at layer 2 on your interconnect included, and
-                `within 1 business day` for an Opticomm L3 service, which the carrier suspends for us. Null while the service is
-                not suspended. Example: within 15 minutes.
+                SuspensionTakesEffectType3Type1 | Unset): On a suspended data service, how soon the suspension takes effect. It
+                is `within 15 minutes` for a service we cut, which includes a service handed to you at layer 2 on your
+                interconnect. It is `within 1 business day` for an Opticomm L3 service, which the carrier suspends for us. Null
+                while the service is not suspended. Example: within 15 minutes.
             assignment_id (None | Unset | UUID): The billed assignment the service carries, when it has one. End it with
                 `DELETE /end-users/{endUser}/services/{assignmentId}`. Always null for a
                 number.

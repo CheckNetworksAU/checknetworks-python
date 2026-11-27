@@ -93,13 +93,16 @@ def sync_detailed(
 
      >**Required Scope(s):** none; any valid token
 
-    The first call to make with a new token, and the one to make when a call
-    is refused: it answers `200` when the token and your API Client are good,
-    and shows which key and account answered, the scopes the token actually
-    carries, the address we saw you call from, whether the key's IP allowlist
-    is on, which environment answered and when the token expires. A token
-    from a revoked client, or one issued before its secret was rotated, is
-    refused here exactly as on every other endpoint, with `403`.
+    Make this call first with a new token, and again when a call is refused.
+    It answers `200` when the token and your API Client are good.
+
+    The answer shows which key and account answered, the scopes the token
+    carries, and the address we saw you call from. It also shows whether the
+    key's IP allowlist is on, which environment answered and when the token
+    expires.
+
+    A token from a revoked client, or one issued before its secret was
+    rotated, is refused here as on every other endpoint, with `403`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -129,13 +132,16 @@ def sync(
 
      >**Required Scope(s):** none; any valid token
 
-    The first call to make with a new token, and the one to make when a call
-    is refused: it answers `200` when the token and your API Client are good,
-    and shows which key and account answered, the scopes the token actually
-    carries, the address we saw you call from, whether the key's IP allowlist
-    is on, which environment answered and when the token expires. A token
-    from a revoked client, or one issued before its secret was rotated, is
-    refused here exactly as on every other endpoint, with `403`.
+    Make this call first with a new token, and again when a call is refused.
+    It answers `200` when the token and your API Client are good.
+
+    The answer shows which key and account answered, the scopes the token
+    carries, and the address we saw you call from. It also shows whether the
+    key's IP allowlist is on, which environment answered and when the token
+    expires.
+
+    A token from a revoked client, or one issued before its secret was
+    rotated, is refused here as on every other endpoint, with `403`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,13 +166,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** none; any valid token
 
-    The first call to make with a new token, and the one to make when a call
-    is refused: it answers `200` when the token and your API Client are good,
-    and shows which key and account answered, the scopes the token actually
-    carries, the address we saw you call from, whether the key's IP allowlist
-    is on, which environment answered and when the token expires. A token
-    from a revoked client, or one issued before its secret was rotated, is
-    refused here exactly as on every other endpoint, with `403`.
+    Make this call first with a new token, and again when a call is refused.
+    It answers `200` when the token and your API Client are good.
+
+    The answer shows which key and account answered, the scopes the token
+    carries, and the address we saw you call from. It also shows whether the
+    key's IP allowlist is on, which environment answered and when the token
+    expires.
+
+    A token from a revoked client, or one issued before its secret was
+    rotated, is refused here as on every other endpoint, with `403`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,13 +205,16 @@ async def asyncio(
 
      >**Required Scope(s):** none; any valid token
 
-    The first call to make with a new token, and the one to make when a call
-    is refused: it answers `200` when the token and your API Client are good,
-    and shows which key and account answered, the scopes the token actually
-    carries, the address we saw you call from, whether the key's IP allowlist
-    is on, which environment answered and when the token expires. A token
-    from a revoked client, or one issued before its secret was rotated, is
-    refused here exactly as on every other endpoint, with `403`.
+    Make this call first with a new token, and again when a call is refused.
+    It answers `200` when the token and your API Client are good.
+
+    The answer shows which key and account answered, the scopes the token
+    carries, and the address we saw you call from. It also shows whether the
+    key's IP allowlist is on, which environment answered and when the token
+    expires.
+
+    A token from a revoked client, or one issued before its secret was
+    rotated, is refused here as on every other endpoint, with `403`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

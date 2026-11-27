@@ -138,8 +138,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own answer: a bare array of addresses, without a `results`
-    wrapper.
+    Finds the addresses at a latitude and longitude. The answer is a bare array
+    of addresses, without a `results` wrapper, in nbn's own shape.
 
     Args:
         latitude (float):
@@ -180,8 +180,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own answer: a bare array of addresses, without a `results`
-    wrapper.
+    Finds the addresses at a latitude and longitude. The answer is a bare array
+    of addresses, without a `results` wrapper, in nbn's own shape.
 
     Args:
         latitude (float):
@@ -217,8 +217,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own answer: a bare array of addresses, without a `results`
-    wrapper.
+    Finds the addresses at a latitude and longitude. The answer is a bare array
+    of addresses, without a `results` wrapper, in nbn's own shape.
 
     Args:
         latitude (float):
@@ -259,8 +259,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own answer: a bare array of addresses, without a `results`
-    wrapper.
+    Finds the addresses at a latitude and longitude. The answer is a bare array
+    of addresses, without a `results` wrapper, in nbn's own shape.
 
     Args:
         latitude (float):

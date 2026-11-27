@@ -25,7 +25,7 @@ T = TypeVar("T", bound="ServiceQualification")
 
 @_attrs_define
 class ServiceQualification:
-    """ nbn's single-site qualification, as Kinetix returns it.
+    """ nbn's single-site qualification, in nbn's own shape.
 
         Attributes:
             id (str): A string. Unique identifier of a place - Must be a geographicAddress id or GeographicLocation id or

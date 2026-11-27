@@ -131,11 +131,11 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Change any of the line's call settings; a setting left out keeps its
+    Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
-    The change reaches the line within a minute, and the portal and the end
-    user's star codes see the same settings. `callingPermissions` cannot be
-    changed here.
+    The change reaches the line within a minute. The portal and the end
+    user's star codes see the same settings. You cannot change
+    `callingPermissions` here.
 
     Args:
         username (str):
@@ -176,11 +176,11 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Change any of the line's call settings; a setting left out keeps its
+    Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
-    The change reaches the line within a minute, and the portal and the end
-    user's star codes see the same settings. `callingPermissions` cannot be
-    changed here.
+    The change reaches the line within a minute. The portal and the end
+    user's star codes see the same settings. You cannot change
+    `callingPermissions` here.
 
     Args:
         username (str):
@@ -216,11 +216,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Change any of the line's call settings; a setting left out keeps its
+    Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
-    The change reaches the line within a minute, and the portal and the end
-    user's star codes see the same settings. `callingPermissions` cannot be
-    changed here.
+    The change reaches the line within a minute. The portal and the end
+    user's star codes see the same settings. You cannot change
+    `callingPermissions` here.
 
     Args:
         username (str):
@@ -261,11 +261,11 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Change any of the line's call settings; a setting left out keeps its
+    Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
-    The change reaches the line within a minute, and the portal and the end
-    user's star codes see the same settings. `callingPermissions` cannot be
-    changed here.
+    The change reaches the line within a minute. The portal and the end
+    user's star codes see the same settings. You cannot change
+    `callingPermissions` here.
 
     Args:
         username (str):

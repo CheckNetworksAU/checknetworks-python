@@ -185,11 +185,11 @@ def sync_detailed(
 ) -> Response[Error | ServiceQualification]:
     """ Site Qualification query for a single NBN Location ID
 
-     nbn's own single-site qualification, as Kinetix returns it and without a `result` wrapper. Response
-    can include serviceability status, service class, primary access technology, bandwidth rates, new
+     Returns nbn's own single-site qualification, without a `result` wrapper. The response can include
+    the serviceability status, service class, primary access technology, bandwidth rates, new
     development charges and more.
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -272,11 +272,11 @@ def sync(
 ) -> Error | ServiceQualification | None:
     """ Site Qualification query for a single NBN Location ID
 
-     nbn's own single-site qualification, as Kinetix returns it and without a `result` wrapper. Response
-    can include serviceability status, service class, primary access technology, bandwidth rates, new
+     Returns nbn's own single-site qualification, without a `result` wrapper. The response can include
+    the serviceability status, service class, primary access technology, bandwidth rates, new
     development charges and more.
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -354,11 +354,11 @@ async def asyncio_detailed(
 ) -> Response[Error | ServiceQualification]:
     """ Site Qualification query for a single NBN Location ID
 
-     nbn's own single-site qualification, as Kinetix returns it and without a `result` wrapper. Response
-    can include serviceability status, service class, primary access technology, bandwidth rates, new
+     Returns nbn's own single-site qualification, without a `result` wrapper. The response can include
+    the serviceability status, service class, primary access technology, bandwidth rates, new
     development charges and more.
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|
@@ -441,11 +441,11 @@ async def asyncio(
 ) -> Error | ServiceQualification | None:
     """ Site Qualification query for a single NBN Location ID
 
-     nbn's own single-site qualification, as Kinetix returns it and without a `result` wrapper. Response
-    can include serviceability status, service class, primary access technology, bandwidth rates, new
+     Returns nbn's own single-site qualification, without a `result` wrapper. The response can include
+    the serviceability status, service class, primary access technology, bandwidth rates, new
     development charges and more.
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |TechnicalException|000000|A technical error has occurred during the processing of the request.|

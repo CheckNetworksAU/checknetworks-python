@@ -200,21 +200,24 @@ def sync_detailed(
 ) -> Response[Error | GetWebhookDeliveriesResponse200]:
     """ List Webhook Deliveries
 
-     The endpoint's delivery history, most recent first — what we sent, when,
-    what your endpoint answered, and why an attempt failed.
+     The endpoint's delivery history, most recent first. It shows what we
+    sent, when, what your endpoint answered, and why an attempt failed.
 
-    Use it to answer "did that event reach us?" without raising a support
-    ticket. Filter to `dead` to see only what exhausted its retries — or
-    was never attempted: a `dead` delivery with `attempts: 0` is an event
-    that occurred while the endpoint was disabled. It was recorded, not
-    sent; replay-dead after re-enabling delivers it.
+    Use it to answer whether an event reached you, without raising a support
+    ticket. Filter to `dead` to see only what exhausted its retries or was
+    never attempted. A `dead` delivery with `attempts: 0` is an event that
+    occurred while the endpoint was disabled. We recorded it but did not send
+    it. Replay-dead delivers it after you re-enable the endpoint.
 
-    History is retained even after the endpoint is removed.
+    We keep the history even after the endpoint is removed.
 
     To walk the whole history while new deliveries are made, follow
-    `nextCursor`: pass it back as `cursor` until it is `null`. A cursor page
-    carries `perPage`, `nextCursor` and `results` only. `q` searches the event
-    type and event id.
+    `nextCursor` and pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only. `q` searches
+    the event type and event id.
+
+    A key limited to one end user reads the history of that end user's
+    endpoints only. Any other endpoint is `404`, as a missing one is.
 
     Args:
         webhook_id (UUID):
@@ -286,21 +289,24 @@ def sync(
 ) -> Error | GetWebhookDeliveriesResponse200 | None:
     """ List Webhook Deliveries
 
-     The endpoint's delivery history, most recent first — what we sent, when,
-    what your endpoint answered, and why an attempt failed.
+     The endpoint's delivery history, most recent first. It shows what we
+    sent, when, what your endpoint answered, and why an attempt failed.
 
-    Use it to answer "did that event reach us?" without raising a support
-    ticket. Filter to `dead` to see only what exhausted its retries — or
-    was never attempted: a `dead` delivery with `attempts: 0` is an event
-    that occurred while the endpoint was disabled. It was recorded, not
-    sent; replay-dead after re-enabling delivers it.
+    Use it to answer whether an event reached you, without raising a support
+    ticket. Filter to `dead` to see only what exhausted its retries or was
+    never attempted. A `dead` delivery with `attempts: 0` is an event that
+    occurred while the endpoint was disabled. We recorded it but did not send
+    it. Replay-dead delivers it after you re-enable the endpoint.
 
-    History is retained even after the endpoint is removed.
+    We keep the history even after the endpoint is removed.
 
     To walk the whole history while new deliveries are made, follow
-    `nextCursor`: pass it back as `cursor` until it is `null`. A cursor page
-    carries `perPage`, `nextCursor` and `results` only. `q` searches the event
-    type and event id.
+    `nextCursor` and pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only. `q` searches
+    the event type and event id.
+
+    A key limited to one end user reads the history of that end user's
+    endpoints only. Any other endpoint is `404`, as a missing one is.
 
     Args:
         webhook_id (UUID):
@@ -367,21 +373,24 @@ async def asyncio_detailed(
 ) -> Response[Error | GetWebhookDeliveriesResponse200]:
     """ List Webhook Deliveries
 
-     The endpoint's delivery history, most recent first — what we sent, when,
-    what your endpoint answered, and why an attempt failed.
+     The endpoint's delivery history, most recent first. It shows what we
+    sent, when, what your endpoint answered, and why an attempt failed.
 
-    Use it to answer "did that event reach us?" without raising a support
-    ticket. Filter to `dead` to see only what exhausted its retries — or
-    was never attempted: a `dead` delivery with `attempts: 0` is an event
-    that occurred while the endpoint was disabled. It was recorded, not
-    sent; replay-dead after re-enabling delivers it.
+    Use it to answer whether an event reached you, without raising a support
+    ticket. Filter to `dead` to see only what exhausted its retries or was
+    never attempted. A `dead` delivery with `attempts: 0` is an event that
+    occurred while the endpoint was disabled. We recorded it but did not send
+    it. Replay-dead delivers it after you re-enable the endpoint.
 
-    History is retained even after the endpoint is removed.
+    We keep the history even after the endpoint is removed.
 
     To walk the whole history while new deliveries are made, follow
-    `nextCursor`: pass it back as `cursor` until it is `null`. A cursor page
-    carries `perPage`, `nextCursor` and `results` only. `q` searches the event
-    type and event id.
+    `nextCursor` and pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only. `q` searches
+    the event type and event id.
+
+    A key limited to one end user reads the history of that end user's
+    endpoints only. Any other endpoint is `404`, as a missing one is.
 
     Args:
         webhook_id (UUID):
@@ -453,21 +462,24 @@ async def asyncio(
 ) -> Error | GetWebhookDeliveriesResponse200 | None:
     """ List Webhook Deliveries
 
-     The endpoint's delivery history, most recent first — what we sent, when,
-    what your endpoint answered, and why an attempt failed.
+     The endpoint's delivery history, most recent first. It shows what we
+    sent, when, what your endpoint answered, and why an attempt failed.
 
-    Use it to answer "did that event reach us?" without raising a support
-    ticket. Filter to `dead` to see only what exhausted its retries — or
-    was never attempted: a `dead` delivery with `attempts: 0` is an event
-    that occurred while the endpoint was disabled. It was recorded, not
-    sent; replay-dead after re-enabling delivers it.
+    Use it to answer whether an event reached you, without raising a support
+    ticket. Filter to `dead` to see only what exhausted its retries or was
+    never attempted. A `dead` delivery with `attempts: 0` is an event that
+    occurred while the endpoint was disabled. We recorded it but did not send
+    it. Replay-dead delivers it after you re-enable the endpoint.
 
-    History is retained even after the endpoint is removed.
+    We keep the history even after the endpoint is removed.
 
     To walk the whole history while new deliveries are made, follow
-    `nextCursor`: pass it back as `cursor` until it is `null`. A cursor page
-    carries `perPage`, `nextCursor` and `results` only. `q` searches the event
-    type and event id.
+    `nextCursor` and pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only. `q` searches
+    the event type and event id.
+
+    A key limited to one end user reads the history of that end user's
+    endpoints only. Any other endpoint is `404`, as a missing one is.
 
     Args:
         webhook_id (UUID):

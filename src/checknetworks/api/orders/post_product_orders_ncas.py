@@ -9,20 +9,22 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.post_product_orders_ncas_body import PostProductOrdersNcasBody
+from ...models.ncas_product_order_request import NcasProductOrderRequest
 from ...models.post_product_orders_ncas_response_200 import PostProductOrdersNcasResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: PostProductOrdersNcasBody,
-    idempotency_key: str,
+    body: NcasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -126,47 +128,48 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNcasBody,
-    idempotency_key: str,
+    body: NcasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNcasResponse200]:
     """ Submit an Order to NBN for a NCAS Product
 
-     NCAS Products include: FTTB, FTTC and FTTN
+     Places an order with nbn for an NCAS product. NCAS products include FTTB,
+    FTTC and FTTN.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — it lists the copper pairs at the
-    premises with the Service Class of each, which determines what this order
+    Run the Service Qualification API first. It lists the copper pairs at the
+    premises with the Service Class of each, and that decides what the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order runs over a copper pair rather than an NTD, so `copperPairId`
-    names the pair it uses: an existing CPI, or "NEW" for a new line. An order
-    is then one of three things: a connection on that pair, a Service Transfer
-    (adding `transferType`, `serviceRef` and `customerAuthorityDate`), or a
-    Connect Outstanding (as a transfer, but without `serviceRef` — the
-    previous occupant's AVC is unknown).
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order runs over a copper pair, not an NTD. `copperPairId` names the
+    pair: an existing CPI, or "NEW" for a new line. The order is then one of
+    three things.
+
+    - A connection on that pair.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTB, FTTC or FTTN — use the order endpoint for its
@@ -202,8 +205,8 @@ def sync_detailed(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNcasBody):
+        idempotency_key (str | Unset):
+        body (NcasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -229,47 +232,48 @@ idempotency_key=idempotency_key,
 def sync(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNcasBody,
-    idempotency_key: str,
+    body: NcasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNcasResponse200 | None:
     """ Submit an Order to NBN for a NCAS Product
 
-     NCAS Products include: FTTB, FTTC and FTTN
+     Places an order with nbn for an NCAS product. NCAS products include FTTB,
+    FTTC and FTTN.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — it lists the copper pairs at the
-    premises with the Service Class of each, which determines what this order
+    Run the Service Qualification API first. It lists the copper pairs at the
+    premises with the Service Class of each, and that decides what the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order runs over a copper pair rather than an NTD, so `copperPairId`
-    names the pair it uses: an existing CPI, or "NEW" for a new line. An order
-    is then one of three things: a connection on that pair, a Service Transfer
-    (adding `transferType`, `serviceRef` and `customerAuthorityDate`), or a
-    Connect Outstanding (as a transfer, but without `serviceRef` — the
-    previous occupant's AVC is unknown).
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order runs over a copper pair, not an NTD. `copperPairId` names the
+    pair: an existing CPI, or "NEW" for a new line. The order is then one of
+    three things.
+
+    - A connection on that pair.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTB, FTTC or FTTN — use the order endpoint for its
@@ -305,8 +309,8 @@ def sync(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNcasBody):
+        idempotency_key (str | Unset):
+        body (NcasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -327,47 +331,48 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNcasBody,
-    idempotency_key: str,
+    body: NcasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNcasResponse200]:
     """ Submit an Order to NBN for a NCAS Product
 
-     NCAS Products include: FTTB, FTTC and FTTN
+     Places an order with nbn for an NCAS product. NCAS products include FTTB,
+    FTTC and FTTN.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — it lists the copper pairs at the
-    premises with the Service Class of each, which determines what this order
+    Run the Service Qualification API first. It lists the copper pairs at the
+    premises with the Service Class of each, and that decides what the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order runs over a copper pair rather than an NTD, so `copperPairId`
-    names the pair it uses: an existing CPI, or "NEW" for a new line. An order
-    is then one of three things: a connection on that pair, a Service Transfer
-    (adding `transferType`, `serviceRef` and `customerAuthorityDate`), or a
-    Connect Outstanding (as a transfer, but without `serviceRef` — the
-    previous occupant's AVC is unknown).
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order runs over a copper pair, not an NTD. `copperPairId` names the
+    pair: an existing CPI, or "NEW" for a new line. The order is then one of
+    three things.
+
+    - A connection on that pair.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTB, FTTC or FTTN — use the order endpoint for its
@@ -403,8 +408,8 @@ async def asyncio_detailed(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNcasBody):
+        idempotency_key (str | Unset):
+        body (NcasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -430,47 +435,48 @@ idempotency_key=idempotency_key,
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNcasBody,
-    idempotency_key: str,
+    body: NcasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNcasResponse200 | None:
     """ Submit an Order to NBN for a NCAS Product
 
-     NCAS Products include: FTTB, FTTC and FTTN
+     Places an order with nbn for an NCAS product. NCAS products include FTTB,
+    FTTC and FTTN.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — it lists the copper pairs at the
-    premises with the Service Class of each, which determines what this order
+    Run the Service Qualification API first. It lists the copper pairs at the
+    premises with the Service Class of each, and that decides what the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order runs over a copper pair rather than an NTD, so `copperPairId`
-    names the pair it uses: an existing CPI, or "NEW" for a new line. An order
-    is then one of three things: a connection on that pair, a Service Transfer
-    (adding `transferType`, `serviceRef` and `customerAuthorityDate`), or a
-    Connect Outstanding (as a transfer, but without `serviceRef` — the
-    previous occupant's AVC is unknown).
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are:
+    ## Validation
+
+    An order runs over a copper pair, not an NTD. `copperPairId` names the
+    pair: an existing CPI, or "NEW" for a new line. The order is then one of
+    three things.
+
+    - A connection on that pair.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are:
 
      - `location_not_serviceable` the Location cannot take a service
      - `wrong_access_technology` the Location is not FTTB, FTTC or FTTN — use the order endpoint for its
@@ -506,8 +512,8 @@ async def asyncio(
     `uniVlanId` applies only when `vlanMode` is "Tagged"
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNcasBody):
+        idempotency_key (str | Unset):
+        body (NcasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

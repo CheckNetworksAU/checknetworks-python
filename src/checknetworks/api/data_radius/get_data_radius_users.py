@@ -143,12 +143,12 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusUsersResponse200]:
     """ List Your RADIUS Users
 
-     Your active RADIUS users, one row each with its realm, by username, paged
-    like every list. `realm` narrows the list to one realm. `q` searches the
-    username and the user reference.
+     Lists your active RADIUS users, one row each with its realm, by username.
+    The list is paged like every list. `realm` narrows the list to one
+    realm. `q` searches the username and the user reference.
 
-    Services that authenticate on their access circuit rather than a login
-    have no realm: their `realm` is `null`.
+    Some services authenticate on their access circuit instead of a login.
+    These have no realm, so their `realm` is `null`.
 
     Args:
         realm (str | Unset):
@@ -202,12 +202,12 @@ def sync(
 ) -> Error | GetDataRadiusUsersResponse200 | None:
     """ List Your RADIUS Users
 
-     Your active RADIUS users, one row each with its realm, by username, paged
-    like every list. `realm` narrows the list to one realm. `q` searches the
-    username and the user reference.
+     Lists your active RADIUS users, one row each with its realm, by username.
+    The list is paged like every list. `realm` narrows the list to one
+    realm. `q` searches the username and the user reference.
 
-    Services that authenticate on their access circuit rather than a login
-    have no realm: their `realm` is `null`.
+    Some services authenticate on their access circuit instead of a login.
+    These have no realm, so their `realm` is `null`.
 
     Args:
         realm (str | Unset):
@@ -256,12 +256,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusUsersResponse200]:
     """ List Your RADIUS Users
 
-     Your active RADIUS users, one row each with its realm, by username, paged
-    like every list. `realm` narrows the list to one realm. `q` searches the
-    username and the user reference.
+     Lists your active RADIUS users, one row each with its realm, by username.
+    The list is paged like every list. `realm` narrows the list to one
+    realm. `q` searches the username and the user reference.
 
-    Services that authenticate on their access circuit rather than a login
-    have no realm: their `realm` is `null`.
+    Some services authenticate on their access circuit instead of a login.
+    These have no realm, so their `realm` is `null`.
 
     Args:
         realm (str | Unset):
@@ -315,12 +315,12 @@ async def asyncio(
 ) -> Error | GetDataRadiusUsersResponse200 | None:
     """ List Your RADIUS Users
 
-     Your active RADIUS users, one row each with its realm, by username, paged
-    like every list. `realm` narrows the list to one realm. `q` searches the
-    username and the user reference.
+     Lists your active RADIUS users, one row each with its realm, by username.
+    The list is paged like every list. `realm` narrows the list to one
+    realm. `q` searches the username and the user reference.
 
-    Services that authenticate on their access circuit rather than a login
-    have no realm: their `realm` is `null`.
+    Some services authenticate on their access circuit instead of a login.
+    These have no realm, so their `realm` is `null`.
 
     Args:
         realm (str | Unset):

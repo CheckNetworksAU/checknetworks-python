@@ -22,8 +22,8 @@ T = TypeVar("T", bound="SipTrunkInternationalHoldType0")
 
 @_attrs_define
 class SipTrunkInternationalHoldType0:
-    """ An international-cap hold on the trunk, or null. While it is in force the trunk's international calls are refused;
-    calls within Australia, and 000, still go. Raise a support ticket to have it released.
+    """ An international-cap hold on the trunk, or null. While it is in force we refuse the trunk's international calls.
+    Calls within Australia, and 000, still go. Raise a support ticket to have it released.
 
         Attributes:
             since (datetime.datetime | None): When the hold was placed.

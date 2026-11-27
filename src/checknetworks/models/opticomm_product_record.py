@@ -28,13 +28,13 @@ T = TypeVar("T", bound="OpticommProductRecord")
 
 @_attrs_define
 class OpticommProductRecord:
-    """ A product record inside an Opticomm inventory document — the carrier's own shape, minus Check Networks' account and
-    interconnect identifiers. Records nest: an NTD (OTD) record carries its ports (OUI) as `productRef` entries of its
+    """ A product record inside an Opticomm inventory document. It has the carrier's own shape, without our account and
+    interconnect identifiers. Records nest. An NTD (OTD) record carries its ports (OUI) as `productRef` entries of its
     own.
 
         Attributes:
-            id (str | Unset): Identifier of the record: the Product Instance (OPI #), access service (OAC #), NTD (OTD #) or
-                NTD port (OUI #).
+            id (str | Unset): The record's identifier. It is the Product Instance (OPI #), access service (OAC #), NTD (OTD
+                #) or NTD port (OUI #).
             type_ (str | Unset):  Example: OACD.
             base_type (str | Unset):  Example: OpticommProduct.
             referred_type (str | Unset):

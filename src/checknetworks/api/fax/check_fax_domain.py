@@ -129,13 +129,14 @@ def sync_detailed(
 ) -> Response[CheckFaxDomainResponse200 | Error]:
     """ Check a Fax Domain
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Check your fax domain both ways, as **Check domain** in the portal: your
-    saved domain, or the one you give. Nothing is stored, so run it again
-    after changing your DNS. `422` when there is no domain to check.
+    Checks your fax domain both ways, as **Check domain** does in the portal.
+    It checks your saved domain, or the one you send. Nothing is stored, so
+    run it again after you change your DNS. The call answers `422` when there
+    is no domain to check.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
     Args:
@@ -172,13 +173,14 @@ def sync(
 ) -> CheckFaxDomainResponse200 | Error | None:
     """ Check a Fax Domain
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Check your fax domain both ways, as **Check domain** in the portal: your
-    saved domain, or the one you give. Nothing is stored, so run it again
-    after changing your DNS. `422` when there is no domain to check.
+    Checks your fax domain both ways, as **Check domain** does in the portal.
+    It checks your saved domain, or the one you send. Nothing is stored, so
+    run it again after you change your DNS. The call answers `422` when there
+    is no domain to check.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
     Args:
@@ -210,13 +212,14 @@ async def asyncio_detailed(
 ) -> Response[CheckFaxDomainResponse200 | Error]:
     """ Check a Fax Domain
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Check your fax domain both ways, as **Check domain** in the portal: your
-    saved domain, or the one you give. Nothing is stored, so run it again
-    after changing your DNS. `422` when there is no domain to check.
+    Checks your fax domain both ways, as **Check domain** does in the portal.
+    It checks your saved domain, or the one you send. Nothing is stored, so
+    run it again after you change your DNS. The call answers `422` when there
+    is no domain to check.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
     Args:
@@ -253,13 +256,14 @@ async def asyncio(
 ) -> CheckFaxDomainResponse200 | Error | None:
     """ Check a Fax Domain
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Check your fax domain both ways, as **Check domain** in the portal: your
-    saved domain, or the one you give. Nothing is stored, so run it again
-    after changing your DNS. `422` when there is no domain to check.
+    Checks your fax domain both ways, as **Check domain** does in the portal.
+    It checks your saved domain, or the one you send. Nothing is stored, so
+    run it again after you change your DNS. The call answers `422` when there
+    is no domain to check.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
     Args:

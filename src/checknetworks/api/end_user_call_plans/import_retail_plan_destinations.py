@@ -141,16 +141,17 @@ def sync_detailed(
     Australia Mobile,614,0.03,0.05,0,60,60
     ```
 
-    `name`, `prefix` and `per_minute_rate` are required on each row; the fee
-    and minimum default to `0` and the increments to `60`. Rates are dollars,
-    **ex-GST**, to at most 5 decimal places. At most 20,000 rows.
+    `name`, `prefix` and `per_minute_rate` are required on each row. The fee
+    and minimum default to `0`, and the increments to `60`. Rates are dollars,
+    **ex-GST**, to at most 5 decimal places. The file can have at most 20,000
+    rows.
 
-    The import is all or nothing: a file with any bad row is refused with
-    `422`, naming the first ten bad lines, and the draft is left as it was.
+    The import is all or nothing. A file with any bad row is refused with
+    `422`, which names the first ten bad lines. The draft is left as it was.
 
-    `mode` is `replace` (the draft becomes exactly the file) or `merge` (the
-    file's rows are added or replace those with the same prefix; the rest
-    stay).
+    `mode` is `replace` or `merge`. With `replace`, the draft becomes exactly
+    the file. With `merge`, the file's rows are added, or replace those with
+    the same prefix, and the rest stay.
 
     Args:
         plan_id (UUID):
@@ -200,16 +201,17 @@ def sync(
     Australia Mobile,614,0.03,0.05,0,60,60
     ```
 
-    `name`, `prefix` and `per_minute_rate` are required on each row; the fee
-    and minimum default to `0` and the increments to `60`. Rates are dollars,
-    **ex-GST**, to at most 5 decimal places. At most 20,000 rows.
+    `name`, `prefix` and `per_minute_rate` are required on each row. The fee
+    and minimum default to `0`, and the increments to `60`. Rates are dollars,
+    **ex-GST**, to at most 5 decimal places. The file can have at most 20,000
+    rows.
 
-    The import is all or nothing: a file with any bad row is refused with
-    `422`, naming the first ten bad lines, and the draft is left as it was.
+    The import is all or nothing. A file with any bad row is refused with
+    `422`, which names the first ten bad lines. The draft is left as it was.
 
-    `mode` is `replace` (the draft becomes exactly the file) or `merge` (the
-    file's rows are added or replace those with the same prefix; the rest
-    stay).
+    `mode` is `replace` or `merge`. With `replace`, the draft becomes exactly
+    the file. With `merge`, the file's rows are added, or replace those with
+    the same prefix, and the rest stay.
 
     Args:
         plan_id (UUID):
@@ -254,16 +256,17 @@ async def asyncio_detailed(
     Australia Mobile,614,0.03,0.05,0,60,60
     ```
 
-    `name`, `prefix` and `per_minute_rate` are required on each row; the fee
-    and minimum default to `0` and the increments to `60`. Rates are dollars,
-    **ex-GST**, to at most 5 decimal places. At most 20,000 rows.
+    `name`, `prefix` and `per_minute_rate` are required on each row. The fee
+    and minimum default to `0`, and the increments to `60`. Rates are dollars,
+    **ex-GST**, to at most 5 decimal places. The file can have at most 20,000
+    rows.
 
-    The import is all or nothing: a file with any bad row is refused with
-    `422`, naming the first ten bad lines, and the draft is left as it was.
+    The import is all or nothing. A file with any bad row is refused with
+    `422`, which names the first ten bad lines. The draft is left as it was.
 
-    `mode` is `replace` (the draft becomes exactly the file) or `merge` (the
-    file's rows are added or replace those with the same prefix; the rest
-    stay).
+    `mode` is `replace` or `merge`. With `replace`, the draft becomes exactly
+    the file. With `merge`, the file's rows are added, or replace those with
+    the same prefix, and the rest stay.
 
     Args:
         plan_id (UUID):
@@ -313,16 +316,17 @@ async def asyncio(
     Australia Mobile,614,0.03,0.05,0,60,60
     ```
 
-    `name`, `prefix` and `per_minute_rate` are required on each row; the fee
-    and minimum default to `0` and the increments to `60`. Rates are dollars,
-    **ex-GST**, to at most 5 decimal places. At most 20,000 rows.
+    `name`, `prefix` and `per_minute_rate` are required on each row. The fee
+    and minimum default to `0`, and the increments to `60`. Rates are dollars,
+    **ex-GST**, to at most 5 decimal places. The file can have at most 20,000
+    rows.
 
-    The import is all or nothing: a file with any bad row is refused with
-    `422`, naming the first ten bad lines, and the draft is left as it was.
+    The import is all or nothing. A file with any bad row is refused with
+    `422`, which names the first ten bad lines. The draft is left as it was.
 
-    `mode` is `replace` (the draft becomes exactly the file) or `merge` (the
-    file's rows are added or replace those with the same prefix; the rest
-    stay).
+    `mode` is `replace` or `merge`. With `replace`, the draft becomes exactly
+    the file. With `merge`, the file's rows are added, or replace those with
+    the same prefix, and the rest stay.
 
     Args:
         plan_id (UUID):

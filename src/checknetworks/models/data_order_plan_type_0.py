@@ -24,7 +24,7 @@ class DataOrderPlanType0:
     """ 
         Attributes:
             sku (str):  Example: NBN-BW-TC4-L3-100_20-FTP.
-            name (None | str): Our product's name for the plan, as the portal names it; null where no product sells the SKU.
+            name (None | str): Our product's name for the plan, as the portal names it. Null where no product sells the SKU.
                 Example: NBN 100/20.
      """
 

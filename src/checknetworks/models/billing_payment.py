@@ -33,20 +33,20 @@ class BillingPayment:
     """ A payment we received on your account, with the invoices it settled.
 
         Attributes:
-            id (UUID | Unset): The payment's id, as the `payment.*` webhook events name it in `paymentId`. Opaque: compare
-                it, never parse it.
+            id (UUID | Unset): The payment's id, as the `payment.*` webhook events name it in `paymentId`. It is opaque.
+                Compare it, never parse it.
             created_at (datetime.datetime | None | Unset): When the payment was recorded, in UTC.
-            updated_at (datetime.datetime | None | Unset): When the payment last changed (a reversal), in UTC.
-            type_ (BillingPaymentType | Unset): Always `payment`, the discriminator beside invoice rows (`type: invoice`)
-                and credit-note rows (`type: credit_note`). `amount` is unsigned, so treat a payment as a credit by its `type`,
-                not its sign.
-            status (BillingPaymentStatus | Unset): `applied` once the payment is on your account; `reversed` when your bank
-                later dishonoured it and the amount was taken back off.
+            updated_at (datetime.datetime | None | Unset): When the payment last changed, such as by a reversal, in UTC.
+            type_ (BillingPaymentType | Unset): Always `payment`. Invoice rows have `type` `invoice` and credit-note rows
+                have `type` `credit_note`. `amount` is unsigned. Treat a payment as a credit by its `type`, not its sign.
+            status (BillingPaymentStatus | Unset): `applied` once the payment is on your account. `reversed` when your bank
+                later dishonoured it and we took the amount back off.
             amount (str | Unset): The payment in dollars, as a decimal string with two decimals. A payment has no GST of its
-                own: it pays invoices whose totals include GST, so read it as GST-inclusive. Example: 1250.00.
+                own. It pays invoices whose totals include GST, so read it as GST-inclusive. Example: 1250.00.
             currency (str | Unset): The currency of the payment. Example: AUD.
-            method (str | Unset): How it was paid: `bank_transfer`, `bpay`, `cheque`, `cash`, `offset` or `other` for a
-                payment our billing team recorded, otherwise the direct-debit gateway that reported it. Example: bank_transfer.
+            method (str | Unset): How it was paid. For a payment our billing team recorded, this is `bank_transfer`, `bpay`,
+                `cheque`, `cash`, `offset` or `other`. Otherwise it is the direct-debit gateway that reported the payment.
+                Example: bank_transfer.
             reference (None | str | Unset): The payment reference as it reached us, if any.
             paid_at (datetime.datetime | None | Unset): The payment's value date.
             invoices (list[BillingPaymentInvoicesItem] | Unset): The invoices this payment settled, oldest first, and how

@@ -125,10 +125,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The card and direct debit charges we started on your account, newest
-    first, so your system can see a payment under way before it reaches your
-    balance. A direct debit stays in flight for a few business days. Settled
-    charges appear on List Payments as well.
+    Returns the card and direct debit charges we started on your account,
+    newest first. Your system can see a payment under way before it reaches
+    your balance. A direct debit stays in flight for a few business days.
+    Settled charges appear on List Payments as well.
 
     Args:
         status (ListPaymentChargesStatus | Unset):
@@ -169,10 +169,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The card and direct debit charges we started on your account, newest
-    first, so your system can see a payment under way before it reaches your
-    balance. A direct debit stays in flight for a few business days. Settled
-    charges appear on List Payments as well.
+    Returns the card and direct debit charges we started on your account,
+    newest first. Your system can see a payment under way before it reaches
+    your balance. A direct debit stays in flight for a few business days.
+    Settled charges appear on List Payments as well.
 
     Args:
         status (ListPaymentChargesStatus | Unset):
@@ -208,10 +208,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The card and direct debit charges we started on your account, newest
-    first, so your system can see a payment under way before it reaches your
-    balance. A direct debit stays in flight for a few business days. Settled
-    charges appear on List Payments as well.
+    Returns the card and direct debit charges we started on your account,
+    newest first. Your system can see a payment under way before it reaches
+    your balance. A direct debit stays in flight for a few business days.
+    Settled charges appear on List Payments as well.
 
     Args:
         status (ListPaymentChargesStatus | Unset):
@@ -252,10 +252,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The card and direct debit charges we started on your account, newest
-    first, so your system can see a payment under way before it reaches your
-    balance. A direct debit stays in flight for a few business days. Settled
-    charges appear on List Payments as well.
+    Returns the card and direct debit charges we started on your account,
+    newest first. Your system can see a payment under way before it reaches
+    your balance. A direct debit stays in flight for a few business days.
+    Settled charges appear on List Payments as well.
 
     Args:
         status (ListPaymentChargesStatus | Unset):

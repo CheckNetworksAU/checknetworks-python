@@ -156,11 +156,11 @@ def sync_detailed(
 ) -> Response[Error | ListFaxPlanSendersResponse200]:
     """ List a Fax Plan's Sender Addresses
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Returns the email addresses that may send faxes by email under this plan,
-    and the number each sends as, by email, paged like every list. `q`
-    searches the email.
+    Returns the email addresses that may send faxes by email under this plan.
+    Each comes with the number it sends as. The list is paged like every
+    list. `q` searches the email.
 
     Args:
         plan_id (UUID):
@@ -214,11 +214,11 @@ def sync(
 ) -> Error | ListFaxPlanSendersResponse200 | None:
     """ List a Fax Plan's Sender Addresses
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Returns the email addresses that may send faxes by email under this plan,
-    and the number each sends as, by email, paged like every list. `q`
-    searches the email.
+    Returns the email addresses that may send faxes by email under this plan.
+    Each comes with the number it sends as. The list is paged like every
+    list. `q` searches the email.
 
     Args:
         plan_id (UUID):
@@ -267,11 +267,11 @@ async def asyncio_detailed(
 ) -> Response[Error | ListFaxPlanSendersResponse200]:
     """ List a Fax Plan's Sender Addresses
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Returns the email addresses that may send faxes by email under this plan,
-    and the number each sends as, by email, paged like every list. `q`
-    searches the email.
+    Returns the email addresses that may send faxes by email under this plan.
+    Each comes with the number it sends as. The list is paged like every
+    list. `q` searches the email.
 
     Args:
         plan_id (UUID):
@@ -325,11 +325,11 @@ async def asyncio(
 ) -> Error | ListFaxPlanSendersResponse200 | None:
     """ List a Fax Plan's Sender Addresses
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Returns the email addresses that may send faxes by email under this plan,
-    and the number each sends as, by email, paged like every list. `q`
-    searches the email.
+    Returns the email addresses that may send faxes by email under this plan.
+    Each comes with the number it sends as. The list is paged like every
+    list. `q` searches the email.
 
     Args:
         plan_id (UUID):

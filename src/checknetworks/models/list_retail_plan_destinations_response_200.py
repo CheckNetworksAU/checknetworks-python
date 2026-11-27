@@ -26,7 +26,7 @@ T = TypeVar("T", bound="ListRetailPlanDestinationsResponse200")
 class ListRetailPlanDestinationsResponse200:
     """ 
         Attributes:
-            version (int | None | Unset): The version listed; null for a plan with no version yet.
+            version (int | None | Unset): The version listed. It is null for a plan with no version yet.
             total (int | Unset):
             page (int | Unset):
             per_page (int | Unset):

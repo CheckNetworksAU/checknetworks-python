@@ -26,9 +26,9 @@ T = TypeVar("T", bound="OpticommSiteRestrictionSupportingProductFeatures")
 
 @_attrs_define
 class OpticommSiteRestrictionSupportingProductFeatures:
-    """ Feature availability at the property, as one object: the carrier's swagger declares an array, but the live carrier
-    sends one object, and this API relays what the carrier sends. `productAvailability` is present only when the request
-    asked for it (`?productAvailability=true`).
+    """ Feature availability at the property, as one object. The carrier's swagger declares an array, but the live carrier
+    sends one object, and this API relays what the carrier sends. `productAvailability` is present only when you ask for
+    it with `?productAvailability=true`.
 
         Attributes:
             ftpuniv (bool | Unset):

@@ -12,6 +12,7 @@ from ...models.data_order_create import DataOrderCreate
 from ...models.error import Error
 from ...models.post_data_order_response_200 import PostDataOrderResponse200
 from ...models.post_data_order_response_201 import PostDataOrderResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: DataOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -142,7 +144,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: DataOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]:
     """ Place an Order
@@ -151,41 +153,43 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    One Connect order for every data network and technology, so you need
-    no separate endpoint for each. The location picks the order: an NBN
-    Location ID is placed as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS
-    (HFC) or NCAS (FTTB, FTTN, FTTC) order by its access technology, and an
-    Opticomm Property ID as an Opticomm order. Satellite and Enterprise
-    Ethernet are not ordered here.
+    Places a Connect order on any data network and technology. You need no
+    separate endpoint for each. The location picks the order. We place an
+    NBN Location ID as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS (HFC) or
+    NCAS (FTTB, FTTN, FTTC) order, by its access technology. We place an
+    Opticomm Property ID as an Opticomm order. You can't order Satellite or
+    Enterprise Ethernet here.
 
     Take the plan and the resource from the Service Qualification
     (GET /data/sq/{locId}). The order takes what the portal's order page
-    takes: the end user it is for, its add-ons, the restoration SLA, a
-    static IPv4 address and IPv6, a new or additional install, and a
+    takes. That is the end user it is for, its add-ons, the restoration SLA,
+    a static IPv4 address and IPv6, a new or additional install, and a
     transfer. NTD delivery and the other options of each network are on the
     network's own order endpoints under /nbn and /opticomm.
 
-    The order is checked against the Service Qualification before it is sent,
-    so a mistake comes back as a 422 with the reason and no order is placed.
-    A 201 means the order is accepted; follow it with GET
+    We check the order against the Service Qualification before we send it.
+    A mistake comes back as a 422 with the reason, and no order is placed. A
+    201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order that needs something only you can give is accepted and waits on
-    our side, with nothing sent to the carrier: a technician appointment
-    (`order.appointmentRequired`), or, where every port on the NTD is in use,
-    a new NTD or a port to take over (`order.ntdFull`). Its `actionRequired`
-    says what it needs and its ID is a PND. Answer it with PATCH
-    /data/orders/{orderId}; one still waiting after 7 days is cancelled.
+    An order can need something only you can give. We accept it and hold it
+    on our side, and send nothing to the carrier. It needs a technician
+    appointment (`order.appointmentRequired`). Or, where every port on the
+    NTD is in use, it needs a new NTD or a port to take over
+    (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
+    a PND. Answer it with PATCH /data/orders/{orderId}. An order still
+    waiting after 7 days is cancelled.
 
-    With `bundleId`, the order is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): nothing is sent until the
-    bundle is submitted. The answer is the bundle item, with the bundle at
-    `Location`; a retry with the same `orderReference` is that item again.
+    Send `bundleId` to add the order to a bundle as a draft instead (see
+    `POST /bundles`). We check the order the same way. Nothing is sent until
+    you submit the bundle. The answer is the bundle item, with the bundle at
+    `Location`. A retry with the same `orderReference` returns that item
+    again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (DataOrderCreate): A Connect order for any data network. Take each value from the
-            Service Qualification for the location (GET /data/sq/{locId}).
+            Service Qualification for the location, from `GET /data/sq/{locId}`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,7 +216,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: DataOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataOrderResponse200 | PostDataOrderResponse201 | None:
     """ Place an Order
@@ -221,41 +225,43 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    One Connect order for every data network and technology, so you need
-    no separate endpoint for each. The location picks the order: an NBN
-    Location ID is placed as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS
-    (HFC) or NCAS (FTTB, FTTN, FTTC) order by its access technology, and an
-    Opticomm Property ID as an Opticomm order. Satellite and Enterprise
-    Ethernet are not ordered here.
+    Places a Connect order on any data network and technology. You need no
+    separate endpoint for each. The location picks the order. We place an
+    NBN Location ID as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS (HFC) or
+    NCAS (FTTB, FTTN, FTTC) order, by its access technology. We place an
+    Opticomm Property ID as an Opticomm order. You can't order Satellite or
+    Enterprise Ethernet here.
 
     Take the plan and the resource from the Service Qualification
     (GET /data/sq/{locId}). The order takes what the portal's order page
-    takes: the end user it is for, its add-ons, the restoration SLA, a
-    static IPv4 address and IPv6, a new or additional install, and a
+    takes. That is the end user it is for, its add-ons, the restoration SLA,
+    a static IPv4 address and IPv6, a new or additional install, and a
     transfer. NTD delivery and the other options of each network are on the
     network's own order endpoints under /nbn and /opticomm.
 
-    The order is checked against the Service Qualification before it is sent,
-    so a mistake comes back as a 422 with the reason and no order is placed.
-    A 201 means the order is accepted; follow it with GET
+    We check the order against the Service Qualification before we send it.
+    A mistake comes back as a 422 with the reason, and no order is placed. A
+    201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order that needs something only you can give is accepted and waits on
-    our side, with nothing sent to the carrier: a technician appointment
-    (`order.appointmentRequired`), or, where every port on the NTD is in use,
-    a new NTD or a port to take over (`order.ntdFull`). Its `actionRequired`
-    says what it needs and its ID is a PND. Answer it with PATCH
-    /data/orders/{orderId}; one still waiting after 7 days is cancelled.
+    An order can need something only you can give. We accept it and hold it
+    on our side, and send nothing to the carrier. It needs a technician
+    appointment (`order.appointmentRequired`). Or, where every port on the
+    NTD is in use, it needs a new NTD or a port to take over
+    (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
+    a PND. Answer it with PATCH /data/orders/{orderId}. An order still
+    waiting after 7 days is cancelled.
 
-    With `bundleId`, the order is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): nothing is sent until the
-    bundle is submitted. The answer is the bundle item, with the bundle at
-    `Location`; a retry with the same `orderReference` is that item again.
+    Send `bundleId` to add the order to a bundle as a draft instead (see
+    `POST /bundles`). We check the order the same way. Nothing is sent until
+    you submit the bundle. The answer is the bundle item, with the bundle at
+    `Location`. A retry with the same `orderReference` returns that item
+    again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (DataOrderCreate): A Connect order for any data network. Take each value from the
-            Service Qualification for the location (GET /data/sq/{locId}).
+            Service Qualification for the location, from `GET /data/sq/{locId}`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -277,7 +283,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: DataOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]:
     """ Place an Order
@@ -286,41 +292,43 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    One Connect order for every data network and technology, so you need
-    no separate endpoint for each. The location picks the order: an NBN
-    Location ID is placed as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS
-    (HFC) or NCAS (FTTB, FTTN, FTTC) order by its access technology, and an
-    Opticomm Property ID as an Opticomm order. Satellite and Enterprise
-    Ethernet are not ordered here.
+    Places a Connect order on any data network and technology. You need no
+    separate endpoint for each. The location picks the order. We place an
+    NBN Location ID as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS (HFC) or
+    NCAS (FTTB, FTTN, FTTC) order, by its access technology. We place an
+    Opticomm Property ID as an Opticomm order. You can't order Satellite or
+    Enterprise Ethernet here.
 
     Take the plan and the resource from the Service Qualification
     (GET /data/sq/{locId}). The order takes what the portal's order page
-    takes: the end user it is for, its add-ons, the restoration SLA, a
-    static IPv4 address and IPv6, a new or additional install, and a
+    takes. That is the end user it is for, its add-ons, the restoration SLA,
+    a static IPv4 address and IPv6, a new or additional install, and a
     transfer. NTD delivery and the other options of each network are on the
     network's own order endpoints under /nbn and /opticomm.
 
-    The order is checked against the Service Qualification before it is sent,
-    so a mistake comes back as a 422 with the reason and no order is placed.
-    A 201 means the order is accepted; follow it with GET
+    We check the order against the Service Qualification before we send it.
+    A mistake comes back as a 422 with the reason, and no order is placed. A
+    201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order that needs something only you can give is accepted and waits on
-    our side, with nothing sent to the carrier: a technician appointment
-    (`order.appointmentRequired`), or, where every port on the NTD is in use,
-    a new NTD or a port to take over (`order.ntdFull`). Its `actionRequired`
-    says what it needs and its ID is a PND. Answer it with PATCH
-    /data/orders/{orderId}; one still waiting after 7 days is cancelled.
+    An order can need something only you can give. We accept it and hold it
+    on our side, and send nothing to the carrier. It needs a technician
+    appointment (`order.appointmentRequired`). Or, where every port on the
+    NTD is in use, it needs a new NTD or a port to take over
+    (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
+    a PND. Answer it with PATCH /data/orders/{orderId}. An order still
+    waiting after 7 days is cancelled.
 
-    With `bundleId`, the order is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): nothing is sent until the
-    bundle is submitted. The answer is the bundle item, with the bundle at
-    `Location`; a retry with the same `orderReference` is that item again.
+    Send `bundleId` to add the order to a bundle as a draft instead (see
+    `POST /bundles`). We check the order the same way. Nothing is sent until
+    you submit the bundle. The answer is the bundle item, with the bundle at
+    `Location`. A retry with the same `orderReference` returns that item
+    again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (DataOrderCreate): A Connect order for any data network. Take each value from the
-            Service Qualification for the location (GET /data/sq/{locId}).
+            Service Qualification for the location, from `GET /data/sq/{locId}`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -347,7 +355,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: DataOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataOrderResponse200 | PostDataOrderResponse201 | None:
     """ Place an Order
@@ -356,41 +364,43 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    One Connect order for every data network and technology, so you need
-    no separate endpoint for each. The location picks the order: an NBN
-    Location ID is placed as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS
-    (HFC) or NCAS (FTTB, FTTN, FTTC) order by its access technology, and an
-    Opticomm Property ID as an Opticomm order. Satellite and Enterprise
-    Ethernet are not ordered here.
+    Places a Connect order on any data network and technology. You need no
+    separate endpoint for each. The location picks the order. We place an
+    NBN Location ID as an NFAS (Fibre), NWAS (Fixed Wireless), NHAS (HFC) or
+    NCAS (FTTB, FTTN, FTTC) order, by its access technology. We place an
+    Opticomm Property ID as an Opticomm order. You can't order Satellite or
+    Enterprise Ethernet here.
 
     Take the plan and the resource from the Service Qualification
     (GET /data/sq/{locId}). The order takes what the portal's order page
-    takes: the end user it is for, its add-ons, the restoration SLA, a
-    static IPv4 address and IPv6, a new or additional install, and a
+    takes. That is the end user it is for, its add-ons, the restoration SLA,
+    a static IPv4 address and IPv6, a new or additional install, and a
     transfer. NTD delivery and the other options of each network are on the
     network's own order endpoints under /nbn and /opticomm.
 
-    The order is checked against the Service Qualification before it is sent,
-    so a mistake comes back as a 422 with the reason and no order is placed.
-    A 201 means the order is accepted; follow it with GET
+    We check the order against the Service Qualification before we send it.
+    A mistake comes back as a 422 with the reason, and no order is placed. A
+    201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order that needs something only you can give is accepted and waits on
-    our side, with nothing sent to the carrier: a technician appointment
-    (`order.appointmentRequired`), or, where every port on the NTD is in use,
-    a new NTD or a port to take over (`order.ntdFull`). Its `actionRequired`
-    says what it needs and its ID is a PND. Answer it with PATCH
-    /data/orders/{orderId}; one still waiting after 7 days is cancelled.
+    An order can need something only you can give. We accept it and hold it
+    on our side, and send nothing to the carrier. It needs a technician
+    appointment (`order.appointmentRequired`). Or, where every port on the
+    NTD is in use, it needs a new NTD or a port to take over
+    (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
+    a PND. Answer it with PATCH /data/orders/{orderId}. An order still
+    waiting after 7 days is cancelled.
 
-    With `bundleId`, the order is checked the same way and joins that bundle
-    as a draft instead (see `POST /bundles`): nothing is sent until the
-    bundle is submitted. The answer is the bundle item, with the bundle at
-    `Location`; a retry with the same `orderReference` is that item again.
+    Send `bundleId` to add the order to a bundle as a draft instead (see
+    `POST /bundles`). We check the order the same way. Nothing is sent until
+    you submit the bundle. The answer is the bundle item, with the bundle at
+    `Location`. A retry with the same `orderReference` returns that item
+    again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (DataOrderCreate): A Connect order for any data network. Take each value from the
-            Service Qualification for the location (GET /data/sq/{locId}).
+            Service Qualification for the location, from `GET /data/sq/{locId}`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

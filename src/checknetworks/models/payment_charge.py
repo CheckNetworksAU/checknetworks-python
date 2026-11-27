@@ -29,7 +29,7 @@ T = TypeVar("T", bound="PaymentCharge")
 @_attrs_define
 class PaymentCharge:
     """ A card or direct debit charge we started on your account, from autopay or Pay Now in the portal. While `inFlight`,
-    it has not reached your balance yet: do not pay the same invoice again.
+    it has not reached your balance yet. Do not pay the same invoice again.
 
         Attributes:
             id (UUID | Unset): The charge's public id.
@@ -40,8 +40,8 @@ class PaymentCharge:
             amount (str | Unset): The charge, with GST like the invoice it pays. Example: 110.00.
             currency (str | Unset):  Example: AUD.
             status (PaymentChargeStatus | Unset): `initiated` and `pending` are in flight. `succeeded` moves to List
-                Payments once it settles. `errored` means the provider's answer was lost; the charge is retried with the same
-                key, so it cannot be taken twice.
+                Payments once it settles. `errored` means we lost the provider's answer. We retry the charge with the same key,
+                so it cannot be taken twice.
             in_flight (bool | Unset):
             started_at (datetime.datetime | None | Unset):
             updated_at (datetime.datetime | None | Unset):

@@ -21,8 +21,8 @@ T = TypeVar("T", bound="UsageAlertRecipientInput")
 
 @_attrs_define
 class UsageAlertRecipientInput:
-    """ One recipient: send `email` or `mobile`, not both. A mobile may be written in any usual form (`0491 570 006`,
-    `+61491570006`); one that is not an Australian mobile answers `422`.
+    """ One recipient. Send `email` or `mobile`, not both. A mobile may be written in any usual form, such as `0491 570 006`
+    or `+61491570006`. One that is not an Australian mobile answers `422`.
 
         Attributes:
             email (str | Unset):  Example: noc@example.com.

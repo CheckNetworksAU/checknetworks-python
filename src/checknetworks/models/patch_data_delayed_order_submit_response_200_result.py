@@ -21,8 +21,8 @@ T = TypeVar("T", bound="PatchDataDelayedOrderSubmitResponse200Result")
 
 @_attrs_define
 class PatchDataDelayedOrderSubmitResponse200Result:
-    """ The submission outcome. The order now has its carrier order id and appears on its carrier group (for Opticomm,
-    /opticomm/productOrders).
+    """ The submission outcome. The order now has its carrier order id. It also appears with that carrier's orders, for
+    Opticomm at /opticomm/productOrders.
 
         Attributes:
             success (bool | Unset):

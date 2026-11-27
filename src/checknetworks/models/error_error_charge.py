@@ -29,15 +29,15 @@ class ErrorErrorCharge:
     go ahead. Absent on every other error.
 
         Attributes:
-            amount (str): The charge as a decimal dollar amount, without GST. Deprecated: read `amountExGst`, `amountGst`
+            amount (str): The charge as a decimal dollar amount, without GST. Deprecated. Read `amountExGst`, `amountGst`
                 and `amountIncGst` instead. Example: 300.00.
             currency (str):  Example: AUD.
             amount_ex_gst (str | Unset): The charge without GST, as a decimal dollar amount. Example: 300.00.
             amount_gst (str | Unset): The GST on the charge. Example: 30.00.
-            amount_inc_gst (str | Unset): The charge with GST, what the invoice will show. Example: 330.00.
+            amount_inc_gst (str | Unset): The charge with GST. This is what the invoice will show. Example: 330.00.
             contract_ends_on (datetime.date | None | Unset): When the contract the charge comes from ends.
-            period (ErrorErrorChargePeriod | Unset): On a recurring charge (call recording), how often it is billed: the
-                amounts are per period.
+            period (ErrorErrorChargePeriod | Unset): On a recurring charge, such as call recording, how often we bill it.
+                The amounts are per period.
      """
 
     amount: str

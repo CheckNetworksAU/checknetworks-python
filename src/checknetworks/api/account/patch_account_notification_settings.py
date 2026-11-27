@@ -115,7 +115,7 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change the notification address, the usage notices, or both: only the
+    Changes the notification address, the usage notices, or both. Only the
     fields you send change. A sender must be one of `availableSenders`.
 
     Args:
@@ -154,7 +154,7 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Change the notification address, the usage notices, or both: only the
+    Changes the notification address, the usage notices, or both. Only the
     fields you send change. A sender must be one of `availableSenders`.
 
     Args:
@@ -188,7 +188,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change the notification address, the usage notices, or both: only the
+    Changes the notification address, the usage notices, or both. Only the
     fields you send change. A sender must be one of `availableSenders`.
 
     Args:
@@ -227,7 +227,7 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Change the notification address, the usage notices, or both: only the
+    Changes the notification address, the usage notices, or both. Only the
     fields you send change. A sender must be one of `availableSenders`.
 
     Args:

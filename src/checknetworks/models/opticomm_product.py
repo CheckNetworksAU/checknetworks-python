@@ -36,23 +36,23 @@ T = TypeVar("T", bound="OpticommProduct")
 
 @_attrs_define
 class OpticommProduct:
-    """ An Opticomm service — the carrier's own npis-product-inventory `Product` document, relayed as Opticomm produces it.
-    The differences from the carrier's response: Check Networks' account and interconnect identifiers are removed,
-    hyperlinks point at this API, and a service we hold suspended carries `suspensionTakesEffect`. `name` carries YOUR
-    reference (the carrier-side name is Check Networks' own).
+    """ An Opticomm service. It is the carrier's own npis-product-inventory `Product` document, relayed as Opticomm produces
+    it. It differs from the carrier's response in three ways. We remove our account and interconnect identifiers.
+    Hyperlinks point at this API. A service we hold suspended carries `suspensionTakesEffect`. `name` carries your
+    reference, not the name we use with the carrier.
 
         Attributes:
-            id (str | Unset): The Product Instance (OPI #) — the product key across this API. Example: OPI000000000000.
-            href (str | Unset): Link to this product on the Check Networks API.
-            type_ (str | Unset): The product class — the access technology for an end-user service. Example: FTTP.
+            id (str | Unset): The Product Instance (OPI #). It is the product key across this API. Example: OPI000000000000.
+            href (str | Unset): Link to this product on this API.
+            type_ (str | Unset): The product class. For an end-user service, it is the access technology. Example: FTTP.
             base_type (str | Unset):  Example: OpticommProduct.
             referred_type (str | Unset):
             description (str | Unset):  Example: Opticomm FTTP Service.
             status (OpticommProductStatus | Unset): The product lifecycle status, as the carrier holds it.
-            suspension_takes_effect (OpticommProductSuspensionTakesEffect | Unset): Check Networks' own field, present only
-                while we hold the service suspended: how soon the suspension takes effect. `within 1 business day` for an
-                Opticomm L3 service, which Opticomm suspends for us; `within 15 minutes` for a service we cut ourselves. Absent
-                otherwise. Example: within 1 business day.
+            suspension_takes_effect (OpticommProductSuspensionTakesEffect | Unset): Our own field. It is present only while
+                we hold the service suspended, and says how soon the suspension takes effect. It is `within 1 business day` for
+                an Opticomm L3 service, which Opticomm suspends for us. It is `within 15 minutes` for a service we cut
+                ourselves. Absent otherwise. Example: within 1 business day.
             name (str | Unset): Your reference for the service. Example: PO-2026-04821.
             access_service_technology_type (str | Unset):  Example: FTTP.
             is_bundle (str | Unset):
@@ -84,8 +84,8 @@ class OpticommProduct:
             port_id (Any | Unset): The NTD port number.
             vlan (str | Unset):
             product_specification (OpticommProductProductSpecification | Unset):
-            product_ref (list[OpticommProductRecord] | Unset): The realised records under this product — access service
-                (OAC), NTD (OTD) and, nested within it, the NTD ports (OUI).
+            product_ref (list[OpticommProductRecord] | Unset): The realised records under this product. They are the access
+                service (OAC), the NTD (OTD) and, nested within it, the NTD ports (OUI).
             place (list[OpticommProductPlaceItem] | Unset): The property the service is delivered at.
             product_characteristic (list[OpticommProductProductCharacteristicItem] | Unset):
             realizing_resource (list[OpticommProductRealizingResourceItem] | Unset):

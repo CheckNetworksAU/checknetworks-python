@@ -120,16 +120,20 @@ def sync_detailed(
 ) -> Response[Error | RequestSmsSenderResponse201]:
     """ Request an SMS Sender
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:create
 
-    Ask for a sender that `POST /sms` refused with `sender_not_approved`: a
-    number you control (ported elsewhere, say) or a sender ID of 3 to 11
-    letters and digits. It lands as `pending`, and can be used once our team
-    approves it. Sending again for your own pending or rejected request
-    updates it.
+    Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
+    sender is a number you control, such as one ported elsewhere, or a sender
+    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
+    once our team approves it. Sending again for your own pending or rejected
+    request updates it.
 
-    `422` when the sender is malformed, already approved, or held by one of
-    your end users.
+    The call answers `422` when the sender is malformed, already approved, or
+    held by one of your end users.
+
+    A key limited to one end user asks for the sender as that end user, as
+    their portal does. Our team approves it as any other request. Once
+    approved, that end user's keys may send from it.
 
     Args:
         idempotency_key (str | Unset):
@@ -165,16 +169,20 @@ def sync(
 ) -> Error | RequestSmsSenderResponse201 | None:
     """ Request an SMS Sender
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:create
 
-    Ask for a sender that `POST /sms` refused with `sender_not_approved`: a
-    number you control (ported elsewhere, say) or a sender ID of 3 to 11
-    letters and digits. It lands as `pending`, and can be used once our team
-    approves it. Sending again for your own pending or rejected request
-    updates it.
+    Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
+    sender is a number you control, such as one ported elsewhere, or a sender
+    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
+    once our team approves it. Sending again for your own pending or rejected
+    request updates it.
 
-    `422` when the sender is malformed, already approved, or held by one of
-    your end users.
+    The call answers `422` when the sender is malformed, already approved, or
+    held by one of your end users.
+
+    A key limited to one end user asks for the sender as that end user, as
+    their portal does. Our team approves it as any other request. Once
+    approved, that end user's keys may send from it.
 
     Args:
         idempotency_key (str | Unset):
@@ -205,16 +213,20 @@ async def asyncio_detailed(
 ) -> Response[Error | RequestSmsSenderResponse201]:
     """ Request an SMS Sender
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:create
 
-    Ask for a sender that `POST /sms` refused with `sender_not_approved`: a
-    number you control (ported elsewhere, say) or a sender ID of 3 to 11
-    letters and digits. It lands as `pending`, and can be used once our team
-    approves it. Sending again for your own pending or rejected request
-    updates it.
+    Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
+    sender is a number you control, such as one ported elsewhere, or a sender
+    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
+    once our team approves it. Sending again for your own pending or rejected
+    request updates it.
 
-    `422` when the sender is malformed, already approved, or held by one of
-    your end users.
+    The call answers `422` when the sender is malformed, already approved, or
+    held by one of your end users.
+
+    A key limited to one end user asks for the sender as that end user, as
+    their portal does. Our team approves it as any other request. Once
+    approved, that end user's keys may send from it.
 
     Args:
         idempotency_key (str | Unset):
@@ -250,16 +262,20 @@ async def asyncio(
 ) -> Error | RequestSmsSenderResponse201 | None:
     """ Request an SMS Sender
 
-     >**Required Scope(s):** sms:send
+     >**Required Scope(s):** sms-senders:create
 
-    Ask for a sender that `POST /sms` refused with `sender_not_approved`: a
-    number you control (ported elsewhere, say) or a sender ID of 3 to 11
-    letters and digits. It lands as `pending`, and can be used once our team
-    approves it. Sending again for your own pending or rejected request
-    updates it.
+    Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
+    sender is a number you control, such as one ported elsewhere, or a sender
+    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
+    once our team approves it. Sending again for your own pending or rejected
+    request updates it.
 
-    `422` when the sender is malformed, already approved, or held by one of
-    your end users.
+    The call answers `422` when the sender is malformed, already approved, or
+    held by one of your end users.
+
+    A key limited to one end user asks for the sender as that end user, as
+    their portal does. Our team approves it as any other request. Once
+    approved, that end user's keys may send from it.
 
     Args:
         idempotency_key (str | Unset):

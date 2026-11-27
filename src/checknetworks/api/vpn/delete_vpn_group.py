@@ -120,12 +120,14 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Delete a VPN Group
 
-     Delete a group whose users are all removed or moved. Removed users
-    don't hold a group; a group that still has a live or suspended user
-    is `409` with the reason. A group with a dedicated egress IP has the
-    IP released, and its monthly charge ends on the day of the delete. If
-    the IP can't be released just now, the delete is `503` and nothing
-    changes: the group, its IP and its charge stay until you try again.
+     Deletes a group whose users are all removed or moved. Removed users
+    don't hold a group. A group that still has a live or suspended user
+    answers `409` with the reason.
+
+    A group with a dedicated egress IP has the IP released, and its monthly
+    charge ends on the day of the delete. If we can't release the IP just
+    now, the delete answers `503` and nothing changes. The group, its IP and
+    its charge stay until you try again.
 
     Args:
         id (UUID):
@@ -161,12 +163,14 @@ def sync(
 ) -> Any | Error | None:
     """ Delete a VPN Group
 
-     Delete a group whose users are all removed or moved. Removed users
-    don't hold a group; a group that still has a live or suspended user
-    is `409` with the reason. A group with a dedicated egress IP has the
-    IP released, and its monthly charge ends on the day of the delete. If
-    the IP can't be released just now, the delete is `503` and nothing
-    changes: the group, its IP and its charge stay until you try again.
+     Deletes a group whose users are all removed or moved. Removed users
+    don't hold a group. A group that still has a live or suspended user
+    answers `409` with the reason.
+
+    A group with a dedicated egress IP has the IP released, and its monthly
+    charge ends on the day of the delete. If we can't release the IP just
+    now, the delete answers `503` and nothing changes. The group, its IP and
+    its charge stay until you try again.
 
     Args:
         id (UUID):
@@ -197,12 +201,14 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Delete a VPN Group
 
-     Delete a group whose users are all removed or moved. Removed users
-    don't hold a group; a group that still has a live or suspended user
-    is `409` with the reason. A group with a dedicated egress IP has the
-    IP released, and its monthly charge ends on the day of the delete. If
-    the IP can't be released just now, the delete is `503` and nothing
-    changes: the group, its IP and its charge stay until you try again.
+     Deletes a group whose users are all removed or moved. Removed users
+    don't hold a group. A group that still has a live or suspended user
+    answers `409` with the reason.
+
+    A group with a dedicated egress IP has the IP released, and its monthly
+    charge ends on the day of the delete. If we can't release the IP just
+    now, the delete answers `503` and nothing changes. The group, its IP and
+    its charge stay until you try again.
 
     Args:
         id (UUID):
@@ -238,12 +244,14 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Delete a VPN Group
 
-     Delete a group whose users are all removed or moved. Removed users
-    don't hold a group; a group that still has a live or suspended user
-    is `409` with the reason. A group with a dedicated egress IP has the
-    IP released, and its monthly charge ends on the day of the delete. If
-    the IP can't be released just now, the delete is `503` and nothing
-    changes: the group, its IP and its charge stay until you try again.
+     Deletes a group whose users are all removed or moved. Removed users
+    don't hold a group. A group that still has a live or suspended user
+    answers `409` with the reason.
+
+    A group with a dedicated egress IP has the IP released, and its monthly
+    charge ends on the day of the delete. If we can't release the IP just
+    now, the delete answers `503` and nothing changes. The group, its IP and
+    its charge stay until you try again.
 
     Args:
         id (UUID):

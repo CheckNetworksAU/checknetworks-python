@@ -159,15 +159,16 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Every notice we sent you and your end users (invoices, statements, payment
-    notices, overdue and suspension warnings, outage notices and others), newest
-    first, with what happened to it. Use it to answer "I never got that notice":
-    whether it went, to which address, and whether it bounced.
+    Returns every notice we sent you and your end users, newest first, with
+    what happened to each. That covers invoices, statements, payment notices,
+    overdue and suspension warnings, outage notices and others. Use it to
+    answer "I never got that notice". It shows whether the notice went, to
+    which address, and whether it bounced.
 
-    Paged like every list: by `page`, or by cursor, passing the `nextCursor` of
-    one page as `cursor` for the next. A notice sent while you walk by cursor
-    never shifts a row into or out of a page. `nextCursor` is null on the last
-    page.
+    Page as with every list, by `page` or by cursor. To use the cursor, pass
+    the `nextCursor` of one page as `cursor` for the next. A notice sent while
+    you walk by cursor never shifts a row into or out of a page. `nextCursor`
+    is null on the last page.
 
     Args:
         from_ (str | Unset):
@@ -223,15 +224,16 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Every notice we sent you and your end users (invoices, statements, payment
-    notices, overdue and suspension warnings, outage notices and others), newest
-    first, with what happened to it. Use it to answer "I never got that notice":
-    whether it went, to which address, and whether it bounced.
+    Returns every notice we sent you and your end users, newest first, with
+    what happened to each. That covers invoices, statements, payment notices,
+    overdue and suspension warnings, outage notices and others. Use it to
+    answer "I never got that notice". It shows whether the notice went, to
+    which address, and whether it bounced.
 
-    Paged like every list: by `page`, or by cursor, passing the `nextCursor` of
-    one page as `cursor` for the next. A notice sent while you walk by cursor
-    never shifts a row into or out of a page. `nextCursor` is null on the last
-    page.
+    Page as with every list, by `page` or by cursor. To use the cursor, pass
+    the `nextCursor` of one page as `cursor` for the next. A notice sent while
+    you walk by cursor never shifts a row into or out of a page. `nextCursor`
+    is null on the last page.
 
     Args:
         from_ (str | Unset):
@@ -282,15 +284,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Every notice we sent you and your end users (invoices, statements, payment
-    notices, overdue and suspension warnings, outage notices and others), newest
-    first, with what happened to it. Use it to answer "I never got that notice":
-    whether it went, to which address, and whether it bounced.
+    Returns every notice we sent you and your end users, newest first, with
+    what happened to each. That covers invoices, statements, payment notices,
+    overdue and suspension warnings, outage notices and others. Use it to
+    answer "I never got that notice". It shows whether the notice went, to
+    which address, and whether it bounced.
 
-    Paged like every list: by `page`, or by cursor, passing the `nextCursor` of
-    one page as `cursor` for the next. A notice sent while you walk by cursor
-    never shifts a row into or out of a page. `nextCursor` is null on the last
-    page.
+    Page as with every list, by `page` or by cursor. To use the cursor, pass
+    the `nextCursor` of one page as `cursor` for the next. A notice sent while
+    you walk by cursor never shifts a row into or out of a page. `nextCursor`
+    is null on the last page.
 
     Args:
         from_ (str | Unset):
@@ -346,15 +349,16 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Every notice we sent you and your end users (invoices, statements, payment
-    notices, overdue and suspension warnings, outage notices and others), newest
-    first, with what happened to it. Use it to answer "I never got that notice":
-    whether it went, to which address, and whether it bounced.
+    Returns every notice we sent you and your end users, newest first, with
+    what happened to each. That covers invoices, statements, payment notices,
+    overdue and suspension warnings, outage notices and others. Use it to
+    answer "I never got that notice". It shows whether the notice went, to
+    which address, and whether it bounced.
 
-    Paged like every list: by `page`, or by cursor, passing the `nextCursor` of
-    one page as `cursor` for the next. A notice sent while you walk by cursor
-    never shifts a row into or out of a page. `nextCursor` is null on the last
-    page.
+    Page as with every list, by `page` or by cursor. To use the cursor, pass
+    the `nextCursor` of one page as `cursor` for the next. A notice sent while
+    you walk by cursor never shifts a row into or out of a page. `nextCursor`
+    is null on the last page.
 
     Args:
         from_ (str | Unset):

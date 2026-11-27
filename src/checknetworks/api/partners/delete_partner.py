@@ -115,7 +115,7 @@ def sync_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Removes a partner: their login stops at once and they no longer see any
+    Removes a partner. Their login stops at once and they no longer see any
     of your end users. Commission already earned is kept.
 
     Args:
@@ -154,7 +154,7 @@ def sync(
 
      >**Required Scope(s):** account:delete
 
-    Removes a partner: their login stops at once and they no longer see any
+    Removes a partner. Their login stops at once and they no longer see any
     of your end users. Commission already earned is kept.
 
     Args:
@@ -188,7 +188,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Removes a partner: their login stops at once and they no longer see any
+    Removes a partner. Their login stops at once and they no longer see any
     of your end users. Commission already earned is kept.
 
     Args:
@@ -227,7 +227,7 @@ async def asyncio(
 
      >**Required Scope(s):** account:delete
 
-    Removes a partner: their login stops at once and they no longer see any
+    Removes a partner. Their login stops at once and they no longer see any
     of your end users. Commission already earned is kept.
 
     Args:

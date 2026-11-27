@@ -116,8 +116,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returns the full detail of a Delayed Order — the Connect order fields
-    it was created with and its scheduled submission time.
+    Returns the full detail of a Delayed Order. That is the Connect order
+    fields it was created with and its scheduled submission time.
 
     Args:
         delayed_order_ref (str):
@@ -152,8 +152,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Returns the full detail of a Delayed Order — the Connect order fields
-    it was created with and its scheduled submission time.
+    Returns the full detail of a Delayed Order. That is the Connect order
+    fields it was created with and its scheduled submission time.
 
     Args:
         delayed_order_ref (str):
@@ -183,8 +183,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returns the full detail of a Delayed Order — the Connect order fields
-    it was created with and its scheduled submission time.
+    Returns the full detail of a Delayed Order. That is the Connect order
+    fields it was created with and its scheduled submission time.
 
     Args:
         delayed_order_ref (str):
@@ -219,8 +219,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Returns the full detail of a Delayed Order — the Connect order fields
-    it was created with and its scheduled submission time.
+    Returns the full detail of a Delayed Order. That is the Connect order
+    fields it was created with and its scheduled submission time.
 
     Args:
         delayed_order_ref (str):

@@ -135,9 +135,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. The record is kept as
-    history. Revoking one already revoked changes nothing. A representative
-    of another end user is a 404.
+    Ends the representative's authority at once. We keep the record as
+    history. Revoking one that is already revoked changes nothing. A
+    representative of another end user answers 404.
 
     Args:
         end_user (str):
@@ -181,9 +181,9 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. The record is kept as
-    history. Revoking one already revoked changes nothing. A representative
-    of another end user is a 404.
+    Ends the representative's authority at once. We keep the record as
+    history. Revoking one that is already revoked changes nothing. A
+    representative of another end user answers 404.
 
     Args:
         end_user (str):
@@ -222,9 +222,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. The record is kept as
-    history. Revoking one already revoked changes nothing. A representative
-    of another end user is a 404.
+    Ends the representative's authority at once. We keep the record as
+    history. Revoking one that is already revoked changes nothing. A
+    representative of another end user answers 404.
 
     Args:
         end_user (str):
@@ -268,9 +268,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. The record is kept as
-    history. Revoking one already revoked changes nothing. A representative
-    of another end user is a 404.
+    Ends the representative's authority at once. We keep the record as
+    history. Revoking one that is already revoked changes nothing. A
+    representative of another end user answers 404.
 
     Args:
         end_user (str):

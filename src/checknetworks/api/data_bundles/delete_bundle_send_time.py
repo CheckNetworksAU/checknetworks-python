@@ -133,13 +133,13 @@ def sync_detailed(
 
      >**Required Scope(s):** data:delete
 
-    The bundle goes back to how it was before its submit: every order it
-    holds for later goes back to being a draft in the bundle, and its
-    number orders and trunk stay drafts. Nothing has been sent, so there is
-    no charge. The drafts stay in the bundle until you submit them again or
+    The bundle goes back to how it was before its submit. Every order it
+    holds for later goes back to being a draft in the bundle, and its number
+    orders and trunk stay drafts. Nothing has been sent, so there is no
+    charge. The drafts stay in the bundle until you submit them again or
     remove them. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`.
+    A bundle holding nothing for a later time answers `409`.
 
     Args:
         id (UUID):
@@ -177,13 +177,13 @@ def sync(
 
      >**Required Scope(s):** data:delete
 
-    The bundle goes back to how it was before its submit: every order it
-    holds for later goes back to being a draft in the bundle, and its
-    number orders and trunk stay drafts. Nothing has been sent, so there is
-    no charge. The drafts stay in the bundle until you submit them again or
+    The bundle goes back to how it was before its submit. Every order it
+    holds for later goes back to being a draft in the bundle, and its number
+    orders and trunk stay drafts. Nothing has been sent, so there is no
+    charge. The drafts stay in the bundle until you submit them again or
     remove them. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`.
+    A bundle holding nothing for a later time answers `409`.
 
     Args:
         id (UUID):
@@ -216,13 +216,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:delete
 
-    The bundle goes back to how it was before its submit: every order it
-    holds for later goes back to being a draft in the bundle, and its
-    number orders and trunk stay drafts. Nothing has been sent, so there is
-    no charge. The drafts stay in the bundle until you submit them again or
+    The bundle goes back to how it was before its submit. Every order it
+    holds for later goes back to being a draft in the bundle, and its number
+    orders and trunk stay drafts. Nothing has been sent, so there is no
+    charge. The drafts stay in the bundle until you submit them again or
     remove them. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`.
+    A bundle holding nothing for a later time answers `409`.
 
     Args:
         id (UUID):
@@ -260,13 +260,13 @@ async def asyncio(
 
      >**Required Scope(s):** data:delete
 
-    The bundle goes back to how it was before its submit: every order it
-    holds for later goes back to being a draft in the bundle, and its
-    number orders and trunk stay drafts. Nothing has been sent, so there is
-    no charge. The drafts stay in the bundle until you submit them again or
+    The bundle goes back to how it was before its submit. Every order it
+    holds for later goes back to being a draft in the bundle, and its number
+    orders and trunk stay drafts. Nothing has been sent, so there is no
+    charge. The drafts stay in the bundle until you submit them again or
     remove them. An order already sent is left as it is.
 
-    A bundle holding nothing for a later time is a `409`.
+    A bundle holding nothing for a later time answers `409`.
 
     Args:
         id (UUID):

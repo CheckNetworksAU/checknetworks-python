@@ -30,8 +30,8 @@ class WebhookVoicemailEventData:
             service_type (WebhookVoicemailEventDataServiceType | Unset):
             service_id (None | str | Unset): The trunk's sipUsername, as `GET /trunks` and the trunk events name it. Null
                 for a line with no SIP credential.
-            tenant_handle (str | Unset): Deprecated; use `serviceId`. The voice tenancy's internal handle. Removed in the
-                next release.
+            tenant_handle (str | Unset): Deprecated. Use `serviceId`. The voice tenancy's internal handle. We remove it in
+                the next release.
             mailbox (str | Unset): The mailbox number.
             caller_id_number (None | str | Unset):
             caller_id_name (None | str | Unset):

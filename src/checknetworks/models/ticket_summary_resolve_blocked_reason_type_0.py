@@ -23,7 +23,7 @@ T = TypeVar("T", bound="TicketSummaryResolveBlockedReasonType0")
 
 @_attrs_define
 class TicketSummaryResolveBlockedReasonType0:
-    """ Why the ticket cannot be resolved now, or null. A refused resolve answers 422 with the same `code`.
+    """ Why the ticket cannot be resolved now. Null when it can. A refused resolve answers 422 with the same `code`.
 
         Attributes:
             code (TicketSummaryResolveBlockedReasonType0Code):

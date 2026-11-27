@@ -23,26 +23,28 @@ T = TypeVar("T", bound="WebhookFeedEvent")
 
 @_attrs_define
 class WebhookFeedEvent:
-    """ One event from the feed (`GET /events`): the body a delivery of it
-    carries, with the same `eventId`, so a handler that de-duplicates on
+    """ One event from the feed (`GET /events`). It has the body a delivery of it
+    carries, with the same `eventId`. A handler that de-duplicates on
     `eventId` treats a feed event and a delivery of it as one. `sequence` is
-    `null`: each endpoint numbers its own deliveries. Kept for 30 days, and
-    only when one of your endpoints subscribed to it.
+    `null`, because each endpoint numbers its own deliveries. We keep it for
+    30 days, and only when one of your endpoints subscribed to it.
 
         Attributes:
             event_id (UUID): The event's id, as every delivery of it carries.
             event_type (str): The event type, as `GET /webhooks/event-types` lists them. Example: ticket.replied.
             occurred_at (datetime.datetime): When the event happened, in UTC.
-            sequence (None): Always `null` in the feed; a delivery carries its endpoint's sequence.
-            api_version (str): The API version the event's `data` follows: `2`, as the `/v2` paths. Fields are only ever
-                added to an event within a version, so ignore ones you do not know. Example: 2.
-            livemode (bool): `false` when the event comes from the sandbox, so you can send both to one endpoint and tell
-                them apart.
-            test (bool): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`: a ping, or a sample
-                event whose `data` describes nothing real. Do not act on it.
-            account_id (None | str): The account the event belongs to, as `clientNumber` on `GET /account`. Example: 840100.
+            sequence (None): Always `null` in the feed. A delivery carries its endpoint's sequence.
+            api_version (str): The API version the event's `data` follows. It is `2`, as in the `/v2` paths. Within a
+                version we only ever add fields to an event. Ignore fields you do not know. Example: 2.
+            livemode (bool): `false` when the event comes from the sandbox. You can send both to one endpoint and tell them
+                apart.
+            test (bool): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`. It is a ping, or a
+                sample event whose `data` describes nothing real. Do not act on it.
+            account_id (None | str): The account the event belongs to, as `clientNumber` on `GET /account`. A delivery to an
+                endpoint that a key limited to one end user registered leaves it out, tests, redeliveries and replays included.
+                Example: 840100.
             resource_url (None | str): Where to read the current state of what the event is about. Events can arrive late or
-                out of order, so re-read it rather than trusting the event alone. Null when there is no single resource to read,
+                out of order. Re-read it rather than trusting the event alone. Null when there is no single resource to read,
                 and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
             data (Any): The event's `data`, as the event's own schema under `webhooks` describes it.
      """

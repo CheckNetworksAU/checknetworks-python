@@ -102,22 +102,24 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Whether the end user's final invoice can be issued now. It can once
-    every service assigned to them and every recurring charge of your own
-    has an end date, and the usage window after the last of them has
-    passed (three days by default, as usage takes that long to arrive).
+    Checks whether the end user's final invoice can be issued now. It can
+    once every service assigned to them and every recurring charge of your
+    own has an end date. The usage window after the last of those dates must
+    also have passed. The window is three days by default, because usage
+    takes that long to arrive.
+
     Otherwise `finalInvoiceReasons` says what is still open, each with a
-    stable `code`, and `finalInvoiceEarliestDate` the earliest it can be
-    issued when that is known.
+    stable `code`. `finalInvoiceEarliestDate` gives the earliest date it can
+    be issued, when that is known.
 
-    Codes: `final_invoice_already_issued`, `service_without_end_date`,
-    `charge_without_end_date`, `nothing_to_bill`, `usage_window_open`. New
-    codes may be added.
+    The codes are `final_invoice_already_issued`, `service_without_end_date`,
+    `charge_without_end_date`, `nothing_to_bill` and `usage_window_open`. We
+    may add new codes.
 
-    When your last invoice to the end user already billed everything through
-    the last end date (the monthly bill run got there first),
-    `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
-    reason, `already_billed_through_end`: issuing makes no new invoice, and
+    Sometimes your last invoice to the end user already billed everything
+    through the last end date, because the monthly bill run got there first.
+    Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
+    reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
 
     Args:
@@ -153,22 +155,24 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Whether the end user's final invoice can be issued now. It can once
-    every service assigned to them and every recurring charge of your own
-    has an end date, and the usage window after the last of them has
-    passed (three days by default, as usage takes that long to arrive).
+    Checks whether the end user's final invoice can be issued now. It can
+    once every service assigned to them and every recurring charge of your
+    own has an end date. The usage window after the last of those dates must
+    also have passed. The window is three days by default, because usage
+    takes that long to arrive.
+
     Otherwise `finalInvoiceReasons` says what is still open, each with a
-    stable `code`, and `finalInvoiceEarliestDate` the earliest it can be
-    issued when that is known.
+    stable `code`. `finalInvoiceEarliestDate` gives the earliest date it can
+    be issued, when that is known.
 
-    Codes: `final_invoice_already_issued`, `service_without_end_date`,
-    `charge_without_end_date`, `nothing_to_bill`, `usage_window_open`. New
-    codes may be added.
+    The codes are `final_invoice_already_issued`, `service_without_end_date`,
+    `charge_without_end_date`, `nothing_to_bill` and `usage_window_open`. We
+    may add new codes.
 
-    When your last invoice to the end user already billed everything through
-    the last end date (the monthly bill run got there first),
-    `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
-    reason, `already_billed_through_end`: issuing makes no new invoice, and
+    Sometimes your last invoice to the end user already billed everything
+    through the last end date, because the monthly bill run got there first.
+    Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
+    reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
 
     Args:
@@ -199,22 +203,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Whether the end user's final invoice can be issued now. It can once
-    every service assigned to them and every recurring charge of your own
-    has an end date, and the usage window after the last of them has
-    passed (three days by default, as usage takes that long to arrive).
+    Checks whether the end user's final invoice can be issued now. It can
+    once every service assigned to them and every recurring charge of your
+    own has an end date. The usage window after the last of those dates must
+    also have passed. The window is three days by default, because usage
+    takes that long to arrive.
+
     Otherwise `finalInvoiceReasons` says what is still open, each with a
-    stable `code`, and `finalInvoiceEarliestDate` the earliest it can be
-    issued when that is known.
+    stable `code`. `finalInvoiceEarliestDate` gives the earliest date it can
+    be issued, when that is known.
 
-    Codes: `final_invoice_already_issued`, `service_without_end_date`,
-    `charge_without_end_date`, `nothing_to_bill`, `usage_window_open`. New
-    codes may be added.
+    The codes are `final_invoice_already_issued`, `service_without_end_date`,
+    `charge_without_end_date`, `nothing_to_bill` and `usage_window_open`. We
+    may add new codes.
 
-    When your last invoice to the end user already billed everything through
-    the last end date (the monthly bill run got there first),
-    `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
-    reason, `already_billed_through_end`: issuing makes no new invoice, and
+    Sometimes your last invoice to the end user already billed everything
+    through the last end date, because the monthly bill run got there first.
+    Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
+    reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
 
     Args:
@@ -250,22 +256,24 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Whether the end user's final invoice can be issued now. It can once
-    every service assigned to them and every recurring charge of your own
-    has an end date, and the usage window after the last of them has
-    passed (three days by default, as usage takes that long to arrive).
+    Checks whether the end user's final invoice can be issued now. It can
+    once every service assigned to them and every recurring charge of your
+    own has an end date. The usage window after the last of those dates must
+    also have passed. The window is three days by default, because usage
+    takes that long to arrive.
+
     Otherwise `finalInvoiceReasons` says what is still open, each with a
-    stable `code`, and `finalInvoiceEarliestDate` the earliest it can be
-    issued when that is known.
+    stable `code`. `finalInvoiceEarliestDate` gives the earliest date it can
+    be issued, when that is known.
 
-    Codes: `final_invoice_already_issued`, `service_without_end_date`,
-    `charge_without_end_date`, `nothing_to_bill`, `usage_window_open`. New
-    codes may be added.
+    The codes are `final_invoice_already_issued`, `service_without_end_date`,
+    `charge_without_end_date`, `nothing_to_bill` and `usage_window_open`. We
+    may add new codes.
 
-    When your last invoice to the end user already billed everything through
-    the last end date (the monthly bill run got there first),
-    `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
-    reason, `already_billed_through_end`: issuing makes no new invoice, and
+    Sometimes your last invoice to the end user already billed everything
+    through the last end date, because the monthly bill run got there first.
+    Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
+    reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
 
     Args:

@@ -117,14 +117,15 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The numbering areas (SZUs) that serve a street address, best match first,
-    as the portal's Order Numbers page finds them, so you can order a local
-    number for a customer's address. Search for the address with
-    `GET /addresses/search` and send its `fullAddress` as `address`; pass the
+    Returns the numbering areas (SZUs) that serve a street address, best match
+    first. The portal's Order Numbers page finds them the same way. Use it to
+    order a local number for a customer's address. Search for the address with
+    `GET /addresses/search` and send its `fullAddress` as `address`. Pass the
     first `szu` to `GET /numbers/available`.
 
-    Our supplier answers this, which can take up to a minute. An address it
-    refuses answers `422` with its reason; when it cannot be asked, `503`.
+    This can take up to a minute. If the address is refused, the call answers
+    `422` with the reason. If the areas cannot be looked up just now, it
+    answers `503`.
 
     Args:
         address (str):  Example: 12 QUEEN ST, BRISBANE CITY QLD 4000.
@@ -159,14 +160,15 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    The numbering areas (SZUs) that serve a street address, best match first,
-    as the portal's Order Numbers page finds them, so you can order a local
-    number for a customer's address. Search for the address with
-    `GET /addresses/search` and send its `fullAddress` as `address`; pass the
+    Returns the numbering areas (SZUs) that serve a street address, best match
+    first. The portal's Order Numbers page finds them the same way. Use it to
+    order a local number for a customer's address. Search for the address with
+    `GET /addresses/search` and send its `fullAddress` as `address`. Pass the
     first `szu` to `GET /numbers/available`.
 
-    Our supplier answers this, which can take up to a minute. An address it
-    refuses answers `422` with its reason; when it cannot be asked, `503`.
+    This can take up to a minute. If the address is refused, the call answers
+    `422` with the reason. If the areas cannot be looked up just now, it
+    answers `503`.
 
     Args:
         address (str):  Example: 12 QUEEN ST, BRISBANE CITY QLD 4000.
@@ -196,14 +198,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The numbering areas (SZUs) that serve a street address, best match first,
-    as the portal's Order Numbers page finds them, so you can order a local
-    number for a customer's address. Search for the address with
-    `GET /addresses/search` and send its `fullAddress` as `address`; pass the
+    Returns the numbering areas (SZUs) that serve a street address, best match
+    first. The portal's Order Numbers page finds them the same way. Use it to
+    order a local number for a customer's address. Search for the address with
+    `GET /addresses/search` and send its `fullAddress` as `address`. Pass the
     first `szu` to `GET /numbers/available`.
 
-    Our supplier answers this, which can take up to a minute. An address it
-    refuses answers `422` with its reason; when it cannot be asked, `503`.
+    This can take up to a minute. If the address is refused, the call answers
+    `422` with the reason. If the areas cannot be looked up just now, it
+    answers `503`.
 
     Args:
         address (str):  Example: 12 QUEEN ST, BRISBANE CITY QLD 4000.
@@ -238,14 +241,15 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    The numbering areas (SZUs) that serve a street address, best match first,
-    as the portal's Order Numbers page finds them, so you can order a local
-    number for a customer's address. Search for the address with
-    `GET /addresses/search` and send its `fullAddress` as `address`; pass the
+    Returns the numbering areas (SZUs) that serve a street address, best match
+    first. The portal's Order Numbers page finds them the same way. Use it to
+    order a local number for a customer's address. Search for the address with
+    `GET /addresses/search` and send its `fullAddress` as `address`. Pass the
     first `szu` to `GET /numbers/available`.
 
-    Our supplier answers this, which can take up to a minute. An address it
-    refuses answers `422` with its reason; when it cannot be asked, `503`.
+    This can take up to a minute. If the address is refused, the call answers
+    `422` with the reason. If the areas cannot be looked up just now, it
+    answers `503`.
 
     Args:
         address (str):  Example: 12 QUEEN ST, BRISBANE CITY QLD 4000.

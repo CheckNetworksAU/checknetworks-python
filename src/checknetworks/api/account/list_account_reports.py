@@ -100,10 +100,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The business reports you can run, the ones on the Reports page of the
-    Wholesale Portal. Run one with
+    Returns the business reports you can run. They are the ones on the Reports
+    page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
-    `takesPeriod` is worked out over a date window; the others are as at now.
+    `takesPeriod` is worked out over a date window. The others are as at now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,10 +133,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The business reports you can run, the ones on the Reports page of the
-    Wholesale Portal. Run one with
+    Returns the business reports you can run. They are the ones on the Reports
+    page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
-    `takesPeriod` is worked out over a date window; the others are as at now.
+    `takesPeriod` is worked out over a date window. The others are as at now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,10 +161,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The business reports you can run, the ones on the Reports page of the
-    Wholesale Portal. Run one with
+    Returns the business reports you can run. They are the ones on the Reports
+    page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
-    `takesPeriod` is worked out over a date window; the others are as at now.
+    `takesPeriod` is worked out over a date window. The others are as at now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,10 +194,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The business reports you can run, the ones on the Reports page of the
-    Wholesale Portal. Run one with
+    Returns the business reports you can run. They are the ones on the Reports
+    page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
-    `takesPeriod` is worked out over a date window; the others are as at now.
+    `takesPeriod` is worked out over a date window. The others are as at now.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -152,17 +152,18 @@ def sync_detailed(
 ) -> Response[Error | GetAccountAuditLogResponse200]:
     """ List the Audit Log
 
-     Your account's audit trail, newest first: what your portal users did,
-    what your API keys did (named by the key), what each OAuth app you
-    connected did on your account (as `apiKey`, named by the app, and on no
-    other account's trail), and what our support staff did
-    on your behalf (as `Support`; the staff member is never named). The same
-    entries as the portal's Audit Log page, for feeding a security log system.
+     Returns your account's audit trail, newest first. It shows what your
+    portal users did and what your API keys did, named by the key. It shows
+    what each OAuth app you connected did on your account. Those entries show
+    as `apiKey`, named by the app, and appear only on your account's trail. It
+    also shows what our support staff did on your behalf. Those show as
+    `Support`, and we never name the staff member. The entries are the same as
+    the portal's Audit Log page. Use them to feed a security log system.
 
-    Paged by `page`, or by following `nextCursor` (pass it back as `cursor`
-    until it is `null`) to read every entry exactly once while new ones are
-    written. A cursor page carries `perPage`, `nextCursor` and `results`
-    only. `q` searches the action key and the IP address.
+    Page with `page`, or follow `nextCursor` by passing it back as `cursor`
+    until it is `null`. Following the cursor reads every entry exactly once
+    while new ones are written. A cursor page carries `perPage`, `nextCursor`
+    and `results` only. `q` searches the action key and the IP address.
 
     Args:
         from_ (str | Unset):
@@ -222,17 +223,18 @@ def sync(
 ) -> Error | GetAccountAuditLogResponse200 | None:
     """ List the Audit Log
 
-     Your account's audit trail, newest first: what your portal users did,
-    what your API keys did (named by the key), what each OAuth app you
-    connected did on your account (as `apiKey`, named by the app, and on no
-    other account's trail), and what our support staff did
-    on your behalf (as `Support`; the staff member is never named). The same
-    entries as the portal's Audit Log page, for feeding a security log system.
+     Returns your account's audit trail, newest first. It shows what your
+    portal users did and what your API keys did, named by the key. It shows
+    what each OAuth app you connected did on your account. Those entries show
+    as `apiKey`, named by the app, and appear only on your account's trail. It
+    also shows what our support staff did on your behalf. Those show as
+    `Support`, and we never name the staff member. The entries are the same as
+    the portal's Audit Log page. Use them to feed a security log system.
 
-    Paged by `page`, or by following `nextCursor` (pass it back as `cursor`
-    until it is `null`) to read every entry exactly once while new ones are
-    written. A cursor page carries `perPage`, `nextCursor` and `results`
-    only. `q` searches the action key and the IP address.
+    Page with `page`, or follow `nextCursor` by passing it back as `cursor`
+    until it is `null`. Following the cursor reads every entry exactly once
+    while new ones are written. A cursor page carries `perPage`, `nextCursor`
+    and `results` only. `q` searches the action key and the IP address.
 
     Args:
         from_ (str | Unset):
@@ -287,17 +289,18 @@ async def asyncio_detailed(
 ) -> Response[Error | GetAccountAuditLogResponse200]:
     """ List the Audit Log
 
-     Your account's audit trail, newest first: what your portal users did,
-    what your API keys did (named by the key), what each OAuth app you
-    connected did on your account (as `apiKey`, named by the app, and on no
-    other account's trail), and what our support staff did
-    on your behalf (as `Support`; the staff member is never named). The same
-    entries as the portal's Audit Log page, for feeding a security log system.
+     Returns your account's audit trail, newest first. It shows what your
+    portal users did and what your API keys did, named by the key. It shows
+    what each OAuth app you connected did on your account. Those entries show
+    as `apiKey`, named by the app, and appear only on your account's trail. It
+    also shows what our support staff did on your behalf. Those show as
+    `Support`, and we never name the staff member. The entries are the same as
+    the portal's Audit Log page. Use them to feed a security log system.
 
-    Paged by `page`, or by following `nextCursor` (pass it back as `cursor`
-    until it is `null`) to read every entry exactly once while new ones are
-    written. A cursor page carries `perPage`, `nextCursor` and `results`
-    only. `q` searches the action key and the IP address.
+    Page with `page`, or follow `nextCursor` by passing it back as `cursor`
+    until it is `null`. Following the cursor reads every entry exactly once
+    while new ones are written. A cursor page carries `perPage`, `nextCursor`
+    and `results` only. `q` searches the action key and the IP address.
 
     Args:
         from_ (str | Unset):
@@ -357,17 +360,18 @@ async def asyncio(
 ) -> Error | GetAccountAuditLogResponse200 | None:
     """ List the Audit Log
 
-     Your account's audit trail, newest first: what your portal users did,
-    what your API keys did (named by the key), what each OAuth app you
-    connected did on your account (as `apiKey`, named by the app, and on no
-    other account's trail), and what our support staff did
-    on your behalf (as `Support`; the staff member is never named). The same
-    entries as the portal's Audit Log page, for feeding a security log system.
+     Returns your account's audit trail, newest first. It shows what your
+    portal users did and what your API keys did, named by the key. It shows
+    what each OAuth app you connected did on your account. Those entries show
+    as `apiKey`, named by the app, and appear only on your account's trail. It
+    also shows what our support staff did on your behalf. Those show as
+    `Support`, and we never name the staff member. The entries are the same as
+    the portal's Audit Log page. Use them to feed a security log system.
 
-    Paged by `page`, or by following `nextCursor` (pass it back as `cursor`
-    until it is `null`) to read every entry exactly once while new ones are
-    written. A cursor page carries `perPage`, `nextCursor` and `results`
-    only. `q` searches the action key and the IP address.
+    Page with `page`, or follow `nextCursor` by passing it back as `cursor`
+    until it is `null`. Following the cursor reads every entry exactly once
+    while new ones are written. A cursor page carries `perPage`, `nextCursor`
+    and `results` only. `q` searches the action key and the IP address.
 
     Args:
         from_ (str | Unset):

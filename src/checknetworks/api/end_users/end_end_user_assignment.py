@@ -121,13 +121,13 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the assignment today: the end user is billed for it to the end of
+    Ends the assignment today. The end user is billed for it to the end of
     today, on your calendar, and not after. The service itself is not
-    cancelled. An assignment already ended, today or before, keeps its end
-    date, so calling this again changes nothing.
+    cancelled. An assignment that already ended, today or before, keeps its
+    end date, so calling this again changes nothing.
 
-    Only for an account that bills its end users; otherwise this answers
-    404. An assignment of another end user answers 404 too.
+    It works only for an account that bills its end users. Otherwise it
+    answers 404. An assignment of another end user answers 404 too.
 
     Args:
         end_user (str):
@@ -168,13 +168,13 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the assignment today: the end user is billed for it to the end of
+    Ends the assignment today. The end user is billed for it to the end of
     today, on your calendar, and not after. The service itself is not
-    cancelled. An assignment already ended, today or before, keeps its end
-    date, so calling this again changes nothing.
+    cancelled. An assignment that already ended, today or before, keeps its
+    end date, so calling this again changes nothing.
 
-    Only for an account that bills its end users; otherwise this answers
-    404. An assignment of another end user answers 404 too.
+    It works only for an account that bills its end users. Otherwise it
+    answers 404. An assignment of another end user answers 404 too.
 
     Args:
         end_user (str):
@@ -210,13 +210,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the assignment today: the end user is billed for it to the end of
+    Ends the assignment today. The end user is billed for it to the end of
     today, on your calendar, and not after. The service itself is not
-    cancelled. An assignment already ended, today or before, keeps its end
-    date, so calling this again changes nothing.
+    cancelled. An assignment that already ended, today or before, keeps its
+    end date, so calling this again changes nothing.
 
-    Only for an account that bills its end users; otherwise this answers
-    404. An assignment of another end user answers 404 too.
+    It works only for an account that bills its end users. Otherwise it
+    answers 404. An assignment of another end user answers 404 too.
 
     Args:
         end_user (str):
@@ -257,13 +257,13 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the assignment today: the end user is billed for it to the end of
+    Ends the assignment today. The end user is billed for it to the end of
     today, on your calendar, and not after. The service itself is not
-    cancelled. An assignment already ended, today or before, keeps its end
-    date, so calling this again changes nothing.
+    cancelled. An assignment that already ended, today or before, keeps its
+    end date, so calling this again changes nothing.
 
-    Only for an account that bills its end users; otherwise this answers
-    404. An assignment of another end user answers 404 too.
+    It works only for an account that bills its end users. Otherwise it
+    answers 404. An assignment of another end user answers 404 too.
 
     Args:
         end_user (str):

@@ -27,18 +27,18 @@ T = TypeVar("T", bound="WebhookPortActionRequiredEvent")
 
 @_attrs_define
 class WebhookPortActionRequiredEvent:
-    """ The delivery envelope for `port.actionRequired`: a number port has arrived at a step only you can move. Today that
+    """ The delivery envelope for `port.actionRequired`. A number port has arrived at a step only you can move. Today that
     is a mobile port-in waiting for the verification code its number's holder was sent. The same step also arrives as
     `order.statusChanged`.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookPortActionRequiredEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookPortActionRequiredEventData):
      """

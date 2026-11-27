@@ -29,8 +29,8 @@ class GetRetailPlanResponse200ResultDraftDriftType0:
             below_cost (int | Unset): Prefixes that sell below their buy rate.
             below_floor (int | Unset): Prefixes that sell above cost but below the margin floor.
             orphaned (int | Unset): Prefixes with no buy rate in the deck.
-            acknowledgement_needed (bool | Unset): True when publishing needs `acknowledgeDrift: true`: some prefix is below
-                cost or below the floor.
+            acknowledgement_needed (bool | Unset): True when publishing needs `acknowledgeDrift: true`. That is when some
+                prefix is below cost or below the floor.
             examples (list[GetRetailPlanResponse200ResultDraftDriftType0ExamplesItem] | Unset): Up to 10 of the prefixes.
      """
 

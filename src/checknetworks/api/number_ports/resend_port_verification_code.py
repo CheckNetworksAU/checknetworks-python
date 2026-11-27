@@ -132,18 +132,19 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Send a fresh verification code to the mobile number being ported, when
+    Sends a fresh verification code to the mobile number being ported, when
     the last one lapsed or never arrived. The port stays waiting for the
-    code (`ppv_sent`). A code lasts **30 minutes**; the new one replaces the
+    code (`ppv_sent`). A code lasts **30 minutes**. The new one replaces the
     old, which no longer works.
 
-    The five wrong codes a port can take are counted across every code sent,
-    so a resend does not give more tries: `verificationCode.attemptsRemaining`
-    on the port says how many are left. Resends count against your API rate
+    We count the five wrong codes a port can take across every code sent. A
+    resend does not give more tries. `verificationCode.attemptsRemaining` on
+    the port says how many are left. Resends count against your API rate
     limit like any other write.
 
-    A port that is not a mobile port waiting for its code, or a number the
-    code cannot be sent to, is a 422 on `reference` whose message says why.
+    A port that is not a mobile port waiting for its code is a 422 on
+    `reference`. So is a number the code cannot be sent to. The message says
+    why.
 
     Args:
         reference (str):
@@ -181,18 +182,19 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Send a fresh verification code to the mobile number being ported, when
+    Sends a fresh verification code to the mobile number being ported, when
     the last one lapsed or never arrived. The port stays waiting for the
-    code (`ppv_sent`). A code lasts **30 minutes**; the new one replaces the
+    code (`ppv_sent`). A code lasts **30 minutes**. The new one replaces the
     old, which no longer works.
 
-    The five wrong codes a port can take are counted across every code sent,
-    so a resend does not give more tries: `verificationCode.attemptsRemaining`
-    on the port says how many are left. Resends count against your API rate
+    We count the five wrong codes a port can take across every code sent. A
+    resend does not give more tries. `verificationCode.attemptsRemaining` on
+    the port says how many are left. Resends count against your API rate
     limit like any other write.
 
-    A port that is not a mobile port waiting for its code, or a number the
-    code cannot be sent to, is a 422 on `reference` whose message says why.
+    A port that is not a mobile port waiting for its code is a 422 on
+    `reference`. So is a number the code cannot be sent to. The message says
+    why.
 
     Args:
         reference (str):
@@ -225,18 +227,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Send a fresh verification code to the mobile number being ported, when
+    Sends a fresh verification code to the mobile number being ported, when
     the last one lapsed or never arrived. The port stays waiting for the
-    code (`ppv_sent`). A code lasts **30 minutes**; the new one replaces the
+    code (`ppv_sent`). A code lasts **30 minutes**. The new one replaces the
     old, which no longer works.
 
-    The five wrong codes a port can take are counted across every code sent,
-    so a resend does not give more tries: `verificationCode.attemptsRemaining`
-    on the port says how many are left. Resends count against your API rate
+    We count the five wrong codes a port can take across every code sent. A
+    resend does not give more tries. `verificationCode.attemptsRemaining` on
+    the port says how many are left. Resends count against your API rate
     limit like any other write.
 
-    A port that is not a mobile port waiting for its code, or a number the
-    code cannot be sent to, is a 422 on `reference` whose message says why.
+    A port that is not a mobile port waiting for its code is a 422 on
+    `reference`. So is a number the code cannot be sent to. The message says
+    why.
 
     Args:
         reference (str):
@@ -274,18 +277,19 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Send a fresh verification code to the mobile number being ported, when
+    Sends a fresh verification code to the mobile number being ported, when
     the last one lapsed or never arrived. The port stays waiting for the
-    code (`ppv_sent`). A code lasts **30 minutes**; the new one replaces the
+    code (`ppv_sent`). A code lasts **30 minutes**. The new one replaces the
     old, which no longer works.
 
-    The five wrong codes a port can take are counted across every code sent,
-    so a resend does not give more tries: `verificationCode.attemptsRemaining`
-    on the port says how many are left. Resends count against your API rate
+    We count the five wrong codes a port can take across every code sent. A
+    resend does not give more tries. `verificationCode.attemptsRemaining` on
+    the port says how many are left. Resends count against your API rate
     limit like any other write.
 
-    A port that is not a mobile port waiting for its code, or a number the
-    code cannot be sent to, is a 422 on `reference` whose message says why.
+    A port that is not a mobile port waiting for its code is a 422 on
+    `reference`. So is a number the code cannot be sent to. The message says
+    why.
 
     Args:
         reference (str):

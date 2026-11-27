@@ -139,15 +139,18 @@ def sync_detailed(
      >**Required Scope(s):** tickets:update
 
     Asks for more attention on one of your open tickets, with your reason.
-    The ticket's `priority` goes up one level (`low` to `normal`, `normal` to
-    `high`, `high` to `urgent`; an `urgent` ticket stays `urgent`), with its
-    response targets worked out again for the new priority. The engineer
-    looking after it, or our support team if no one is yet, is emailed; our
-    staff see it flagged on their ticket list with the reason; and it is
-    added to the thread. The ticket read shows the latest as `escalation`.
-    Escalating again replaces the reason there and raises the priority
-    again; each one stays on the thread. A resolved or closed ticket is
-    `409`: re-open it first.
+
+    The ticket's `priority` goes up one level. `low` goes to `normal`,
+    `normal` to `high` and `high` to `urgent`. An `urgent` ticket stays
+    `urgent`. We work out its response targets again for the new priority.
+
+    We email the engineer looking after the ticket, or our support team if no
+    one is yet. Our staff see the ticket flagged on their list with the
+    reason. We also add the escalation to the thread. The ticket read shows
+    the latest as `escalation`. Escalating again replaces the reason there
+    and raises the priority again. Each escalation stays on the thread.
+
+    A resolved or closed ticket is `409`. Re-open it first.
 
     Args:
         ticket_ref (str):
@@ -189,15 +192,18 @@ def sync(
      >**Required Scope(s):** tickets:update
 
     Asks for more attention on one of your open tickets, with your reason.
-    The ticket's `priority` goes up one level (`low` to `normal`, `normal` to
-    `high`, `high` to `urgent`; an `urgent` ticket stays `urgent`), with its
-    response targets worked out again for the new priority. The engineer
-    looking after it, or our support team if no one is yet, is emailed; our
-    staff see it flagged on their ticket list with the reason; and it is
-    added to the thread. The ticket read shows the latest as `escalation`.
-    Escalating again replaces the reason there and raises the priority
-    again; each one stays on the thread. A resolved or closed ticket is
-    `409`: re-open it first.
+
+    The ticket's `priority` goes up one level. `low` goes to `normal`,
+    `normal` to `high` and `high` to `urgent`. An `urgent` ticket stays
+    `urgent`. We work out its response targets again for the new priority.
+
+    We email the engineer looking after the ticket, or our support team if no
+    one is yet. Our staff see the ticket flagged on their list with the
+    reason. We also add the escalation to the thread. The ticket read shows
+    the latest as `escalation`. Escalating again replaces the reason there
+    and raises the priority again. Each escalation stays on the thread.
+
+    A resolved or closed ticket is `409`. Re-open it first.
 
     Args:
         ticket_ref (str):
@@ -234,15 +240,18 @@ async def asyncio_detailed(
      >**Required Scope(s):** tickets:update
 
     Asks for more attention on one of your open tickets, with your reason.
-    The ticket's `priority` goes up one level (`low` to `normal`, `normal` to
-    `high`, `high` to `urgent`; an `urgent` ticket stays `urgent`), with its
-    response targets worked out again for the new priority. The engineer
-    looking after it, or our support team if no one is yet, is emailed; our
-    staff see it flagged on their ticket list with the reason; and it is
-    added to the thread. The ticket read shows the latest as `escalation`.
-    Escalating again replaces the reason there and raises the priority
-    again; each one stays on the thread. A resolved or closed ticket is
-    `409`: re-open it first.
+
+    The ticket's `priority` goes up one level. `low` goes to `normal`,
+    `normal` to `high` and `high` to `urgent`. An `urgent` ticket stays
+    `urgent`. We work out its response targets again for the new priority.
+
+    We email the engineer looking after the ticket, or our support team if no
+    one is yet. Our staff see the ticket flagged on their list with the
+    reason. We also add the escalation to the thread. The ticket read shows
+    the latest as `escalation`. Escalating again replaces the reason there
+    and raises the priority again. Each escalation stays on the thread.
+
+    A resolved or closed ticket is `409`. Re-open it first.
 
     Args:
         ticket_ref (str):
@@ -284,15 +293,18 @@ async def asyncio(
      >**Required Scope(s):** tickets:update
 
     Asks for more attention on one of your open tickets, with your reason.
-    The ticket's `priority` goes up one level (`low` to `normal`, `normal` to
-    `high`, `high` to `urgent`; an `urgent` ticket stays `urgent`), with its
-    response targets worked out again for the new priority. The engineer
-    looking after it, or our support team if no one is yet, is emailed; our
-    staff see it flagged on their ticket list with the reason; and it is
-    added to the thread. The ticket read shows the latest as `escalation`.
-    Escalating again replaces the reason there and raises the priority
-    again; each one stays on the thread. A resolved or closed ticket is
-    `409`: re-open it first.
+
+    The ticket's `priority` goes up one level. `low` goes to `normal`,
+    `normal` to `high` and `high` to `urgent`. An `urgent` ticket stays
+    `urgent`. We work out its response targets again for the new priority.
+
+    We email the engineer looking after the ticket, or our support team if no
+    one is yet. Our staff see the ticket flagged on their list with the
+    reason. We also add the escalation to the thread. The ticket read shows
+    the latest as `escalation`. Escalating again replaces the reason there
+    and raises the priority again. Each escalation stays on the thread.
+
+    A resolved or closed ticket is `409`. Re-open it first.
 
     Args:
         ticket_ref (str):

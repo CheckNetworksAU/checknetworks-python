@@ -29,8 +29,8 @@ class WebhookServiceCeaseScheduledEventData:
             service_type (WebhookServiceCeaseScheduledEventDataServiceType):
             service_id (str): The service id used by the data endpoints. Example: AVC000123456789.
             cease_at (datetime.datetime): When the carrier will cease the service. It stays live, and billed, until then.
-            carrier_reference (None | str): The carrier's own reference on its notice (an order id, or Opticomm's product
-                instance id), or null when it gave none. Example: ORD000000123456.
+            carrier_reference (None | str): The carrier's own reference on its notice. It is an order id, or Opticomm's
+                product instance id. Null when the carrier gave none. Example: ORD000000123456.
      """
 
     service_type: WebhookServiceCeaseScheduledEventDataServiceType

@@ -116,8 +116,8 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Removes a note written in error. The audit log records that it went,
-    not what it said.
+    Removes a note written in error. The audit log records that the note
+    went, not what it said.
 
     Args:
         end_user (str):
@@ -158,8 +158,8 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Removes a note written in error. The audit log records that it went,
-    not what it said.
+    Removes a note written in error. The audit log records that the note
+    went, not what it said.
 
     Args:
         end_user (str):
@@ -195,8 +195,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Removes a note written in error. The audit log records that it went,
-    not what it said.
+    Removes a note written in error. The audit log records that the note
+    went, not what it said.
 
     Args:
         end_user (str):
@@ -237,8 +237,8 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Removes a note written in error. The audit log records that it went,
-    not what it said.
+    Removes a note written in error. The audit log records that the note
+    went, not what it said.
 
     Args:
         end_user (str):

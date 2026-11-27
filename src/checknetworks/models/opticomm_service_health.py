@@ -30,10 +30,10 @@ T = TypeVar("T", bound="OpticommServiceHealth")
 
 @_attrs_define
 class OpticommServiceHealth:
-    """ One service-health request: Check Networks' tracking fields around the carrier's own report. Upstream has no report
-    read — reports arrive only by callback — so this read is a Check Networks extension; `serviceHealth` and
-    `healthCategory` are absent until the report lands. `requestStatus` is Check Networks' own request lifecycle:
-    upstream has no failure state, so a failed request is visible here rather than masquerading as InProgress.
+    """ One service-health request. It wraps the carrier's own report with our tracking fields. Upstream has no way to read
+    a report, because reports arrive only by callback. So this read is our extension. `serviceHealth` and
+    `healthCategory` are absent until the report lands. `requestStatus` is our own request lifecycle. Upstream has no
+    failure state, so a failed request shows here instead of looking like InProgress.
 
         Attributes:
             id (str | Unset): The health report reference (OHR #). Example: OHR000000105096.
@@ -43,8 +43,7 @@ class OpticommServiceHealth:
             requested_at (datetime.datetime | Unset):
             completed_at (datetime.datetime | Unset):
             service_health (OpticommServiceHealthReport | Unset): The carrier's own npis-service-health report fields, from
-                the latest callback. The carrier-side correlation key is Check Networks' own and is omitted — the wrapper
-                carries YOUR reference.
+                the latest callback. We leave out the key we use with the carrier. The wrapper carries your reference.
             health_category (list[OpticommHealthCategory] | Unset):
      """
 

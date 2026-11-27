@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_colocation_order_body import CreateColocationOrderBody
 from ...models.create_colocation_order_response_201 import CreateColocationOrderResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateColocationOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -113,24 +115,24 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateColocationOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateColocationOrderResponse201 | Error]:
     """ Order colocation
 
      >**Required Scope(s):** colocation:create
 
-    Order rack space at a site, as the portal's Order Colocation page does.
-    The order is recorded at once and we assign the rack and rack units; the
+    Orders rack space at a site, as the portal's Order Colocation page does.
+    We record the order at once and assign the rack and rack units. The
     service then appears on `GET /colocation/services`.
 
-    An account that may not place orders (its credit, an onboarding check,
-    or a prepay balance short of the order) is refused with `403 -
-    forbidden` and the reason, as a data order is. A site that does not
-    offer colocation answers `422` naming `siteId`.
+    An account that may not place orders is refused with `403 - forbidden`
+    and the reason, as a data order is. That covers its credit, an
+    onboarding check, or a prepay balance short of the order. A site that
+    does not offer colocation answers `422` naming `siteId`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateColocationOrderBody):
 
     Raises:
@@ -158,24 +160,24 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateColocationOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateColocationOrderResponse201 | Error | None:
     """ Order colocation
 
      >**Required Scope(s):** colocation:create
 
-    Order rack space at a site, as the portal's Order Colocation page does.
-    The order is recorded at once and we assign the rack and rack units; the
+    Orders rack space at a site, as the portal's Order Colocation page does.
+    We record the order at once and assign the rack and rack units. The
     service then appears on `GET /colocation/services`.
 
-    An account that may not place orders (its credit, an onboarding check,
-    or a prepay balance short of the order) is refused with `403 -
-    forbidden` and the reason, as a data order is. A site that does not
-    offer colocation answers `422` naming `siteId`.
+    An account that may not place orders is refused with `403 - forbidden`
+    and the reason, as a data order is. That covers its credit, an
+    onboarding check, or a prepay balance short of the order. A site that
+    does not offer colocation answers `422` naming `siteId`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateColocationOrderBody):
 
     Raises:
@@ -198,24 +200,24 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateColocationOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateColocationOrderResponse201 | Error]:
     """ Order colocation
 
      >**Required Scope(s):** colocation:create
 
-    Order rack space at a site, as the portal's Order Colocation page does.
-    The order is recorded at once and we assign the rack and rack units; the
+    Orders rack space at a site, as the portal's Order Colocation page does.
+    We record the order at once and assign the rack and rack units. The
     service then appears on `GET /colocation/services`.
 
-    An account that may not place orders (its credit, an onboarding check,
-    or a prepay balance short of the order) is refused with `403 -
-    forbidden` and the reason, as a data order is. A site that does not
-    offer colocation answers `422` naming `siteId`.
+    An account that may not place orders is refused with `403 - forbidden`
+    and the reason, as a data order is. That covers its credit, an
+    onboarding check, or a prepay balance short of the order. A site that
+    does not offer colocation answers `422` naming `siteId`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateColocationOrderBody):
 
     Raises:
@@ -243,24 +245,24 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateColocationOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateColocationOrderResponse201 | Error | None:
     """ Order colocation
 
      >**Required Scope(s):** colocation:create
 
-    Order rack space at a site, as the portal's Order Colocation page does.
-    The order is recorded at once and we assign the rack and rack units; the
+    Orders rack space at a site, as the portal's Order Colocation page does.
+    We record the order at once and assign the rack and rack units. The
     service then appears on `GET /colocation/services`.
 
-    An account that may not place orders (its credit, an onboarding check,
-    or a prepay balance short of the order) is refused with `403 -
-    forbidden` and the reason, as a data order is. A site that does not
-    offer colocation answers `422` naming `siteId`.
+    An account that may not place orders is refused with `403 - forbidden`
+    and the reason, as a data order is. That covers its credit, an
+    onboarding check, or a prepay balance short of the order. A site that
+    does not offer colocation answers `422` naming `siteId`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateColocationOrderBody):
 
     Raises:

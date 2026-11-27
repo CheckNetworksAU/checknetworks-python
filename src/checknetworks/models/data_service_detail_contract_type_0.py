@@ -22,9 +22,9 @@ T = TypeVar("T", bound="DataServiceDetailContractType0")
 
 @_attrs_define
 class DataServiceDetailContractType0:
-    """ The service's contract term, as the portal's Contract Term card shows it: when it ends, and what disconnecting today
-    would charge, the plan's and every add-on's together. Null for a service with no term. For another cease date, GET
-    /data/services/{ref}/disconnect-quote.
+    """ The service's contract term, as the portal's Contract Term card shows it. It says when the term ends, and what
+    disconnecting today would charge, with the plan's and every add-on's charge together. Null for a service with no
+    term. For another cease date, use `GET /data/services/{ref}/disconnect-quote`.
 
         Attributes:
             term_ends_on (datetime.date | None):  Example: 2027-09-21.
@@ -33,7 +33,7 @@ class DataServiceDetailContractType0:
                 waived. Example: 123.45.
             early_termination_charge_gst (str):  Example: 12.35.
             early_termination_charge_inc_gst (str):  Example: 135.80.
-            early_termination_charge_waived (bool): True when we waived the early termination charge: the charge is `0.00`
+            early_termination_charge_waived (bool): True when we waived the early termination charge. The charge is `0.00`
                 though the service is still in its term, and a disconnect charges nothing.
      """
 

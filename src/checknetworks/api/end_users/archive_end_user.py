@@ -126,11 +126,11 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Puts away a former end user. Their history stays, and their sign-in to
-    the end-user portal is closed. Only once nothing is live or owed: a live
-    service, an open order, or a balance either way is refused (409), with
-    each reason in `error.blockers`. A suspension Check Networks placed is
-    refused too (409).
+    Archives a former end user. Their history stays, and their sign-in to
+    the end-user portal is closed. You can archive only when nothing is
+    live or owed. A live service, an open order, or a balance either way
+    answers 409, with each reason in `error.blockers`. A suspension Check
+    Networks placed also answers 409.
 
     Args:
         end_user (str):
@@ -168,11 +168,11 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Puts away a former end user. Their history stays, and their sign-in to
-    the end-user portal is closed. Only once nothing is live or owed: a live
-    service, an open order, or a balance either way is refused (409), with
-    each reason in `error.blockers`. A suspension Check Networks placed is
-    refused too (409).
+    Archives a former end user. Their history stays, and their sign-in to
+    the end-user portal is closed. You can archive only when nothing is
+    live or owed. A live service, an open order, or a balance either way
+    answers 409, with each reason in `error.blockers`. A suspension Check
+    Networks placed also answers 409.
 
     Args:
         end_user (str):
@@ -205,11 +205,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Puts away a former end user. Their history stays, and their sign-in to
-    the end-user portal is closed. Only once nothing is live or owed: a live
-    service, an open order, or a balance either way is refused (409), with
-    each reason in `error.blockers`. A suspension Check Networks placed is
-    refused too (409).
+    Archives a former end user. Their history stays, and their sign-in to
+    the end-user portal is closed. You can archive only when nothing is
+    live or owed. A live service, an open order, or a balance either way
+    answers 409, with each reason in `error.blockers`. A suspension Check
+    Networks placed also answers 409.
 
     Args:
         end_user (str):
@@ -247,11 +247,11 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Puts away a former end user. Their history stays, and their sign-in to
-    the end-user portal is closed. Only once nothing is live or owed: a live
-    service, an open order, or a balance either way is refused (409), with
-    each reason in `error.blockers`. A suspension Check Networks placed is
-    refused too (409).
+    Archives a former end user. Their history stays, and their sign-in to
+    the end-user portal is closed. You can archive only when nothing is
+    live or owed. A live service, an open order, or a balance either way
+    answers 409, with each reason in `error.blockers`. A suspension Check
+    Networks placed also answers 409.
 
     Args:
         end_user (str):

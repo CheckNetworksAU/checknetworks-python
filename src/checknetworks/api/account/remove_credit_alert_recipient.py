@@ -94,8 +94,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Stop sending credit warnings to one recipient. One that is not on your
-    account answers `404`.
+    Stops sending credit warnings to one recipient. A recipient that is not on
+    your account answers `404`.
 
     Args:
         recipient_id (UUID):
@@ -133,8 +133,8 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Stop sending credit warnings to one recipient. One that is not on your
-    account answers `404`.
+    Stops sending credit warnings to one recipient. A recipient that is not on
+    your account answers `404`.
 
     Args:
         recipient_id (UUID):
@@ -167,8 +167,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Stop sending credit warnings to one recipient. One that is not on your
-    account answers `404`.
+    Stops sending credit warnings to one recipient. A recipient that is not on
+    your account answers `404`.
 
     Args:
         recipient_id (UUID):
@@ -206,8 +206,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Stop sending credit warnings to one recipient. One that is not on your
-    account answers `404`.
+    Stops sending credit warnings to one recipient. A recipient that is not on
+    your account answers `404`.
 
     Args:
         recipient_id (UUID):

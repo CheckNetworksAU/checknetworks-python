@@ -144,14 +144,14 @@ def sync_detailed(
     help page before you use it.
 
     Changes the record's fields. A field you leave out stays as it is. A
-    closed record is not changed (409).
+    closed record is not changed, and the call answers 409.
 
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
         body (EndUserSafetyRecordInput): A safety record's own fields, with the portal's rules. On
-            a change, a field left out stays as it is.
+            a change, a field you leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -193,14 +193,14 @@ def sync(
     help page before you use it.
 
     Changes the record's fields. A field you leave out stays as it is. A
-    closed record is not changed (409).
+    closed record is not changed, and the call answers 409.
 
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
         body (EndUserSafetyRecordInput): A safety record's own fields, with the portal's rules. On
-            a change, a field left out stays as it is.
+            a change, a field you leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,14 +237,14 @@ async def asyncio_detailed(
     help page before you use it.
 
     Changes the record's fields. A field you leave out stays as it is. A
-    closed record is not changed (409).
+    closed record is not changed, and the call answers 409.
 
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
         body (EndUserSafetyRecordInput): A safety record's own fields, with the portal's rules. On
-            a change, a field left out stays as it is.
+            a change, a field you leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -286,14 +286,14 @@ async def asyncio(
     help page before you use it.
 
     Changes the record's fields. A field you leave out stays as it is. A
-    closed record is not changed (409).
+    closed record is not changed, and the call answers 409.
 
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
         body (EndUserSafetyRecordInput): A safety record's own fields, with the portal's rules. On
-            a change, a field left out stays as it is.
+            a change, a field you leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

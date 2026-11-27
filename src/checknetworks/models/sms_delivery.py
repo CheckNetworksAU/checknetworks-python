@@ -35,21 +35,22 @@ T = TypeVar("T", bound="SmsDelivery")
 @_attrs_define
 class SmsDelivery:
     """ Where a mobile number's inbound SMS are delivered. A number with no method still receives and stores its messages
-    (`GET /sms/{number}`); they are just not forwarded.
+    (`GET /sms/{number}`). We just do not forward them.
 
-    Every webhook request is signed: the `X-Signature-256` header is `sha256=` and the hex HMAC-SHA256 of the raw
+    We sign every webhook request. The `X-Signature-256` header is `sha256=` followed by the hex HMAC-SHA256 of the raw
     request body, keyed with the number's secret. Compare it in constant time and reject a request that does not match.
 
         Attributes:
             method (None | SmsDeliveryMethodType1 | SmsDeliveryMethodType2Type1 | SmsDeliveryMethodType3Type1): How messages
                 are forwarded. Null when they are not.
             vendor (None | SmsDeliveryVendorType1 | SmsDeliveryVendorType2Type1 | SmsDeliveryVendorType3Type1): The payload
-                shape of a webhook: `generic` (our own), `3cx` or `yeastar`. Null unless `method` is `webhook`.
-            destination (None | str): The webhook URL (a public HTTPS address) or the email address. Null when `method` is
-                null. Example: https://pbx.example.com/sms.
-            secret_set (bool): Whether a signing secret is stored. The secret itself is never returned on a read.
-            secret (str | Unset): Only in the answer to the `PATCH` that generated it: the new signing secret. Store it now;
-                it is not returned again. Example: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.
+                shape of a webhook. It is `generic`, which is our own, or `3cx` or `yeastar`. Null unless `method` is `webhook`.
+            destination (None | str): The webhook URL, which is a public HTTPS address, or the email address. Null when
+                `method` is null. Example: https://pbx.example.com/sms.
+            secret_set (bool): Whether a signing secret is stored. We never return the secret itself on a read.
+            secret (str | Unset): The new signing secret. It appears only in the answer to the `PATCH` or `PUT` that
+                generated it. Store it now. We do not return it again. Example:
+                9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.
      """
 
     method: None | SmsDeliveryMethodType1 | SmsDeliveryMethodType2Type1 | SmsDeliveryMethodType3Type1

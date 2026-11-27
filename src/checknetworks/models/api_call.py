@@ -22,16 +22,16 @@ T = TypeVar("T", bound="ApiCall")
 
 @_attrs_define
 class ApiCall:
-    """ One call one of your API keys made: a summary, kept for 30 days. It never
+    """ A summary of one call one of your API keys made, kept for 30 days. It never
     holds the request or response body, the query string or any header.
 
         Attributes:
             id (str): The call's `CN-Message-Id`. Quote it to Support to find the call. Example: 01JD4Z8X7K3M2N5P6Q7R8S9T0V.
             key_id (None | str): The key that made it, its `client_id`.
-            key_name (None | str): The key's name as it is now; `null` once the key is gone.
+            key_name (None | str): The key's name as it is now. `null` once the key is gone.
             method (str):  Example: GET.
-            route (None | str): The endpoint, as a pattern (`/v2/tickets/{ticketRef}`), so calls to the same endpoint group
-                together. `null` for a path no endpoint matched. Example: /v2/tickets/{ticketRef}.
+            route (None | str): The endpoint as a pattern, such as `/v2/tickets/{ticketRef}`. Calls to the same endpoint
+                share it. `null` for a path no endpoint matched. Example: /v2/tickets/{ticketRef}.
             path (str): The path called, without the query string. Example: /v2/tickets/TKT-10234.
             status (int): The HTTP status we answered. Example: 200.
             duration_ms (int): How long we took to answer, in milliseconds.

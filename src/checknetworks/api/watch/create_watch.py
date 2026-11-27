@@ -137,55 +137,56 @@ def sync_detailed(
 
      >**Required Scope(s):** watch:create
 
-    Start watching a reference. We email every address on the watch as updates
-    arrive — **one email per event**, never a batched digest, and never twice
-    for the same event.
+    Starts watching a reference. We email every address on the watch as
+    updates arrive. You get **one email per event**, never a batched digest,
+    and never twice for the same event.
 
     ### One watch per reference
 
     Posting a reference you already watch **replaces** that watch's addresses
-    rather than creating a second one, and re-enables it if it had been
-    removed. The call is therefore safe to repeat. It answers `201` when it
-    created a watch and `200` when it replaced one. To change a watch you
-    already hold, `PATCH /watch/{watchId}` is the direct way.
+    rather than creating a second watch. It also re-enables the watch if you
+    had removed it. The call is therefore safe to repeat. It answers `201`
+    when it created a watch and `200` when it replaced one. To change a watch
+    you already hold, `PATCH /watch/{watchId}` is the direct way.
 
     An account can have at most 250 active watches.
 
     ### Where the emails go
 
     `emails` is optional. Omit it and we use your account's default
-    notification address — which is what an integration usually wants, since
+    notification address, which is what an integration usually wants because
     an API client has no address of its own. If your account has no default
-    notification address set and you omit `emails`, the request is rejected
-    rather than creating a watch that could never deliver anything.
+    notification address and you omit `emails`, we reject the request rather
+    than create a watch that could never deliver anything.
 
     ### Which updates you get
 
-    `eventTypes` is optional. Omit it — or send `null` — and you are told about
-    everything, which is the default. Send a list to narrow it down;
+    `eventTypes` is optional. Omit it, or send `null`, and you are told about
+    everything. That is the default. Send a list to narrow it down.
     `GET /watch/event-types` returns the values you can use, with the labels
     that appear in the emails.
 
     Like `emails`, the list **replaces** what the watch had rather than adding
-    to it, so re-posting without `eventTypes` puts a watch back to every event.
+    to it. Re-posting without `eventTypes` puts a watch back to every event.
 
     ### What you may watch
 
-    Four kinds of thing, all through this one field — we work out which from
-    the reference, and tell you in `referenceType` on the response:
+    You can watch four kinds of thing, all through this one field. We work
+    out which kind from the reference and tell you in `referenceType` on the
+    response:
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
     * a **service**, by its carrier service id or a trunk's SIP username;
     * an **outage**, by its register reference.
 
-    The reference must belong to your account. Anything else returns `404`,
-    including a reference that exists on another account — so a `404` here
-    never confirms whether something exists.
+    The reference must belong to your account. Anything else answers `404`,
+    including a reference that exists on another account. A `404` here never
+    confirms whether something exists.
 
-    An outage counts as yours when it affects services you hold, decided the
-    same way `GET /outages` decides what to show you: you can watch exactly the
-    outages you can already read, and no others.
+    An outage counts as yours when it affects services you hold. We decide
+    that the same way `GET /outages` decides what to show you. You can watch
+    exactly the outages you can already read, and no others.
 
     Args:
         idempotency_key (str | Unset):
@@ -223,55 +224,56 @@ def sync(
 
      >**Required Scope(s):** watch:create
 
-    Start watching a reference. We email every address on the watch as updates
-    arrive — **one email per event**, never a batched digest, and never twice
-    for the same event.
+    Starts watching a reference. We email every address on the watch as
+    updates arrive. You get **one email per event**, never a batched digest,
+    and never twice for the same event.
 
     ### One watch per reference
 
     Posting a reference you already watch **replaces** that watch's addresses
-    rather than creating a second one, and re-enables it if it had been
-    removed. The call is therefore safe to repeat. It answers `201` when it
-    created a watch and `200` when it replaced one. To change a watch you
-    already hold, `PATCH /watch/{watchId}` is the direct way.
+    rather than creating a second watch. It also re-enables the watch if you
+    had removed it. The call is therefore safe to repeat. It answers `201`
+    when it created a watch and `200` when it replaced one. To change a watch
+    you already hold, `PATCH /watch/{watchId}` is the direct way.
 
     An account can have at most 250 active watches.
 
     ### Where the emails go
 
     `emails` is optional. Omit it and we use your account's default
-    notification address — which is what an integration usually wants, since
+    notification address, which is what an integration usually wants because
     an API client has no address of its own. If your account has no default
-    notification address set and you omit `emails`, the request is rejected
-    rather than creating a watch that could never deliver anything.
+    notification address and you omit `emails`, we reject the request rather
+    than create a watch that could never deliver anything.
 
     ### Which updates you get
 
-    `eventTypes` is optional. Omit it — or send `null` — and you are told about
-    everything, which is the default. Send a list to narrow it down;
+    `eventTypes` is optional. Omit it, or send `null`, and you are told about
+    everything. That is the default. Send a list to narrow it down.
     `GET /watch/event-types` returns the values you can use, with the labels
     that appear in the emails.
 
     Like `emails`, the list **replaces** what the watch had rather than adding
-    to it, so re-posting without `eventTypes` puts a watch back to every event.
+    to it. Re-posting without `eventTypes` puts a watch back to every event.
 
     ### What you may watch
 
-    Four kinds of thing, all through this one field — we work out which from
-    the reference, and tell you in `referenceType` on the response:
+    You can watch four kinds of thing, all through this one field. We work
+    out which kind from the reference and tell you in `referenceType` on the
+    response:
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
     * a **service**, by its carrier service id or a trunk's SIP username;
     * an **outage**, by its register reference.
 
-    The reference must belong to your account. Anything else returns `404`,
-    including a reference that exists on another account — so a `404` here
-    never confirms whether something exists.
+    The reference must belong to your account. Anything else answers `404`,
+    including a reference that exists on another account. A `404` here never
+    confirms whether something exists.
 
-    An outage counts as yours when it affects services you hold, decided the
-    same way `GET /outages` decides what to show you: you can watch exactly the
-    outages you can already read, and no others.
+    An outage counts as yours when it affects services you hold. We decide
+    that the same way `GET /outages` decides what to show you. You can watch
+    exactly the outages you can already read, and no others.
 
     Args:
         idempotency_key (str | Unset):
@@ -304,55 +306,56 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** watch:create
 
-    Start watching a reference. We email every address on the watch as updates
-    arrive — **one email per event**, never a batched digest, and never twice
-    for the same event.
+    Starts watching a reference. We email every address on the watch as
+    updates arrive. You get **one email per event**, never a batched digest,
+    and never twice for the same event.
 
     ### One watch per reference
 
     Posting a reference you already watch **replaces** that watch's addresses
-    rather than creating a second one, and re-enables it if it had been
-    removed. The call is therefore safe to repeat. It answers `201` when it
-    created a watch and `200` when it replaced one. To change a watch you
-    already hold, `PATCH /watch/{watchId}` is the direct way.
+    rather than creating a second watch. It also re-enables the watch if you
+    had removed it. The call is therefore safe to repeat. It answers `201`
+    when it created a watch and `200` when it replaced one. To change a watch
+    you already hold, `PATCH /watch/{watchId}` is the direct way.
 
     An account can have at most 250 active watches.
 
     ### Where the emails go
 
     `emails` is optional. Omit it and we use your account's default
-    notification address — which is what an integration usually wants, since
+    notification address, which is what an integration usually wants because
     an API client has no address of its own. If your account has no default
-    notification address set and you omit `emails`, the request is rejected
-    rather than creating a watch that could never deliver anything.
+    notification address and you omit `emails`, we reject the request rather
+    than create a watch that could never deliver anything.
 
     ### Which updates you get
 
-    `eventTypes` is optional. Omit it — or send `null` — and you are told about
-    everything, which is the default. Send a list to narrow it down;
+    `eventTypes` is optional. Omit it, or send `null`, and you are told about
+    everything. That is the default. Send a list to narrow it down.
     `GET /watch/event-types` returns the values you can use, with the labels
     that appear in the emails.
 
     Like `emails`, the list **replaces** what the watch had rather than adding
-    to it, so re-posting without `eventTypes` puts a watch back to every event.
+    to it. Re-posting without `eventTypes` puts a watch back to every event.
 
     ### What you may watch
 
-    Four kinds of thing, all through this one field — we work out which from
-    the reference, and tell you in `referenceType` on the response:
+    You can watch four kinds of thing, all through this one field. We work
+    out which kind from the reference and tell you in `referenceType` on the
+    response:
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
     * a **service**, by its carrier service id or a trunk's SIP username;
     * an **outage**, by its register reference.
 
-    The reference must belong to your account. Anything else returns `404`,
-    including a reference that exists on another account — so a `404` here
-    never confirms whether something exists.
+    The reference must belong to your account. Anything else answers `404`,
+    including a reference that exists on another account. A `404` here never
+    confirms whether something exists.
 
-    An outage counts as yours when it affects services you hold, decided the
-    same way `GET /outages` decides what to show you: you can watch exactly the
-    outages you can already read, and no others.
+    An outage counts as yours when it affects services you hold. We decide
+    that the same way `GET /outages` decides what to show you. You can watch
+    exactly the outages you can already read, and no others.
 
     Args:
         idempotency_key (str | Unset):
@@ -390,55 +393,56 @@ async def asyncio(
 
      >**Required Scope(s):** watch:create
 
-    Start watching a reference. We email every address on the watch as updates
-    arrive — **one email per event**, never a batched digest, and never twice
-    for the same event.
+    Starts watching a reference. We email every address on the watch as
+    updates arrive. You get **one email per event**, never a batched digest,
+    and never twice for the same event.
 
     ### One watch per reference
 
     Posting a reference you already watch **replaces** that watch's addresses
-    rather than creating a second one, and re-enables it if it had been
-    removed. The call is therefore safe to repeat. It answers `201` when it
-    created a watch and `200` when it replaced one. To change a watch you
-    already hold, `PATCH /watch/{watchId}` is the direct way.
+    rather than creating a second watch. It also re-enables the watch if you
+    had removed it. The call is therefore safe to repeat. It answers `201`
+    when it created a watch and `200` when it replaced one. To change a watch
+    you already hold, `PATCH /watch/{watchId}` is the direct way.
 
     An account can have at most 250 active watches.
 
     ### Where the emails go
 
     `emails` is optional. Omit it and we use your account's default
-    notification address — which is what an integration usually wants, since
+    notification address, which is what an integration usually wants because
     an API client has no address of its own. If your account has no default
-    notification address set and you omit `emails`, the request is rejected
-    rather than creating a watch that could never deliver anything.
+    notification address and you omit `emails`, we reject the request rather
+    than create a watch that could never deliver anything.
 
     ### Which updates you get
 
-    `eventTypes` is optional. Omit it — or send `null` — and you are told about
-    everything, which is the default. Send a list to narrow it down;
+    `eventTypes` is optional. Omit it, or send `null`, and you are told about
+    everything. That is the default. Send a list to narrow it down.
     `GET /watch/event-types` returns the values you can use, with the labels
     that appear in the emails.
 
     Like `emails`, the list **replaces** what the watch had rather than adding
-    to it, so re-posting without `eventTypes` puts a watch back to every event.
+    to it. Re-posting without `eventTypes` puts a watch back to every event.
 
     ### What you may watch
 
-    Four kinds of thing, all through this one field — we work out which from
-    the reference, and tell you in `referenceType` on the response:
+    You can watch four kinds of thing, all through this one field. We work
+    out which kind from the reference and tell you in `referenceType` on the
+    response:
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
     * a **service**, by its carrier service id or a trunk's SIP username;
     * an **outage**, by its register reference.
 
-    The reference must belong to your account. Anything else returns `404`,
-    including a reference that exists on another account — so a `404` here
-    never confirms whether something exists.
+    The reference must belong to your account. Anything else answers `404`,
+    including a reference that exists on another account. A `404` here never
+    confirms whether something exists.
 
-    An outage counts as yours when it affects services you hold, decided the
-    same way `GET /outages` decides what to show you: you can watch exactly the
-    outages you can already read, and no others.
+    An outage counts as yours when it affects services you hold. We decide
+    that the same way `GET /outages` decides what to show you. You can watch
+    exactly the outages you can already read, and no others.
 
     Args:
         idempotency_key (str | Unset):

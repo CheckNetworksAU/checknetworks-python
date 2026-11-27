@@ -23,10 +23,10 @@ T = TypeVar("T", bound="FWService")
 class FWService:
     """ 
         Attributes:
-            id (str | Unset): Access Virtual Circuit ID. The Access Virtual Circuit is an Ethernet based Layer 2 virtual
-                connection provided by the 1:1 Unicast data service construct across the nbn™ network that carries customer
-                traffic between a single UNI and E-NNI. Only returned when queried by AVC ID. Not returned when queried by
-                Location ID.
+            id (str | Unset): The Access Virtual Circuit ID. The Access Virtual Circuit is an Ethernet-based Layer 2 virtual
+                connection across the nbn™ network. It is provided by the 1:1 Unicast data service construct and carries
+                customer traffic between a single UNI and E-NNI. Only returned when you query by AVC ID. Not returned when you
+                query by Location ID.
      """
 
     id: str | Unset = UNSET

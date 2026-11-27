@@ -103,25 +103,26 @@ def sync_detailed(
     The values `eventTypes` accepts when creating a watch, with the labels that
     appear in the notification emails.
 
-    Fetch this rather than hardcoding a list — it grows as we support more of
-    what the carriers send, and a value that is not on it is rejected.
+    Fetch this list rather than hardcoding one. It grows as we support more of
+    what the carriers send, and we reject a value that is not on it.
 
     ### Each event names what it applies to
 
-    Which events exist depends on the kind of thing the watch is on, so each
-    item carries a `referenceType`, the same value the watch itself reports
-    back to you. The items are in the shape `GET /webhooks/event-types` uses.
-    An order's events are the carrier's own, finer-grained
-    lifecycle; an appointment, a service and an outage each carry the events
-    the corresponding webhook carries, spelled identically, so the emailed and
-    the pushed version of one happening never go by two different names.
+    Which events exist depends on the kind of thing the watch is on. Each
+    item carries a `referenceType`, the same value the watch reports back to
+    you. The items are in the shape `GET /webhooks/event-types` uses.
 
-    You do not have to match the `referenceType` yourself: send whatever you want to hear
-    about, and anything that cannot happen to that reference simply never
+    An order's events are the carrier's own, finer-grained lifecycle. An
+    appointment, a service and an outage each carry the events the
+    corresponding webhook carries, spelled identically. The emailed and the
+    pushed version of one happening never go by two different names.
+
+    You do not have to match the `referenceType` yourself. Send whatever you
+    want to hear about. Anything that cannot happen to that reference never
     fires.
 
-    Not everything we record is offered here. Telemetry and internal
-    bookkeeping events are excluded because they say nothing about the progress
+    Not everything we record is offered here. We leave out telemetry and
+    internal bookkeeping events, because they say nothing about the progress
     of what you are watching.
 
     Raises:
@@ -155,25 +156,26 @@ def sync(
     The values `eventTypes` accepts when creating a watch, with the labels that
     appear in the notification emails.
 
-    Fetch this rather than hardcoding a list — it grows as we support more of
-    what the carriers send, and a value that is not on it is rejected.
+    Fetch this list rather than hardcoding one. It grows as we support more of
+    what the carriers send, and we reject a value that is not on it.
 
     ### Each event names what it applies to
 
-    Which events exist depends on the kind of thing the watch is on, so each
-    item carries a `referenceType`, the same value the watch itself reports
-    back to you. The items are in the shape `GET /webhooks/event-types` uses.
-    An order's events are the carrier's own, finer-grained
-    lifecycle; an appointment, a service and an outage each carry the events
-    the corresponding webhook carries, spelled identically, so the emailed and
-    the pushed version of one happening never go by two different names.
+    Which events exist depends on the kind of thing the watch is on. Each
+    item carries a `referenceType`, the same value the watch reports back to
+    you. The items are in the shape `GET /webhooks/event-types` uses.
 
-    You do not have to match the `referenceType` yourself: send whatever you want to hear
-    about, and anything that cannot happen to that reference simply never
+    An order's events are the carrier's own, finer-grained lifecycle. An
+    appointment, a service and an outage each carry the events the
+    corresponding webhook carries, spelled identically. The emailed and the
+    pushed version of one happening never go by two different names.
+
+    You do not have to match the `referenceType` yourself. Send whatever you
+    want to hear about. Anything that cannot happen to that reference never
     fires.
 
-    Not everything we record is offered here. Telemetry and internal
-    bookkeeping events are excluded because they say nothing about the progress
+    Not everything we record is offered here. We leave out telemetry and
+    internal bookkeeping events, because they say nothing about the progress
     of what you are watching.
 
     Raises:
@@ -202,25 +204,26 @@ async def asyncio_detailed(
     The values `eventTypes` accepts when creating a watch, with the labels that
     appear in the notification emails.
 
-    Fetch this rather than hardcoding a list — it grows as we support more of
-    what the carriers send, and a value that is not on it is rejected.
+    Fetch this list rather than hardcoding one. It grows as we support more of
+    what the carriers send, and we reject a value that is not on it.
 
     ### Each event names what it applies to
 
-    Which events exist depends on the kind of thing the watch is on, so each
-    item carries a `referenceType`, the same value the watch itself reports
-    back to you. The items are in the shape `GET /webhooks/event-types` uses.
-    An order's events are the carrier's own, finer-grained
-    lifecycle; an appointment, a service and an outage each carry the events
-    the corresponding webhook carries, spelled identically, so the emailed and
-    the pushed version of one happening never go by two different names.
+    Which events exist depends on the kind of thing the watch is on. Each
+    item carries a `referenceType`, the same value the watch reports back to
+    you. The items are in the shape `GET /webhooks/event-types` uses.
 
-    You do not have to match the `referenceType` yourself: send whatever you want to hear
-    about, and anything that cannot happen to that reference simply never
+    An order's events are the carrier's own, finer-grained lifecycle. An
+    appointment, a service and an outage each carry the events the
+    corresponding webhook carries, spelled identically. The emailed and the
+    pushed version of one happening never go by two different names.
+
+    You do not have to match the `referenceType` yourself. Send whatever you
+    want to hear about. Anything that cannot happen to that reference never
     fires.
 
-    Not everything we record is offered here. Telemetry and internal
-    bookkeeping events are excluded because they say nothing about the progress
+    Not everything we record is offered here. We leave out telemetry and
+    internal bookkeeping events, because they say nothing about the progress
     of what you are watching.
 
     Raises:
@@ -254,25 +257,26 @@ async def asyncio(
     The values `eventTypes` accepts when creating a watch, with the labels that
     appear in the notification emails.
 
-    Fetch this rather than hardcoding a list — it grows as we support more of
-    what the carriers send, and a value that is not on it is rejected.
+    Fetch this list rather than hardcoding one. It grows as we support more of
+    what the carriers send, and we reject a value that is not on it.
 
     ### Each event names what it applies to
 
-    Which events exist depends on the kind of thing the watch is on, so each
-    item carries a `referenceType`, the same value the watch itself reports
-    back to you. The items are in the shape `GET /webhooks/event-types` uses.
-    An order's events are the carrier's own, finer-grained
-    lifecycle; an appointment, a service and an outage each carry the events
-    the corresponding webhook carries, spelled identically, so the emailed and
-    the pushed version of one happening never go by two different names.
+    Which events exist depends on the kind of thing the watch is on. Each
+    item carries a `referenceType`, the same value the watch reports back to
+    you. The items are in the shape `GET /webhooks/event-types` uses.
 
-    You do not have to match the `referenceType` yourself: send whatever you want to hear
-    about, and anything that cannot happen to that reference simply never
+    An order's events are the carrier's own, finer-grained lifecycle. An
+    appointment, a service and an outage each carry the events the
+    corresponding webhook carries, spelled identically. The emailed and the
+    pushed version of one happening never go by two different names.
+
+    You do not have to match the `referenceType` yourself. Send whatever you
+    want to hear about. Anything that cannot happen to that reference never
     fires.
 
-    Not everything we record is offered here. Telemetry and internal
-    bookkeeping events are excluded because they say nothing about the progress
+    Not everything we record is offered here. We leave out telemetry and
+    internal bookkeeping events, because they say nothing about the progress
     of what you are watching.
 
     Raises:

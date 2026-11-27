@@ -31,44 +31,42 @@ T = TypeVar("T", bound="PostDataDelayedOrderBody")
 class PostDataDelayedOrderBody:
     """ 
         Attributes:
-            opc_id (str): The Opticomm Property ID (OPC #) for the premises the order is for. Use an
-                "/opticomm/address/search" request to retrieve this for an address. Example: OPC000000016441.
-            bandwidth_product_sku (str): Product SKU of the Bandwidth Product being ordered.
-                Use the `productAvailability` list from an Opticomm Service Qualification request to find selectable options for
-                the property (OPC #).
+            opc_id (str): The Opticomm Property ID (OPC #) for the premises the order is for. Find it for an address with a
+                `/opticomm/address/search` request. Example: OPC000000016441.
+            bandwidth_product_sku (str): The product SKU of the Bandwidth Product you are ordering.
+                Find the options for the property (OPC #) in the `productAvailability` list of an Opticomm Service Qualification
+                request.
                  Example: Opt-WSL3-500-50.
-            order_reference (str): Your Reference Number for this order. Max of 45 characters.
-                Only alphabetic characters ("a-Z"), numbers ("0-9"), underscores ("_"), hyphens ("-") and periods (".") are
-                allowed.
+            order_reference (str): Your reference number for this order. It can be up to 45 characters.
+                You can use letters ("a-Z"), numbers ("0-9"), underscores ("_"), hyphens ("-") and periods (".").
                  Example: PO-2026-04821.
-            submit_timestamp (datetime.datetime): When to submit this order to the carrier. Must be at least 15 minutes into
-                the future and no more than 30 days into the future.
-                Must be an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
+            submit_timestamp (datetime.datetime): When to submit this order to the carrier. It must be at least 15 minutes
+                and no more than 30 days in the future.
+                Send an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
                 `2026-11-30T22:00:00Z`. A time without an offset is refused with a 422 naming the field.
-            port_id (str | Unset): (Optional) The NTD UNI-D port to deliver the service on. Use the Service Qualification
-                response's `ntd.dataPorts` to find a Free port. When omitted, the first free port is selected. Example:
-                1-UNI-D2.
-            appointment_id (str | Unset): (Conditional) A reserved installation appointment for the property. Required when
-                the Service Qualification response indicates `appointmentRequired` (typically Service Class 2 premises).
-            transfer_type (DataDelayedOrderCreateTransferType | Unset): (Conditional) Set for a service-transfer (churn)
-                order — taking over an active service at the property from another provider.
-            customer_authority_date (datetime.datetime | Unset): (Conditional) The date Customer Authority was obtained from
-                the end user. Mandatory for, and only relevant to, Service Transfer orders. Must be less than 45 days old.
-            planned_completion_date (datetime.date | Unset): (Optional) The earliest date the order should complete. When
-                omitted, the order completes as soon as possible.
-            end_user (None | str | Unset): (Optional) The end user the service is for, by its public number. The service,
-                its charges and its usage are then theirs, as an order placed in the portal for them. One of your end users that
-                is not archived; any other number is a 422 and no order is placed. Example: 100042.
-            end_user_type (DataDelayedOrderCreateEndUserType | Unset): (Optional) The end-user type for the service. Left
+            port_id (str | Unset): Optional. The NTD UNI-D port to deliver the service on. Find a free port in the Service
+                Qualification response's `ntd.dataPorts`. When you leave it out, we pick the first free port. Example: 1-UNI-D2.
+            appointment_id (str | Unset): A reserved installation appointment for the property. Required when the Service
+                Qualification response shows `appointmentRequired`. That is typically Service Class 2 premises.
+            transfer_type (DataDelayedOrderCreateTransferType | Unset): Send this for a service-transfer (churn) order,
+                which takes over an active service at the property from another provider.
+            customer_authority_date (datetime.datetime | Unset): The date you obtained Customer Authority from the end user.
+                Required for Service Transfer orders, and only used by them. It must be less than 45 days old.
+            planned_completion_date (datetime.date | Unset): Optional. The earliest date the order should complete. When you
+                leave it out, the order completes as soon as possible.
+            end_user (None | str | Unset): Optional. The end user the service is for, by its public number. The service, its
+                charges and its usage are then theirs, as for an order placed in the portal for them. It must be one of your end
+                users and not archived. Any other number is a 422 and we place no order. Example: 100042.
+            end_user_type (DataDelayedOrderCreateEndUserType | Unset): Optional. The end-user type for the service. Left
                 out, it is taken from the end user's own type, as the portal does.
-            addons (list[AddonsType0Item] | None | Unset): (Optional) The add-on products to sell with the service, each
-                with a quantity. Only the add-ons the portal offers for the chosen plan may be sent; any other is a 422. Left
-                out, the order carries the plan's default add-ons, as the portal ticks them; an empty list carries none. Each
-                starts billing when the carrier accepts the order.
-            priority_assist (bool | Unset): (Optional) Sent to the carrier as its priority assist flag. Defaults to false.
-                "true" is accepted only for a customer on our Priority Assistance register (the `endUser`, or when none is named
-                your own account or your own end user, never another end user's); otherwise the order is refused with a 422 on
-                `priorityAssist` before anything is held.
+            addons (list[AddonsType0Item] | None | Unset): Optional. The add-on products to sell with the service, each with
+                a quantity. You can send only the add-ons the portal offers for the chosen plan. Any other is a 422. Left out,
+                the order carries the plan's default add-ons, as the portal ticks them. An empty list carries none. Each starts
+                billing when the carrier accepts the order.
+            priority_assist (bool | Unset): Optional. We send it to the carrier as its priority assist flag. Defaults to
+                false. We accept `true` only for a customer on our Priority Assistance register. That is the `endUser`. When you
+                name none, it is your own account or your own end user, never another end user's. Otherwise we refuse the order
+                with a 422 on `priorityAssist` before we hold anything.
      """
 
     opc_id: str

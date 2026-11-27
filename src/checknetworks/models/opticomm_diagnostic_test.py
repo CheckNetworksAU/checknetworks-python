@@ -27,9 +27,9 @@ T = TypeVar("T", bound="OpticommDiagnosticTest")
 
 @_attrs_define
 class OpticommDiagnosticTest:
-    """ One diagnostic test: Check Networks' tracking fields around the carrier's own `ServiceTest` document. Upstream has
-    no result-read API — results arrive only by callback — so this read is a Check Networks extension; `serviceTest` is
-    absent until the first callback lands.
+    """ One diagnostic test. It wraps the carrier's own `ServiceTest` document with our tracking fields. Upstream has no API
+    to read results, because results arrive only by callback. So this read is our extension. `serviceTest` is absent
+    until the first callback lands.
 
         Attributes:
             id (str | Unset): The carrier test reference (OTR #). Example: OTR000000001812.
@@ -38,10 +38,10 @@ class OpticommDiagnosticTest:
             requested_at (datetime.datetime | Unset):
             completed_at (datetime.datetime | Unset):
             service_test (OpticommServiceTest | Unset): The carrier's own npis-diagnostics `ServiceTest` document, from the
-                latest test callback — an integration built against Opticomm reads it unchanged. `serviceTestResults` arrives
-                exactly as the carrier sends it: a list of `{type, status}` entries while in progress; on completion an object
-                keyed `"0"` with sibling flat `result`/`error` values, whose per-test payloads are the documented
-                OTD/OUI/Session/Authentication/ MAC-trace shapes.
+                latest test callback. An integration built against Opticomm reads it unchanged. `serviceTestResults` arrives
+                exactly as the carrier sends it. While the test is in progress, it is a list of `{type, status}` entries. On
+                completion, it is an object keyed `"0"` with sibling flat `result` and `error` values. Their per-test payloads
+                are the documented OTD/OUI/Session/Authentication/MAC-trace shapes.
      """
 
     id: str | Unset = UNSET

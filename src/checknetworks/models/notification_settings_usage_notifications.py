@@ -23,9 +23,9 @@ T = TypeVar("T", bound="NotificationSettingsUsageNotifications")
 class NotificationSettingsUsageNotifications:
     """ 
         Attributes:
-            enabled (bool): Whether your residential end users are told at 50%, 85% and 100% of their data allowance. Off by
-                default: they go out under your name, and SMS is billed to you.
-            sms_sender (None | str): The approved sender the SMS go as; null sends email only. Example: ACME.
+            enabled (bool): Whether your residential end users are told at 50%, 85% and 100% of their data allowance. It is
+                off by default. The notices go out under your name, and we bill the SMS to you.
+            sms_sender (None | str): The approved sender the SMS go from. Null sends email only. Example: ACME.
             available_senders (list[str]): The approved senders you may send as.
      """
 

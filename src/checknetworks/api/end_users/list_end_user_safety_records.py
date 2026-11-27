@@ -114,8 +114,8 @@ def sync_detailed(
     Family Violence) rules (F2025L00664). Read the End users safety help
     page before you use it.
 
-    The end user's records, active first, then newest, with every field the
-    portal shows.
+    Lists the end user's records, active first, then newest. Each record has
+    every field the portal shows.
 
     Args:
         end_user (str):
@@ -155,8 +155,8 @@ def sync(
     Family Violence) rules (F2025L00664). Read the End users safety help
     page before you use it.
 
-    The end user's records, active first, then newest, with every field the
-    portal shows.
+    Lists the end user's records, active first, then newest. Each record has
+    every field the portal shows.
 
     Args:
         end_user (str):
@@ -191,8 +191,8 @@ async def asyncio_detailed(
     Family Violence) rules (F2025L00664). Read the End users safety help
     page before you use it.
 
-    The end user's records, active first, then newest, with every field the
-    portal shows.
+    Lists the end user's records, active first, then newest. Each record has
+    every field the portal shows.
 
     Args:
         end_user (str):
@@ -232,8 +232,8 @@ async def asyncio(
     Family Violence) rules (F2025L00664). Read the End users safety help
     page before you use it.
 
-    The end user's records, active first, then newest, with every field the
-    portal shows.
+    Lists the end user's records, active first, then newest. Each record has
+    every field the portal shows.
 
     Args:
         end_user (str):

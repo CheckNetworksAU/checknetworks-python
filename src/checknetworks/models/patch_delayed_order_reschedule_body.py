@@ -24,9 +24,9 @@ T = TypeVar("T", bound="PatchDelayedOrderRescheduleBody")
 class PatchDelayedOrderRescheduleBody:
     """ 
         Attributes:
-            submit_timestamp (datetime.datetime): The new time to submit to nbn. Must be at least 15 minutes into the future
-                and no more than 30 days into the future.
-                Must be an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
+            submit_timestamp (datetime.datetime): The new time to submit to nbn. It must be at least 15 minutes and no more
+                than 30 days into the future.
+                Send an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
                 `2026-11-30T22:00:00Z`. A time without an offset is refused with a 422 naming the field.
      """
 

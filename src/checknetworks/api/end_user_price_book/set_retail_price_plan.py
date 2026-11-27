@@ -132,12 +132,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    The call plan that prices a voice product's calls for end users whose
-    service has no plan of its own. Only one of your own published call
-    plans; null clears it. While you bill your end users, clearing it is
-    `422` on `planId` when no markup would price those calls on a live
-    service of an end user you bill; the error counts them and names up to
-    five.
+    Sets the call plan that prices a voice product's calls for end users whose
+    service has no plan of its own. It must be one of your own published call
+    plans. Send null to clear it.
+
+    While you bill your end users, clearing it is `422` on `planId` when no
+    markup would price those calls on a live service of an end user you bill.
+    The error counts those services and names up to five.
 
     Args:
         item_id (UUID):
@@ -178,12 +179,13 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    The call plan that prices a voice product's calls for end users whose
-    service has no plan of its own. Only one of your own published call
-    plans; null clears it. While you bill your end users, clearing it is
-    `422` on `planId` when no markup would price those calls on a live
-    service of an end user you bill; the error counts them and names up to
-    five.
+    Sets the call plan that prices a voice product's calls for end users whose
+    service has no plan of its own. It must be one of your own published call
+    plans. Send null to clear it.
+
+    While you bill your end users, clearing it is `422` on `planId` when no
+    markup would price those calls on a live service of an end user you bill.
+    The error counts those services and names up to five.
 
     Args:
         item_id (UUID):
@@ -219,12 +221,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    The call plan that prices a voice product's calls for end users whose
-    service has no plan of its own. Only one of your own published call
-    plans; null clears it. While you bill your end users, clearing it is
-    `422` on `planId` when no markup would price those calls on a live
-    service of an end user you bill; the error counts them and names up to
-    five.
+    Sets the call plan that prices a voice product's calls for end users whose
+    service has no plan of its own. It must be one of your own published call
+    plans. Send null to clear it.
+
+    While you bill your end users, clearing it is `422` on `planId` when no
+    markup would price those calls on a live service of an end user you bill.
+    The error counts those services and names up to five.
 
     Args:
         item_id (UUID):
@@ -265,12 +268,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    The call plan that prices a voice product's calls for end users whose
-    service has no plan of its own. Only one of your own published call
-    plans; null clears it. While you bill your end users, clearing it is
-    `422` on `planId` when no markup would price those calls on a live
-    service of an end user you bill; the error counts them and names up to
-    five.
+    Sets the call plan that prices a voice product's calls for end users whose
+    service has no plan of its own. It must be one of your own published call
+    plans. Send null to clear it.
+
+    While you bill your end users, clearing it is `422` on `planId` when no
+    markup would price those calls on a live service of an end user you bill.
+    The error counts those services and names up to five.
 
     Args:
         item_id (UUID):

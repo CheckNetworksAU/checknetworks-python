@@ -30,15 +30,15 @@ T = TypeVar("T", bound="CreateUsageAlertBody")
 class CreateUsageAlertBody:
     """ 
         Attributes:
-            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday`: call charges today, without GST.
-                `callSpendMonth`: call charges this month, without GST. `minutesMonth`: minutes of answered calls this month.
-                `smsMonth`: messages sent this month. Days and months run on the Brisbane calendar our bill runs on. Only the
-                call metrics can be limited to one trunk.
-            threshold (float | str): Dollars without GST for a spend metric (`"50.00"`), otherwise a whole number
-                (`"1000"`). At least one cent or one unit. A JSON number is taken too (`1000`); a string keeps the cents exact.
-                Example: 50.00.
-            trunk (None | str | Unset): One of your SIP trunks, by its `sipUsername`, for a call metric only. Omit or `null`
-                for the whole account.
+            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday` is call charges today, without GST.
+                `callSpendMonth` is call charges this month, without GST. `minutesMonth` is minutes of answered calls this
+                month. `smsMonth` is messages sent this month. Days and months run on the Brisbane calendar our bill runs on.
+                Only the call metrics can be limited to one trunk.
+            threshold (float | str): Dollars without GST for a spend metric, such as `"50.00"`. Otherwise a whole number,
+                such as `"1000"`. It is at least one cent or one unit. We take a JSON number too, such as `1000`. A string keeps
+                the cents exact. Example: 50.00.
+            trunk (None | str | Unset): One of your SIP trunks, by its `sipUsername`. Use it for a call metric only. Omit it
+                or send `null` for the whole account.
             channels (list[CreateUsageAlertBodyChannelsItem] | Unset):
             recipients (list[UsageAlertRecipientInput] | Unset):
             enabled (bool | Unset):  Default: True.

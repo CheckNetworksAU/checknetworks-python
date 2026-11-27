@@ -107,9 +107,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to see where your account stands with us: what you owe,
-    your credit limit, how much of it is used and how much is left. Your
-    system can warn before your services are held.
+    Shows where your account stands with us. You see what you owe, your credit
+    limit, how much of it is used and how much is left. Your system can use it
+    to warn you before your services are held.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -139,9 +139,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to see where your account stands with us: what you owe,
-    your credit limit, how much of it is used and how much is left. Your
-    system can warn before your services are held.
+    Shows where your account stands with us. You see what you owe, your credit
+    limit, how much of it is used and how much is left. Your system can use it
+    to warn you before your services are held.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,9 +166,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to see where your account stands with us: what you owe,
-    your credit limit, how much of it is used and how much is left. Your
-    system can warn before your services are held.
+    Shows where your account stands with us. You see what you owe, your credit
+    limit, how much of it is used and how much is left. Your system can use it
+    to warn you before your services are held.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,9 +198,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to see where your account stands with us: what you owe,
-    your credit limit, how much of it is used and how much is left. Your
-    system can warn before your services are held.
+    Shows where your account stands with us. You see what you owe, your credit
+    limit, how much of it is used and how much is left. Your system can use it
+    to warn you before your services are held.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

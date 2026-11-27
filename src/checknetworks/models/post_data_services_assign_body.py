@@ -23,8 +23,8 @@ T = TypeVar("T", bound="PostDataServicesAssignBody")
 class PostDataServicesAssignBody:
     """ 
         Attributes:
-            end_user (None | str): The end user to link the services to, by its public number; null to unlink them.
-                Required, so an omitted field is never read as "unlink". Example: 100042.
+            end_user (None | str): The end user to link the services to, by its public number. Send null to unlink them. The
+                field is required, so we never read an omitted field as "unlink". Example: 100042.
             services (list[str]): The services, each by its product reference (an NBN PRI or an Opticomm product) or its
                 service reference (an AVC), as `GET /data/services` returns them. Example: ['PRI000012345678',
                 'AVC000087654321'].

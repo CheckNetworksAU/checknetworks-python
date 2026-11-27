@@ -28,37 +28,39 @@ T = TypeVar("T", bound="WebhookInvoiceEvent")
 
 @_attrs_define
 class WebhookInvoiceEvent:
-    """ The delivery envelope for the `invoice.*` events. The event type — not a field — carries which one it is;
-    `occurredAt` is when it happened.
+    """ The delivery envelope for the `invoice.*` events. The event type, not a field, says which one it is. `occurredAt` is
+    when it happened.
 
-    `invoice.issued` when an invoice is finalised, `invoice.paid` when it is settled in full, `invoice.voided` when it
-    is cancelled and its charges unwound. A voided invoice is no longer owed — clear it from your receivables rather
-    than carrying it as an open debt. Voiding is idempotent, so the event is emitted once however many times a void is
-    attempted.
+    `invoice.issued` is sent when an invoice is finalised. `invoice.paid` is sent when it is settled in full.
+    `invoice.voided` is sent when it is cancelled and its charges unwound. A voided invoice is no longer owed. Clear it
+    from your receivables rather than carrying it as an open debt. Voiding is idempotent, so we send the event once
+    however many times a void is attempted.
 
-    Platform (wholesale) invoices only: your own retail billing is your ledger and never emits here.
+    These events cover platform (wholesale) invoices only. Your own retail billing is your ledger and never sends an
+    event here.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookInvoiceEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookInvoiceEventData):
-            api_version (str | Unset): The API version the event's `data` follows: `2`, as the `/v2` paths. Fields are only
-                ever added to an event within a version, so ignore ones you do not know. Example: 2.
-            livemode (bool | Unset): `false` when the event comes from the sandbox, so you can send both to one endpoint and
+            api_version (str | Unset): The API version the event's `data` follows. It is `2`, as in the `/v2` paths. Within
+                a version we only ever add fields to an event. Ignore fields you do not know. Example: 2.
+            livemode (bool | Unset): `false` when the event comes from the sandbox. You can send both to one endpoint and
                 tell them apart.
-            test (bool | Unset): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`: a ping, or a
-                sample event whose `data` describes nothing real. Do not act on it.
-            account_id (None | str | Unset): The account the event belongs to, as `clientNumber` on `GET /account`. Example:
-                840100.
+            test (bool | Unset): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`. It is a ping,
+                or a sample event whose `data` describes nothing real. Do not act on it.
+            account_id (None | str | Unset): The account the event belongs to, as `clientNumber` on `GET /account`. A
+                delivery to an endpoint that a key limited to one end user registered leaves it out, tests, redeliveries and
+                replays included. Example: 840100.
             resource_url (None | str | Unset): Where to read the current state of what the event is about. Events can arrive
-                late or out of order, so re-read it rather than trusting the event alone. Null when there is no single resource
-                to read, and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
+                late or out of order. Re-read it rather than trusting the event alone. Null when there is no single resource to
+                read, and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
      """
 
     event_id: UUID

@@ -27,8 +27,8 @@ class ResidentialLineSettingsForwarding:
         Attributes:
             enabled (bool | Unset):
             destination (None | str | Unset): The number calls are forwarded to, 6 to 15 digits. Required to turn forwarding
-                on; null while forwarding is off. Never 000, 112 or 106, in any form (`0061000`, `1831112`): that is a `422`,
-                "Calls can’t be diverted to an emergency number (000, 112 or 106)." Example: 0412345678.
+                on. Null while forwarding is off. It is never 000, 112 or 106, in any form (`0061000`, `1831112`). That is a
+                `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)." Example: 0412345678.
      """
 
     enabled: bool | Unset = UNSET

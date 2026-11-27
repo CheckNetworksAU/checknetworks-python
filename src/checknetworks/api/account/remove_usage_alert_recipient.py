@@ -127,7 +127,7 @@ def sync_detailed(
     Stops sending one usage alert to one recipient. A recipient that is not
     on this alert, or an alert that is not on your account, answers `404`.
     The last address of an alert sent by email, or the last mobile of one
-    sent by SMS, answers `422`: take that channel off the alert first.
+    sent by SMS, answers `422`. Take that channel off the alert first.
 
     Args:
         alert_id (UUID):
@@ -171,7 +171,7 @@ def sync(
     Stops sending one usage alert to one recipient. A recipient that is not
     on this alert, or an alert that is not on your account, answers `404`.
     The last address of an alert sent by email, or the last mobile of one
-    sent by SMS, answers `422`: take that channel off the alert first.
+    sent by SMS, answers `422`. Take that channel off the alert first.
 
     Args:
         alert_id (UUID):
@@ -210,7 +210,7 @@ async def asyncio_detailed(
     Stops sending one usage alert to one recipient. A recipient that is not
     on this alert, or an alert that is not on your account, answers `404`.
     The last address of an alert sent by email, or the last mobile of one
-    sent by SMS, answers `422`: take that channel off the alert first.
+    sent by SMS, answers `422`. Take that channel off the alert first.
 
     Args:
         alert_id (UUID):
@@ -254,7 +254,7 @@ async def asyncio(
     Stops sending one usage alert to one recipient. A recipient that is not
     on this alert, or an alert that is not on your account, answers `404`.
     The last address of an alert sent by email, or the last mobile of one
-    sent by SMS, answers `422`: take that channel off the alert first.
+    sent by SMS, answers `422`. Take that channel off the alert first.
 
     Args:
         alert_id (UUID):

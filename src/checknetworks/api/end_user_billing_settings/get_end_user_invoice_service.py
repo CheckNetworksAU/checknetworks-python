@@ -94,8 +94,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's services and its place on their invoices. A
-    service that is not this end user's answers `404`.
+    Returns one of this end user's services and its place on their invoices.
+    A service that is not this end user's answers `404`.
 
     Args:
         end_user (str):
@@ -136,8 +136,8 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's services and its place on their invoices. A
-    service that is not this end user's answers `404`.
+    Returns one of this end user's services and its place on their invoices.
+    A service that is not this end user's answers `404`.
 
     Args:
         end_user (str):
@@ -173,8 +173,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's services and its place on their invoices. A
-    service that is not this end user's answers `404`.
+    Returns one of this end user's services and its place on their invoices.
+    A service that is not this end user's answers `404`.
 
     Args:
         end_user (str):
@@ -215,8 +215,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    One of this end user's services and its place on their invoices. A
-    service that is not this end user's answers `404`.
+    Returns one of this end user's services and its place on their invoices.
+    A service that is not this end user's answers `404`.
 
     Args:
         end_user (str):

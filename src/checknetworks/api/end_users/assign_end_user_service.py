@@ -139,13 +139,13 @@ def sync_detailed(
      >**Required Scope(s):** end-users:update
 
     Gives the end user one of your data services, trunks or numbers. A
-    service another end user holds moves to this one. It then shows in the
-    end user's portal, and its charges and usage go on their bills.
+    service another end user holds moves to this one. The service then shows
+    in the end user's portal, and its charges and usage go on their bills.
 
-    This is a link on our side only: nothing changes at the carrier, such as
-    the nbn end user of record. A cancelled data service, a terminated trunk,
-    and another account's service are refused (422). An archived end user
-    takes no service (409); restore them first.
+    This is a link on our side only. Nothing changes at the carrier, such as
+    the nbn end user of record. A cancelled data service, a terminated trunk
+    and another account's service answer 422. An archived end user takes no
+    service, and the call answers 409. Restore them first.
 
     Args:
         end_user (str):
@@ -187,13 +187,13 @@ def sync(
      >**Required Scope(s):** end-users:update
 
     Gives the end user one of your data services, trunks or numbers. A
-    service another end user holds moves to this one. It then shows in the
-    end user's portal, and its charges and usage go on their bills.
+    service another end user holds moves to this one. The service then shows
+    in the end user's portal, and its charges and usage go on their bills.
 
-    This is a link on our side only: nothing changes at the carrier, such as
-    the nbn end user of record. A cancelled data service, a terminated trunk,
-    and another account's service are refused (422). An archived end user
-    takes no service (409); restore them first.
+    This is a link on our side only. Nothing changes at the carrier, such as
+    the nbn end user of record. A cancelled data service, a terminated trunk
+    and another account's service answer 422. An archived end user takes no
+    service, and the call answers 409. Restore them first.
 
     Args:
         end_user (str):
@@ -230,13 +230,13 @@ async def asyncio_detailed(
      >**Required Scope(s):** end-users:update
 
     Gives the end user one of your data services, trunks or numbers. A
-    service another end user holds moves to this one. It then shows in the
-    end user's portal, and its charges and usage go on their bills.
+    service another end user holds moves to this one. The service then shows
+    in the end user's portal, and its charges and usage go on their bills.
 
-    This is a link on our side only: nothing changes at the carrier, such as
-    the nbn end user of record. A cancelled data service, a terminated trunk,
-    and another account's service are refused (422). An archived end user
-    takes no service (409); restore them first.
+    This is a link on our side only. Nothing changes at the carrier, such as
+    the nbn end user of record. A cancelled data service, a terminated trunk
+    and another account's service answer 422. An archived end user takes no
+    service, and the call answers 409. Restore them first.
 
     Args:
         end_user (str):
@@ -278,13 +278,13 @@ async def asyncio(
      >**Required Scope(s):** end-users:update
 
     Gives the end user one of your data services, trunks or numbers. A
-    service another end user holds moves to this one. It then shows in the
-    end user's portal, and its charges and usage go on their bills.
+    service another end user holds moves to this one. The service then shows
+    in the end user's portal, and its charges and usage go on their bills.
 
-    This is a link on our side only: nothing changes at the carrier, such as
-    the nbn end user of record. A cancelled data service, a terminated trunk,
-    and another account's service are refused (422). An archived end user
-    takes no service (409); restore them first.
+    This is a link on our side only. Nothing changes at the carrier, such as
+    the nbn end user of record. A cancelled data service, a terminated trunk
+    and another account's service answer 422. An archived end user takes no
+    service, and the call answers 409. Restore them first.
 
     Args:
         end_user (str):

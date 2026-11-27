@@ -101,13 +101,13 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Add a group to our invoice. A name already used (ignoring case) answers
-    `422`. It applies from the next invoice.
+    Adds a group to our invoice. A name that is already used answers `422`.
+    Case does not matter. The group applies from the next invoice.
 
     Args:
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,13 +141,13 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Add a group to our invoice. A name already used (ignoring case) answers
-    `422`. It applies from the next invoice.
+    Adds a group to our invoice. A name that is already used answers `422`.
+    Case does not matter. The group applies from the next invoice.
 
     Args:
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,13 +176,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Add a group to our invoice. A name already used (ignoring case) answers
-    `422`. It applies from the next invoice.
+    Adds a group to our invoice. A name that is already used answers `422`.
+    Case does not matter. The group applies from the next invoice.
 
     Args:
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,13 +216,13 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Add a group to our invoice. A name already used (ignoring case) answers
-    `422`. It applies from the next invoice.
+    Adds a group to our invoice. A name that is already used answers `422`.
+    Case does not matter. The group applies from the next invoice.
 
     Args:
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

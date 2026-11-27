@@ -27,8 +27,8 @@ class GetSmsHistoryResponse200:
     """ 
         Attributes:
             per_page (int):
-            next_cursor (None | str): Pass back as `cursor` for the next page; `null` on the last page, a page that was not
-                full, or a sorted list.
+            next_cursor (None | str): Pass back as `cursor` for the next page. It is `null` on the last page, on a page that
+                was not full, and on a sorted list.
             results (list[GetSmsHistoryResponse200ResultsItem]):
             total (int | Unset): Messages matching the query. Absent on a cursor page.
             page (int | Unset): The page returned. Absent on a cursor page.

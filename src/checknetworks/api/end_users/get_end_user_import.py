@@ -103,10 +103,10 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    One import: its status, its counts, and each row's outcome, the end
-    user made from it and the reason it was skipped or failed, as the
-    portal's import page shows them. An import of another account answers
-    `404`.
+    Returns one import. You get its status, its counts and each row's
+    outcome. For each row you also get the end user made from it, and the
+    reason it was skipped or failed. The portal's import page shows the same.
+    An import of another account answers `404`.
 
     Args:
         import_id (UUID):
@@ -141,10 +141,10 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    One import: its status, its counts, and each row's outcome, the end
-    user made from it and the reason it was skipped or failed, as the
-    portal's import page shows them. An import of another account answers
-    `404`.
+    Returns one import. You get its status, its counts and each row's
+    outcome. For each row you also get the end user made from it, and the
+    reason it was skipped or failed. The portal's import page shows the same.
+    An import of another account answers `404`.
 
     Args:
         import_id (UUID):
@@ -174,10 +174,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    One import: its status, its counts, and each row's outcome, the end
-    user made from it and the reason it was skipped or failed, as the
-    portal's import page shows them. An import of another account answers
-    `404`.
+    Returns one import. You get its status, its counts and each row's
+    outcome. For each row you also get the end user made from it, and the
+    reason it was skipped or failed. The portal's import page shows the same.
+    An import of another account answers `404`.
 
     Args:
         import_id (UUID):
@@ -212,10 +212,10 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    One import: its status, its counts, and each row's outcome, the end
-    user made from it and the reason it was skipped or failed, as the
-    portal's import page shows them. An import of another account answers
-    `404`.
+    Returns one import. You get its status, its counts and each row's
+    outcome. For each row you also get the end user made from it, and the
+    reason it was skipped or failed. The portal's import page shows the same.
+    An import of another account answers `404`.
 
     Args:
         import_id (UUID):

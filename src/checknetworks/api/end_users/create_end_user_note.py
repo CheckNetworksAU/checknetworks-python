@@ -131,9 +131,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Adds a note. Notes are append-only: to correct one, add another. The
-    note names this API key as its author, in the portal too. Its text is
-    never written to the audit log.
+    Adds a note. Notes are append-only, so to correct one, add another. The
+    note names this API key as its author, in the portal too. We never write
+    its text to the audit log.
 
     Args:
         end_user (str):
@@ -174,9 +174,9 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Adds a note. Notes are append-only: to correct one, add another. The
-    note names this API key as its author, in the portal too. Its text is
-    never written to the audit log.
+    Adds a note. Notes are append-only, so to correct one, add another. The
+    note names this API key as its author, in the portal too. We never write
+    its text to the audit log.
 
     Args:
         end_user (str):
@@ -212,9 +212,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Adds a note. Notes are append-only: to correct one, add another. The
-    note names this API key as its author, in the portal too. Its text is
-    never written to the audit log.
+    Adds a note. Notes are append-only, so to correct one, add another. The
+    note names this API key as its author, in the portal too. We never write
+    its text to the audit log.
 
     Args:
         end_user (str):
@@ -255,9 +255,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Adds a note. Notes are append-only: to correct one, add another. The
-    note names this API key as its author, in the portal too. Its text is
-    never written to the audit log.
+    Adds a note. Notes are append-only, so to correct one, add another. The
+    note names this API key as its author, in the portal too. We never write
+    its text to the audit log.
 
     Args:
         end_user (str):

@@ -93,8 +93,9 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Where automated mail goes, and whether your residential end users are
-    sent data usage notices, as Company Settings shows them in the portal.
+    Returns where automated mail goes, and whether your residential end users
+    are sent data usage notices. Company Settings shows the same in the
+    portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,8 +125,9 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Where automated mail goes, and whether your residential end users are
-    sent data usage notices, as Company Settings shows them in the portal.
+    Returns where automated mail goes, and whether your residential end users
+    are sent data usage notices. Company Settings shows the same in the
+    portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,8 +152,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Where automated mail goes, and whether your residential end users are
-    sent data usage notices, as Company Settings shows them in the portal.
+    Returns where automated mail goes, and whether your residential end users
+    are sent data usage notices. Company Settings shows the same in the
+    portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -181,8 +184,9 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Where automated mail goes, and whether your residential end users are
-    sent data usage notices, as Company Settings shows them in the portal.
+    Returns where automated mail goes, and whether your residential end users
+    are sent data usage notices. Company Settings shows the same in the
+    portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

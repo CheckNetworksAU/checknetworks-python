@@ -21,8 +21,8 @@ T = TypeVar("T", bound="OpticommServiceHealthReport")
 
 @_attrs_define
 class OpticommServiceHealthReport:
-    """ The carrier's own npis-service-health report fields, from the latest callback. The carrier-side correlation key is
-    Check Networks' own and is omitted — the wrapper carries YOUR reference.
+    """ The carrier's own npis-service-health report fields, from the latest callback. We leave out the key we use with the
+    carrier. The wrapper carries your reference.
 
         Attributes:
             id (str | Unset): The health report reference (OHR #). Example: OHR000000105096.

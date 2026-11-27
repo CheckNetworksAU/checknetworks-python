@@ -118,12 +118,12 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Lift the hold on a trunk that reached its daily spend cap, so its
-    outbound calls connect again now rather than at midnight Brisbane time.
-    The trunk then runs for the rest of the day at the same cap; changing the
-    cap arms it again. Raising `dailySpendCapExGst` above `spendTodayExGst`
-    also lifts the hold. A trunk that is not held is a 422. The hold never
-    stopped 000 or inbound calls.
+    Lifts the hold on a trunk that reached its daily spend cap. Its outbound
+    calls then connect again now, rather than at midnight Brisbane time. The
+    trunk runs for the rest of the day at the same cap. Changing the cap arms
+    it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
+    the hold. A trunk that is not held is a 422. The hold never stopped 000
+    or inbound calls.
 
     Args:
         username (str):
@@ -161,12 +161,12 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Lift the hold on a trunk that reached its daily spend cap, so its
-    outbound calls connect again now rather than at midnight Brisbane time.
-    The trunk then runs for the rest of the day at the same cap; changing the
-    cap arms it again. Raising `dailySpendCapExGst` above `spendTodayExGst`
-    also lifts the hold. A trunk that is not held is a 422. The hold never
-    stopped 000 or inbound calls.
+    Lifts the hold on a trunk that reached its daily spend cap. Its outbound
+    calls then connect again now, rather than at midnight Brisbane time. The
+    trunk runs for the rest of the day at the same cap. Changing the cap arms
+    it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
+    the hold. A trunk that is not held is a 422. The hold never stopped 000
+    or inbound calls.
 
     Args:
         username (str):
@@ -199,12 +199,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Lift the hold on a trunk that reached its daily spend cap, so its
-    outbound calls connect again now rather than at midnight Brisbane time.
-    The trunk then runs for the rest of the day at the same cap; changing the
-    cap arms it again. Raising `dailySpendCapExGst` above `spendTodayExGst`
-    also lifts the hold. A trunk that is not held is a 422. The hold never
-    stopped 000 or inbound calls.
+    Lifts the hold on a trunk that reached its daily spend cap. Its outbound
+    calls then connect again now, rather than at midnight Brisbane time. The
+    trunk runs for the rest of the day at the same cap. Changing the cap arms
+    it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
+    the hold. A trunk that is not held is a 422. The hold never stopped 000
+    or inbound calls.
 
     Args:
         username (str):
@@ -242,12 +242,12 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Lift the hold on a trunk that reached its daily spend cap, so its
-    outbound calls connect again now rather than at midnight Brisbane time.
-    The trunk then runs for the rest of the day at the same cap; changing the
-    cap arms it again. Raising `dailySpendCapExGst` above `spendTodayExGst`
-    also lifts the hold. A trunk that is not held is a 422. The hold never
-    stopped 000 or inbound calls.
+    Lifts the hold on a trunk that reached its daily spend cap. Its outbound
+    calls then connect again now, rather than at midnight Brisbane time. The
+    trunk runs for the rest of the day at the same cap. Changing the cap arms
+    it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
+    the hold. A trunk that is not held is a 422. The hold never stopped 000
+    or inbound calls.
 
     Args:
         username (str):

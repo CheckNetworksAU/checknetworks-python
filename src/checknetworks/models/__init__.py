@@ -210,6 +210,7 @@ from .create_data_order_delegation_response_201 import CreateDataOrderDelegation
 from .create_data_sq_batch_body import CreateDataSqBatchBody
 from .create_data_sq_batch_body_rows_item import CreateDataSqBatchBodyRowsItem
 from .create_data_sq_batch_response_202 import CreateDataSqBatchResponse202
+from .create_emergency_address_body import CreateEmergencyAddressBody
 from .create_emergency_address_response_201 import CreateEmergencyAddressResponse201
 from .create_end_user_body import CreateEndUserBody
 from .create_end_user_body_type import CreateEndUserBodyType
@@ -230,6 +231,7 @@ from .create_end_user_representative_body_kind import CreateEndUserRepresentativ
 from .create_end_user_representative_response_201 import CreateEndUserRepresentativeResponse201
 from .create_end_user_response_201 import CreateEndUserResponse201
 from .create_end_user_safety_record_body import CreateEndUserSafetyRecordBody
+from .create_end_user_safety_record_body_identified_reason import CreateEndUserSafetyRecordBodyIdentifiedReason
 from .create_end_user_safety_record_response_201 import CreateEndUserSafetyRecordResponse201
 from .create_end_user_verification_code_body import CreateEndUserVerificationCodeBody
 from .create_end_user_verification_code_body_channel import CreateEndUserVerificationCodeBodyChannel
@@ -434,6 +436,15 @@ from .did_number_route_type_type_1 import DidNumberRouteTypeType1
 from .did_number_route_type_type_2_type_1 import DidNumberRouteTypeType2Type1
 from .did_number_route_type_type_3_type_1 import DidNumberRouteTypeType3Type1
 from .did_number_routing_item import DidNumberRoutingItem
+from .did_number_routing_item_disconnect_response_type_1 import DidNumberRoutingItemDisconnectResponseType1
+from .did_number_routing_item_disconnect_response_type_2_type_1 import DidNumberRoutingItemDisconnectResponseType2Type1
+from .did_number_routing_item_disconnect_response_type_3_type_1 import DidNumberRoutingItemDisconnectResponseType3Type1
+from .did_number_routing_item_failover_type_0 import DidNumberRoutingItemFailoverType0
+from .did_number_routing_item_failover_type_0_trigger import DidNumberRoutingItemFailoverType0Trigger
+from .did_number_routing_item_redirect_caller_id_type_1 import DidNumberRoutingItemRedirectCallerIdType1
+from .did_number_routing_item_redirect_caller_id_type_2_type_1 import DidNumberRoutingItemRedirectCallerIdType2Type1
+from .did_number_routing_item_redirect_caller_id_type_3_type_1 import DidNumberRoutingItemRedirectCallerIdType3Type1
+from .did_number_routing_item_route_type import DidNumberRoutingItemRouteType
 from .did_number_status import DidNumberStatus
 from .did_number_trunk_type_type_1 import DidNumberTrunkTypeType1
 from .did_number_trunk_type_type_2_type_1 import DidNumberTrunkTypeType2Type1
@@ -665,6 +676,10 @@ from .get_data_capacity_response_200_result import GetDataCapacityResponse200Res
 from .get_data_delayed_order_response_200 import GetDataDelayedOrderResponse200
 from .get_data_delayed_orders_response_200 import GetDataDelayedOrdersResponse200
 from .get_data_delayed_orders_sort import GetDataDelayedOrdersSort
+from .get_data_diagnostic_response_200 import GetDataDiagnosticResponse200
+from .get_data_diagnostic_response_200_result import GetDataDiagnosticResponse200Result
+from .get_data_diagnostic_response_200_result_details_type_0 import GetDataDiagnosticResponse200ResultDetailsType0
+from .get_data_diagnostic_response_200_result_inputs_type_0 import GetDataDiagnosticResponse200ResultInputsType0
 from .get_data_health_report_response_200 import GetDataHealthReportResponse200
 from .get_data_layer_2_destinations_carrier import GetDataLayer2DestinationsCarrier
 from .get_data_layer_2_destinations_response_200 import GetDataLayer2DestinationsResponse200
@@ -813,6 +828,7 @@ from .get_new_time_slots_demand_type import GetNewTimeSlotsDemandType
 from .get_new_time_slots_response_200 import GetNewTimeSlotsResponse200
 from .get_number_order_response_200 import GetNumberOrderResponse200
 from .get_number_response_200 import GetNumberResponse200
+from .get_number_sms_delivery_response_200 import GetNumberSmsDeliveryResponse200
 from .get_opticomm_appointments_status import GetOpticommAppointmentsStatus
 from .get_opticomm_provisioning_layer_2_destinations_response_200 import GetOpticommProvisioningLayer2DestinationsResponse200
 from .get_opticomm_time_slots_appointment_sla import GetOpticommTimeSlotsAppointmentSLA
@@ -1052,6 +1068,7 @@ from .list_end_user_safety_records_response_200 import ListEndUserSafetyRecordsR
 from .list_end_user_services_response_200 import ListEndUserServicesResponse200
 from .list_end_user_usage_billed import ListEndUserUsageBilled
 from .list_end_user_usage_response_200 import ListEndUserUsageResponse200
+from .list_end_user_webhooks_response_200 import ListEndUserWebhooksResponse200
 from .list_end_users_response_200 import ListEndUsersResponse200
 from .list_end_users_status import ListEndUsersStatus
 from .list_fax_plan_senders_response_200 import ListFaxPlanSendersResponse200
@@ -1162,6 +1179,10 @@ from .nbn_site_restriction_error import NbnSiteRestrictionError
 from .nbn_site_restriction_note import NbnSiteRestrictionNote
 from .nbn_speed_tier_support import NbnSpeedTierSupport
 from .nbn_uni_port import NbnUniPort
+from .ncas_product_order_request import NcasProductOrderRequest
+from .ncas_product_order_request_installation_workforce import NcasProductOrderRequestInstallationWorkforce
+from .ncas_product_order_request_transfer_type import NcasProductOrderRequestTransferType
+from .ncas_product_order_request_vlan_mode import NcasProductOrderRequestVlanMode
 from .network_outage import NetworkOutage
 from .network_outage_affected_states_item import NetworkOutageAffectedStatesItem
 from .network_outage_severity_type_1 import NetworkOutageSeverityType1
@@ -1180,6 +1201,10 @@ from .nfas_product_order_request_unid_port_id_type_1 import NfasProductOrderRequ
 from .nfas_product_order_request_unid_port_id_type_2_type_1 import NfasProductOrderRequestUnidPortIdType2Type1
 from .nfas_product_order_request_unid_port_id_type_3_type_1 import NfasProductOrderRequestUnidPortIdType3Type1
 from .nfas_product_order_request_vlan_mode import NfasProductOrderRequestVlanMode
+from .nhas_product_order_request import NhasProductOrderRequest
+from .nhas_product_order_request_installation_workforce import NhasProductOrderRequestInstallationWorkforce
+from .nhas_product_order_request_transfer_type import NhasProductOrderRequestTransferType
+from .nhas_product_order_request_vlan_mode import NhasProductOrderRequestVlanMode
 from .note import Note
 from .notice import Notice
 from .notice_about_type_0 import NoticeAboutType0
@@ -1243,6 +1268,15 @@ from .number_routing_step_windows_item_redirect_caller_id_type_1 import NumberRo
 from .number_routing_step_windows_item_redirect_caller_id_type_2_type_1 import NumberRoutingStepWindowsItemRedirectCallerIdType2Type1
 from .number_routing_step_windows_item_redirect_caller_id_type_3_type_1 import NumberRoutingStepWindowsItemRedirectCallerIdType3Type1
 from .number_routing_step_windows_item_route_type import NumberRoutingStepWindowsItemRouteType
+from .nwas_product_order_request import NwasProductOrderRequest
+from .nwas_product_order_request_from_port_id import NwasProductOrderRequestFromPortId
+from .nwas_product_order_request_installation_workforce import NwasProductOrderRequestInstallationWorkforce
+from .nwas_product_order_request_overlap_period import NwasProductOrderRequestOverlapPeriod
+from .nwas_product_order_request_transfer_type import NwasProductOrderRequestTransferType
+from .nwas_product_order_request_unid_port_id_type_1 import NwasProductOrderRequestUnidPortIdType1
+from .nwas_product_order_request_unid_port_id_type_2_type_1 import NwasProductOrderRequestUnidPortIdType2Type1
+from .nwas_product_order_request_unid_port_id_type_3_type_1 import NwasProductOrderRequestUnidPortIdType3Type1
+from .nwas_product_order_request_vlan_mode import NwasProductOrderRequestVlanMode
 from .occupancy_document import OccupancyDocument
 from .open_end_user_hardship_body import OpenEndUserHardshipBody
 from .open_end_user_hardship_body_status import OpenEndUserHardshipBodyStatus
@@ -1578,26 +1612,9 @@ from .post_outage_subscription_body import PostOutageSubscriptionBody
 from .post_outage_subscription_body_channel import PostOutageSubscriptionBodyChannel
 from .post_outage_subscription_body_scope import PostOutageSubscriptionBodyScope
 from .post_outage_subscription_response_202 import PostOutageSubscriptionResponse202
-from .post_product_orders_ncas_body import PostProductOrdersNcasBody
-from .post_product_orders_ncas_body_installation_workforce import PostProductOrdersNcasBodyInstallationWorkforce
-from .post_product_orders_ncas_body_transfer_type import PostProductOrdersNcasBodyTransferType
-from .post_product_orders_ncas_body_vlan_mode import PostProductOrdersNcasBodyVlanMode
 from .post_product_orders_ncas_response_200 import PostProductOrdersNcasResponse200
 from .post_product_orders_nfas_response_200 import PostProductOrdersNfasResponse200
-from .post_product_orders_nhas_body import PostProductOrdersNhasBody
-from .post_product_orders_nhas_body_installation_workforce import PostProductOrdersNhasBodyInstallationWorkforce
-from .post_product_orders_nhas_body_transfer_type import PostProductOrdersNhasBodyTransferType
-from .post_product_orders_nhas_body_vlan_mode import PostProductOrdersNhasBodyVlanMode
 from .post_product_orders_nhas_response_200 import PostProductOrdersNhasResponse200
-from .post_product_orders_nwas_body import PostProductOrdersNwasBody
-from .post_product_orders_nwas_body_from_port_id import PostProductOrdersNwasBodyFromPortId
-from .post_product_orders_nwas_body_installation_workforce import PostProductOrdersNwasBodyInstallationWorkforce
-from .post_product_orders_nwas_body_overlap_period import PostProductOrdersNwasBodyOverlapPeriod
-from .post_product_orders_nwas_body_transfer_type import PostProductOrdersNwasBodyTransferType
-from .post_product_orders_nwas_body_unid_port_id_type_1 import PostProductOrdersNwasBodyUnidPortIdType1
-from .post_product_orders_nwas_body_unid_port_id_type_2_type_1 import PostProductOrdersNwasBodyUnidPortIdType2Type1
-from .post_product_orders_nwas_body_unid_port_id_type_3_type_1 import PostProductOrdersNwasBodyUnidPortIdType3Type1
-from .post_product_orders_nwas_body_vlan_mode import PostProductOrdersNwasBodyVlanMode
 from .post_product_orders_nwas_response_200 import PostProductOrdersNwasResponse200
 from .post_provision_order_body import PostProvisionOrderBody
 from .post_provision_order_body_ipv_6_method import PostProvisionOrderBodyIpv6Method
@@ -1856,23 +1873,6 @@ from .sales_lead_intent_score import SalesLeadIntentScore
 from .sales_lead_intent_score_score import SalesLeadIntentScoreScore
 from .sales_lead_intent_score_type import SalesLeadIntentScoreType
 from .sales_lead_type import SalesLeadType
-from .schema import Schema
-from .schema_2 import Schema2
-from .schema_2_installation_workforce import Schema2InstallationWorkforce
-from .schema_2_transfer_type import Schema2TransferType
-from .schema_2_vlan_mode import Schema2VlanMode
-from .schema_3 import Schema3
-from .schema_3_from_port_id import Schema3FromPortId
-from .schema_3_installation_workforce import Schema3InstallationWorkforce
-from .schema_3_overlap_period import Schema3OverlapPeriod
-from .schema_3_transfer_type import Schema3TransferType
-from .schema_3_unid_port_id_type_1 import Schema3UnidPortIdType1
-from .schema_3_unid_port_id_type_2_type_1 import Schema3UnidPortIdType2Type1
-from .schema_3_unid_port_id_type_3_type_1 import Schema3UnidPortIdType3Type1
-from .schema_3_vlan_mode import Schema3VlanMode
-from .schema_installation_workforce import SchemaInstallationWorkforce
-from .schema_transfer_type import SchemaTransferType
-from .schema_vlan_mode import SchemaVlanMode
 from .search_available_numbers_block_size import SearchAvailableNumbersBlockSize
 from .search_available_numbers_response_200 import SearchAvailableNumbersResponse200
 from .search_available_numbers_type import SearchAvailableNumbersType
@@ -1888,6 +1888,12 @@ from .send_end_user_login_password_reset_response_200_result_outcome import Send
 from .send_fax_body import SendFaxBody
 from .send_fax_response_202 import SendFaxResponse202
 from .send_sms_body import SendSmsBody
+from .send_sms_bulk_body import SendSmsBulkBody
+from .send_sms_bulk_response_202 import SendSmsBulkResponse202
+from .send_sms_bulk_response_202_result import SendSmsBulkResponse202Result
+from .send_sms_bulk_response_202_result_messages_item import SendSmsBulkResponse202ResultMessagesItem
+from .send_sms_bulk_response_202_result_messages_item_error import SendSmsBulkResponse202ResultMessagesItemError
+from .send_sms_bulk_response_202_result_messages_item_status import SendSmsBulkResponse202ResultMessagesItemStatus
 from .send_sms_response_202 import SendSmsResponse202
 from .send_sms_response_202_result import SendSmsResponse202Result
 from .send_sms_response_202_result_status import SendSmsResponse202ResultStatus
@@ -1941,6 +1947,7 @@ from .set_invoice_group_services_response_200 import SetInvoiceGroupServicesResp
 from .set_invoice_service_body import SetInvoiceServiceBody
 from .set_invoice_service_response_200 import SetInvoiceServiceResponse200
 from .set_invoice_service_service_type import SetInvoiceServiceServiceType
+from .set_number_sms_delivery_response_200 import SetNumberSmsDeliveryResponse200
 from .set_retail_default_markup_body import SetRetailDefaultMarkupBody
 from .set_retail_default_markup_body_markups_by_type import SetRetailDefaultMarkupBodyMarkupsByType
 from .set_retail_default_markup_response_200 import SetRetailDefaultMarkupResponse200
@@ -1983,6 +1990,13 @@ from .site_restriction import SiteRestriction
 from .site_restriction_serviceability_status import SiteRestrictionServiceabilityStatus
 from .site_restriction_status import SiteRestrictionStatus
 from .sms_delivery import SmsDelivery
+from .sms_delivery_input import SmsDeliveryInput
+from .sms_delivery_input_method_type_1 import SmsDeliveryInputMethodType1
+from .sms_delivery_input_method_type_2_type_1 import SmsDeliveryInputMethodType2Type1
+from .sms_delivery_input_method_type_3_type_1 import SmsDeliveryInputMethodType3Type1
+from .sms_delivery_input_vendor_type_1 import SmsDeliveryInputVendorType1
+from .sms_delivery_input_vendor_type_2_type_1 import SmsDeliveryInputVendorType2Type1
+from .sms_delivery_input_vendor_type_3_type_1 import SmsDeliveryInputVendorType3Type1
 from .sms_delivery_method_type_1 import SmsDeliveryMethodType1
 from .sms_delivery_method_type_2_type_1 import SmsDeliveryMethodType2Type1
 from .sms_delivery_method_type_3_type_1 import SmsDeliveryMethodType3Type1
@@ -2661,6 +2675,7 @@ __all__ = (
     "CreateDataSqBatchBody",
     "CreateDataSqBatchBodyRowsItem",
     "CreateDataSqBatchResponse202",
+    "CreateEmergencyAddressBody",
     "CreateEmergencyAddressResponse201",
     "CreateEndUserBody",
     "CreateEndUserBodyType",
@@ -2681,6 +2696,7 @@ __all__ = (
     "CreateEndUserRepresentativeResponse201",
     "CreateEndUserResponse201",
     "CreateEndUserSafetyRecordBody",
+    "CreateEndUserSafetyRecordBodyIdentifiedReason",
     "CreateEndUserSafetyRecordResponse201",
     "CreateEndUsersFromXeroContactsBody",
     "CreateEndUsersFromXeroContactsResponse201",
@@ -2885,6 +2901,15 @@ __all__ = (
     "DidNumberRouteTypeType2Type1",
     "DidNumberRouteTypeType3Type1",
     "DidNumberRoutingItem",
+    "DidNumberRoutingItemDisconnectResponseType1",
+    "DidNumberRoutingItemDisconnectResponseType2Type1",
+    "DidNumberRoutingItemDisconnectResponseType3Type1",
+    "DidNumberRoutingItemFailoverType0",
+    "DidNumberRoutingItemFailoverType0Trigger",
+    "DidNumberRoutingItemRedirectCallerIdType1",
+    "DidNumberRoutingItemRedirectCallerIdType2Type1",
+    "DidNumberRoutingItemRedirectCallerIdType3Type1",
+    "DidNumberRoutingItemRouteType",
     "DidNumberStatus",
     "DidNumberTrunkTypeType1",
     "DidNumberTrunkTypeType2Type1",
@@ -3116,6 +3141,10 @@ __all__ = (
     "GetDataDelayedOrderResponse200",
     "GetDataDelayedOrdersResponse200",
     "GetDataDelayedOrdersSort",
+    "GetDataDiagnosticResponse200",
+    "GetDataDiagnosticResponse200Result",
+    "GetDataDiagnosticResponse200ResultDetailsType0",
+    "GetDataDiagnosticResponse200ResultInputsType0",
     "GetDataHealthReportResponse200",
     "GetDataLayer2DestinationsCarrier",
     "GetDataLayer2DestinationsResponse200",
@@ -3264,6 +3293,7 @@ __all__ = (
     "GetNewTimeSlotsResponse200",
     "GetNumberOrderResponse200",
     "GetNumberResponse200",
+    "GetNumberSmsDeliveryResponse200",
     "GetOpticommAppointmentsStatus",
     "GetOpticommProvisioningLayer2DestinationsResponse200",
     "GetOpticommTimeSlotsAppointmentSLA",
@@ -3505,6 +3535,7 @@ __all__ = (
     "ListEndUsersStatus",
     "ListEndUserUsageBilled",
     "ListEndUserUsageResponse200",
+    "ListEndUserWebhooksResponse200",
     "ListFaxesDirection",
     "ListFaxesResponse200",
     "ListFaxesStatus",
@@ -3613,6 +3644,10 @@ __all__ = (
     "NbnSiteRestrictionNote",
     "NbnSpeedTierSupport",
     "NbnUniPort",
+    "NcasProductOrderRequest",
+    "NcasProductOrderRequestInstallationWorkforce",
+    "NcasProductOrderRequestTransferType",
+    "NcasProductOrderRequestVlanMode",
     "NetworkOutage",
     "NetworkOutageAffectedStatesItem",
     "NetworkOutages",
@@ -3631,6 +3666,10 @@ __all__ = (
     "NfasProductOrderRequestUnidPortIdType2Type1",
     "NfasProductOrderRequestUnidPortIdType3Type1",
     "NfasProductOrderRequestVlanMode",
+    "NhasProductOrderRequest",
+    "NhasProductOrderRequestInstallationWorkforce",
+    "NhasProductOrderRequestTransferType",
+    "NhasProductOrderRequestVlanMode",
     "Note",
     "Notice",
     "NoticeAboutType0",
@@ -3694,6 +3733,15 @@ __all__ = (
     "NumberRoutingStepWindowsItemRedirectCallerIdType2Type1",
     "NumberRoutingStepWindowsItemRedirectCallerIdType3Type1",
     "NumberRoutingStepWindowsItemRouteType",
+    "NwasProductOrderRequest",
+    "NwasProductOrderRequestFromPortId",
+    "NwasProductOrderRequestInstallationWorkforce",
+    "NwasProductOrderRequestOverlapPeriod",
+    "NwasProductOrderRequestTransferType",
+    "NwasProductOrderRequestUnidPortIdType1",
+    "NwasProductOrderRequestUnidPortIdType2Type1",
+    "NwasProductOrderRequestUnidPortIdType3Type1",
+    "NwasProductOrderRequestVlanMode",
     "OccupancyDocument",
     "OpenEndUserHardshipBody",
     "OpenEndUserHardshipBodyStatus",
@@ -4029,26 +4077,9 @@ __all__ = (
     "PostOutageSubscriptionBodyChannel",
     "PostOutageSubscriptionBodyScope",
     "PostOutageSubscriptionResponse202",
-    "PostProductOrdersNcasBody",
-    "PostProductOrdersNcasBodyInstallationWorkforce",
-    "PostProductOrdersNcasBodyTransferType",
-    "PostProductOrdersNcasBodyVlanMode",
     "PostProductOrdersNcasResponse200",
     "PostProductOrdersNfasResponse200",
-    "PostProductOrdersNhasBody",
-    "PostProductOrdersNhasBodyInstallationWorkforce",
-    "PostProductOrdersNhasBodyTransferType",
-    "PostProductOrdersNhasBodyVlanMode",
     "PostProductOrdersNhasResponse200",
-    "PostProductOrdersNwasBody",
-    "PostProductOrdersNwasBodyFromPortId",
-    "PostProductOrdersNwasBodyInstallationWorkforce",
-    "PostProductOrdersNwasBodyOverlapPeriod",
-    "PostProductOrdersNwasBodyTransferType",
-    "PostProductOrdersNwasBodyUnidPortIdType1",
-    "PostProductOrdersNwasBodyUnidPortIdType2Type1",
-    "PostProductOrdersNwasBodyUnidPortIdType3Type1",
-    "PostProductOrdersNwasBodyVlanMode",
     "PostProductOrdersNwasResponse200",
     "PostProvisionOrderBody",
     "PostProvisionOrderBodyIpv6Method",
@@ -4307,23 +4338,6 @@ __all__ = (
     "SalesLeadIntentScoreScore",
     "SalesLeadIntentScoreType",
     "SalesLeadType",
-    "Schema",
-    "Schema2",
-    "Schema2InstallationWorkforce",
-    "Schema2TransferType",
-    "Schema2VlanMode",
-    "Schema3",
-    "Schema3FromPortId",
-    "Schema3InstallationWorkforce",
-    "Schema3OverlapPeriod",
-    "Schema3TransferType",
-    "Schema3UnidPortIdType1",
-    "Schema3UnidPortIdType2Type1",
-    "Schema3UnidPortIdType3Type1",
-    "Schema3VlanMode",
-    "SchemaInstallationWorkforce",
-    "SchemaTransferType",
-    "SchemaVlanMode",
     "SearchAvailableNumbersBlockSize",
     "SearchAvailableNumbersResponse200",
     "SearchAvailableNumbersType",
@@ -4339,6 +4353,12 @@ __all__ = (
     "SendFaxBody",
     "SendFaxResponse202",
     "SendSmsBody",
+    "SendSmsBulkBody",
+    "SendSmsBulkResponse202",
+    "SendSmsBulkResponse202Result",
+    "SendSmsBulkResponse202ResultMessagesItem",
+    "SendSmsBulkResponse202ResultMessagesItemError",
+    "SendSmsBulkResponse202ResultMessagesItemStatus",
     "SendSmsResponse202",
     "SendSmsResponse202Result",
     "SendSmsResponse202ResultStatus",
@@ -4392,6 +4412,7 @@ __all__ = (
     "SetInvoiceServiceBody",
     "SetInvoiceServiceResponse200",
     "SetInvoiceServiceServiceType",
+    "SetNumberSmsDeliveryResponse200",
     "SetRetailDefaultMarkupBody",
     "SetRetailDefaultMarkupBodyMarkupsByType",
     "SetRetailDefaultMarkupResponse200",
@@ -4434,6 +4455,13 @@ __all__ = (
     "SiteRestrictionServiceabilityStatus",
     "SiteRestrictionStatus",
     "SmsDelivery",
+    "SmsDeliveryInput",
+    "SmsDeliveryInputMethodType1",
+    "SmsDeliveryInputMethodType2Type1",
+    "SmsDeliveryInputMethodType3Type1",
+    "SmsDeliveryInputVendorType1",
+    "SmsDeliveryInputVendorType2Type1",
+    "SmsDeliveryInputVendorType3Type1",
     "SmsDeliveryMethodType1",
     "SmsDeliveryMethodType2Type1",
     "SmsDeliveryMethodType3Type1",

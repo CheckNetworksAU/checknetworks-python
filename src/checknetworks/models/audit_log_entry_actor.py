@@ -26,12 +26,12 @@ class AuditLogEntryActor:
     """ Who did it.
 
         Attributes:
-            type_ (AuditLogEntryActorType): `user` is one of your portal users, `apiKey` one of your API keys, and `support`
-                our support staff acting on your behalf (signed in as one of your users). The staff member is never named.
-            id (None | str): For a `user`, their id as `GET /account/users` names it; for an `apiKey`, the key's id (its
-                `client_id`). `null` for `support`.
+            type_ (AuditLogEntryActorType): `user` is one of your portal users. `apiKey` is one of your API keys. `support`
+                is our support staff acting on your behalf, signed in as one of your users. We never name the staff member.
+            id (None | str): For a `user`, their id as `GET /account/users` names it. For an `apiKey`, the key's id, which
+                is its `client_id`. `null` for `support`.
             name (str): The user's name, the key's name as it is now, or `Support`. Example: Billing sync.
-            email (None | str): A user's email address; `null` for any other actor.
+            email (None | str): A user's email address. `null` for any other actor.
      """
 
     type_: AuditLogEntryActorType

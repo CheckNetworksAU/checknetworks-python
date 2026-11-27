@@ -43,9 +43,9 @@ class RetailPaymentGateway:
             name (str | Unset):  Example: Stripe.
             connected (bool | Unset): Whether keys for this gateway are saved. Example: True.
             status (None | RetailPaymentGatewayStatusType1 | RetailPaymentGatewayStatusType2Type1 |
-                RetailPaymentGatewayStatusType3Type1 | Unset): `verified`: the keys passed our check when they were last saved
-                or the gateway was switched back on. `unverified`: they did not, so end users are not offered it. `disabled`:
-                you switched it off and its keys are kept. Null when not connected. Example: verified.
+                RetailPaymentGatewayStatusType3Type1 | Unset): `verified` means the keys passed our check when they were last
+                saved or the gateway was switched back on. `unverified` means they did not, so end users are not offered the
+                gateway. `disabled` means you switched it off, and we keep its keys. Null when not connected. Example: verified.
             working (bool | Unset): Whether end users are offered this gateway now (its status is verified). Example: True.
             supported_methods (list[RetailPaymentGatewaySupportedMethodsItem] | Unset): The payment methods this gateway can
                 take. Example: ['card'].
@@ -56,9 +56,9 @@ class RetailPaymentGateway:
             last_checked_at (datetime.datetime | None | Unset): When we last checked the keys, whether or not they passed.
                 The keys are checked when they are saved or the gateway is switched back on. Null when no check has been
                 recorded. Example: 2026-11-20T03:15:00+00:00.
-            last_error (None | str | Unset): Why the last check failed, as the portal shows it: the gateway's own reason and
-                its HTTP status, or why it could not be reached. Null when it passed or none has run. Never contains key
-                material.
+            last_error (None | str | Unset): Why the last check failed, as the portal shows it. It is the gateway's own
+                reason and its HTTP status, or why it could not be reached. Null when the check passed or none has run. It never
+                contains key material.
      """
 
     gateway: RetailPaymentGatewayGateway | Unset = UNSET

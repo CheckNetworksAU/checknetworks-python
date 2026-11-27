@@ -28,8 +28,8 @@ class GetOrderFeasibilityResponse200Result:
     """ 
         Attributes:
             status (str): NBN's verdict on the proposed Connect order. Example: Feasible.
-            shortfall (list[GetOrderFeasibilityResponse200ResultShortfallItem] | Unset): The infrastructure NBN would need
-                to provide. A "true" value flags work that may bring a New Development Charge.
+            shortfall (list[GetOrderFeasibilityResponse200ResultShortfallItem] | Unset): The infrastructure nbn would need
+                to provide. A "true" value marks work that may bring a New Development Charge.
             reason_code (list[GetOrderFeasibilityResponse200ResultReasonCodeItem] | Unset): Why NBN would reject the order
                 as specified.
             service_qualification_type (str | Unset):  Example: ProductOrder.

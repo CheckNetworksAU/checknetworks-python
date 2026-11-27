@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.hang_up_call_response_202 import HangUpCallResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     call_id: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -123,16 +125,16 @@ def sync_detailed(
     call_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | HangUpCallResponse202]:
     """ Hang Up a Live Call
 
      >**Required Scope(s):** voice:update
 
-    Ends one live call on one of your trunks: both parties are disconnected.
-    The call is billed for the time it was up. The hang-up is audited with
-    the API key that sent it.
+    Ends one live call on one of your trunks. Both parties are disconnected.
+    The call is billed for the time it was up. We audit the hang-up with the
+    API key that sent it.
 
     **An emergency call (000, 112 or 106) is never hung up.** It answers
     `422` with `error.code` `emergency_call`, and nothing is sent to the
@@ -143,7 +145,7 @@ def sync_detailed(
 
     Args:
         call_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,16 +172,16 @@ def sync(
     call_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | HangUpCallResponse202 | None:
     """ Hang Up a Live Call
 
      >**Required Scope(s):** voice:update
 
-    Ends one live call on one of your trunks: both parties are disconnected.
-    The call is billed for the time it was up. The hang-up is audited with
-    the API key that sent it.
+    Ends one live call on one of your trunks. Both parties are disconnected.
+    The call is billed for the time it was up. We audit the hang-up with the
+    API key that sent it.
 
     **An emergency call (000, 112 or 106) is never hung up.** It answers
     `422` with `error.code` `emergency_call`, and nothing is sent to the
@@ -190,7 +192,7 @@ def sync(
 
     Args:
         call_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,16 +214,16 @@ async def asyncio_detailed(
     call_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | HangUpCallResponse202]:
     """ Hang Up a Live Call
 
      >**Required Scope(s):** voice:update
 
-    Ends one live call on one of your trunks: both parties are disconnected.
-    The call is billed for the time it was up. The hang-up is audited with
-    the API key that sent it.
+    Ends one live call on one of your trunks. Both parties are disconnected.
+    The call is billed for the time it was up. We audit the hang-up with the
+    API key that sent it.
 
     **An emergency call (000, 112 or 106) is never hung up.** It answers
     `422` with `error.code` `emergency_call`, and nothing is sent to the
@@ -232,7 +234,7 @@ async def asyncio_detailed(
 
     Args:
         call_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,16 +261,16 @@ async def asyncio(
     call_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | HangUpCallResponse202 | None:
     """ Hang Up a Live Call
 
      >**Required Scope(s):** voice:update
 
-    Ends one live call on one of your trunks: both parties are disconnected.
-    The call is billed for the time it was up. The hang-up is audited with
-    the API key that sent it.
+    Ends one live call on one of your trunks. Both parties are disconnected.
+    The call is billed for the time it was up. We audit the hang-up with the
+    API key that sent it.
 
     **An emergency call (000, 112 or 106) is never hung up.** It answers
     `422` with `error.code` `emergency_call`, and nothing is sent to the
@@ -279,7 +281,7 @@ async def asyncio(
 
     Args:
         call_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

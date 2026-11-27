@@ -121,12 +121,12 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Email the same person a new link, which works for 7 days from now. The
-    old link stops working at once, and any code sent for it with it. An
-    expired link can be resent; a used or cancelled one cannot (`409`), nor
-    one whose step is no longer open (`409`). A resend within 5 minutes of
-    the last email, or a sixth in a day, is a `429` with `Retry-After`, and
-    sends nothing.
+    Emails the same person a new link, which works for 7 days from now. The
+    old link stops working at once, and so does any code sent for it. You can
+    resend an expired link. You cannot resend a used or cancelled one, or one
+    whose step is no longer open. Each of those is a `409`. A resend within 5
+    minutes of the last email, or a sixth in a day, is a `429` with
+    `Retry-After`, and sends nothing.
 
     Args:
         reference (str):
@@ -167,12 +167,12 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Email the same person a new link, which works for 7 days from now. The
-    old link stops working at once, and any code sent for it with it. An
-    expired link can be resent; a used or cancelled one cannot (`409`), nor
-    one whose step is no longer open (`409`). A resend within 5 minutes of
-    the last email, or a sixth in a day, is a `429` with `Retry-After`, and
-    sends nothing.
+    Emails the same person a new link, which works for 7 days from now. The
+    old link stops working at once, and so does any code sent for it. You can
+    resend an expired link. You cannot resend a used or cancelled one, or one
+    whose step is no longer open. Each of those is a `409`. A resend within 5
+    minutes of the last email, or a sixth in a day, is a `429` with
+    `Retry-After`, and sends nothing.
 
     Args:
         reference (str):
@@ -208,12 +208,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Email the same person a new link, which works for 7 days from now. The
-    old link stops working at once, and any code sent for it with it. An
-    expired link can be resent; a used or cancelled one cannot (`409`), nor
-    one whose step is no longer open (`409`). A resend within 5 minutes of
-    the last email, or a sixth in a day, is a `429` with `Retry-After`, and
-    sends nothing.
+    Emails the same person a new link, which works for 7 days from now. The
+    old link stops working at once, and so does any code sent for it. You can
+    resend an expired link. You cannot resend a used or cancelled one, or one
+    whose step is no longer open. Each of those is a `409`. A resend within 5
+    minutes of the last email, or a sixth in a day, is a `429` with
+    `Retry-After`, and sends nothing.
 
     Args:
         reference (str):
@@ -254,12 +254,12 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Email the same person a new link, which works for 7 days from now. The
-    old link stops working at once, and any code sent for it with it. An
-    expired link can be resent; a used or cancelled one cannot (`409`), nor
-    one whose step is no longer open (`409`). A resend within 5 minutes of
-    the last email, or a sixth in a day, is a `429` with `Retry-After`, and
-    sends nothing.
+    Emails the same person a new link, which works for 7 days from now. The
+    old link stops working at once, and so does any code sent for it. You can
+    resend an expired link. You cannot resend a used or cancelled one, or one
+    whose step is no longer open. Each of those is a `409`. A resend within 5
+    minutes of the last email, or a sixth in a day, is a `429` with
+    `Retry-After`, and sends nothing.
 
     Args:
         reference (str):

@@ -128,13 +128,15 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One month's usage for each of your end users, in real units, with what
-    it has added to your bill with us so far. Every end user is listed,
-    alphabetically, including those with no usage; your own services, not
-    resold to an end user, come last with `endUser: null` when they have any.
-    These are the Usage page's "Usage by End User" figures.
+    Returns one month's usage for each of your end users, in real units. It
+    also shows what each has added to your bill with us so far. Every end user
+    is listed alphabetically, including those with no usage. Your own services,
+    the ones you have not resold to an end user, come last with
+    `endUser: null`, when they have any usage. These are the Usage page's
+    "Usage by End User" figures.
 
-    Set `format=csv` for the Usage page's CSV of the same table (units only).
+    Set `format=csv` for the Usage page's CSV of the same table. It has units
+    only.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -172,13 +174,15 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    One month's usage for each of your end users, in real units, with what
-    it has added to your bill with us so far. Every end user is listed,
-    alphabetically, including those with no usage; your own services, not
-    resold to an end user, come last with `endUser: null` when they have any.
-    These are the Usage page's "Usage by End User" figures.
+    Returns one month's usage for each of your end users, in real units. It
+    also shows what each has added to your bill with us so far. Every end user
+    is listed alphabetically, including those with no usage. Your own services,
+    the ones you have not resold to an end user, come last with
+    `endUser: null`, when they have any usage. These are the Usage page's
+    "Usage by End User" figures.
 
-    Set `format=csv` for the Usage page's CSV of the same table (units only).
+    Set `format=csv` for the Usage page's CSV of the same table. It has units
+    only.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -211,13 +215,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One month's usage for each of your end users, in real units, with what
-    it has added to your bill with us so far. Every end user is listed,
-    alphabetically, including those with no usage; your own services, not
-    resold to an end user, come last with `endUser: null` when they have any.
-    These are the Usage page's "Usage by End User" figures.
+    Returns one month's usage for each of your end users, in real units. It
+    also shows what each has added to your bill with us so far. Every end user
+    is listed alphabetically, including those with no usage. Your own services,
+    the ones you have not resold to an end user, come last with
+    `endUser: null`, when they have any usage. These are the Usage page's
+    "Usage by End User" figures.
 
-    Set `format=csv` for the Usage page's CSV of the same table (units only).
+    Set `format=csv` for the Usage page's CSV of the same table. It has units
+    only.
 
     Args:
         month (str | Unset):  Example: 2026-11.
@@ -255,13 +261,15 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    One month's usage for each of your end users, in real units, with what
-    it has added to your bill with us so far. Every end user is listed,
-    alphabetically, including those with no usage; your own services, not
-    resold to an end user, come last with `endUser: null` when they have any.
-    These are the Usage page's "Usage by End User" figures.
+    Returns one month's usage for each of your end users, in real units. It
+    also shows what each has added to your bill with us so far. Every end user
+    is listed alphabetically, including those with no usage. Your own services,
+    the ones you have not resold to an end user, come last with
+    `endUser: null`, when they have any usage. These are the Usage page's
+    "Usage by End User" figures.
 
-    Set `format=csv` for the Usage page's CSV of the same table (units only).
+    Set `format=csv` for the Usage page's CSV of the same table. It has units
+    only.
 
     Args:
         month (str | Unset):  Example: 2026-11.

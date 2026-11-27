@@ -122,27 +122,27 @@ def sync_detailed(
 ) -> Response[Error | PatchDataRadiusUserPasswordResponse200]:
     """ Change a User's Password
 
-     Set a new password for this user.
+     Sets a new password for this user.
 
-    A change is accepted only where it takes effect: a live PPPoE service
-    that logs on to Check Networks' own RADIUS, while PPPoE is offered.
-    Anything else is `422` and nothing is changed:
+    We accept a change only where it takes effect. That is a live PPPoE
+    service that logs on to our own RADIUS, while PPPoE is offered.
+    Anything else is `422`, and nothing is changed. These are the cases:
 
-    - PPPoE is not offered (Check Networks has switched it off);
-    - the service is not live (suspended or cancelled);
-    - the service logs on at the carrier, which holds its password;
-    - the service does not log on with a password at all (IPoE).
+    - We have switched PPPoE off, so it is not offered.
+    - The service is not live (suspended or cancelled).
+    - The service logs on at the carrier, which holds its password.
+    - The service does not log on with a password at all (IPoE).
 
     A reference that is not one of your services is `404`, whatever the
     body holds.
 
     The password is 8 to 64 printable ASCII characters (letters, digits,
-    spaces and symbols), with no `'` or `\\`; the same rule as a password
-    chosen at provisioning.
+    spaces and symbols), with no `'` or `\\`. The same rule applies to a
+    password chosen at provisioning.
 
-    The service keeps its current session and re-authenticates with the new
-    password the next time it connects, so the CPE has to be reconfigured to
-    match. Changes are recorded against the service in the same way as reads.
+    The service keeps its current session. It re-authenticates with the new
+    password the next time it connects, so you must reconfigure the CPE to
+    match. We record changes against the service, as we do reads.
 
     Args:
         ref (str):
@@ -181,27 +181,27 @@ def sync(
 ) -> Error | PatchDataRadiusUserPasswordResponse200 | None:
     """ Change a User's Password
 
-     Set a new password for this user.
+     Sets a new password for this user.
 
-    A change is accepted only where it takes effect: a live PPPoE service
-    that logs on to Check Networks' own RADIUS, while PPPoE is offered.
-    Anything else is `422` and nothing is changed:
+    We accept a change only where it takes effect. That is a live PPPoE
+    service that logs on to our own RADIUS, while PPPoE is offered.
+    Anything else is `422`, and nothing is changed. These are the cases:
 
-    - PPPoE is not offered (Check Networks has switched it off);
-    - the service is not live (suspended or cancelled);
-    - the service logs on at the carrier, which holds its password;
-    - the service does not log on with a password at all (IPoE).
+    - We have switched PPPoE off, so it is not offered.
+    - The service is not live (suspended or cancelled).
+    - The service logs on at the carrier, which holds its password.
+    - The service does not log on with a password at all (IPoE).
 
     A reference that is not one of your services is `404`, whatever the
     body holds.
 
     The password is 8 to 64 printable ASCII characters (letters, digits,
-    spaces and symbols), with no `'` or `\\`; the same rule as a password
-    chosen at provisioning.
+    spaces and symbols), with no `'` or `\\`. The same rule applies to a
+    password chosen at provisioning.
 
-    The service keeps its current session and re-authenticates with the new
-    password the next time it connects, so the CPE has to be reconfigured to
-    match. Changes are recorded against the service in the same way as reads.
+    The service keeps its current session. It re-authenticates with the new
+    password the next time it connects, so you must reconfigure the CPE to
+    match. We record changes against the service, as we do reads.
 
     Args:
         ref (str):
@@ -235,27 +235,27 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchDataRadiusUserPasswordResponse200]:
     """ Change a User's Password
 
-     Set a new password for this user.
+     Sets a new password for this user.
 
-    A change is accepted only where it takes effect: a live PPPoE service
-    that logs on to Check Networks' own RADIUS, while PPPoE is offered.
-    Anything else is `422` and nothing is changed:
+    We accept a change only where it takes effect. That is a live PPPoE
+    service that logs on to our own RADIUS, while PPPoE is offered.
+    Anything else is `422`, and nothing is changed. These are the cases:
 
-    - PPPoE is not offered (Check Networks has switched it off);
-    - the service is not live (suspended or cancelled);
-    - the service logs on at the carrier, which holds its password;
-    - the service does not log on with a password at all (IPoE).
+    - We have switched PPPoE off, so it is not offered.
+    - The service is not live (suspended or cancelled).
+    - The service logs on at the carrier, which holds its password.
+    - The service does not log on with a password at all (IPoE).
 
     A reference that is not one of your services is `404`, whatever the
     body holds.
 
     The password is 8 to 64 printable ASCII characters (letters, digits,
-    spaces and symbols), with no `'` or `\\`; the same rule as a password
-    chosen at provisioning.
+    spaces and symbols), with no `'` or `\\`. The same rule applies to a
+    password chosen at provisioning.
 
-    The service keeps its current session and re-authenticates with the new
-    password the next time it connects, so the CPE has to be reconfigured to
-    match. Changes are recorded against the service in the same way as reads.
+    The service keeps its current session. It re-authenticates with the new
+    password the next time it connects, so you must reconfigure the CPE to
+    match. We record changes against the service, as we do reads.
 
     Args:
         ref (str):
@@ -294,27 +294,27 @@ async def asyncio(
 ) -> Error | PatchDataRadiusUserPasswordResponse200 | None:
     """ Change a User's Password
 
-     Set a new password for this user.
+     Sets a new password for this user.
 
-    A change is accepted only where it takes effect: a live PPPoE service
-    that logs on to Check Networks' own RADIUS, while PPPoE is offered.
-    Anything else is `422` and nothing is changed:
+    We accept a change only where it takes effect. That is a live PPPoE
+    service that logs on to our own RADIUS, while PPPoE is offered.
+    Anything else is `422`, and nothing is changed. These are the cases:
 
-    - PPPoE is not offered (Check Networks has switched it off);
-    - the service is not live (suspended or cancelled);
-    - the service logs on at the carrier, which holds its password;
-    - the service does not log on with a password at all (IPoE).
+    - We have switched PPPoE off, so it is not offered.
+    - The service is not live (suspended or cancelled).
+    - The service logs on at the carrier, which holds its password.
+    - The service does not log on with a password at all (IPoE).
 
     A reference that is not one of your services is `404`, whatever the
     body holds.
 
     The password is 8 to 64 printable ASCII characters (letters, digits,
-    spaces and symbols), with no `'` or `\\`; the same rule as a password
-    chosen at provisioning.
+    spaces and symbols), with no `'` or `\\`. The same rule applies to a
+    password chosen at provisioning.
 
-    The service keeps its current session and re-authenticates with the new
-    password the next time it connects, so the CPE has to be reconfigured to
-    match. Changes are recorded against the service in the same way as reads.
+    The service keeps its current session. It re-authenticates with the new
+    password the next time it connects, so you must reconfigure the CPE to
+    match. We record changes against the service, as we do reads.
 
     Args:
         ref (str):

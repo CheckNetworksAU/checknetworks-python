@@ -122,12 +122,14 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Save the statement's text. A field you leave out keeps its value; send
-    null or an empty string to clear one. Approval belongs to the wording
-    that was approved, so changing any of the six wording fields revokes it
-    and takes the statement off your portal until it is approved and
-    published again; `approvalRevoked` says when that happened.
-    `interimNotice` and `supportAvailableFrom` do not touch approval.
+    Saves the statement's text. A field you leave out keeps its value. Send
+    null or an empty string to clear one.
+
+    Approval belongs to the wording that was approved. Changing any of the
+    six wording fields revokes it and takes the statement off your portal
+    until it is approved and published again. `approvalRevoked` says when
+    that happened. `interimNotice` and `supportAvailableFrom` do not touch
+    approval.
 
     Args:
         idempotency_key (str | Unset):
@@ -165,12 +167,14 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Save the statement's text. A field you leave out keeps its value; send
-    null or an empty string to clear one. Approval belongs to the wording
-    that was approved, so changing any of the six wording fields revokes it
-    and takes the statement off your portal until it is approved and
-    published again; `approvalRevoked` says when that happened.
-    `interimNotice` and `supportAvailableFrom` do not touch approval.
+    Saves the statement's text. A field you leave out keeps its value. Send
+    null or an empty string to clear one.
+
+    Approval belongs to the wording that was approved. Changing any of the
+    six wording fields revokes it and takes the statement off your portal
+    until it is approved and published again. `approvalRevoked` says when
+    that happened. `interimNotice` and `supportAvailableFrom` do not touch
+    approval.
 
     Args:
         idempotency_key (str | Unset):
@@ -203,12 +207,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Save the statement's text. A field you leave out keeps its value; send
-    null or an empty string to clear one. Approval belongs to the wording
-    that was approved, so changing any of the six wording fields revokes it
-    and takes the statement off your portal until it is approved and
-    published again; `approvalRevoked` says when that happened.
-    `interimNotice` and `supportAvailableFrom` do not touch approval.
+    Saves the statement's text. A field you leave out keeps its value. Send
+    null or an empty string to clear one.
+
+    Approval belongs to the wording that was approved. Changing any of the
+    six wording fields revokes it and takes the statement off your portal
+    until it is approved and published again. `approvalRevoked` says when
+    that happened. `interimNotice` and `supportAvailableFrom` do not touch
+    approval.
 
     Args:
         idempotency_key (str | Unset):
@@ -246,12 +252,14 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Save the statement's text. A field you leave out keeps its value; send
-    null or an empty string to clear one. Approval belongs to the wording
-    that was approved, so changing any of the six wording fields revokes it
-    and takes the statement off your portal until it is approved and
-    published again; `approvalRevoked` says when that happened.
-    `interimNotice` and `supportAvailableFrom` do not touch approval.
+    Saves the statement's text. A field you leave out keeps its value. Send
+    null or an empty string to clear one.
+
+    Approval belongs to the wording that was approved. Changing any of the
+    six wording fields revokes it and takes the statement off your portal
+    until it is approved and published again. `approvalRevoked` says when
+    that happened. `interimNotice` and `supportAvailableFrom` do not touch
+    approval.
 
     Args:
         idempotency_key (str | Unset):

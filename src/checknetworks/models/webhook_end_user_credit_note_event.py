@@ -27,18 +27,19 @@ T = TypeVar("T", bound="WebhookEndUserCreditNoteEvent")
 
 @_attrs_define
 class WebhookEndUserCreditNoteEvent:
-    """ The delivery envelope for `endUser.creditNote.issued`: a credit note you issued on one of your bills to an end user,
-    by hand, as a service credit or as the outcome of the end user's dispute. It is on the end user's account from that
-    moment. Credit notes we issue to you send `creditNote.issued` instead. Only for an account that bills its end users.
+    """ The delivery envelope for `endUser.creditNote.issued`. It covers a credit note you issued on one of your bills to an
+    end user. You may have issued it by hand, as a service credit, or as the outcome of the end user's dispute. It is on
+    the end user's account from that moment. Credit notes we issue to you send `creditNote.issued` instead. Only for an
+    account that bills its end users.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookEndUserCreditNoteEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookEndUserCreditNoteEventData):
      """

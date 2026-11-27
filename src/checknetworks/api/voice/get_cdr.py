@@ -102,8 +102,8 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One call detail record. Another account's call and an unknown id both
-    answer `404`.
+    Returns one call detail record. Another account's call and an unknown id
+    both answer `404`.
 
     Args:
         cgrid (str):
@@ -138,8 +138,8 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    One call detail record. Another account's call and an unknown id both
-    answer `404`.
+    Returns one call detail record. Another account's call and an unknown id
+    both answer `404`.
 
     Args:
         cgrid (str):
@@ -169,8 +169,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One call detail record. Another account's call and an unknown id both
-    answer `404`.
+    Returns one call detail record. Another account's call and an unknown id
+    both answer `404`.
 
     Args:
         cgrid (str):
@@ -205,8 +205,8 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    One call detail record. Another account's call and an unknown id both
-    answer `404`.
+    Returns one call detail record. Another account's call and an unknown id
+    both answer `404`.
 
     Args:
         cgrid (str):

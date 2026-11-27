@@ -24,10 +24,10 @@ T = TypeVar("T", bound="PatchProductBody")
 class PatchProductBody:
     """ 
         Attributes:
-            customer_reference (None | str | Unset): Change the Customer Reference for this Product Instance. Pass null to
+            customer_reference (None | str | Unset): Changes the Customer Reference for this Product Instance. Send null to
                 clear it.
-            end_user (None | str | Unset): Change the End User this Product Instance is associated to. Specify the End User
-                Number of one of your End User records (as shown in the portal). Pass null to unlink the End User.
+            end_user (None | str | Unset): Changes the End User this Product Instance is linked to. Send the End User Number
+                of one of your End User records, as the portal shows it. Send null to unlink the End User.
      """
 
     customer_reference: None | str | Unset = UNSET

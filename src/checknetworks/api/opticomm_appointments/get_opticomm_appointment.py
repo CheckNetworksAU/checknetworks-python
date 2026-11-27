@@ -109,9 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One appointment — the carrier's own `Appointment` document, served
-    from the held document. Unknown and other accounts' references both
-    answer 404.
+    Returns one appointment as the carrier's own `Appointment` document. We
+    serve it from the document we hold. An unknown reference and another
+    account's reference both answer 404.
 
     Args:
         appointment_id (str):
@@ -146,9 +146,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One appointment — the carrier's own `Appointment` document, served
-    from the held document. Unknown and other accounts' references both
-    answer 404.
+    Returns one appointment as the carrier's own `Appointment` document. We
+    serve it from the document we hold. An unknown reference and another
+    account's reference both answer 404.
 
     Args:
         appointment_id (str):
@@ -178,9 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One appointment — the carrier's own `Appointment` document, served
-    from the held document. Unknown and other accounts' references both
-    answer 404.
+    Returns one appointment as the carrier's own `Appointment` document. We
+    serve it from the document we hold. An unknown reference and another
+    account's reference both answer 404.
 
     Args:
         appointment_id (str):
@@ -215,9 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One appointment — the carrier's own `Appointment` document, served
-    from the held document. Unknown and other accounts' references both
-    answer 404.
+    Returns one appointment as the carrier's own `Appointment` document. We
+    serve it from the document we hold. An unknown reference and another
+    account's reference both answer 404.
 
     Args:
         appointment_id (str):

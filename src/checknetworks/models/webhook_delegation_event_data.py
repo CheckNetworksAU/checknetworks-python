@@ -29,9 +29,9 @@ class WebhookDelegationEventData:
         Attributes:
             delegation_id (UUID): The delegation's id, as the delegation calls give it.
             action (WebhookDelegationEventDataAction): The step that was done.
-            port_reference (None | str): The port's reference, for `confirmPort` and `confirmAuthority`; null otherwise.
+            port_reference (None | str): The port's reference, for `confirmPort` and `confirmAuthority`. Null otherwise.
                 Example: LNP-7K2M9Q.
-            order_id (None | str): The data order's id, for `pickAppointment`; null otherwise. Example: ORD000000000123.
+            order_id (None | str): The data order's id, for `pickAppointment`. Null otherwise. Example: ORD000000000123.
             used_at (datetime.datetime):
      """
 

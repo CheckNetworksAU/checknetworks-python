@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_data_delayed_order_body import PostDataDelayedOrderBody
 from ...models.post_data_delayed_order_response_201 import PostDataDelayedOrderResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostDataDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -127,7 +129,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataDelayedOrderResponse201]:
     """ Create a Delayed Order
@@ -136,23 +138,24 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Places a Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. Creation is
-    Opticomm-shaped today (the one network whose delayed lane is Check
-    Networks' own; nbn delayed orders are the carrier's surface at
-    /nbn/orders/delayed). Use the Opticomm Service Qualification API to
-    find selectable options first.
+    Places a Connect order and holds it until `submitTimestamp`. Nothing is
+    sent to the carrier until then. You can create only Opticomm orders
+    here today. Opticomm is the one network whose delayed lane is ours. For
+    nbn, the delayed orders are the carrier's own, at /nbn/orders/delayed.
+    Use the Opticomm Service Qualification API first to find the options you
+    can select.
 
     The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
-    billing when the carrier accepts the order, once it is sent.
+    does. If you leave out `addons`, the plan's default add-ons are
+    attached. A list attaches exactly that list. An empty list attaches
+    none. Add-ons start billing when the carrier accepts the order, once we
+    send it.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    Before submission you can reschedule a Delayed Order, submit it
+    immediately, or cancel it at no cost.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataDelayedOrderBody):
 
     Raises:
@@ -180,7 +183,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDataDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataDelayedOrderResponse201 | None:
     """ Create a Delayed Order
@@ -189,23 +192,24 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Places a Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. Creation is
-    Opticomm-shaped today (the one network whose delayed lane is Check
-    Networks' own; nbn delayed orders are the carrier's surface at
-    /nbn/orders/delayed). Use the Opticomm Service Qualification API to
-    find selectable options first.
+    Places a Connect order and holds it until `submitTimestamp`. Nothing is
+    sent to the carrier until then. You can create only Opticomm orders
+    here today. Opticomm is the one network whose delayed lane is ours. For
+    nbn, the delayed orders are the carrier's own, at /nbn/orders/delayed.
+    Use the Opticomm Service Qualification API first to find the options you
+    can select.
 
     The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
-    billing when the carrier accepts the order, once it is sent.
+    does. If you leave out `addons`, the plan's default add-ons are
+    attached. A list attaches exactly that list. An empty list attaches
+    none. Add-ons start billing when the carrier accepts the order, once we
+    send it.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    Before submission you can reschedule a Delayed Order, submit it
+    immediately, or cancel it at no cost.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataDelayedOrderBody):
 
     Raises:
@@ -228,7 +232,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataDelayedOrderResponse201]:
     """ Create a Delayed Order
@@ -237,23 +241,24 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Places a Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. Creation is
-    Opticomm-shaped today (the one network whose delayed lane is Check
-    Networks' own; nbn delayed orders are the carrier's surface at
-    /nbn/orders/delayed). Use the Opticomm Service Qualification API to
-    find selectable options first.
+    Places a Connect order and holds it until `submitTimestamp`. Nothing is
+    sent to the carrier until then. You can create only Opticomm orders
+    here today. Opticomm is the one network whose delayed lane is ours. For
+    nbn, the delayed orders are the carrier's own, at /nbn/orders/delayed.
+    Use the Opticomm Service Qualification API first to find the options you
+    can select.
 
     The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
-    billing when the carrier accepts the order, once it is sent.
+    does. If you leave out `addons`, the plan's default add-ons are
+    attached. A list attaches exactly that list. An empty list attaches
+    none. Add-ons start billing when the carrier accepts the order, once we
+    send it.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    Before submission you can reschedule a Delayed Order, submit it
+    immediately, or cancel it at no cost.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataDelayedOrderBody):
 
     Raises:
@@ -281,7 +286,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDataDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataDelayedOrderResponse201 | None:
     """ Create a Delayed Order
@@ -290,23 +295,24 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Places a Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. Creation is
-    Opticomm-shaped today (the one network whose delayed lane is Check
-    Networks' own; nbn delayed orders are the carrier's surface at
-    /nbn/orders/delayed). Use the Opticomm Service Qualification API to
-    find selectable options first.
+    Places a Connect order and holds it until `submitTimestamp`. Nothing is
+    sent to the carrier until then. You can create only Opticomm orders
+    here today. Opticomm is the one network whose delayed lane is ours. For
+    nbn, the delayed orders are the carrier's own, at /nbn/orders/delayed.
+    Use the Opticomm Service Qualification API first to find the options you
+    can select.
 
     The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
-    billing when the carrier accepts the order, once it is sent.
+    does. If you leave out `addons`, the plan's default add-ons are
+    attached. A list attaches exactly that list. An empty list attaches
+    none. Add-ons start billing when the carrier accepts the order, once we
+    send it.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    Before submission you can reschedule a Delayed Order, submit it
+    immediately, or cancel it at no cost.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataDelayedOrderBody):
 
     Raises:

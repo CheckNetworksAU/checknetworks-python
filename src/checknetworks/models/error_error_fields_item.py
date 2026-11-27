@@ -22,7 +22,7 @@ T = TypeVar("T", bound="ErrorErrorFieldsItem")
 class ErrorErrorFieldsItem:
     """ 
         Attributes:
-            field (str): The input's name; nested inputs use dots, e.g. `address.postcode`. Example: locationId.
+            field (str): The input's name. A nested input uses dots, such as `address.postcode`. Example: locationId.
             reason (str):  Example: The location id field is required..
      """
 

@@ -22,15 +22,14 @@ T = TypeVar("T", bound="GetAccountResponse200ResultEntityDetails")
 
 @_attrs_define
 class GetAccountResponse200ResultEntityDetails:
-    """ Your Legal Entity Details as recorded with Check Networks
+    """ Your legal entity details as recorded with Check Networks.
 
         Attributes:
-            legal_name (str | Unset): Your Entity's Legal Name
-            business_name (None | str | Unset): Your Entity's Trading Name. Null when you trade under your legal name — it
-                is not repeated here.
-            abn (None | str | Unset): Your Entity's ABN - Only valid for AU Clients. Null when we hold none.
-            acn (None | str | Unset): Your Entity's ACN - Only valid for AU Clients. Null when we hold none.
-            entity_type (None | str | Unset): Your Entity Type. Null when it is not recorded.
+            legal_name (str | Unset): Your entity's legal name.
+            business_name (None | str | Unset): Your entity's trading name. Null when you trade under your legal name.
+            abn (None | str | Unset): Your entity's ABN. Only valid for AU clients. Null when we hold none.
+            acn (None | str | Unset): Your entity's ACN. Only valid for AU clients. Null when we hold none.
+            entity_type (None | str | Unset): Your entity type. Null when it is not recorded.
      """
 
     legal_name: str | Unset = UNSET

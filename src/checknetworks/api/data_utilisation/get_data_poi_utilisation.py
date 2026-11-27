@@ -138,20 +138,20 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    A POI's utilisation over a window, the series the portal's Utilisation
-    chart draws: the NNI's traffic (every supplier link into the POI,
-    summed) and the POI's traffic on its outer tag on our BNG, in Mbps, with
-    the NNI's planned capacity. Both are the whole POI, every customer's
-    traffic, so you can see whether congestion is ours before you raise a
-    fault.
+    Returns a POI's utilisation over a window. It is the series the portal's
+    Utilisation chart draws, in Mbps. It has the NNI's traffic (every
+    supplier link into the POI, summed) and the POI's traffic on its outer
+    tag on our BNG. It also has the NNI's planned capacity. Both traffic
+    figures cover the whole POI and every customer's traffic. You can use
+    them to see whether congestion is ours before you raise a fault.
 
     The window is the last 24 hours unless you send `from` and `to`. It can
-    reach back at most 30 days, and its points are as far apart as the
-    portal's chart for that length: 5 minutes up to 24 hours, 30 minutes up
-    to 7 days, 2 hours up to 30 days.
+    reach back at most 30 days. Its points are as far apart as the portal's
+    chart for that length: 5 minutes up to 24 hours, 30 minutes up to 7
+    days, 2 hours up to 30 days.
 
-    A POI where your account has no live data service answers 404. When our
-    monitoring cannot be read the call answers 503; try again shortly.
+    A POI where your account has no live data service answers 404. When we
+    can't read our monitoring, the call answers 503. Try again shortly.
 
     Args:
         code (str):  Example: 4IPS.
@@ -192,20 +192,20 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    A POI's utilisation over a window, the series the portal's Utilisation
-    chart draws: the NNI's traffic (every supplier link into the POI,
-    summed) and the POI's traffic on its outer tag on our BNG, in Mbps, with
-    the NNI's planned capacity. Both are the whole POI, every customer's
-    traffic, so you can see whether congestion is ours before you raise a
-    fault.
+    Returns a POI's utilisation over a window. It is the series the portal's
+    Utilisation chart draws, in Mbps. It has the NNI's traffic (every
+    supplier link into the POI, summed) and the POI's traffic on its outer
+    tag on our BNG. It also has the NNI's planned capacity. Both traffic
+    figures cover the whole POI and every customer's traffic. You can use
+    them to see whether congestion is ours before you raise a fault.
 
     The window is the last 24 hours unless you send `from` and `to`. It can
-    reach back at most 30 days, and its points are as far apart as the
-    portal's chart for that length: 5 minutes up to 24 hours, 30 minutes up
-    to 7 days, 2 hours up to 30 days.
+    reach back at most 30 days. Its points are as far apart as the portal's
+    chart for that length: 5 minutes up to 24 hours, 30 minutes up to 7
+    days, 2 hours up to 30 days.
 
-    A POI where your account has no live data service answers 404. When our
-    monitoring cannot be read the call answers 503; try again shortly.
+    A POI where your account has no live data service answers 404. When we
+    can't read our monitoring, the call answers 503. Try again shortly.
 
     Args:
         code (str):  Example: 4IPS.
@@ -241,20 +241,20 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    A POI's utilisation over a window, the series the portal's Utilisation
-    chart draws: the NNI's traffic (every supplier link into the POI,
-    summed) and the POI's traffic on its outer tag on our BNG, in Mbps, with
-    the NNI's planned capacity. Both are the whole POI, every customer's
-    traffic, so you can see whether congestion is ours before you raise a
-    fault.
+    Returns a POI's utilisation over a window. It is the series the portal's
+    Utilisation chart draws, in Mbps. It has the NNI's traffic (every
+    supplier link into the POI, summed) and the POI's traffic on its outer
+    tag on our BNG. It also has the NNI's planned capacity. Both traffic
+    figures cover the whole POI and every customer's traffic. You can use
+    them to see whether congestion is ours before you raise a fault.
 
     The window is the last 24 hours unless you send `from` and `to`. It can
-    reach back at most 30 days, and its points are as far apart as the
-    portal's chart for that length: 5 minutes up to 24 hours, 30 minutes up
-    to 7 days, 2 hours up to 30 days.
+    reach back at most 30 days. Its points are as far apart as the portal's
+    chart for that length: 5 minutes up to 24 hours, 30 minutes up to 7
+    days, 2 hours up to 30 days.
 
-    A POI where your account has no live data service answers 404. When our
-    monitoring cannot be read the call answers 503; try again shortly.
+    A POI where your account has no live data service answers 404. When we
+    can't read our monitoring, the call answers 503. Try again shortly.
 
     Args:
         code (str):  Example: 4IPS.
@@ -295,20 +295,20 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    A POI's utilisation over a window, the series the portal's Utilisation
-    chart draws: the NNI's traffic (every supplier link into the POI,
-    summed) and the POI's traffic on its outer tag on our BNG, in Mbps, with
-    the NNI's planned capacity. Both are the whole POI, every customer's
-    traffic, so you can see whether congestion is ours before you raise a
-    fault.
+    Returns a POI's utilisation over a window. It is the series the portal's
+    Utilisation chart draws, in Mbps. It has the NNI's traffic (every
+    supplier link into the POI, summed) and the POI's traffic on its outer
+    tag on our BNG. It also has the NNI's planned capacity. Both traffic
+    figures cover the whole POI and every customer's traffic. You can use
+    them to see whether congestion is ours before you raise a fault.
 
     The window is the last 24 hours unless you send `from` and `to`. It can
-    reach back at most 30 days, and its points are as far apart as the
-    portal's chart for that length: 5 minutes up to 24 hours, 30 minutes up
-    to 7 days, 2 hours up to 30 days.
+    reach back at most 30 days. Its points are as far apart as the portal's
+    chart for that length: 5 minutes up to 24 hours, 30 minutes up to 7
+    days, 2 hours up to 30 days.
 
-    A POI where your account has no live data service answers 404. When our
-    monitoring cannot be read the call answers 503; try again shortly.
+    A POI where your account has no live data service answers 404. When we
+    can't read our monitoring, the call answers 503. Try again shortly.
 
     Args:
         code (str):  Example: 4IPS.

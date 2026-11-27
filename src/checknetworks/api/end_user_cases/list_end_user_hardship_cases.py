@@ -151,15 +151,15 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    Your end users' financial hardship cases, newest first.
+    Lists your end users' financial hardship cases, newest first.
     `assessmentDueBefore` lists the applications still to assess whose
     deadline falls on or before that day.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
     Hardship) Industry Standard 2024 as one in the portal. You are the end
-    user's supplier and responsible for meeting them: the deadlines, the
-    options you offer, and the notices.
+    user's supplier, and you are responsible for meeting them. They cover
+    the deadlines, the options you offer, and the notices.
 
     Args:
         end_user (str | Unset):
@@ -206,15 +206,15 @@ def sync(
 
      >**Required Scope(s):** retail-cases:read
 
-    Your end users' financial hardship cases, newest first.
+    Lists your end users' financial hardship cases, newest first.
     `assessmentDueBefore` lists the applications still to assess whose
     deadline falls on or before that day.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
     Hardship) Industry Standard 2024 as one in the portal. You are the end
-    user's supplier and responsible for meeting them: the deadlines, the
-    options you offer, and the notices.
+    user's supplier, and you are responsible for meeting them. They cover
+    the deadlines, the options you offer, and the notices.
 
     Args:
         end_user (str | Unset):
@@ -256,15 +256,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    Your end users' financial hardship cases, newest first.
+    Lists your end users' financial hardship cases, newest first.
     `assessmentDueBefore` lists the applications still to assess whose
     deadline falls on or before that day.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
     Hardship) Industry Standard 2024 as one in the portal. You are the end
-    user's supplier and responsible for meeting them: the deadlines, the
-    options you offer, and the notices.
+    user's supplier, and you are responsible for meeting them. They cover
+    the deadlines, the options you offer, and the notices.
 
     Args:
         end_user (str | Unset):
@@ -311,15 +311,15 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:read
 
-    Your end users' financial hardship cases, newest first.
+    Lists your end users' financial hardship cases, newest first.
     `assessmentDueBefore` lists the applications still to assess whose
     deadline falls on or before that day.
 
     **Your obligations.** A hardship case read or decided through the API
     carries the same obligations under the Telecommunications (Financial
     Hardship) Industry Standard 2024 as one in the portal. You are the end
-    user's supplier and responsible for meeting them: the deadlines, the
-    options you offer, and the notices.
+    user's supplier, and you are responsible for meeting them. They cover
+    the deadlines, the options you offer, and the notices.
 
     Args:
         end_user (str | Unset):

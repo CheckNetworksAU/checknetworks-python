@@ -96,13 +96,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if response.status_code == 502:
         response_502 = Error.from_dict(response.json())
 
@@ -143,19 +136,27 @@ def sync_detailed(
 
      >**Required Scope(s):** sms:send
 
-    Send an SMS message from a sender on your account.
+    Sends an SMS message from a sender on your account.
 
-    The `from` sender must be either a DID on your account that has SMS enabled (check via `GET
-    /numbers` — the `smsEnabled` field), or another sender approved for your account (a number ported
-    for SMS, or an alphanumeric Sender ID). Request approval for any other sender with `POST
-    /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is `sender_not_approved`.
+    The `from` sender must be one of two things. It can be a DID on your account that has SMS enabled.
+    Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
+    account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
+    other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
+    `sender_not_approved`.
 
-    **A send is always idempotent.** At a flat rate-limit tier, a stuck client-side retry loop against
-    an un-deduplicated send can bill and deliver the same message hundreds of times over. Send an
-    `Idempotency-Key`, the mechanism in the Idempotency guide above, and a retry with the same key
-    returns the original send's result instead of sending again. An integration that can't send the
-    header may leave it out: a key is then made from the request and the current minute, so the same
-    message from the same sender to the same number within that minute is sent once.
+    A key limited to one end user sends only from that end user's own senders. That is a mobile number
+    they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
+    `403`. The message is recorded against the end user, so it counts on their bill.
+
+    **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
+    message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
+    Idempotency guide above describes. A retry with the same key returns the original send's result
+    instead of sending again. If your integration cannot send the header, you can leave it out. We then
+    make a key from the request and the current minute. The same message from the same sender to the
+    same number within that minute is sent once.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#sms), send to its test numbers,
+    each with a fixed outcome.
 
     Args:
         idempotency_key (str | Unset):
@@ -193,19 +194,27 @@ def sync(
 
      >**Required Scope(s):** sms:send
 
-    Send an SMS message from a sender on your account.
+    Sends an SMS message from a sender on your account.
 
-    The `from` sender must be either a DID on your account that has SMS enabled (check via `GET
-    /numbers` — the `smsEnabled` field), or another sender approved for your account (a number ported
-    for SMS, or an alphanumeric Sender ID). Request approval for any other sender with `POST
-    /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is `sender_not_approved`.
+    The `from` sender must be one of two things. It can be a DID on your account that has SMS enabled.
+    Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
+    account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
+    other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
+    `sender_not_approved`.
 
-    **A send is always idempotent.** At a flat rate-limit tier, a stuck client-side retry loop against
-    an un-deduplicated send can bill and deliver the same message hundreds of times over. Send an
-    `Idempotency-Key`, the mechanism in the Idempotency guide above, and a retry with the same key
-    returns the original send's result instead of sending again. An integration that can't send the
-    header may leave it out: a key is then made from the request and the current minute, so the same
-    message from the same sender to the same number within that minute is sent once.
+    A key limited to one end user sends only from that end user's own senders. That is a mobile number
+    they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
+    `403`. The message is recorded against the end user, so it counts on their bill.
+
+    **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
+    message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
+    Idempotency guide above describes. A retry with the same key returns the original send's result
+    instead of sending again. If your integration cannot send the header, you can leave it out. We then
+    make a key from the request and the current minute. The same message from the same sender to the
+    same number within that minute is sent once.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#sms), send to its test numbers,
+    each with a fixed outcome.
 
     Args:
         idempotency_key (str | Unset):
@@ -238,19 +247,27 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** sms:send
 
-    Send an SMS message from a sender on your account.
+    Sends an SMS message from a sender on your account.
 
-    The `from` sender must be either a DID on your account that has SMS enabled (check via `GET
-    /numbers` — the `smsEnabled` field), or another sender approved for your account (a number ported
-    for SMS, or an alphanumeric Sender ID). Request approval for any other sender with `POST
-    /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is `sender_not_approved`.
+    The `from` sender must be one of two things. It can be a DID on your account that has SMS enabled.
+    Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
+    account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
+    other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
+    `sender_not_approved`.
 
-    **A send is always idempotent.** At a flat rate-limit tier, a stuck client-side retry loop against
-    an un-deduplicated send can bill and deliver the same message hundreds of times over. Send an
-    `Idempotency-Key`, the mechanism in the Idempotency guide above, and a retry with the same key
-    returns the original send's result instead of sending again. An integration that can't send the
-    header may leave it out: a key is then made from the request and the current minute, so the same
-    message from the same sender to the same number within that minute is sent once.
+    A key limited to one end user sends only from that end user's own senders. That is a mobile number
+    they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
+    `403`. The message is recorded against the end user, so it counts on their bill.
+
+    **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
+    message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
+    Idempotency guide above describes. A retry with the same key returns the original send's result
+    instead of sending again. If your integration cannot send the header, you can leave it out. We then
+    make a key from the request and the current minute. The same message from the same sender to the
+    same number within that minute is sent once.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#sms), send to its test numbers,
+    each with a fixed outcome.
 
     Args:
         idempotency_key (str | Unset):
@@ -288,19 +305,27 @@ async def asyncio(
 
      >**Required Scope(s):** sms:send
 
-    Send an SMS message from a sender on your account.
+    Sends an SMS message from a sender on your account.
 
-    The `from` sender must be either a DID on your account that has SMS enabled (check via `GET
-    /numbers` — the `smsEnabled` field), or another sender approved for your account (a number ported
-    for SMS, or an alphanumeric Sender ID). Request approval for any other sender with `POST
-    /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is `sender_not_approved`.
+    The `from` sender must be one of two things. It can be a DID on your account that has SMS enabled.
+    Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
+    account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
+    other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
+    `sender_not_approved`.
 
-    **A send is always idempotent.** At a flat rate-limit tier, a stuck client-side retry loop against
-    an un-deduplicated send can bill and deliver the same message hundreds of times over. Send an
-    `Idempotency-Key`, the mechanism in the Idempotency guide above, and a retry with the same key
-    returns the original send's result instead of sending again. An integration that can't send the
-    header may leave it out: a key is then made from the request and the current minute, so the same
-    message from the same sender to the same number within that minute is sent once.
+    A key limited to one end user sends only from that end user's own senders. That is a mobile number
+    they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
+    `403`. The message is recorded against the end user, so it counts on their bill.
+
+    **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
+    message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
+    Idempotency guide above describes. A retry with the same key returns the original send's result
+    instead of sending again. If your integration cannot send the header, you can leave it out. We then
+    make a key from the request and the current minute. The same message from the same sender to the
+    same number within that minute is sent once.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#sms), send to its test numbers,
+    each with a fixed outcome.
 
     Args:
         idempotency_key (str | Unset):

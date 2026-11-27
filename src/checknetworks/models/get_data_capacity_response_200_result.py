@@ -23,8 +23,8 @@ class GetDataCapacityResponse200Result:
     """ 
         Attributes:
             loc_id (str):
-            has_capacity (bool): True when the path has room for the services asked about, false when ordering them would
-                take it past what it is sized for.
+            has_capacity (bool): True when the path has room for the services you asked about. False when ordering them
+                would take it past what it is sized for.
      """
 
     loc_id: str

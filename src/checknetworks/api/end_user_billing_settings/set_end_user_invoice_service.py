@@ -116,9 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set the service's own billing label, PO number and cost centre on this
-    end user's invoices. Only the fields sent change; null or blank clears
-    one. It applies from the next invoice.
+    Sets the service's own billing label, PO number and cost centre on this
+    end user's invoices. Only the fields you send change. Null or blank
+    clears one. The change applies from the next invoice.
 
     Args:
         end_user (str):
@@ -165,9 +165,9 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Set the service's own billing label, PO number and cost centre on this
-    end user's invoices. Only the fields sent change; null or blank clears
-    one. It applies from the next invoice.
+    Sets the service's own billing label, PO number and cost centre on this
+    end user's invoices. Only the fields you send change. Null or blank
+    clears one. The change applies from the next invoice.
 
     Args:
         end_user (str):
@@ -209,9 +209,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set the service's own billing label, PO number and cost centre on this
-    end user's invoices. Only the fields sent change; null or blank clears
-    one. It applies from the next invoice.
+    Sets the service's own billing label, PO number and cost centre on this
+    end user's invoices. Only the fields you send change. Null or blank
+    clears one. The change applies from the next invoice.
 
     Args:
         end_user (str):
@@ -258,9 +258,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Set the service's own billing label, PO number and cost centre on this
-    end user's invoices. Only the fields sent change; null or blank clears
-    one. It applies from the next invoice.
+    Sets the service's own billing label, PO number and cost centre on this
+    end user's invoices. Only the fields you send change. Null or blank
+    clears one. The change applies from the next invoice.
 
     Args:
         end_user (str):

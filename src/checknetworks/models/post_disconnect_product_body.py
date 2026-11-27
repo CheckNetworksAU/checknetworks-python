@@ -22,7 +22,7 @@ T = TypeVar("T", bound="PostDisconnectProductBody")
 class PostDisconnectProductBody:
     """ 
         Attributes:
-            product_id (str): NBN Product Instance ID of the product to be disconnected. Example: PRI000000000000.
+            product_id (str): The nbn Product Instance ID of the product to disconnect. Example: PRI000000000000.
      """
 
     product_id: str

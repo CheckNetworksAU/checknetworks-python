@@ -143,14 +143,15 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Up to five numbers, or for a block the block you would get, that you can
-    order now, each with its monthly and setup price per number, as the
-    portal's Order Numbers page shows them. Our own stock first. Where we hold
-    none for an Australian geographic number, our supplier's offer, which
-    reserves nothing until you order it with its `offerId`; never inside a
-    bundle.
+    Returns up to five numbers you can order now. For a block, it returns the
+    block you would get. Each comes with its monthly and setup price per
+    number, as the portal's Order Numbers page shows them. Our own stock comes
+    first. If we hold none for an Australian geographic number, you get an
+    `offer` instead. It reserves nothing until you order it with its
+    `offerId`. An offer is never made inside a bundle.
 
-    Hold a single number of ours with `POST /numbers/holds`, then order it.
+    To reserve a single number of ours, hold it with `POST /numbers/holds`,
+    then order it.
 
     Args:
         type_ (SearchAvailableNumbersType):
@@ -194,14 +195,15 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Up to five numbers, or for a block the block you would get, that you can
-    order now, each with its monthly and setup price per number, as the
-    portal's Order Numbers page shows them. Our own stock first. Where we hold
-    none for an Australian geographic number, our supplier's offer, which
-    reserves nothing until you order it with its `offerId`; never inside a
-    bundle.
+    Returns up to five numbers you can order now. For a block, it returns the
+    block you would get. Each comes with its monthly and setup price per
+    number, as the portal's Order Numbers page shows them. Our own stock comes
+    first. If we hold none for an Australian geographic number, you get an
+    `offer` instead. It reserves nothing until you order it with its
+    `offerId`. An offer is never made inside a bundle.
 
-    Hold a single number of ours with `POST /numbers/holds`, then order it.
+    To reserve a single number of ours, hold it with `POST /numbers/holds`,
+    then order it.
 
     Args:
         type_ (SearchAvailableNumbersType):
@@ -240,14 +242,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Up to five numbers, or for a block the block you would get, that you can
-    order now, each with its monthly and setup price per number, as the
-    portal's Order Numbers page shows them. Our own stock first. Where we hold
-    none for an Australian geographic number, our supplier's offer, which
-    reserves nothing until you order it with its `offerId`; never inside a
-    bundle.
+    Returns up to five numbers you can order now. For a block, it returns the
+    block you would get. Each comes with its monthly and setup price per
+    number, as the portal's Order Numbers page shows them. Our own stock comes
+    first. If we hold none for an Australian geographic number, you get an
+    `offer` instead. It reserves nothing until you order it with its
+    `offerId`. An offer is never made inside a bundle.
 
-    Hold a single number of ours with `POST /numbers/holds`, then order it.
+    To reserve a single number of ours, hold it with `POST /numbers/holds`,
+    then order it.
 
     Args:
         type_ (SearchAvailableNumbersType):
@@ -291,14 +294,15 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Up to five numbers, or for a block the block you would get, that you can
-    order now, each with its monthly and setup price per number, as the
-    portal's Order Numbers page shows them. Our own stock first. Where we hold
-    none for an Australian geographic number, our supplier's offer, which
-    reserves nothing until you order it with its `offerId`; never inside a
-    bundle.
+    Returns up to five numbers you can order now. For a block, it returns the
+    block you would get. Each comes with its monthly and setup price per
+    number, as the portal's Order Numbers page shows them. Our own stock comes
+    first. If we hold none for an Australian geographic number, you get an
+    `offer` instead. It reserves nothing until you order it with its
+    `offerId`. An offer is never made inside a bundle.
 
-    Hold a single number of ours with `POST /numbers/holds`, then order it.
+    To reserve a single number of ours, hold it with `POST /numbers/holds`,
+    then order it.
 
     Args:
         type_ (SearchAvailableNumbersType):

@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.opticomm_product_order import OpticommProductOrder
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     order_id: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -130,7 +132,7 @@ def sync_detailed(
     order_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommProductOrder]:
     """ Cancel Product Order
@@ -139,14 +141,14 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel an in-flight order. Returns `200` with the cancelled
-    `ProductOrder`, as upstream does; `422` once the order has passed the
-    point of no return. To cease an ACTIVE service, submit a Disconnect
-    order instead.
+    Cancels an in-flight order. The call returns `200` with the cancelled
+    `ProductOrder`, as the carrier does. Once the order has passed the point
+    of no return, it is `422`. To cease an ACTIVE service, submit a
+    Disconnect order instead.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,7 +175,7 @@ def sync(
     order_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommProductOrder | None:
     """ Cancel Product Order
@@ -182,14 +184,14 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel an in-flight order. Returns `200` with the cancelled
-    `ProductOrder`, as upstream does; `422` once the order has passed the
-    point of no return. To cease an ACTIVE service, submit a Disconnect
-    order instead.
+    Cancels an in-flight order. The call returns `200` with the cancelled
+    `ProductOrder`, as the carrier does. Once the order has passed the point
+    of no return, it is `422`. To cease an ACTIVE service, submit a
+    Disconnect order instead.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,7 +213,7 @@ async def asyncio_detailed(
     order_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpticommProductOrder]:
     """ Cancel Product Order
@@ -220,14 +222,14 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel an in-flight order. Returns `200` with the cancelled
-    `ProductOrder`, as upstream does; `422` once the order has passed the
-    point of no return. To cease an ACTIVE service, submit a Disconnect
-    order instead.
+    Cancels an in-flight order. The call returns `200` with the cancelled
+    `ProductOrder`, as the carrier does. Once the order has passed the point
+    of no return, it is `422`. To cease an ACTIVE service, submit a
+    Disconnect order instead.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -254,7 +256,7 @@ async def asyncio(
     order_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpticommProductOrder | None:
     """ Cancel Product Order
@@ -263,14 +265,14 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel an in-flight order. Returns `200` with the cancelled
-    `ProductOrder`, as upstream does; `422` once the order has passed the
-    point of no return. To cease an ACTIVE service, submit a Disconnect
-    order instead.
+    Cancels an in-flight order. The call returns `200` with the cancelled
+    `ProductOrder`, as the carrier does. Once the order has passed the point
+    of no return, it is `422`. To cease an ACTIVE service, submit a
+    Disconnect order instead.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

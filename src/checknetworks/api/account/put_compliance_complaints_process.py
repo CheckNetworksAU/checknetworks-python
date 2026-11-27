@@ -122,13 +122,16 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Save the process. A field you leave out keeps its value; send null or an
-    empty string to clear one. Approval belongs to the summaries that were
-    approved, so changing either summary revokes it and takes the process
-    off your portal until it is approved and published again;
-    `approvalRevoked` says when that happened. The contact details do not
-    touch approval. `contactUrl` must be an `http` or `https` address, as it
-    is published as a link.
+    Saves the process. A field you leave out keeps its value. Send null or an
+    empty string to clear one.
+
+    Approval belongs to the summaries that were approved. Changing either
+    summary revokes it and takes the process off your portal until it is
+    approved and published again. `approvalRevoked` says when that happened.
+    The contact details do not touch approval.
+
+    `contactUrl` must be an `http` or `https` address, because we publish it
+    as a link.
 
     Args:
         idempotency_key (str | Unset):
@@ -166,13 +169,16 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Save the process. A field you leave out keeps its value; send null or an
-    empty string to clear one. Approval belongs to the summaries that were
-    approved, so changing either summary revokes it and takes the process
-    off your portal until it is approved and published again;
-    `approvalRevoked` says when that happened. The contact details do not
-    touch approval. `contactUrl` must be an `http` or `https` address, as it
-    is published as a link.
+    Saves the process. A field you leave out keeps its value. Send null or an
+    empty string to clear one.
+
+    Approval belongs to the summaries that were approved. Changing either
+    summary revokes it and takes the process off your portal until it is
+    approved and published again. `approvalRevoked` says when that happened.
+    The contact details do not touch approval.
+
+    `contactUrl` must be an `http` or `https` address, because we publish it
+    as a link.
 
     Args:
         idempotency_key (str | Unset):
@@ -205,13 +211,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Save the process. A field you leave out keeps its value; send null or an
-    empty string to clear one. Approval belongs to the summaries that were
-    approved, so changing either summary revokes it and takes the process
-    off your portal until it is approved and published again;
-    `approvalRevoked` says when that happened. The contact details do not
-    touch approval. `contactUrl` must be an `http` or `https` address, as it
-    is published as a link.
+    Saves the process. A field you leave out keeps its value. Send null or an
+    empty string to clear one.
+
+    Approval belongs to the summaries that were approved. Changing either
+    summary revokes it and takes the process off your portal until it is
+    approved and published again. `approvalRevoked` says when that happened.
+    The contact details do not touch approval.
+
+    `contactUrl` must be an `http` or `https` address, because we publish it
+    as a link.
 
     Args:
         idempotency_key (str | Unset):
@@ -249,13 +258,16 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Save the process. A field you leave out keeps its value; send null or an
-    empty string to clear one. Approval belongs to the summaries that were
-    approved, so changing either summary revokes it and takes the process
-    off your portal until it is approved and published again;
-    `approvalRevoked` says when that happened. The contact details do not
-    touch approval. `contactUrl` must be an `http` or `https` address, as it
-    is published as a link.
+    Saves the process. A field you leave out keeps its value. Send null or an
+    empty string to clear one.
+
+    Approval belongs to the summaries that were approved. Changing either
+    summary revokes it and takes the process off your portal until it is
+    approved and published again. `approvalRevoked` says when that happened.
+    The contact details do not touch approval.
+
+    `contactUrl` must be an `http` or `https` address, because we publish it
+    as a link.
 
     Args:
         idempotency_key (str | Unset):

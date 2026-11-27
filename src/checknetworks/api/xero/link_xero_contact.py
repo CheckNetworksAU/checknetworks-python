@@ -145,18 +145,17 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Link an end user to a contact in your Xero organisation, so their
-    invoices, credit notes and payments go to it. Entries waiting on a contact
-    for them are sent on the next push.
+    Links an end user to a contact in your Xero organisation. Their
+    invoices, credit notes and payments then go to that contact. Entries
+    waiting on a contact for them are sent on the next push.
 
-      - Send `contactId` to link a contact you chose (see Search Xero
-        Contacts). One Xero does not have is refused with `422`.
-      - Send `create: true` to create them in Xero instead. As the portal
-        does, a contact with their number, or exactly their name, is linked
-        rather than a second one made, and an archived one is refused with
-        `422`.
+    - Send `contactId` to link a contact you chose. See Search Xero
+      Contacts. A contact Xero does not have answers `422`.
+    - Send `create: true` to create them in Xero instead. As the portal
+      does, a contact with their number, or exactly their name, is linked
+      and no second one is made. An archived contact answers `422`.
 
-    Answers `409` while the account has no working Xero connection.
+    It answers `409` while the account has no working Xero connection.
 
     Args:
         end_user (str):
@@ -197,18 +196,17 @@ def sync(
 
      >**Required Scope(s):** integrations:update
 
-    Link an end user to a contact in your Xero organisation, so their
-    invoices, credit notes and payments go to it. Entries waiting on a contact
-    for them are sent on the next push.
+    Links an end user to a contact in your Xero organisation. Their
+    invoices, credit notes and payments then go to that contact. Entries
+    waiting on a contact for them are sent on the next push.
 
-      - Send `contactId` to link a contact you chose (see Search Xero
-        Contacts). One Xero does not have is refused with `422`.
-      - Send `create: true` to create them in Xero instead. As the portal
-        does, a contact with their number, or exactly their name, is linked
-        rather than a second one made, and an archived one is refused with
-        `422`.
+    - Send `contactId` to link a contact you chose. See Search Xero
+      Contacts. A contact Xero does not have answers `422`.
+    - Send `create: true` to create them in Xero instead. As the portal
+      does, a contact with their number, or exactly their name, is linked
+      and no second one is made. An archived contact answers `422`.
 
-    Answers `409` while the account has no working Xero connection.
+    It answers `409` while the account has no working Xero connection.
 
     Args:
         end_user (str):
@@ -244,18 +242,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Link an end user to a contact in your Xero organisation, so their
-    invoices, credit notes and payments go to it. Entries waiting on a contact
-    for them are sent on the next push.
+    Links an end user to a contact in your Xero organisation. Their
+    invoices, credit notes and payments then go to that contact. Entries
+    waiting on a contact for them are sent on the next push.
 
-      - Send `contactId` to link a contact you chose (see Search Xero
-        Contacts). One Xero does not have is refused with `422`.
-      - Send `create: true` to create them in Xero instead. As the portal
-        does, a contact with their number, or exactly their name, is linked
-        rather than a second one made, and an archived one is refused with
-        `422`.
+    - Send `contactId` to link a contact you chose. See Search Xero
+      Contacts. A contact Xero does not have answers `422`.
+    - Send `create: true` to create them in Xero instead. As the portal
+      does, a contact with their number, or exactly their name, is linked
+      and no second one is made. An archived contact answers `422`.
 
-    Answers `409` while the account has no working Xero connection.
+    It answers `409` while the account has no working Xero connection.
 
     Args:
         end_user (str):
@@ -296,18 +293,17 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:update
 
-    Link an end user to a contact in your Xero organisation, so their
-    invoices, credit notes and payments go to it. Entries waiting on a contact
-    for them are sent on the next push.
+    Links an end user to a contact in your Xero organisation. Their
+    invoices, credit notes and payments then go to that contact. Entries
+    waiting on a contact for them are sent on the next push.
 
-      - Send `contactId` to link a contact you chose (see Search Xero
-        Contacts). One Xero does not have is refused with `422`.
-      - Send `create: true` to create them in Xero instead. As the portal
-        does, a contact with their number, or exactly their name, is linked
-        rather than a second one made, and an archived one is refused with
-        `422`.
+    - Send `contactId` to link a contact you chose. See Search Xero
+      Contacts. A contact Xero does not have answers `422`.
+    - Send `create: true` to create them in Xero instead. As the portal
+      does, a contact with their number, or exactly their name, is linked
+      and no second one is made. An archived contact answers `422`.
 
-    Answers `409` while the account has no working Xero connection.
+    It answers `409` while the account has no working Xero connection.
 
     Args:
         end_user (str):

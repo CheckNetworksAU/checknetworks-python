@@ -23,13 +23,13 @@ T = TypeVar("T", bound="AccountSecurity")
 
 @_attrs_define
 class AccountSecurity:
-    """ Your account's security settings, as on Company Settings > Security. Read only: an Owner or Admin changes them in
-    the portal.
+    """ Your account's security settings, as on Company Settings > Security. You can only read them here. An Owner or Admin
+    changes them in the portal.
 
         Attributes:
             require_two_factor (bool): Whether every staff login must use two-factor to sign in.
             sign_in_ip_allowlist (list[AccountSecuritySignInIpAllowlistItem]): The addresses staff may sign in to the portal
-                from. Empty is anywhere. This is the portal's list; each API key has its own.
+                from. Empty means anywhere. This is the portal's list. Each API key has its own.
      """
 
     require_two_factor: bool

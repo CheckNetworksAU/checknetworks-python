@@ -141,16 +141,15 @@ def sync_detailed(
 ) -> Response[Any | DeleteDelayedOrderResponse202 | Error]:
     """ Cancel a Delayed Order
 
-     Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+     Cancels a Delayed Order before it submits. Nothing was ever sent to the
+    carrier, so cancelling is free. If the scheduler has just submitted the
+    order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn, which takes no
-    withdraw call from us. Cancelling it answers 202: the cancellation is
-    asked for, and our team withdraws the order with nbn by hand and lets
-    you know when it is done. Asking again answers the same.
+    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
+    call from us. Cancelling it answers 202. The cancellation is asked for,
+    and our team withdraws the order with nbn and lets you know when it is
+    done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -186,16 +185,15 @@ def sync(
 ) -> Any | DeleteDelayedOrderResponse202 | Error | None:
     """ Cancel a Delayed Order
 
-     Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+     Cancels a Delayed Order before it submits. Nothing was ever sent to the
+    carrier, so cancelling is free. If the scheduler has just submitted the
+    order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn, which takes no
-    withdraw call from us. Cancelling it answers 202: the cancellation is
-    asked for, and our team withdraws the order with nbn by hand and lets
-    you know when it is done. Asking again answers the same.
+    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
+    call from us. Cancelling it answers 202. The cancellation is asked for,
+    and our team withdraws the order with nbn and lets you know when it is
+    done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -226,16 +224,15 @@ async def asyncio_detailed(
 ) -> Response[Any | DeleteDelayedOrderResponse202 | Error]:
     """ Cancel a Delayed Order
 
-     Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+     Cancels a Delayed Order before it submits. Nothing was ever sent to the
+    carrier, so cancelling is free. If the scheduler has just submitted the
+    order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn, which takes no
-    withdraw call from us. Cancelling it answers 202: the cancellation is
-    asked for, and our team withdraws the order with nbn by hand and lets
-    you know when it is done. Asking again answers the same.
+    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
+    call from us. Cancelling it answers 202. The cancellation is asked for,
+    and our team withdraws the order with nbn and lets you know when it is
+    done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -271,16 +268,15 @@ async def asyncio(
 ) -> Any | DeleteDelayedOrderResponse202 | Error | None:
     """ Cancel a Delayed Order
 
-     Cancels a Delayed Order before it submits. This is purely local —
-    nothing was ever sent to the carrier, so cancellation is free. A
-    409 is returned if the order has just been submitted by the
-    scheduler and can no longer be cancelled.
+     Cancels a Delayed Order before it submits. Nothing was ever sent to the
+    carrier, so cancelling is free. If the scheduler has just submitted the
+    order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn, which takes no
-    withdraw call from us. Cancelling it answers 202: the cancellation is
-    asked for, and our team withdraws the order with nbn by hand and lets
-    you know when it is done. Asking again answers the same.
+    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
+    call from us. Cancelling it answers 202. The cancellation is asked for,
+    and our team withdraws the order with nbn and lets you know when it is
+    done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):

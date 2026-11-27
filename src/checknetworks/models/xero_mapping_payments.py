@@ -20,7 +20,7 @@ T = TypeVar("T", bound="XeroMappingPayments")
 
 @_attrs_define
 class XeroMappingPayments:
-    """ A clearing account per way an end user pays (`manual`, `stripe`, `square`, `gocardless`), in place of
+    """ A clearing account for each way an end user pays, which is `manual`, `stripe`, `square` or `gocardless`. It replaces
     `paymentDefault`.
 
         Example:

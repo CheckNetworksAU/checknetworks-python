@@ -31,7 +31,7 @@ T = TypeVar("T", bound="ResourcePlanning")
 
 @_attrs_define
 class ResourcePlanning:
-    """ Change of Access Technology (COAT) status for an nbn™ location — the current access technology, the planned
+    """ Change of Access Technology (COAT) status for an nbn™ location. It holds the current access technology, the planned
     technology flip, and related planning data.
 
         Attributes:

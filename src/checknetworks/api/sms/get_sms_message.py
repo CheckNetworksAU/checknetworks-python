@@ -110,14 +110,17 @@ def sync_detailed(
 
      >**Required Scope(s):** sms:read
 
-    One message on your account, with its `status`. The `Location` header of
-    `POST /sms` points here, so a client can send, then poll this until the
-    message is `delivered` or `failed`. A message held for review reads
-    `pending` with a `statusReason` until it is released or blocked.
+    Returns one message on your account, with its `status`. The `Location`
+    header of `POST /sms` points here. Send, then poll this until the message
+    is `delivered` or `failed`. A message held for review reads `pending`
+    with a `statusReason` until it is released or blocked.
 
-    A message on another account, or an inbound message held as a suspected
-    scam (one you never received), answers `404`. Reads are audited, with the
-    message id, never the text.
+    A message on another account answers `404`. So does an inbound message
+    held as a suspected scam, which you never received. We audit reads with
+    the message id, never the text.
+
+    A key limited to one end user reads only that end user's messages. Your
+    own and your other end users' messages answer `404`, as a missing one does.
 
     Args:
         message_id (UUID):
@@ -152,14 +155,17 @@ def sync(
 
      >**Required Scope(s):** sms:read
 
-    One message on your account, with its `status`. The `Location` header of
-    `POST /sms` points here, so a client can send, then poll this until the
-    message is `delivered` or `failed`. A message held for review reads
-    `pending` with a `statusReason` until it is released or blocked.
+    Returns one message on your account, with its `status`. The `Location`
+    header of `POST /sms` points here. Send, then poll this until the message
+    is `delivered` or `failed`. A message held for review reads `pending`
+    with a `statusReason` until it is released or blocked.
 
-    A message on another account, or an inbound message held as a suspected
-    scam (one you never received), answers `404`. Reads are audited, with the
-    message id, never the text.
+    A message on another account answers `404`. So does an inbound message
+    held as a suspected scam, which you never received. We audit reads with
+    the message id, never the text.
+
+    A key limited to one end user reads only that end user's messages. Your
+    own and your other end users' messages answer `404`, as a missing one does.
 
     Args:
         message_id (UUID):
@@ -189,14 +195,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** sms:read
 
-    One message on your account, with its `status`. The `Location` header of
-    `POST /sms` points here, so a client can send, then poll this until the
-    message is `delivered` or `failed`. A message held for review reads
-    `pending` with a `statusReason` until it is released or blocked.
+    Returns one message on your account, with its `status`. The `Location`
+    header of `POST /sms` points here. Send, then poll this until the message
+    is `delivered` or `failed`. A message held for review reads `pending`
+    with a `statusReason` until it is released or blocked.
 
-    A message on another account, or an inbound message held as a suspected
-    scam (one you never received), answers `404`. Reads are audited, with the
-    message id, never the text.
+    A message on another account answers `404`. So does an inbound message
+    held as a suspected scam, which you never received. We audit reads with
+    the message id, never the text.
+
+    A key limited to one end user reads only that end user's messages. Your
+    own and your other end users' messages answer `404`, as a missing one does.
 
     Args:
         message_id (UUID):
@@ -231,14 +240,17 @@ async def asyncio(
 
      >**Required Scope(s):** sms:read
 
-    One message on your account, with its `status`. The `Location` header of
-    `POST /sms` points here, so a client can send, then poll this until the
-    message is `delivered` or `failed`. A message held for review reads
-    `pending` with a `statusReason` until it is released or blocked.
+    Returns one message on your account, with its `status`. The `Location`
+    header of `POST /sms` points here. Send, then poll this until the message
+    is `delivered` or `failed`. A message held for review reads `pending`
+    with a `statusReason` until it is released or blocked.
 
-    A message on another account, or an inbound message held as a suspected
-    scam (one you never received), answers `404`. Reads are audited, with the
-    message id, never the text.
+    A message on another account answers `404`. So does an inbound message
+    held as a suspected scam, which you never received. We audit reads with
+    the message id, never the text.
+
+    A key limited to one end user reads only that end user's messages. Your
+    own and your other end users' messages answer `404`, as a missing one does.
 
     Args:
         message_id (UUID):

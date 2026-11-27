@@ -100,12 +100,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The notices your end users receive that you may reword: the compliance
-    notices (complaints and the like) and the end-user billing emails, as
-    Company Settings → Notice Wording lists them. In one response: the list
-    is not paginated.
+    Returns the notices your end users receive that you may reword. They are
+    the compliance notices, such as complaints, and the end-user billing
+    emails. Company Settings → Notice Wording lists them the same way. You
+    get them all in one response, because the list is not paginated.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,12 +136,13 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The notices your end users receive that you may reword: the compliance
-    notices (complaints and the like) and the end-user billing emails, as
-    Company Settings → Notice Wording lists them. In one response: the list
-    is not paginated.
+    Returns the notices your end users receive that you may reword. They are
+    the compliance notices, such as complaints, and the end-user billing
+    emails. Company Settings → Notice Wording lists them the same way. You
+    get them all in one response, because the list is not paginated.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,12 +167,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The notices your end users receive that you may reword: the compliance
-    notices (complaints and the like) and the end-user billing emails, as
-    Company Settings → Notice Wording lists them. In one response: the list
-    is not paginated.
+    Returns the notices your end users receive that you may reword. They are
+    the compliance notices, such as complaints, and the end-user billing
+    emails. Company Settings → Notice Wording lists them the same way. You
+    get them all in one response, because the list is not paginated.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -200,12 +203,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The notices your end users receive that you may reword: the compliance
-    notices (complaints and the like) and the end-user billing emails, as
-    Company Settings → Notice Wording lists them. In one response: the list
-    is not paginated.
+    Returns the notices your end users receive that you may reword. They are
+    the compliance notices, such as complaints, and the end-user billing
+    emails. Company Settings → Notice Wording lists them the same way. You
+    get them all in one response, because the list is not paginated.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

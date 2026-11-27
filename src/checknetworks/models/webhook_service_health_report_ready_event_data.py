@@ -33,8 +33,8 @@ class WebhookServiceHealthReportReadyEventData:
             service_type (WebhookServiceHealthReportReadyEventDataServiceType):
             service_id (None | str): The service id used by the data endpoints. Example: AVC000123456789.
             network (WebhookServiceHealthReportReadyEventDataNetwork): Which network's health endpoints read the report.
-            overall (None | str): The report's overall condition as the carrier gives it, such as `Green`, `Amber` or `Red`;
-                null when it gave none. Example: Green.
+            overall (None | str): The report's overall condition as the carrier gives it, such as `Green`, `Amber` or `Red`.
+                Null when it gave none. Example: Green.
             ready_at (datetime.datetime): When the report was stored and became readable.
      """
 

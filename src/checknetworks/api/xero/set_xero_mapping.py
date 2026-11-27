@@ -150,16 +150,17 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Choose the accounts and tax rates your end-user documents go to, as Save
+    Chooses the accounts and tax rates your end-user documents go to, as Save
     does on Integrations → Xero in the portal. Only the mappings you send
-    change; send `null` or `""` to clear one. Each value must be one your
-    chart of accounts offers for that kind of mapping today (see `choices` in
-    Get Xero Mapping): any other is refused with `422` and nothing is saved.
-    Your chart is read from Xero again first.
+    change. Send `null` or `""` to clear one.
+
+    Each value must be one your chart of accounts offers for that kind of
+    mapping today. See `choices` in Get Xero Mapping. We read your chart from
+    Xero again first. Any other value answers `422` and nothing is saved.
 
     The answer is the mapping as saved, with `problems` listing what still
-    stops a push. Answers `409` while the account has no working Xero
-    connection.
+    stops a push. The call answers `409` while the account has no working
+    Xero connection.
 
     Args:
         idempotency_key (str | Unset):
@@ -197,16 +198,17 @@ def sync(
 
      >**Required Scope(s):** integrations:update
 
-    Choose the accounts and tax rates your end-user documents go to, as Save
+    Chooses the accounts and tax rates your end-user documents go to, as Save
     does on Integrations → Xero in the portal. Only the mappings you send
-    change; send `null` or `""` to clear one. Each value must be one your
-    chart of accounts offers for that kind of mapping today (see `choices` in
-    Get Xero Mapping): any other is refused with `422` and nothing is saved.
-    Your chart is read from Xero again first.
+    change. Send `null` or `""` to clear one.
+
+    Each value must be one your chart of accounts offers for that kind of
+    mapping today. See `choices` in Get Xero Mapping. We read your chart from
+    Xero again first. Any other value answers `422` and nothing is saved.
 
     The answer is the mapping as saved, with `problems` listing what still
-    stops a push. Answers `409` while the account has no working Xero
-    connection.
+    stops a push. The call answers `409` while the account has no working
+    Xero connection.
 
     Args:
         idempotency_key (str | Unset):
@@ -239,16 +241,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Choose the accounts and tax rates your end-user documents go to, as Save
+    Chooses the accounts and tax rates your end-user documents go to, as Save
     does on Integrations → Xero in the portal. Only the mappings you send
-    change; send `null` or `""` to clear one. Each value must be one your
-    chart of accounts offers for that kind of mapping today (see `choices` in
-    Get Xero Mapping): any other is refused with `422` and nothing is saved.
-    Your chart is read from Xero again first.
+    change. Send `null` or `""` to clear one.
+
+    Each value must be one your chart of accounts offers for that kind of
+    mapping today. See `choices` in Get Xero Mapping. We read your chart from
+    Xero again first. Any other value answers `422` and nothing is saved.
 
     The answer is the mapping as saved, with `problems` listing what still
-    stops a push. Answers `409` while the account has no working Xero
-    connection.
+    stops a push. The call answers `409` while the account has no working
+    Xero connection.
 
     Args:
         idempotency_key (str | Unset):
@@ -286,16 +289,17 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:update
 
-    Choose the accounts and tax rates your end-user documents go to, as Save
+    Chooses the accounts and tax rates your end-user documents go to, as Save
     does on Integrations → Xero in the portal. Only the mappings you send
-    change; send `null` or `""` to clear one. Each value must be one your
-    chart of accounts offers for that kind of mapping today (see `choices` in
-    Get Xero Mapping): any other is refused with `422` and nothing is saved.
-    Your chart is read from Xero again first.
+    change. Send `null` or `""` to clear one.
+
+    Each value must be one your chart of accounts offers for that kind of
+    mapping today. See `choices` in Get Xero Mapping. We read your chart from
+    Xero again first. Any other value answers `422` and nothing is saved.
 
     The answer is the mapping as saved, with `problems` listing what still
-    stops a push. Answers `409` while the account has no working Xero
-    connection.
+    stops a push. The call answers `409` while the account has no working
+    Xero connection.
 
     Args:
         idempotency_key (str | Unset):

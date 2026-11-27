@@ -125,18 +125,18 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    The figures on your portal dashboard in one call: how many trunks, numbers
-    and data services you have, how many orders, tickets and outages are open,
-    and what needs you. The numbers are the dashboard's own, from the same reads.
+    Returns the figures on your portal dashboard in one call. They are how many
+    trunks, numbers and data services you have, how many orders, tickets and
+    outages are open, and what needs you. The numbers are the dashboard's own.
 
     `needsAttention` lists only the groups with something in them. Each entry's
-    `link` opens the list filtered to exactly the rows it counted, or is null
+    `link` opens the list filtered to exactly the rows it counted. It is null
     where there is no API list for that group yet.
 
-    `endUser` (an end user's number) narrows every figure to that end user's
-    services, orders and tickets. Outages affect the whole network, so
-    `openOutages` is your account's either way, and the port groups, which
-    belong to your account, are left out.
+    `endUser` is an end user's number. It narrows every figure to that end
+    user's services, orders and tickets. Outages affect the whole network, so
+    `openOutages` is your account's either way. The port groups belong to your
+    account, so they are left out.
 
     Args:
         end_user (str | Unset):
@@ -171,18 +171,18 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    The figures on your portal dashboard in one call: how many trunks, numbers
-    and data services you have, how many orders, tickets and outages are open,
-    and what needs you. The numbers are the dashboard's own, from the same reads.
+    Returns the figures on your portal dashboard in one call. They are how many
+    trunks, numbers and data services you have, how many orders, tickets and
+    outages are open, and what needs you. The numbers are the dashboard's own.
 
     `needsAttention` lists only the groups with something in them. Each entry's
-    `link` opens the list filtered to exactly the rows it counted, or is null
+    `link` opens the list filtered to exactly the rows it counted. It is null
     where there is no API list for that group yet.
 
-    `endUser` (an end user's number) narrows every figure to that end user's
-    services, orders and tickets. Outages affect the whole network, so
-    `openOutages` is your account's either way, and the port groups, which
-    belong to your account, are left out.
+    `endUser` is an end user's number. It narrows every figure to that end
+    user's services, orders and tickets. Outages affect the whole network, so
+    `openOutages` is your account's either way. The port groups belong to your
+    account, so they are left out.
 
     Args:
         end_user (str | Unset):
@@ -212,18 +212,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    The figures on your portal dashboard in one call: how many trunks, numbers
-    and data services you have, how many orders, tickets and outages are open,
-    and what needs you. The numbers are the dashboard's own, from the same reads.
+    Returns the figures on your portal dashboard in one call. They are how many
+    trunks, numbers and data services you have, how many orders, tickets and
+    outages are open, and what needs you. The numbers are the dashboard's own.
 
     `needsAttention` lists only the groups with something in them. Each entry's
-    `link` opens the list filtered to exactly the rows it counted, or is null
+    `link` opens the list filtered to exactly the rows it counted. It is null
     where there is no API list for that group yet.
 
-    `endUser` (an end user's number) narrows every figure to that end user's
-    services, orders and tickets. Outages affect the whole network, so
-    `openOutages` is your account's either way, and the port groups, which
-    belong to your account, are left out.
+    `endUser` is an end user's number. It narrows every figure to that end
+    user's services, orders and tickets. Outages affect the whole network, so
+    `openOutages` is your account's either way. The port groups belong to your
+    account, so they are left out.
 
     Args:
         end_user (str | Unset):
@@ -258,18 +258,18 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    The figures on your portal dashboard in one call: how many trunks, numbers
-    and data services you have, how many orders, tickets and outages are open,
-    and what needs you. The numbers are the dashboard's own, from the same reads.
+    Returns the figures on your portal dashboard in one call. They are how many
+    trunks, numbers and data services you have, how many orders, tickets and
+    outages are open, and what needs you. The numbers are the dashboard's own.
 
     `needsAttention` lists only the groups with something in them. Each entry's
-    `link` opens the list filtered to exactly the rows it counted, or is null
+    `link` opens the list filtered to exactly the rows it counted. It is null
     where there is no API list for that group yet.
 
-    `endUser` (an end user's number) narrows every figure to that end user's
-    services, orders and tickets. Outages affect the whole network, so
-    `openOutages` is your account's either way, and the port groups, which
-    belong to your account, are left out.
+    `endUser` is an end user's number. It narrows every figure to that end
+    user's services, orders and tickets. Outages affect the whole network, so
+    `openOutages` is your account's either way. The port groups belong to your
+    account, so they are left out.
 
     Args:
         end_user (str | Unset):

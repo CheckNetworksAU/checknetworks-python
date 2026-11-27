@@ -23,12 +23,12 @@ T = TypeVar("T", bound="InvoiceGroupSection")
 
 @_attrs_define
 class InvoiceGroupSection:
-    """ One section of an issued invoice: an invoice group's lines and subtotal, as the group stood when the invoice was
-    built. Lines in no group are the Other section, with a null `groupId`. Money is in dollars; the subtotal is split ex
-    GST, GST and inc GST.
+    """ One section of an issued invoice. It holds an invoice group's lines and subtotal, as the group stood when we built
+    the invoice. Lines in no group are the Other section, with a null `groupId`. Money is in dollars. The subtotal comes
+    as ex GST, GST and inc GST.
 
         Attributes:
-            group_id (None | UUID): The group's public id; null for Other. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
+            group_id (None | UUID): The group's public id. Null for Other. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
             name (str):  Example: Brisbane office.
             line_ids (list[UUID]): The public ids of the section's lines, as `lineItems[].id`. Example:
                 ['2f7c9b14-8a3e-4d61-b5f2-0c9e4a7d1b36'].

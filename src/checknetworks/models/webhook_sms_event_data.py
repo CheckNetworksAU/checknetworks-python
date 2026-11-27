@@ -30,13 +30,13 @@ T = TypeVar("T", bound="WebhookSmsEventData")
 class WebhookSmsEventData:
     """ 
         Attributes:
-            message_id (UUID): The message's id: `messageId` from `POST /sms`, and the id `GET /sms/messages/{messageId}`
-                reads.
+            message_id (UUID): The message's id. It is the `messageId` from `POST /sms`, and the id `GET
+                /sms/messages/{messageId}` reads.
             direction (WebhookSmsEventDataDirection):
             from_ (str): The sender, a number in E.164 format or a sender ID.
             to (str): The recipient number in E.164 format.
             status (WebhookSmsEventDataStatus): As `GET /sms/messages/{messageId}` reports it.
-            status_reason (None | str): Present where the status alone is ambiguous, else null.
+            status_reason (None | str): Present where the status alone is ambiguous. Null otherwise.
             sent_at (datetime.datetime): When the message was sent or received.
             at (datetime.datetime): When it arrived, or when the delivery receipt settled it.
             message (str | Unset): The text. In `sms.received` only.

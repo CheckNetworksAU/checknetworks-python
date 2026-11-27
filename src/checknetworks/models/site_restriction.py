@@ -35,8 +35,8 @@ T = TypeVar("T", bound="SiteRestriction")
 
 @_attrs_define
 class SiteRestriction:
-    """ One location's qualification, in nbn's own shape as Kinetix returns it. `supportingProduct` is present only when the
-    request carried `customerAuthorityDate`, and `serviceIDMatch` only when it carried `serviceRef`.
+    """ One location's qualification, in nbn's own shape. `supportingProduct` is present only when the request carried
+    `customerAuthorityDate`, and `serviceIDMatch` only when it carried `serviceRef`.
 
         Attributes:
             id (str | Unset): A string. Unique identifier of a place - Must be a geographicAddress ID or GeographicLocation

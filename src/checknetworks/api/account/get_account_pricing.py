@@ -107,10 +107,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing.
+    Returns your current wholesale pricing.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -140,10 +139,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing.
+    Returns your current wholesale pricing.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,10 +166,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing.
+    Returns your current wholesale pricing.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -201,10 +198,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing.
+    Returns your current wholesale pricing.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -143,10 +143,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    Rename YOUR reference for the service. The change applies on the Check
-    Networks side only — the carrier-side name is Check Networks' own
-    reference and never changes. Returns the updated document, as the
-    upstream operation does.
+    Renames your reference for the service. The change applies on our side
+    only. The name the carrier holds is our own reference and never
+    changes. The call returns the updated document, as the carrier's
+    operation does.
 
     Args:
         product_id (str):
@@ -187,10 +187,10 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    Rename YOUR reference for the service. The change applies on the Check
-    Networks side only — the carrier-side name is Check Networks' own
-    reference and never changes. Returns the updated document, as the
-    upstream operation does.
+    Renames your reference for the service. The change applies on our side
+    only. The name the carrier holds is our own reference and never
+    changes. The call returns the updated document, as the carrier's
+    operation does.
 
     Args:
         product_id (str):
@@ -226,10 +226,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    Rename YOUR reference for the service. The change applies on the Check
-    Networks side only — the carrier-side name is Check Networks' own
-    reference and never changes. Returns the updated document, as the
-    upstream operation does.
+    Renames your reference for the service. The change applies on our side
+    only. The name the carrier holds is our own reference and never
+    changes. The call returns the updated document, as the carrier's
+    operation does.
 
     Args:
         product_id (str):
@@ -270,10 +270,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    Rename YOUR reference for the service. The change applies on the Check
-    Networks side only — the carrier-side name is Check Networks' own
-    reference and never changes. Returns the updated document, as the
-    upstream operation does.
+    Renames your reference for the service. The change applies on our side
+    only. The name the carrier holds is our own reference and never
+    changes. The call returns the updated document, as the carrier's
+    operation does.
 
     Args:
         product_id (str):

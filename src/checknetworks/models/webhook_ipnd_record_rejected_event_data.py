@@ -30,9 +30,9 @@ class WebhookIpndRecordRejectedEventData:
         Attributes:
             number (str): The number, E.164 without `+`. Example: 61299999999.
             emergency_address_id (None | UUID): The emergency address the refused record was built from.
-            status (WebhookIpndRecordRejectedEventDataStatus): `rejected`: the IPND refused this number's record.
-                `fileRejected`: it refused the whole file the record was in, so the record is not at fault and Check Networks
-                sends it again. As on the number's `ipnd`.
+            status (WebhookIpndRecordRejectedEventDataStatus): `rejected` means the IPND refused this number's record.
+                `fileRejected` means it refused the whole file the record was in. The record is not at fault, and we send it
+                again. The values match those on the number's `ipnd`.
             errors (list[WebhookIpndRecordRejectedEventDataErrorsItem]): The IPND's codes, each explained, as on the
                 number's `ipnd.errors`.
      """

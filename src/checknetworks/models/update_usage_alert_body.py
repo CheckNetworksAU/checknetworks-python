@@ -30,12 +30,12 @@ T = TypeVar("T", bound="UpdateUsageAlertBody")
 class UpdateUsageAlertBody:
     """ 
         Attributes:
-            metric (UsageAlertMetric | Unset): What a usage alert watches. `callSpendToday`: call charges today, without
-                GST. `callSpendMonth`: call charges this month, without GST. `minutesMonth`: minutes of answered calls this
-                month. `smsMonth`: messages sent this month. Days and months run on the Brisbane calendar our bill runs on. Only
-                the call metrics can be limited to one trunk.
+            metric (UsageAlertMetric | Unset): What a usage alert watches. `callSpendToday` is call charges today, without
+                GST. `callSpendMonth` is call charges this month, without GST. `minutesMonth` is minutes of answered calls this
+                month. `smsMonth` is messages sent this month. Days and months run on the Brisbane calendar our bill runs on.
+                Only the call metrics can be limited to one trunk.
             trunk (None | str | Unset):
-            threshold (float | str | Unset): As on create; a JSON number is taken too.
+            threshold (float | str | Unset): As on create. We take a JSON number too.
             channels (list[UpdateUsageAlertBodyChannelsItem] | Unset):
             recipients (list[UsageAlertRecipientInput] | Unset):
             enabled (bool | Unset):

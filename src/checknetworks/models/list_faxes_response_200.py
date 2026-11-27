@@ -26,7 +26,7 @@ class ListFaxesResponse200:
     """ 
         Attributes:
             per_page (int):
-            next_cursor (None | str): Pass back as `cursor` for the next page; `null` on the last page.
+            next_cursor (None | str): Pass back as `cursor` for the next page. It is `null` on the last page.
             results (list[FaxDocument]):
      """
 

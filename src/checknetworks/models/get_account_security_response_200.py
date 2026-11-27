@@ -25,8 +25,8 @@ T = TypeVar("T", bound="GetAccountSecurityResponse200")
 class GetAccountSecurityResponse200:
     """ 
         Attributes:
-            result (AccountSecurity): Your account's security settings, as on Company Settings > Security. Read only: an
-                Owner or Admin changes them in the portal.
+            result (AccountSecurity): Your account's security settings, as on Company Settings > Security. You can only read
+                them here. An Owner or Admin changes them in the portal.
      """
 
     result: AccountSecurity

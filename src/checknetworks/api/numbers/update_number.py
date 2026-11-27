@@ -140,64 +140,63 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Update the label, inbound routing and/or emergency address for a DID phone number on your account.
+    Updates the label, inbound routing or emergency address of a DID phone number on your account.
 
-    You may update any combination of the fields below. Fields not included in the request body are left
-    unchanged:
-    a request with only `description` leaves the routing as it is. Every field is checked before any is
-    applied,
-    so a `422` means nothing changed.
+    Send any combination of the fields below. Fields you leave out are unchanged. A request with only
+    `description` leaves the routing as it is. We check every field before we apply any, so a `422`
+    means
+    nothing changed.
 
-    **One route.** `routeType` and `routeTarget` set a single route. `routeTarget` is interpreted per
+    **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
-      - `trunk` — the target trunk's `sipUsername` (as returned by `GET /trunks`).
-      - `redirect` — the destination phone number.
-      - `sip_address` — a SIP URI (`sip:user@host`). Private/reserved hosts are rejected.
-      - `fax2email` — the destination email address. Only a number on one of your fax plans
-    (`faxEnabled`) can be
-        routed here; any other answers `422` on `routeType`.
-      - `disconnected` — no target; `disconnectResponse` says what the caller hears (`hangup` when
-    omitted).
 
-    A single route replaces the number's whole chain. When the number has more than one route
-    (`hasAdvancedRouting`:
-    a failover, time-of-day or geographic routing), `routeType` answers `409` and changes nothing,
-    unless you also send
-    `replaceRouting: true`.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `redirect`: the destination phone number.
+    - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
+      can be routed here. Any other number answers `422` on `routeType`.
+    - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
+      you leave it out.
 
-    **The whole chain.** `routing` sets every route at once: a first route, up to three failovers, time-
-    of-day windows
-    and geographic rules, each step checked by the same rules as the portal. Read `routing` from `GET`,
-    change it and
-    send it back. `routing` cannot be sent with `routeType`.
+    A single route replaces the number's whole chain. A number can have more than one route
+    (`hasAdvancedRouting`). That means a failover, time-of-day or geographic routing. For such a number,
+    `routeType` answers `409` and changes nothing, unless you also send `replaceRouting: true`.
 
-    **Emergency address.** On a spare number the new address applies at once. On a number in use it goes
-    to the
-    IPND record shortly after the call: the response shows `emergencyAddressChange` with `status:
-    pending`, and
-    `emergencyAddressId` keeps the old address until the change is done; `GET /numbers/{number}` then
-    shows the new one.
+    **The whole chain.** `routing` sets every route at once. It holds a first route, up to three
+    failovers,
+    time-of-day windows and geographic rules. We check each step by the same rules as the portal. Read
+    `routing` from `GET`, change it and send it back. You cannot send `routing` with `routeType`.
 
-    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered (a
-    `422` on any other number), with the portal's rules:
-      - A field left out of `smsDelivery` keeps what is stored; `method: null`
-        turns forwarding off (messages are still received and stored).
-      - `webhook` needs a public HTTPS `destination`; a private or reserved
-        address is refused. `email` needs a valid email address.
-      - Every webhook request is signed (see the `SmsDelivery` schema). For
-        `yeastar`, send the `secret` set on the PBX; it is required while none
-        is stored. For `generic` and `3cx`, leave `secret` out and one is
-        generated: it is returned once, as `smsDelivery.secret` in this answer.
-        A blank `secret` keeps the stored one; switching to `email` or off
-        removes it. `secret` is write-only and never returned on a read.
+    **Emergency address.** On a spare number the new address applies at once. On a number in use, we
+    send it
+    to the IPND record shortly after the call. The response shows `emergencyAddressChange` with
+    `status: pending`. `emergencyAddressId` keeps the old address until the change is done. After that,
+    `GET /numbers/{number}` shows the new one.
+
+    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered. Any other
+    number
+    answers `422`. The portal's rules apply:
+
+    - A field you leave out of `smsDelivery` keeps what is stored. `method: null` turns forwarding off.
+      Messages are still received and stored.
+    - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
+    needs
+      a valid email address.
+    - We sign every webhook request. See the `SmsDelivery` schema.
+    - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
+    - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
+      `smsDelivery.secret` in this answer.
+    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+    - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
-    answers `409`
-    `res_line_needs_number` and changes nothing; `error.resLines` names each line. Send the request
-    again with
-    `resLineResolutions`, a choice for each line: give it a new number, move another of your numbers to
-    it, suspend
-    it or cancel it. The route and the choices are made together.
+    answers
+    `409` `res_line_needs_number` and changes nothing. `error.resLines` names each line. Send the
+    request
+    again with `resLineResolutions`, which holds a choice for each line. You can give the line a new
+    number,
+    move another of your numbers to it, suspend it or cancel it. We make the route and the choices
+    together.
 
     Args:
         number (str):
@@ -238,64 +237,63 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Update the label, inbound routing and/or emergency address for a DID phone number on your account.
+    Updates the label, inbound routing or emergency address of a DID phone number on your account.
 
-    You may update any combination of the fields below. Fields not included in the request body are left
-    unchanged:
-    a request with only `description` leaves the routing as it is. Every field is checked before any is
-    applied,
-    so a `422` means nothing changed.
+    Send any combination of the fields below. Fields you leave out are unchanged. A request with only
+    `description` leaves the routing as it is. We check every field before we apply any, so a `422`
+    means
+    nothing changed.
 
-    **One route.** `routeType` and `routeTarget` set a single route. `routeTarget` is interpreted per
+    **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
-      - `trunk` — the target trunk's `sipUsername` (as returned by `GET /trunks`).
-      - `redirect` — the destination phone number.
-      - `sip_address` — a SIP URI (`sip:user@host`). Private/reserved hosts are rejected.
-      - `fax2email` — the destination email address. Only a number on one of your fax plans
-    (`faxEnabled`) can be
-        routed here; any other answers `422` on `routeType`.
-      - `disconnected` — no target; `disconnectResponse` says what the caller hears (`hangup` when
-    omitted).
 
-    A single route replaces the number's whole chain. When the number has more than one route
-    (`hasAdvancedRouting`:
-    a failover, time-of-day or geographic routing), `routeType` answers `409` and changes nothing,
-    unless you also send
-    `replaceRouting: true`.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `redirect`: the destination phone number.
+    - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
+      can be routed here. Any other number answers `422` on `routeType`.
+    - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
+      you leave it out.
 
-    **The whole chain.** `routing` sets every route at once: a first route, up to three failovers, time-
-    of-day windows
-    and geographic rules, each step checked by the same rules as the portal. Read `routing` from `GET`,
-    change it and
-    send it back. `routing` cannot be sent with `routeType`.
+    A single route replaces the number's whole chain. A number can have more than one route
+    (`hasAdvancedRouting`). That means a failover, time-of-day or geographic routing. For such a number,
+    `routeType` answers `409` and changes nothing, unless you also send `replaceRouting: true`.
 
-    **Emergency address.** On a spare number the new address applies at once. On a number in use it goes
-    to the
-    IPND record shortly after the call: the response shows `emergencyAddressChange` with `status:
-    pending`, and
-    `emergencyAddressId` keeps the old address until the change is done; `GET /numbers/{number}` then
-    shows the new one.
+    **The whole chain.** `routing` sets every route at once. It holds a first route, up to three
+    failovers,
+    time-of-day windows and geographic rules. We check each step by the same rules as the portal. Read
+    `routing` from `GET`, change it and send it back. You cannot send `routing` with `routeType`.
 
-    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered (a
-    `422` on any other number), with the portal's rules:
-      - A field left out of `smsDelivery` keeps what is stored; `method: null`
-        turns forwarding off (messages are still received and stored).
-      - `webhook` needs a public HTTPS `destination`; a private or reserved
-        address is refused. `email` needs a valid email address.
-      - Every webhook request is signed (see the `SmsDelivery` schema). For
-        `yeastar`, send the `secret` set on the PBX; it is required while none
-        is stored. For `generic` and `3cx`, leave `secret` out and one is
-        generated: it is returned once, as `smsDelivery.secret` in this answer.
-        A blank `secret` keeps the stored one; switching to `email` or off
-        removes it. `secret` is write-only and never returned on a read.
+    **Emergency address.** On a spare number the new address applies at once. On a number in use, we
+    send it
+    to the IPND record shortly after the call. The response shows `emergencyAddressChange` with
+    `status: pending`. `emergencyAddressId` keeps the old address until the change is done. After that,
+    `GET /numbers/{number}` shows the new one.
+
+    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered. Any other
+    number
+    answers `422`. The portal's rules apply:
+
+    - A field you leave out of `smsDelivery` keeps what is stored. `method: null` turns forwarding off.
+      Messages are still received and stored.
+    - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
+    needs
+      a valid email address.
+    - We sign every webhook request. See the `SmsDelivery` schema.
+    - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
+    - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
+      `smsDelivery.secret` in this answer.
+    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+    - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
-    answers `409`
-    `res_line_needs_number` and changes nothing; `error.resLines` names each line. Send the request
-    again with
-    `resLineResolutions`, a choice for each line: give it a new number, move another of your numbers to
-    it, suspend
-    it or cancel it. The route and the choices are made together.
+    answers
+    `409` `res_line_needs_number` and changes nothing. `error.resLines` names each line. Send the
+    request
+    again with `resLineResolutions`, which holds a choice for each line. You can give the line a new
+    number,
+    move another of your numbers to it, suspend it or cancel it. We make the route and the choices
+    together.
 
     Args:
         number (str):
@@ -331,64 +329,63 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Update the label, inbound routing and/or emergency address for a DID phone number on your account.
+    Updates the label, inbound routing or emergency address of a DID phone number on your account.
 
-    You may update any combination of the fields below. Fields not included in the request body are left
-    unchanged:
-    a request with only `description` leaves the routing as it is. Every field is checked before any is
-    applied,
-    so a `422` means nothing changed.
+    Send any combination of the fields below. Fields you leave out are unchanged. A request with only
+    `description` leaves the routing as it is. We check every field before we apply any, so a `422`
+    means
+    nothing changed.
 
-    **One route.** `routeType` and `routeTarget` set a single route. `routeTarget` is interpreted per
+    **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
-      - `trunk` — the target trunk's `sipUsername` (as returned by `GET /trunks`).
-      - `redirect` — the destination phone number.
-      - `sip_address` — a SIP URI (`sip:user@host`). Private/reserved hosts are rejected.
-      - `fax2email` — the destination email address. Only a number on one of your fax plans
-    (`faxEnabled`) can be
-        routed here; any other answers `422` on `routeType`.
-      - `disconnected` — no target; `disconnectResponse` says what the caller hears (`hangup` when
-    omitted).
 
-    A single route replaces the number's whole chain. When the number has more than one route
-    (`hasAdvancedRouting`:
-    a failover, time-of-day or geographic routing), `routeType` answers `409` and changes nothing,
-    unless you also send
-    `replaceRouting: true`.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `redirect`: the destination phone number.
+    - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
+      can be routed here. Any other number answers `422` on `routeType`.
+    - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
+      you leave it out.
 
-    **The whole chain.** `routing` sets every route at once: a first route, up to three failovers, time-
-    of-day windows
-    and geographic rules, each step checked by the same rules as the portal. Read `routing` from `GET`,
-    change it and
-    send it back. `routing` cannot be sent with `routeType`.
+    A single route replaces the number's whole chain. A number can have more than one route
+    (`hasAdvancedRouting`). That means a failover, time-of-day or geographic routing. For such a number,
+    `routeType` answers `409` and changes nothing, unless you also send `replaceRouting: true`.
 
-    **Emergency address.** On a spare number the new address applies at once. On a number in use it goes
-    to the
-    IPND record shortly after the call: the response shows `emergencyAddressChange` with `status:
-    pending`, and
-    `emergencyAddressId` keeps the old address until the change is done; `GET /numbers/{number}` then
-    shows the new one.
+    **The whole chain.** `routing` sets every route at once. It holds a first route, up to three
+    failovers,
+    time-of-day windows and geographic rules. We check each step by the same rules as the portal. Read
+    `routing` from `GET`, change it and send it back. You cannot send `routing` with `routeType`.
 
-    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered (a
-    `422` on any other number), with the portal's rules:
-      - A field left out of `smsDelivery` keeps what is stored; `method: null`
-        turns forwarding off (messages are still received and stored).
-      - `webhook` needs a public HTTPS `destination`; a private or reserved
-        address is refused. `email` needs a valid email address.
-      - Every webhook request is signed (see the `SmsDelivery` schema). For
-        `yeastar`, send the `secret` set on the PBX; it is required while none
-        is stored. For `generic` and `3cx`, leave `secret` out and one is
-        generated: it is returned once, as `smsDelivery.secret` in this answer.
-        A blank `secret` keeps the stored one; switching to `email` or off
-        removes it. `secret` is write-only and never returned on a read.
+    **Emergency address.** On a spare number the new address applies at once. On a number in use, we
+    send it
+    to the IPND record shortly after the call. The response shows `emergencyAddressChange` with
+    `status: pending`. `emergencyAddressId` keeps the old address until the change is done. After that,
+    `GET /numbers/{number}` shows the new one.
+
+    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered. Any other
+    number
+    answers `422`. The portal's rules apply:
+
+    - A field you leave out of `smsDelivery` keeps what is stored. `method: null` turns forwarding off.
+      Messages are still received and stored.
+    - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
+    needs
+      a valid email address.
+    - We sign every webhook request. See the `SmsDelivery` schema.
+    - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
+    - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
+      `smsDelivery.secret` in this answer.
+    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+    - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
-    answers `409`
-    `res_line_needs_number` and changes nothing; `error.resLines` names each line. Send the request
-    again with
-    `resLineResolutions`, a choice for each line: give it a new number, move another of your numbers to
-    it, suspend
-    it or cancel it. The route and the choices are made together.
+    answers
+    `409` `res_line_needs_number` and changes nothing. `error.resLines` names each line. Send the
+    request
+    again with `resLineResolutions`, which holds a choice for each line. You can give the line a new
+    number,
+    move another of your numbers to it, suspend it or cancel it. We make the route and the choices
+    together.
 
     Args:
         number (str):
@@ -429,64 +426,63 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Update the label, inbound routing and/or emergency address for a DID phone number on your account.
+    Updates the label, inbound routing or emergency address of a DID phone number on your account.
 
-    You may update any combination of the fields below. Fields not included in the request body are left
-    unchanged:
-    a request with only `description` leaves the routing as it is. Every field is checked before any is
-    applied,
-    so a `422` means nothing changed.
+    Send any combination of the fields below. Fields you leave out are unchanged. A request with only
+    `description` leaves the routing as it is. We check every field before we apply any, so a `422`
+    means
+    nothing changed.
 
-    **One route.** `routeType` and `routeTarget` set a single route. `routeTarget` is interpreted per
+    **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
-      - `trunk` — the target trunk's `sipUsername` (as returned by `GET /trunks`).
-      - `redirect` — the destination phone number.
-      - `sip_address` — a SIP URI (`sip:user@host`). Private/reserved hosts are rejected.
-      - `fax2email` — the destination email address. Only a number on one of your fax plans
-    (`faxEnabled`) can be
-        routed here; any other answers `422` on `routeType`.
-      - `disconnected` — no target; `disconnectResponse` says what the caller hears (`hangup` when
-    omitted).
 
-    A single route replaces the number's whole chain. When the number has more than one route
-    (`hasAdvancedRouting`:
-    a failover, time-of-day or geographic routing), `routeType` answers `409` and changes nothing,
-    unless you also send
-    `replaceRouting: true`.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `redirect`: the destination phone number.
+    - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
+      can be routed here. Any other number answers `422` on `routeType`.
+    - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
+      you leave it out.
 
-    **The whole chain.** `routing` sets every route at once: a first route, up to three failovers, time-
-    of-day windows
-    and geographic rules, each step checked by the same rules as the portal. Read `routing` from `GET`,
-    change it and
-    send it back. `routing` cannot be sent with `routeType`.
+    A single route replaces the number's whole chain. A number can have more than one route
+    (`hasAdvancedRouting`). That means a failover, time-of-day or geographic routing. For such a number,
+    `routeType` answers `409` and changes nothing, unless you also send `replaceRouting: true`.
 
-    **Emergency address.** On a spare number the new address applies at once. On a number in use it goes
-    to the
-    IPND record shortly after the call: the response shows `emergencyAddressChange` with `status:
-    pending`, and
-    `emergencyAddressId` keeps the old address until the change is done; `GET /numbers/{number}` then
-    shows the new one.
+    **The whole chain.** `routing` sets every route at once. It holds a first route, up to three
+    failovers,
+    time-of-day windows and geographic rules. We check each step by the same rules as the portal. Read
+    `routing` from `GET`, change it and send it back. You cannot send `routing` with `routeType`.
 
-    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered (a
-    `422` on any other number), with the portal's rules:
-      - A field left out of `smsDelivery` keeps what is stored; `method: null`
-        turns forwarding off (messages are still received and stored).
-      - `webhook` needs a public HTTPS `destination`; a private or reserved
-        address is refused. `email` needs a valid email address.
-      - Every webhook request is signed (see the `SmsDelivery` schema). For
-        `yeastar`, send the `secret` set on the PBX; it is required while none
-        is stored. For `generic` and `3cx`, leave `secret` out and one is
-        generated: it is returned once, as `smsDelivery.secret` in this answer.
-        A blank `secret` keeps the stored one; switching to `email` or off
-        removes it. `secret` is write-only and never returned on a read.
+    **Emergency address.** On a spare number the new address applies at once. On a number in use, we
+    send it
+    to the IPND record shortly after the call. The response shows `emergencyAddressChange` with
+    `status: pending`. `emergencyAddressId` keeps the old address until the change is done. After that,
+    `GET /numbers/{number}` shows the new one.
+
+    **SMS delivery.** `smsDelivery` sets where a mobile number's inbound SMS are delivered. Any other
+    number
+    answers `422`. The portal's rules apply:
+
+    - A field you leave out of `smsDelivery` keeps what is stored. `method: null` turns forwarding off.
+      Messages are still received and stored.
+    - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
+    needs
+      a valid email address.
+    - We sign every webhook request. See the `SmsDelivery` schema.
+    - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
+    - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
+      `smsDelivery.secret` in this answer.
+    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+    - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
-    answers `409`
-    `res_line_needs_number` and changes nothing; `error.resLines` names each line. Send the request
-    again with
-    `resLineResolutions`, a choice for each line: give it a new number, move another of your numbers to
-    it, suspend
-    it or cancel it. The route and the choices are made together.
+    answers
+    `409` `res_line_needs_number` and changes nothing. `error.resLines` names each line. Send the
+    request
+    again with `resLineResolutions`, which holds a choice for each line. You can give the line a new
+    number,
+    move another of your numbers to it, suspend it or cancel it. We make the route and the choices
+    together.
 
     Args:
         number (str):

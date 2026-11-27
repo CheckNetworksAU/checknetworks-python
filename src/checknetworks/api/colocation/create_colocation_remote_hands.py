@@ -132,13 +132,15 @@ def sync_detailed(
 
      >**Required Scope(s):** colocation:create
 
-    Ask our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident. The request is a
-    support ticket with the service linked: it is answered with the new
-    ticket, which you follow and reply to on `/tickets`, and it shows on the
-    portal's Support page.
+    Asks our technicians for work at your rack, as the portal's Remote Hands
+    request does. Remote hands is billed per incident.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow and reply to on
+    `/tickets`. It also shows on the portal's Support page.
+
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -179,13 +181,15 @@ def sync(
 
      >**Required Scope(s):** colocation:create
 
-    Ask our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident. The request is a
-    support ticket with the service linked: it is answered with the new
-    ticket, which you follow and reply to on `/tickets`, and it shows on the
-    portal's Support page.
+    Asks our technicians for work at your rack, as the portal's Remote Hands
+    request does. Remote hands is billed per incident.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow and reply to on
+    `/tickets`. It also shows on the portal's Support page.
+
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -221,13 +225,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** colocation:create
 
-    Ask our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident. The request is a
-    support ticket with the service linked: it is answered with the new
-    ticket, which you follow and reply to on `/tickets`, and it shows on the
-    portal's Support page.
+    Asks our technicians for work at your rack, as the portal's Remote Hands
+    request does. Remote hands is billed per incident.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow and reply to on
+    `/tickets`. It also shows on the portal's Support page.
+
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):
@@ -268,13 +274,15 @@ async def asyncio(
 
      >**Required Scope(s):** colocation:create
 
-    Ask our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident. The request is a
-    support ticket with the service linked: it is answered with the new
-    ticket, which you follow and reply to on `/tickets`, and it shows on the
-    portal's Support page.
+    Asks our technicians for work at your rack, as the portal's Remote Hands
+    request does. Remote hands is billed per incident.
 
-    Another account's service answers `404`; a decommissioned one `409`.
+    The request is a support ticket with the service linked. The call
+    answers with the new ticket, which you follow and reply to on
+    `/tickets`. It also shows on the portal's Support page.
+
+    Another account's service answers `404`. A decommissioned service
+    answers `409`.
 
     Args:
         id (UUID):

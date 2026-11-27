@@ -31,7 +31,7 @@ class GetAccountUsageResponse200Result:
             period_start (datetime.date):  Example: 2026-11-01.
             period_end (datetime.date):  Example: 2026-11-30.
             days_total (int):  Example: 30.
-            days_remaining (int): Days of the month left after today; `0` for a past month. Example: 9.
+            days_remaining (int): Days of the month left after today. `0` for a past month. Example: 9.
             currency (str):  Example: AUD.
             groups (list[GetAccountUsageResponse200ResultGroupsItem]): The charges, by the group the bill puts them in.
                 Groups with nothing in them are left out.

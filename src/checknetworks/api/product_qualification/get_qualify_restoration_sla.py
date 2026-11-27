@@ -133,10 +133,10 @@ def sync_detailed(
 ) -> Response[Error | GetQualifyRestorationSlaResponse200]:
     """ Eligible Restoration SLA Products
 
-     Retrieve eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
+     Returns the eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `locId` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `locId`
+    first. That keeps the results accurate.
 
     Args:
         loc_id (str):
@@ -172,10 +172,10 @@ def sync(
 ) -> Error | GetQualifyRestorationSlaResponse200 | None:
     """ Eligible Restoration SLA Products
 
-     Retrieve eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
+     Returns the eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `locId` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `locId`
+    first. That keeps the results accurate.
 
     Args:
         loc_id (str):
@@ -206,10 +206,10 @@ async def asyncio_detailed(
 ) -> Response[Error | GetQualifyRestorationSlaResponse200]:
     """ Eligible Restoration SLA Products
 
-     Retrieve eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
+     Returns the eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `locId` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `locId`
+    first. That keeps the results accurate.
 
     Args:
         loc_id (str):
@@ -245,10 +245,10 @@ async def asyncio(
 ) -> Error | GetQualifyRestorationSlaResponse200 | None:
     """ Eligible Restoration SLA Products
 
-     Retrieve eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
+     Returns the eligible Restoration SLA Product SKUs for a Location and Bandwidth Product SKU.
 
-    Do this AFTER calling the Service Qualification > Single Site and Enterprise Ethernet endpoints with
-    the `locId` to ensure accurate results are returned.
+    Call the Service Qualification > Single Site and Enterprise Ethernet endpoints with the `locId`
+    first. That keeps the results accurate.
 
     Args:
         loc_id (str):

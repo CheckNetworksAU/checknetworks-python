@@ -30,8 +30,8 @@ class SubmitBundleResponse202Result:
             waiting (list[str]): The ids of the items that follow once the items above them complete.
             orders (list[SubmitBundleResponse202ResultOrdersItem]): One answer for each draft data order the submit was for:
                 those in `orders`, else every draft in the bundle.
-            bundle (Bundle): A bundle: data orders, numbers and a voice trunk ordered together, in sequence, as the portal's
-                Bundles page.
+            bundle (Bundle): A bundle of data orders, numbers and a voice trunk, ordered together in sequence. It matches
+                the portal's Bundles page.
      """
 
     released: list[str]

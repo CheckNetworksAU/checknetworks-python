@@ -24,14 +24,14 @@ T = TypeVar("T", bound="NbnFibreUpliftQualification")
 
 @_attrs_define
 class NbnFibreUpliftQualification:
-    """ nbn's Fibre Uplift qualification, as Kinetix returns it. Unlike the single-site qualification, `siteRestriction` is
-    one object.
+    """ nbn's Fibre Uplift qualification, in nbn's own shape. Unlike the single-site qualification, `siteRestriction` is one
+    object.
 
         Attributes:
             id (str): The nbn Location ID. Example: LOC000000000001.
-            site_restriction (SiteRestriction | Unset): One location's qualification, in nbn's own shape as Kinetix returns
-                it. `supportingProduct` is present only when the request carried `customerAuthorityDate`, and `serviceIDMatch`
-                only when it carried `serviceRef`.
+            site_restriction (SiteRestriction | Unset): One location's qualification, in nbn's own shape.
+                `supportingProduct` is present only when the request carried `customerAuthorityDate`, and `serviceIDMatch` only
+                when it carried `serviceRef`.
      """
 
     id: str

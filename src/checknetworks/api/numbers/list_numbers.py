@@ -235,13 +235,13 @@ def sync_detailed(
      >**Required Scope(s):** voice:read
 
     Returns a paginated list of all DID (Direct Inward Dialing) phone numbers assigned to your account,
-    in number order. The filters below narrow it and combine; they match the same numbers as the
+    in number order. The filters below narrow the list and combine. They match the same numbers as the
     portal's Numbers page. Filter by `endUser` for the numbers one end user holds.
 
-    For the whole list, set `format=csv` or `format=ndjson` to stream **every** match in one response,
-    ignoring `page` and `perPage`. `csv` returns `text/csv` (a header row and one row per number, the
-    columns of a `results[]` item, with `routing` and `ipnd` as JSON); `ndjson` returns
-    `application/x-ndjson` (one `results[]` item per line).
+    For the whole list, set `format=csv` or `format=ndjson`. The response streams **every** match and
+    ignores `page` and `perPage`. `csv` returns `text/csv`. It has a header row, then one row per number
+    with the columns of a `results[]` item, and `routing` and `ipnd` as JSON. `ndjson` returns
+    `application/x-ndjson`, with one `results[]` item per line.
 
     Args:
         q (str | Unset):  Example: 0755512.
@@ -328,13 +328,13 @@ def sync(
      >**Required Scope(s):** voice:read
 
     Returns a paginated list of all DID (Direct Inward Dialing) phone numbers assigned to your account,
-    in number order. The filters below narrow it and combine; they match the same numbers as the
+    in number order. The filters below narrow the list and combine. They match the same numbers as the
     portal's Numbers page. Filter by `endUser` for the numbers one end user holds.
 
-    For the whole list, set `format=csv` or `format=ndjson` to stream **every** match in one response,
-    ignoring `page` and `perPage`. `csv` returns `text/csv` (a header row and one row per number, the
-    columns of a `results[]` item, with `routing` and `ipnd` as JSON); `ndjson` returns
-    `application/x-ndjson` (one `results[]` item per line).
+    For the whole list, set `format=csv` or `format=ndjson`. The response streams **every** match and
+    ignores `page` and `perPage`. `csv` returns `text/csv`. It has a header row, then one row per number
+    with the columns of a `results[]` item, and `routing` and `ipnd` as JSON. `ndjson` returns
+    `application/x-ndjson`, with one `results[]` item per line.
 
     Args:
         q (str | Unset):  Example: 0755512.
@@ -416,13 +416,13 @@ async def asyncio_detailed(
      >**Required Scope(s):** voice:read
 
     Returns a paginated list of all DID (Direct Inward Dialing) phone numbers assigned to your account,
-    in number order. The filters below narrow it and combine; they match the same numbers as the
+    in number order. The filters below narrow the list and combine. They match the same numbers as the
     portal's Numbers page. Filter by `endUser` for the numbers one end user holds.
 
-    For the whole list, set `format=csv` or `format=ndjson` to stream **every** match in one response,
-    ignoring `page` and `perPage`. `csv` returns `text/csv` (a header row and one row per number, the
-    columns of a `results[]` item, with `routing` and `ipnd` as JSON); `ndjson` returns
-    `application/x-ndjson` (one `results[]` item per line).
+    For the whole list, set `format=csv` or `format=ndjson`. The response streams **every** match and
+    ignores `page` and `perPage`. `csv` returns `text/csv`. It has a header row, then one row per number
+    with the columns of a `results[]` item, and `routing` and `ipnd` as JSON. `ndjson` returns
+    `application/x-ndjson`, with one `results[]` item per line.
 
     Args:
         q (str | Unset):  Example: 0755512.
@@ -509,13 +509,13 @@ async def asyncio(
      >**Required Scope(s):** voice:read
 
     Returns a paginated list of all DID (Direct Inward Dialing) phone numbers assigned to your account,
-    in number order. The filters below narrow it and combine; they match the same numbers as the
+    in number order. The filters below narrow the list and combine. They match the same numbers as the
     portal's Numbers page. Filter by `endUser` for the numbers one end user holds.
 
-    For the whole list, set `format=csv` or `format=ndjson` to stream **every** match in one response,
-    ignoring `page` and `perPage`. `csv` returns `text/csv` (a header row and one row per number, the
-    columns of a `results[]` item, with `routing` and `ipnd` as JSON); `ndjson` returns
-    `application/x-ndjson` (one `results[]` item per line).
+    For the whole list, set `format=csv` or `format=ndjson`. The response streams **every** match and
+    ignores `page` and `perPage`. `csv` returns `text/csv`. It has a header row, then one row per number
+    with the columns of a `results[]` item, and `routing` and `ipnd` as JSON. `ndjson` returns
+    `application/x-ndjson`, with one `results[]` item per line.
 
     Args:
         q (str | Unset):  Example: 0755512.

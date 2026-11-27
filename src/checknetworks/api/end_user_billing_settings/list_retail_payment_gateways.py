@@ -100,17 +100,19 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Whether each payment gateway you take your end users' payments through
-    (Stripe, Square, GoCardless) is connected and working, and which payment
-    methods it is on for: one row per gateway, connected or not. Use it to
-    spot a broken gateway before your end users fail to pay.
+    Returns whether each payment gateway you take your end users' payments
+    through is connected and working. The gateways are Stripe, Square and
+    GoCardless. It also says which payment methods each is on for. You get one
+    row per gateway, connected or not. Use it to spot a broken gateway before
+    your end users fail to pay.
 
-    Keys are checked when they are saved in the portal or a gateway is
-    switched back on; this read does not call the gateway. No key, webhook
-    secret or callback address is returned. Connecting, changing and
-    removing a gateway stay in the portal.
+    We check keys when they are saved in the portal or a gateway is switched
+    back on. This read does not call the gateway. No key, webhook secret or
+    callback address is returned. Connecting, changing and removing a gateway
+    stay in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -140,17 +142,19 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Whether each payment gateway you take your end users' payments through
-    (Stripe, Square, GoCardless) is connected and working, and which payment
-    methods it is on for: one row per gateway, connected or not. Use it to
-    spot a broken gateway before your end users fail to pay.
+    Returns whether each payment gateway you take your end users' payments
+    through is connected and working. The gateways are Stripe, Square and
+    GoCardless. It also says which payment methods each is on for. You get one
+    row per gateway, connected or not. Use it to spot a broken gateway before
+    your end users fail to pay.
 
-    Keys are checked when they are saved in the portal or a gateway is
-    switched back on; this read does not call the gateway. No key, webhook
-    secret or callback address is returned. Connecting, changing and
-    removing a gateway stay in the portal.
+    We check keys when they are saved in the portal or a gateway is switched
+    back on. This read does not call the gateway. No key, webhook secret or
+    callback address is returned. Connecting, changing and removing a gateway
+    stay in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,17 +179,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Whether each payment gateway you take your end users' payments through
-    (Stripe, Square, GoCardless) is connected and working, and which payment
-    methods it is on for: one row per gateway, connected or not. Use it to
-    spot a broken gateway before your end users fail to pay.
+    Returns whether each payment gateway you take your end users' payments
+    through is connected and working. The gateways are Stripe, Square and
+    GoCardless. It also says which payment methods each is on for. You get one
+    row per gateway, connected or not. Use it to spot a broken gateway before
+    your end users fail to pay.
 
-    Keys are checked when they are saved in the portal or a gateway is
-    switched back on; this read does not call the gateway. No key, webhook
-    secret or callback address is returned. Connecting, changing and
-    removing a gateway stay in the portal.
+    We check keys when they are saved in the portal or a gateway is switched
+    back on. This read does not call the gateway. No key, webhook secret or
+    callback address is returned. Connecting, changing and removing a gateway
+    stay in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,17 +221,19 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Whether each payment gateway you take your end users' payments through
-    (Stripe, Square, GoCardless) is connected and working, and which payment
-    methods it is on for: one row per gateway, connected or not. Use it to
-    spot a broken gateway before your end users fail to pay.
+    Returns whether each payment gateway you take your end users' payments
+    through is connected and working. The gateways are Stripe, Square and
+    GoCardless. It also says which payment methods each is on for. You get one
+    row per gateway, connected or not. Use it to spot a broken gateway before
+    your end users fail to pay.
 
-    Keys are checked when they are saved in the portal or a gateway is
-    switched back on; this read does not call the gateway. No key, webhook
-    secret or callback address is returned. Connecting, changing and
-    removing a gateway stay in the portal.
+    We check keys when they are saved in the portal or a gateway is switched
+    back on. This read does not call the gateway. No key, webhook secret or
+    callback address is returned. Connecting, changing and removing a gateway
+    stay in the portal.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

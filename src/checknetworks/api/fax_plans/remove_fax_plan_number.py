@@ -115,7 +115,7 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Number from a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Takes the number off the plan. It stops sending and receiving faxes: its
     sender addresses are removed and its Fax to Email route is cleared. A fax
@@ -162,7 +162,7 @@ def sync(
 ) -> Any | Error | None:
     """ Remove a Number from a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Takes the number off the plan. It stops sending and receiving faxes: its
     sender addresses are removed and its Fax to Email route is cleared. A fax
@@ -204,7 +204,7 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Number from a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Takes the number off the plan. It stops sending and receiving faxes: its
     sender addresses are removed and its Fax to Email route is cleared. A fax
@@ -251,7 +251,7 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Remove a Number from a Fax Plan
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Takes the number off the plan. It stops sending and receiving faxes: its
     sender addresses are removed and its Fax to Email route is cleared. A fax

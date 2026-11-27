@@ -125,13 +125,14 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Pause a trunk at once, as the portal's Suspend Trunk does: for example to
-    stop a compromised PBX. A suspended trunk makes and receives no calls:
-    new outbound calls are refused, and calls to its numbers are refused
-    before they reach your PBX. It **still places 000 (and 112 and 106)
-    calls**, and for an hour after one, calls to its numbers are delivered so
-    the emergency service can call back. Its PBX stays registered, calls
-    already up carry on, and billing is unchanged. `POST /trunks/{username}/resume` reverses it.
+    Pauses a trunk at once, as the portal's Suspend Trunk does. You might use
+    it to stop a compromised PBX. A suspended trunk makes and receives no
+    calls. New outbound calls are refused, and calls to its numbers are
+    refused before they reach your PBX. It **still places 000 (and 112 and
+    106) calls**. For an hour after one, calls to its numbers are delivered
+    so the emergency service can call back. Its PBX stays registered, calls
+    already up carry on, and billing is unchanged.
+    `POST /trunks/{username}/resume` reverses it.
 
     Suspending a trunk that is already suspended answers `200` with the trunk
     as it stands. The trunk then reads `status: suspended` and, when you
@@ -173,13 +174,14 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Pause a trunk at once, as the portal's Suspend Trunk does: for example to
-    stop a compromised PBX. A suspended trunk makes and receives no calls:
-    new outbound calls are refused, and calls to its numbers are refused
-    before they reach your PBX. It **still places 000 (and 112 and 106)
-    calls**, and for an hour after one, calls to its numbers are delivered so
-    the emergency service can call back. Its PBX stays registered, calls
-    already up carry on, and billing is unchanged. `POST /trunks/{username}/resume` reverses it.
+    Pauses a trunk at once, as the portal's Suspend Trunk does. You might use
+    it to stop a compromised PBX. A suspended trunk makes and receives no
+    calls. New outbound calls are refused, and calls to its numbers are
+    refused before they reach your PBX. It **still places 000 (and 112 and
+    106) calls**. For an hour after one, calls to its numbers are delivered
+    so the emergency service can call back. Its PBX stays registered, calls
+    already up carry on, and billing is unchanged.
+    `POST /trunks/{username}/resume` reverses it.
 
     Suspending a trunk that is already suspended answers `200` with the trunk
     as it stands. The trunk then reads `status: suspended` and, when you
@@ -216,13 +218,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Pause a trunk at once, as the portal's Suspend Trunk does: for example to
-    stop a compromised PBX. A suspended trunk makes and receives no calls:
-    new outbound calls are refused, and calls to its numbers are refused
-    before they reach your PBX. It **still places 000 (and 112 and 106)
-    calls**, and for an hour after one, calls to its numbers are delivered so
-    the emergency service can call back. Its PBX stays registered, calls
-    already up carry on, and billing is unchanged. `POST /trunks/{username}/resume` reverses it.
+    Pauses a trunk at once, as the portal's Suspend Trunk does. You might use
+    it to stop a compromised PBX. A suspended trunk makes and receives no
+    calls. New outbound calls are refused, and calls to its numbers are
+    refused before they reach your PBX. It **still places 000 (and 112 and
+    106) calls**. For an hour after one, calls to its numbers are delivered
+    so the emergency service can call back. Its PBX stays registered, calls
+    already up carry on, and billing is unchanged.
+    `POST /trunks/{username}/resume` reverses it.
 
     Suspending a trunk that is already suspended answers `200` with the trunk
     as it stands. The trunk then reads `status: suspended` and, when you
@@ -264,13 +267,14 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Pause a trunk at once, as the portal's Suspend Trunk does: for example to
-    stop a compromised PBX. A suspended trunk makes and receives no calls:
-    new outbound calls are refused, and calls to its numbers are refused
-    before they reach your PBX. It **still places 000 (and 112 and 106)
-    calls**, and for an hour after one, calls to its numbers are delivered so
-    the emergency service can call back. Its PBX stays registered, calls
-    already up carry on, and billing is unchanged. `POST /trunks/{username}/resume` reverses it.
+    Pauses a trunk at once, as the portal's Suspend Trunk does. You might use
+    it to stop a compromised PBX. A suspended trunk makes and receives no
+    calls. New outbound calls are refused, and calls to its numbers are
+    refused before they reach your PBX. It **still places 000 (and 112 and
+    106) calls**. For an hour after one, calls to its numbers are delivered
+    so the emergency service can call back. Its PBX stays registered, calls
+    already up carry on, and billing is unchanged.
+    `POST /trunks/{username}/resume` reverses it.
 
     Suspending a trunk that is already suspended answers `200` with the trunk
     as it stands. The trunk then reads `status: suspended` and, when you

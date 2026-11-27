@@ -33,9 +33,9 @@ class XeroQueueEntry:
         Attributes:
             entry_id (None | UUID): The ledger entry's public id, as the end-user ledger names it. Example:
                 5c2e8a14-9b7d-4f31-8a6e-0d4c2f9b1e57.
-            kind (str): What the entry is: `invoice_charge` (an invoice), `credit_note`, `payment`, `payment_reversal` (a
-                dishonour or chargeback) or `adjustment`. Example: invoice_charge.
-            amount_ex_gst (str): The entry's amount without GST, in dollars. Unsigned; `direction` carries the sign.
+            kind (str): What the entry is. It is `invoice_charge` for an invoice, `credit_note`, `payment`,
+                `payment_reversal` for a dishonour or chargeback, or `adjustment`. Example: invoice_charge.
+            amount_ex_gst (str): The entry's amount without GST, in dollars. It is unsigned. `direction` carries the sign.
                 Example: 50.00.
             amount_gst (str):  Example: 5.00.
             amount_inc_gst (str):  Example: 55.00.
@@ -43,7 +43,7 @@ class XeroQueueEntry:
             state (XeroQueueEntryState):
             end_user (None | str | Unset): The end user's number. Example: SA123456.
             end_user_name (None | str | Unset):  Example: Acme Retail.
-            direction (XeroQueueEntryDirection | Unset): A debit adds to what the end user owes you; a credit takes from it.
+            direction (XeroQueueEntryDirection | Unset): A debit adds to what the end user owes you. A credit takes from it.
             description (None | str | Unset):  Example: Invoice R1042-7.
             invoice_number (None | str | Unset): The end-user invoice the entry is for, when it is one. Example: R1042-7.
             credit_note_number (None | str | Unset): The end-user credit note the entry is for, when it is one.

@@ -116,9 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get the details of a specific user linked to your Wholesale Account.
+    Returns one user on your wholesale account.
 
-    This is used for collecting Staff Users, not Client Users.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -153,9 +153,9 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get the details of a specific user linked to your Wholesale Account.
+    Returns one user on your wholesale account.
 
-    This is used for collecting Staff Users, not Client Users.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -185,9 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get the details of a specific user linked to your Wholesale Account.
+    Returns one user on your wholesale account.
 
-    This is used for collecting Staff Users, not Client Users.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):
@@ -222,9 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get the details of a specific user linked to your Wholesale Account.
+    Returns one user on your wholesale account.
 
-    This is used for collecting Staff Users, not Client Users.
+    This is for your staff users, not your clients' users.
 
     Args:
         user_id (str):

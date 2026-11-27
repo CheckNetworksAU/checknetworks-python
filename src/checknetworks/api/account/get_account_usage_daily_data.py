@@ -128,10 +128,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The data your services moved each day of one month, the curve behind the
-    Usage page's bar chart. Only days with usage are listed, oldest first.
-    Each day is a day on your bill's calendar, as `GET /account/usage`
-    describes it.
+    Returns the data your services moved each day of one month. It is the
+    curve behind the Usage page's bar chart. Only days with usage are listed,
+    oldest first. Each day is a day on your bill's calendar, as
+    `GET /account/usage` describes it.
 
     Set `format=csv` for the Usage page's CSV of the same days.
 
@@ -171,10 +171,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The data your services moved each day of one month, the curve behind the
-    Usage page's bar chart. Only days with usage are listed, oldest first.
-    Each day is a day on your bill's calendar, as `GET /account/usage`
-    describes it.
+    Returns the data your services moved each day of one month. It is the
+    curve behind the Usage page's bar chart. Only days with usage are listed,
+    oldest first. Each day is a day on your bill's calendar, as
+    `GET /account/usage` describes it.
 
     Set `format=csv` for the Usage page's CSV of the same days.
 
@@ -209,10 +209,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The data your services moved each day of one month, the curve behind the
-    Usage page's bar chart. Only days with usage are listed, oldest first.
-    Each day is a day on your bill's calendar, as `GET /account/usage`
-    describes it.
+    Returns the data your services moved each day of one month. It is the
+    curve behind the Usage page's bar chart. Only days with usage are listed,
+    oldest first. Each day is a day on your bill's calendar, as
+    `GET /account/usage` describes it.
 
     Set `format=csv` for the Usage page's CSV of the same days.
 
@@ -252,10 +252,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The data your services moved each day of one month, the curve behind the
-    Usage page's bar chart. Only days with usage are listed, oldest first.
-    Each day is a day on your bill's calendar, as `GET /account/usage`
-    describes it.
+    Returns the data your services moved each day of one month. It is the
+    curve behind the Usage page's bar chart. Only days with usage are listed,
+    oldest first. Each day is a day on your bill's calendar, as
+    `GET /account/usage` describes it.
 
     Set `format=csv` for the Usage page's CSV of the same days.
 

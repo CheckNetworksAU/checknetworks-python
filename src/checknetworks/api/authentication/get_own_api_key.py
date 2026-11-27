@@ -100,13 +100,14 @@ def sync_detailed(
 
      >**Required Scope(s):** none. Any token reads the key it was issued to.
 
-    The key the calling token belongs to: its name, scopes, IP allowlist,
-    end date and, while a rotation's overlap runs, when the old secret stops
-    working. Never a secret, and never another key.
+    Returns the key the calling token belongs to. You get its name, scopes, IP
+    allowlist and end date. While a rotation's overlap runs, you also get when
+    the old secret stops working. You never get a secret, and never another
+    key.
 
-    A key belongs to your account, not to the user who made it: it keeps
-    working when that user leaves or changes role. Keys are created, rescoped
-    and revoked by an Owner or Admin under API Keys in the portal.
+    A key belongs to your account, not to the user who made it. It keeps
+    working when that user leaves or changes role. An Owner or Admin creates,
+    rescopes and revokes keys under API Keys in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,13 +137,14 @@ def sync(
 
      >**Required Scope(s):** none. Any token reads the key it was issued to.
 
-    The key the calling token belongs to: its name, scopes, IP allowlist,
-    end date and, while a rotation's overlap runs, when the old secret stops
-    working. Never a secret, and never another key.
+    Returns the key the calling token belongs to. You get its name, scopes, IP
+    allowlist and end date. While a rotation's overlap runs, you also get when
+    the old secret stops working. You never get a secret, and never another
+    key.
 
-    A key belongs to your account, not to the user who made it: it keeps
-    working when that user leaves or changes role. Keys are created, rescoped
-    and revoked by an Owner or Admin under API Keys in the portal.
+    A key belongs to your account, not to the user who made it. It keeps
+    working when that user leaves or changes role. An Owner or Admin creates,
+    rescopes and revokes keys under API Keys in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,13 +169,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** none. Any token reads the key it was issued to.
 
-    The key the calling token belongs to: its name, scopes, IP allowlist,
-    end date and, while a rotation's overlap runs, when the old secret stops
-    working. Never a secret, and never another key.
+    Returns the key the calling token belongs to. You get its name, scopes, IP
+    allowlist and end date. While a rotation's overlap runs, you also get when
+    the old secret stops working. You never get a secret, and never another
+    key.
 
-    A key belongs to your account, not to the user who made it: it keeps
-    working when that user leaves or changes role. Keys are created, rescoped
-    and revoked by an Owner or Admin under API Keys in the portal.
+    A key belongs to your account, not to the user who made it. It keeps
+    working when that user leaves or changes role. An Owner or Admin creates,
+    rescopes and revokes keys under API Keys in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -203,13 +206,14 @@ async def asyncio(
 
      >**Required Scope(s):** none. Any token reads the key it was issued to.
 
-    The key the calling token belongs to: its name, scopes, IP allowlist,
-    end date and, while a rotation's overlap runs, when the old secret stops
-    working. Never a secret, and never another key.
+    Returns the key the calling token belongs to. You get its name, scopes, IP
+    allowlist and end date. While a rotation's overlap runs, you also get when
+    the old secret stops working. You never get a secret, and never another
+    key.
 
-    A key belongs to your account, not to the user who made it: it keeps
-    working when that user leaves or changes role. Keys are created, rescoped
-    and revoked by an Owner or Admin under API Keys in the portal.
+    A key belongs to your account, not to the user who made it. It keeps
+    working when that user leaves or changes role. An Owner or Admin creates,
+    rescopes and revokes keys under API Keys in the portal.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

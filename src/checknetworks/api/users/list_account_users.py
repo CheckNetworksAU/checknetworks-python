@@ -155,11 +155,11 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get a paginated list of users linked to your Wholesale Account.
+    Returns a paginated list of the users on your wholesale account.
 
-    This list contains your staff logins, not Client Logins.
+    The list holds your staff logins, not your clients' logins.
 
-    Ordered by name. `q` searches name and email.
+    It is ordered by name. `q` searches name and email.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -212,11 +212,11 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get a paginated list of users linked to your Wholesale Account.
+    Returns a paginated list of the users on your wholesale account.
 
-    This list contains your staff logins, not Client Logins.
+    The list holds your staff logins, not your clients' logins.
 
-    Ordered by name. `q` searches name and email.
+    It is ordered by name. `q` searches name and email.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -264,11 +264,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get a paginated list of users linked to your Wholesale Account.
+    Returns a paginated list of the users on your wholesale account.
 
-    This list contains your staff logins, not Client Logins.
+    The list holds your staff logins, not your clients' logins.
 
-    Ordered by name. `q` searches name and email.
+    It is ordered by name. `q` searches name and email.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -321,11 +321,11 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Use this endpoint to get a paginated list of users linked to your Wholesale Account.
+    Returns a paginated list of the users on your wholesale account.
 
-    This list contains your staff logins, not Client Logins.
+    The list holds your staff logins, not your clients' logins.
 
-    Ordered by name. `q` searches name and email.
+    It is ordered by name. `q` searches name and email.
 
     Args:
         page (int | Unset):  Default: 1.

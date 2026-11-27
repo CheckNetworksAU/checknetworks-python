@@ -20,8 +20,8 @@ T = TypeVar("T", bound="PortInRequestAuthorityHolder")
 
 @_attrs_define
 class PortInRequestAuthorityHolder:
-    """ Send the port to the number's holder to give the Porting Authority, instead of giving it in `consents`. Any port but
-    `Mob`. The port is saved in `awaiting_authority` and the holder emailed a link on your end-user portal.
+    """ Send the port to the number's holder to give the Porting Authority, instead of giving it in `consents`. It works for
+    any port but `Mob`. We save the port in `awaiting_authority` and email the holder a link on your end-user portal.
 
         Attributes:
             name (str):  Example: Sam Taylor.

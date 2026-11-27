@@ -25,8 +25,8 @@ T = TypeVar("T", bound="DataRadiusNotChecked")
 
 @_attrs_define
 class DataRadiusNotChecked:
-    """ The service is on Opticomm's RADIUS and no session check is held for it. Reading never asks Opticomm: ask for a
-    check with `POST /data/radius/{ref}/session-check`, then read again once it completes.
+    """ The service is on Opticomm's RADIUS and we hold no session check for it. A read never asks Opticomm. Ask for a check
+    with `POST /data/radius/{ref}/session-check`, then read again once it completes.
 
         Attributes:
             id (str):  Example: USR123456789011.

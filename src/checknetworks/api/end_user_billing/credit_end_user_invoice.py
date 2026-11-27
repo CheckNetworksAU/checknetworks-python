@@ -131,15 +131,16 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Issues a credit note against an issued or paid invoice, the one way to
-    correct it, as **Credit** does in the portal. The credit note is raised
-    on our side and answers 202; it is listed on
+    Issues a credit note against an issued or paid invoice. This is the one
+    way to correct an invoice, as **Credit** does in the portal. We raise
+    the credit note on our side, and the call answers 202. Once issued, it
+    is listed on
     [/end-users/credit-notes](#tag/End-User-Billing/operation/list_end_user_credit_notes)
-    once issued, and emailed to the end user. More than is left to credit
-    is a 422 naming the amount left. 503 means billing could not be reached:
-    retry with the same `Idempotency-Key`.
+    and we email it to the end user. Asking for more than is left to credit
+    answers 422 and names the amount left. 503 means billing could not be
+    reached, so retry with the same `Idempotency-Key`.
 
-    The decision is the API key's own: the key's scopes are its authority,
+    The decision is the API key's own. The key's scopes are its authority,
     and the audit log names the key, not a user.
 
     Args:
@@ -181,15 +182,16 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Issues a credit note against an issued or paid invoice, the one way to
-    correct it, as **Credit** does in the portal. The credit note is raised
-    on our side and answers 202; it is listed on
+    Issues a credit note against an issued or paid invoice. This is the one
+    way to correct an invoice, as **Credit** does in the portal. We raise
+    the credit note on our side, and the call answers 202. Once issued, it
+    is listed on
     [/end-users/credit-notes](#tag/End-User-Billing/operation/list_end_user_credit_notes)
-    once issued, and emailed to the end user. More than is left to credit
-    is a 422 naming the amount left. 503 means billing could not be reached:
-    retry with the same `Idempotency-Key`.
+    and we email it to the end user. Asking for more than is left to credit
+    answers 422 and names the amount left. 503 means billing could not be
+    reached, so retry with the same `Idempotency-Key`.
 
-    The decision is the API key's own: the key's scopes are its authority,
+    The decision is the API key's own. The key's scopes are its authority,
     and the audit log names the key, not a user.
 
     Args:
@@ -226,15 +228,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Issues a credit note against an issued or paid invoice, the one way to
-    correct it, as **Credit** does in the portal. The credit note is raised
-    on our side and answers 202; it is listed on
+    Issues a credit note against an issued or paid invoice. This is the one
+    way to correct an invoice, as **Credit** does in the portal. We raise
+    the credit note on our side, and the call answers 202. Once issued, it
+    is listed on
     [/end-users/credit-notes](#tag/End-User-Billing/operation/list_end_user_credit_notes)
-    once issued, and emailed to the end user. More than is left to credit
-    is a 422 naming the amount left. 503 means billing could not be reached:
-    retry with the same `Idempotency-Key`.
+    and we email it to the end user. Asking for more than is left to credit
+    answers 422 and names the amount left. 503 means billing could not be
+    reached, so retry with the same `Idempotency-Key`.
 
-    The decision is the API key's own: the key's scopes are its authority,
+    The decision is the API key's own. The key's scopes are its authority,
     and the audit log names the key, not a user.
 
     Args:
@@ -276,15 +279,16 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Issues a credit note against an issued or paid invoice, the one way to
-    correct it, as **Credit** does in the portal. The credit note is raised
-    on our side and answers 202; it is listed on
+    Issues a credit note against an issued or paid invoice. This is the one
+    way to correct an invoice, as **Credit** does in the portal. We raise
+    the credit note on our side, and the call answers 202. Once issued, it
+    is listed on
     [/end-users/credit-notes](#tag/End-User-Billing/operation/list_end_user_credit_notes)
-    once issued, and emailed to the end user. More than is left to credit
-    is a 422 naming the amount left. 503 means billing could not be reached:
-    retry with the same `Idempotency-Key`.
+    and we email it to the end user. Asking for more than is left to credit
+    answers 422 and names the amount left. 503 means billing could not be
+    reached, so retry with the same `Idempotency-Key`.
 
-    The decision is the API key's own: the key's scopes are its authority,
+    The decision is the API key's own. The key's scopes are its authority,
     and the audit log names the key, not a user.
 
     Args:

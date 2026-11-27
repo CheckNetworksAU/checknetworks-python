@@ -31,29 +31,26 @@ class PostServiceTestOvcBody:
         Attributes:
             service_ref (str): The OVC reference number that identifies the service to run the test against.
                 For example, "OVC000000000000"
-            test (PostServiceTestOvcBodyTest): The test to be run against this EE service (OVC)
-            packet_size (int | Unset): (Optional) This field is for the "EE Loopback" test only.
-                The packet size for performing a loopback test, if not provided the test will be run with a pre-configured
-                default packet size.
-                The minimum accepted value is 64 and the maximum accepted value is 1500.
-            class_of_service (PostServiceTestOvcBodyClassOfService | Unset): This field is for the "EE NPT Statistical" test
-                only. It is mandatory for that test.
-                Class of Service (CoS) indicator for the EE Service
-            start_date_time (datetime.datetime | Unset): This field is for the "EE NPT Statistical" test only. It is
-                mandatory for that test.
-                Start Time of the NPT test
-            end_date_time (datetime.datetime | Unset): This field is for the "EE NPT Statistical" test only. It is mandatory
-                for that test.
-                End Time of the NPT test
-            ee_cos_low (bool | Unset): This field is for the "EE Loopback" test only. At least one of the "eeCosLow",
-                "eeCosMedium" or "eeCosHigh" fields must be true for the test.
-                Include the "LOW" Class of Service in the EE Loopback test.
-            ee_cos_medium (bool | Unset): This field is for the "EE Loopback" test only. At least one of the "eeCosLow",
-                "eeCosMedium" or "eeCosHigh" fields must be true for the test.
-                Include the "MEDIUM" Class of Service in the EE Loopback test.
-            ee_cos_high (bool | Unset): This field is for the "EE Loopback" test only. At least one of the "eeCosLow",
-                "eeCosMedium" or "eeCosHigh" fields must be true for the test.
-                Include the "HIGH" Class of Service in the EE Loopback test.
+            test (PostServiceTestOvcBodyTest): The test to run against this EE service (OVC).
+            packet_size (int | Unset): (Optional) For the "EE Loopback" test only.
+                The packet size for the loopback test. If you leave it out, the test runs with a preset default packet size.
+                The minimum is 64 and the maximum is 1500.
+            class_of_service (PostServiceTestOvcBodyClassOfService | Unset): For the "EE NPT Statistical" test only. That
+                test requires it.
+                The Class of Service (CoS) indicator for the EE Service.
+            start_date_time (datetime.datetime | Unset): For the "EE NPT Statistical" test only. That test requires it.
+                The start time of the NPT test.
+            end_date_time (datetime.datetime | Unset): For the "EE NPT Statistical" test only. That test requires it.
+                The end time of the NPT test.
+            ee_cos_low (bool | Unset): For the "EE Loopback" test only. At least one of "eeCosLow", "eeCosMedium" or
+                "eeCosHigh" must be true.
+                Includes the "LOW" Class of Service in the EE Loopback test.
+            ee_cos_medium (bool | Unset): For the "EE Loopback" test only. At least one of "eeCosLow", "eeCosMedium" or
+                "eeCosHigh" must be true.
+                Includes the "MEDIUM" Class of Service in the EE Loopback test.
+            ee_cos_high (bool | Unset): For the "EE Loopback" test only. At least one of "eeCosLow", "eeCosMedium" or
+                "eeCosHigh" must be true.
+                Includes the "HIGH" Class of Service in the EE Loopback test.
      """
 
     service_ref: str

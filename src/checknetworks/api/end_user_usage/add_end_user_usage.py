@@ -11,6 +11,7 @@ from ... import errors
 from ...models.add_end_user_usage_response_201 import AddEndUserUsageResponse201
 from ...models.end_user_usage_input import EndUserUsageInput
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     end_user: str,
     *,
     body: EndUserUsageInput,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -122,29 +124,33 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: EndUserUsageInput,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddEndUserUsageResponse201 | Error]:
     """ Add Own Usage for an End User
 
      >**Required Scope(s):** retail:create
 
-    Add one record of usage you rated yourself (managed-service hours, seats,
-    a third-party feed). It is billed on the end user's next invoice, at
-    your unit price ex GST, and locked once a held or issued invoice carries
-    it. Refused for a usage date in the future, or in a bill period the end
-    user already has a held or issued invoice for, and for a `reference`
-    already added on your account. Once the end user is finally invoiced,
-    a usage date after their last end date is refused too ("This end user
-    has had their final invoice, so usage after ... can't be added."), as no
-    invoice would bill it.
+    Adds one record of usage you rated yourself, such as managed-service
+    hours, seats or a third-party feed. We bill it on the end user's next
+    invoice, at your unit price ex GST. It is locked once a held or issued
+    invoice carries it.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    The call is refused when the usage date is in the future, or in a bill
+    period the end user already has a held or issued invoice for. It is also
+    refused for a `reference` you already added on your account.
+
+    Once the end user is finally invoiced, a usage date after their last end
+    date is refused too, because no invoice would bill it. The error says
+    "This end user has had their final invoice, so usage after ... can't be
+    added."
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the record twice.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
             dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
 
@@ -175,29 +181,33 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: EndUserUsageInput,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> AddEndUserUsageResponse201 | Error | None:
     """ Add Own Usage for an End User
 
      >**Required Scope(s):** retail:create
 
-    Add one record of usage you rated yourself (managed-service hours, seats,
-    a third-party feed). It is billed on the end user's next invoice, at
-    your unit price ex GST, and locked once a held or issued invoice carries
-    it. Refused for a usage date in the future, or in a bill period the end
-    user already has a held or issued invoice for, and for a `reference`
-    already added on your account. Once the end user is finally invoiced,
-    a usage date after their last end date is refused too ("This end user
-    has had their final invoice, so usage after ... can't be added."), as no
-    invoice would bill it.
+    Adds one record of usage you rated yourself, such as managed-service
+    hours, seats or a third-party feed. We bill it on the end user's next
+    invoice, at your unit price ex GST. It is locked once a held or issued
+    invoice carries it.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    The call is refused when the usage date is in the future, or in a bill
+    period the end user already has a held or issued invoice for. It is also
+    refused for a `reference` you already added on your account.
+
+    Once the end user is finally invoiced, a usage date after their last end
+    date is refused too, because no invoice would bill it. The error says
+    "This end user has had their final invoice, so usage after ... can't be
+    added."
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the record twice.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
             dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
 
@@ -223,29 +233,33 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: EndUserUsageInput,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddEndUserUsageResponse201 | Error]:
     """ Add Own Usage for an End User
 
      >**Required Scope(s):** retail:create
 
-    Add one record of usage you rated yourself (managed-service hours, seats,
-    a third-party feed). It is billed on the end user's next invoice, at
-    your unit price ex GST, and locked once a held or issued invoice carries
-    it. Refused for a usage date in the future, or in a bill period the end
-    user already has a held or issued invoice for, and for a `reference`
-    already added on your account. Once the end user is finally invoiced,
-    a usage date after their last end date is refused too ("This end user
-    has had their final invoice, so usage after ... can't be added."), as no
-    invoice would bill it.
+    Adds one record of usage you rated yourself, such as managed-service
+    hours, seats or a third-party feed. We bill it on the end user's next
+    invoice, at your unit price ex GST. It is locked once a held or issued
+    invoice carries it.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    The call is refused when the usage date is in the future, or in a bill
+    period the end user already has a held or issued invoice for. It is also
+    refused for a `reference` you already added on your account.
+
+    Once the end user is finally invoiced, a usage date after their last end
+    date is refused too, because no invoice would bill it. The error says
+    "This end user has had their final invoice, so usage after ... can't be
+    added."
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the record twice.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
             dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
 
@@ -276,29 +290,33 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: EndUserUsageInput,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> AddEndUserUsageResponse201 | Error | None:
     """ Add Own Usage for an End User
 
      >**Required Scope(s):** retail:create
 
-    Add one record of usage you rated yourself (managed-service hours, seats,
-    a third-party feed). It is billed on the end user's next invoice, at
-    your unit price ex GST, and locked once a held or issued invoice carries
-    it. Refused for a usage date in the future, or in a bill period the end
-    user already has a held or issued invoice for, and for a `reference`
-    already added on your account. Once the end user is finally invoiced,
-    a usage date after their last end date is refused too ("This end user
-    has had their final invoice, so usage after ... can't be added."), as no
-    invoice would bill it.
+    Adds one record of usage you rated yourself, such as managed-service
+    hours, seats or a third-party feed. We bill it on the end user's next
+    invoice, at your unit price ex GST. It is locked once a held or issued
+    invoice carries it.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
+    The call is refused when the usage date is in the future, or in a bill
+    period the end user already has a held or issued invoice for. It is also
+    refused for a `reference` you already added on your account.
+
+    Once the end user is finally invoiced, a usage date after their last end
+    date is refused too, because no invoice would bill it. The error says
+    "This end user has had their final invoice, so usage after ... can't be
+    added."
+
+    An `Idempotency-Key` is required. A retry with the same key returns the
     first answer and never adds the record twice.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
             dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
 

@@ -28,14 +28,14 @@ T = TypeVar("T", bound="CreateAccountUserResponse202Result")
 
 @_attrs_define
 class CreateAccountUserResponse202Result:
-    """ The pending invitation. It has no user id yet: the login, with its own `id` in `GET /account/users`, exists once the
-    invitation is accepted.
+    """ The pending invitation. It has no user id yet. The login exists once the invitation is accepted, and then has its
+    own `id` in `GET /account/users`.
 
         Attributes:
             invite_id (UUID | Unset): The invitation's id, as `/account/invites/{inviteId}` takes it to resend or revoke it.
             email (str | Unset):
             role (CreateAccountUserResponse202ResultRole | Unset):
-            status (CreateAccountUserResponse202ResultStatus | Unset): Always `pending`; the invitation has not been
+            status (CreateAccountUserResponse202ResultStatus | Unset): Always `pending`. The invitation has not been
                 accepted.
             expires_at (datetime.datetime | Unset): When the invitation lapses unaccepted, in UTC.
      """

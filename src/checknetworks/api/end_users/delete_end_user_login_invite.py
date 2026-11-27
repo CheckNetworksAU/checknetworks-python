@@ -116,7 +116,7 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Revokes an open invite: its link stops working.
+    Revokes an open invite. Its link stops working.
 
     Args:
         end_user (str):
@@ -157,7 +157,7 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Revokes an open invite: its link stops working.
+    Revokes an open invite. Its link stops working.
 
     Args:
         end_user (str):
@@ -193,7 +193,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Revokes an open invite: its link stops working.
+    Revokes an open invite. Its link stops working.
 
     Args:
         end_user (str):
@@ -234,7 +234,7 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Revokes an open invite: its link stops working.
+    Revokes an open invite. Its link stops working.
 
     Args:
         end_user (str):

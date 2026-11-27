@@ -125,31 +125,33 @@ def sync_detailed(
     """ Replay Dead Webhook Deliveries
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Redelivers every currently `dead` delivery for this endpoint in one call,
-    mirroring `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`
-    for the whole backlog instead of one at a time.
+    Redelivers every `dead` delivery for this endpoint in one call. It does
+    for the whole backlog what
+    `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver` does for
+    one delivery. A key limited to one end user replays only that end
+    user's endpoints. Any other endpoint is `404`.
 
-    Allowed even while the endpoint is disabled — an endpoint auto-disabled
-    after 20 consecutive failures is exactly the situation with dead letters
-    worth replaying, and requiring a re-enable first would reset the failure
-    count that is the evidence of what broke.
+    It works even while the endpoint is disabled. An endpoint that we
+    auto-disabled after 20 consecutive failures is the case with dead
+    letters worth replaying. Re-enabling it first would reset the failure
+    count, which is the evidence of what broke.
 
-    Each individual redelivery follows the same rules as the single-delivery
-    endpoint (new row, same `eventId`, original `occurredAt`, a fresh
-    `sequence`); a delivery that stops being eligible between listing and
-    replay (e.g. it settled, or its endpoint was removed) is skipped rather
-    than failing the whole batch.
+    Each redelivery follows the same rules as the single-delivery endpoint.
+    It is a new delivery with the same `eventId`, the original `occurredAt`
+    and a fresh `sequence`. A delivery that stops being eligible between
+    listing and replay is skipped, and the rest still go. For example, it
+    may have settled, or its endpoint may have been removed.
 
     Each delivery is replayed once. A dead delivery that was already
-    replayed is skipped; if that replay died too, the replay is the one
-    retried. Calling this again therefore queues nothing for deliveries it
+    replayed is skipped. If that replay died too, the replay is the one we
+    retry. Calling this again therefore queues nothing for deliveries it
     already replayed.
 
     An endpoint holds at most 100 queued deliveries. The call replays up to
-    that many and is refused with `409` while the endpoint is already at it;
-    wait for the queue to settle, then call again.
+    that many. It answers `409` while the endpoint is already at 100. Wait
+    for the queue to settle, then call again.
 
     Args:
         webhook_id (UUID):
@@ -186,31 +188,33 @@ def sync(
     """ Replay Dead Webhook Deliveries
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Redelivers every currently `dead` delivery for this endpoint in one call,
-    mirroring `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`
-    for the whole backlog instead of one at a time.
+    Redelivers every `dead` delivery for this endpoint in one call. It does
+    for the whole backlog what
+    `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver` does for
+    one delivery. A key limited to one end user replays only that end
+    user's endpoints. Any other endpoint is `404`.
 
-    Allowed even while the endpoint is disabled — an endpoint auto-disabled
-    after 20 consecutive failures is exactly the situation with dead letters
-    worth replaying, and requiring a re-enable first would reset the failure
-    count that is the evidence of what broke.
+    It works even while the endpoint is disabled. An endpoint that we
+    auto-disabled after 20 consecutive failures is the case with dead
+    letters worth replaying. Re-enabling it first would reset the failure
+    count, which is the evidence of what broke.
 
-    Each individual redelivery follows the same rules as the single-delivery
-    endpoint (new row, same `eventId`, original `occurredAt`, a fresh
-    `sequence`); a delivery that stops being eligible between listing and
-    replay (e.g. it settled, or its endpoint was removed) is skipped rather
-    than failing the whole batch.
+    Each redelivery follows the same rules as the single-delivery endpoint.
+    It is a new delivery with the same `eventId`, the original `occurredAt`
+    and a fresh `sequence`. A delivery that stops being eligible between
+    listing and replay is skipped, and the rest still go. For example, it
+    may have settled, or its endpoint may have been removed.
 
     Each delivery is replayed once. A dead delivery that was already
-    replayed is skipped; if that replay died too, the replay is the one
-    retried. Calling this again therefore queues nothing for deliveries it
+    replayed is skipped. If that replay died too, the replay is the one we
+    retry. Calling this again therefore queues nothing for deliveries it
     already replayed.
 
     An endpoint holds at most 100 queued deliveries. The call replays up to
-    that many and is refused with `409` while the endpoint is already at it;
-    wait for the queue to settle, then call again.
+    that many. It answers `409` while the endpoint is already at 100. Wait
+    for the queue to settle, then call again.
 
     Args:
         webhook_id (UUID):
@@ -242,31 +246,33 @@ async def asyncio_detailed(
     """ Replay Dead Webhook Deliveries
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Redelivers every currently `dead` delivery for this endpoint in one call,
-    mirroring `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`
-    for the whole backlog instead of one at a time.
+    Redelivers every `dead` delivery for this endpoint in one call. It does
+    for the whole backlog what
+    `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver` does for
+    one delivery. A key limited to one end user replays only that end
+    user's endpoints. Any other endpoint is `404`.
 
-    Allowed even while the endpoint is disabled — an endpoint auto-disabled
-    after 20 consecutive failures is exactly the situation with dead letters
-    worth replaying, and requiring a re-enable first would reset the failure
-    count that is the evidence of what broke.
+    It works even while the endpoint is disabled. An endpoint that we
+    auto-disabled after 20 consecutive failures is the case with dead
+    letters worth replaying. Re-enabling it first would reset the failure
+    count, which is the evidence of what broke.
 
-    Each individual redelivery follows the same rules as the single-delivery
-    endpoint (new row, same `eventId`, original `occurredAt`, a fresh
-    `sequence`); a delivery that stops being eligible between listing and
-    replay (e.g. it settled, or its endpoint was removed) is skipped rather
-    than failing the whole batch.
+    Each redelivery follows the same rules as the single-delivery endpoint.
+    It is a new delivery with the same `eventId`, the original `occurredAt`
+    and a fresh `sequence`. A delivery that stops being eligible between
+    listing and replay is skipped, and the rest still go. For example, it
+    may have settled, or its endpoint may have been removed.
 
     Each delivery is replayed once. A dead delivery that was already
-    replayed is skipped; if that replay died too, the replay is the one
-    retried. Calling this again therefore queues nothing for deliveries it
+    replayed is skipped. If that replay died too, the replay is the one we
+    retry. Calling this again therefore queues nothing for deliveries it
     already replayed.
 
     An endpoint holds at most 100 queued deliveries. The call replays up to
-    that many and is refused with `409` while the endpoint is already at it;
-    wait for the queue to settle, then call again.
+    that many. It answers `409` while the endpoint is already at 100. Wait
+    for the queue to settle, then call again.
 
     Args:
         webhook_id (UUID):
@@ -303,31 +309,33 @@ async def asyncio(
     """ Replay Dead Webhook Deliveries
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Redelivers every currently `dead` delivery for this endpoint in one call,
-    mirroring `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`
-    for the whole backlog instead of one at a time.
+    Redelivers every `dead` delivery for this endpoint in one call. It does
+    for the whole backlog what
+    `POST /webhooks/{webhookId}/deliveries/{deliveryId}/redeliver` does for
+    one delivery. A key limited to one end user replays only that end
+    user's endpoints. Any other endpoint is `404`.
 
-    Allowed even while the endpoint is disabled — an endpoint auto-disabled
-    after 20 consecutive failures is exactly the situation with dead letters
-    worth replaying, and requiring a re-enable first would reset the failure
-    count that is the evidence of what broke.
+    It works even while the endpoint is disabled. An endpoint that we
+    auto-disabled after 20 consecutive failures is the case with dead
+    letters worth replaying. Re-enabling it first would reset the failure
+    count, which is the evidence of what broke.
 
-    Each individual redelivery follows the same rules as the single-delivery
-    endpoint (new row, same `eventId`, original `occurredAt`, a fresh
-    `sequence`); a delivery that stops being eligible between listing and
-    replay (e.g. it settled, or its endpoint was removed) is skipped rather
-    than failing the whole batch.
+    Each redelivery follows the same rules as the single-delivery endpoint.
+    It is a new delivery with the same `eventId`, the original `occurredAt`
+    and a fresh `sequence`. A delivery that stops being eligible between
+    listing and replay is skipped, and the rest still go. For example, it
+    may have settled, or its endpoint may have been removed.
 
     Each delivery is replayed once. A dead delivery that was already
-    replayed is skipped; if that replay died too, the replay is the one
-    retried. Calling this again therefore queues nothing for deliveries it
+    replayed is skipped. If that replay died too, the replay is the one we
+    retry. Calling this again therefore queues nothing for deliveries it
     already replayed.
 
     An endpoint holds at most 100 queued deliveries. The call replays up to
-    that many and is refused with `409` while the endpoint is already at it;
-    wait for the queue to settle, then call again.
+    that many. It answers `409` while the endpoint is already at 100. Wait
+    for the queue to settle, then call again.
 
     Args:
         webhook_id (UUID):

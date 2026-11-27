@@ -116,10 +116,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Change of Access Technology (COAT) status for a location — the
-    current access technology, planned technology flip and related planning data.
-    nbn's resource planning record, as Kinetix returns it and without a
-    `result` wrapper.
+    Returns the Change of Access Technology (COAT) status for a location. That
+    is the current access technology, the planned technology flip and related
+    planning data. The body is nbn's resource planning record,
+    without a `result` wrapper.
 
     Args:
         loc_id (str):
@@ -154,10 +154,10 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Change of Access Technology (COAT) status for a location — the
-    current access technology, planned technology flip and related planning data.
-    nbn's resource planning record, as Kinetix returns it and without a
-    `result` wrapper.
+    Returns the Change of Access Technology (COAT) status for a location. That
+    is the current access technology, the planned technology flip and related
+    planning data. The body is nbn's resource planning record,
+    without a `result` wrapper.
 
     Args:
         loc_id (str):
@@ -187,10 +187,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Change of Access Technology (COAT) status for a location — the
-    current access technology, planned technology flip and related planning data.
-    nbn's resource planning record, as Kinetix returns it and without a
-    `result` wrapper.
+    Returns the Change of Access Technology (COAT) status for a location. That
+    is the current access technology, the planned technology flip and related
+    planning data. The body is nbn's resource planning record,
+    without a `result` wrapper.
 
     Args:
         loc_id (str):
@@ -225,10 +225,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Change of Access Technology (COAT) status for a location — the
-    current access technology, planned technology flip and related planning data.
-    nbn's resource planning record, as Kinetix returns it and without a
-    `result` wrapper.
+    Returns the Change of Access Technology (COAT) status for a location. That
+    is the current access technology, the planned technology flip and related
+    planning data. The body is nbn's resource planning record,
+    without a `result` wrapper.
 
     Args:
         loc_id (str):

@@ -126,10 +126,11 @@ def sync_detailed(
      >**Required Scope(s):** retail:update
 
     Rebuilds a held invoice with your current prices and sends it. If
-    something is still unpriced it is held again. Runs on our side and
-    answers 202. An invoice no longer held, or already being released or
-    rerun, is a 409. 503 means billing could not be reached: retry. The API
-    key's own decision; the audit log names the key.
+    something is still unpriced, we hold the invoice again. The rerun runs
+    on our side, and the call answers 202. An invoice that is no longer
+    held, or is already being released or rerun, answers 409. 503 means
+    billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     Args:
         invoice_id (str):
@@ -168,10 +169,11 @@ def sync(
      >**Required Scope(s):** retail:update
 
     Rebuilds a held invoice with your current prices and sends it. If
-    something is still unpriced it is held again. Runs on our side and
-    answers 202. An invoice no longer held, or already being released or
-    rerun, is a 409. 503 means billing could not be reached: retry. The API
-    key's own decision; the audit log names the key.
+    something is still unpriced, we hold the invoice again. The rerun runs
+    on our side, and the call answers 202. An invoice that is no longer
+    held, or is already being released or rerun, answers 409. 503 means
+    billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     Args:
         invoice_id (str):
@@ -205,10 +207,11 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:update
 
     Rebuilds a held invoice with your current prices and sends it. If
-    something is still unpriced it is held again. Runs on our side and
-    answers 202. An invoice no longer held, or already being released or
-    rerun, is a 409. 503 means billing could not be reached: retry. The API
-    key's own decision; the audit log names the key.
+    something is still unpriced, we hold the invoice again. The rerun runs
+    on our side, and the call answers 202. An invoice that is no longer
+    held, or is already being released or rerun, answers 409. 503 means
+    billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     Args:
         invoice_id (str):
@@ -247,10 +250,11 @@ async def asyncio(
      >**Required Scope(s):** retail:update
 
     Rebuilds a held invoice with your current prices and sends it. If
-    something is still unpriced it is held again. Runs on our side and
-    answers 202. An invoice no longer held, or already being released or
-    rerun, is a 409. 503 means billing could not be reached: retry. The API
-    key's own decision; the audit log names the key.
+    something is still unpriced, we hold the invoice again. The rerun runs
+    on our side, and the call answers 202. An invoice that is no longer
+    held, or is already being released or rerun, answers 409. 503 means
+    billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     Args:
         invoice_id (str):

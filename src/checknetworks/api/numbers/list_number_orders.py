@@ -125,8 +125,8 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Your number orders, newest first, each with its status, its numbers once
-    allocated, and its error if it failed.
+    Returns your number orders, newest first. Each comes with its status, its
+    numbers once allocated, and its error if it failed.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
@@ -167,8 +167,8 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Your number orders, newest first, each with its status, its numbers once
-    allocated, and its error if it failed.
+    Returns your number orders, newest first. Each comes with its status, its
+    numbers once allocated, and its error if it failed.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
@@ -204,8 +204,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Your number orders, newest first, each with its status, its numbers once
-    allocated, and its error if it failed.
+    Returns your number orders, newest first. Each comes with its status, its
+    numbers once allocated, and its error if it failed.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
@@ -246,8 +246,8 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Your number orders, newest first, each with its status, its numbers once
-    allocated, and its error if it failed.
+    Returns your number orders, newest first. Each comes with its status, its
+    numbers once allocated, and its error if it failed.
 
     Args:
         status (ListNumberOrdersStatus | Unset):

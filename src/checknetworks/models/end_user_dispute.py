@@ -45,7 +45,7 @@ class EndUserDispute:
             invoice_number (None | str | Unset):
             invoice_line_id (None | Unset | UUID): The line disputed, by its public id, or null for the bill as a whole.
             currency (str | Unset):  Example: AUD.
-            raised_by (None | str | Unset): Who raised it, by kind (for example the end user's own portal login).
+            raised_by (None | str | Unset): Who raised it, by kind. An example is the end user's own portal login.
             notes (None | str | Unset): What the end user said.
             raised_at (datetime.datetime | None | Unset):
      """

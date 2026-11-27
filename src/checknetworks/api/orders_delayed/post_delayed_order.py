@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_delayed_order_body import PostDelayedOrderBody
 from ...models.post_delayed_order_response_201 import PostDelayedOrderResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -127,81 +129,94 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDelayedOrderResponse201]:
     """ Create a Delayed Order
 
      Limit: 30 per minute for the account (carrier write).
 
-    Places an nbn Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. The order fields are those
-    of the Product Order for the location's access technology (NFAS,
-    NHAS, NCAS or NWAS): an NTD (`ntdId`) for fibre, HFC and fixed
-    wireless, a copper pair (`copperPairId`) for copper, and the options
-    that technology takes. Use the Product Qualification APIs to find
-    selectable SKUs first. A Delayed Order takes no transfer, so the
-    transfer fields are not read.
+    Places an nbn Connect order and holds it until `submitTimestamp`. Nothing
+    is sent to the carrier until then.
 
-    **An order a technician attends is placed now, not held.** An order
-    that needs an install appointment (a new NTD, or a copper pair a
-    technician attends) is scheduled by its appointment: reserve a slot
-    on the day you want (`POST /nbn/appointments/reserve`) and send its
-    `appointmentId`, checked as the Product Order checks it. The order is
-    then placed with nbn at once with that appointment, so the slot is
-    locked in, and `submitTimestamp` is not needed or read. The 201 answers
-    `status` `Submitted` with the carrier's `orderId` and the
-    `appointmentId`: the order is not held, and is not listed among your
-    Delayed Orders. How far ahead you can schedule it is how far ahead nbn
-    offers appointments. To change its day, move the appointment
-    (`PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`);
-    the reschedule route here answers 409 `placed_with_appointment`. To
-    cancel it, `DELETE /nbn/orders/delayed/{delayedOrderRef}` answers 202:
-    nbn takes no withdraw call from us, so our team withdraws it with nbn
-    and lets you know. Without an `appointmentId`, such an order is
-    refused with a 422 whose violation is `appointment_required` on
-    `appointmentId`, and whose message says to reserve an appointment and
-    send it.
+    The order fields are those of the Product Order for the location's access
+    technology (NFAS, NHAS, NCAS or NWAS). Send an NTD (`ntdId`) for fibre,
+    HFC and fixed wireless. Send a copper pair (`copperPairId`) for copper.
+    Add the options that technology takes. Find the selectable SKUs first with
+    the Product Qualification APIs. A Delayed Order takes no transfer, so we
+    do not read the transfer fields.
 
-    **A Fibre Uplift** is scheduled the same way: send `fibreUplift`
-    `true`, an uplift plan (a `bandwidthProductSku` ending `-UPL`) and the
-    `appointmentId` of a slot reserved with `alternativeTechnology`
-    `Fibre`, and no `ntdId`, `unidPortId` or `copperPairId`: nbn installs
-    a new NTD. It is placed as an NFAS order at once, where the location's
+    **An order a technician attends is placed now, not held.** An order that
+    needs an install appointment is scheduled by that appointment. That means
+    a new NTD, or a copper pair a technician attends. Reserve a slot on the
+    day you want with `POST /nbn/appointments/reserve`. Then send its
+    `appointmentId`. We check it as the Product Order checks it.
+
+    We then place the order with nbn at once, with that appointment, so the
+    slot is locked in. You do not need `submitTimestamp`, and we do not read it.
+    The 201 answers `status` `Submitted` with the carrier's `orderId` and the
+    `appointmentId`. The order is not held, and it is not listed among your
+    Delayed Orders. You can schedule it as far ahead as nbn offers
+    appointments.
+
+    To change its day, move the appointment with
+    `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`. The
+    reschedule route here answers 409 `placed_with_appointment`.
+
+    To cancel it, send `DELETE /nbn/orders/delayed/{delayedOrderRef}`. It
+    answers 202. nbn takes no withdraw call from us, so our team withdraws
+    the order with nbn and lets you know.
+
+    Without an `appointmentId`, such an order is refused with a 422. The
+    violation is `appointment_required` on `appointmentId`, and its message
+    says to reserve an appointment and send it.
+
+    **A Fibre Uplift** is scheduled the same way. Send these:
+
+    - `fibreUplift` `true`.
+    - An uplift plan: a `bandwidthProductSku` ending `-UPL`.
+    - The `appointmentId` of a slot reserved with `alternativeTechnology`
+      `Fibre`.
+
+    Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
+    NTD. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
-    read again then, still offers it; otherwise it is a 422. Any other plan
-    on an uplift, or an uplift plan on any other order, is a 422 too. A
-    12-month term applies.
+    read again then, still offers it. Otherwise it is a 422. Any other plan on
+    an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
+    term applies.
 
-    The order records the location's own access technology, read from
-    its qualification when the order is held, as a Connect does; a
-    location with no technology that can be ordered is a 422, and a
-    qualification that cannot be read is a 502. The order is built and
-    checked for that technology as its Product Order is, when it is held:
-    HFC uses port 1, copper takes the pair and its options, and an order
-    the Product Order would refuse (an NTD or pair the location does not
-    have, an installation workforce or delivery details the location's
-    Service Class does not allow, a phone service on a pair that has
-    none) is refused with the same 422 and its `violations`. Whether a
-    UNI-D port is free, and whether the location still offers the
-    bandwidth and SLA, are checked when the order is sent, as they can
-    change before then.
+    The order records the location's own access technology. We read it from
+    the location's qualification when the order is held, as a Connect does. A
+    location with no technology that can be ordered is a 422. A qualification
+    that cannot be read is a 502.
 
-    The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
+    We build and check the order for that technology as its Product Order is
+    checked, when it is held. HFC uses port 1. Copper takes the pair and its
+    options. We refuse an order the Product Order would refuse with the same
+    422 and its `violations`. That includes an NTD or pair the location does
+    not have, an installation workforce or delivery details the location's
+    Service Class does not allow, and a phone service on a pair that has none.
+
+    Whether a UNI-D port is free, and whether the location still offers the
+    bandwidth and SLA, are checked when we send the order, as they can change
+    before then.
+
+    The order takes the end user and the add-ons as `POST /data/orders` does.
+    If you leave `addons` out, we attach the plan's default add-ons. A list
+    attaches exactly that list. An empty list attaches none. Add-ons start
     billing when the carrier accepts the order, once it is sent.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    You can reschedule a Delayed Order, submit it immediately, or cancel it at
+    no cost, any time before submission.
 
-    A location that already has an open order on your account (draft,
-    delayed, submitted or in progress) is refused with a 409: a hold never
-    makes a second order for the same premises. The check runs again at the
-    submit time; a clash then holds the order for you (see `order.delayed`).
+    A location that already has an open order on your account is refused with
+    a 409. An open order is draft, delayed, submitted or in progress. A hold
+    never makes a second order for the same premises. We run the check again
+    at the submit time. A clash then holds the order for you (see
+    `order.delayed`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDelayedOrderBody):
 
     Raises:
@@ -229,81 +244,94 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDelayedOrderResponse201 | None:
     """ Create a Delayed Order
 
      Limit: 30 per minute for the account (carrier write).
 
-    Places an nbn Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. The order fields are those
-    of the Product Order for the location's access technology (NFAS,
-    NHAS, NCAS or NWAS): an NTD (`ntdId`) for fibre, HFC and fixed
-    wireless, a copper pair (`copperPairId`) for copper, and the options
-    that technology takes. Use the Product Qualification APIs to find
-    selectable SKUs first. A Delayed Order takes no transfer, so the
-    transfer fields are not read.
+    Places an nbn Connect order and holds it until `submitTimestamp`. Nothing
+    is sent to the carrier until then.
 
-    **An order a technician attends is placed now, not held.** An order
-    that needs an install appointment (a new NTD, or a copper pair a
-    technician attends) is scheduled by its appointment: reserve a slot
-    on the day you want (`POST /nbn/appointments/reserve`) and send its
-    `appointmentId`, checked as the Product Order checks it. The order is
-    then placed with nbn at once with that appointment, so the slot is
-    locked in, and `submitTimestamp` is not needed or read. The 201 answers
-    `status` `Submitted` with the carrier's `orderId` and the
-    `appointmentId`: the order is not held, and is not listed among your
-    Delayed Orders. How far ahead you can schedule it is how far ahead nbn
-    offers appointments. To change its day, move the appointment
-    (`PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`);
-    the reschedule route here answers 409 `placed_with_appointment`. To
-    cancel it, `DELETE /nbn/orders/delayed/{delayedOrderRef}` answers 202:
-    nbn takes no withdraw call from us, so our team withdraws it with nbn
-    and lets you know. Without an `appointmentId`, such an order is
-    refused with a 422 whose violation is `appointment_required` on
-    `appointmentId`, and whose message says to reserve an appointment and
-    send it.
+    The order fields are those of the Product Order for the location's access
+    technology (NFAS, NHAS, NCAS or NWAS). Send an NTD (`ntdId`) for fibre,
+    HFC and fixed wireless. Send a copper pair (`copperPairId`) for copper.
+    Add the options that technology takes. Find the selectable SKUs first with
+    the Product Qualification APIs. A Delayed Order takes no transfer, so we
+    do not read the transfer fields.
 
-    **A Fibre Uplift** is scheduled the same way: send `fibreUplift`
-    `true`, an uplift plan (a `bandwidthProductSku` ending `-UPL`) and the
-    `appointmentId` of a slot reserved with `alternativeTechnology`
-    `Fibre`, and no `ntdId`, `unidPortId` or `copperPairId`: nbn installs
-    a new NTD. It is placed as an NFAS order at once, where the location's
+    **An order a technician attends is placed now, not held.** An order that
+    needs an install appointment is scheduled by that appointment. That means
+    a new NTD, or a copper pair a technician attends. Reserve a slot on the
+    day you want with `POST /nbn/appointments/reserve`. Then send its
+    `appointmentId`. We check it as the Product Order checks it.
+
+    We then place the order with nbn at once, with that appointment, so the
+    slot is locked in. You do not need `submitTimestamp`, and we do not read it.
+    The 201 answers `status` `Submitted` with the carrier's `orderId` and the
+    `appointmentId`. The order is not held, and it is not listed among your
+    Delayed Orders. You can schedule it as far ahead as nbn offers
+    appointments.
+
+    To change its day, move the appointment with
+    `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`. The
+    reschedule route here answers 409 `placed_with_appointment`.
+
+    To cancel it, send `DELETE /nbn/orders/delayed/{delayedOrderRef}`. It
+    answers 202. nbn takes no withdraw call from us, so our team withdraws
+    the order with nbn and lets you know.
+
+    Without an `appointmentId`, such an order is refused with a 422. The
+    violation is `appointment_required` on `appointmentId`, and its message
+    says to reserve an appointment and send it.
+
+    **A Fibre Uplift** is scheduled the same way. Send these:
+
+    - `fibreUplift` `true`.
+    - An uplift plan: a `bandwidthProductSku` ending `-UPL`.
+    - The `appointmentId` of a slot reserved with `alternativeTechnology`
+      `Fibre`.
+
+    Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
+    NTD. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
-    read again then, still offers it; otherwise it is a 422. Any other plan
-    on an uplift, or an uplift plan on any other order, is a 422 too. A
-    12-month term applies.
+    read again then, still offers it. Otherwise it is a 422. Any other plan on
+    an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
+    term applies.
 
-    The order records the location's own access technology, read from
-    its qualification when the order is held, as a Connect does; a
-    location with no technology that can be ordered is a 422, and a
-    qualification that cannot be read is a 502. The order is built and
-    checked for that technology as its Product Order is, when it is held:
-    HFC uses port 1, copper takes the pair and its options, and an order
-    the Product Order would refuse (an NTD or pair the location does not
-    have, an installation workforce or delivery details the location's
-    Service Class does not allow, a phone service on a pair that has
-    none) is refused with the same 422 and its `violations`. Whether a
-    UNI-D port is free, and whether the location still offers the
-    bandwidth and SLA, are checked when the order is sent, as they can
-    change before then.
+    The order records the location's own access technology. We read it from
+    the location's qualification when the order is held, as a Connect does. A
+    location with no technology that can be ordered is a 422. A qualification
+    that cannot be read is a 502.
 
-    The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
+    We build and check the order for that technology as its Product Order is
+    checked, when it is held. HFC uses port 1. Copper takes the pair and its
+    options. We refuse an order the Product Order would refuse with the same
+    422 and its `violations`. That includes an NTD or pair the location does
+    not have, an installation workforce or delivery details the location's
+    Service Class does not allow, and a phone service on a pair that has none.
+
+    Whether a UNI-D port is free, and whether the location still offers the
+    bandwidth and SLA, are checked when we send the order, as they can change
+    before then.
+
+    The order takes the end user and the add-ons as `POST /data/orders` does.
+    If you leave `addons` out, we attach the plan's default add-ons. A list
+    attaches exactly that list. An empty list attaches none. Add-ons start
     billing when the carrier accepts the order, once it is sent.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    You can reschedule a Delayed Order, submit it immediately, or cancel it at
+    no cost, any time before submission.
 
-    A location that already has an open order on your account (draft,
-    delayed, submitted or in progress) is refused with a 409: a hold never
-    makes a second order for the same premises. The check runs again at the
-    submit time; a clash then holds the order for you (see `order.delayed`).
+    A location that already has an open order on your account is refused with
+    a 409. An open order is draft, delayed, submitted or in progress. A hold
+    never makes a second order for the same premises. We run the check again
+    at the submit time. A clash then holds the order for you (see
+    `order.delayed`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDelayedOrderBody):
 
     Raises:
@@ -326,81 +354,94 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDelayedOrderResponse201]:
     """ Create a Delayed Order
 
      Limit: 30 per minute for the account (carrier write).
 
-    Places an nbn Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. The order fields are those
-    of the Product Order for the location's access technology (NFAS,
-    NHAS, NCAS or NWAS): an NTD (`ntdId`) for fibre, HFC and fixed
-    wireless, a copper pair (`copperPairId`) for copper, and the options
-    that technology takes. Use the Product Qualification APIs to find
-    selectable SKUs first. A Delayed Order takes no transfer, so the
-    transfer fields are not read.
+    Places an nbn Connect order and holds it until `submitTimestamp`. Nothing
+    is sent to the carrier until then.
 
-    **An order a technician attends is placed now, not held.** An order
-    that needs an install appointment (a new NTD, or a copper pair a
-    technician attends) is scheduled by its appointment: reserve a slot
-    on the day you want (`POST /nbn/appointments/reserve`) and send its
-    `appointmentId`, checked as the Product Order checks it. The order is
-    then placed with nbn at once with that appointment, so the slot is
-    locked in, and `submitTimestamp` is not needed or read. The 201 answers
-    `status` `Submitted` with the carrier's `orderId` and the
-    `appointmentId`: the order is not held, and is not listed among your
-    Delayed Orders. How far ahead you can schedule it is how far ahead nbn
-    offers appointments. To change its day, move the appointment
-    (`PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`);
-    the reschedule route here answers 409 `placed_with_appointment`. To
-    cancel it, `DELETE /nbn/orders/delayed/{delayedOrderRef}` answers 202:
-    nbn takes no withdraw call from us, so our team withdraws it with nbn
-    and lets you know. Without an `appointmentId`, such an order is
-    refused with a 422 whose violation is `appointment_required` on
-    `appointmentId`, and whose message says to reserve an appointment and
-    send it.
+    The order fields are those of the Product Order for the location's access
+    technology (NFAS, NHAS, NCAS or NWAS). Send an NTD (`ntdId`) for fibre,
+    HFC and fixed wireless. Send a copper pair (`copperPairId`) for copper.
+    Add the options that technology takes. Find the selectable SKUs first with
+    the Product Qualification APIs. A Delayed Order takes no transfer, so we
+    do not read the transfer fields.
 
-    **A Fibre Uplift** is scheduled the same way: send `fibreUplift`
-    `true`, an uplift plan (a `bandwidthProductSku` ending `-UPL`) and the
-    `appointmentId` of a slot reserved with `alternativeTechnology`
-    `Fibre`, and no `ntdId`, `unidPortId` or `copperPairId`: nbn installs
-    a new NTD. It is placed as an NFAS order at once, where the location's
+    **An order a technician attends is placed now, not held.** An order that
+    needs an install appointment is scheduled by that appointment. That means
+    a new NTD, or a copper pair a technician attends. Reserve a slot on the
+    day you want with `POST /nbn/appointments/reserve`. Then send its
+    `appointmentId`. We check it as the Product Order checks it.
+
+    We then place the order with nbn at once, with that appointment, so the
+    slot is locked in. You do not need `submitTimestamp`, and we do not read it.
+    The 201 answers `status` `Submitted` with the carrier's `orderId` and the
+    `appointmentId`. The order is not held, and it is not listed among your
+    Delayed Orders. You can schedule it as far ahead as nbn offers
+    appointments.
+
+    To change its day, move the appointment with
+    `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`. The
+    reschedule route here answers 409 `placed_with_appointment`.
+
+    To cancel it, send `DELETE /nbn/orders/delayed/{delayedOrderRef}`. It
+    answers 202. nbn takes no withdraw call from us, so our team withdraws
+    the order with nbn and lets you know.
+
+    Without an `appointmentId`, such an order is refused with a 422. The
+    violation is `appointment_required` on `appointmentId`, and its message
+    says to reserve an appointment and send it.
+
+    **A Fibre Uplift** is scheduled the same way. Send these:
+
+    - `fibreUplift` `true`.
+    - An uplift plan: a `bandwidthProductSku` ending `-UPL`.
+    - The `appointmentId` of a slot reserved with `alternativeTechnology`
+      `Fibre`.
+
+    Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
+    NTD. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
-    read again then, still offers it; otherwise it is a 422. Any other plan
-    on an uplift, or an uplift plan on any other order, is a 422 too. A
-    12-month term applies.
+    read again then, still offers it. Otherwise it is a 422. Any other plan on
+    an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
+    term applies.
 
-    The order records the location's own access technology, read from
-    its qualification when the order is held, as a Connect does; a
-    location with no technology that can be ordered is a 422, and a
-    qualification that cannot be read is a 502. The order is built and
-    checked for that technology as its Product Order is, when it is held:
-    HFC uses port 1, copper takes the pair and its options, and an order
-    the Product Order would refuse (an NTD or pair the location does not
-    have, an installation workforce or delivery details the location's
-    Service Class does not allow, a phone service on a pair that has
-    none) is refused with the same 422 and its `violations`. Whether a
-    UNI-D port is free, and whether the location still offers the
-    bandwidth and SLA, are checked when the order is sent, as they can
-    change before then.
+    The order records the location's own access technology. We read it from
+    the location's qualification when the order is held, as a Connect does. A
+    location with no technology that can be ordered is a 422. A qualification
+    that cannot be read is a 502.
 
-    The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
+    We build and check the order for that technology as its Product Order is
+    checked, when it is held. HFC uses port 1. Copper takes the pair and its
+    options. We refuse an order the Product Order would refuse with the same
+    422 and its `violations`. That includes an NTD or pair the location does
+    not have, an installation workforce or delivery details the location's
+    Service Class does not allow, and a phone service on a pair that has none.
+
+    Whether a UNI-D port is free, and whether the location still offers the
+    bandwidth and SLA, are checked when we send the order, as they can change
+    before then.
+
+    The order takes the end user and the add-ons as `POST /data/orders` does.
+    If you leave `addons` out, we attach the plan's default add-ons. A list
+    attaches exactly that list. An empty list attaches none. Add-ons start
     billing when the carrier accepts the order, once it is sent.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    You can reschedule a Delayed Order, submit it immediately, or cancel it at
+    no cost, any time before submission.
 
-    A location that already has an open order on your account (draft,
-    delayed, submitted or in progress) is refused with a 409: a hold never
-    makes a second order for the same premises. The check runs again at the
-    submit time; a clash then holds the order for you (see `order.delayed`).
+    A location that already has an open order on your account is refused with
+    a 409. An open order is draft, delayed, submitted or in progress. A hold
+    never makes a second order for the same premises. We run the check again
+    at the submit time. A clash then holds the order for you (see
+    `order.delayed`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDelayedOrderBody):
 
     Raises:
@@ -428,81 +469,94 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDelayedOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDelayedOrderResponse201 | None:
     """ Create a Delayed Order
 
      Limit: 30 per minute for the account (carrier write).
 
-    Places an nbn Connect order and HOLDS it until `submitTimestamp` —
-    nothing is sent to the carrier until then. The order fields are those
-    of the Product Order for the location's access technology (NFAS,
-    NHAS, NCAS or NWAS): an NTD (`ntdId`) for fibre, HFC and fixed
-    wireless, a copper pair (`copperPairId`) for copper, and the options
-    that technology takes. Use the Product Qualification APIs to find
-    selectable SKUs first. A Delayed Order takes no transfer, so the
-    transfer fields are not read.
+    Places an nbn Connect order and holds it until `submitTimestamp`. Nothing
+    is sent to the carrier until then.
 
-    **An order a technician attends is placed now, not held.** An order
-    that needs an install appointment (a new NTD, or a copper pair a
-    technician attends) is scheduled by its appointment: reserve a slot
-    on the day you want (`POST /nbn/appointments/reserve`) and send its
-    `appointmentId`, checked as the Product Order checks it. The order is
-    then placed with nbn at once with that appointment, so the slot is
-    locked in, and `submitTimestamp` is not needed or read. The 201 answers
-    `status` `Submitted` with the carrier's `orderId` and the
-    `appointmentId`: the order is not held, and is not listed among your
-    Delayed Orders. How far ahead you can schedule it is how far ahead nbn
-    offers appointments. To change its day, move the appointment
-    (`PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`);
-    the reschedule route here answers 409 `placed_with_appointment`. To
-    cancel it, `DELETE /nbn/orders/delayed/{delayedOrderRef}` answers 202:
-    nbn takes no withdraw call from us, so our team withdraws it with nbn
-    and lets you know. Without an `appointmentId`, such an order is
-    refused with a 422 whose violation is `appointment_required` on
-    `appointmentId`, and whose message says to reserve an appointment and
-    send it.
+    The order fields are those of the Product Order for the location's access
+    technology (NFAS, NHAS, NCAS or NWAS). Send an NTD (`ntdId`) for fibre,
+    HFC and fixed wireless. Send a copper pair (`copperPairId`) for copper.
+    Add the options that technology takes. Find the selectable SKUs first with
+    the Product Qualification APIs. A Delayed Order takes no transfer, so we
+    do not read the transfer fields.
 
-    **A Fibre Uplift** is scheduled the same way: send `fibreUplift`
-    `true`, an uplift plan (a `bandwidthProductSku` ending `-UPL`) and the
-    `appointmentId` of a slot reserved with `alternativeTechnology`
-    `Fibre`, and no `ntdId`, `unidPortId` or `copperPairId`: nbn installs
-    a new NTD. It is placed as an NFAS order at once, where the location's
+    **An order a technician attends is placed now, not held.** An order that
+    needs an install appointment is scheduled by that appointment. That means
+    a new NTD, or a copper pair a technician attends. Reserve a slot on the
+    day you want with `POST /nbn/appointments/reserve`. Then send its
+    `appointmentId`. We check it as the Product Order checks it.
+
+    We then place the order with nbn at once, with that appointment, so the
+    slot is locked in. You do not need `submitTimestamp`, and we do not read it.
+    The 201 answers `status` `Submitted` with the carrier's `orderId` and the
+    `appointmentId`. The order is not held, and it is not listed among your
+    Delayed Orders. You can schedule it as far ahead as nbn offers
+    appointments.
+
+    To change its day, move the appointment with
+    `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`. The
+    reschedule route here answers 409 `placed_with_appointment`.
+
+    To cancel it, send `DELETE /nbn/orders/delayed/{delayedOrderRef}`. It
+    answers 202. nbn takes no withdraw call from us, so our team withdraws
+    the order with nbn and lets you know.
+
+    Without an `appointmentId`, such an order is refused with a 422. The
+    violation is `appointment_required` on `appointmentId`, and its message
+    says to reserve an appointment and send it.
+
+    **A Fibre Uplift** is scheduled the same way. Send these:
+
+    - `fibreUplift` `true`.
+    - An uplift plan: a `bandwidthProductSku` ending `-UPL`.
+    - The `appointmentId` of a slot reserved with `alternativeTechnology`
+      `Fibre`.
+
+    Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
+    NTD. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
-    read again then, still offers it; otherwise it is a 422. Any other plan
-    on an uplift, or an uplift plan on any other order, is a 422 too. A
-    12-month term applies.
+    read again then, still offers it. Otherwise it is a 422. Any other plan on
+    an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
+    term applies.
 
-    The order records the location's own access technology, read from
-    its qualification when the order is held, as a Connect does; a
-    location with no technology that can be ordered is a 422, and a
-    qualification that cannot be read is a 502. The order is built and
-    checked for that technology as its Product Order is, when it is held:
-    HFC uses port 1, copper takes the pair and its options, and an order
-    the Product Order would refuse (an NTD or pair the location does not
-    have, an installation workforce or delivery details the location's
-    Service Class does not allow, a phone service on a pair that has
-    none) is refused with the same 422 and its `violations`. Whether a
-    UNI-D port is free, and whether the location still offers the
-    bandwidth and SLA, are checked when the order is sent, as they can
-    change before then.
+    The order records the location's own access technology. We read it from
+    the location's qualification when the order is held, as a Connect does. A
+    location with no technology that can be ordered is a 422. A qualification
+    that cannot be read is a 502.
 
-    The order takes the end user and the add-ons as `POST /data/orders`
-    does. Left out, `addons` attaches the plan's default add-ons; a list
-    attaches exactly that list; an empty list attaches none. Add-ons start
+    We build and check the order for that technology as its Product Order is
+    checked, when it is held. HFC uses port 1. Copper takes the pair and its
+    options. We refuse an order the Product Order would refuse with the same
+    422 and its `violations`. That includes an NTD or pair the location does
+    not have, an installation workforce or delivery details the location's
+    Service Class does not allow, and a phone service on a pair that has none.
+
+    Whether a UNI-D port is free, and whether the location still offers the
+    bandwidth and SLA, are checked when we send the order, as they can change
+    before then.
+
+    The order takes the end user and the add-ons as `POST /data/orders` does.
+    If you leave `addons` out, we attach the plan's default add-ons. A list
+    attaches exactly that list. An empty list attaches none. Add-ons start
     billing when the carrier accepts the order, once it is sent.
 
-    Delayed Orders can be rescheduled, submitted immediately, or
-    cancelled (at no cost) any time before submission.
+    You can reschedule a Delayed Order, submit it immediately, or cancel it at
+    no cost, any time before submission.
 
-    A location that already has an open order on your account (draft,
-    delayed, submitted or in progress) is refused with a 409: a hold never
-    makes a second order for the same premises. The check runs again at the
-    submit time; a clash then holds the order for you (see `order.delayed`).
+    A location that already has an open order on your account is refused with
+    a 409. An open order is draft, delayed, submitted or in progress. A hold
+    never makes a second order for the same premises. We run the check again
+    at the submit time. A clash then holds the order for you (see
+    `order.delayed`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDelayedOrderBody):
 
     Raises:

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.patch_reschedule_appointment_body import PatchRescheduleAppointmentBody
 from ...models.patch_reschedule_appointment_response_200 import PatchRescheduleAppointmentResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     appointment_id: str,
     *,
     body: PatchRescheduleAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -136,7 +138,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchRescheduleAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchRescheduleAppointmentResponse200]:
     """ Reschedule an Appointment with NBN
@@ -145,13 +147,13 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Moves one of your appointments to another slot. Use the
-    /appointments/query/reschedule API to find an available timeslot. This
-    call needs an `Idempotency-Key` header.
+    Moves one of your appointments to another slot. Find an available
+    timeslot with the /appointments/query/reschedule API. This call needs an
+    `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchRescheduleAppointmentBody):
 
     Raises:
@@ -181,7 +183,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchRescheduleAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchRescheduleAppointmentResponse200 | None:
     """ Reschedule an Appointment with NBN
@@ -190,13 +192,13 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Moves one of your appointments to another slot. Use the
-    /appointments/query/reschedule API to find an available timeslot. This
-    call needs an `Idempotency-Key` header.
+    Moves one of your appointments to another slot. Find an available
+    timeslot with the /appointments/query/reschedule API. This call needs an
+    `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchRescheduleAppointmentBody):
 
     Raises:
@@ -221,7 +223,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchRescheduleAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchRescheduleAppointmentResponse200]:
     """ Reschedule an Appointment with NBN
@@ -230,13 +232,13 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Moves one of your appointments to another slot. Use the
-    /appointments/query/reschedule API to find an available timeslot. This
-    call needs an `Idempotency-Key` header.
+    Moves one of your appointments to another slot. Find an available
+    timeslot with the /appointments/query/reschedule API. This call needs an
+    `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchRescheduleAppointmentBody):
 
     Raises:
@@ -266,7 +268,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchRescheduleAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchRescheduleAppointmentResponse200 | None:
     """ Reschedule an Appointment with NBN
@@ -275,13 +277,13 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Moves one of your appointments to another slot. Use the
-    /appointments/query/reschedule API to find an available timeslot. This
-    call needs an `Idempotency-Key` header.
+    Moves one of your appointments to another slot. Find an available
+    timeslot with the /appointments/query/reschedule API. This call needs an
+    `Idempotency-Key` header.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchRescheduleAppointmentBody):
 
     Raises:

@@ -26,8 +26,8 @@ T = TypeVar("T", bound="EndUserLoginInvite")
 
 @_attrs_define
 class EndUserLoginInvite:
-    """ An invite to the end user's portal not yet accepted or revoked. One that ran out is listed with `expired` true, so
-    you can resend it.
+    """ An invite to the end user's portal that has not been accepted or revoked. An invite that ran out is listed with
+    `expired` true. You can resend it.
 
         Attributes:
             id (UUID): The invite's public id.

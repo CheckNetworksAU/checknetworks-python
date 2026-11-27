@@ -113,14 +113,12 @@ def sync_detailed(
 ) -> Response[Error | PostDataRadiusRealmResponse202]:
     """ Request a Realm
 
-     Request a PPPoE realm for your account.
+     Requests a PPPoE realm for your account. Use a domain you control.
 
-    Every PPPoE username is namespaced into your realm, so a realm is
-    globally unique and effectively permanent once services are built on it.
-    Requests are reviewed by Check Networks rather than granted immediately,
-    and PPPoE services cannot be provisioned until yours is in place.
-
-    Use a domain you control.
+    Every PPPoE username sits in your realm. A realm is globally unique, and
+    it is effectively permanent once services are built on it. We review each
+    request instead of granting it at once. You can't provision PPPoE
+    services until your realm is in place.
 
     Args:
         idempotency_key (str | Unset):
@@ -156,14 +154,12 @@ def sync(
 ) -> Error | PostDataRadiusRealmResponse202 | None:
     """ Request a Realm
 
-     Request a PPPoE realm for your account.
+     Requests a PPPoE realm for your account. Use a domain you control.
 
-    Every PPPoE username is namespaced into your realm, so a realm is
-    globally unique and effectively permanent once services are built on it.
-    Requests are reviewed by Check Networks rather than granted immediately,
-    and PPPoE services cannot be provisioned until yours is in place.
-
-    Use a domain you control.
+    Every PPPoE username sits in your realm. A realm is globally unique, and
+    it is effectively permanent once services are built on it. We review each
+    request instead of granting it at once. You can't provision PPPoE
+    services until your realm is in place.
 
     Args:
         idempotency_key (str | Unset):
@@ -194,14 +190,12 @@ async def asyncio_detailed(
 ) -> Response[Error | PostDataRadiusRealmResponse202]:
     """ Request a Realm
 
-     Request a PPPoE realm for your account.
+     Requests a PPPoE realm for your account. Use a domain you control.
 
-    Every PPPoE username is namespaced into your realm, so a realm is
-    globally unique and effectively permanent once services are built on it.
-    Requests are reviewed by Check Networks rather than granted immediately,
-    and PPPoE services cannot be provisioned until yours is in place.
-
-    Use a domain you control.
+    Every PPPoE username sits in your realm. A realm is globally unique, and
+    it is effectively permanent once services are built on it. We review each
+    request instead of granting it at once. You can't provision PPPoE
+    services until your realm is in place.
 
     Args:
         idempotency_key (str | Unset):
@@ -237,14 +231,12 @@ async def asyncio(
 ) -> Error | PostDataRadiusRealmResponse202 | None:
     """ Request a Realm
 
-     Request a PPPoE realm for your account.
+     Requests a PPPoE realm for your account. Use a domain you control.
 
-    Every PPPoE username is namespaced into your realm, so a realm is
-    globally unique and effectively permanent once services are built on it.
-    Requests are reviewed by Check Networks rather than granted immediately,
-    and PPPoE services cannot be provisioned until yours is in place.
-
-    Use a domain you control.
+    Every PPPoE username sits in your realm. A realm is globally unique, and
+    it is effectively permanent once services are built on it. We review each
+    request instead of granting it at once. You can't provision PPPoE
+    services until your realm is in place.
 
     Args:
         idempotency_key (str | Unset):

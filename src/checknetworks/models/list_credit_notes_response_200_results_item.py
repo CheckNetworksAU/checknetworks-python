@@ -29,17 +29,16 @@ T = TypeVar("T", bound="ListCreditNotesResponse200ResultsItem")
 class ListCreditNotesResponse200ResultsItem:
     """ 
         Attributes:
-            id (str | Unset): The credit note's id, as `GET /account/credit-notes/{creditNoteId}` takes it. Opaque: compare
-                it, never parse it. Example: 01jd3z8b2c4d6f8g0h2j4k6m8n.
+            id (str | Unset): The credit note's id, as `GET /account/credit-notes/{creditNoteId}` takes it. The id is
+                opaque. Compare it, but never parse it. Example: 01jd3z8b2c4d6f8g0h2j4k6m8n.
             created_at (datetime.datetime | None | Unset): When the credit note was created, in UTC.
             updated_at (datetime.datetime | None | Unset): When the credit note last changed, in UTC.
-            type_ (ListCreditNotesResponse200ResultsItemType | Unset): Always `credit_note`. An explicit discriminator so
-                you can tell this row apart from an invoice row (which carries `type: invoice`) without tracking which endpoint
-                it came from — `total` is an unsigned magnitude on both, so subtract credit-note totals rather than add them
-                when computing an AR position.
+            type_ (ListCreditNotesResponse200ResultsItemType | Unset): Always `credit_note`. It tells this row apart from an
+                invoice row, which carries `type: invoice`. `total` is an unsigned amount on both. When you work out what you
+                are owed, subtract credit note totals and do not add them.
             credit_note_number (str | Unset):  Example: CN-000045.
             status (ListCreditNotesResponse200ResultsItemStatus | Unset):
-            total (str | Unset): Credit-note total in dollars (inc. GST), as a decimal string. Deprecated: read
+            total (str | Unset): The credit note total in dollars, including GST, as a decimal string. Deprecated, so read
                 `totalIncGst`. Example: 12.50.
             total_ex_gst (str | Unset):  Example: 11.36.
             total_gst (str | Unset):  Example: 1.14.

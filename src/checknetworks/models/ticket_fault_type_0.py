@@ -32,8 +32,8 @@ class TicketFaultType0:
     """ A fault ticket's fields, as raised with `POST /tickets`. Null on a ticket that is not a fault ticket.
 
         Attributes:
-            service_kind (TicketFaultType0ServiceKind): `data` for a data service, `voice` for a trunk or a number: the list
-                `type` is from.
+            service_kind (TicketFaultType0ServiceKind): `data` for a data service, `voice` for a trunk or a number. It says
+                which list `type` comes from.
             type_ (TicketFaultType0Type):
             symptoms (list[str]):
             test_refs (list[TicketFaultTestRef]): The tests and health checks of the service you linked.

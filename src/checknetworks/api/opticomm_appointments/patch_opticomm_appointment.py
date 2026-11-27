@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.opticomm_appointment import OpticommAppointment
 from ...models.opticomm_carrier_error import OpticommCarrierError
 from ...models.patch_opticomm_appointment_body import PatchOpticommAppointmentBody
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -20,11 +21,12 @@ def _get_kwargs(
     appointment_id: str,
     *,
     body: PatchOpticommAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -159,7 +161,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Update an Appointment
@@ -168,16 +170,18 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reschedule (a new `appointmentSlot` from `/opticomm/timeSlots`),
-    replace `endUserContact`, update `siteAccess`, and/or rename YOUR
-    `externalId` (held on the Check Networks side — the carrier-side key
-    is ours and never changes). At least one field is required;
-    `accessSeekerContact` is server-owned and refused. Answers `200` with
-    the updated document in a single-element array, as upstream.
+    Changes an appointment. You can reschedule it with a new
+    `appointmentSlot` from `/opticomm/timeSlots`, replace `endUserContact`,
+    update `siteAccess`, or rename your own `externalId`. We hold
+    `externalId` on our side, and our own key for the carrier never
+    changes. Send at least one field. We set `accessSeekerContact`
+    ourselves, so a request that sends it is refused. The call answers `200`
+    with the updated document in a single-element array, as the carrier
+    does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommAppointmentBody):
 
     Raises:
@@ -207,7 +211,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Update an Appointment
@@ -216,16 +220,18 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reschedule (a new `appointmentSlot` from `/opticomm/timeSlots`),
-    replace `endUserContact`, update `siteAccess`, and/or rename YOUR
-    `externalId` (held on the Check Networks side — the carrier-side key
-    is ours and never changes). At least one field is required;
-    `accessSeekerContact` is server-owned and refused. Answers `200` with
-    the updated document in a single-element array, as upstream.
+    Changes an appointment. You can reschedule it with a new
+    `appointmentSlot` from `/opticomm/timeSlots`, replace `endUserContact`,
+    update `siteAccess`, or rename your own `externalId`. We hold
+    `externalId` on our side, and our own key for the carrier never
+    changes. Send at least one field. We set `accessSeekerContact`
+    ourselves, so a request that sends it is refused. The call answers `200`
+    with the updated document in a single-element array, as the carrier
+    does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommAppointmentBody):
 
     Raises:
@@ -250,7 +256,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Update an Appointment
@@ -259,16 +265,18 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reschedule (a new `appointmentSlot` from `/opticomm/timeSlots`),
-    replace `endUserContact`, update `siteAccess`, and/or rename YOUR
-    `externalId` (held on the Check Networks side — the carrier-side key
-    is ours and never changes). At least one field is required;
-    `accessSeekerContact` is server-owned and refused. Answers `200` with
-    the updated document in a single-element array, as upstream.
+    Changes an appointment. You can reschedule it with a new
+    `appointmentSlot` from `/opticomm/timeSlots`, replace `endUserContact`,
+    update `siteAccess`, or rename your own `externalId`. We hold
+    `externalId` on our side, and our own key for the carrier never
+    changes. Send at least one field. We set `accessSeekerContact`
+    ourselves, so a request that sends it is refused. The call answers `200`
+    with the updated document in a single-element array, as the carrier
+    does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommAppointmentBody):
 
     Raises:
@@ -298,7 +306,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Update an Appointment
@@ -307,16 +315,18 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reschedule (a new `appointmentSlot` from `/opticomm/timeSlots`),
-    replace `endUserContact`, update `siteAccess`, and/or rename YOUR
-    `externalId` (held on the Check Networks side — the carrier-side key
-    is ours and never changes). At least one field is required;
-    `accessSeekerContact` is server-owned and refused. Answers `200` with
-    the updated document in a single-element array, as upstream.
+    Changes an appointment. You can reschedule it with a new
+    `appointmentSlot` from `/opticomm/timeSlots`, replace `endUserContact`,
+    update `siteAccess`, or rename your own `externalId`. We hold
+    `externalId` on our side, and our own key for the carrier never
+    changes. Send at least one field. We set `accessSeekerContact`
+    ourselves, so a request that sends it is refused. The call answers `200`
+    with the updated document in a single-element array, as the carrier
+    does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommAppointmentBody):
 
     Raises:

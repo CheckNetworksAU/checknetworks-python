@@ -125,9 +125,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Lifts a suspension you placed, restoring only what it cut off. A
-    suspension Check Networks placed is refused (409) until we lift it. An
-    end user that is not suspended is answered as it stands.
+    Lifts a suspension you placed. It restores only what the suspension cut
+    off. A suspension Check Networks placed answers 409 until we lift it. An
+    end user that is not suspended comes back as it stands.
 
     Args:
         end_user (str):
@@ -165,9 +165,9 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Lifts a suspension you placed, restoring only what it cut off. A
-    suspension Check Networks placed is refused (409) until we lift it. An
-    end user that is not suspended is answered as it stands.
+    Lifts a suspension you placed. It restores only what the suspension cut
+    off. A suspension Check Networks placed answers 409 until we lift it. An
+    end user that is not suspended comes back as it stands.
 
     Args:
         end_user (str):
@@ -200,9 +200,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Lifts a suspension you placed, restoring only what it cut off. A
-    suspension Check Networks placed is refused (409) until we lift it. An
-    end user that is not suspended is answered as it stands.
+    Lifts a suspension you placed. It restores only what the suspension cut
+    off. A suspension Check Networks placed answers 409 until we lift it. An
+    end user that is not suspended comes back as it stands.
 
     Args:
         end_user (str):
@@ -240,9 +240,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Lifts a suspension you placed, restoring only what it cut off. A
-    suspension Check Networks placed is refused (409) until we lift it. An
-    end user that is not suspended is answered as it stands.
+    Lifts a suspension you placed. It restores only what the suspension cut
+    off. A suspension Check Networks placed answers 409 until we lift it. An
+    end user that is not suspended comes back as it stands.
 
     Args:
         end_user (str):

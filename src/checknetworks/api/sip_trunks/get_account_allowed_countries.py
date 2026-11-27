@@ -93,17 +93,17 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Your account's list of countries its SIP trunks may call when
+    Returns your account's list of countries its SIP trunks may call when
     `International` is in their calling permissions. Every trunk follows it
-    unless the trunk has its own `allowedCountries`, and a new trunk follows
-    it too. An account that has never set a list allows every country.
+    unless the trunk has its own `allowedCountries`. A new trunk follows it
+    too. An account that has never set a list allows every country.
 
-    The list applies to international calls only: calls to Australia and New
-    Zealand follow each trunk's calling permissions, high-risk destinations
-    stay blocked whatever the list says, and 000 always connects. New Zealand
-    is not in the list: a call to it is `NZMobile` or `NZNational`, never
-    international, so take those out of a trunk's `callingPermissions` to
-    stop it.
+    The list applies to international calls only. Calls to Australia and New
+    Zealand follow each trunk's calling permissions. High-risk destinations
+    stay blocked whatever the list says. 000 always connects. New Zealand is
+    not in the list. A call to it is `NZMobile` or `NZNational`, never
+    international. To stop those calls, take them out of a trunk's
+    `callingPermissions`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,17 +133,17 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Your account's list of countries its SIP trunks may call when
+    Returns your account's list of countries its SIP trunks may call when
     `International` is in their calling permissions. Every trunk follows it
-    unless the trunk has its own `allowedCountries`, and a new trunk follows
-    it too. An account that has never set a list allows every country.
+    unless the trunk has its own `allowedCountries`. A new trunk follows it
+    too. An account that has never set a list allows every country.
 
-    The list applies to international calls only: calls to Australia and New
-    Zealand follow each trunk's calling permissions, high-risk destinations
-    stay blocked whatever the list says, and 000 always connects. New Zealand
-    is not in the list: a call to it is `NZMobile` or `NZNational`, never
-    international, so take those out of a trunk's `callingPermissions` to
-    stop it.
+    The list applies to international calls only. Calls to Australia and New
+    Zealand follow each trunk's calling permissions. High-risk destinations
+    stay blocked whatever the list says. 000 always connects. New Zealand is
+    not in the list. A call to it is `NZMobile` or `NZNational`, never
+    international. To stop those calls, take them out of a trunk's
+    `callingPermissions`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,17 +168,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Your account's list of countries its SIP trunks may call when
+    Returns your account's list of countries its SIP trunks may call when
     `International` is in their calling permissions. Every trunk follows it
-    unless the trunk has its own `allowedCountries`, and a new trunk follows
-    it too. An account that has never set a list allows every country.
+    unless the trunk has its own `allowedCountries`. A new trunk follows it
+    too. An account that has never set a list allows every country.
 
-    The list applies to international calls only: calls to Australia and New
-    Zealand follow each trunk's calling permissions, high-risk destinations
-    stay blocked whatever the list says, and 000 always connects. New Zealand
-    is not in the list: a call to it is `NZMobile` or `NZNational`, never
-    international, so take those out of a trunk's `callingPermissions` to
-    stop it.
+    The list applies to international calls only. Calls to Australia and New
+    Zealand follow each trunk's calling permissions. High-risk destinations
+    stay blocked whatever the list says. 000 always connects. New Zealand is
+    not in the list. A call to it is `NZMobile` or `NZNational`, never
+    international. To stop those calls, take them out of a trunk's
+    `callingPermissions`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -208,17 +208,17 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Your account's list of countries its SIP trunks may call when
+    Returns your account's list of countries its SIP trunks may call when
     `International` is in their calling permissions. Every trunk follows it
-    unless the trunk has its own `allowedCountries`, and a new trunk follows
-    it too. An account that has never set a list allows every country.
+    unless the trunk has its own `allowedCountries`. A new trunk follows it
+    too. An account that has never set a list allows every country.
 
-    The list applies to international calls only: calls to Australia and New
-    Zealand follow each trunk's calling permissions, high-risk destinations
-    stay blocked whatever the list says, and 000 always connects. New Zealand
-    is not in the list: a call to it is `NZMobile` or `NZNational`, never
-    international, so take those out of a trunk's `callingPermissions` to
-    stop it.
+    The list applies to international calls only. Calls to Australia and New
+    Zealand follow each trunk's calling permissions. High-risk destinations
+    stay blocked whatever the list says. 000 always connects. New Zealand is
+    not in the list. A call to it is `NZMobile` or `NZNational`, never
+    international. To stop those calls, take them out of a trunk's
+    `callingPermissions`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

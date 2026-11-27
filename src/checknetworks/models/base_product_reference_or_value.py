@@ -24,9 +24,9 @@ T = TypeVar("T", bound="BaseProductReferenceOrValue")
 
 @_attrs_define
 class BaseProductReferenceOrValue:
-    """ A product, resource or service on an order. The identifier is always present; the remaining fields are those nbn
-    returns for the kind of thing it is (a Product Instance, an NTD, a UNI-D port, or an AVC), so a given record carries
-    the subset that applies to it.
+    """ A product, resource or service on an order. The identifier is always present. The other fields are the ones nbn
+    returns for the kind of thing it is: a Product Instance, an NTD, a UNI-D port or an AVC. A record carries only the
+    fields that apply to it.
 
         Attributes:
             id (str | Unset): Unique identifier of the product

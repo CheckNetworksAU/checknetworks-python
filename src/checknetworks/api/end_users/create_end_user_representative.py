@@ -131,8 +131,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them, with at
-    least one area. `full` covers every area. Audited, naming this key.
+    Records someone the end user has authorised to act for them. Give at
+    least one area in `authorities`. `full` covers every area. We audit the
+    call, naming this key.
 
     Args:
         end_user (str):
@@ -173,8 +174,9 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them, with at
-    least one area. `full` covers every area. Audited, naming this key.
+    Records someone the end user has authorised to act for them. Give at
+    least one area in `authorities`. `full` covers every area. We audit the
+    call, naming this key.
 
     Args:
         end_user (str):
@@ -210,8 +212,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them, with at
-    least one area. `full` covers every area. Audited, naming this key.
+    Records someone the end user has authorised to act for them. Give at
+    least one area in `authorities`. `full` covers every area. We audit the
+    call, naming this key.
 
     Args:
         end_user (str):
@@ -252,8 +255,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them, with at
-    least one area. `full` covers every area. Audited, naming this key.
+    Records someone the end user has authorised to act for them. Give at
+    least one area in `authorities`. `full` covers every area. We audit the
+    call, naming this key.
 
     Args:
         end_user (str):

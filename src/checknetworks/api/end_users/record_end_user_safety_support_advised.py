@@ -131,8 +131,8 @@ def sync_detailed(
     help page before you use it.
 
     Records that the available support was explained to the person (s8(2)).
-    Refused (409) until it is confirmed safe to communicate, and on a closed
-    record.
+    The call answers 409 until it is confirmed safe to communicate, and on a
+    closed record.
 
     Args:
         end_user (str):
@@ -177,8 +177,8 @@ def sync(
     help page before you use it.
 
     Records that the available support was explained to the person (s8(2)).
-    Refused (409) until it is confirmed safe to communicate, and on a closed
-    record.
+    The call answers 409 until it is confirmed safe to communicate, and on a
+    closed record.
 
     Args:
         end_user (str):
@@ -218,8 +218,8 @@ async def asyncio_detailed(
     help page before you use it.
 
     Records that the available support was explained to the person (s8(2)).
-    Refused (409) until it is confirmed safe to communicate, and on a closed
-    record.
+    The call answers 409 until it is confirmed safe to communicate, and on a
+    closed record.
 
     Args:
         end_user (str):
@@ -264,8 +264,8 @@ async def asyncio(
     help page before you use it.
 
     Records that the available support was explained to the person (s8(2)).
-    Refused (409) until it is confirmed safe to communicate, and on a closed
-    record.
+    The call answers 409 until it is confirmed safe to communicate, and on a
+    closed record.
 
     Args:
         end_user (str):

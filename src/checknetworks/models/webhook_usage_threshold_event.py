@@ -27,18 +27,18 @@ T = TypeVar("T", bound="WebhookUsageThresholdEvent")
 
 @_attrs_define
 class WebhookUsageThresholdEvent:
-    """ The delivery envelope for `usage.thresholdReached`: one of your end users' data services has used 50, 85 or 100% of
-    its monthly allowance. Sent once for each of those levels in a month, whether or not the end user could be told (one
-    with no contact details still sends it), while usage notices are on for your account.
+    """ The delivery envelope for `usage.thresholdReached`. One of your end users' data services has used 50, 85 or 100% of
+    its monthly allowance. We send it once for each of those levels in a month, while usage notices are on for your
+    account. We send it whether or not the end user could be told. An end user with no contact details still sends it.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookUsageThresholdEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookUsageThresholdEventData):
      """

@@ -109,8 +109,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One service by its Product Instance (OPI #) — the carrier's own
-    `Product` document, kept current from the carrier's inventory
+    Returns one service by its Product Instance (OPI #), as the carrier's
+    own `Product` document. We keep it current from the carrier's inventory
     notifications and policy actions.
 
     Args:
@@ -146,8 +146,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One service by its Product Instance (OPI #) — the carrier's own
-    `Product` document, kept current from the carrier's inventory
+    Returns one service by its Product Instance (OPI #), as the carrier's
+    own `Product` document. We keep it current from the carrier's inventory
     notifications and policy actions.
 
     Args:
@@ -178,8 +178,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One service by its Product Instance (OPI #) — the carrier's own
-    `Product` document, kept current from the carrier's inventory
+    Returns one service by its Product Instance (OPI #), as the carrier's
+    own `Product` document. We keep it current from the carrier's inventory
     notifications and policy actions.
 
     Args:
@@ -215,8 +215,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One service by its Product Instance (OPI #) — the carrier's own
-    `Product` document, kept current from the carrier's inventory
+    Returns one service by its Product Instance (OPI #), as the carrier's
+    own `Product` document. We keep it current from the carrier's inventory
     notifications and policy actions.
 
     Args:

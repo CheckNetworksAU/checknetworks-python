@@ -25,7 +25,7 @@ T = TypeVar("T", bound="CreateDataSqBatchResponse202")
 class CreateDataSqBatchResponse202:
     """ 
         Attributes:
-            result (DataSqBatch): A batch of premises qualified as one job (#4848): the API's form of the portal's Batch
+            result (DataSqBatch): A batch of premises qualified as one job. It is the API's form of the portal's Batch
                 Qualification page, which lists the same batches.
      """
 

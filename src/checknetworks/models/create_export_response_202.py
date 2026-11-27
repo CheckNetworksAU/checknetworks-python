@@ -25,8 +25,9 @@ T = TypeVar("T", bound="CreateExportResponse202")
 class CreateExportResponse202:
     """ 
         Attributes:
-            result (ApiExport): A background export (`POST /exports`): its state, and once it is `ready` the file's size,
-                its row count and a signed link to download it. The webhook events carry the same fields without the link.
+            result (ApiExport): A background export, started with `POST /exports`. It shows the export's state. Once it is
+                `ready`, it also shows the file's size, its row count and a signed link to download it. The webhook events carry
+                the same fields without the link.
      """
 
     result: ApiExport

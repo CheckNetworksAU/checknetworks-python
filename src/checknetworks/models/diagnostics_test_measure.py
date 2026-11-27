@@ -23,8 +23,8 @@ T = TypeVar("T", bound="DiagnosticsTestMeasure")
 class DiagnosticsTestMeasure:
     """ 
         Attributes:
-            parameter_name (str | Unset): Refer to the 'NPIS Test Specification Documentation' to know more about the test-
-                specific metrics sent.
+            parameter_name (str | Unset): The 'NPIS Test Specification Documentation' describes the test-specific metrics we
+                send.
      """
 
     parameter_name: str | Unset = UNSET

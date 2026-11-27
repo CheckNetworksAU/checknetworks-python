@@ -29,8 +29,8 @@ class NetworkOutageYourAffectedServicesType0Item:
             category (NetworkOutageYourAffectedServicesType0ItemCategory): The kind of service.
             address (None | str): The service address. Null when it is masked (`addressMasked`), or when we hold none.
                 Example: 12 Sturt Street, Ballarat VIC 3350.
-            address_masked (bool): True when the address is withheld because the end user is protected by a family violence
-                safety record, as the End Users list in the portal withholds their contact details.
+            address_masked (bool): True when we withhold the address because the end user has a family violence safety
+                record. The End Users list in the portal withholds their contact details the same way.
             end_user (None | str): The end user the service belongs to, by its public number. Null for a service you hold
                 yourself. Example: 100042.
      """

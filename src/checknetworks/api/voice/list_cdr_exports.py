@@ -93,14 +93,14 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The scheduled call record exports, daily and monthly, each on or off, as
-    the portal's SFTP Access card shows them. Exports land on our SFTP server
-    under your SFTP login.
+    Returns the scheduled call record exports, daily and monthly, each on or
+    off, as the portal's SFTP Access card shows them. Exports land on our
+    SFTP server under your SFTP login.
 
-    `sftpLogin` says whether you have a login and its username. The login is
-    created, rotated and withdrawn in the portal only; the password is never
-    returned. When the login's state cannot be read right now, `exists` and
-    `username` are `null`.
+    `sftpLogin` says whether you have a login and gives its username. You
+    create, rotate and withdraw the login in the portal only. The password is
+    never returned. When we cannot read the login's state right now, `exists`
+    and `username` are `null`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,14 +130,14 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    The scheduled call record exports, daily and monthly, each on or off, as
-    the portal's SFTP Access card shows them. Exports land on our SFTP server
-    under your SFTP login.
+    Returns the scheduled call record exports, daily and monthly, each on or
+    off, as the portal's SFTP Access card shows them. Exports land on our
+    SFTP server under your SFTP login.
 
-    `sftpLogin` says whether you have a login and its username. The login is
-    created, rotated and withdrawn in the portal only; the password is never
-    returned. When the login's state cannot be read right now, `exists` and
-    `username` are `null`.
+    `sftpLogin` says whether you have a login and gives its username. You
+    create, rotate and withdraw the login in the portal only. The password is
+    never returned. When we cannot read the login's state right now, `exists`
+    and `username` are `null`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,14 +162,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The scheduled call record exports, daily and monthly, each on or off, as
-    the portal's SFTP Access card shows them. Exports land on our SFTP server
-    under your SFTP login.
+    Returns the scheduled call record exports, daily and monthly, each on or
+    off, as the portal's SFTP Access card shows them. Exports land on our
+    SFTP server under your SFTP login.
 
-    `sftpLogin` says whether you have a login and its username. The login is
-    created, rotated and withdrawn in the portal only; the password is never
-    returned. When the login's state cannot be read right now, `exists` and
-    `username` are `null`.
+    `sftpLogin` says whether you have a login and gives its username. You
+    create, rotate and withdraw the login in the portal only. The password is
+    never returned. When we cannot read the login's state right now, `exists`
+    and `username` are `null`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,14 +199,14 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    The scheduled call record exports, daily and monthly, each on or off, as
-    the portal's SFTP Access card shows them. Exports land on our SFTP server
-    under your SFTP login.
+    Returns the scheduled call record exports, daily and monthly, each on or
+    off, as the portal's SFTP Access card shows them. Exports land on our
+    SFTP server under your SFTP login.
 
-    `sftpLogin` says whether you have a login and its username. The login is
-    created, rotated and withdrawn in the portal only; the password is never
-    returned. When the login's state cannot be read right now, `exists` and
-    `username` are `null`.
+    `sftpLogin` says whether you have a login and gives its username. You
+    create, rotate and withdraw the login in the portal only. The password is
+    never returned. When we cannot read the login's state right now, `exists`
+    and `username` are `null`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

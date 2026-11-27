@@ -27,26 +27,29 @@ T = TypeVar("T", bound="EndUserCharge")
 
 @_attrs_define
 class EndUserCharge:
-    """ One of your own charges on an end user's bill. The amount is ex-GST;
-    GST is added on the invoice.
+    """ One of your own charges on an end user's bill. The amount is ex-GST. We
+    add GST on the invoice.
 
         Attributes:
             id (UUID): The charge's public id, for `/end-users/{endUser}/charges/{chargeId}`. Example:
                 5b8e2c71-9d4a-4f36-8e0b-1a7c3d9f6e25.
-            kind (EndUserChargeKind): Recurring bills each month in advance; once-off bills once, on the next invoice.
+            kind (EndUserChargeKind): A recurring charge bills each month in advance. A once-off charge bills once, on the
+                next invoice.
             description (str):  Example: Managed Wi-Fi support.
-            price_ex_gst (str): The amount each month (recurring) or once, ex-GST. Example: 25.00.
+            price_ex_gst (str): The amount, ex-GST. It is charged each month for a recurring charge, and once for a once-off
+                charge. Example: 25.00.
             price_gst (str):  Example: 2.50.
             price_inc_gst (str):  Example: 27.50.
             currency (str):  Example: AUD.
-            starts_on (datetime.date): The start date (recurring) or the date of the charge (once-off).
+            starts_on (datetime.date): The start date for a recurring charge, or the date of the charge for a once-off
+                charge.
             ends_on (datetime.date | None): The last day a recurring charge bills. Null for no end, and for a once-off
                 charge.
             bill_from (datetime.date | None): The first day a recurring charge bills from. Null for a once-off charge.
-            invoiced (bool): True once a held or issued invoice carries it. A once-off charge can no
-                longer change or be removed then; a recurring one can change only its
-                description, amount (for months not yet charged) and end date, and is
-                ended rather than removed.
+            invoiced (bool): True once a held or issued invoice carries the charge. A once-off
+                charge can then no longer change or be removed. A recurring charge can
+                change only its description, its amount for months not yet charged, and
+                its end date. You end it rather than remove it.
             status (EndUserChargeStatus):
      """
 

@@ -26,7 +26,7 @@ T = TypeVar("T", bound="WebhookPriceRiseEventDataChangesItem")
 
 @_attrs_define
 class WebhookPriceRiseEventDataChangesItem:
-    """ One rise. A recurring price carries `oldPrice*` and `newPrice*`; a metered price carries `oldUnitPrice*` and
+    """ One rise. A recurring price carries `oldPrice*` and `newPrice*`. A metered price carries `oldUnitPrice*` and
     `newUnitPrice*`. The side a product is not priced on is null. Unit prices go to 5 decimal places.
 
         Attributes:

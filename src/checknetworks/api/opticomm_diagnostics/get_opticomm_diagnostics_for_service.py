@@ -114,10 +114,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's recent diagnostic tests, newest first — a Check
-    Networks extension (upstream has no read; results arrive only by
-    callback). Each entry wraps the carrier's own `ServiceTest` document
-    from the latest callback.
+    Lists the service's recent diagnostic tests, newest first. This is an
+    extension we add. The carrier has no read for tests, and sends results
+    only by callback. Each entry wraps the carrier's own `ServiceTest`
+    document from the latest callback.
 
     Args:
         service_ref (str):
@@ -152,10 +152,10 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The service's recent diagnostic tests, newest first — a Check
-    Networks extension (upstream has no read; results arrive only by
-    callback). Each entry wraps the carrier's own `ServiceTest` document
-    from the latest callback.
+    Lists the service's recent diagnostic tests, newest first. This is an
+    extension we add. The carrier has no read for tests, and sends results
+    only by callback. Each entry wraps the carrier's own `ServiceTest`
+    document from the latest callback.
 
     Args:
         service_ref (str):
@@ -185,10 +185,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The service's recent diagnostic tests, newest first — a Check
-    Networks extension (upstream has no read; results arrive only by
-    callback). Each entry wraps the carrier's own `ServiceTest` document
-    from the latest callback.
+    Lists the service's recent diagnostic tests, newest first. This is an
+    extension we add. The carrier has no read for tests, and sends results
+    only by callback. Each entry wraps the carrier's own `ServiceTest`
+    document from the latest callback.
 
     Args:
         service_ref (str):
@@ -223,10 +223,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The service's recent diagnostic tests, newest first — a Check
-    Networks extension (upstream has no read; results arrive only by
-    callback). Each entry wraps the carrier's own `ServiceTest` document
-    from the latest callback.
+    Lists the service's recent diagnostic tests, newest first. This is an
+    extension we add. The carrier has no read for tests, and sends results
+    only by callback. Each entry wraps the carrier's own `ServiceTest`
+    document from the latest callback.
 
     Args:
         service_ref (str):

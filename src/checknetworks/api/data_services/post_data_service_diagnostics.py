@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.post_data_service_diagnostics_body import PostDataServiceDiagnosticsBody
 from ...models.post_data_service_diagnostics_response_202 import PostDataServiceDiagnosticsResponse202
 from ...models.post_data_service_diagnostics_response_409 import PostDataServiceDiagnosticsResponse409
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -20,11 +21,12 @@ def _get_kwargs(
     ref: str,
     *,
     body: PostDataServiceDiagnosticsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -130,27 +132,28 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDiagnosticsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceDiagnosticsResponse202 | PostDataServiceDiagnosticsResponse409]:
     """ Run a Line Test on a Service
 
-     Run one of the tests `GET /data/services/{ref}/diagnostics/types` lists
-    for the service, on either network, with that test's `inputs`. An input
-    you leave out takes its `default`; one the test does not take, or a
-    missing required one, is `422`. The service must be live.
+     Runs one of the tests that `GET /data/services/{ref}/diagnostics/types`
+    lists for the service, on either network. Send that test's `inputs`. An
+    input you leave out takes its `default`. An input the test does not take
+    is `422`, and so is a missing required one. The service must be live.
 
-    It answers `202` with the test's id; the result comes from the carrier
-    later and is on `GET /data/diagnostics/{id}`. While the same test is
-    still running on the service, a second is `409` and `error.runningTestId`
-    names the one running: nothing is asked of the carrier. When the
-    carrier's test system is down, `503` with `Retry-After`.
+    It answers `202` with the test's id. The result comes from the carrier
+    later, and you read it on `GET /data/diagnostics/{id}`. While the same
+    test is still running on the service, a second one is `409`, and
+    `error.runningTestId` names the one running. We ask nothing of the
+    carrier. When the carrier's test system is down, you get `503` with
+    `Retry-After`.
 
     Limit: 30 per minute for the account (carrier write).
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServiceDiagnosticsBody):
 
     Raises:
@@ -180,27 +183,28 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDiagnosticsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceDiagnosticsResponse202 | PostDataServiceDiagnosticsResponse409 | None:
     """ Run a Line Test on a Service
 
-     Run one of the tests `GET /data/services/{ref}/diagnostics/types` lists
-    for the service, on either network, with that test's `inputs`. An input
-    you leave out takes its `default`; one the test does not take, or a
-    missing required one, is `422`. The service must be live.
+     Runs one of the tests that `GET /data/services/{ref}/diagnostics/types`
+    lists for the service, on either network. Send that test's `inputs`. An
+    input you leave out takes its `default`. An input the test does not take
+    is `422`, and so is a missing required one. The service must be live.
 
-    It answers `202` with the test's id; the result comes from the carrier
-    later and is on `GET /data/diagnostics/{id}`. While the same test is
-    still running on the service, a second is `409` and `error.runningTestId`
-    names the one running: nothing is asked of the carrier. When the
-    carrier's test system is down, `503` with `Retry-After`.
+    It answers `202` with the test's id. The result comes from the carrier
+    later, and you read it on `GET /data/diagnostics/{id}`. While the same
+    test is still running on the service, a second one is `409`, and
+    `error.runningTestId` names the one running. We ask nothing of the
+    carrier. When the carrier's test system is down, you get `503` with
+    `Retry-After`.
 
     Limit: 30 per minute for the account (carrier write).
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServiceDiagnosticsBody):
 
     Raises:
@@ -225,27 +229,28 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDiagnosticsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceDiagnosticsResponse202 | PostDataServiceDiagnosticsResponse409]:
     """ Run a Line Test on a Service
 
-     Run one of the tests `GET /data/services/{ref}/diagnostics/types` lists
-    for the service, on either network, with that test's `inputs`. An input
-    you leave out takes its `default`; one the test does not take, or a
-    missing required one, is `422`. The service must be live.
+     Runs one of the tests that `GET /data/services/{ref}/diagnostics/types`
+    lists for the service, on either network. Send that test's `inputs`. An
+    input you leave out takes its `default`. An input the test does not take
+    is `422`, and so is a missing required one. The service must be live.
 
-    It answers `202` with the test's id; the result comes from the carrier
-    later and is on `GET /data/diagnostics/{id}`. While the same test is
-    still running on the service, a second is `409` and `error.runningTestId`
-    names the one running: nothing is asked of the carrier. When the
-    carrier's test system is down, `503` with `Retry-After`.
+    It answers `202` with the test's id. The result comes from the carrier
+    later, and you read it on `GET /data/diagnostics/{id}`. While the same
+    test is still running on the service, a second one is `409`, and
+    `error.runningTestId` names the one running. We ask nothing of the
+    carrier. When the carrier's test system is down, you get `503` with
+    `Retry-After`.
 
     Limit: 30 per minute for the account (carrier write).
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServiceDiagnosticsBody):
 
     Raises:
@@ -275,27 +280,28 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDiagnosticsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceDiagnosticsResponse202 | PostDataServiceDiagnosticsResponse409 | None:
     """ Run a Line Test on a Service
 
-     Run one of the tests `GET /data/services/{ref}/diagnostics/types` lists
-    for the service, on either network, with that test's `inputs`. An input
-    you leave out takes its `default`; one the test does not take, or a
-    missing required one, is `422`. The service must be live.
+     Runs one of the tests that `GET /data/services/{ref}/diagnostics/types`
+    lists for the service, on either network. Send that test's `inputs`. An
+    input you leave out takes its `default`. An input the test does not take
+    is `422`, and so is a missing required one. The service must be live.
 
-    It answers `202` with the test's id; the result comes from the carrier
-    later and is on `GET /data/diagnostics/{id}`. While the same test is
-    still running on the service, a second is `409` and `error.runningTestId`
-    names the one running: nothing is asked of the carrier. When the
-    carrier's test system is down, `503` with `Retry-After`.
+    It answers `202` with the test's id. The result comes from the carrier
+    later, and you read it on `GET /data/diagnostics/{id}`. While the same
+    test is still running on the service, a second one is `409`, and
+    `error.runningTestId` names the one running. We ask nothing of the
+    carrier. When the carrier's test system is down, you get `503` with
+    `Retry-After`.
 
     Limit: 30 per minute for the account (carrier write).
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServiceDiagnosticsBody):
 
     Raises:

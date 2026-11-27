@@ -119,11 +119,11 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The calls up now on your trunks, oldest first, as the trunk page of the
-    portal lists them under Concurrency. Filter to one trunk with `trunk`.
+    Returns the calls up now on your trunks, oldest first. The trunk page of
+    the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
     A call to an emergency number (000, 112 or 106) is listed with
-    `emergency: true`. It is never hung up: `POST /voice/calls/{callId}/hangup`
+    `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
     Follow `nextCursor` for the next page until it is `null`.
@@ -167,11 +167,11 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    The calls up now on your trunks, oldest first, as the trunk page of the
-    portal lists them under Concurrency. Filter to one trunk with `trunk`.
+    Returns the calls up now on your trunks, oldest first. The trunk page of
+    the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
     A call to an emergency number (000, 112 or 106) is listed with
-    `emergency: true`. It is never hung up: `POST /voice/calls/{callId}/hangup`
+    `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
     Follow `nextCursor` for the next page until it is `null`.
@@ -210,11 +210,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    The calls up now on your trunks, oldest first, as the trunk page of the
-    portal lists them under Concurrency. Filter to one trunk with `trunk`.
+    Returns the calls up now on your trunks, oldest first. The trunk page of
+    the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
     A call to an emergency number (000, 112 or 106) is listed with
-    `emergency: true`. It is never hung up: `POST /voice/calls/{callId}/hangup`
+    `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
     Follow `nextCursor` for the next page until it is `null`.
@@ -258,11 +258,11 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    The calls up now on your trunks, oldest first, as the trunk page of the
-    portal lists them under Concurrency. Filter to one trunk with `trunk`.
+    Returns the calls up now on your trunks, oldest first. The trunk page of
+    the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
     A call to an emergency number (000, 112 or 106) is listed with
-    `emergency: true`. It is never hung up: `POST /voice/calls/{callId}/hangup`
+    `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
     Follow `nextCursor` for the next page until it is `null`.

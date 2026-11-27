@@ -26,10 +26,11 @@ T = TypeVar("T", bound="OpticommServiceTest")
 
 @_attrs_define
 class OpticommServiceTest:
-    """ The carrier's own npis-diagnostics `ServiceTest` document, from the latest test callback — an integration built
-    against Opticomm reads it unchanged. `serviceTestResults` arrives exactly as the carrier sends it: a list of `{type,
-    status}` entries while in progress; on completion an object keyed `"0"` with sibling flat `result`/`error` values,
-    whose per-test payloads are the documented OTD/OUI/Session/Authentication/ MAC-trace shapes.
+    """ The carrier's own npis-diagnostics `ServiceTest` document, from the latest test callback. An integration built
+    against Opticomm reads it unchanged. `serviceTestResults` arrives exactly as the carrier sends it. While the test is
+    in progress, it is a list of `{type, status}` entries. On completion, it is an object keyed `"0"` with sibling flat
+    `result` and `error` values. Their per-test payloads are the documented OTD/OUI/Session/Authentication/MAC-trace
+    shapes.
 
         Attributes:
             service_ref (OpticommServiceTestServiceRef | Unset):

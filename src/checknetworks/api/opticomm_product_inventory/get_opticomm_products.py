@@ -138,13 +138,14 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm services, as the carrier's own `Product` documents — a
-    bare array, mirroring the upstream npis-product-inventory surface.
-    Filter by property (`place`, the OPC #), your reference (`name`) or
-    product class (`category`, matched against the document's `@type`).
+    Lists your Opticomm services as the carrier's own `Product` documents.
+    The answer is a bare array, like the carrier's npis-product-inventory
+    surface. Filter by property (`place`, the OPC #), your reference
+    (`name`) or product class (`category`, matched against the document's
+    `@type`).
 
-    `legacyName` is not supported — Check Networks holds no legacy names —
-    and is refused rather than silently ignored.
+    We don't support `legacyName`, because we hold no legacy names. We
+    refuse it instead of silently ignoring it.
 
     Args:
         place (str | Unset):
@@ -185,13 +186,14 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm services, as the carrier's own `Product` documents — a
-    bare array, mirroring the upstream npis-product-inventory surface.
-    Filter by property (`place`, the OPC #), your reference (`name`) or
-    product class (`category`, matched against the document's `@type`).
+    Lists your Opticomm services as the carrier's own `Product` documents.
+    The answer is a bare array, like the carrier's npis-product-inventory
+    surface. Filter by property (`place`, the OPC #), your reference
+    (`name`) or product class (`category`, matched against the document's
+    `@type`).
 
-    `legacyName` is not supported — Check Networks holds no legacy names —
-    and is refused rather than silently ignored.
+    We don't support `legacyName`, because we hold no legacy names. We
+    refuse it instead of silently ignoring it.
 
     Args:
         place (str | Unset):
@@ -227,13 +229,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm services, as the carrier's own `Product` documents — a
-    bare array, mirroring the upstream npis-product-inventory surface.
-    Filter by property (`place`, the OPC #), your reference (`name`) or
-    product class (`category`, matched against the document's `@type`).
+    Lists your Opticomm services as the carrier's own `Product` documents.
+    The answer is a bare array, like the carrier's npis-product-inventory
+    surface. Filter by property (`place`, the OPC #), your reference
+    (`name`) or product class (`category`, matched against the document's
+    `@type`).
 
-    `legacyName` is not supported — Check Networks holds no legacy names —
-    and is refused rather than silently ignored.
+    We don't support `legacyName`, because we hold no legacy names. We
+    refuse it instead of silently ignoring it.
 
     Args:
         place (str | Unset):
@@ -274,13 +277,14 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm services, as the carrier's own `Product` documents — a
-    bare array, mirroring the upstream npis-product-inventory surface.
-    Filter by property (`place`, the OPC #), your reference (`name`) or
-    product class (`category`, matched against the document's `@type`).
+    Lists your Opticomm services as the carrier's own `Product` documents.
+    The answer is a bare array, like the carrier's npis-product-inventory
+    surface. Filter by property (`place`, the OPC #), your reference
+    (`name`) or product class (`category`, matched against the document's
+    `@type`).
 
-    `legacyName` is not supported — Check Networks holds no legacy names —
-    and is refused rather than silently ignored.
+    We don't support `legacyName`, because we hold no legacy names. We
+    refuse it instead of silently ignoring it.
 
     Args:
         place (str | Unset):

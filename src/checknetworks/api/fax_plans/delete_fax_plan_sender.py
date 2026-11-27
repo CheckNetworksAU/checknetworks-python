@@ -115,7 +115,7 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Sender Address
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Removes a sender address from the plan. Faxes emailed from it are rejected
     from then on.
@@ -157,7 +157,7 @@ def sync(
 ) -> Any | Error | None:
     """ Remove a Sender Address
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Removes a sender address from the plan. Faxes emailed from it are rejected
     from then on.
@@ -194,7 +194,7 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Remove a Sender Address
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Removes a sender address from the plan. Faxes emailed from it are rejected
     from then on.
@@ -236,7 +236,7 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Remove a Sender Address
 
-     >**Required Scope(s):** voice:delete
+     >**Required Scope(s):** fax:delete
 
     Removes a sender address from the plan. Faxes emailed from it are rejected
     from then on.

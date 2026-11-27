@@ -110,8 +110,10 @@ def sync_detailed(
 ) -> Response[Error | GetWebhookDeliveryResponse200]:
     """ Get Webhook Delivery
 
-     One delivery: what we sent, when, and what your endpoint answered. A
-    delivery of another endpoint or another account is a `404`.
+     One delivery. It shows what we sent, when we sent it and what your
+    endpoint answered. A delivery of another endpoint or another account
+    answers `404`. A key limited to one end user reads only deliveries to
+    that end user's endpoints, and any other is `404` too.
 
     Args:
         webhook_id (str):
@@ -147,8 +149,10 @@ def sync(
 ) -> Error | GetWebhookDeliveryResponse200 | None:
     """ Get Webhook Delivery
 
-     One delivery: what we sent, when, and what your endpoint answered. A
-    delivery of another endpoint or another account is a `404`.
+     One delivery. It shows what we sent, when we sent it and what your
+    endpoint answered. A delivery of another endpoint or another account
+    answers `404`. A key limited to one end user reads only deliveries to
+    that end user's endpoints, and any other is `404` too.
 
     Args:
         webhook_id (str):
@@ -179,8 +183,10 @@ async def asyncio_detailed(
 ) -> Response[Error | GetWebhookDeliveryResponse200]:
     """ Get Webhook Delivery
 
-     One delivery: what we sent, when, and what your endpoint answered. A
-    delivery of another endpoint or another account is a `404`.
+     One delivery. It shows what we sent, when we sent it and what your
+    endpoint answered. A delivery of another endpoint or another account
+    answers `404`. A key limited to one end user reads only deliveries to
+    that end user's endpoints, and any other is `404` too.
 
     Args:
         webhook_id (str):
@@ -216,8 +222,10 @@ async def asyncio(
 ) -> Error | GetWebhookDeliveryResponse200 | None:
     """ Get Webhook Delivery
 
-     One delivery: what we sent, when, and what your endpoint answered. A
-    delivery of another endpoint or another account is a `404`.
+     One delivery. It shows what we sent, when we sent it and what your
+    endpoint answered. A delivery of another endpoint or another account
+    answers `404`. A key limited to one end user reads only deliveries to
+    that end user's endpoints, and any other is `404` too.
 
     Args:
         webhook_id (str):

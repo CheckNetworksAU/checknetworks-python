@@ -124,14 +124,14 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account — the outer
-    VLANs (S-Tags) on your customer interconnects, where a Layer 2 service can
-    be handed off to you.
+    Lists the active Layer 2 link destinations available to your account.
+    These are the outer VLANs (S-Tags) on your customer interconnects, where
+    we can hand off a Layer 2 service to you.
 
-    Each destination's carrier is derived from its Point of Interconnect. A
-    single-tag interconnect carries all your services on one outer VLAN across
-    every POI and carrier; it is presented under the reserved POI code `0NAT`
-    and serves both NBN and Opticomm.
+    Each destination's carrier comes from its Point of Interconnect. A
+    single-tag interconnect carries all your services on one outer VLAN
+    across every POI and carrier. It shows under the reserved POI code
+    `0NAT` and serves both NBN and Opticomm.
 
     Args:
         carrier (GetDataLayer2DestinationsCarrier | Unset):
@@ -166,14 +166,14 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account — the outer
-    VLANs (S-Tags) on your customer interconnects, where a Layer 2 service can
-    be handed off to you.
+    Lists the active Layer 2 link destinations available to your account.
+    These are the outer VLANs (S-Tags) on your customer interconnects, where
+    we can hand off a Layer 2 service to you.
 
-    Each destination's carrier is derived from its Point of Interconnect. A
-    single-tag interconnect carries all your services on one outer VLAN across
-    every POI and carrier; it is presented under the reserved POI code `0NAT`
-    and serves both NBN and Opticomm.
+    Each destination's carrier comes from its Point of Interconnect. A
+    single-tag interconnect carries all your services on one outer VLAN
+    across every POI and carrier. It shows under the reserved POI code
+    `0NAT` and serves both NBN and Opticomm.
 
     Args:
         carrier (GetDataLayer2DestinationsCarrier | Unset):
@@ -203,14 +203,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account — the outer
-    VLANs (S-Tags) on your customer interconnects, where a Layer 2 service can
-    be handed off to you.
+    Lists the active Layer 2 link destinations available to your account.
+    These are the outer VLANs (S-Tags) on your customer interconnects, where
+    we can hand off a Layer 2 service to you.
 
-    Each destination's carrier is derived from its Point of Interconnect. A
-    single-tag interconnect carries all your services on one outer VLAN across
-    every POI and carrier; it is presented under the reserved POI code `0NAT`
-    and serves both NBN and Opticomm.
+    Each destination's carrier comes from its Point of Interconnect. A
+    single-tag interconnect carries all your services on one outer VLAN
+    across every POI and carrier. It shows under the reserved POI code
+    `0NAT` and serves both NBN and Opticomm.
 
     Args:
         carrier (GetDataLayer2DestinationsCarrier | Unset):
@@ -245,14 +245,14 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account — the outer
-    VLANs (S-Tags) on your customer interconnects, where a Layer 2 service can
-    be handed off to you.
+    Lists the active Layer 2 link destinations available to your account.
+    These are the outer VLANs (S-Tags) on your customer interconnects, where
+    we can hand off a Layer 2 service to you.
 
-    Each destination's carrier is derived from its Point of Interconnect. A
-    single-tag interconnect carries all your services on one outer VLAN across
-    every POI and carrier; it is presented under the reserved POI code `0NAT`
-    and serves both NBN and Opticomm.
+    Each destination's carrier comes from its Point of Interconnect. A
+    single-tag interconnect carries all your services on one outer VLAN
+    across every POI and carrier. It shows under the reserved POI code
+    `0NAT` and serves both NBN and Opticomm.
 
     Args:
         carrier (GetDataLayer2DestinationsCarrier | Unset):

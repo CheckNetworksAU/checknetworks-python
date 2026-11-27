@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_port_delegation_body import CreatePortDelegationBody
 from ...models.create_port_delegation_response_201 import CreatePortDelegationResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     reference: str,
     *,
     body: CreatePortDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -129,41 +131,47 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreatePortDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortDelegationResponse201 | Error]:
     """ Hand a Port's Step to a Person
 
      >**Required Scope(s):** voice:update
 
-    Email a named person a one-use link to do one step of this port, when
-    you cannot do it yourself. `confirmPort`: the holder of the mobile number
-    being ported enters the verification code texted to it, as
-    `POST /ports/{reference}/confirm` does; only a mobile port-in waiting
-    for its code (`ppv_sent`). `confirmAuthority`: the holder of the
-    fixed-line number reads the Porting Authority and confirms it with their
-    name and position, which is the port's Porting Authority and covers the
-    Agent Authority; only a port waiting for it (`awaiting_authority`, sent
-    with `authorityHolder` on `POST /ports`). Any other port is a `409`.
+    Emails a named person a one-use link to do one step of this port, when
+    you cannot do it yourself. `action` says which step.
+
+    - `confirmPort`: the holder of the mobile number being ported enters the
+      verification code texted to it, as `POST /ports/{reference}/confirm`
+      does. It works only for a mobile port-in waiting for its code
+      (`ppv_sent`).
+    - `confirmAuthority`: the holder of the fixed-line number reads the
+      Porting Authority and confirms it with their name and position. That
+      becomes the port's Porting Authority and covers the Agent Authority. It
+      works only for a port waiting for it (`awaiting_authority`), which you
+      get by sending `authorityHolder` on `POST /ports`.
+
+    Any other port is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the numbers being
-    ported and the step, and does it once. The link works for 7 days. When
+    person is emailed a code there first. They then see only the numbers being
+    ported and the step, and they do it once. The link works for 7 days. When
     it is used you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    The call answers `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
-    expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    One link is open per step at a time. While one is open (`sent` and not
+    expired), another for the same step is a `409`, to any address, and sends
+    nothing. Resend it, or cancel it and hand the step over again.
 
     Args:
         reference (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreatePortDelegationBody):
 
     Raises:
@@ -193,41 +201,47 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreatePortDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortDelegationResponse201 | Error | None:
     """ Hand a Port's Step to a Person
 
      >**Required Scope(s):** voice:update
 
-    Email a named person a one-use link to do one step of this port, when
-    you cannot do it yourself. `confirmPort`: the holder of the mobile number
-    being ported enters the verification code texted to it, as
-    `POST /ports/{reference}/confirm` does; only a mobile port-in waiting
-    for its code (`ppv_sent`). `confirmAuthority`: the holder of the
-    fixed-line number reads the Porting Authority and confirms it with their
-    name and position, which is the port's Porting Authority and covers the
-    Agent Authority; only a port waiting for it (`awaiting_authority`, sent
-    with `authorityHolder` on `POST /ports`). Any other port is a `409`.
+    Emails a named person a one-use link to do one step of this port, when
+    you cannot do it yourself. `action` says which step.
+
+    - `confirmPort`: the holder of the mobile number being ported enters the
+      verification code texted to it, as `POST /ports/{reference}/confirm`
+      does. It works only for a mobile port-in waiting for its code
+      (`ppv_sent`).
+    - `confirmAuthority`: the holder of the fixed-line number reads the
+      Porting Authority and confirms it with their name and position. That
+      becomes the port's Porting Authority and covers the Agent Authority. It
+      works only for a port waiting for it (`awaiting_authority`), which you
+      get by sending `authorityHolder` on `POST /ports`.
+
+    Any other port is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the numbers being
-    ported and the step, and does it once. The link works for 7 days. When
+    person is emailed a code there first. They then see only the numbers being
+    ported and the step, and they do it once. The link works for 7 days. When
     it is used you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    The call answers `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
-    expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    One link is open per step at a time. While one is open (`sent` and not
+    expired), another for the same step is a `409`, to any address, and sends
+    nothing. Resend it, or cancel it and hand the step over again.
 
     Args:
         reference (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreatePortDelegationBody):
 
     Raises:
@@ -252,41 +266,47 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreatePortDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortDelegationResponse201 | Error]:
     """ Hand a Port's Step to a Person
 
      >**Required Scope(s):** voice:update
 
-    Email a named person a one-use link to do one step of this port, when
-    you cannot do it yourself. `confirmPort`: the holder of the mobile number
-    being ported enters the verification code texted to it, as
-    `POST /ports/{reference}/confirm` does; only a mobile port-in waiting
-    for its code (`ppv_sent`). `confirmAuthority`: the holder of the
-    fixed-line number reads the Porting Authority and confirms it with their
-    name and position, which is the port's Porting Authority and covers the
-    Agent Authority; only a port waiting for it (`awaiting_authority`, sent
-    with `authorityHolder` on `POST /ports`). Any other port is a `409`.
+    Emails a named person a one-use link to do one step of this port, when
+    you cannot do it yourself. `action` says which step.
+
+    - `confirmPort`: the holder of the mobile number being ported enters the
+      verification code texted to it, as `POST /ports/{reference}/confirm`
+      does. It works only for a mobile port-in waiting for its code
+      (`ppv_sent`).
+    - `confirmAuthority`: the holder of the fixed-line number reads the
+      Porting Authority and confirms it with their name and position. That
+      becomes the port's Porting Authority and covers the Agent Authority. It
+      works only for a port waiting for it (`awaiting_authority`), which you
+      get by sending `authorityHolder` on `POST /ports`.
+
+    Any other port is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the numbers being
-    ported and the step, and does it once. The link works for 7 days. When
+    person is emailed a code there first. They then see only the numbers being
+    ported and the step, and they do it once. The link works for 7 days. When
     it is used you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    The call answers `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
-    expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    One link is open per step at a time. While one is open (`sent` and not
+    expired), another for the same step is a `409`, to any address, and sends
+    nothing. Resend it, or cancel it and hand the step over again.
 
     Args:
         reference (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreatePortDelegationBody):
 
     Raises:
@@ -316,41 +336,47 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreatePortDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortDelegationResponse201 | Error | None:
     """ Hand a Port's Step to a Person
 
      >**Required Scope(s):** voice:update
 
-    Email a named person a one-use link to do one step of this port, when
-    you cannot do it yourself. `confirmPort`: the holder of the mobile number
-    being ported enters the verification code texted to it, as
-    `POST /ports/{reference}/confirm` does; only a mobile port-in waiting
-    for its code (`ppv_sent`). `confirmAuthority`: the holder of the
-    fixed-line number reads the Porting Authority and confirms it with their
-    name and position, which is the port's Porting Authority and covers the
-    Agent Authority; only a port waiting for it (`awaiting_authority`, sent
-    with `authorityHolder` on `POST /ports`). Any other port is a `409`.
+    Emails a named person a one-use link to do one step of this port, when
+    you cannot do it yourself. `action` says which step.
+
+    - `confirmPort`: the holder of the mobile number being ported enters the
+      verification code texted to it, as `POST /ports/{reference}/confirm`
+      does. It works only for a mobile port-in waiting for its code
+      (`ppv_sent`).
+    - `confirmAuthority`: the holder of the fixed-line number reads the
+      Porting Authority and confirms it with their name and position. That
+      becomes the port's Porting Authority and covers the Agent Authority. It
+      works only for a port waiting for it (`awaiting_authority`), which you
+      get by sending `authorityHolder` on `POST /ports`.
+
+    Any other port is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the numbers being
-    ported and the step, and does it once. The link works for 7 days. When
+    person is emailed a code there first. They then see only the numbers being
+    ported and the step, and they do it once. The link works for 7 days. When
     it is used you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    The call answers `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
-    expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    One link is open per step at a time. While one is open (`sent` and not
+    expired), another for the same step is a `409`, to any address, and sends
+    nothing. Resend it, or cancel it and hand the step over again.
 
     Args:
         reference (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreatePortDelegationBody):
 
     Raises:

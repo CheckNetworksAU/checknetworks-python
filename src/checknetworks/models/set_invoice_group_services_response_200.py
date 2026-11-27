@@ -26,9 +26,9 @@ T = TypeVar("T", bound="SetInvoiceGroupServicesResponse200")
 class SetInvoiceGroupServicesResponse200:
     """ 
         Attributes:
-            result (InvoiceGroup | Unset): A named section of an invoice: a site, a department or a cost centre. The
-                account's own groups section our invoice to you; an end user's section the invoices you send that end user.
-                Changes apply from the next invoice; an issued invoice keeps the groups as they were.
+            result (InvoiceGroup | Unset): A named section of an invoice, such as a site, a department or a cost centre. The
+                account's own groups section our invoice to you. An end user's groups section the invoices you send that end
+                user. Changes apply from the next invoice. An issued invoice keeps the groups as they were.
      """
 
     result: InvoiceGroup | Unset = UNSET

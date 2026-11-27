@@ -23,8 +23,8 @@ T = TypeVar("T", bound="FaxDomainCheckOutbound")
 
 @_attrs_define
 class FaxDomainCheckOutbound:
-    """ Whether mail from the domain is accepted. It cannot be read from here, so it is always `unknown`: ask us to confirm
-    it.
+    """ Whether mail from the domain is accepted. We cannot read that from here, so it is always `unknown`. Ask us to
+    confirm it.
 
         Attributes:
             status (FaxDomainCheckOutboundStatus):

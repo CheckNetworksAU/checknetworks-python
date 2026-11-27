@@ -49,23 +49,23 @@ class WebhookVoiceHoldEventData:
                 release it. `dailySpendCap` refuses one trunk's outbound calls, all but 000 and 1800, until midnight Brisbane
                 time or until you release it or raise the cap.
             service_type (None | WebhookVoiceHoldEventDataServiceTypeType1 | WebhookVoiceHoldEventDataServiceTypeType2Type1
-                | WebhookVoiceHoldEventDataServiceTypeType3Type1): `voice` for a trunk's hold; null for an account hold.
-            service_id (None | str): The trunk's `sipUsername`; null for an account hold. Example: trunk123456.
+                | WebhookVoiceHoldEventDataServiceTypeType3Type1): `voice` for a trunk's hold. Null for an account hold.
+            service_id (None | str): The trunk's `sipUsername`. Null for an account hold. Example: trunk123456.
             unit (None | WebhookVoiceHoldEventDataUnitType1 | WebhookVoiceHoldEventDataUnitType2Type1 |
-                WebhookVoiceHoldEventDataUnitType3Type1): What `threshold` and `measured` count: international minutes, or
-                dollars ex GST. Null, with both figures null, for an account hold.
+                WebhookVoiceHoldEventDataUnitType3Type1): What `threshold` and `measured` count. It is international minutes, or
+                dollars ex GST. Null for an account hold, and both figures are null too.
             threshold (None | str): The cap the hold tripped at, as a string in `unit`. Example: 50.00.
             measured (None | str): What the trunk had used when the hold tripped, in `unit`. Example: 50.12.
-            window_seconds (int | None): The rolling window the figure was measured over; null for a daily cap, measured
-                since midnight Brisbane time.
+            window_seconds (int | None): The rolling window the figure was measured over. Null for a daily cap, which is
+                measured since midnight Brisbane time.
             tripped_at (datetime.datetime | None):
-            releases_at (datetime.datetime | None): When a `dailySpendCap` hold lifts by itself; null for the others, which
+            releases_at (datetime.datetime | None): When a `dailySpendCap` hold lifts by itself. Null for the others, which
                 we release.
             released_at (datetime.datetime | None): When the hold lifted, on `voice.hold.released`.
             release_reason (None | WebhookVoiceHoldEventDataReleaseReasonType1 |
                 WebhookVoiceHoldEventDataReleaseReasonType2Type1 | WebhookVoiceHoldEventDataReleaseReasonType3Type1): On
-                `voice.hold.released`: `released` by us or by you, `cap_raised` when you raised the daily cap above today's
-                spend, `midnight` when a daily cap hold lifted by itself.
+                `voice.hold.released`. `released` means we or you released it. `cap_raised` means you raised the daily cap above
+                today's spend. `midnight` means a daily cap hold lifted by itself.
      """
 
     hold_type: WebhookVoiceHoldEventDataHoldType

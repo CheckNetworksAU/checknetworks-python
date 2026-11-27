@@ -134,21 +134,25 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set all four at once, as the portal's Service Billing dialog does:
+    Sets all four fields at once, as the portal's Service Billing dialog
+    does.
 
-    - `planId`: one of your own published call plans, or null for the
-      product's default plan. Any other plan is refused (422) and nothing is
-      changed.
-    - `price` and `setupFee`: this service's own price each period and setup
-      fee, **ex-GST** dollar amounts. Null goes back to your price book; 0 is
-      free. At most 999,999.99. A month already charged keeps its price.
-    - `notBilled`: true leaves the whole service, its fees and its usage, off
-      the end user's invoices from the next one built.
+    - `planId` is one of your own published call plans, or null for the
+      product's default plan. Any other plan answers 422, and nothing
+      changes.
+    - `price` and `setupFee` are this service's own price each period and
+      setup fee. Both are **ex-GST** dollar amounts. Null goes back to your
+      price book. 0 is free. The most is 999,999.99. A month already charged
+      keeps its price.
+    - `notBilled` set to true leaves the whole service off the end user's
+      invoices, with its fees and its usage. This starts from the next
+      invoice we build.
 
-    While you bill this end user, clearing `price` or `planId` is `422` on
-    `price` when nothing else (your price book, a markup or a call plan)
-    would price the service; nothing is changed. The four are checked
-    together, so clearing the price with `notBilled` true is allowed.
+    While you bill this end user, clearing `price` or `planId` answers 422
+    on `price` when nothing else would price the service. Your price book, a
+    markup or a call plan could do that. Nothing changes. We check the four
+    fields together, so clearing the price with `notBilled` true is
+    allowed.
 
     Args:
         end_user (str):
@@ -192,21 +196,25 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Set all four at once, as the portal's Service Billing dialog does:
+    Sets all four fields at once, as the portal's Service Billing dialog
+    does.
 
-    - `planId`: one of your own published call plans, or null for the
-      product's default plan. Any other plan is refused (422) and nothing is
-      changed.
-    - `price` and `setupFee`: this service's own price each period and setup
-      fee, **ex-GST** dollar amounts. Null goes back to your price book; 0 is
-      free. At most 999,999.99. A month already charged keeps its price.
-    - `notBilled`: true leaves the whole service, its fees and its usage, off
-      the end user's invoices from the next one built.
+    - `planId` is one of your own published call plans, or null for the
+      product's default plan. Any other plan answers 422, and nothing
+      changes.
+    - `price` and `setupFee` are this service's own price each period and
+      setup fee. Both are **ex-GST** dollar amounts. Null goes back to your
+      price book. 0 is free. The most is 999,999.99. A month already charged
+      keeps its price.
+    - `notBilled` set to true leaves the whole service off the end user's
+      invoices, with its fees and its usage. This starts from the next
+      invoice we build.
 
-    While you bill this end user, clearing `price` or `planId` is `422` on
-    `price` when nothing else (your price book, a markup or a call plan)
-    would price the service; nothing is changed. The four are checked
-    together, so clearing the price with `notBilled` true is allowed.
+    While you bill this end user, clearing `price` or `planId` answers 422
+    on `price` when nothing else would price the service. Your price book, a
+    markup or a call plan could do that. Nothing changes. We check the four
+    fields together, so clearing the price with `notBilled` true is
+    allowed.
 
     Args:
         end_user (str):
@@ -245,21 +253,25 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set all four at once, as the portal's Service Billing dialog does:
+    Sets all four fields at once, as the portal's Service Billing dialog
+    does.
 
-    - `planId`: one of your own published call plans, or null for the
-      product's default plan. Any other plan is refused (422) and nothing is
-      changed.
-    - `price` and `setupFee`: this service's own price each period and setup
-      fee, **ex-GST** dollar amounts. Null goes back to your price book; 0 is
-      free. At most 999,999.99. A month already charged keeps its price.
-    - `notBilled`: true leaves the whole service, its fees and its usage, off
-      the end user's invoices from the next one built.
+    - `planId` is one of your own published call plans, or null for the
+      product's default plan. Any other plan answers 422, and nothing
+      changes.
+    - `price` and `setupFee` are this service's own price each period and
+      setup fee. Both are **ex-GST** dollar amounts. Null goes back to your
+      price book. 0 is free. The most is 999,999.99. A month already charged
+      keeps its price.
+    - `notBilled` set to true leaves the whole service off the end user's
+      invoices, with its fees and its usage. This starts from the next
+      invoice we build.
 
-    While you bill this end user, clearing `price` or `planId` is `422` on
-    `price` when nothing else (your price book, a markup or a call plan)
-    would price the service; nothing is changed. The four are checked
-    together, so clearing the price with `notBilled` true is allowed.
+    While you bill this end user, clearing `price` or `planId` answers 422
+    on `price` when nothing else would price the service. Your price book, a
+    markup or a call plan could do that. Nothing changes. We check the four
+    fields together, so clearing the price with `notBilled` true is
+    allowed.
 
     Args:
         end_user (str):
@@ -303,21 +315,25 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Set all four at once, as the portal's Service Billing dialog does:
+    Sets all four fields at once, as the portal's Service Billing dialog
+    does.
 
-    - `planId`: one of your own published call plans, or null for the
-      product's default plan. Any other plan is refused (422) and nothing is
-      changed.
-    - `price` and `setupFee`: this service's own price each period and setup
-      fee, **ex-GST** dollar amounts. Null goes back to your price book; 0 is
-      free. At most 999,999.99. A month already charged keeps its price.
-    - `notBilled`: true leaves the whole service, its fees and its usage, off
-      the end user's invoices from the next one built.
+    - `planId` is one of your own published call plans, or null for the
+      product's default plan. Any other plan answers 422, and nothing
+      changes.
+    - `price` and `setupFee` are this service's own price each period and
+      setup fee. Both are **ex-GST** dollar amounts. Null goes back to your
+      price book. 0 is free. The most is 999,999.99. A month already charged
+      keeps its price.
+    - `notBilled` set to true leaves the whole service off the end user's
+      invoices, with its fees and its usage. This starts from the next
+      invoice we build.
 
-    While you bill this end user, clearing `price` or `planId` is `422` on
-    `price` when nothing else (your price book, a markup or a call plan)
-    would price the service; nothing is changed. The four are checked
-    together, so clearing the price with `notBilled` true is allowed.
+    While you bill this end user, clearing `price` or `planId` answers 422
+    on `price` when nothing else would price the service. Your price book, a
+    markup or a call plan could do that. Nothing changes. We check the four
+    fields together, so clearing the price with `notBilled` true is
+    allowed.
 
     Args:
         end_user (str):

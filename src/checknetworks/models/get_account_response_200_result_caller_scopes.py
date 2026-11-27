@@ -22,8 +22,9 @@ T = TypeVar("T", bound="GetAccountResponse200ResultCallerScopes")
 
 @_attrs_define
 class GetAccountResponse200ResultCallerScopes:
-    """ The scopes of the token making this call, and the scopes its API key may ask for. A call needing a scope outside
-    `token` answers 403 with code `missing_scope`; one in `key` but not `token` needs a new token that asks for it.
+    """ The scopes of the token making this call, and the scopes its API key may ask for. A call that needs a scope outside
+    `token` answers 403 with code `missing_scope`. If the scope is in `key` but not `token`, request a new token that
+    asks for it.
 
         Attributes:
             token (list[str] | Unset):

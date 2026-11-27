@@ -30,29 +30,29 @@ T = TypeVar("T", bound="BookedChange")
 
 @_attrs_define
 class BookedChange:
-    """ A change booked on your account for a later date: a data service disconnect booked for a later day, or a trunk plan
-    change waiting for the start of the next billing cycle. `from` and `to` say what changes, each with all three
-    fields, null where the kind does not change it.
+    """ A change booked on your account for a later date. It is either a data service disconnect booked for a later day, or
+    a trunk plan change waiting for the start of the next billing cycle. `from` and `to` say what changes. Each has all
+    three fields, null where the kind does not change it.
 
         Attributes:
             id (UUID): The booked change's id, for `DELETE /account/booked-changes/{id}`.
-            kind (BookedChangeKind): `disconnect`: a data service disconnect booked for a later day. `planChange`: a trunk
-                plan or channel change booked for the next billing cycle.
+            kind (BookedChangeKind): `disconnect` is a data service disconnect booked for a later day. `planChange` is a
+                trunk plan or channel change booked for the next billing cycle.
             service_type (BookedChangeServiceType):
-            service_id (str): The data service's `id`, as `GET /data/services/{ref}` takes it; or the trunk's `sipUsername`,
-                else its `id`. Example: PRI000123456789.
-            trunk_id (None | UUID): The trunk's `id` for a plan change; null for a data service.
-            from_ (BookedChangeSide): One side of a booked change. A disconnect moves `status` (from the service's status
-                now to `Cancelled`); a plan change moves `plan` and `channels`.
-            to (BookedChangeSide): One side of a booked change. A disconnect moves `status` (from the service's status now
-                to `Cancelled`); a plan change moves `plan` and `channels`.
-            effective_on (datetime.date): The day it takes effect: a disconnect goes to the carrier at the start of that
-                day, Sydney time; a plan change applies on that day, the 1st of a month.
+            service_id (str): For a data service, its `id`, as `GET /data/services/{ref}` takes it. For a trunk, its
+                `sipUsername`, or else its `id`. Example: PRI000123456789.
+            trunk_id (None | UUID): The trunk's `id` for a plan change. Null for a data service.
+            from_ (BookedChangeSide): One side of a booked change. A disconnect moves `status` from the service's status now
+                to `Cancelled`. A plan change moves `plan` and `channels`.
+            to (BookedChangeSide): One side of a booked change. A disconnect moves `status` from the service's status now to
+                `Cancelled`. A plan change moves `plan` and `channels`.
+            effective_on (datetime.date): The day it takes effect. A disconnect goes to the carrier at the start of that
+                day, Sydney time. A plan change applies on that day, which is the 1st of a month.
             booked_by (BookedChangeBookedBy):
             booked_at (datetime.datetime | None):
             held (bool): True when we are holding a booked disconnect for a person to decide, because the carrier could not
-                take it: it does not go on `effectiveOn` until we send, move or cancel it, and a `bookedChange.*` event tells
-                you which. `effectiveOn` stays the day it was booked for. Always false for a plan change.
+                take it. It does not go on `effectiveOn` until we send, move or cancel it. A `bookedChange.*` event tells you
+                which. `effectiveOn` stays the day it was booked for. Always false for a plan change.
      """
 
     id: UUID

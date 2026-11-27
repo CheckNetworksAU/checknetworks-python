@@ -144,29 +144,28 @@ def sync_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a PPPoE Layer 3 service. Call it
-    after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    after you place the order. Send only the IP preferences. We take
+    everything else from the order.
 
-    PPPoE logins live in your account's realm, so they cannot collide with
-    another provider's: the username is always `<name>@<your realm>`. Your
-    realm is set up by Check Networks — PPPoE cannot be provisioned until it
-    is in place.
+    PPPoE logins live in your account's realm, so they can't collide with
+    another provider's. The username is always `<name>@<your realm>`. We set
+    up your realm, and you can't provision PPPoE until it is in place.
 
-    Choose a login by supplying `username` and `password`, or leave both out
-    and one is created with the service: the carrier's service ID as the name
-    and a generated password. Either way the username appears on the Radius
-    User Status endpoint and the password via the dedicated RADIUS Password
-    endpoint.
+    Choose a login by sending `username` and `password`. Or leave both out,
+    and we create one with the service. It uses the carrier's service ID as
+    the name and a generated password. Either way, the username appears on
+    the Radius User Status endpoint. The password is on the dedicated RADIUS
+    Password endpoint.
 
-    A chosen login can only be set once the carrier has accepted the order
-    and the service exists — the login belongs to the service.
+    You can set a chosen login only once the carrier has accepted the order
+    and the service exists, because the login belongs to the service.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -205,29 +204,28 @@ def sync(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a PPPoE Layer 3 service. Call it
-    after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    after you place the order. Send only the IP preferences. We take
+    everything else from the order.
 
-    PPPoE logins live in your account's realm, so they cannot collide with
-    another provider's: the username is always `<name>@<your realm>`. Your
-    realm is set up by Check Networks — PPPoE cannot be provisioned until it
-    is in place.
+    PPPoE logins live in your account's realm, so they can't collide with
+    another provider's. The username is always `<name>@<your realm>`. We set
+    up your realm, and you can't provision PPPoE until it is in place.
 
-    Choose a login by supplying `username` and `password`, or leave both out
-    and one is created with the service: the carrier's service ID as the name
-    and a generated password. Either way the username appears on the Radius
-    User Status endpoint and the password via the dedicated RADIUS Password
-    endpoint.
+    Choose a login by sending `username` and `password`. Or leave both out,
+    and we create one with the service. It uses the carrier's service ID as
+    the name and a generated password. Either way, the username appears on
+    the Radius User Status endpoint. The password is on the dedicated RADIUS
+    Password endpoint.
 
-    A chosen login can only be set once the carrier has accepted the order
-    and the service exists — the login belongs to the service.
+    You can set a chosen login only once the carrier has accepted the order
+    and the service exists, because the login belongs to the service.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -261,29 +259,28 @@ async def asyncio_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a PPPoE Layer 3 service. Call it
-    after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    after you place the order. Send only the IP preferences. We take
+    everything else from the order.
 
-    PPPoE logins live in your account's realm, so they cannot collide with
-    another provider's: the username is always `<name>@<your realm>`. Your
-    realm is set up by Check Networks — PPPoE cannot be provisioned until it
-    is in place.
+    PPPoE logins live in your account's realm, so they can't collide with
+    another provider's. The username is always `<name>@<your realm>`. We set
+    up your realm, and you can't provision PPPoE until it is in place.
 
-    Choose a login by supplying `username` and `password`, or leave both out
-    and one is created with the service: the carrier's service ID as the name
-    and a generated password. Either way the username appears on the Radius
-    User Status endpoint and the password via the dedicated RADIUS Password
-    endpoint.
+    Choose a login by sending `username` and `password`. Or leave both out,
+    and we create one with the service. It uses the carrier's service ID as
+    the name and a generated password. Either way, the username appears on
+    the Radius User Status endpoint. The password is on the dedicated RADIUS
+    Password endpoint.
 
-    A chosen login can only be set once the carrier has accepted the order
-    and the service exists — the login belongs to the service.
+    You can set a chosen login only once the carrier has accepted the order
+    and the service exists, because the login belongs to the service.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -322,29 +319,28 @@ async def asyncio(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a PPPoE Layer 3 service. Call it
-    after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    after you place the order. Send only the IP preferences. We take
+    everything else from the order.
 
-    PPPoE logins live in your account's realm, so they cannot collide with
-    another provider's: the username is always `<name>@<your realm>`. Your
-    realm is set up by Check Networks — PPPoE cannot be provisioned until it
-    is in place.
+    PPPoE logins live in your account's realm, so they can't collide with
+    another provider's. The username is always `<name>@<your realm>`. We set
+    up your realm, and you can't provision PPPoE until it is in place.
 
-    Choose a login by supplying `username` and `password`, or leave both out
-    and one is created with the service: the carrier's service ID as the name
-    and a generated password. Either way the username appears on the Radius
-    User Status endpoint and the password via the dedicated RADIUS Password
-    endpoint.
+    Choose a login by sending `username` and `password`. Or leave both out,
+    and we create one with the service. It uses the carrier's service ID as
+    the name and a generated password. Either way, the username appears on
+    the Radius User Status endpoint. The password is on the dedicated RADIUS
+    Password endpoint.
 
-    A chosen login can only be set once the carrier has accepted the order
-    and the service exists — the login belongs to the service.
+    You can set a chosen login only once the carrier has accepted the order
+    and the service exists, because the login belongs to the service.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):

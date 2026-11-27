@@ -131,9 +131,9 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Turn the mailbox on or off and set where messages are emailed; a field
-    left out keeps its value. Send `email: null` to stop emailing. The PIN
-    cannot be set here: sending `pin` is a 422.
+    Turns the mailbox on or off and sets where messages are emailed. A field
+    you leave out keeps its value. Send `email: null` to stop emailing. You
+    cannot set the PIN here. Sending `pin` is a 422.
 
     Args:
         username (str):
@@ -175,9 +175,9 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Turn the mailbox on or off and set where messages are emailed; a field
-    left out keeps its value. Send `email: null` to stop emailing. The PIN
-    cannot be set here: sending `pin` is a 422.
+    Turns the mailbox on or off and sets where messages are emailed. A field
+    you leave out keeps its value. Send `email: null` to stop emailing. You
+    cannot set the PIN here. Sending `pin` is a 422.
 
     Args:
         username (str):
@@ -214,9 +214,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Turn the mailbox on or off and set where messages are emailed; a field
-    left out keeps its value. Send `email: null` to stop emailing. The PIN
-    cannot be set here: sending `pin` is a 422.
+    Turns the mailbox on or off and sets where messages are emailed. A field
+    you leave out keeps its value. Send `email: null` to stop emailing. You
+    cannot set the PIN here. Sending `pin` is a 422.
 
     Args:
         username (str):
@@ -258,9 +258,9 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Turn the mailbox on or off and set where messages are emailed; a field
-    left out keeps its value. Send `email: null` to stop emailing. The PIN
-    cannot be set here: sending `pin` is a 422.
+    Turns the mailbox on or off and sets where messages are emailed. A field
+    you leave out keeps its value. Send `email: null` to stop emailing. You
+    cannot set the PIN here. Sending `pin` is a 422.
 
     Args:
         username (str):

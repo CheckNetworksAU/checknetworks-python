@@ -37,27 +37,27 @@ T = TypeVar("T", bound="DataOrderSummary")
 
 @_attrs_define
 class DataOrderSummary:
-    """ One order as a row of GET /data/orders: enough to act on without reading each order. The whole order is GET
-    /data/orders/{orderId}, its `href`.
+    """ One order as a row of `GET /data/orders`. It has enough to act on without reading each order. Read the whole order
+    at `GET /data/orders/{orderId}`, which is its `href`.
 
         Attributes:
-            id (str): The order ID: the carrier's, or a Check Networks PND for an order the carrier does not have yet. The
-                same ID the order read takes. Example: ORD010258996360.
+            id (str): The order ID. This is the carrier's ID, or a Check Networks PND for an order the carrier does not have
+                yet. The order read takes the same ID. Example: ORD010258996360.
             href (str): Link to the whole order.
             type_ (DataOrderSummaryType):
             status (DataOrderSummaryStatus): "InProgress" covers everything still moving, including an order waiting for
                 you.
             status_reason (None | str): Why a failed order failed, or what an order waiting for you or for Check Networks
-                needs. As on the order read.
+                needs. It is the same as on the order read.
             network (DataOrderSummaryNetwork):
-            location_id (str): The premises the order is for (LOC Example: LOC000079427928.
-            order_reference (None | str): Your own reference, as supplied when the order was placed.
-            service_id (None | str): The service the order produced (AVC
+            location_id (str): The premises the order is for, as a LOC or OPC id. Example: LOC000079427928.
+            order_reference (None | str): Your own reference, as you sent it when you placed the order.
+            service_id (None | str): The service the order produced, as an AVC or OVC id, once the carrier has assigned one.
             end_user (None | str): The end user the order is for, by its public number, or null. Example: 100042.
             end_user_name (None | str): That end user's name, or null. Example: Acme Pty Ltd.
             action_required (DataOrderSummaryActionRequiredType1 | DataOrderSummaryActionRequiredType2Type1 |
-                DataOrderSummaryActionRequiredType3Type1 | None): What the order waits for from you, or null:
-                `appointmentRequired` or `ntdFull`. The order read has the detail.
+                DataOrderSummaryActionRequiredType3Type1 | None): What the order waits for from you, `appointmentRequired` or
+                `ntdFull`, or null. The order read has the detail.
             tags (list[str]): Your own tags on the order.
             ordered_at (datetime.datetime): When the order was placed.
             updated_at (datetime.datetime | None): When the order last changed.

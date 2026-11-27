@@ -26,9 +26,9 @@ T = TypeVar("T", bound="SetInvoiceServiceResponse200")
 class SetInvoiceServiceResponse200:
     """ 
         Attributes:
-            result (InvoiceService | Unset): A service's place on one owner's invoice: its invoice group (at most one) and
-                its own billing label, PO number and cost centre, which override the group's. The service is named as invoice
-                lines name it.
+            result (InvoiceService | Unset): A service's place on one owner's invoice. It has an invoice group, at most one,
+                and its own billing label, PO number and cost centre. These override the group's. The service is named as
+                invoice lines name it.
      """
 
     result: InvoiceService | Unset = UNSET

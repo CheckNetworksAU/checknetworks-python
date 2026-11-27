@@ -136,15 +136,15 @@ def sync_detailed(
 ) -> Response[Error | ListTransitBlackholesResponse200]:
     """ List Blackholes (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:read` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:read` cannot be granted until it is.
 
     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
-    service's addresses (`placedBy` is `staff`), which count toward the
-    service's limit and which only Check Networks can release.
+    service's addresses (`placedBy` is `staff`). Those count toward the
+    service's limit, and only Check Networks can release them.
 
     Args:
         service_number (str):
@@ -183,15 +183,15 @@ def sync(
 ) -> Error | ListTransitBlackholesResponse200 | None:
     """ List Blackholes (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:read` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:read` cannot be granted until it is.
 
     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
-    service's addresses (`placedBy` is `staff`), which count toward the
-    service's limit and which only Check Networks can release.
+    service's addresses (`placedBy` is `staff`). Those count toward the
+    service's limit, and only Check Networks can release them.
 
     Args:
         service_number (str):
@@ -225,15 +225,15 @@ async def asyncio_detailed(
 ) -> Response[Error | ListTransitBlackholesResponse200]:
     """ List Blackholes (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:read` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:read` cannot be granted until it is.
 
     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
-    service's addresses (`placedBy` is `staff`), which count toward the
-    service's limit and which only Check Networks can release.
+    service's addresses (`placedBy` is `staff`). Those count toward the
+    service's limit, and only Check Networks can release them.
 
     Args:
         service_number (str):
@@ -272,15 +272,15 @@ async def asyncio(
 ) -> Error | ListTransitBlackholesResponse200 | None:
     """ List Blackholes (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:read` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:read` cannot be granted until it is.
 
     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
-    service's addresses (`placedBy` is `staff`), which count toward the
-    service's limit and which only Check Networks can release.
+    service's addresses (`placedBy` is `staff`). Those count toward the
+    service's limit, and only Check Networks can release them.
 
     Args:
         service_number (str):

@@ -21,7 +21,7 @@ T = TypeVar("T", bound="PatchOpticommAppointmentBodySiteAccess")
 
 @_attrs_define
 class PatchOpticommAppointmentBodySiteAccess:
-    """ The full upstream site-access block.
+    """ The carrier's full site-access block.
 
         Attributes:
             access_instructions (str | Unset):

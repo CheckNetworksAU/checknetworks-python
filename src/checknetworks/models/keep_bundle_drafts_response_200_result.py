@@ -26,8 +26,8 @@ class KeepBundleDraftsResponse200Result:
     """ 
         Attributes:
             kept (int): How many drafts were kept.
-            bundle (Bundle): A bundle: data orders, numbers and a voice trunk ordered together, in sequence, as the portal's
-                Bundles page.
+            bundle (Bundle): A bundle of data orders, numbers and a voice trunk, ordered together in sequence. It matches
+                the portal's Bundles page.
      """
 
     kept: int

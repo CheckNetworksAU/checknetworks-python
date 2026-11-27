@@ -29,8 +29,8 @@ class AllowedCountries:
             allowed_countries (list[str]): ISO 3166 alpha-2 codes, sorted. Every country until you set a list. Example:
                 ['GB', 'US'].
             available_countries (list[AllowedCountriesAvailableCountriesItem]): Every country a list can name, by name.
-                Australia and New Zealand are not among them: calls to either are never international, and New Zealand's follow
-                each trunk's `NZMobile` and `NZNational` permissions.
+                Australia and New Zealand are not among them. Calls to either are never international. Calls to New Zealand
+                follow each trunk's `NZMobile` and `NZNational` permissions.
      """
 
     allowed_countries: list[str]

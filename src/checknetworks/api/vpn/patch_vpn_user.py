@@ -130,11 +130,14 @@ def sync_detailed(
 ) -> Response[Error | PatchVpnUserResponse200]:
     """ Update a VPN User
 
-     Rename a user, move it to another of your groups, or give it to another
-    end user (null for none); a field left out is kept. Its certificate,
-    address and profile stay the same, so nothing needs downloading again.
-    A suspended user is `409`. So is a move to an end user you bill while
-    nothing prices a VPN user for them (a retail price or a markup).
+     Renames a user, moves it to another of your groups, or gives it to
+    another end user (null for none). A field you leave out is kept. Its
+    certificate, address and profile stay the same, so nothing needs
+    downloading again.
+
+    A suspended user answers `409`. So does a move to an end user you bill
+    while nothing prices a VPN user for them, such as a retail price or a
+    markup.
 
     Args:
         id (UUID):
@@ -173,11 +176,14 @@ def sync(
 ) -> Error | PatchVpnUserResponse200 | None:
     """ Update a VPN User
 
-     Rename a user, move it to another of your groups, or give it to another
-    end user (null for none); a field left out is kept. Its certificate,
-    address and profile stay the same, so nothing needs downloading again.
-    A suspended user is `409`. So is a move to an end user you bill while
-    nothing prices a VPN user for them (a retail price or a markup).
+     Renames a user, moves it to another of your groups, or gives it to
+    another end user (null for none). A field you leave out is kept. Its
+    certificate, address and profile stay the same, so nothing needs
+    downloading again.
+
+    A suspended user answers `409`. So does a move to an end user you bill
+    while nothing prices a VPN user for them, such as a retail price or a
+    markup.
 
     Args:
         id (UUID):
@@ -211,11 +217,14 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchVpnUserResponse200]:
     """ Update a VPN User
 
-     Rename a user, move it to another of your groups, or give it to another
-    end user (null for none); a field left out is kept. Its certificate,
-    address and profile stay the same, so nothing needs downloading again.
-    A suspended user is `409`. So is a move to an end user you bill while
-    nothing prices a VPN user for them (a retail price or a markup).
+     Renames a user, moves it to another of your groups, or gives it to
+    another end user (null for none). A field you leave out is kept. Its
+    certificate, address and profile stay the same, so nothing needs
+    downloading again.
+
+    A suspended user answers `409`. So does a move to an end user you bill
+    while nothing prices a VPN user for them, such as a retail price or a
+    markup.
 
     Args:
         id (UUID):
@@ -254,11 +263,14 @@ async def asyncio(
 ) -> Error | PatchVpnUserResponse200 | None:
     """ Update a VPN User
 
-     Rename a user, move it to another of your groups, or give it to another
-    end user (null for none); a field left out is kept. Its certificate,
-    address and profile stay the same, so nothing needs downloading again.
-    A suspended user is `409`. So is a move to an end user you bill while
-    nothing prices a VPN user for them (a retail price or a markup).
+     Renames a user, moves it to another of your groups, or gives it to
+    another end user (null for none). A field you leave out is kept. Its
+    certificate, address and profile stay the same, so nothing needs
+    downloading again.
+
+    A suspended user answers `409`. So does a move to an end user you bill
+    while nothing prices a VPN user for them, such as a retail price or a
+    markup.
 
     Args:
         id (UUID):

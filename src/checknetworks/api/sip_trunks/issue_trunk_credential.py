@@ -132,12 +132,12 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Gives a trunk that was set up without a SIP credential (IP-only) its
-    first one, so it can register. The platform sets the username and
-    password, and the password is returned **only once**, in the `201`
-    answer, as on a new trunk.
+    Gives its first SIP credential to a trunk that was set up without one,
+    which is an IP-only trunk. It can then register. We set the username and
+    password. We return the password **only once**, in the `201` answer, as
+    on a new trunk.
 
-    A trunk that already has a credential answers 409: rotate its password
+    A trunk that already has a credential answers 409. Rotate its password
     instead. A cancelled trunk answers 422. Send an `Idempotency-Key` so a
     retry replays the first answer.
 
@@ -177,12 +177,12 @@ def sync(
 
      >**Required Scope(s):** voice:create
 
-    Gives a trunk that was set up without a SIP credential (IP-only) its
-    first one, so it can register. The platform sets the username and
-    password, and the password is returned **only once**, in the `201`
-    answer, as on a new trunk.
+    Gives its first SIP credential to a trunk that was set up without one,
+    which is an IP-only trunk. It can then register. We set the username and
+    password. We return the password **only once**, in the `201` answer, as
+    on a new trunk.
 
-    A trunk that already has a credential answers 409: rotate its password
+    A trunk that already has a credential answers 409. Rotate its password
     instead. A cancelled trunk answers 422. Send an `Idempotency-Key` so a
     retry replays the first answer.
 
@@ -217,12 +217,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Gives a trunk that was set up without a SIP credential (IP-only) its
-    first one, so it can register. The platform sets the username and
-    password, and the password is returned **only once**, in the `201`
-    answer, as on a new trunk.
+    Gives its first SIP credential to a trunk that was set up without one,
+    which is an IP-only trunk. It can then register. We set the username and
+    password. We return the password **only once**, in the `201` answer, as
+    on a new trunk.
 
-    A trunk that already has a credential answers 409: rotate its password
+    A trunk that already has a credential answers 409. Rotate its password
     instead. A cancelled trunk answers 422. Send an `Idempotency-Key` so a
     retry replays the first answer.
 
@@ -262,12 +262,12 @@ async def asyncio(
 
      >**Required Scope(s):** voice:create
 
-    Gives a trunk that was set up without a SIP credential (IP-only) its
-    first one, so it can register. The platform sets the username and
-    password, and the password is returned **only once**, in the `201`
-    answer, as on a new trunk.
+    Gives its first SIP credential to a trunk that was set up without one,
+    which is an IP-only trunk. It can then register. We set the username and
+    password. We return the password **only once**, in the `201` answer, as
+    on a new trunk.
 
-    A trunk that already has a credential answers 409: rotate its password
+    A trunk that already has a credential answers 409. Rotate its password
     instead. A cancelled trunk answers 422. Send an `Idempotency-Key` so a
     retry replays the first answer.
 

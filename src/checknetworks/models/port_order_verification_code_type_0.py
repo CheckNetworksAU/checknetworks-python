@@ -23,9 +23,9 @@ T = TypeVar("T", bound="PortOrderVerificationCodeType0")
 
 @_attrs_define
 class PortOrderVerificationCodeType0:
-    """ A mobile port's verification code. Null on every other port. A code lasts 30 minutes; a fresh one can be sent with
-    `POST /ports/{reference}/verification-code`. Five wrong codes per port, counted across every code sent, reject the
-    port.
+    """ A mobile port's verification code. Null on every other port. A code lasts 30 minutes. Send a fresh one with `POST
+    /ports/{reference}/verification-code`. Five wrong codes per port reject the port. We count them across every code
+    sent.
 
         Attributes:
             sent_at (datetime.datetime | None | Unset): When the latest code was sent; null if none has gone yet.

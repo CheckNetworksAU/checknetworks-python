@@ -246,12 +246,13 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Available technician slots at a property within a window — a LIVE
-    carrier read (availability is volatile, so it is never cached), in the
-    carrier's own `SearchTimeSlot` shape. Supply `propertyId`, or
-    `appointmentId` to search around an existing appointment (its property
-    is used). `Service Restoration` and `Single Truck Roll` searches
-    require the caller to hold a service at the property.
+    Finds the available technician slots at a property within a window. We
+    read them live from the carrier, and never cache them, because
+    availability changes quickly. The answer is in the carrier's own
+    `SearchTimeSlot` shape. Send `propertyId`, or send `appointmentId` to
+    search around an existing appointment. We then use its property.
+    `Service Restoration` and `Single Truck Roll` searches need you to hold
+    a service at the property.
 
     Args:
         property_id (str | Unset):
@@ -316,12 +317,13 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Available technician slots at a property within a window — a LIVE
-    carrier read (availability is volatile, so it is never cached), in the
-    carrier's own `SearchTimeSlot` shape. Supply `propertyId`, or
-    `appointmentId` to search around an existing appointment (its property
-    is used). `Service Restoration` and `Single Truck Roll` searches
-    require the caller to hold a service at the property.
+    Finds the available technician slots at a property within a window. We
+    read them live from the carrier, and never cache them, because
+    availability changes quickly. The answer is in the carrier's own
+    `SearchTimeSlot` shape. Send `propertyId`, or send `appointmentId` to
+    search around an existing appointment. We then use its property.
+    `Service Restoration` and `Single Truck Roll` searches need you to hold
+    a service at the property.
 
     Args:
         property_id (str | Unset):
@@ -381,12 +383,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Available technician slots at a property within a window — a LIVE
-    carrier read (availability is volatile, so it is never cached), in the
-    carrier's own `SearchTimeSlot` shape. Supply `propertyId`, or
-    `appointmentId` to search around an existing appointment (its property
-    is used). `Service Restoration` and `Single Truck Roll` searches
-    require the caller to hold a service at the property.
+    Finds the available technician slots at a property within a window. We
+    read them live from the carrier, and never cache them, because
+    availability changes quickly. The answer is in the carrier's own
+    `SearchTimeSlot` shape. Send `propertyId`, or send `appointmentId` to
+    search around an existing appointment. We then use its property.
+    `Service Restoration` and `Single Truck Roll` searches need you to hold
+    a service at the property.
 
     Args:
         property_id (str | Unset):
@@ -451,12 +454,13 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Available technician slots at a property within a window — a LIVE
-    carrier read (availability is volatile, so it is never cached), in the
-    carrier's own `SearchTimeSlot` shape. Supply `propertyId`, or
-    `appointmentId` to search around an existing appointment (its property
-    is used). `Service Restoration` and `Single Truck Roll` searches
-    require the caller to hold a service at the property.
+    Finds the available technician slots at a property within a window. We
+    read them live from the carrier, and never cache them, because
+    availability changes quickly. The answer is in the carrier's own
+    `SearchTimeSlot` shape. Send `propertyId`, or send `appointmentId` to
+    search around an existing appointment. We then use its property.
+    `Service Restoration` and `Single Truck Roll` searches need you to hold
+    a service at the property.
 
     Args:
         property_id (str | Unset):

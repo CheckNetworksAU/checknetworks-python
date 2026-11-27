@@ -33,12 +33,13 @@ class TicketMessage:
         Attributes:
             id (UUID): The message's id, as the `ticket.replied` webhook names it in `messageId`. Opaque. Example:
                 0192f0c4-5b7e-7c1a-9d3e-2f6a8b4c1d23.
-            kind (TicketMessageKind): `reply` is a human message; `event` is a system timeline entry (e.g. a status change).
-            author (str): Display label for the author: `Support` for Check Networks staff, the user's name for portal
-                users, `API` for messages posted via this API, `System` for event entries. Example: Support.
+            kind (TicketMessageKind): `reply` is a human message. `event` is a system timeline entry, such as a status
+                change.
+            author (str): The label shown for the author. It is `Support` for our staff, the user's name for portal users,
+                `API` for messages posted through this API, and `System` for event entries. Example: Support.
             body (str): The message body as Markdown.
             created_at (datetime.datetime | Unset):
-            updated_at (datetime.datetime | None | Unset): The same as `createdAt`; a message is never edited.
+            updated_at (datetime.datetime | None | Unset): The same as `createdAt`. A message is never edited.
             attachments (list[TicketMessageAttachmentsItem] | Unset): Attachment metadata. Download the content from `GET
                 /tickets/{ticketRef}/attachments/{attachmentId}`.
      """

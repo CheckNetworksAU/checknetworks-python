@@ -40,32 +40,32 @@ class DataOrder:
     """ An order for a data service, in carrier-agnostic form.
 
         Attributes:
-            id (str | Unset): The order ID: the carrier's, or a Check Networks PND for an order the carrier does not have
-                yet: one waiting for your appointment or port (see actionRequired), or an NBN order awaiting Check Networks
-                validation (see statusReason). That PND keeps finding the order after the carrier gives it an ID. Example:
-                ORD010258996360.
+            id (str | Unset): The order ID. This is the carrier's ID, or a Check Networks PND for an order the carrier does
+                not have yet. That is an order waiting for your appointment or port (see `actionRequired`), or an NBN order
+                awaiting Check Networks validation (see `statusReason`). The PND keeps finding the order after the carrier gives
+                it an ID. Example: ORD010258996360.
             href (str | Unset): Link to this order on the Check Networks API.
             type_ (DataOrderType | Unset): What the order does. Example: Connect.
             status (DataOrderStatus | Unset): Where the order has got to. "InProgress" covers everything still moving,
                 including an order awaiting an appointment. Example: InProgress.
             status_reason (None | str | Unset): Why a failed order failed. For an InProgress NBN order that NBN could not
-                accept as Check Networks sent it, "Awaiting Check Networks validation": the fault is ours, nothing is needed
-                from you, and Check Networks will correct and resubmit it; it ends Failed only if it cannot be placed. For an
-                order waiting for you, what it needs (see actionRequired). Null otherwise.
+                accept as Check Networks sent it, this is "Awaiting Check Networks validation". The fault is ours and nothing is
+                needed from you. We correct and resubmit the order. It ends Failed only if we cannot place it. For an order
+                waiting for you, this says what it needs (see `actionRequired`). Null otherwise.
             action_required (DataOrderActionRequiredType0 | None | Unset): What an order waiting for you needs, or null.
-                Nothing has been sent to the carrier; answer it with PATCH /data/orders/{orderId}.
+                Nothing has been sent to the carrier. Answer it with `PATCH /data/orders/{orderId}`.
             preferred_appointment_date (datetime.date | None | Unset): The first day you would like a technician, as you
                 placed the order.
             network (DataOrderNetwork | Unset): The network delivering the service. Example: nbn.
-            location_id (str | Unset): The premises the order is for (LOC Example: LOC000079427928.
-            order_reference (None | str | Unset): Your own reference, as supplied when the order was placed.
+            location_id (str | Unset): The premises the order is for, as a LOC or OPC id. Example: LOC000079427928.
+            order_reference (None | str | Unset): Your own reference, as you sent it when you placed the order.
             sales_reference (None | str | Unset): The same value as `orderReference`, the order's sales reference.
             bandwidth_product_sku (None | str | Unset): The bandwidth product ordered.
             service_id (None | str | Unset): The service the order produced (AVC # or OVC #), once the carrier has assigned
                 one.
             appointment_id (None | str | Unset): The appointment attached to this order, if any.
-            tags (list[str] | Unset): Your own tags on the order, as placed with POST /data/orders. They are carried to the
-                service it builds. Example: ['Site 12'].
+            tags (list[str] | Unset): Your own tags on the order, as you sent them with `POST /data/orders`. They carry over
+                to the service the order builds. Example: ['Site 12'].
             ordered_at (datetime.datetime | Unset): When the order was placed.
             completed_at (datetime.datetime | None | Unset): When the order completed.
             end_user (None | str | Unset): The end user the order is for, by its public number, or null. Example: 100042.
@@ -75,23 +75,23 @@ class DataOrder:
                 Example: 1 Example Street, Brisbane City QLD 4000.
             poi (None | str | Unset): The Point of Interconnect the service is delivered through. Example: 4BRS.
             plan (DataOrderPlanType0 | None | Unset):
-            restoration_sla_sku (None | str | Unset): The restoration SLA ordered (NBN), or null for the standard one.
+            restoration_sla_sku (None | str | Unset): The restoration SLA ordered, for NBN. Null for the standard one.
             addons (list[DataOrderAddonsItem] | Unset): The add-ons sold with the service.
             static_ip (bool | Unset): Whether a static IPv4 address was ordered.
-            ipv6 (bool | None | Unset): Whether IPv6 was ordered; null where the order does not say.
-            price (DataOrderPriceType0 | None | Unset): The monthly charge and the one-off charges the order will start: the
-                plan and each add-on times its quantity, at your prices. Null for a key without `billing:read`, or where the
-                plan is not priced for you.
-            contacts (list[DataOrderContactsType0Item] | None | Unset): The contacts given for the install; null where the
+            ipv6 (bool | None | Unset): Whether IPv6 was ordered. Null where the order does not say.
+            price (DataOrderPriceType0 | None | Unset): The monthly charge and the one-off charges the order will start. It
+                adds the plan and each add-on times its quantity, at your prices. Null for a key without `billing:read`, or
+                where the plan is not priced for you.
+            contacts (list[DataOrderContactsType0Item] | None | Unset): The contacts given for the install. Null where the
                 order holds none.
             customer_required_date (datetime.date | None | Unset): The carrier's customer required date, where it has one.
-            events (list[DataOrderEventsItem] | Unset): The order's timeline, oldest first: its state changes, the carrier's
-                progress and appointment updates, and its notes.
-            created_by (None | str | Unset): Who placed the order: the portal user's name, or the name of the API
-                key that placed it through `POST /data/orders`. Null where we hold
-                neither (an API order placed before 21 Nov 2026).
-            service (DataService | None | Unset): Present only with `expand=service`: the service the order is for, in the
-                shape of the service list (GET /data/services), or null before there is one.
+            events (list[DataOrderEventsItem] | Unset): The order's timeline, oldest first. It holds the order's state
+                changes, the carrier's progress and appointment updates, and its notes.
+            created_by (None | str | Unset): Who placed the order. It is the portal user's name, or the name of the
+                API key that placed it through `POST /data/orders`. Null where we hold
+                neither, as for an API order placed before 21 Nov 2026.
+            service (DataService | None | Unset): Present only with `expand=service`. It is the service the order is for, in
+                the shape of the service list (`GET /data/services`), or null before there is one.
      """
 
     id: str | Unset = UNSET

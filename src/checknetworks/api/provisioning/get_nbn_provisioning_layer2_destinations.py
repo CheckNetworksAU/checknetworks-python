@@ -114,18 +114,19 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account for nbn™
-    services — the outer VLANs (S-Tags) on your customer interconnects, where a
-    Layer 2 service can be handed off to you. Use an `interconnectRef` from
-    here as the `destination` when provisioning a Layer 2 order.
+    Lists the active Layer 2 link destinations available to your account for
+    nbn™ services. These are the outer VLANs (S-Tags) on your customer
+    interconnects, where we can hand a Layer 2 service off to you. Use an
+    `interconnectRef` from this list as the `destination` when you provision a
+    Layer 2 order.
 
     A single-tag interconnect carries all your services on one outer VLAN
-    across every POI and carrier; it is presented under the reserved POI code
-    `0NAT` and appears here as well as under Opticomm.
+    across every POI and carrier. It appears under the reserved POI code
+    `0NAT`, and it is listed here as well as under Opticomm.
 
     This is the carrier-scoped view of `GET /data/layer2/destinations`, which
-    returns the same destinations across every carrier at once. New
-    integrations should prefer that one.
+    returns the same destinations across every carrier at once. For new
+    integrations, we suggest that one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,18 +156,19 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account for nbn™
-    services — the outer VLANs (S-Tags) on your customer interconnects, where a
-    Layer 2 service can be handed off to you. Use an `interconnectRef` from
-    here as the `destination` when provisioning a Layer 2 order.
+    Lists the active Layer 2 link destinations available to your account for
+    nbn™ services. These are the outer VLANs (S-Tags) on your customer
+    interconnects, where we can hand a Layer 2 service off to you. Use an
+    `interconnectRef` from this list as the `destination` when you provision a
+    Layer 2 order.
 
     A single-tag interconnect carries all your services on one outer VLAN
-    across every POI and carrier; it is presented under the reserved POI code
-    `0NAT` and appears here as well as under Opticomm.
+    across every POI and carrier. It appears under the reserved POI code
+    `0NAT`, and it is listed here as well as under Opticomm.
 
     This is the carrier-scoped view of `GET /data/layer2/destinations`, which
-    returns the same destinations across every carrier at once. New
-    integrations should prefer that one.
+    returns the same destinations across every carrier at once. For new
+    integrations, we suggest that one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,18 +193,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account for nbn™
-    services — the outer VLANs (S-Tags) on your customer interconnects, where a
-    Layer 2 service can be handed off to you. Use an `interconnectRef` from
-    here as the `destination` when provisioning a Layer 2 order.
+    Lists the active Layer 2 link destinations available to your account for
+    nbn™ services. These are the outer VLANs (S-Tags) on your customer
+    interconnects, where we can hand a Layer 2 service off to you. Use an
+    `interconnectRef` from this list as the `destination` when you provision a
+    Layer 2 order.
 
     A single-tag interconnect carries all your services on one outer VLAN
-    across every POI and carrier; it is presented under the reserved POI code
-    `0NAT` and appears here as well as under Opticomm.
+    across every POI and carrier. It appears under the reserved POI code
+    `0NAT`, and it is listed here as well as under Opticomm.
 
     This is the carrier-scoped view of `GET /data/layer2/destinations`, which
-    returns the same destinations across every carrier at once. New
-    integrations should prefer that one.
+    returns the same destinations across every carrier at once. For new
+    integrations, we suggest that one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -232,18 +235,19 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The active Layer 2 link destinations available to your account for nbn™
-    services — the outer VLANs (S-Tags) on your customer interconnects, where a
-    Layer 2 service can be handed off to you. Use an `interconnectRef` from
-    here as the `destination` when provisioning a Layer 2 order.
+    Lists the active Layer 2 link destinations available to your account for
+    nbn™ services. These are the outer VLANs (S-Tags) on your customer
+    interconnects, where we can hand a Layer 2 service off to you. Use an
+    `interconnectRef` from this list as the `destination` when you provision a
+    Layer 2 order.
 
     A single-tag interconnect carries all your services on one outer VLAN
-    across every POI and carrier; it is presented under the reserved POI code
-    `0NAT` and appears here as well as under Opticomm.
+    across every POI and carrier. It appears under the reserved POI code
+    `0NAT`, and it is listed here as well as under Opticomm.
 
     This is the carrier-scoped view of `GET /data/layer2/destinations`, which
-    returns the same destinations across every carrier at once. New
-    integrations should prefer that one.
+    returns the same destinations across every carrier at once. For new
+    integrations, we suggest that one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

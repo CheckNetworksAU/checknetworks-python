@@ -33,22 +33,22 @@ T = TypeVar("T", bound="PostDelayedOrderBody")
 class PostDelayedOrderBody:
     """ 
         Attributes:
-            end_user (None | str | Unset): (Optional) The end user the service is for, by its public number. The service,
-                its charges and its usage are then theirs, as an order placed in the portal for them. One of your end users that
-                is not archived; any other number is a 422 and no order is placed. Example: 100042.
-            end_user_type (EndUserTypeType1 | EndUserTypeType2Type1 | EndUserTypeType3Type1 | None | Unset): (Optional) What
-                the carrier is told the premises is. Left out, it is taken from the end user's own type, as the portal does.
-            addons (list[AddonsType0Item] | None | Unset): (Optional) The add-on products to sell with the service, each
-                with a quantity. Only the add-ons the portal offers for the chosen plan may be sent; any other is a 422. Left
-                out, the order carries the plan's default add-ons, as the portal ticks them; an empty list carries none. Each
-                starts billing when the carrier accepts the order.
-            fibre_uplift (bool | Unset): (Optional) A Fibre Uplift: an NFAS order onto a new NTD at a location whose
-                qualification says `upliftAvailable`, placed now with its `appointmentId`. Default: False.
-            submit_timestamp (datetime.datetime | Unset): When to submit this order to nbn. Must be at least 15 minutes into
-                the future and no more than 30 days into the future.
-                Must be an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
+            end_user (None | str | Unset): Optional. The end user the service is for, by its public number. The service, its
+                charges and its usage are then theirs, as for an order placed in the portal for them. It must be one of your end
+                users and not archived. Any other number is a 422 and we place no order. Example: 100042.
+            end_user_type (EndUserTypeType1 | EndUserTypeType2Type1 | EndUserTypeType3Type1 | None | Unset): Optional. What
+                we tell the carrier the premises is. Left out, it is taken from the end user's own type, as the portal does.
+            addons (list[AddonsType0Item] | None | Unset): Optional. The add-on products to sell with the service, each with
+                a quantity. You can send only the add-ons the portal offers for the chosen plan. Any other is a 422. Left out,
+                the order carries the plan's default add-ons, as the portal ticks them. An empty list carries none. Each starts
+                billing when the carrier accepts the order.
+            fibre_uplift (bool | Unset): (Optional) Makes the order a Fibre Uplift. That is an NFAS order onto a new NTD at
+                a location whose qualification says `upliftAvailable`. We place it now with its `appointmentId`. Default: False.
+            submit_timestamp (datetime.datetime | Unset): When to submit this order to nbn. It must be at least 15 minutes
+                and no more than 30 days into the future.
+                Send an ISO 8601 date-time with its UTC offset, for example `2026-12-01T09:00:00+11:00` or
                 `2026-11-30T22:00:00Z`. A time without an offset is refused with a 422 naming the field.
-                Required unless `appointmentId` is sent; not read when it is.
+                It is required unless you send `appointmentId`. When you do, we do not read it.
      """
 
     end_user: None | str | Unset = UNSET

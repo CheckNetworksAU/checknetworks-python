@@ -109,9 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One Opticomm property by its OPC # — the carrier's own
-    `geographicAddress` document. Unknown and malformed ids both answer
-    404.
+    Returns one Opticomm property by its OPC #, as the carrier's own
+    `geographicAddress` document. An unknown id and a malformed id both
+    answer 404.
 
     Args:
         opc_id (str):
@@ -146,9 +146,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One Opticomm property by its OPC # — the carrier's own
-    `geographicAddress` document. Unknown and malformed ids both answer
-    404.
+    Returns one Opticomm property by its OPC #, as the carrier's own
+    `geographicAddress` document. An unknown id and a malformed id both
+    answer 404.
 
     Args:
         opc_id (str):
@@ -178,9 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One Opticomm property by its OPC # — the carrier's own
-    `geographicAddress` document. Unknown and malformed ids both answer
-    404.
+    Returns one Opticomm property by its OPC #, as the carrier's own
+    `geographicAddress` document. An unknown id and a malformed id both
+    answer 404.
 
     Args:
         opc_id (str):
@@ -215,9 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One Opticomm property by its OPC # — the carrier's own
-    `geographicAddress` document. Unknown and malformed ids both answer
-    404.
+    Returns one Opticomm property by its OPC #, as the carrier's own
+    `geographicAddress` document. An unknown id and a malformed id both
+    answer 404.
 
     Args:
         opc_id (str):

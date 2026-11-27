@@ -109,8 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The services the end user owns, each with the billed assignment it
-    carries, and the numbers they hold. Not paginated.
+    Lists the services the end user owns. Each one comes with the billed
+    assignment it carries, and the numbers they hold. The list is not
+    paginated.
 
     Args:
         end_user (str):
@@ -145,8 +146,9 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    The services the end user owns, each with the billed assignment it
-    carries, and the numbers they hold. Not paginated.
+    Lists the services the end user owns. Each one comes with the billed
+    assignment it carries, and the numbers they hold. The list is not
+    paginated.
 
     Args:
         end_user (str):
@@ -176,8 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The services the end user owns, each with the billed assignment it
-    carries, and the numbers they hold. Not paginated.
+    Lists the services the end user owns. Each one comes with the billed
+    assignment it carries, and the numbers they hold. The list is not
+    paginated.
 
     Args:
         end_user (str):
@@ -212,8 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    The services the end user owns, each with the billed assignment it
-    carries, and the numbers they hold. Not paginated.
+    Lists the services the end user owns. Each one comes with the billed
+    assignment it carries, and the numbers they hold. The list is not
+    paginated.
 
     Args:
         end_user (str):

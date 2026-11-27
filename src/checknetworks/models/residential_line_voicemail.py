@@ -28,10 +28,10 @@ class ResidentialLineVoicemail:
         Attributes:
             enabled (bool | Unset): Whether unanswered calls go to the mailbox.
             email (None | str | Unset): Where each new message is emailed; null for none. Example: smith@example.com.
-            attach_audio (bool | Unset): Attach the recording to the email. A line with no mailbox yet reads true, the value
-                a new mailbox gets when it is turned on.
-            delete_after_email (bool | Unset): Delete the message once it is emailed. Only takes effect with an `email` set;
-                without one it reads false.
+            attach_audio (bool | Unset): Attach the recording to the email. A line with no mailbox yet reads true. A new
+                mailbox gets that value when it is turned on.
+            delete_after_email (bool | Unset): Delete the message once it is emailed. It takes effect only with an `email`
+                set. Without one it reads false.
      """
 
     enabled: bool | Unset = UNSET

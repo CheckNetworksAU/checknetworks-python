@@ -27,8 +27,8 @@ T = TypeVar("T", bound="DataSqBatch")
 
 @_attrs_define
 class DataSqBatch:
-    """ A batch of premises qualified as one job (#4848): the API's form of the portal's Batch Qualification page, which
-    lists the same batches.
+    """ A batch of premises qualified as one job. It is the API's form of the portal's Batch Qualification page, which lists
+    the same batches.
 
         Attributes:
             id (UUID): The batch's id.
@@ -36,8 +36,8 @@ class DataSqBatch:
                 https://api.checknetworks.tools/v2/data/sq/batches/0b6f3c1e-5a4d-4d0e-9f7a-1c2b3d4e5f60.
             reference (None | str): Your name for the batch, as you sent it. A batch uploaded in the portal carries its file
                 name. Example: Tender 2026-11.
-            status (DataSqBatchStatus): `completed` once every row has its result. Rows are qualified one by one on our
-                side, usually within minutes; poll this batch to follow it.
+            status (DataSqBatchStatus): `completed` once every row has its result. We qualify rows one by one, usually
+                within minutes. Poll this batch to follow it.
             counts (DataSqBatchCounts):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):

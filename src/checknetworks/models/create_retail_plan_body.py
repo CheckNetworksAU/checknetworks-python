@@ -31,12 +31,12 @@ class CreateRetailPlanBody:
         Attributes:
             name (str):  Example: Mobile Benefits.
             mode (CreateRetailPlanBodyMode):
-            code (None | str | Unset): A code unique across all plans: letters, digits, underscore and hyphen. Leave it out
-                or null for one made from your account number. Example: RETAIL-830100-MOB.
+            code (None | str | Unset): A code unique across all plans. Use letters, digits, underscore and hyphen. Leave it
+                out, or send null, and we make one from your account number. Example: RETAIL-830100-MOB.
             base_card_id (None | Unset | UUID): The card to start from, by its `id` from List Base Cards. Required for
                 `clone` and `margin`. Example: 7a2c9e41-5b3d-4f86-8e1a-2d6b9f0c4e73.
-            margin (CreateRetailPlanBodyMarginType0 | None | Unset): The margin over the base card. Used with `margin` only,
-                and then `value` is required.
+            margin (CreateRetailPlanBodyMarginType0 | None | Unset): The margin over the base card. Send it with `margin`
+                mode only. `value` is then required.
      """
 
     name: str

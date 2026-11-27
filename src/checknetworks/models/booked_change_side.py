@@ -27,15 +27,15 @@ T = TypeVar("T", bound="BookedChangeSide")
 
 @_attrs_define
 class BookedChangeSide:
-    """ One side of a booked change. A disconnect moves `status` (from the service's status now to `Cancelled`); a plan
-    change moves `plan` and `channels`.
+    """ One side of a booked change. A disconnect moves `status` from the service's status now to `Cancelled`. A plan change
+    moves `plan` and `channels`.
 
         Attributes:
-            status (None | str): The data service's status, as `GET /data/services` names it; null on a plan change.
+            status (None | str): The data service's status, as `GET /data/services` names it. Null on a plan change.
                 Example: Live.
             plan (BookedChangeSidePlanType1 | BookedChangeSidePlanType2Type1 | BookedChangeSidePlanType3Type1 | None): The
-                trunk's plan; null on a disconnect.
-            channels (int | None): The channels billed on the trunk, 0 on `payg`; null on a disconnect.
+                trunk's plan. Null on a disconnect.
+            channels (int | None): The channels billed on the trunk, 0 on `payg`. Null on a disconnect.
      """
 
     status: None | str

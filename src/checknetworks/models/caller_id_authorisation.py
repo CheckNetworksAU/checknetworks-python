@@ -32,12 +32,13 @@ class CallerIdAuthorisation:
         Attributes:
             id (UUID): The request's public id. Example: 2e8b4c17-9f3a-4d60-8b1e-7c5a2f9d0e63.
             number (str): The number asked for, E.164 digits without the `+`. Example: 61299990000.
-            status (CallerIdAuthorisationStatus): `pending` until we decide it. `approved`: the number can be set as a
-                trunk's default caller ID. `rejected`: it cannot; `decisionNote` says why. `cancelled`: you withdrew it.
+            status (CallerIdAuthorisationStatus): `pending` until we decide it. `approved` means you can set the number as a
+                trunk's default caller ID. `rejected` means you cannot, and `decisionNote` says why. `cancelled` means you
+                withdrew the request.
             reason (None | str | Unset): Why you want to present the number, as you sent it.
             requested_at (datetime.datetime | None | Unset):
-            decided_at (datetime.datetime | None | Unset): When it was approved, rejected or cancelled; null while pending.
-            decision_note (None | str | Unset): Why a rejected request was refused; null otherwise.
+            decided_at (datetime.datetime | None | Unset): When it was approved, rejected or cancelled. Null while pending.
+            decision_note (None | str | Unset): Why a rejected request was refused. Null otherwise.
             evidence (CallerIdAuthorisationEvidence | Unset): The proof sent with the request. The file itself is never
                 returned. Both fields are null on a request made before 21 November 2026.
      """

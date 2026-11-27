@@ -26,9 +26,9 @@ T = TypeVar("T", bound="RetailPlan")
 
 @_attrs_define
 class RetailPlan:
-    """ One of your own call plans for your end users. A plan is versioned: published versions never change, and every edit
-    goes to the plan's one draft, which is opened from the latest version on the first edit. A published version prices
-    calls from its `effectiveFrom` date.
+    """ One of your own call plans for your end users. A plan is versioned. Published versions never change. Every edit goes
+    to the plan's one draft, which opens from the latest version on the first edit. A published version prices calls
+    from its `effectiveFrom` date.
 
         Attributes:
             id (UUID | Unset): The plan's public ID. Example: 1d6f3b84-7e2a-4c91-a5d0-6b9e2f4c8a17.
@@ -36,10 +36,10 @@ class RetailPlan:
             name (str | Unset):  Example: Mobile Benefits.
             description (None | str | Unset):
             currency (str | Unset):  Example: AUD.
-            archived (bool | Unset): An archived plan cannot be given to another service. Services already on it keep being
+            archived (bool | Unset): You cannot give an archived plan to another service. Services already on it keep being
                 rated by it.
-            working_version (int | None | Unset): The version an edit starts from: the draft, else the version in effect,
-                else the latest. Null for a plan with no version yet. Example: 2.
+            working_version (int | None | Unset): The version an edit starts from. It is the draft, else the version in
+                effect, else the latest. Null for a plan with no version yet. Example: 2.
             effective_version (int | None | Unset): The published version that prices calls today, or null. Example: 1.
             draft_version (int | None | Unset): The open draft, or null when there is none. Example: 2.
             assigned_services (int | Unset): How many of your end users' services the plan is pinned to. Example: 12.

@@ -26,17 +26,17 @@ T = TypeVar("T", bound="ResLineResolution")
 @_attrs_define
 class ResLineResolution:
     """ What happens to a Res Line that a change would leave with no number. A request refused with `409`
-    `res_line_needs_number` names each line in `error.resLines`; send it again with one of these for each line, and the
-    change and the choice are made together.
+    `res_line_needs_number` names each line in `error.resLines`. Send the request again with one of these for each line.
+    The change and the choice are then made together.
 
         Attributes:
             residential_line (str): The line's SIP username, as `/residential-lines/{username}` names it. Example: res-4821.
-            action (ResLineResolutionAction): `allocate_number` orders a new number like the one leaving, at its emergency
-                address unless `emergencyAddressId` names another; it is billed like any number. `move_number` puts `number`,
-                another of your active numbers, on the line and routes it there. `suspend` stops the line making and taking
-                calls until you resume it; it keeps billing. `cancel` cancels the line for good. A line in contract has an early
-                termination charge, which is shown and accepted on the line's page in the portal, so `cancel` answers `422` for
-                it: choose another here.
+            action (ResLineResolutionAction): `allocate_number` orders a new number like the one leaving. It uses the same
+                emergency address unless `emergencyAddressId` names another. We bill it like any number. `move_number` puts
+                `number`, another of your active numbers, on the line and routes it there. `suspend` stops the line making and
+                taking calls until you resume it. It keeps billing. `cancel` cancels the line for good. A line in contract has
+                an early termination charge. You see and accept it on the line's page in the portal, so `cancel` answers `422`
+                for that line. Choose another resolution here.
             number (str | Unset): For `move_number`, the number to move to the line, E.164 digits. Example: 61755512346.
             emergency_address_id (UUID | Unset): For `allocate_number`, the new number's emergency address. Defaults to the
                 leaving number's.

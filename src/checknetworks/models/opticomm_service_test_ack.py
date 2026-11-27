@@ -21,8 +21,8 @@ T = TypeVar("T", bound="OpticommServiceTestAck")
 
 @_attrs_define
 class OpticommServiceTestAck:
-    """ The carrier-style acknowledgement for a requested test. Progress and results arrive asynchronously — poll the test
-    at /opticomm/diagnostics/{testRef}.
+    """ The carrier-style acknowledgement for a requested test. Progress and results arrive later. Poll the test at
+    `/opticomm/diagnostics/{testRef}`.
 
         Attributes:
             id (str | Unset): The carrier test reference (OTR #). Example: OTR000000001812.

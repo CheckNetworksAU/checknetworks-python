@@ -127,34 +127,36 @@ def sync_detailed(
     """ Redeliver a Webhook Event
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Sends a past event to the endpoint again.
+    Sends a past event to the endpoint again. A key limited to one end user
+    redelivers only to that end user's endpoints. Any other endpoint is `404`.
 
-    The replay carries the **same `eventId`** as the original, so a handler
-    that de-duplicates on `eventId` — as the webhooks guide recommends — sees
+    The replay carries the **same `eventId`** as the original. A handler
+    that de-duplicates on `eventId`, as the webhooks guide recommends, sees
     the same event rather than a new one. It also carries the **original
-    `occurredAt`** (when the event actually happened, not when it was
-    replayed) but gets its own, later `sequence` number, since delivering it
-    again is a new event in your endpoint's delivery order. It is recorded as
-    a new delivery with its own id; the original is left untouched, so the
-    history stays a faithful record of what happened.
+    `occurredAt`**, which is when the event happened, not when it was
+    replayed. It gets its own, later `sequence` number, because delivering
+    it again is a new event in your endpoint's delivery order.
 
-    Any settled delivery may be replayed, including one that was delivered
-    successfully — useful when your side acknowledged an event and then lost
-    it. A delivery still `queued` cannot: its first attempt has not resolved
-    yet, and a replay would race it (`409`).
+    The replay is recorded as a new delivery with its own id. The original
+    is left untouched, so the history stays a faithful record of what
+    happened.
 
-    Redelivery is allowed even while the endpoint is currently disabled
-    (auto-disabled after 20 consecutive failures) — that is precisely the
-    state the dead letters you are trying to recover are stuck in, and making
-    you re-enable the endpoint first would reset the failure count that is
-    the evidence of what went wrong.
+    You can replay any settled delivery, including one that was delivered
+    successfully. That helps when your side acknowledged an event and then
+    lost it. You cannot replay a delivery that is still `queued`, because its
+    first attempt has not resolved yet. That answers `409`.
+
+    Redelivery works even while the endpoint is disabled, which happens
+    after 20 consecutive failures. That is the state the dead letters you
+    want to recover are stuck in. Re-enabling the endpoint first would reset
+    the failure count, which is the evidence of what went wrong.
 
     A delivery is replayed once. Redelivering one that was already replayed
-    sends the newest replay of that event again, and is refused with `409`
-    while that replay is still `queued`. It is also refused with `409` while
-    the endpoint holds 100 queued deliveries.
+    sends the newest replay of that event again. It answers `409` while that
+    replay is still `queued`. It also answers `409` while the endpoint holds
+    100 queued deliveries.
 
     Args:
         webhook_id (UUID):
@@ -194,34 +196,36 @@ def sync(
     """ Redeliver a Webhook Event
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Sends a past event to the endpoint again.
+    Sends a past event to the endpoint again. A key limited to one end user
+    redelivers only to that end user's endpoints. Any other endpoint is `404`.
 
-    The replay carries the **same `eventId`** as the original, so a handler
-    that de-duplicates on `eventId` — as the webhooks guide recommends — sees
+    The replay carries the **same `eventId`** as the original. A handler
+    that de-duplicates on `eventId`, as the webhooks guide recommends, sees
     the same event rather than a new one. It also carries the **original
-    `occurredAt`** (when the event actually happened, not when it was
-    replayed) but gets its own, later `sequence` number, since delivering it
-    again is a new event in your endpoint's delivery order. It is recorded as
-    a new delivery with its own id; the original is left untouched, so the
-    history stays a faithful record of what happened.
+    `occurredAt`**, which is when the event happened, not when it was
+    replayed. It gets its own, later `sequence` number, because delivering
+    it again is a new event in your endpoint's delivery order.
 
-    Any settled delivery may be replayed, including one that was delivered
-    successfully — useful when your side acknowledged an event and then lost
-    it. A delivery still `queued` cannot: its first attempt has not resolved
-    yet, and a replay would race it (`409`).
+    The replay is recorded as a new delivery with its own id. The original
+    is left untouched, so the history stays a faithful record of what
+    happened.
 
-    Redelivery is allowed even while the endpoint is currently disabled
-    (auto-disabled after 20 consecutive failures) — that is precisely the
-    state the dead letters you are trying to recover are stuck in, and making
-    you re-enable the endpoint first would reset the failure count that is
-    the evidence of what went wrong.
+    You can replay any settled delivery, including one that was delivered
+    successfully. That helps when your side acknowledged an event and then
+    lost it. You cannot replay a delivery that is still `queued`, because its
+    first attempt has not resolved yet. That answers `409`.
+
+    Redelivery works even while the endpoint is disabled, which happens
+    after 20 consecutive failures. That is the state the dead letters you
+    want to recover are stuck in. Re-enabling the endpoint first would reset
+    the failure count, which is the evidence of what went wrong.
 
     A delivery is replayed once. Redelivering one that was already replayed
-    sends the newest replay of that event again, and is refused with `409`
-    while that replay is still `queued`. It is also refused with `409` while
-    the endpoint holds 100 queued deliveries.
+    sends the newest replay of that event again. It answers `409` while that
+    replay is still `queued`. It also answers `409` while the endpoint holds
+    100 queued deliveries.
 
     Args:
         webhook_id (UUID):
@@ -256,34 +260,36 @@ async def asyncio_detailed(
     """ Redeliver a Webhook Event
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Sends a past event to the endpoint again.
+    Sends a past event to the endpoint again. A key limited to one end user
+    redelivers only to that end user's endpoints. Any other endpoint is `404`.
 
-    The replay carries the **same `eventId`** as the original, so a handler
-    that de-duplicates on `eventId` — as the webhooks guide recommends — sees
+    The replay carries the **same `eventId`** as the original. A handler
+    that de-duplicates on `eventId`, as the webhooks guide recommends, sees
     the same event rather than a new one. It also carries the **original
-    `occurredAt`** (when the event actually happened, not when it was
-    replayed) but gets its own, later `sequence` number, since delivering it
-    again is a new event in your endpoint's delivery order. It is recorded as
-    a new delivery with its own id; the original is left untouched, so the
-    history stays a faithful record of what happened.
+    `occurredAt`**, which is when the event happened, not when it was
+    replayed. It gets its own, later `sequence` number, because delivering
+    it again is a new event in your endpoint's delivery order.
 
-    Any settled delivery may be replayed, including one that was delivered
-    successfully — useful when your side acknowledged an event and then lost
-    it. A delivery still `queued` cannot: its first attempt has not resolved
-    yet, and a replay would race it (`409`).
+    The replay is recorded as a new delivery with its own id. The original
+    is left untouched, so the history stays a faithful record of what
+    happened.
 
-    Redelivery is allowed even while the endpoint is currently disabled
-    (auto-disabled after 20 consecutive failures) — that is precisely the
-    state the dead letters you are trying to recover are stuck in, and making
-    you re-enable the endpoint first would reset the failure count that is
-    the evidence of what went wrong.
+    You can replay any settled delivery, including one that was delivered
+    successfully. That helps when your side acknowledged an event and then
+    lost it. You cannot replay a delivery that is still `queued`, because its
+    first attempt has not resolved yet. That answers `409`.
+
+    Redelivery works even while the endpoint is disabled, which happens
+    after 20 consecutive failures. That is the state the dead letters you
+    want to recover are stuck in. Re-enabling the endpoint first would reset
+    the failure count, which is the evidence of what went wrong.
 
     A delivery is replayed once. Redelivering one that was already replayed
-    sends the newest replay of that event again, and is refused with `409`
-    while that replay is still `queued`. It is also refused with `409` while
-    the endpoint holds 100 queued deliveries.
+    sends the newest replay of that event again. It answers `409` while that
+    replay is still `queued`. It also answers `409` while the endpoint holds
+    100 queued deliveries.
 
     Args:
         webhook_id (UUID):
@@ -323,34 +329,36 @@ async def asyncio(
     """ Redeliver a Webhook Event
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Sends a past event to the endpoint again.
+    Sends a past event to the endpoint again. A key limited to one end user
+    redelivers only to that end user's endpoints. Any other endpoint is `404`.
 
-    The replay carries the **same `eventId`** as the original, so a handler
-    that de-duplicates on `eventId` — as the webhooks guide recommends — sees
+    The replay carries the **same `eventId`** as the original. A handler
+    that de-duplicates on `eventId`, as the webhooks guide recommends, sees
     the same event rather than a new one. It also carries the **original
-    `occurredAt`** (when the event actually happened, not when it was
-    replayed) but gets its own, later `sequence` number, since delivering it
-    again is a new event in your endpoint's delivery order. It is recorded as
-    a new delivery with its own id; the original is left untouched, so the
-    history stays a faithful record of what happened.
+    `occurredAt`**, which is when the event happened, not when it was
+    replayed. It gets its own, later `sequence` number, because delivering
+    it again is a new event in your endpoint's delivery order.
 
-    Any settled delivery may be replayed, including one that was delivered
-    successfully — useful when your side acknowledged an event and then lost
-    it. A delivery still `queued` cannot: its first attempt has not resolved
-    yet, and a replay would race it (`409`).
+    The replay is recorded as a new delivery with its own id. The original
+    is left untouched, so the history stays a faithful record of what
+    happened.
 
-    Redelivery is allowed even while the endpoint is currently disabled
-    (auto-disabled after 20 consecutive failures) — that is precisely the
-    state the dead letters you are trying to recover are stuck in, and making
-    you re-enable the endpoint first would reset the failure count that is
-    the evidence of what went wrong.
+    You can replay any settled delivery, including one that was delivered
+    successfully. That helps when your side acknowledged an event and then
+    lost it. You cannot replay a delivery that is still `queued`, because its
+    first attempt has not resolved yet. That answers `409`.
+
+    Redelivery works even while the endpoint is disabled, which happens
+    after 20 consecutive failures. That is the state the dead letters you
+    want to recover are stuck in. Re-enabling the endpoint first would reset
+    the failure count, which is the evidence of what went wrong.
 
     A delivery is replayed once. Redelivering one that was already replayed
-    sends the newest replay of that event again, and is refused with `409`
-    while that replay is still `queued`. It is also refused with `409` while
-    the endpoint holds 100 queued deliveries.
+    sends the newest replay of that event again. It answers `409` while that
+    replay is still `queued`. It also answers `409` while the endpoint holds
+    100 queued deliveries.
 
     Args:
         webhook_id (UUID):

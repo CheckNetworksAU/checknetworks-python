@@ -28,7 +28,7 @@ class WebhookPriceRiseEventDataChangesItemServicesItem:
         Attributes:
             subscription_id (UUID): The product subscription that is billed, by its public id.
             service_type (WebhookPriceRiseEventDataChangesItemServicesItemServiceType):
-            service_id (None | str): A data service's id or a trunk's `sipUsername`, as the service events name them; null
+            service_id (None | str): A data service's id or a trunk's `sipUsername`, as the service events name them. Null
                 for a subscription not tied to one service.
      """
 

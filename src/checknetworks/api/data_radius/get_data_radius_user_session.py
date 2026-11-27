@@ -115,25 +115,26 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusUserSessionResponse200 | GetDataRadiusUserSessionResponse202]:
     """ Retrieve the Current Session
 
-     The user's current session — when it came up, how long it has been up,
-    the address it holds and the traffic it has passed.
+     Returns the user's current session. It shows when the session came up,
+    how long it has been up, the address it holds and the traffic it has
+    passed.
 
     `result` is null where nothing is connected.
 
-    For a service on Kinetix's RADIUS, the session is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502,
-    so a null `result` always means nothing is connected.
+    For some services we read the session live on each request. If it cannot
+    be read, the request fails with a 502. So a null `result` always means
+    nothing is connected.
 
     For a service on Opticomm's RADIUS, the session comes from the latest
-    session check at Opticomm; its `lastSeenAt` is when Opticomm reported
-    it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
+    session check at Opticomm. Its `lastSeenAt` is when Opticomm reported
+    it. Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
     `status: NotChecked`, never a null that would read as not connected.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, never a null.
+    our RADIUS. It answers `status: NotOnOurRadius`, never a null.
 
     Args:
         ref (str):
@@ -166,25 +167,26 @@ def sync(
 ) -> Error | GetDataRadiusUserSessionResponse200 | GetDataRadiusUserSessionResponse202 | None:
     """ Retrieve the Current Session
 
-     The user's current session — when it came up, how long it has been up,
-    the address it holds and the traffic it has passed.
+     Returns the user's current session. It shows when the session came up,
+    how long it has been up, the address it holds and the traffic it has
+    passed.
 
     `result` is null where nothing is connected.
 
-    For a service on Kinetix's RADIUS, the session is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502,
-    so a null `result` always means nothing is connected.
+    For some services we read the session live on each request. If it cannot
+    be read, the request fails with a 502. So a null `result` always means
+    nothing is connected.
 
     For a service on Opticomm's RADIUS, the session comes from the latest
-    session check at Opticomm; its `lastSeenAt` is when Opticomm reported
-    it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
+    session check at Opticomm. Its `lastSeenAt` is when Opticomm reported
+    it. Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
     `status: NotChecked`, never a null that would read as not connected.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, never a null.
+    our RADIUS. It answers `status: NotOnOurRadius`, never a null.
 
     Args:
         ref (str):
@@ -212,25 +214,26 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusUserSessionResponse200 | GetDataRadiusUserSessionResponse202]:
     """ Retrieve the Current Session
 
-     The user's current session — when it came up, how long it has been up,
-    the address it holds and the traffic it has passed.
+     Returns the user's current session. It shows when the session came up,
+    how long it has been up, the address it holds and the traffic it has
+    passed.
 
     `result` is null where nothing is connected.
 
-    For a service on Kinetix's RADIUS, the session is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502,
-    so a null `result` always means nothing is connected.
+    For some services we read the session live on each request. If it cannot
+    be read, the request fails with a 502. So a null `result` always means
+    nothing is connected.
 
     For a service on Opticomm's RADIUS, the session comes from the latest
-    session check at Opticomm; its `lastSeenAt` is when Opticomm reported
-    it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
+    session check at Opticomm. Its `lastSeenAt` is when Opticomm reported
+    it. Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
     `status: NotChecked`, never a null that would read as not connected.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, never a null.
+    our RADIUS. It answers `status: NotOnOurRadius`, never a null.
 
     Args:
         ref (str):
@@ -263,25 +266,26 @@ async def asyncio(
 ) -> Error | GetDataRadiusUserSessionResponse200 | GetDataRadiusUserSessionResponse202 | None:
     """ Retrieve the Current Session
 
-     The user's current session — when it came up, how long it has been up,
-    the address it holds and the traffic it has passed.
+     Returns the user's current session. It shows when the session came up,
+    how long it has been up, the address it holds and the traffic it has
+    passed.
 
     `result` is null where nothing is connected.
 
-    For a service on Kinetix's RADIUS, the session is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502,
-    so a null `result` always means nothing is connected.
+    For some services we read the session live on each request. If it cannot
+    be read, the request fails with a 502. So a null `result` always means
+    nothing is connected.
 
     For a service on Opticomm's RADIUS, the session comes from the latest
-    session check at Opticomm; its `lastSeenAt` is when Opticomm reported
-    it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
+    session check at Opticomm. Its `lastSeenAt` is when Opticomm reported
+    it. Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
     `status: NotChecked`, never a null that would read as not connected.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, never a null.
+    our RADIUS. It answers `status: NotOnOurRadius`, never a null.
 
     Args:
         ref (str):

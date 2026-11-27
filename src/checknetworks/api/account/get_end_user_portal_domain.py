@@ -100,8 +100,9 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    The custom domain claimed for your end-user portal, the DNS records to
-    publish and each record's last check. 404 when no domain is claimed.
+    Returns the custom domain you claimed for your end-user portal, the DNS
+    records to publish and each record's last check. It answers 404 when you
+    have not claimed a domain.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,8 +132,9 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    The custom domain claimed for your end-user portal, the DNS records to
-    publish and each record's last check. 404 when no domain is claimed.
+    Returns the custom domain you claimed for your end-user portal, the DNS
+    records to publish and each record's last check. It answers 404 when you
+    have not claimed a domain.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,8 +159,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    The custom domain claimed for your end-user portal, the DNS records to
-    publish and each record's last check. 404 when no domain is claimed.
+    Returns the custom domain you claimed for your end-user portal, the DNS
+    records to publish and each record's last check. It answers 404 when you
+    have not claimed a domain.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,8 +191,9 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    The custom domain claimed for your end-user portal, the DNS records to
-    publish and each record's last check. 404 when no domain is claimed.
+    Returns the custom domain you claimed for your end-user portal, the DNS
+    records to publish and each record's last check. It answers 404 when you
+    have not claimed a domain.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

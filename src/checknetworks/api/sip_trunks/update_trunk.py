@@ -133,41 +133,40 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Update settings on an existing SIP trunk. Fields not included in the request body will remain
-    unchanged.
+    Updates settings on an existing SIP trunk. Fields you leave out stay unchanged.
 
     ### Changing plan or channels
 
-    `type` and `channels` are billing-affecting on an `ultimate` trunk — each
-    channel is a recurring charge — so they follow the upgrade/downgrade rule
-    rather than applying as a plain edit:
+    On an `ultimate` trunk, `type` and `channels` affect billing, because each
+    channel is a recurring charge. So they follow the upgrade and downgrade
+    rule rather than applying as a plain edit.
 
     * **Upgrades take effect immediately** and are billed from today. Moving
-      `payg` → `ultimate` is an upgrade whatever the channel counts say, as is
+      `payg` to `ultimate` is an upgrade whatever the channel counts say. So is
       raising the channel count on an `ultimate` trunk.
     * **Downgrades take effect at the start of your next billing cycle.**
-      Lowering the channel count, or moving `ultimate` → `payg`, is a
-      downgrade. Channels in use above the new limit are never cut mid-period.
+      Lowering the channel count, or moving `ultimate` to `payg`, is a
+      downgrade. We never cut channels in use above the new limit mid-period.
 
-    When a plan change happens the response carries a `planChange` block. On a
-    scheduled downgrade `result` still shows the plan the trunk is on **today**
-    — `planChange.effectiveOn` is when the new one starts.
+    When a plan change happens, the response carries a `planChange` block. On
+    a scheduled downgrade, `result` still shows the plan the trunk is on
+    **today**. `planChange.effectiveOn` is when the new one starts.
 
-    Requesting a change supersedes any change already scheduled on the trunk,
-    so an upgrade also clears a pending downgrade that would otherwise reverse
+    Requesting a change supersedes any change already scheduled on the trunk.
+    So an upgrade also clears a pending downgrade that would otherwise reverse
     it on the 1st. A scheduled change shows in the trunk's `pendingPlanChange`
-    on every read until it applies, and `DELETE /trunks/{username}/plan-change`
+    on every read until it applies. `DELETE /trunks/{username}/plan-change`
     cancels it.
 
-    Every field is checked before anything is applied, and the whole request
-    applies in one step: a `422` (for example a caller ID you may not present)
-    leaves recording, the plan and every other field as they were.
+    We check every field before we apply anything, and the whole request
+    applies in one step. A `422` leaves recording, the plan and every other
+    field as they were. A caller ID you may not present is one example.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateTrunkBody | Unset): `cpsLimit` and `faxEnabled` are managed by Check Networks;
-            a request that sends either is refused.
+        body (UpdateTrunkBody | Unset): Check Networks manages `cpsLimit` and `faxEnabled`. A
+            request that sends either is refused.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -203,41 +202,40 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Update settings on an existing SIP trunk. Fields not included in the request body will remain
-    unchanged.
+    Updates settings on an existing SIP trunk. Fields you leave out stay unchanged.
 
     ### Changing plan or channels
 
-    `type` and `channels` are billing-affecting on an `ultimate` trunk — each
-    channel is a recurring charge — so they follow the upgrade/downgrade rule
-    rather than applying as a plain edit:
+    On an `ultimate` trunk, `type` and `channels` affect billing, because each
+    channel is a recurring charge. So they follow the upgrade and downgrade
+    rule rather than applying as a plain edit.
 
     * **Upgrades take effect immediately** and are billed from today. Moving
-      `payg` → `ultimate` is an upgrade whatever the channel counts say, as is
+      `payg` to `ultimate` is an upgrade whatever the channel counts say. So is
       raising the channel count on an `ultimate` trunk.
     * **Downgrades take effect at the start of your next billing cycle.**
-      Lowering the channel count, or moving `ultimate` → `payg`, is a
-      downgrade. Channels in use above the new limit are never cut mid-period.
+      Lowering the channel count, or moving `ultimate` to `payg`, is a
+      downgrade. We never cut channels in use above the new limit mid-period.
 
-    When a plan change happens the response carries a `planChange` block. On a
-    scheduled downgrade `result` still shows the plan the trunk is on **today**
-    — `planChange.effectiveOn` is when the new one starts.
+    When a plan change happens, the response carries a `planChange` block. On
+    a scheduled downgrade, `result` still shows the plan the trunk is on
+    **today**. `planChange.effectiveOn` is when the new one starts.
 
-    Requesting a change supersedes any change already scheduled on the trunk,
-    so an upgrade also clears a pending downgrade that would otherwise reverse
+    Requesting a change supersedes any change already scheduled on the trunk.
+    So an upgrade also clears a pending downgrade that would otherwise reverse
     it on the 1st. A scheduled change shows in the trunk's `pendingPlanChange`
-    on every read until it applies, and `DELETE /trunks/{username}/plan-change`
+    on every read until it applies. `DELETE /trunks/{username}/plan-change`
     cancels it.
 
-    Every field is checked before anything is applied, and the whole request
-    applies in one step: a `422` (for example a caller ID you may not present)
-    leaves recording, the plan and every other field as they were.
+    We check every field before we apply anything, and the whole request
+    applies in one step. A `422` leaves recording, the plan and every other
+    field as they were. A caller ID you may not present is one example.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateTrunkBody | Unset): `cpsLimit` and `faxEnabled` are managed by Check Networks;
-            a request that sends either is refused.
+        body (UpdateTrunkBody | Unset): Check Networks manages `cpsLimit` and `faxEnabled`. A
+            request that sends either is refused.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -268,41 +266,40 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Update settings on an existing SIP trunk. Fields not included in the request body will remain
-    unchanged.
+    Updates settings on an existing SIP trunk. Fields you leave out stay unchanged.
 
     ### Changing plan or channels
 
-    `type` and `channels` are billing-affecting on an `ultimate` trunk — each
-    channel is a recurring charge — so they follow the upgrade/downgrade rule
-    rather than applying as a plain edit:
+    On an `ultimate` trunk, `type` and `channels` affect billing, because each
+    channel is a recurring charge. So they follow the upgrade and downgrade
+    rule rather than applying as a plain edit.
 
     * **Upgrades take effect immediately** and are billed from today. Moving
-      `payg` → `ultimate` is an upgrade whatever the channel counts say, as is
+      `payg` to `ultimate` is an upgrade whatever the channel counts say. So is
       raising the channel count on an `ultimate` trunk.
     * **Downgrades take effect at the start of your next billing cycle.**
-      Lowering the channel count, or moving `ultimate` → `payg`, is a
-      downgrade. Channels in use above the new limit are never cut mid-period.
+      Lowering the channel count, or moving `ultimate` to `payg`, is a
+      downgrade. We never cut channels in use above the new limit mid-period.
 
-    When a plan change happens the response carries a `planChange` block. On a
-    scheduled downgrade `result` still shows the plan the trunk is on **today**
-    — `planChange.effectiveOn` is when the new one starts.
+    When a plan change happens, the response carries a `planChange` block. On
+    a scheduled downgrade, `result` still shows the plan the trunk is on
+    **today**. `planChange.effectiveOn` is when the new one starts.
 
-    Requesting a change supersedes any change already scheduled on the trunk,
-    so an upgrade also clears a pending downgrade that would otherwise reverse
+    Requesting a change supersedes any change already scheduled on the trunk.
+    So an upgrade also clears a pending downgrade that would otherwise reverse
     it on the 1st. A scheduled change shows in the trunk's `pendingPlanChange`
-    on every read until it applies, and `DELETE /trunks/{username}/plan-change`
+    on every read until it applies. `DELETE /trunks/{username}/plan-change`
     cancels it.
 
-    Every field is checked before anything is applied, and the whole request
-    applies in one step: a `422` (for example a caller ID you may not present)
-    leaves recording, the plan and every other field as they were.
+    We check every field before we apply anything, and the whole request
+    applies in one step. A `422` leaves recording, the plan and every other
+    field as they were. A caller ID you may not present is one example.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateTrunkBody | Unset): `cpsLimit` and `faxEnabled` are managed by Check Networks;
-            a request that sends either is refused.
+        body (UpdateTrunkBody | Unset): Check Networks manages `cpsLimit` and `faxEnabled`. A
+            request that sends either is refused.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -338,41 +335,40 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Update settings on an existing SIP trunk. Fields not included in the request body will remain
-    unchanged.
+    Updates settings on an existing SIP trunk. Fields you leave out stay unchanged.
 
     ### Changing plan or channels
 
-    `type` and `channels` are billing-affecting on an `ultimate` trunk — each
-    channel is a recurring charge — so they follow the upgrade/downgrade rule
-    rather than applying as a plain edit:
+    On an `ultimate` trunk, `type` and `channels` affect billing, because each
+    channel is a recurring charge. So they follow the upgrade and downgrade
+    rule rather than applying as a plain edit.
 
     * **Upgrades take effect immediately** and are billed from today. Moving
-      `payg` → `ultimate` is an upgrade whatever the channel counts say, as is
+      `payg` to `ultimate` is an upgrade whatever the channel counts say. So is
       raising the channel count on an `ultimate` trunk.
     * **Downgrades take effect at the start of your next billing cycle.**
-      Lowering the channel count, or moving `ultimate` → `payg`, is a
-      downgrade. Channels in use above the new limit are never cut mid-period.
+      Lowering the channel count, or moving `ultimate` to `payg`, is a
+      downgrade. We never cut channels in use above the new limit mid-period.
 
-    When a plan change happens the response carries a `planChange` block. On a
-    scheduled downgrade `result` still shows the plan the trunk is on **today**
-    — `planChange.effectiveOn` is when the new one starts.
+    When a plan change happens, the response carries a `planChange` block. On
+    a scheduled downgrade, `result` still shows the plan the trunk is on
+    **today**. `planChange.effectiveOn` is when the new one starts.
 
-    Requesting a change supersedes any change already scheduled on the trunk,
-    so an upgrade also clears a pending downgrade that would otherwise reverse
+    Requesting a change supersedes any change already scheduled on the trunk.
+    So an upgrade also clears a pending downgrade that would otherwise reverse
     it on the 1st. A scheduled change shows in the trunk's `pendingPlanChange`
-    on every read until it applies, and `DELETE /trunks/{username}/plan-change`
+    on every read until it applies. `DELETE /trunks/{username}/plan-change`
     cancels it.
 
-    Every field is checked before anything is applied, and the whole request
-    applies in one step: a `422` (for example a caller ID you may not present)
-    leaves recording, the plan and every other field as they were.
+    We check every field before we apply anything, and the whole request
+    applies in one step. A `422` leaves recording, the plan and every other
+    field as they were. A caller ID you may not present is one example.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateTrunkBody | Unset): `cpsLimit` and `faxEnabled` are managed by Check Networks;
-            a request that sends either is refused.
+        body (UpdateTrunkBody | Unset): Check Networks manages `cpsLimit` and `faxEnabled`. A
+            request that sends either is refused.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

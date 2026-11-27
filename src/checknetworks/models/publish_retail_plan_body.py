@@ -25,8 +25,8 @@ T = TypeVar("T", bound="PublishRetailPlanBody")
 class PublishRetailPlanBody:
     """ 
         Attributes:
-            effective_from (datetime.date | None | Unset): The date the version prices calls from. Defaults to today when
-                left out or null. Example: 2026-12-01.
+            effective_from (datetime.date | None | Unset): The date the version prices calls from. It defaults to today when
+                you leave it out or send null. Example: 2026-12-01.
             acknowledge_drift (bool | None | Unset): Publish although the draft prices below cost or below its floor.
                 Default: False.
      """

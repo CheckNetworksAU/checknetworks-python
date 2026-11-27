@@ -187,35 +187,37 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Check Networks outages affecting services on your account, as published on
-    our outage register under the Telecommunications (Customer Communications
-    for Outages) Industry Standard 2024, with the planned maintenance windows
-    you were sent notice of. Unplanned outages come first, newest first, then
-    planned windows by start time. Paged like every list: `total`, `page`,
-    `perPage` and `results`.
+    Check Networks outages affecting services on your account, as published
+    on our outage register under the Telecommunications (Customer
+    Communications for Outages) Industry Standard 2024. It also lists the
+    planned maintenance windows you were sent notice of. Unplanned outages
+    come first, newest first, then planned windows by start time. The list is
+    paged like every list, with `total`, `page`, `perPage` and `results`.
 
     An outage is included when it covers the service address of at least one
-    live service on your account — including services you have attributed to
-    your own end users. This is the same matching that decides who we
-    notify, so this endpoint will not disagree with the outage notifications
-    we send you. Each unplanned outage names which of your services it hit
-    (`yourAffectedServices`), and the end user each belongs to, so you can
-    tell them without matching addresses yourself.
+    live service on your account. That includes services you have attributed
+    to your own end users. It is the same matching that decides who we
+    notify, so this endpoint never disagrees with the outage notifications
+    we send you.
 
-    Only published register entries are returned.
+    Each unplanned outage names which of your services it hit
+    (`yourAffectedServices`) and the end user each belongs to. You can tell
+    your end users without matching addresses yourself.
 
-    Every time is UTC, as everywhere in the API; `timezone` names the affected
-    area's zone, for showing the times locally.
+    We return only published register entries.
+
+    Every time is UTC, as everywhere in the API. `timezone` names the
+    affected area's zone, so you can show the times locally.
 
     `q` searches the reference, title, affected suburbs and postcodes.
 
-    This is distinct from the carrier outage endpoints (`/nbn/outage/...`,
-    `/opticomm/outage/...`), which report a single carrier's view of a single
-    carrier reference. Use this endpoint for "what is affecting my services",
-    and those for carrier-specific detail.
+    This is different from the carrier outage endpoints (`/nbn/outage/...`,
+    `/opticomm/outage/...`). They report a single carrier's view of a single
+    carrier reference. Use this endpoint for what is affecting your
+    services, and those for carrier-specific detail.
 
-    The full public register — including outages that do not affect your
-    services — is available without authentication at
+    The full public register, including outages that do not affect your
+    services, is available without authentication at
     <https://status.checknetworks.tools>.
 
     Args:
@@ -278,35 +280,37 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Check Networks outages affecting services on your account, as published on
-    our outage register under the Telecommunications (Customer Communications
-    for Outages) Industry Standard 2024, with the planned maintenance windows
-    you were sent notice of. Unplanned outages come first, newest first, then
-    planned windows by start time. Paged like every list: `total`, `page`,
-    `perPage` and `results`.
+    Check Networks outages affecting services on your account, as published
+    on our outage register under the Telecommunications (Customer
+    Communications for Outages) Industry Standard 2024. It also lists the
+    planned maintenance windows you were sent notice of. Unplanned outages
+    come first, newest first, then planned windows by start time. The list is
+    paged like every list, with `total`, `page`, `perPage` and `results`.
 
     An outage is included when it covers the service address of at least one
-    live service on your account — including services you have attributed to
-    your own end users. This is the same matching that decides who we
-    notify, so this endpoint will not disagree with the outage notifications
-    we send you. Each unplanned outage names which of your services it hit
-    (`yourAffectedServices`), and the end user each belongs to, so you can
-    tell them without matching addresses yourself.
+    live service on your account. That includes services you have attributed
+    to your own end users. It is the same matching that decides who we
+    notify, so this endpoint never disagrees with the outage notifications
+    we send you.
 
-    Only published register entries are returned.
+    Each unplanned outage names which of your services it hit
+    (`yourAffectedServices`) and the end user each belongs to. You can tell
+    your end users without matching addresses yourself.
 
-    Every time is UTC, as everywhere in the API; `timezone` names the affected
-    area's zone, for showing the times locally.
+    We return only published register entries.
+
+    Every time is UTC, as everywhere in the API. `timezone` names the
+    affected area's zone, so you can show the times locally.
 
     `q` searches the reference, title, affected suburbs and postcodes.
 
-    This is distinct from the carrier outage endpoints (`/nbn/outage/...`,
-    `/opticomm/outage/...`), which report a single carrier's view of a single
-    carrier reference. Use this endpoint for "what is affecting my services",
-    and those for carrier-specific detail.
+    This is different from the carrier outage endpoints (`/nbn/outage/...`,
+    `/opticomm/outage/...`). They report a single carrier's view of a single
+    carrier reference. Use this endpoint for what is affecting your
+    services, and those for carrier-specific detail.
 
-    The full public register — including outages that do not affect your
-    services — is available without authentication at
+    The full public register, including outages that do not affect your
+    services, is available without authentication at
     <https://status.checknetworks.tools>.
 
     Args:
@@ -364,35 +368,37 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Check Networks outages affecting services on your account, as published on
-    our outage register under the Telecommunications (Customer Communications
-    for Outages) Industry Standard 2024, with the planned maintenance windows
-    you were sent notice of. Unplanned outages come first, newest first, then
-    planned windows by start time. Paged like every list: `total`, `page`,
-    `perPage` and `results`.
+    Check Networks outages affecting services on your account, as published
+    on our outage register under the Telecommunications (Customer
+    Communications for Outages) Industry Standard 2024. It also lists the
+    planned maintenance windows you were sent notice of. Unplanned outages
+    come first, newest first, then planned windows by start time. The list is
+    paged like every list, with `total`, `page`, `perPage` and `results`.
 
     An outage is included when it covers the service address of at least one
-    live service on your account — including services you have attributed to
-    your own end users. This is the same matching that decides who we
-    notify, so this endpoint will not disagree with the outage notifications
-    we send you. Each unplanned outage names which of your services it hit
-    (`yourAffectedServices`), and the end user each belongs to, so you can
-    tell them without matching addresses yourself.
+    live service on your account. That includes services you have attributed
+    to your own end users. It is the same matching that decides who we
+    notify, so this endpoint never disagrees with the outage notifications
+    we send you.
 
-    Only published register entries are returned.
+    Each unplanned outage names which of your services it hit
+    (`yourAffectedServices`) and the end user each belongs to. You can tell
+    your end users without matching addresses yourself.
 
-    Every time is UTC, as everywhere in the API; `timezone` names the affected
-    area's zone, for showing the times locally.
+    We return only published register entries.
+
+    Every time is UTC, as everywhere in the API. `timezone` names the
+    affected area's zone, so you can show the times locally.
 
     `q` searches the reference, title, affected suburbs and postcodes.
 
-    This is distinct from the carrier outage endpoints (`/nbn/outage/...`,
-    `/opticomm/outage/...`), which report a single carrier's view of a single
-    carrier reference. Use this endpoint for "what is affecting my services",
-    and those for carrier-specific detail.
+    This is different from the carrier outage endpoints (`/nbn/outage/...`,
+    `/opticomm/outage/...`). They report a single carrier's view of a single
+    carrier reference. Use this endpoint for what is affecting your
+    services, and those for carrier-specific detail.
 
-    The full public register — including outages that do not affect your
-    services — is available without authentication at
+    The full public register, including outages that do not affect your
+    services, is available without authentication at
     <https://status.checknetworks.tools>.
 
     Args:
@@ -455,35 +461,37 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Check Networks outages affecting services on your account, as published on
-    our outage register under the Telecommunications (Customer Communications
-    for Outages) Industry Standard 2024, with the planned maintenance windows
-    you were sent notice of. Unplanned outages come first, newest first, then
-    planned windows by start time. Paged like every list: `total`, `page`,
-    `perPage` and `results`.
+    Check Networks outages affecting services on your account, as published
+    on our outage register under the Telecommunications (Customer
+    Communications for Outages) Industry Standard 2024. It also lists the
+    planned maintenance windows you were sent notice of. Unplanned outages
+    come first, newest first, then planned windows by start time. The list is
+    paged like every list, with `total`, `page`, `perPage` and `results`.
 
     An outage is included when it covers the service address of at least one
-    live service on your account — including services you have attributed to
-    your own end users. This is the same matching that decides who we
-    notify, so this endpoint will not disagree with the outage notifications
-    we send you. Each unplanned outage names which of your services it hit
-    (`yourAffectedServices`), and the end user each belongs to, so you can
-    tell them without matching addresses yourself.
+    live service on your account. That includes services you have attributed
+    to your own end users. It is the same matching that decides who we
+    notify, so this endpoint never disagrees with the outage notifications
+    we send you.
 
-    Only published register entries are returned.
+    Each unplanned outage names which of your services it hit
+    (`yourAffectedServices`) and the end user each belongs to. You can tell
+    your end users without matching addresses yourself.
 
-    Every time is UTC, as everywhere in the API; `timezone` names the affected
-    area's zone, for showing the times locally.
+    We return only published register entries.
+
+    Every time is UTC, as everywhere in the API. `timezone` names the
+    affected area's zone, so you can show the times locally.
 
     `q` searches the reference, title, affected suburbs and postcodes.
 
-    This is distinct from the carrier outage endpoints (`/nbn/outage/...`,
-    `/opticomm/outage/...`), which report a single carrier's view of a single
-    carrier reference. Use this endpoint for "what is affecting my services",
-    and those for carrier-specific detail.
+    This is different from the carrier outage endpoints (`/nbn/outage/...`,
+    `/opticomm/outage/...`). They report a single carrier's view of a single
+    carrier reference. Use this endpoint for what is affecting your
+    services, and those for carrier-specific detail.
 
-    The full public register — including outages that do not affect your
-    services — is available without authentication at
+    The full public register, including outages that do not affect your
+    services, is available without authentication at
     <https://status.checknetworks.tools>.
 
     Args:

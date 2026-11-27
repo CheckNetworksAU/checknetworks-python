@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.opticomm_carrier_error import OpticommCarrierError
 from ...models.opticomm_product_order import OpticommProductOrder
 from ...models.opticomm_product_order_create import OpticommProductOrderCreate
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: OpticommProductOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -162,7 +164,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
     """ Create Product Order
@@ -171,30 +173,30 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit an order of type Connect, Modify or Disconnect — one endpoint,
-    the carrier's own semantics. Use the Service Qualification read first:
-    it confirms serviceability, whether an installation appointment is
-    required, and which Bandwidth Products (and NTD ports) are selectable.
-    A live qualification also runs at submission and refuses an order the
-    carrier would reject.
+    Submits an order of type Connect, Modify or Disconnect. One endpoint
+    takes all three, with the carrier's own semantics. Use the Service
+    Qualification read first. It confirms serviceability, whether an
+    installation appointment is required, and which Bandwidth Products (and
+    NTD ports) you can select. A live qualification also runs at submission
+    and refuses an order the carrier would reject.
 
     A Disconnect of a service still in its contract term is charged early
-    termination. To see what before you place it, GET
+    termination. To see the charge before you place it, GET
     /data/services/{ref}/disconnect-quote.
 
-    Returns `200` with the carrier's accepted `ProductOrder`, as upstream
-    does. A carrier rejection is relayed as the carrier's own error object
-    at the carrier's status code.
+    The call returns `200` with the carrier's accepted `ProductOrder`, as
+    the carrier does. If the carrier rejects the order, we pass on the
+    carrier's own error object at the carrier's status code.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
-            carrier's own API takes it — an integration built against npis-product-order submits the
-            same document here. Check Networks sets the carrier account fields itself
-            (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
-            interconnect identifiers such as `ovcId`); a request carrying any of them is rejected with
-            `400` rather than silently overridden. `externalId` is YOUR reference — Check Networks
-            presents its own reference to the carrier.
+            carrier's own API takes it. An integration built against npis-product-order submits the
+            same document here. We set the carrier account fields ourselves. They are
+            `billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
+            interconnect identifiers such as `ovcId`. A request carrying any of them is rejected with
+            `400`. We never silently override them. `externalId` is your reference. We present our own
+            reference to the carrier.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -221,7 +223,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
     """ Create Product Order
@@ -230,30 +232,30 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit an order of type Connect, Modify or Disconnect — one endpoint,
-    the carrier's own semantics. Use the Service Qualification read first:
-    it confirms serviceability, whether an installation appointment is
-    required, and which Bandwidth Products (and NTD ports) are selectable.
-    A live qualification also runs at submission and refuses an order the
-    carrier would reject.
+    Submits an order of type Connect, Modify or Disconnect. One endpoint
+    takes all three, with the carrier's own semantics. Use the Service
+    Qualification read first. It confirms serviceability, whether an
+    installation appointment is required, and which Bandwidth Products (and
+    NTD ports) you can select. A live qualification also runs at submission
+    and refuses an order the carrier would reject.
 
     A Disconnect of a service still in its contract term is charged early
-    termination. To see what before you place it, GET
+    termination. To see the charge before you place it, GET
     /data/services/{ref}/disconnect-quote.
 
-    Returns `200` with the carrier's accepted `ProductOrder`, as upstream
-    does. A carrier rejection is relayed as the carrier's own error object
-    at the carrier's status code.
+    The call returns `200` with the carrier's accepted `ProductOrder`, as
+    the carrier does. If the carrier rejects the order, we pass on the
+    carrier's own error object at the carrier's status code.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
-            carrier's own API takes it — an integration built against npis-product-order submits the
-            same document here. Check Networks sets the carrier account fields itself
-            (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
-            interconnect identifiers such as `ovcId`); a request carrying any of them is rejected with
-            `400` rather than silently overridden. `externalId` is YOUR reference — Check Networks
-            presents its own reference to the carrier.
+            carrier's own API takes it. An integration built against npis-product-order submits the
+            same document here. We set the carrier account fields ourselves. They are
+            `billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
+            interconnect identifiers such as `ovcId`. A request carrying any of them is rejected with
+            `400`. We never silently override them. `externalId` is your reference. We present our own
+            reference to the carrier.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -275,7 +277,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
     """ Create Product Order
@@ -284,30 +286,30 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit an order of type Connect, Modify or Disconnect — one endpoint,
-    the carrier's own semantics. Use the Service Qualification read first:
-    it confirms serviceability, whether an installation appointment is
-    required, and which Bandwidth Products (and NTD ports) are selectable.
-    A live qualification also runs at submission and refuses an order the
-    carrier would reject.
+    Submits an order of type Connect, Modify or Disconnect. One endpoint
+    takes all three, with the carrier's own semantics. Use the Service
+    Qualification read first. It confirms serviceability, whether an
+    installation appointment is required, and which Bandwidth Products (and
+    NTD ports) you can select. A live qualification also runs at submission
+    and refuses an order the carrier would reject.
 
     A Disconnect of a service still in its contract term is charged early
-    termination. To see what before you place it, GET
+    termination. To see the charge before you place it, GET
     /data/services/{ref}/disconnect-quote.
 
-    Returns `200` with the carrier's accepted `ProductOrder`, as upstream
-    does. A carrier rejection is relayed as the carrier's own error object
-    at the carrier's status code.
+    The call returns `200` with the carrier's accepted `ProductOrder`, as
+    the carrier does. If the carrier rejects the order, we pass on the
+    carrier's own error object at the carrier's status code.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
-            carrier's own API takes it — an integration built against npis-product-order submits the
-            same document here. Check Networks sets the carrier account fields itself
-            (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
-            interconnect identifiers such as `ovcId`); a request carrying any of them is rejected with
-            `400` rather than silently overridden. `externalId` is YOUR reference — Check Networks
-            presents its own reference to the carrier.
+            carrier's own API takes it. An integration built against npis-product-order submits the
+            same document here. We set the carrier account fields ourselves. They are
+            `billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
+            interconnect identifiers such as `ovcId`. A request carrying any of them is rejected with
+            `400`. We never silently override them. `externalId` is your reference. We present our own
+            reference to the carrier.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -334,7 +336,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
     """ Create Product Order
@@ -343,30 +345,30 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Submit an order of type Connect, Modify or Disconnect — one endpoint,
-    the carrier's own semantics. Use the Service Qualification read first:
-    it confirms serviceability, whether an installation appointment is
-    required, and which Bandwidth Products (and NTD ports) are selectable.
-    A live qualification also runs at submission and refuses an order the
-    carrier would reject.
+    Submits an order of type Connect, Modify or Disconnect. One endpoint
+    takes all three, with the carrier's own semantics. Use the Service
+    Qualification read first. It confirms serviceability, whether an
+    installation appointment is required, and which Bandwidth Products (and
+    NTD ports) you can select. A live qualification also runs at submission
+    and refuses an order the carrier would reject.
 
     A Disconnect of a service still in its contract term is charged early
-    termination. To see what before you place it, GET
+    termination. To see the charge before you place it, GET
     /data/services/{ref}/disconnect-quote.
 
-    Returns `200` with the carrier's accepted `ProductOrder`, as upstream
-    does. A carrier rejection is relayed as the carrier's own error object
-    at the carrier's status code.
+    The call returns `200` with the carrier's accepted `ProductOrder`, as
+    the carrier does. If the carrier rejects the order, we pass on the
+    carrier's own error object at the carrier's status code.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
-            carrier's own API takes it — an integration built against npis-product-order submits the
-            same document here. Check Networks sets the carrier account fields itself
-            (`billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
-            interconnect identifiers such as `ovcId`); a request carrying any of them is rejected with
-            `400` rather than silently overridden. `externalId` is YOUR reference — Check Networks
-            presents its own reference to the carrier.
+            carrier's own API takes it. An integration built against npis-product-order submits the
+            same document here. We set the carrier account fields ourselves. They are
+            `billingAccount`, `accessSeekerContact`, `productOffering`, `relatedParty`, and
+            interconnect identifiers such as `ovcId`. A request carrying any of them is rejected with
+            `400`. We never silently override them. `externalId` is your reference. We present our own
+            reference to the carrier.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

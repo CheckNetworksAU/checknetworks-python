@@ -32,8 +32,7 @@ class RetailNotice:
             group (str | Unset): The notices are grouped as in the portal. Example: End-user billing emails.
             description (str | Unset): When the notice is sent. Example: Sent to an end user with each invoice from your
                 bill run, the invoice PDF attached..
-            reworded (bool | Unset): Whether you have saved your own wording. False sends the Check Networks default.
-                Example: False.
+            reworded (bool | Unset): Whether you have saved your own wording. False sends our default. Example: False.
             required_content (list[str] | Unset): The placeholders that must stay in the subject or the body. Example: ['{{
                 invoice_number }}'].
             tokens (list[RetailNoticeTokensItem] | Unset): Every placeholder the notice offers. Any other placeholder is

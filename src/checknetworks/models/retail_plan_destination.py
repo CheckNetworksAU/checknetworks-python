@@ -21,9 +21,9 @@ T = TypeVar("T", bound="RetailPlanDestination")
 
 @_attrs_define
 class RetailPlanDestination:
-    """ One destination on a call plan version: the calls to numbers starting with `prefix` (the longest matching prefix
-    wins). Each rate is shown ex-GST, its GST, and with GST, as your end user's invoice will bill it under your own tax
-    settings. Rates are dollar amounts to up to 5 decimal places.
+    """ One destination on a call plan version. It covers calls to numbers starting with `prefix`. The longest matching
+    prefix wins. Each rate is shown ex-GST, with its GST, and with GST. Your end user's invoice bills it the same way
+    under your own tax settings. Rates are dollar amounts to up to 5 decimal places.
 
         Attributes:
             name (str | Unset):  Example: Australia Mobile.

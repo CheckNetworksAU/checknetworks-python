@@ -206,10 +206,10 @@ def sync_detailed(
      Lists your account's support tickets, newest first. `sort=-lastActivityAt`
     gives the portal's order, most recent activity first.
 
-    To walk every ticket while new ones are raised, follow `nextCursor`: pass
+    To walk every ticket while new ones are raised, follow `nextCursor`. Pass
     it back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only. `q` searches the reference and subject.
-    `createdFrom` and `createdTo` bound the list by when tickets were raised;
+    `createdFrom` and `createdTo` bound the list by when tickets were raised.
     `GET /tickets/summary` gives the figures over a range.
 
     Args:
@@ -282,10 +282,10 @@ def sync(
      Lists your account's support tickets, newest first. `sort=-lastActivityAt`
     gives the portal's order, most recent activity first.
 
-    To walk every ticket while new ones are raised, follow `nextCursor`: pass
+    To walk every ticket while new ones are raised, follow `nextCursor`. Pass
     it back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only. `q` searches the reference and subject.
-    `createdFrom` and `createdTo` bound the list by when tickets were raised;
+    `createdFrom` and `createdTo` bound the list by when tickets were raised.
     `GET /tickets/summary` gives the figures over a range.
 
     Args:
@@ -353,10 +353,10 @@ async def asyncio_detailed(
      Lists your account's support tickets, newest first. `sort=-lastActivityAt`
     gives the portal's order, most recent activity first.
 
-    To walk every ticket while new ones are raised, follow `nextCursor`: pass
+    To walk every ticket while new ones are raised, follow `nextCursor`. Pass
     it back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only. `q` searches the reference and subject.
-    `createdFrom` and `createdTo` bound the list by when tickets were raised;
+    `createdFrom` and `createdTo` bound the list by when tickets were raised.
     `GET /tickets/summary` gives the figures over a range.
 
     Args:
@@ -429,10 +429,10 @@ async def asyncio(
      Lists your account's support tickets, newest first. `sort=-lastActivityAt`
     gives the portal's order, most recent activity first.
 
-    To walk every ticket while new ones are raised, follow `nextCursor`: pass
+    To walk every ticket while new ones are raised, follow `nextCursor`. Pass
     it back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only. `q` searches the reference and subject.
-    `createdFrom` and `createdTo` bound the list by when tickets were raised;
+    `createdFrom` and `createdTo` bound the list by when tickets were raised.
     `GET /tickets/summary` gives the figures over a range.
 
     Args:

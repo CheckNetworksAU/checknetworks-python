@@ -31,7 +31,7 @@ class EndUserNote:
             id (UUID): The note's public id.
             body (str):
             pinned (bool):
-            author (str): Who wrote it. A note added through the API names the key, as "<key name> (API key)".
+            author (str): Who wrote it. A note added through the API names the key, as `<key name> (API key)`.
             author_type (EndUserNoteAuthorType):
             created_at (datetime.datetime | None):
      """

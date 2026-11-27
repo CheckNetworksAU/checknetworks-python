@@ -116,8 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single credit note including its lines.
-    Credit notes that are not yet issued, or outside your account, return `404`.
+    Returns the full details of one credit note, including its lines.
+    A credit note that is not yet issued, or is outside your account, returns
+    `404`.
 
     Args:
         credit_note_id (str):
@@ -152,8 +153,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single credit note including its lines.
-    Credit notes that are not yet issued, or outside your account, return `404`.
+    Returns the full details of one credit note, including its lines.
+    A credit note that is not yet issued, or is outside your account, returns
+    `404`.
 
     Args:
         credit_note_id (str):
@@ -183,8 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single credit note including its lines.
-    Credit notes that are not yet issued, or outside your account, return `404`.
+    Returns the full details of one credit note, including its lines.
+    A credit note that is not yet issued, or is outside your account, returns
+    `404`.
 
     Args:
         credit_note_id (str):
@@ -219,8 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Returns the full details for a single credit note including its lines.
-    Credit notes that are not yet issued, or outside your account, return `404`.
+    Returns the full details of one credit note, including its lines.
+    A credit note that is not yet issued, or is outside your account, returns
+    `404`.
 
     Args:
         credit_note_id (str):

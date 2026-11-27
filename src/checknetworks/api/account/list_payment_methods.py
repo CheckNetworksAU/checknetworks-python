@@ -79,9 +79,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The cards and direct debit authorities stored on your account, as the
-    portal's Payment Methods page lists them. Revoked ones are left out.
-    Adding a method stays in the portal, because it takes your card or bank
+    Returns the cards and direct debit authorities stored on your account, as
+    the portal's Payment Methods page lists them. Revoked ones are left out.
+    You add a method in the portal only, because it takes your card or bank
     details on the payment provider's own page.
 
     Raises:
@@ -112,9 +112,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The cards and direct debit authorities stored on your account, as the
-    portal's Payment Methods page lists them. Revoked ones are left out.
-    Adding a method stays in the portal, because it takes your card or bank
+    Returns the cards and direct debit authorities stored on your account, as
+    the portal's Payment Methods page lists them. Revoked ones are left out.
+    You add a method in the portal only, because it takes your card or bank
     details on the payment provider's own page.
 
     Raises:
@@ -140,9 +140,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The cards and direct debit authorities stored on your account, as the
-    portal's Payment Methods page lists them. Revoked ones are left out.
-    Adding a method stays in the portal, because it takes your card or bank
+    Returns the cards and direct debit authorities stored on your account, as
+    the portal's Payment Methods page lists them. Revoked ones are left out.
+    You add a method in the portal only, because it takes your card or bank
     details on the payment provider's own page.
 
     Raises:
@@ -173,9 +173,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The cards and direct debit authorities stored on your account, as the
-    portal's Payment Methods page lists them. Revoked ones are left out.
-    Adding a method stays in the portal, because it takes your card or bank
+    Returns the cards and direct debit authorities stored on your account, as
+    the portal's Payment Methods page lists them. Revoked ones are left out.
+    You add a method in the portal only, because it takes your card or bank
     details on the payment provider's own page.
 
     Raises:

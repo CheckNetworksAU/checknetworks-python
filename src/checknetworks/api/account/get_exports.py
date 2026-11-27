@@ -149,9 +149,10 @@ def sync_detailed(
      >**Required Scope(s):** the read scope of each type listed (`voice:read`, `sms:read`,
     `billing:read`, `data:read`); at least one
 
-    The account's background exports from the last 14 days, newest first,
-    of the types the key may read: without `voice:read` no `cdrs` exports
-    are listed, and so on. A ready one carries a fresh `downloadUrl`.
+    The account's background exports from the last 14 days, newest first. It
+    lists only the types the key may read. Without `voice:read`, no `cdrs`
+    exports are listed, and so on. A ready export carries a fresh
+    `downloadUrl`.
 
     Args:
         state (str | Unset):  Example: ready.
@@ -205,9 +206,10 @@ def sync(
      >**Required Scope(s):** the read scope of each type listed (`voice:read`, `sms:read`,
     `billing:read`, `data:read`); at least one
 
-    The account's background exports from the last 14 days, newest first,
-    of the types the key may read: without `voice:read` no `cdrs` exports
-    are listed, and so on. A ready one carries a fresh `downloadUrl`.
+    The account's background exports from the last 14 days, newest first. It
+    lists only the types the key may read. Without `voice:read`, no `cdrs`
+    exports are listed, and so on. A ready export carries a fresh
+    `downloadUrl`.
 
     Args:
         state (str | Unset):  Example: ready.
@@ -256,9 +258,10 @@ async def asyncio_detailed(
      >**Required Scope(s):** the read scope of each type listed (`voice:read`, `sms:read`,
     `billing:read`, `data:read`); at least one
 
-    The account's background exports from the last 14 days, newest first,
-    of the types the key may read: without `voice:read` no `cdrs` exports
-    are listed, and so on. A ready one carries a fresh `downloadUrl`.
+    The account's background exports from the last 14 days, newest first. It
+    lists only the types the key may read. Without `voice:read`, no `cdrs`
+    exports are listed, and so on. A ready export carries a fresh
+    `downloadUrl`.
 
     Args:
         state (str | Unset):  Example: ready.
@@ -312,9 +315,10 @@ async def asyncio(
      >**Required Scope(s):** the read scope of each type listed (`voice:read`, `sms:read`,
     `billing:read`, `data:read`); at least one
 
-    The account's background exports from the last 14 days, newest first,
-    of the types the key may read: without `voice:read` no `cdrs` exports
-    are listed, and so on. A ready one carries a fresh `downloadUrl`.
+    The account's background exports from the last 14 days, newest first. It
+    lists only the types the key may read. Without `voice:read`, no `cdrs`
+    exports are listed, and so on. A ready export carries a fresh
+    `downloadUrl`.
 
     Args:
         state (str | Unset):  Example: ready.

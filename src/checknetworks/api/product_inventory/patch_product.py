@@ -138,15 +138,15 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    Changing the nbn™ values will require a Modify Order instead.
+    To change the nbn™ values, use a Modify Order instead.
 
-    Editable fields include:
+    You can edit these fields:
      - `customerReference` - Your Reference for this record
      - `endUser` - The End User this record is delivered to
 
-    These details are held by Check Networks — updating them does not
-    change the carrier's records. A request that sends `customer` is
-    refused: use `endUser` instead.
+    Check Networks holds these details. Updating them does not change the
+    carrier's records. A request that sends `customer` is refused. Use
+    `endUser` instead.
 
     Args:
         product_id (str):
@@ -187,15 +187,15 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    Changing the nbn™ values will require a Modify Order instead.
+    To change the nbn™ values, use a Modify Order instead.
 
-    Editable fields include:
+    You can edit these fields:
      - `customerReference` - Your Reference for this record
      - `endUser` - The End User this record is delivered to
 
-    These details are held by Check Networks — updating them does not
-    change the carrier's records. A request that sends `customer` is
-    refused: use `endUser` instead.
+    Check Networks holds these details. Updating them does not change the
+    carrier's records. A request that sends `customer` is refused. Use
+    `endUser` instead.
 
     Args:
         product_id (str):
@@ -231,15 +231,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    Changing the nbn™ values will require a Modify Order instead.
+    To change the nbn™ values, use a Modify Order instead.
 
-    Editable fields include:
+    You can edit these fields:
      - `customerReference` - Your Reference for this record
      - `endUser` - The End User this record is delivered to
 
-    These details are held by Check Networks — updating them does not
-    change the carrier's records. A request that sends `customer` is
-    refused: use `endUser` instead.
+    Check Networks holds these details. Updating them does not change the
+    carrier's records. A request that sends `customer` is refused. Use
+    `endUser` instead.
 
     Args:
         product_id (str):
@@ -280,15 +280,15 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    Changing the nbn™ values will require a Modify Order instead.
+    To change the nbn™ values, use a Modify Order instead.
 
-    Editable fields include:
+    You can edit these fields:
      - `customerReference` - Your Reference for this record
      - `endUser` - The End User this record is delivered to
 
-    These details are held by Check Networks — updating them does not
-    change the carrier's records. A request that sends `customer` is
-    refused: use `endUser` instead.
+    Check Networks holds these details. Updating them does not change the
+    carrier's records. A request that sends `customer` is refused. Use
+    `endUser` instead.
 
     Args:
         product_id (str):

@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.delete_appointment_response_200 import DeleteAppointmentResponse200
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     appointment_id: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -130,7 +132,7 @@ def sync_detailed(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteAppointmentResponse200 | Error]:
     """ Remove an Appointment with NBN
@@ -144,7 +146,7 @@ def sync_detailed(
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,7 +173,7 @@ def sync(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteAppointmentResponse200 | Error | None:
     """ Remove an Appointment with NBN
@@ -185,7 +187,7 @@ def sync(
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -207,7 +209,7 @@ async def asyncio_detailed(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteAppointmentResponse200 | Error]:
     """ Remove an Appointment with NBN
@@ -221,7 +223,7 @@ async def asyncio_detailed(
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -248,7 +250,7 @@ async def asyncio(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteAppointmentResponse200 | Error | None:
     """ Remove an Appointment with NBN
@@ -262,7 +264,7 @@ async def asyncio(
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

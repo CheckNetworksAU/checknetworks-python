@@ -23,11 +23,11 @@ T = TypeVar("T", bound="FWBackhaulUpgradeInfo")
 class FWBackhaulUpgradeInfo:
     """ 
         Attributes:
-            forecast_date (str | Unset): Forecast date on which nbn is likely to undertake the physical/technical upgrade to
-                the backhaul link. Note: this date indicates whether the LOC ID is served via a Priority Upgrade Link. Average
-                28 Day Busy Hour Link Packet Loss of 0.25% or greater. Not provided when priorityLink is No.
-            comments (str | Unset): Comments are provided when no backhaul forecast date is available. Not provided when
-                priorityLink is No.
+            forecast_date (str | Unset): The date nbn is likely to do the physical or technical upgrade to the backhaul
+                link. It also shows whether the LOC ID is served by a Priority Upgrade Link, which has an Average 28 Day Busy
+                Hour Link Packet Loss of 0.25% or greater. Not provided when `priorityLink` is No.
+            comments (str | Unset): Comments, given when no backhaul forecast date is available. Not provided when
+                `priorityLink` is No.
      """
 
     forecast_date: str | Unset = UNSET

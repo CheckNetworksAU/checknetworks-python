@@ -143,8 +143,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Used to retrieve the Fixed Wireless Cell Performance Report for a given premises or service. Either
-    the `locId` or the `serviceRef` must be specified.
+    Returns the Fixed Wireless Cell Performance Report for a premises or a service. Send the `locId` or
+    the `serviceRef`.
 
     Args:
         loc_id (str | Unset):
@@ -182,8 +182,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Used to retrieve the Fixed Wireless Cell Performance Report for a given premises or service. Either
-    the `locId` or the `serviceRef` must be specified.
+    Returns the Fixed Wireless Cell Performance Report for a premises or a service. Send the `locId` or
+    the `serviceRef`.
 
     Args:
         loc_id (str | Unset):
@@ -216,8 +216,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Used to retrieve the Fixed Wireless Cell Performance Report for a given premises or service. Either
-    the `locId` or the `serviceRef` must be specified.
+    Returns the Fixed Wireless Cell Performance Report for a premises or a service. Send the `locId` or
+    the `serviceRef`.
 
     Args:
         loc_id (str | Unset):
@@ -255,8 +255,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Used to retrieve the Fixed Wireless Cell Performance Report for a given premises or service. Either
-    the `locId` or the `serviceRef` must be specified.
+    Returns the Fixed Wireless Cell Performance Report for a premises or a service. Send the `locId` or
+    the `serviceRef`.
 
     Args:
         loc_id (str | Unset):

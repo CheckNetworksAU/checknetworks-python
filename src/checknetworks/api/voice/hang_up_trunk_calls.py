@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.hang_up_trunk_calls_response_202 import HangUpTrunkCallsResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     username: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -116,30 +118,30 @@ def sync_detailed(
     username: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | HangUpTrunkCallsResponse202]:
     """ Hang Up a Trunk's Live Calls
 
      >**Required Scope(s):** voice:update
 
-    Ends every live call on one of your trunks in one step, for example to
-    stop fraud: both parties are disconnected on each. Each call is billed
-    for the time it was up. The request is audited once, with the API key
+    Ends every live call on one of your trunks in one step. You might use it
+    to stop fraud. Both parties are disconnected on each call. Each call is
+    billed for the time it was up. We audit the request once, with the API key
     that sent it and the counts. To stop new calls too, suspend the trunk
-    (`POST /trunks/{username}/suspend`) first.
+    first with `POST /trunks/{username}/suspend`.
 
     **An emergency call (000, 112 or 106) is never hung up.** It is left up
     and counted in `skipped`.
 
-    `failed` counts calls the network could not end; send the request again
+    `failed` counts calls the network could not end. Send the request again
     with a new `Idempotency-Key` to retry them. A trunk with no live calls
     answers `202` with every count `0`. A trunk that is not yours answers
     `404`.
 
     Args:
         username (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,30 +168,30 @@ def sync(
     username: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | HangUpTrunkCallsResponse202 | None:
     """ Hang Up a Trunk's Live Calls
 
      >**Required Scope(s):** voice:update
 
-    Ends every live call on one of your trunks in one step, for example to
-    stop fraud: both parties are disconnected on each. Each call is billed
-    for the time it was up. The request is audited once, with the API key
+    Ends every live call on one of your trunks in one step. You might use it
+    to stop fraud. Both parties are disconnected on each call. Each call is
+    billed for the time it was up. We audit the request once, with the API key
     that sent it and the counts. To stop new calls too, suspend the trunk
-    (`POST /trunks/{username}/suspend`) first.
+    first with `POST /trunks/{username}/suspend`.
 
     **An emergency call (000, 112 or 106) is never hung up.** It is left up
     and counted in `skipped`.
 
-    `failed` counts calls the network could not end; send the request again
+    `failed` counts calls the network could not end. Send the request again
     with a new `Idempotency-Key` to retry them. A trunk with no live calls
     answers `202` with every count `0`. A trunk that is not yours answers
     `404`.
 
     Args:
         username (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,30 +213,30 @@ async def asyncio_detailed(
     username: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | HangUpTrunkCallsResponse202]:
     """ Hang Up a Trunk's Live Calls
 
      >**Required Scope(s):** voice:update
 
-    Ends every live call on one of your trunks in one step, for example to
-    stop fraud: both parties are disconnected on each. Each call is billed
-    for the time it was up. The request is audited once, with the API key
+    Ends every live call on one of your trunks in one step. You might use it
+    to stop fraud. Both parties are disconnected on each call. Each call is
+    billed for the time it was up. We audit the request once, with the API key
     that sent it and the counts. To stop new calls too, suspend the trunk
-    (`POST /trunks/{username}/suspend`) first.
+    first with `POST /trunks/{username}/suspend`.
 
     **An emergency call (000, 112 or 106) is never hung up.** It is left up
     and counted in `skipped`.
 
-    `failed` counts calls the network could not end; send the request again
+    `failed` counts calls the network could not end. Send the request again
     with a new `Idempotency-Key` to retry them. A trunk with no live calls
     answers `202` with every count `0`. A trunk that is not yours answers
     `404`.
 
     Args:
         username (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -261,30 +263,30 @@ async def asyncio(
     username: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | HangUpTrunkCallsResponse202 | None:
     """ Hang Up a Trunk's Live Calls
 
      >**Required Scope(s):** voice:update
 
-    Ends every live call on one of your trunks in one step, for example to
-    stop fraud: both parties are disconnected on each. Each call is billed
-    for the time it was up. The request is audited once, with the API key
+    Ends every live call on one of your trunks in one step. You might use it
+    to stop fraud. Both parties are disconnected on each call. Each call is
+    billed for the time it was up. We audit the request once, with the API key
     that sent it and the counts. To stop new calls too, suspend the trunk
-    (`POST /trunks/{username}/suspend`) first.
+    first with `POST /trunks/{username}/suspend`.
 
     **An emergency call (000, 112 or 106) is never hung up.** It is left up
     and counted in `skipped`.
 
-    `failed` counts calls the network could not end; send the request again
+    `failed` counts calls the network could not end. Send the request again
     with a new `Idempotency-Key` to retry them. A trunk with no live calls
     answers `202` with every count `0`. A trunk that is not yours answers
     `404`.
 
     Args:
         username (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

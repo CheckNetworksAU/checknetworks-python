@@ -196,12 +196,13 @@ def sync_detailed(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    matching result set (the `status`, `number` and date filters still apply) as a single download
-    instead of paged JSON. `page`/`perPage` are ignored in this mode. `csv`
-    returns `text/csv` (header row + one row per invoice); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    matching result set as one download instead of paged JSON. The `status`,
+    `number` and date filters still apply. `page` and `perPage` are ignored.
+    `csv` returns `text/csv`, with a header row and one row per invoice.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`.
 
     Args:
         format_ (ListInvoicesFormat | Unset):
@@ -274,12 +275,13 @@ def sync(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    matching result set (the `status`, `number` and date filters still apply) as a single download
-    instead of paged JSON. `page`/`perPage` are ignored in this mode. `csv`
-    returns `text/csv` (header row + one row per invoice); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    matching result set as one download instead of paged JSON. The `status`,
+    `number` and date filters still apply. `page` and `perPage` are ignored.
+    `csv` returns `text/csv`, with a header row and one row per invoice.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`.
 
     Args:
         format_ (ListInvoicesFormat | Unset):
@@ -347,12 +349,13 @@ async def asyncio_detailed(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    matching result set (the `status`, `number` and date filters still apply) as a single download
-    instead of paged JSON. `page`/`perPage` are ignored in this mode. `csv`
-    returns `text/csv` (header row + one row per invoice); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    matching result set as one download instead of paged JSON. The `status`,
+    `number` and date filters still apply. `page` and `perPage` are ignored.
+    `csv` returns `text/csv`, with a header row and one row per invoice.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`.
 
     Args:
         format_ (ListInvoicesFormat | Unset):
@@ -425,12 +428,13 @@ async def asyncio(
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    matching result set (the `status`, `number` and date filters still apply) as a single download
-    instead of paged JSON. `page`/`perPage` are ignored in this mode. `csv`
-    returns `text/csv` (header row + one row per invoice); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For a bulk pull, set `format=csv` or `format=ndjson`. You get the **entire**
+    matching result set as one download instead of paged JSON. The `status`,
+    `number` and date filters still apply. `page` and `perPage` are ignored.
+    `csv` returns `text/csv`, with a header row and one row per invoice.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`.
 
     Args:
         format_ (ListInvoicesFormat | Unset):

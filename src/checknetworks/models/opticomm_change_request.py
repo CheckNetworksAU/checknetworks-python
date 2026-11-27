@@ -22,8 +22,8 @@ T = TypeVar("T", bound="OpticommChangeRequest")
 
 @_attrs_define
 class OpticommChangeRequest:
-    """ A planned outage (change work) — the carrier's own npis-networkoutage `ChangeRequest` document, verbatim, with
-    `oacIds` naming ONLY your own affected services.
+    """ A planned outage (change work). It is the carrier's own npis-networkoutage `ChangeRequest` document, verbatim.
+    `oacIds` names only your own affected services.
 
         Attributes:
             id (str | Unset):  Example: OCR000000001234.
@@ -41,7 +41,7 @@ class OpticommChangeRequest:
             interruption3 (str | Unset):
             interruption4 (str | Unset):
             interruption5 (str | Unset):
-            oac_ids (list[str] | Unset): Your affected services (OAC ids) — only yours.
+            oac_ids (list[str] | Unset): Your affected services (OAC ids). Only yours are listed.
      """
 
     id: str | Unset = UNSET

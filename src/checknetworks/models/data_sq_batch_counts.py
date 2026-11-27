@@ -28,8 +28,8 @@ class DataSqBatchCounts:
             serviceable (int):
             not_serviceable (int):
             unresolved (int): Rows whose address did not resolve to one location.
-            failed (int): Rows the carrier could not qualify after retries. Not a verdict on the premises: qualify it on its
-                own with `GET /data/sq/{locId}`.
+            failed (int): Rows the carrier could not qualify after retries. This is not a verdict on the premises. Qualify
+                the row on its own with `GET /data/sq/{locId}`.
      """
 
     total: int

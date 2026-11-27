@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_fax_plan_body import CreateFaxPlanBody
 from ...models.create_fax_plan_response_201 import CreateFaxPlanResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateFaxPlanBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,22 +122,22 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateFaxPlanResponse201 | Error]:
     """ Order a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Opens a fax plan for your account, or for one of your end users. The plan
     starts billing today. Put numbers on it with
     `POST /fax/plans/{planId}/numbers`.
 
-    Refused with `422` when the account cannot take new orders (over its
-    credit limit, or overdue).
+    The call answers `422` when the account cannot take new orders. That is
+    when it is over its credit limit or overdue.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
     Raises:
@@ -163,22 +165,22 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateFaxPlanResponse201 | Error | None:
     """ Order a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Opens a fax plan for your account, or for one of your end users. The plan
     starts billing today. Put numbers on it with
     `POST /fax/plans/{planId}/numbers`.
 
-    Refused with `422` when the account cannot take new orders (over its
-    credit limit, or overdue).
+    The call answers `422` when the account cannot take new orders. That is
+    when it is over its credit limit or overdue.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
     Raises:
@@ -201,22 +203,22 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateFaxPlanResponse201 | Error]:
     """ Order a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Opens a fax plan for your account, or for one of your end users. The plan
     starts billing today. Put numbers on it with
     `POST /fax/plans/{planId}/numbers`.
 
-    Refused with `422` when the account cannot take new orders (over its
-    credit limit, or overdue).
+    The call answers `422` when the account cannot take new orders. That is
+    when it is over its credit limit or overdue.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
     Raises:
@@ -244,22 +246,22 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateFaxPlanResponse201 | Error | None:
     """ Order a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Opens a fax plan for your account, or for one of your end users. The plan
     starts billing today. Put numbers on it with
     `POST /fax/plans/{planId}/numbers`.
 
-    Refused with `422` when the account cannot take new orders (over its
-    credit limit, or overdue).
+    The call answers `422` when the account cannot take new orders. That is
+    when it is over its credit limit or overdue.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
     Raises:

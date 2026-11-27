@@ -122,9 +122,9 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:create
 
-    Creates an end user with the fields and rules of the End User form in
-    the portal. They are sent a welcome email in your branding, as when you
-    add one in the portal.
+    Creates an end user. The fields and rules are those of the End User
+    form in the portal. We send them a welcome email in your branding, as we
+    do when you add one in the portal.
 
     Args:
         idempotency_key (str | Unset):
@@ -162,9 +162,9 @@ def sync(
 
      >**Required Scope(s):** end-users:create
 
-    Creates an end user with the fields and rules of the End User form in
-    the portal. They are sent a welcome email in your branding, as when you
-    add one in the portal.
+    Creates an end user. The fields and rules are those of the End User
+    form in the portal. We send them a welcome email in your branding, as we
+    do when you add one in the portal.
 
     Args:
         idempotency_key (str | Unset):
@@ -197,9 +197,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:create
 
-    Creates an end user with the fields and rules of the End User form in
-    the portal. They are sent a welcome email in your branding, as when you
-    add one in the portal.
+    Creates an end user. The fields and rules are those of the End User
+    form in the portal. We send them a welcome email in your branding, as we
+    do when you add one in the portal.
 
     Args:
         idempotency_key (str | Unset):
@@ -237,9 +237,9 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:create
 
-    Creates an end user with the fields and rules of the End User form in
-    the portal. They are sent a welcome email in your branding, as when you
-    add one in the portal.
+    Creates an end user. The fields and rules are those of the End User
+    form in the portal. We send them a welcome email in your branding, as we
+    do when you add one in the portal.
 
     Args:
         idempotency_key (str | Unset):

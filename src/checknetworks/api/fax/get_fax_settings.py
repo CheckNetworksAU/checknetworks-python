@@ -105,9 +105,10 @@ def sync_detailed(
 ) -> Response[Error | GetFaxSettingsResponse200]:
     """ Get Fax Settings
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Your fax domain and cover page: the portal's **Fax Settings**.
+    Returns your fax domain and cover page. They are the portal's **Fax
+    Settings**.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,9 +136,10 @@ def sync(
 ) -> Error | GetFaxSettingsResponse200 | None:
     """ Get Fax Settings
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Your fax domain and cover page: the portal's **Fax Settings**.
+    Returns your fax domain and cover page. They are the portal's **Fax
+    Settings**.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,9 +162,10 @@ async def asyncio_detailed(
 ) -> Response[Error | GetFaxSettingsResponse200]:
     """ Get Fax Settings
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Your fax domain and cover page: the portal's **Fax Settings**.
+    Returns your fax domain and cover page. They are the portal's **Fax
+    Settings**.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -190,9 +193,10 @@ async def asyncio(
 ) -> Error | GetFaxSettingsResponse200 | None:
     """ Get Fax Settings
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    Your fax domain and cover page: the portal's **Fax Settings**.
+    Returns your fax domain and cover page. They are the portal's **Fax
+    Settings**.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

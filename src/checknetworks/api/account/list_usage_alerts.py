@@ -100,15 +100,16 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The usage alerts on your account, the ones under Notifications in
-    Company Settings. A usage alert watches your call spend today or this
-    month, your minutes this month or your SMS this month, on the whole
-    account or (for calls) one trunk. When it reaches its threshold we tell
-    the alert's own recipients, once for that day or month, and send a
+    Returns the usage alerts on your account. They are the ones under
+    Notifications in Company Settings. A usage alert watches your call spend
+    today or this month, your minutes this month or your SMS this month. It
+    watches the whole account or, for calls, one trunk. When it reaches its
+    threshold we tell the alert's own recipients, once for that day or month.
+    We also send a
     [Usage Alert Triggered](#tag/Webhook-Events-Usage/operation/webhook_usage_alert_triggered)
-    event. Alerts are checked every 15 minutes.
+    event. We check alerts every 15 minutes.
 
-    Usage alerts are notices only: they never stop calls. Your credit limit
+    Usage alerts are notices only. They never stop calls. Your credit limit
     is what stops calls.
 
     Raises:
@@ -139,15 +140,16 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The usage alerts on your account, the ones under Notifications in
-    Company Settings. A usage alert watches your call spend today or this
-    month, your minutes this month or your SMS this month, on the whole
-    account or (for calls) one trunk. When it reaches its threshold we tell
-    the alert's own recipients, once for that day or month, and send a
+    Returns the usage alerts on your account. They are the ones under
+    Notifications in Company Settings. A usage alert watches your call spend
+    today or this month, your minutes this month or your SMS this month. It
+    watches the whole account or, for calls, one trunk. When it reaches its
+    threshold we tell the alert's own recipients, once for that day or month.
+    We also send a
     [Usage Alert Triggered](#tag/Webhook-Events-Usage/operation/webhook_usage_alert_triggered)
-    event. Alerts are checked every 15 minutes.
+    event. We check alerts every 15 minutes.
 
-    Usage alerts are notices only: they never stop calls. Your credit limit
+    Usage alerts are notices only. They never stop calls. Your credit limit
     is what stops calls.
 
     Raises:
@@ -173,15 +175,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The usage alerts on your account, the ones under Notifications in
-    Company Settings. A usage alert watches your call spend today or this
-    month, your minutes this month or your SMS this month, on the whole
-    account or (for calls) one trunk. When it reaches its threshold we tell
-    the alert's own recipients, once for that day or month, and send a
+    Returns the usage alerts on your account. They are the ones under
+    Notifications in Company Settings. A usage alert watches your call spend
+    today or this month, your minutes this month or your SMS this month. It
+    watches the whole account or, for calls, one trunk. When it reaches its
+    threshold we tell the alert's own recipients, once for that day or month.
+    We also send a
     [Usage Alert Triggered](#tag/Webhook-Events-Usage/operation/webhook_usage_alert_triggered)
-    event. Alerts are checked every 15 minutes.
+    event. We check alerts every 15 minutes.
 
-    Usage alerts are notices only: they never stop calls. Your credit limit
+    Usage alerts are notices only. They never stop calls. Your credit limit
     is what stops calls.
 
     Raises:
@@ -212,15 +215,16 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The usage alerts on your account, the ones under Notifications in
-    Company Settings. A usage alert watches your call spend today or this
-    month, your minutes this month or your SMS this month, on the whole
-    account or (for calls) one trunk. When it reaches its threshold we tell
-    the alert's own recipients, once for that day or month, and send a
+    Returns the usage alerts on your account. They are the ones under
+    Notifications in Company Settings. A usage alert watches your call spend
+    today or this month, your minutes this month or your SMS this month. It
+    watches the whole account or, for calls, one trunk. When it reaches its
+    threshold we tell the alert's own recipients, once for that day or month.
+    We also send a
     [Usage Alert Triggered](#tag/Webhook-Events-Usage/operation/webhook_usage_alert_triggered)
-    event. Alerts are checked every 15 minutes.
+    event. We check alerts every 15 minutes.
 
-    Usage alerts are notices only: they never stop calls. Your credit limit
+    Usage alerts are notices only. They never stop calls. Your credit limit
     is what stops calls.
 
     Raises:

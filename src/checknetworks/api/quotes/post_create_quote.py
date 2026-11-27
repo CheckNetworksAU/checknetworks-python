@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_create_quote_body import PostCreateQuoteBody
 from ...models.post_create_quote_response_201 import PostCreateQuoteResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostCreateQuoteBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -134,23 +136,24 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostCreateQuoteBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostCreateQuoteResponse201]:
     """ Create an Enterprise Ethernet (EE) Fibre Build Contribution (FBC) Quote
 
-     A successful request will return an "Acknowledged" response. A repeat request for a location with an
-    in-date quote, or one the carrier is still working, returns that quote instead of asking again.
-    The carrier works the quote over hours or days. When it is priced, held waiting on you ("Action
-    Required"), or ends unpriced, the `quote.completed`, `quote.actionRequired` or `quote.closed`
-    webhook is sent, and your users with EE quote updates on are emailed. Read it any time with `GET
-    /nbn/quotes/{quoteId}`.
+     A successful request answers "Acknowledged". Repeat the request for a location with an in-date
+    quote, or one the carrier is still working, and you get that quote back. We do not ask the carrier
+    again.
+    The carrier works the quote over hours or days. We send the `quote.completed`,
+    `quote.actionRequired` or `quote.closed` webhook when the quote is priced, held waiting on you
+    ("Action Required"), or ends unpriced. We also email your users who have EE quote updates on. Read
+    the quote any time with `GET /nbn/quotes/{quoteId}`.
 
     To try this call without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of your account's [test
-    addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of your account's [test
+    addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |ValidationException|001000|The following mandatory field is not provided: %fieldName%|
@@ -162,7 +165,7 @@ def sync_detailed(
     not result in a valid NBN Location Address match|
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostCreateQuoteBody):
 
     Raises:
@@ -190,23 +193,24 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostCreateQuoteBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostCreateQuoteResponse201 | None:
     """ Create an Enterprise Ethernet (EE) Fibre Build Contribution (FBC) Quote
 
-     A successful request will return an "Acknowledged" response. A repeat request for a location with an
-    in-date quote, or one the carrier is still working, returns that quote instead of asking again.
-    The carrier works the quote over hours or days. When it is priced, held waiting on you ("Action
-    Required"), or ends unpriced, the `quote.completed`, `quote.actionRequired` or `quote.closed`
-    webhook is sent, and your users with EE quote updates on are emailed. Read it any time with `GET
-    /nbn/quotes/{quoteId}`.
+     A successful request answers "Acknowledged". Repeat the request for a location with an in-date
+    quote, or one the carrier is still working, and you get that quote back. We do not ask the carrier
+    again.
+    The carrier works the quote over hours or days. We send the `quote.completed`,
+    `quote.actionRequired` or `quote.closed` webhook when the quote is priced, held waiting on you
+    ("Action Required"), or ends unpriced. We also email your users who have EE quote updates on. Read
+    the quote any time with `GET /nbn/quotes/{quoteId}`.
 
     To try this call without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of your account's [test
-    addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of your account's [test
+    addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |ValidationException|001000|The following mandatory field is not provided: %fieldName%|
@@ -218,7 +222,7 @@ def sync(
     not result in a valid NBN Location Address match|
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostCreateQuoteBody):
 
     Raises:
@@ -241,23 +245,24 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostCreateQuoteBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostCreateQuoteResponse201]:
     """ Create an Enterprise Ethernet (EE) Fibre Build Contribution (FBC) Quote
 
-     A successful request will return an "Acknowledged" response. A repeat request for a location with an
-    in-date quote, or one the carrier is still working, returns that quote instead of asking again.
-    The carrier works the quote over hours or days. When it is priced, held waiting on you ("Action
-    Required"), or ends unpriced, the `quote.completed`, `quote.actionRequired` or `quote.closed`
-    webhook is sent, and your users with EE quote updates on are emailed. Read it any time with `GET
-    /nbn/quotes/{quoteId}`.
+     A successful request answers "Acknowledged". Repeat the request for a location with an in-date
+    quote, or one the carrier is still working, and you get that quote back. We do not ask the carrier
+    again.
+    The carrier works the quote over hours or days. We send the `quote.completed`,
+    `quote.actionRequired` or `quote.closed` webhook when the quote is priced, held waiting on you
+    ("Action Required"), or ends unpriced. We also email your users who have EE quote updates on. Read
+    the quote any time with `GET /nbn/quotes/{quoteId}`.
 
     To try this call without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of your account's [test
-    addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of your account's [test
+    addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |ValidationException|001000|The following mandatory field is not provided: %fieldName%|
@@ -269,7 +274,7 @@ async def asyncio_detailed(
     not result in a valid NBN Location Address match|
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostCreateQuoteBody):
 
     Raises:
@@ -297,23 +302,24 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostCreateQuoteBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostCreateQuoteResponse201 | None:
     """ Create an Enterprise Ethernet (EE) Fibre Build Contribution (FBC) Quote
 
-     A successful request will return an "Acknowledged" response. A repeat request for a location with an
-    in-date quote, or one the carrier is still working, returns that quote instead of asking again.
-    The carrier works the quote over hours or days. When it is priced, held waiting on you ("Action
-    Required"), or ends unpriced, the `quote.completed`, `quote.actionRequired` or `quote.closed`
-    webhook is sent, and your users with EE quote updates on are emailed. Read it any time with `GET
-    /nbn/quotes/{quoteId}`.
+     A successful request answers "Acknowledged". Repeat the request for a location with an in-date
+    quote, or one the carrier is still working, and you get that quote back. We do not ask the carrier
+    again.
+    The carrier works the quote over hours or days. We send the `quote.completed`,
+    `quote.actionRequired` or `quote.closed` webhook when the quote is priced, held waiting on you
+    ("Action Required"), or ends unpriced. We also email your users who have EE quote updates on. Read
+    the quote any time with `GET /nbn/quotes/{quoteId}`.
 
     To try this call without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of your account's [test
-    addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of your account's [test
+    addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
-    NBN error codes surfaced via the 400 response include:
+    The 400 response can carry these nbn error codes:
     |Type|Code|Message|
     |---|---|---|
     |ValidationException|001000|The following mandatory field is not provided: %fieldName%|
@@ -325,7 +331,7 @@ async def asyncio(
     not result in a valid NBN Location Address match|
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostCreateQuoteBody):
 
     Raises:

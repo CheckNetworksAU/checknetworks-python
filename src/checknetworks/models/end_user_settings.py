@@ -26,19 +26,24 @@ class EndUserSettings:
         Attributes:
             block_international_inbound (bool): Block calls from overseas numbers to their lines, by default.
             allow_nz_inbound (bool): While international calls are blocked, still let New Zealand (+64) callers through.
-            billing_sms (bool): Whether they get the billing texts you have switched on (payment
-                reminders, final notices, receipts, failed automatic payments). False
-                when they asked you to stop them; their billing emails still go.
+            billing_sms (bool): Whether they get the billing texts you have switched on. These are
+                payment reminders, final notices, receipts and failed automatic
+                payments. False when they asked you to stop them. Their billing emails
+                still go.
             is_billed (bool): Whether you bill them through the platform. False for an end user you
-                bill some other way: they get no bill from it, and their services need
+                bill some other way. They get no bill from it, and their services need
                 no retail price. What we bill you does not change. Every end user
                 starts billed.
+            allow_api_keys (bool): Whether API keys limited to this end user work. You make those keys
+                under API Keys in the portal. False refuses every call they make. Every
+                end user starts with it off.
      """
 
     block_international_inbound: bool
     allow_nz_inbound: bool
     billing_sms: bool
     is_billed: bool
+    allow_api_keys: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -54,6 +59,8 @@ class EndUserSettings:
 
         is_billed = self.is_billed
 
+        allow_api_keys = self.allow_api_keys
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -62,6 +69,7 @@ class EndUserSettings:
             "allowNzInbound": allow_nz_inbound,
             "billingSms": billing_sms,
             "isBilled": is_billed,
+            "allowApiKeys": allow_api_keys,
         })
 
         return field_dict
@@ -79,11 +87,14 @@ class EndUserSettings:
 
         is_billed = d.pop("isBilled")
 
+        allow_api_keys = d.pop("allowApiKeys")
+
         end_user_settings = cls(
             block_international_inbound=block_international_inbound,
             allow_nz_inbound=allow_nz_inbound,
             billing_sms=billing_sms,
             is_billed=is_billed,
+            allow_api_keys=allow_api_keys,
         )
 
 

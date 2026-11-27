@@ -29,46 +29,46 @@ T = TypeVar("T", bound="PostOpticommProvisionOrderBody")
 class PostOpticommProvisionOrderBody:
     """ 
         Attributes:
-            order_ref (str): The Check Networks Reference ID of the Opticomm Connect Order to be provisioned.
-                Orders that are marked "Rejected" will have any provisioning requests rejected too.
-            fixed_ip (bool | Unset): (Optional) Assign a Fixed IPv4 address to a Layer 3 Service.
-                NOTE: Fees and charges may apply - refer to your Agreement for details.
-                Leave empty to have Check Networks assign a Dynamic address instead.
-                Do not specify this field for a Layer 2 Order.
+            order_ref (str): The Check Networks Reference ID of the Opticomm Connect Order to provision.
+                We reject any provisioning request for an order marked "Rejected".
+            fixed_ip (bool | Unset): Assigns a Fixed IPv4 address to a Layer 3 Service. Fees and
+                charges may apply, so see your Agreement for details.
+                Leave it empty and we assign a Dynamic address instead.
+                Don't send this field for a Layer 2 Order.
                  Default: False.
-            ipv_6_method (PostOpticommProvisionOrderBodyIpv6Method | Unset): (Optional) Enable IPv6 for a Layer 3 service.
-                Left unspecified, IPv6 is enabled.
-                NOTES:
+            ipv_6_method (PostOpticommProvisionOrderBodyIpv6Method | Unset): Enables IPv6 for a Layer 3 service. If you
+                leave it out, IPv6
+                is enabled.
+
                  - There is no charge for enabling IPv6 for a service.
-                 - Can be applied whether `fixedIp` is specified or not.
+                 - You can use it whether you send `fixedIp` or not.
                  - The End User's CPE may need configuring to enable IPv6.
                  - You can safely assign IPv6 to services without IPv6 support.
-                 - IPv6 Addresses and Prefixes will be assigned at processing.
-                 - Do not specify this field for a Layer 2 Order.
+                 - We assign IPv6 addresses and prefixes at processing.
+                 - Don't send this field for a Layer 2 Order.
 
                 OPTIONS:
                  - 'Disabled' - Do not enable IPv6 for this service.
                  - 'DHCPv6' - Enable IPv6 via DHCPv6 with Prefix Delegation.
-            protocol (PostOpticommProvisionOrderBodyProtocol | Unset): (Optional) The protocol used to connect and
-                authenticate the Layer 3 service within RADIUS.
-                The default "IPoE" is preferred.  If using "PPPoE" you must provide the EXACT username and password configured
-                on the end-user's device.
-                PPPoE requires a realm on your account. Contact support if you do not have one.
-                Do not specify this field for a Layer 2 Order.
-            username (str | Unset): (Optional) - For `protocol` = "PPPoE" only.
-                The PPPoE Username the user will authenticate with, without a realm —
-                your realm is appended for you.
-                Leave it out and a username is generated with the service.
-                Do not specify this field for a Layer 2 Order.
-            password (str | Unset): (Optional) - For `protocol` = "PPPoE" only.
-                The PPPoE Password the user will authenticate with.
-                Leave it out and a password is generated with the service.
-                Do not specify this field for a Layer 2 Order.
-            destination (UUID | Unset): (Conditional) - Required for Layer 2 Orders.
-                The Peer NNI to use as the "Destination" of the Layer 2 link for this Service, where its traffic will be handed
-                over to you.
+            protocol (PostOpticommProvisionOrderBodyProtocol | Unset): The protocol used to connect and authenticate the
+                Layer 3 service within RADIUS.
+                The default "IPoE" is preferred. If you use "PPPoE", send the exact username and password configured on the end
+                user's device.
+                PPPoE needs a realm on your account. Contact support if you don't have one.
+                Don't send this field for a Layer 2 Order.
+            username (str | Unset): For `protocol` = "PPPoE" only. The PPPoE username the user
+                will authenticate with, without a realm. We append your realm
+                for you. Leave it out and we generate a username with the
+                service. Don't send this field for a Layer 2 Order.
+            password (str | Unset): For `protocol` = "PPPoE" only. The PPPoE password the user
+                will authenticate with. Leave it out and we generate a
+                password with the service. Don't send this field for a Layer
+                2 Order.
+            destination (UUID | Unset): Required for Layer 2 Orders.
+                The Peer NNI to use as the "Destination" of the Layer 2 link for this Service. We hand its traffic over to you
+                there.
                 Use the Layer 2 Destinations API (`GET /opticomm/provisioning/layer2/destinations`) for allowed values.
-                Do not specify this field for a Layer 3 Order.
+                Don't send this field for a Layer 3 Order.
      """
 
     order_ref: str

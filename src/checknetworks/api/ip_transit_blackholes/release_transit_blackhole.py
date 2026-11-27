@@ -129,17 +129,18 @@ def sync_detailed(
 ) -> Response[Any | Error]:
     """ Release a Blackhole (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:delete` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:delete` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:delete
 
-    Release a blackhole now, before it expires. Traffic to the address
+    Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
     released or has expired answers `404`.
 
     You can release a blackhole you placed (`placedBy` is `customer`). One
-    Check Networks placed answers `422`; contact support to have it lifted.
+    Check Networks placed answers `422`. Contact support to have it lifted.
 
     Args:
         service_number (str):
@@ -178,17 +179,18 @@ def sync(
 ) -> Any | Error | None:
     """ Release a Blackhole (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:delete` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:delete` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:delete
 
-    Release a blackhole now, before it expires. Traffic to the address
+    Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
     released or has expired answers `404`.
 
     You can release a blackhole you placed (`placedBy` is `customer`). One
-    Check Networks placed answers `422`; contact support to have it lifted.
+    Check Networks placed answers `422`. Contact support to have it lifted.
 
     Args:
         service_number (str):
@@ -222,17 +224,18 @@ async def asyncio_detailed(
 ) -> Response[Any | Error]:
     """ Release a Blackhole (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:delete` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:delete` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:delete
 
-    Release a blackhole now, before it expires. Traffic to the address
+    Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
     released or has expired answers `404`.
 
     You can release a blackhole you placed (`placedBy` is `customer`). One
-    Check Networks placed answers `422`; contact support to have it lifted.
+    Check Networks placed answers `422`. Contact support to have it lifted.
 
     Args:
         service_number (str):
@@ -271,17 +274,18 @@ async def asyncio(
 ) -> Any | Error | None:
     """ Release a Blackhole (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:delete` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:delete` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:delete
 
-    Release a blackhole now, before it expires. Traffic to the address
+    Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
     released or has expired answers `404`.
 
     You can release a blackhole you placed (`placedBy` is `customer`). One
-    Check Networks placed answers `422`; contact support to have it lifted.
+    Check Networks placed answers `422`. Contact support to have it lifted.
 
     Args:
         service_number (str):

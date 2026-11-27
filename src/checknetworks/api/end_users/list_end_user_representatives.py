@@ -109,10 +109,11 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The people the end user has authorised to act for them, as on their
-    page in the portal: active ones first, then newest. A revoked one is
-    kept as history and confers no authority. Check this before acting on
-    the word of someone who says they speak for the end user.
+    Lists the people the end user has authorised to act for them. Active
+    ones come first, then newest. Their page in the portal shows the same. A
+    revoked representative is kept as history and confers no authority.
+    Check this list before you act on the word of someone who says they
+    speak for the end user.
 
     Args:
         end_user (str):
@@ -147,10 +148,11 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    The people the end user has authorised to act for them, as on their
-    page in the portal: active ones first, then newest. A revoked one is
-    kept as history and confers no authority. Check this before acting on
-    the word of someone who says they speak for the end user.
+    Lists the people the end user has authorised to act for them. Active
+    ones come first, then newest. Their page in the portal shows the same. A
+    revoked representative is kept as history and confers no authority.
+    Check this list before you act on the word of someone who says they
+    speak for the end user.
 
     Args:
         end_user (str):
@@ -180,10 +182,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The people the end user has authorised to act for them, as on their
-    page in the portal: active ones first, then newest. A revoked one is
-    kept as history and confers no authority. Check this before acting on
-    the word of someone who says they speak for the end user.
+    Lists the people the end user has authorised to act for them. Active
+    ones come first, then newest. Their page in the portal shows the same. A
+    revoked representative is kept as history and confers no authority.
+    Check this list before you act on the word of someone who says they
+    speak for the end user.
 
     Args:
         end_user (str):
@@ -218,10 +221,11 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    The people the end user has authorised to act for them, as on their
-    page in the portal: active ones first, then newest. A revoked one is
-    kept as history and confers no authority. Check this before acting on
-    the word of someone who says they speak for the end user.
+    Lists the people the end user has authorised to act for them. Active
+    ones come first, then newest. Their page in the portal shows the same. A
+    revoked representative is kept as history and confers no authority.
+    Check this list before you act on the word of someone who says they
+    speak for the end user.
 
     Args:
         end_user (str):

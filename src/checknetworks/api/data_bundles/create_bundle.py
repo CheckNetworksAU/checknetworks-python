@@ -124,18 +124,19 @@ def sync_detailed(
 
      >**Required Scope(s):** data:create
 
-    Start an empty bundle, as the portal's Start a bundle does. Add to it
-    through each item's own order route with its id: `bundleId` on
-    `POST /data/orders` and `POST /trunks`, and `bundle` on `POST /numbers`.
-    Each joins as a draft, and nothing is sent until you submit the bundle
-    with `POST /bundles/{id}/submit`.
+    Starts an empty bundle, as the portal's Start a bundle does. Add to it
+    through each item's own order route, with the bundle's id. Send
+    `bundleId` on `POST /data/orders` and `POST /trunks`, and `bundle` on
+    `POST /numbers`. Each joins as a draft. Nothing is sent until you submit
+    the bundle with `POST /bundles/{id}/submit`.
 
     Numbers and a trunk added after a data order start once the items above
-    them have completed, so nothing rings or bills before the service it runs
-    over; change that, and the order, with `PATCH /bundles/{id}/items/{itemId}`.
+    them have completed. Nothing then rings or bills before the service it
+    runs over. Change that, and the order, with
+    `PATCH /bundles/{id}/items/{itemId}`.
 
-    A bundle is submitted as a data order, so an account that may not order
-    data services is refused with a `403` here, before anything is added.
+    A bundle is submitted as a data order. An account that may not order
+    data services is refused with `403` here, before anything is added.
 
     Args:
         idempotency_key (str | Unset):
@@ -173,18 +174,19 @@ def sync(
 
      >**Required Scope(s):** data:create
 
-    Start an empty bundle, as the portal's Start a bundle does. Add to it
-    through each item's own order route with its id: `bundleId` on
-    `POST /data/orders` and `POST /trunks`, and `bundle` on `POST /numbers`.
-    Each joins as a draft, and nothing is sent until you submit the bundle
-    with `POST /bundles/{id}/submit`.
+    Starts an empty bundle, as the portal's Start a bundle does. Add to it
+    through each item's own order route, with the bundle's id. Send
+    `bundleId` on `POST /data/orders` and `POST /trunks`, and `bundle` on
+    `POST /numbers`. Each joins as a draft. Nothing is sent until you submit
+    the bundle with `POST /bundles/{id}/submit`.
 
     Numbers and a trunk added after a data order start once the items above
-    them have completed, so nothing rings or bills before the service it runs
-    over; change that, and the order, with `PATCH /bundles/{id}/items/{itemId}`.
+    them have completed. Nothing then rings or bills before the service it
+    runs over. Change that, and the order, with
+    `PATCH /bundles/{id}/items/{itemId}`.
 
-    A bundle is submitted as a data order, so an account that may not order
-    data services is refused with a `403` here, before anything is added.
+    A bundle is submitted as a data order. An account that may not order
+    data services is refused with `403` here, before anything is added.
 
     Args:
         idempotency_key (str | Unset):
@@ -217,18 +219,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:create
 
-    Start an empty bundle, as the portal's Start a bundle does. Add to it
-    through each item's own order route with its id: `bundleId` on
-    `POST /data/orders` and `POST /trunks`, and `bundle` on `POST /numbers`.
-    Each joins as a draft, and nothing is sent until you submit the bundle
-    with `POST /bundles/{id}/submit`.
+    Starts an empty bundle, as the portal's Start a bundle does. Add to it
+    through each item's own order route, with the bundle's id. Send
+    `bundleId` on `POST /data/orders` and `POST /trunks`, and `bundle` on
+    `POST /numbers`. Each joins as a draft. Nothing is sent until you submit
+    the bundle with `POST /bundles/{id}/submit`.
 
     Numbers and a trunk added after a data order start once the items above
-    them have completed, so nothing rings or bills before the service it runs
-    over; change that, and the order, with `PATCH /bundles/{id}/items/{itemId}`.
+    them have completed. Nothing then rings or bills before the service it
+    runs over. Change that, and the order, with
+    `PATCH /bundles/{id}/items/{itemId}`.
 
-    A bundle is submitted as a data order, so an account that may not order
-    data services is refused with a `403` here, before anything is added.
+    A bundle is submitted as a data order. An account that may not order
+    data services is refused with `403` here, before anything is added.
 
     Args:
         idempotency_key (str | Unset):
@@ -266,18 +269,19 @@ async def asyncio(
 
      >**Required Scope(s):** data:create
 
-    Start an empty bundle, as the portal's Start a bundle does. Add to it
-    through each item's own order route with its id: `bundleId` on
-    `POST /data/orders` and `POST /trunks`, and `bundle` on `POST /numbers`.
-    Each joins as a draft, and nothing is sent until you submit the bundle
-    with `POST /bundles/{id}/submit`.
+    Starts an empty bundle, as the portal's Start a bundle does. Add to it
+    through each item's own order route, with the bundle's id. Send
+    `bundleId` on `POST /data/orders` and `POST /trunks`, and `bundle` on
+    `POST /numbers`. Each joins as a draft. Nothing is sent until you submit
+    the bundle with `POST /bundles/{id}/submit`.
 
     Numbers and a trunk added after a data order start once the items above
-    them have completed, so nothing rings or bills before the service it runs
-    over; change that, and the order, with `PATCH /bundles/{id}/items/{itemId}`.
+    them have completed. Nothing then rings or bills before the service it
+    runs over. Change that, and the order, with
+    `PATCH /bundles/{id}/items/{itemId}`.
 
-    A bundle is submitted as a data order, so an account that may not order
-    data services is refused with a `403` here, before anything is added.
+    A bundle is submitted as a data order. An account that may not order
+    data services is refused with `403` here, before anything is added.
 
     Args:
         idempotency_key (str | Unset):

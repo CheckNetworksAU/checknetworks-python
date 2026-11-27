@@ -138,17 +138,17 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Suspends the end user, as **Suspend** on their page in the portal does,
-    for your own non-payment or abuse cases. Their voice services and VPN
-    seats are cut off; their data services keep running (only we suspend a
-    data service, and one we suspend says how soon in `suspensionTakesEffect`
-    on GET /data/services/{ref}). A 000 call still
-    goes through. An end user already suspended is answered as it stands.
+    Suspends the end user, as **Suspend** on their page in the portal does.
+    Use it for your own non-payment or abuse cases. Their voice services and
+    VPN seats are cut off. Their data services keep running, because only we
+    suspend a data service. When we suspend one, `suspensionTakesEffect` on
+    `GET /data/services/{ref}` says how soon. A 000 call still goes
+    through. An end user who is already suspended comes back as they stand.
 
-    - An end user on the Priority Assistance register is suspended too,
-      with the `reason` you give. The suspension and its reason are recorded
+    - An end user on the Priority Assistance register is suspended too, with
+      the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
-    - An archived end user cannot be suspended (409).
+    - An archived end user cannot be suspended. The call answers 409.
 
     Args:
         end_user (str):
@@ -189,17 +189,17 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Suspends the end user, as **Suspend** on their page in the portal does,
-    for your own non-payment or abuse cases. Their voice services and VPN
-    seats are cut off; their data services keep running (only we suspend a
-    data service, and one we suspend says how soon in `suspensionTakesEffect`
-    on GET /data/services/{ref}). A 000 call still
-    goes through. An end user already suspended is answered as it stands.
+    Suspends the end user, as **Suspend** on their page in the portal does.
+    Use it for your own non-payment or abuse cases. Their voice services and
+    VPN seats are cut off. Their data services keep running, because only we
+    suspend a data service. When we suspend one, `suspensionTakesEffect` on
+    `GET /data/services/{ref}` says how soon. A 000 call still goes
+    through. An end user who is already suspended comes back as they stand.
 
-    - An end user on the Priority Assistance register is suspended too,
-      with the `reason` you give. The suspension and its reason are recorded
+    - An end user on the Priority Assistance register is suspended too, with
+      the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
-    - An archived end user cannot be suspended (409).
+    - An archived end user cannot be suspended. The call answers 409.
 
     Args:
         end_user (str):
@@ -235,17 +235,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Suspends the end user, as **Suspend** on their page in the portal does,
-    for your own non-payment or abuse cases. Their voice services and VPN
-    seats are cut off; their data services keep running (only we suspend a
-    data service, and one we suspend says how soon in `suspensionTakesEffect`
-    on GET /data/services/{ref}). A 000 call still
-    goes through. An end user already suspended is answered as it stands.
+    Suspends the end user, as **Suspend** on their page in the portal does.
+    Use it for your own non-payment or abuse cases. Their voice services and
+    VPN seats are cut off. Their data services keep running, because only we
+    suspend a data service. When we suspend one, `suspensionTakesEffect` on
+    `GET /data/services/{ref}` says how soon. A 000 call still goes
+    through. An end user who is already suspended comes back as they stand.
 
-    - An end user on the Priority Assistance register is suspended too,
-      with the `reason` you give. The suspension and its reason are recorded
+    - An end user on the Priority Assistance register is suspended too, with
+      the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
-    - An archived end user cannot be suspended (409).
+    - An archived end user cannot be suspended. The call answers 409.
 
     Args:
         end_user (str):
@@ -286,17 +286,17 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Suspends the end user, as **Suspend** on their page in the portal does,
-    for your own non-payment or abuse cases. Their voice services and VPN
-    seats are cut off; their data services keep running (only we suspend a
-    data service, and one we suspend says how soon in `suspensionTakesEffect`
-    on GET /data/services/{ref}). A 000 call still
-    goes through. An end user already suspended is answered as it stands.
+    Suspends the end user, as **Suspend** on their page in the portal does.
+    Use it for your own non-payment or abuse cases. Their voice services and
+    VPN seats are cut off. Their data services keep running, because only we
+    suspend a data service. When we suspend one, `suspensionTakesEffect` on
+    `GET /data/services/{ref}` says how soon. A 000 call still goes
+    through. An end user who is already suspended comes back as they stand.
 
-    - An end user on the Priority Assistance register is suspended too,
-      with the `reason` you give. The suspension and its reason are recorded
+    - An end user on the Priority Assistance register is suspended too, with
+      the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
-    - An archived end user cannot be suspended (409).
+    - An archived end user cannot be suspended. The call answers 409.
 
     Args:
         end_user (str):

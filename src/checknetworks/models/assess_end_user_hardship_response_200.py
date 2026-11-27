@@ -26,8 +26,8 @@ T = TypeVar("T", bound="AssessEndUserHardshipResponse200")
 class AssessEndUserHardshipResponse200:
     """ 
         Attributes:
-            result (HardshipCase | Unset): An end user's financial hardship case: an arrangement in force, or an application
-                under assessment. Money is a decimal dollar string.
+            result (HardshipCase | Unset): An end user's financial hardship case. It is an arrangement in force, or an
+                application under assessment. Money is a decimal dollar string.
      """
 
     result: HardshipCase | Unset = UNSET

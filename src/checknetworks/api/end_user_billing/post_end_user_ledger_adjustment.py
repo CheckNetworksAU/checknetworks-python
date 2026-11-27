@@ -132,12 +132,12 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note, for
-    example to write off a small balance. A positive `amount` adds to what
-    they owe; a negative one takes off it and pays their oldest unpaid
-    invoice first. The amount includes GST. It shows on their statement
-    with your `reason`. Send an `Idempotency-Key`: it names the adjustment,
-    so a retry with the same key posts it once and answers 200.
+    Changes what the end user owes without an invoice or credit note. Use
+    it, for example, to write off a small balance. A positive `amount` adds
+    to what they owe. A negative one takes off it and pays their oldest
+    unpaid invoice first. The amount includes GST. It shows on their
+    statement with your `reason`. Send an `Idempotency-Key`. It names the
+    adjustment, so a retry with the same key posts it once and answers 200.
 
     Args:
         end_user (str):
@@ -178,12 +178,12 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note, for
-    example to write off a small balance. A positive `amount` adds to what
-    they owe; a negative one takes off it and pays their oldest unpaid
-    invoice first. The amount includes GST. It shows on their statement
-    with your `reason`. Send an `Idempotency-Key`: it names the adjustment,
-    so a retry with the same key posts it once and answers 200.
+    Changes what the end user owes without an invoice or credit note. Use
+    it, for example, to write off a small balance. A positive `amount` adds
+    to what they owe. A negative one takes off it and pays their oldest
+    unpaid invoice first. The amount includes GST. It shows on their
+    statement with your `reason`. Send an `Idempotency-Key`. It names the
+    adjustment, so a retry with the same key posts it once and answers 200.
 
     Args:
         end_user (str):
@@ -219,12 +219,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note, for
-    example to write off a small balance. A positive `amount` adds to what
-    they owe; a negative one takes off it and pays their oldest unpaid
-    invoice first. The amount includes GST. It shows on their statement
-    with your `reason`. Send an `Idempotency-Key`: it names the adjustment,
-    so a retry with the same key posts it once and answers 200.
+    Changes what the end user owes without an invoice or credit note. Use
+    it, for example, to write off a small balance. A positive `amount` adds
+    to what they owe. A negative one takes off it and pays their oldest
+    unpaid invoice first. The amount includes GST. It shows on their
+    statement with your `reason`. Send an `Idempotency-Key`. It names the
+    adjustment, so a retry with the same key posts it once and answers 200.
 
     Args:
         end_user (str):
@@ -265,12 +265,12 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note, for
-    example to write off a small balance. A positive `amount` adds to what
-    they owe; a negative one takes off it and pays their oldest unpaid
-    invoice first. The amount includes GST. It shows on their statement
-    with your `reason`. Send an `Idempotency-Key`: it names the adjustment,
-    so a retry with the same key posts it once and answers 200.
+    Changes what the end user owes without an invoice or credit note. Use
+    it, for example, to write off a small balance. A positive `amount` adds
+    to what they owe. A negative one takes off it and pays their oldest
+    unpaid invoice first. The amount includes GST. It shows on their
+    statement with your `reason`. Send an `Idempotency-Key`. It names the
+    adjustment, so a retry with the same key posts it once and answers 200.
 
     Args:
         end_user (str):

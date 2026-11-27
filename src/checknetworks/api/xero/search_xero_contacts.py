@@ -151,11 +151,12 @@ def sync_detailed(
      >**Required Scope(s):** integrations:read
 
     Contacts in your Xero organisation, to link an end user to. With
-    `search`, the contacts whose name matches; without it, a page of 100 in
-    name order. `endUser` names the end user already linked to a contact.
+    `search`, you get the contacts whose name matches. Without it, you get a
+    page of 100 in name order. `endUser` names the end user already linked to
+    a contact.
 
-    Answers `409` while the account has no working Xero connection, and `502`
-    when Xero cannot be read just now.
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Args:
         search (str | Unset):
@@ -194,11 +195,12 @@ def sync(
      >**Required Scope(s):** integrations:read
 
     Contacts in your Xero organisation, to link an end user to. With
-    `search`, the contacts whose name matches; without it, a page of 100 in
-    name order. `endUser` names the end user already linked to a contact.
+    `search`, you get the contacts whose name matches. Without it, you get a
+    page of 100 in name order. `endUser` names the end user already linked to
+    a contact.
 
-    Answers `409` while the account has no working Xero connection, and `502`
-    when Xero cannot be read just now.
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Args:
         search (str | Unset):
@@ -232,11 +234,12 @@ async def asyncio_detailed(
      >**Required Scope(s):** integrations:read
 
     Contacts in your Xero organisation, to link an end user to. With
-    `search`, the contacts whose name matches; without it, a page of 100 in
-    name order. `endUser` names the end user already linked to a contact.
+    `search`, you get the contacts whose name matches. Without it, you get a
+    page of 100 in name order. `endUser` names the end user already linked to
+    a contact.
 
-    Answers `409` while the account has no working Xero connection, and `502`
-    when Xero cannot be read just now.
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Args:
         search (str | Unset):
@@ -275,11 +278,12 @@ async def asyncio(
      >**Required Scope(s):** integrations:read
 
     Contacts in your Xero organisation, to link an end user to. With
-    `search`, the contacts whose name matches; without it, a page of 100 in
-    name order. `endUser` names the end user already linked to a contact.
+    `search`, you get the contacts whose name matches. Without it, you get a
+    page of 100 in name order. `endUser` names the end user already linked to
+    a contact.
 
-    Answers `409` while the account has no working Xero connection, and `502`
-    when Xero cannot be read just now.
+    The call answers `409` while the account has no working Xero connection.
+    It answers `502` when we cannot read Xero just now.
 
     Args:
         search (str | Unset):

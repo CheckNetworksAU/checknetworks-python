@@ -115,10 +115,11 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Invoices the bill run held instead of sending, because something on
-    them had no price, oldest first. Nothing is posted to the end user's
-    account or emailed while one is held. Release it as it stands, or price
-    what is listed in `unpriced` and rerun it.
+    Lists the invoices the bill run held instead of sending, oldest first.
+    Each one is held because something on it had no price. While an invoice
+    is held, we post nothing to the end user's account and email nothing.
+    Release it as it stands, or price what is listed in `unpriced` and rerun
+    it.
 
     Args:
         page (int | Unset):
@@ -156,10 +157,11 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Invoices the bill run held instead of sending, because something on
-    them had no price, oldest first. Nothing is posted to the end user's
-    account or emailed while one is held. Release it as it stands, or price
-    what is listed in `unpriced` and rerun it.
+    Lists the invoices the bill run held instead of sending, oldest first.
+    Each one is held because something on it had no price. While an invoice
+    is held, we post nothing to the end user's account and email nothing.
+    Release it as it stands, or price what is listed in `unpriced` and rerun
+    it.
 
     Args:
         page (int | Unset):
@@ -192,10 +194,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Invoices the bill run held instead of sending, because something on
-    them had no price, oldest first. Nothing is posted to the end user's
-    account or emailed while one is held. Release it as it stands, or price
-    what is listed in `unpriced` and rerun it.
+    Lists the invoices the bill run held instead of sending, oldest first.
+    Each one is held because something on it had no price. While an invoice
+    is held, we post nothing to the end user's account and email nothing.
+    Release it as it stands, or price what is listed in `unpriced` and rerun
+    it.
 
     Args:
         page (int | Unset):
@@ -233,10 +236,11 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Invoices the bill run held instead of sending, because something on
-    them had no price, oldest first. Nothing is posted to the end user's
-    account or emailed while one is held. Release it as it stands, or price
-    what is listed in `unpriced` and rerun it.
+    Lists the invoices the bill run held instead of sending, oldest first.
+    Each one is held because something on it had no price. While an invoice
+    is held, we post nothing to the end user's account and email nothing.
+    Release it as it stands, or price what is listed in `unpriced` and rerun
+    it.
 
     Args:
         page (int | Unset):

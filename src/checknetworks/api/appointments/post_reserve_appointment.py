@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_reserve_appointment_body import PostReserveAppointmentBody
 from ...models.post_reserve_appointment_response_201 import PostReserveAppointmentResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostReserveAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -141,7 +143,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostReserveAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostReserveAppointmentResponse201]:
     """ Create an appointment within NBN
@@ -150,23 +152,23 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserves an appointment slot and answers the appointment. Use
-    /appointments/query/new to find an available slot first. A reserved
-    install appointment is booked by naming it on a Connect order, or by
-    /orders/add_appointment for an order already placed.
+    Reserves an appointment slot and answers the appointment. Find an
+    available slot first with /appointments/query/new. To book a reserved
+    install appointment, name it on a Connect order. For an order already
+    placed, use /orders/add_appointment.
 
     A Service Restoration appointment needs one of your services at the
-    location. An install appointment comes before the order that books it,
-    so instead an account may hold at most 5 open install reservations
-    (reserved in the last 24 hours and not yet on an order); the sixth is
-    refused with `409` until one is attached or cancelled. It is not a rate
+    location. An install appointment comes before the order that books it. So
+    instead, an account may hold at most 5 open install reservations. These
+    are reserved in the last 24 hours and not yet on an order. The sixth is
+    refused with `409` until one is attached or cancelled. This is not a rate
     limit, so retrying without releasing one gets the same answer.
 
-    The RSP reference at the carrier is ours: `rspReference` cannot be
-    supplied. This call needs an `Idempotency-Key` header.
+    The RSP reference at the carrier is ours, so you cannot send
+    `rspReference`. This call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostReserveAppointmentBody):
 
     Raises:
@@ -194,7 +196,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostReserveAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostReserveAppointmentResponse201 | None:
     """ Create an appointment within NBN
@@ -203,23 +205,23 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserves an appointment slot and answers the appointment. Use
-    /appointments/query/new to find an available slot first. A reserved
-    install appointment is booked by naming it on a Connect order, or by
-    /orders/add_appointment for an order already placed.
+    Reserves an appointment slot and answers the appointment. Find an
+    available slot first with /appointments/query/new. To book a reserved
+    install appointment, name it on a Connect order. For an order already
+    placed, use /orders/add_appointment.
 
     A Service Restoration appointment needs one of your services at the
-    location. An install appointment comes before the order that books it,
-    so instead an account may hold at most 5 open install reservations
-    (reserved in the last 24 hours and not yet on an order); the sixth is
-    refused with `409` until one is attached or cancelled. It is not a rate
+    location. An install appointment comes before the order that books it. So
+    instead, an account may hold at most 5 open install reservations. These
+    are reserved in the last 24 hours and not yet on an order. The sixth is
+    refused with `409` until one is attached or cancelled. This is not a rate
     limit, so retrying without releasing one gets the same answer.
 
-    The RSP reference at the carrier is ours: `rspReference` cannot be
-    supplied. This call needs an `Idempotency-Key` header.
+    The RSP reference at the carrier is ours, so you cannot send
+    `rspReference`. This call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostReserveAppointmentBody):
 
     Raises:
@@ -242,7 +244,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostReserveAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostReserveAppointmentResponse201]:
     """ Create an appointment within NBN
@@ -251,23 +253,23 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserves an appointment slot and answers the appointment. Use
-    /appointments/query/new to find an available slot first. A reserved
-    install appointment is booked by naming it on a Connect order, or by
-    /orders/add_appointment for an order already placed.
+    Reserves an appointment slot and answers the appointment. Find an
+    available slot first with /appointments/query/new. To book a reserved
+    install appointment, name it on a Connect order. For an order already
+    placed, use /orders/add_appointment.
 
     A Service Restoration appointment needs one of your services at the
-    location. An install appointment comes before the order that books it,
-    so instead an account may hold at most 5 open install reservations
-    (reserved in the last 24 hours and not yet on an order); the sixth is
-    refused with `409` until one is attached or cancelled. It is not a rate
+    location. An install appointment comes before the order that books it. So
+    instead, an account may hold at most 5 open install reservations. These
+    are reserved in the last 24 hours and not yet on an order. The sixth is
+    refused with `409` until one is attached or cancelled. This is not a rate
     limit, so retrying without releasing one gets the same answer.
 
-    The RSP reference at the carrier is ours: `rspReference` cannot be
-    supplied. This call needs an `Idempotency-Key` header.
+    The RSP reference at the carrier is ours, so you cannot send
+    `rspReference`. This call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostReserveAppointmentBody):
 
     Raises:
@@ -295,7 +297,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostReserveAppointmentBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostReserveAppointmentResponse201 | None:
     """ Create an appointment within NBN
@@ -304,23 +306,23 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserves an appointment slot and answers the appointment. Use
-    /appointments/query/new to find an available slot first. A reserved
-    install appointment is booked by naming it on a Connect order, or by
-    /orders/add_appointment for an order already placed.
+    Reserves an appointment slot and answers the appointment. Find an
+    available slot first with /appointments/query/new. To book a reserved
+    install appointment, name it on a Connect order. For an order already
+    placed, use /orders/add_appointment.
 
     A Service Restoration appointment needs one of your services at the
-    location. An install appointment comes before the order that books it,
-    so instead an account may hold at most 5 open install reservations
-    (reserved in the last 24 hours and not yet on an order); the sixth is
-    refused with `409` until one is attached or cancelled. It is not a rate
+    location. An install appointment comes before the order that books it. So
+    instead, an account may hold at most 5 open install reservations. These
+    are reserved in the last 24 hours and not yet on an order. The sixth is
+    refused with `409` until one is attached or cancelled. This is not a rate
     limit, so retrying without releasing one gets the same answer.
 
-    The RSP reference at the carrier is ours: `rspReference` cannot be
-    supplied. This call needs an `Idempotency-Key` header.
+    The RSP reference at the carrier is ours, so you cannot send
+    `rspReference`. This call needs an `Idempotency-Key` header.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostReserveAppointmentBody):
 
     Raises:

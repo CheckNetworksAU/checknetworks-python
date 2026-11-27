@@ -130,17 +130,18 @@ def sync_detailed(
 ) -> Response[AddFaxPlanNumberResponse201 | Error]:
     """ Add a Number to a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Puts one of your active numbers on the plan. From then on it can send and
     receive faxes, and it has no separate monthly number charge.
 
-    Refused with `422` when:
-      - the number is already on a fax plan (move it instead);
-      - the plan is a Fax Bundle that already has its one number;
-      - the plan is for an end user and the number is not on that end user's
-        services;
-      - the plan is closed.
+    The call answers `422` in these cases:
+
+    - The number is already on a fax plan. Move it instead.
+    - The plan is a Fax Bundle that already has its one number.
+    - The plan is for an end user and the number is not on that end user's
+      services.
+    - The plan is closed.
 
     Args:
         plan_id (UUID):
@@ -179,17 +180,18 @@ def sync(
 ) -> AddFaxPlanNumberResponse201 | Error | None:
     """ Add a Number to a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Puts one of your active numbers on the plan. From then on it can send and
     receive faxes, and it has no separate monthly number charge.
 
-    Refused with `422` when:
-      - the number is already on a fax plan (move it instead);
-      - the plan is a Fax Bundle that already has its one number;
-      - the plan is for an end user and the number is not on that end user's
-        services;
-      - the plan is closed.
+    The call answers `422` in these cases:
+
+    - The number is already on a fax plan. Move it instead.
+    - The plan is a Fax Bundle that already has its one number.
+    - The plan is for an end user and the number is not on that end user's
+      services.
+    - The plan is closed.
 
     Args:
         plan_id (UUID):
@@ -223,17 +225,18 @@ async def asyncio_detailed(
 ) -> Response[AddFaxPlanNumberResponse201 | Error]:
     """ Add a Number to a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Puts one of your active numbers on the plan. From then on it can send and
     receive faxes, and it has no separate monthly number charge.
 
-    Refused with `422` when:
-      - the number is already on a fax plan (move it instead);
-      - the plan is a Fax Bundle that already has its one number;
-      - the plan is for an end user and the number is not on that end user's
-        services;
-      - the plan is closed.
+    The call answers `422` in these cases:
+
+    - The number is already on a fax plan. Move it instead.
+    - The plan is a Fax Bundle that already has its one number.
+    - The plan is for an end user and the number is not on that end user's
+      services.
+    - The plan is closed.
 
     Args:
         plan_id (UUID):
@@ -272,17 +275,18 @@ async def asyncio(
 ) -> AddFaxPlanNumberResponse201 | Error | None:
     """ Add a Number to a Fax Plan
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:create
 
     Puts one of your active numbers on the plan. From then on it can send and
     receive faxes, and it has no separate monthly number charge.
 
-    Refused with `422` when:
-      - the number is already on a fax plan (move it instead);
-      - the plan is a Fax Bundle that already has its one number;
-      - the plan is for an end user and the number is not on that end user's
-        services;
-      - the plan is closed.
+    The call answers `422` in these cases:
+
+    - The number is already on a fax plan. Move it instead.
+    - The plan is a Fax Bundle that already has its one number.
+    - The plan is for an end user and the number is not on that end user's
+      services.
+    - The plan is closed.
 
     Args:
         plan_id (UUID):

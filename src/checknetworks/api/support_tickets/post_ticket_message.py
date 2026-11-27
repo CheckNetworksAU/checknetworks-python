@@ -143,10 +143,10 @@ def sync_detailed(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket automatically re-opens it. To attach files,
-    send `multipart/form-data` with an `attachments[]` field. `body` is
-    required unless `attachments[]` is sent: a reply may be just a file,
-    such as a screenshot or a log.
+    resolved or closed ticket re-opens it. To attach files, send
+    `multipart/form-data` with an `attachments[]` field. `body` is required
+    unless you send `attachments[]`. A reply can be just a file, such as a
+    screenshot or a log.
 
     Args:
         ticket_ref (str):
@@ -187,10 +187,10 @@ def sync(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket automatically re-opens it. To attach files,
-    send `multipart/form-data` with an `attachments[]` field. `body` is
-    required unless `attachments[]` is sent: a reply may be just a file,
-    such as a screenshot or a log.
+    resolved or closed ticket re-opens it. To attach files, send
+    `multipart/form-data` with an `attachments[]` field. `body` is required
+    unless you send `attachments[]`. A reply can be just a file, such as a
+    screenshot or a log.
 
     Args:
         ticket_ref (str):
@@ -226,10 +226,10 @@ async def asyncio_detailed(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket automatically re-opens it. To attach files,
-    send `multipart/form-data` with an `attachments[]` field. `body` is
-    required unless `attachments[]` is sent: a reply may be just a file,
-    such as a screenshot or a log.
+    resolved or closed ticket re-opens it. To attach files, send
+    `multipart/form-data` with an `attachments[]` field. `body` is required
+    unless you send `attachments[]`. A reply can be just a file, such as a
+    screenshot or a log.
 
     Args:
         ticket_ref (str):
@@ -270,10 +270,10 @@ async def asyncio(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket automatically re-opens it. To attach files,
-    send `multipart/form-data` with an `attachments[]` field. `body` is
-    required unless `attachments[]` is sent: a reply may be just a file,
-    such as a screenshot or a log.
+    resolved or closed ticket re-opens it. To attach files, send
+    `multipart/form-data` with an `attachments[]` field. `body` is required
+    unless you send `attachments[]`. A reply can be just a file, such as a
+    screenshot or a log.
 
     Args:
         ticket_ref (str):

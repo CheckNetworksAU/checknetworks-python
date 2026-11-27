@@ -24,22 +24,22 @@ T = TypeVar("T", bound="CreditPosition")
 
 @_attrs_define
 class CreditPosition:
-    """ Where your account stands with us, with the same meaning on a prepaid and a postpaid account. `amountOwed` includes
-    GST, as your invoices do. The credit line is read as credit control reads it and the portal dashboard shows it:
+    """ Where your account stands with us. It means the same on a prepaid and a postpaid account. `amountOwed` includes GST,
+    as your invoices do. The credit line is read as credit control reads it and the portal dashboard shows it. It is
     without GST, and credit used is what you owe plus usage not yet invoiced. Your services are held when
     `availableCredit` reaches zero.
 
         Attributes:
             account_type (CreditPositionAccountType | Unset):
             amount_owed (str | Unset): What you owe us on invoices, less payments and credits, with GST. Positive when you
-                owe us; negative when you hold credit with us. Example: 125.00.
+                owe us. Negative when you hold credit with us. Example: 125.00.
             credit_limit (str | Unset): Your credit limit with us, without GST. Two decimals. Example: 5000.00.
-            credit_used (str | Unset): How much of the credit limit is used, without GST: what you owe plus usage not yet
-                invoiced. Never below `0.00`. Example: 1130.00.
+            credit_used (str | Unset): How much of the credit limit is used, without GST. It is what you owe plus usage not
+                yet invoiced. Never below `0.00`. Example: 1130.00.
             available_credit (str | Unset): The credit limit less credit used, without GST. Below zero when you are over
                 your limit. Example: 3870.00.
-            credit_used_percent (int | Unset): Credit used as a whole percentage of the limit, the figure the credit
-                warnings at 80, 90, 95 and 100% are sent on. Example: 22.
+            credit_used_percent (int | Unset): Credit used as a whole percentage of the limit. We send credit warnings at
+                80, 90, 95 and 100% of this figure. Example: 22.
      """
 
     account_type: CreditPositionAccountType | Unset = UNSET

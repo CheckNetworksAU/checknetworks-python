@@ -32,26 +32,27 @@ T = TypeVar("T", bound="GetAccountResponse200ResultFeatures")
 
 @_attrs_define
 class GetAccountResponse200ResultFeatures:
-    """ What your account may order and use, so a call that would be refused can be predicted from this read. An order is
-    accepted only when its product is `true` in `orderable`, `orderChecksOutstanding` is empty and `ordersHeld` is
-    false; otherwise every order answers 403.
+    """ What your account may order and use. You can tell from this whether a call would be refused. We accept an order only
+    when its product is `true` in `orderable`, `orderChecksOutstanding` is empty and `ordersHeld` is false. Otherwise
+    every order answers 403.
 
         Attributes:
             orderable (GetAccountResponse200ResultFeaturesOrderable | Unset): Each product and whether your account may
-                order it. A product that is `false` answers 403 on its order routes; your account manager can enable it. A voice
+                order it. A product that is `false` answers 403 on its order routes. Your account manager can enable it. A voice
                 product that needs numbers is `false` while numbers are.
             order_checks_outstanding (list[GetAccountResponse200ResultFeaturesOrderChecksOutstandingItem] | Unset): The
                 onboarding checks still to pass before your account may order anything. Empty when every check has passed or
                 been waived.
-            orders_held (bool | Unset): True while every order is refused because your account is on hold: a hold on your
-                outbound calls, or a suspension. `ordersHeldReason` says which. Contact support to have a hold reviewed.
+            orders_held (bool | Unset): True while every order is refused because your account is on hold. The hold is on
+                your outbound calls, or it is a suspension. `ordersHeldReason` says which. Contact support to have a hold
+                reviewed.
             orders_held_reason (GetAccountResponse200ResultFeaturesOrdersHeldReasonType1 |
                 GetAccountResponse200ResultFeaturesOrdersHeldReasonType2Type1 |
                 GetAccountResponse200ResultFeaturesOrdersHeldReasonType3Type1 | None | Unset): Why orders are held, or null when
-                they are not: `spend_velocity` (call spend rose unusually fast), `calling_pattern` (an unusual calling pattern),
-                `credit` (over your credit limit) or `suspended`.
-            number_types (list[str] | Unset): The number types a number order takes (the `type` of [Search Available
-                Numbers](#tag/Numbers/operation/search_available_numbers)). Empty while numbers are not orderable.
+                they are not. `spend_velocity` means call spend rose unusually fast. `calling_pattern` means an unusual calling
+                pattern. `credit` means you are over your credit limit. `suspended` means the account is suspended.
+            number_types (list[str] | Unset): The number types a number order takes. They are the `type` of [Search
+                Available Numbers](#tag/Numbers/operation/search_available_numbers). Empty while numbers are not orderable.
             retail_billing (bool | Unset): Your account bills its own end users. While false, the `retail:*` and `retail-
                 cases:*` routes answer 404.
             end_user_portal (bool | Unset): Your end users have their own portal on your hostname.

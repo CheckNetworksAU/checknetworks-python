@@ -122,8 +122,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change any of your end-user invoice settings. Send only the fields to
-    change; null clears a field that can be blank. The next end-user
+    Changes any of your end-user invoice settings. Send only the fields to
+    change. Send null to clear a field that can be blank. The next end-user
     invoice uses the new values.
 
     The running invoice number changes only when you send
@@ -166,8 +166,8 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Change any of your end-user invoice settings. Send only the fields to
-    change; null clears a field that can be blank. The next end-user
+    Changes any of your end-user invoice settings. Send only the fields to
+    change. Send null to clear a field that can be blank. The next end-user
     invoice uses the new values.
 
     The running invoice number changes only when you send
@@ -205,8 +205,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change any of your end-user invoice settings. Send only the fields to
-    change; null clears a field that can be blank. The next end-user
+    Changes any of your end-user invoice settings. Send only the fields to
+    change. Send null to clear a field that can be blank. The next end-user
     invoice uses the new values.
 
     The running invoice number changes only when you send
@@ -249,8 +249,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Change any of your end-user invoice settings. Send only the fields to
-    change; null clears a field that can be blank. The next end-user
+    Changes any of your end-user invoice settings. Send only the fields to
+    change. Send null to clear a field that can be blank. The next end-user
     invoice uses the new values.
 
     The running invoice number changes only when you send

@@ -23,12 +23,12 @@ T = TypeVar("T", bound="PostDelayedOrderNoteBody")
 class PostDelayedOrderNoteBody:
     """ 
         Attributes:
-            reference (str): Reference # of the Pending Order to attach this note to.
+            reference (str): The Reference # of the Pending Order to attach this note to.
                 For Example: "PND000000000000"
-            text (str): The textual contents of the note.
-            author (str | Unset): (Optional) The author to be listed for this note.
-            author_role (str | Unset): (Optional) The role of the author who made this note.
-            author_id (str | Unset): (Optional) The id of the author who made this note.
+            text (str): The text of the note.
+            author (str | Unset): (Optional) The author to list for this note.
+            author_role (str | Unset): (Optional) The role of the author who wrote this note.
+            author_id (str | Unset): (Optional) The id of the author who wrote this note.
      """
 
     reference: str

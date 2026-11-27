@@ -26,8 +26,8 @@ class GetCreditNoteResponse200ResultLineItemsItem:
         Attributes:
             description (str | Unset):  Example: Rating correction — Mobile calls, January 2024.
             quantity (int | None | Unset):
-            total (str | Unset): Line credit with GST. Deprecated: read `totalIncGst`. Example: 12.50.
-            tax (str | Unset): The GST. Deprecated: read `totalGst`. Example: 1.14.
+            total (str | Unset): The line credit with GST. Deprecated, so read `totalIncGst`. Example: 12.50.
+            tax (str | Unset): The GST. Deprecated, so read `totalGst`. Example: 1.14.
             total_ex_gst (str | Unset):  Example: 11.36.
             total_gst (str | Unset):  Example: 1.14.
             total_inc_gst (str | Unset):  Example: 12.50.

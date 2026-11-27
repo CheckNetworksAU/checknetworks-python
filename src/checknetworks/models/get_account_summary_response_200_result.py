@@ -26,7 +26,7 @@ T = TypeVar("T", bound="GetAccountSummaryResponse200Result")
 class GetAccountSummaryResponse200Result:
     """ 
         Attributes:
-            trunks (int): SIP trunks (residential lines are not counted).
+            trunks (int): Your SIP trunks. Residential lines are not counted.
             numbers (int):
             data_services (GetAccountSummaryResponse200ResultDataServices):
             open_orders (int): Every kind of order still in progress.

@@ -26,8 +26,8 @@ T = TypeVar("T", bound="AddEndUserChargeResponse201")
 class AddEndUserChargeResponse201:
     """ 
         Attributes:
-            result (EndUserCharge | Unset): One of your own charges on an end user's bill. The amount is ex-GST;
-                GST is added on the invoice.
+            result (EndUserCharge | Unset): One of your own charges on an end user's bill. The amount is ex-GST. We
+                add GST on the invoice.
      """
 
     result: EndUserCharge | Unset = UNSET

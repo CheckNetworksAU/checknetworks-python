@@ -125,9 +125,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    One batch, its progress, and one page of its rows in the order you sent
-    them, each with its result once qualified. `page` and `perPage` page the
-    rows. Another account's batch answers `404`.
+    Returns one batch, its progress, and one page of its rows in the order
+    you sent them. Each row has its result once qualified. `page` and
+    `perPage` page the rows. Another account's batch answers `404`.
 
     Args:
         id (UUID):
@@ -168,9 +168,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    One batch, its progress, and one page of its rows in the order you sent
-    them, each with its result once qualified. `page` and `perPage` page the
-    rows. Another account's batch answers `404`.
+    Returns one batch, its progress, and one page of its rows in the order
+    you sent them. Each row has its result once qualified. `page` and
+    `perPage` page the rows. Another account's batch answers `404`.
 
     Args:
         id (UUID):
@@ -206,9 +206,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    One batch, its progress, and one page of its rows in the order you sent
-    them, each with its result once qualified. `page` and `perPage` page the
-    rows. Another account's batch answers `404`.
+    Returns one batch, its progress, and one page of its rows in the order
+    you sent them. Each row has its result once qualified. `page` and
+    `perPage` page the rows. Another account's batch answers `404`.
 
     Args:
         id (UUID):
@@ -249,9 +249,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    One batch, its progress, and one page of its rows in the order you sent
-    them, each with its result once qualified. `page` and `perPage` page the
-    rows. Another account's batch answers `404`.
+    Returns one batch, its progress, and one page of its rows in the order
+    you sent them. Each row has its result once qualified. `page` and
+    `perPage` page the rows. Another account's batch answers `404`.
 
     Args:
         id (UUID):

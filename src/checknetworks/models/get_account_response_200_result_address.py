@@ -22,17 +22,16 @@ T = TypeVar("T", bound="GetAccountResponse200ResultAddress")
 
 @_attrs_define
 class GetAccountResponse200ResultAddress:
-    """ Your Primary Address as we have it on file.
+    """ Your primary address as we have it on file.
 
         Attributes:
-            address1 (None | str | Unset): Address Line 1 for your Primary Address on File. Null when we hold no such line.
-            address2 (None | str | Unset): Address Line 2 for your Primary Address on File. Null when we hold no such line.
-            address3 (None | str | Unset): Address Line 3 for your Primary Address on File. Null when we hold no such line.
-            locality (None | str | Unset): The City/Suburb for your Primary Address on File. Null when we hold no such line.
-            state (None | str | Unset): The State for your Primary Address on File. Null when we hold no such line.
-            postcode (None | str | Unset): The Postcode/Zip Code for your Primary Address on File. Null when we hold no such
-                line.
-            country (None | str | Unset): The Country for your Primary Address on File. Null when we hold no such line.
+            address1 (None | str | Unset): Address line 1. Null when we hold no such line.
+            address2 (None | str | Unset): Address line 2. Null when we hold no such line.
+            address3 (None | str | Unset): Address line 3. Null when we hold no such line.
+            locality (None | str | Unset): The suburb or city. Null when we hold no such line.
+            state (None | str | Unset): The state. Null when we hold no such line.
+            postcode (None | str | Unset): The postcode. Null when we hold no such line.
+            country (None | str | Unset): The country. Null when we hold no such line.
      """
 
     address1: None | str | Unset = UNSET

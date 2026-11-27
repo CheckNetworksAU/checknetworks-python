@@ -38,9 +38,10 @@ class SipTrunkConnection:
             dtmf_mode (SipTrunkConnectionDtmfMode): How DTMF digits travel between the network and the PBX.
             dtmf_warning (None | str): A warning when `dtmfMode` is `inband`, which loses digits on some calls. Null
                 otherwise.
-            number_format (TrunkNumberFormat): How an Australian number is written on calls delivered to a trunk.
-                `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+            number_format (TrunkNumberFormat): How an Australian number is written on calls delivered to a trunk. `national`
+                is `0` plus the national number (`0755501234`). `international` is the international number with a plus
+                (`+61755501234`). `internationalDigits` is the international digits only, with no plus (`61755501234`). Example:
+                international.
             allow_list (list[str] | Unset): The addresses to allow through your firewall for this trunk, read from DNS.
                 Returned by `GET /trunks/{username}` only, not on the list. Empty when DNS could not be read. Example:
                 ['203.0.113.20', '203.0.113.21'].

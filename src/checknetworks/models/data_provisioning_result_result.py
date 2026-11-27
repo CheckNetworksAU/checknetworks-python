@@ -30,22 +30,22 @@ T = TypeVar("T", bound="DataProvisioningResultResult")
 class DataProvisioningResultResult:
     """ 
         Attributes:
-            id (None | str | Unset): The provisioning request reference — track it on GET /data/provisioning/{ref}.
+            id (None | str | Unset): The provisioning request reference. Track it with `GET /data/provisioning/{ref}`.
             order_number (str | Unset): The order the configuration was applied to.
             delivery_mode (DataProvisioningResultResultDeliveryMode | Unset): How the service will be handed to you.
             protocol (DataProvisioningResultResultProtocol | Unset): The Layer 3 session protocol. Null for Layer 2.
             static_ip (bool | None | Unset): Whether the IPv4 address is held stable. Null for Layer 2.
             ipv6 (bool | None | Unset): Whether IPv6 will be provisioned. Null for Layer 2.
-            pppoe_username (None | str | Unset): PPPoE only — the full login the CPE dials with, once it exists. Null until
+            pppoe_username (None | str | Unset): PPPoE only. The full login the CPE dials with, once it exists. Null until
                 the carrier accepts the order and the service is built.
-            pppoe_realm (None | str | Unset): PPPoE only — your account's realm.
-            s_tag (int | None | Unset): Layer 2 only — the outer VLAN (S-Tag) your service is handed off on.
-            c_tag (int | None | Unset): Layer 2 only — the inner VLAN (C-Tag) for this service. Null until it is allocated,
+            pppoe_realm (None | str | Unset): PPPoE only. Your account's realm.
+            s_tag (int | None | Unset): Layer 2 only. The outer VLAN (S-Tag) your service is handed off on.
+            c_tag (int | None | Unset): Layer 2 only. The inner VLAN (C-Tag) for this service. Null until we allocate it,
                 unless you chose one.
             status (DataProvisioningResultResultStatus | Unset): Whether the service is built. Pending while the carrier is
-                still working the order; Complete once it is done and the tags are final.
-            handoff (None | str | Unset): Layer 2 only — the interconnect in use, or the string `accountDefault` when your
-                default destination for the POI was chosen.
+                still working the order. Complete once it is done and the tags are final.
+            handoff (None | str | Unset): Layer 2 only. The interconnect in use, or the string `accountDefault` when we used
+                your default destination for the POI.
      """
 
     id: None | str | Unset = UNSET

@@ -125,9 +125,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Sends the last decision again, exactly as it was asked, after
-    `resolution.error` says it could not be completed. With no failed
-    decision to send, or one still in progress, it is a 409.
+    Sends the last decision again, exactly as you asked for it. Use it after
+    `resolution.error` says the decision could not be completed. With no
+    failed decision to send, or one still in progress, it answers 409.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
@@ -169,9 +169,9 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Sends the last decision again, exactly as it was asked, after
-    `resolution.error` says it could not be completed. With no failed
-    decision to send, or one still in progress, it is a 409.
+    Sends the last decision again, exactly as you asked for it. Use it after
+    `resolution.error` says the decision could not be completed. With no
+    failed decision to send, or one still in progress, it answers 409.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
@@ -208,9 +208,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Sends the last decision again, exactly as it was asked, after
-    `resolution.error` says it could not be completed. With no failed
-    decision to send, or one still in progress, it is a 409.
+    Sends the last decision again, exactly as you asked for it. Use it after
+    `resolution.error` says the decision could not be completed. With no
+    failed decision to send, or one still in progress, it answers 409.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
@@ -252,9 +252,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Sends the last decision again, exactly as it was asked, after
-    `resolution.error` says it could not be completed. With no failed
-    decision to send, or one still in progress, it is a 409.
+    Sends the last decision again, exactly as you asked for it. Use it after
+    `resolution.error` says the decision could not be completed. With no
+    failed decision to send, or one still in progress, it answers 409.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for

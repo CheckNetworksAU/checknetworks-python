@@ -11,6 +11,7 @@ from ... import errors
 from ...models.bulk_numbers_body import BulkNumbersBody
 from ...models.bulk_numbers_response_202 import BulkNumbersResponse202
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: BulkNumbersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,42 +122,42 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkNumbersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[BulkNumbersResponse202 | Error]:
     """ Change Many Numbers
 
      >**Required Scope(s):** voice:update, and voice:delete for `release`
 
-    Release, route or re-address up to 100 numbers in one call. Each number
-    goes through the same checks as the single call, and gets its own
-    result: one number refused never stops the rest.
+    Releases, routes or re-addresses up to 100 numbers in one call. Each number
+    goes through the same checks as the single call and gets its own result.
+    One refused number never stops the rest.
 
-    - `release`: as `DELETE /numbers/{number}`, which says what a release
-      does: billing stops, the number cools off for 30 days before anyone
-      can order it, and the API has no undo. A number Check Networks has
-      suspended, one a trunk presents as its default caller ID, or one whose
-      release is already asked for, is skipped with the reason. Each release
+    - `release` works as `DELETE /numbers/{number}`, which says what a release
+      does. Billing stops. The number cools off for 30 days before anyone
+      can order it. The API has no undo. We skip a number Check Networks has
+      suspended, one a trunk presents as its default caller ID, and one whose
+      release is already asked for. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
-    - `route`: every number straight to `trunk` (a `sipUsername`), each on its
-      own routing, so the rest of its block is untouched. This replaces any
-      failover, time-of-day or geographic routing the number had.
-    - `emergencyAddress`: every number listed at `emergencyAddressId`. A spare
-      number takes it at once; a number in use has its IPND record changed
+    - `route` sends every number straight to `trunk`, a `sipUsername`. Each
+      number gets its own routing, so the rest of its block is untouched. This
+      replaces any failover, time-of-day or geographic routing the number had.
+    - `emergencyAddress` lists every number at `emergencyAddressId`. A spare
+      number takes it at once. For a number in use, we change its IPND record
       shortly after, as with `PATCH /numbers/{number}`.
 
-    A number that is not yours is skipped. **`Idempotency-Key` is required**
-    (`400` without one): a retry with the same key returns the first call's
-    job instead of releasing or routing again.
+    We skip a number that is not yours. `Idempotency-Key` is required. Without
+    one the call answers `400`. A retry with the same key returns the first
+    call's job instead of releasing or routing again.
 
-    The call does the work before it answers, and answers `202` with the
-    job, `done`, and every number's result; read it again with
-    `GET /numbers/bulk/{jobId}`. The job is saved as each number is done: a
+    The call does the work before it answers. It answers `202` with the job,
+    `done`, and every number's result. Read it again with
+    `GET /numbers/bulk/{jobId}`. We save the job as each number is done. A
     call that stops part way leaves a job that reads `running`, with the
     results of the numbers it reached.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (BulkNumbersBody):
 
     Raises:
@@ -183,42 +185,42 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: BulkNumbersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> BulkNumbersResponse202 | Error | None:
     """ Change Many Numbers
 
      >**Required Scope(s):** voice:update, and voice:delete for `release`
 
-    Release, route or re-address up to 100 numbers in one call. Each number
-    goes through the same checks as the single call, and gets its own
-    result: one number refused never stops the rest.
+    Releases, routes or re-addresses up to 100 numbers in one call. Each number
+    goes through the same checks as the single call and gets its own result.
+    One refused number never stops the rest.
 
-    - `release`: as `DELETE /numbers/{number}`, which says what a release
-      does: billing stops, the number cools off for 30 days before anyone
-      can order it, and the API has no undo. A number Check Networks has
-      suspended, one a trunk presents as its default caller ID, or one whose
-      release is already asked for, is skipped with the reason. Each release
+    - `release` works as `DELETE /numbers/{number}`, which says what a release
+      does. Billing stops. The number cools off for 30 days before anyone
+      can order it. The API has no undo. We skip a number Check Networks has
+      suspended, one a trunk presents as its default caller ID, and one whose
+      release is already asked for. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
-    - `route`: every number straight to `trunk` (a `sipUsername`), each on its
-      own routing, so the rest of its block is untouched. This replaces any
-      failover, time-of-day or geographic routing the number had.
-    - `emergencyAddress`: every number listed at `emergencyAddressId`. A spare
-      number takes it at once; a number in use has its IPND record changed
+    - `route` sends every number straight to `trunk`, a `sipUsername`. Each
+      number gets its own routing, so the rest of its block is untouched. This
+      replaces any failover, time-of-day or geographic routing the number had.
+    - `emergencyAddress` lists every number at `emergencyAddressId`. A spare
+      number takes it at once. For a number in use, we change its IPND record
       shortly after, as with `PATCH /numbers/{number}`.
 
-    A number that is not yours is skipped. **`Idempotency-Key` is required**
-    (`400` without one): a retry with the same key returns the first call's
-    job instead of releasing or routing again.
+    We skip a number that is not yours. `Idempotency-Key` is required. Without
+    one the call answers `400`. A retry with the same key returns the first
+    call's job instead of releasing or routing again.
 
-    The call does the work before it answers, and answers `202` with the
-    job, `done`, and every number's result; read it again with
-    `GET /numbers/bulk/{jobId}`. The job is saved as each number is done: a
+    The call does the work before it answers. It answers `202` with the job,
+    `done`, and every number's result. Read it again with
+    `GET /numbers/bulk/{jobId}`. We save the job as each number is done. A
     call that stops part way leaves a job that reads `running`, with the
     results of the numbers it reached.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (BulkNumbersBody):
 
     Raises:
@@ -241,42 +243,42 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: BulkNumbersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[BulkNumbersResponse202 | Error]:
     """ Change Many Numbers
 
      >**Required Scope(s):** voice:update, and voice:delete for `release`
 
-    Release, route or re-address up to 100 numbers in one call. Each number
-    goes through the same checks as the single call, and gets its own
-    result: one number refused never stops the rest.
+    Releases, routes or re-addresses up to 100 numbers in one call. Each number
+    goes through the same checks as the single call and gets its own result.
+    One refused number never stops the rest.
 
-    - `release`: as `DELETE /numbers/{number}`, which says what a release
-      does: billing stops, the number cools off for 30 days before anyone
-      can order it, and the API has no undo. A number Check Networks has
-      suspended, one a trunk presents as its default caller ID, or one whose
-      release is already asked for, is skipped with the reason. Each release
+    - `release` works as `DELETE /numbers/{number}`, which says what a release
+      does. Billing stops. The number cools off for 30 days before anyone
+      can order it. The API has no undo. We skip a number Check Networks has
+      suspended, one a trunk presents as its default caller ID, and one whose
+      release is already asked for. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
-    - `route`: every number straight to `trunk` (a `sipUsername`), each on its
-      own routing, so the rest of its block is untouched. This replaces any
-      failover, time-of-day or geographic routing the number had.
-    - `emergencyAddress`: every number listed at `emergencyAddressId`. A spare
-      number takes it at once; a number in use has its IPND record changed
+    - `route` sends every number straight to `trunk`, a `sipUsername`. Each
+      number gets its own routing, so the rest of its block is untouched. This
+      replaces any failover, time-of-day or geographic routing the number had.
+    - `emergencyAddress` lists every number at `emergencyAddressId`. A spare
+      number takes it at once. For a number in use, we change its IPND record
       shortly after, as with `PATCH /numbers/{number}`.
 
-    A number that is not yours is skipped. **`Idempotency-Key` is required**
-    (`400` without one): a retry with the same key returns the first call's
-    job instead of releasing or routing again.
+    We skip a number that is not yours. `Idempotency-Key` is required. Without
+    one the call answers `400`. A retry with the same key returns the first
+    call's job instead of releasing or routing again.
 
-    The call does the work before it answers, and answers `202` with the
-    job, `done`, and every number's result; read it again with
-    `GET /numbers/bulk/{jobId}`. The job is saved as each number is done: a
+    The call does the work before it answers. It answers `202` with the job,
+    `done`, and every number's result. Read it again with
+    `GET /numbers/bulk/{jobId}`. We save the job as each number is done. A
     call that stops part way leaves a job that reads `running`, with the
     results of the numbers it reached.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (BulkNumbersBody):
 
     Raises:
@@ -304,42 +306,42 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: BulkNumbersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> BulkNumbersResponse202 | Error | None:
     """ Change Many Numbers
 
      >**Required Scope(s):** voice:update, and voice:delete for `release`
 
-    Release, route or re-address up to 100 numbers in one call. Each number
-    goes through the same checks as the single call, and gets its own
-    result: one number refused never stops the rest.
+    Releases, routes or re-addresses up to 100 numbers in one call. Each number
+    goes through the same checks as the single call and gets its own result.
+    One refused number never stops the rest.
 
-    - `release`: as `DELETE /numbers/{number}`, which says what a release
-      does: billing stops, the number cools off for 30 days before anyone
-      can order it, and the API has no undo. A number Check Networks has
-      suspended, one a trunk presents as its default caller ID, or one whose
-      release is already asked for, is skipped with the reason. Each release
+    - `release` works as `DELETE /numbers/{number}`, which says what a release
+      does. Billing stops. The number cools off for 30 days before anyone
+      can order it. The API has no undo. We skip a number Check Networks has
+      suspended, one a trunk presents as its default caller ID, and one whose
+      release is already asked for. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
-    - `route`: every number straight to `trunk` (a `sipUsername`), each on its
-      own routing, so the rest of its block is untouched. This replaces any
-      failover, time-of-day or geographic routing the number had.
-    - `emergencyAddress`: every number listed at `emergencyAddressId`. A spare
-      number takes it at once; a number in use has its IPND record changed
+    - `route` sends every number straight to `trunk`, a `sipUsername`. Each
+      number gets its own routing, so the rest of its block is untouched. This
+      replaces any failover, time-of-day or geographic routing the number had.
+    - `emergencyAddress` lists every number at `emergencyAddressId`. A spare
+      number takes it at once. For a number in use, we change its IPND record
       shortly after, as with `PATCH /numbers/{number}`.
 
-    A number that is not yours is skipped. **`Idempotency-Key` is required**
-    (`400` without one): a retry with the same key returns the first call's
-    job instead of releasing or routing again.
+    We skip a number that is not yours. `Idempotency-Key` is required. Without
+    one the call answers `400`. A retry with the same key returns the first
+    call's job instead of releasing or routing again.
 
-    The call does the work before it answers, and answers `202` with the
-    job, `done`, and every number's result; read it again with
-    `GET /numbers/bulk/{jobId}`. The job is saved as each number is done: a
+    The call does the work before it answers. It answers `202` with the job,
+    `done`, and every number's result. Read it again with
+    `GET /numbers/bulk/{jobId}`. We save the job as each number is done. A
     call that stops part way leaves a job that reads `running`, with the
     results of the numbers it reached.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (BulkNumbersBody):
 
     Raises:

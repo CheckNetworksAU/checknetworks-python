@@ -116,7 +116,7 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -157,7 +157,7 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -193,7 +193,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -234,7 +234,7 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 

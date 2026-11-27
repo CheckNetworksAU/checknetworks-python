@@ -42,111 +42,116 @@ T = TypeVar("T", bound="DataOrderCreate")
 
 @_attrs_define
 class DataOrderCreate:
-    """ A Connect order for any data network. Take each value from the Service Qualification for the location (GET
-    /data/sq/{locId}).
+    """ A Connect order for any data network. Take each value from the Service Qualification for the location, from `GET
+    /data/sq/{locId}`.
 
         Attributes:
-            loc_id (str): The premises: an NBN Location ID (LOC…) or an Opticomm Property ID (OPC…). The location decides
-                which network and product the order is placed as. Example: LOC000079427928.
+            loc_id (str): The premises. It is an NBN Location ID (LOC…) or an Opticomm Property ID (OPC…). The location
+                decides which network and product the order is placed as. Example: LOC000079427928.
             bandwidth_product_sku (str): One of the `availablePlans` SKUs from the Service Qualification. Example: NBN-BW-
                 TC4-L3-100_20-FTP.
             order_reference (str): Your own reference for the order. Sending the same reference again returns the order it
                 already placed rather than placing a second one. Example: ACME-1042.
             informed_consent (bool): Confirms the End User has given Informed Consent for the order.
-            tags (list[str] | Unset): Your own tags on the order, carried to the service it builds (see PUT
-                /data/services/{ref}/tags). Each is trimmed, at most 255 characters, matched ignoring case; at most 20. Checked
-                before anything is sent to the carrier. A retry under the same `orderReference` keeps the tags the order was
-                placed with. Example: ['Site 12'].
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
+            tags (list[str] | Unset): Your own tags on the order. They carry over to the service the order builds. See `PUT
+                /data/services/{ref}/tags`. We trim each tag. A tag can be at most 255 characters, and tags match ignoring case.
+                You can send at most 20. We check them before anything is sent to the carrier. A retry under the same
+                `orderReference` keeps the tags the order was placed with. Example: ['Site 12'].
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
-                replaces the one held; `{}` or null clears it.
-            resource_id (str | Unset): (Optional) One of the `resources` from the Service Qualification: the NTD or OTD
+                replaces the one we hold. `{}` or null clears it.
+            resource_id (str | Unset): Optional. One of the `resources` from the Service Qualification. It is the NTD or OTD
                 port, or the copper pair, the service runs on.
-                Leave it out and we choose: the next free port on an installed NTD; on copper, the one spare pair, or a new line
-                where there is none. Where no NTD is installed, the order waits for an appointment
-                (`order.appointmentRequired`). Where every port is in use, it waits for you to choose a new NTD or a port to
-                take over (`order.ntdFull`): we never order a second NTD unasked. Required on copper with more than one spare
+                Leave it out and we choose. We take the next free port on an installed NTD. On copper we take the one spare
+                pair, or a new line where there is none. Where no NTD is installed, the order waits for an appointment
+                (`order.appointmentRequired`). Where every port is in use, the order waits for you to choose a new NTD or a port
+                to take over (`order.ntdFull`). We never order a second NTD unasked. Required on copper with more than one spare
                 pair. Example: 1-UNI-D2.
-            appointment_id (str | Unset): (Optional) An appointment you reserved for this location, where the order needs a
+            appointment_id (str | Unset): Optional. An appointment you reserved for this location, for an order that needs a
                 technician. Without one, such an order waits for it (see `order.appointmentRequired`). Example: APT000000000000.
-            preferred_appointment_date (datetime.date | Unset): (Optional) The first day you would like a technician, should
-                the order need one: today or later, on your account's time zone (or the one you sent in `CN-Time-Zone`). The
-                order's timeslots read (GET /data/orders/{orderId}/timeslots) starts here. Example: 2026-11-09.
-            pots_interconnect (str | Unset): (Conditional, copper) The Full National Number (FNN) or Unconditioned Local
-                Loop (ULL) of the phone service being transitioned. Required for an Active Service Class 12 pair, and must not
-                be sent otherwise. Example: 0755512345.
-            priority_assist (bool | Unset): (Optional) Sent to the carrier as its priority assist flag. "true" is accepted
-                only for an `endUser` on our Priority Assistance register, or with no `endUser` for your own account or your own
-                end user (made when you register yourself), never another end user's; otherwise the order is refused with a 422
-                on `priorityAssist` before anything is drafted. A `newEndUser` is never on the register. Default: False.
-            end_user (None | str | Unset): (Optional) The end user the service is for, by its public number. The service,
-                its charges and its usage are then theirs, as an order placed in the portal for them. One of your end users that
-                is not archived; any other number is a 422 and no order is placed. Example: 100042.
-            occupancy_document_id (UUID | Unset): (Optional) On an NBN Connect Outstanding, the `id` of a proof of occupancy
-                uploaded with `POST /data/occupancy-documents`, instead of the old service's id: evidence that the end user
-                occupies the premises. It is kept with the order, and each one is used by one order: a retry with the same
-                `orderReference` may name it again. A retry after a call that stopped before the order was sent keeps it with
-                the order before sending it, unless the order already keeps one. Not with `serviceRef`; another account's, or
-                one another order used, is a 422.
-            bundle_id (UUID | Unset): (Optional) An open bundle to add the order to, as a draft that is placed when the
-                bundle is submitted. A bundle that has been submitted, or is not yours, is a 422. A bundle that already holds
-                200 draft orders, the most one may, is a 422 with code `bundle_draft_limit`, and no draft is made.
-            new_end_user (DataOrderCreateNewEndUser | Unset): (Optional) A new end user to make and order for in this one
-                call, instead of `endUser`; never both. It takes the same fields and rules as creating an end user. Both parts
-                are checked before anything is made; if the order is refused, the end user is not kept and the answer is the
-                order's 422. The end user's welcome email goes only once the order is accepted. A retry with the same
+            preferred_appointment_date (datetime.date | Unset): Optional. The first day you would like a technician, if the
+                order needs one. It is today or later, in your account's time zone, or the one you sent in `CN-Time-Zone`. The
+                order's timeslots read (`GET /data/orders/{orderId}/timeslots`) starts here. Example: 2026-11-09.
+            pots_interconnect (str | Unset): Copper only. The Full National Number (FNN) or Unconditioned Local Loop (ULL)
+                of the phone service being transitioned. Required for an Active Service Class 12 pair. Do not send it otherwise.
+                Example: 0755512345.
+            priority_assist (bool | Unset): Optional. We send it to the carrier as its priority assist flag. We accept
+                `true` only for an `endUser` on our Priority Assistance register. With no `endUser`, we accept it for your own
+                account or your own end user, which we make when you register yourself, and never for another end user's.
+                Otherwise we refuse the order with a 422 on `priorityAssist` before anything is drafted. A `newEndUser` is never
+                on the register. Default: False.
+            end_user (None | str | Unset): Optional. The end user the service is for, by its public number. The service, its
+                charges and its usage are then theirs, as for an order placed in the portal for them. It must be one of your end
+                users and not archived. Any other number is a 422 and we place no order. Example: 100042.
+            occupancy_document_id (UUID | Unset): Optional. For an NBN Connect Outstanding, the `id` of a proof of occupancy
+                you uploaded with `POST /data/occupancy-documents`. Send it instead of the old service's id. It is evidence that
+                the end user occupies the premises. We keep it with the order, and one order uses each document. A retry with
+                the same `orderReference` may name it again. A retry after a call that stopped before the order was sent keeps
+                it with the order before sending the order, unless the order already keeps one. Do not send it with
+                `serviceRef`. Another account's document, or one another order used, is a 422.
+            bundle_id (UUID | Unset): Optional. An open bundle to add the order to. The order goes in as a draft, and we
+                place it when the bundle is submitted. A bundle that has been submitted, or is not yours, is a 422. A bundle
+                already holds 200 draft orders at most. Past that it is a 422 with code `bundle_draft_limit`, and we make no
+                draft.
+            new_end_user (DataOrderCreateNewEndUser | Unset): Optional. A new end user to make and order for in this one
+                call. Send it instead of `endUser`, never both. It takes the same fields and rules as creating an end user. We
+                check both parts before we make anything. If we refuse the order, we do not keep the end user, and the answer is
+                the order's 422. The end user's welcome email goes only once we accept the order. A retry with the same
                 Idempotency-Key returns the same end user and order. The response's `endUser` is the new end user's number.
             end_user_type (DataOrderCreateEndUserTypeType1 | DataOrderCreateEndUserTypeType2Type1 |
-                DataOrderCreateEndUserTypeType3Type1 | None | Unset): (Optional) What the carrier is told the premises is. Left
+                DataOrderCreateEndUserTypeType3Type1 | None | Unset): Optional. What we tell the carrier the premises is. Left
                 out, it is taken from the end user's own type, as the portal does.
-            addons (list[DataOrderCreateAddonsType0Item] | None | Unset): (Optional) The add-on products to sell with the
-                service, each with a quantity. Only the add-ons the portal offers for the chosen plan may be sent; any other is
-                a 422. Left out, the order carries the plan's default add-ons, as the portal ticks them; an empty list carries
+            addons (list[DataOrderCreateAddonsType0Item] | None | Unset): Optional. The add-on products to sell with the
+                service, each with a quantity. You can send only the add-ons the portal offers for the chosen plan. Any other is
+                a 422. Left out, the order carries the plan's default add-ons, as the portal ticks them. An empty list carries
                 none. Each starts billing when the carrier accepts the order.
-            restoration_sla_sku (None | str | Unset): (Optional, NBN) The restoration SLA, one the chosen plan allows at
-                this location; the standard SLA when left out. Refused on an Opticomm order. Example: NBN-RSLA-STANDARD.
-            static_ip (bool | Unset): (Optional) A static IPv4 address rather than one from the dynamic pool. A monthly
+            restoration_sla_sku (None | str | Unset): Optional, NBN only. The restoration SLA. It must be one the chosen
+                plan allows at this location. The standard SLA applies when you leave it out. We refuse it on an Opticomm order.
+                Example: NBN-RSLA-STANDARD.
+            static_ip (bool | Unset): Optional. A static IPv4 address, rather than one from the dynamic pool. A monthly
                 charge applies. Default: False.
-            ipv6 (bool | Unset): (Optional) IPv6 (a framed /64 and a delegated prefix). Free, and on unless you turn it off.
-                Default: True.
-            install (DataOrderCreateInstall | Unset): (Optional) How the service reaches the premises:
+            ipv6 (bool | Unset): Optional. IPv6, with a framed /64 and a delegated prefix. It is free, and on unless you
+                turn it off. Default: True.
+            install (DataOrderCreateInstall | Unset): Optional. How the service reaches the premises.
 
-                - `existing`: on a port or pair already there (`resourceId`, or the one we choose).
-                - `new`: a new NTD, OTD or copper pair, where the Service Qualification offers a new install.
-                - `additional`: another NTD, OTD or pair beside the ones in use, where it offers an additional install.
-                - `fibreUplift`: (NBN) a Fibre Uplift, where the Service Qualification says `upliftAvailable`: nbn replaces the
-                premises' copper (FTTN, FTTB or FTTC) access with fibre, on a new NTD. A 12-month term applies.
+                - `existing` is a port or pair already there. Name it in `resourceId`, or we choose.
+                - `new` is a new NTD, OTD or copper pair, where the Service Qualification offers a new install.
+                - `additional` is another NTD, OTD or pair beside the ones in use, where the Service Qualification offers an
+                additional install.
+                - `fibreUplift` is NBN only. It is a Fibre Uplift, where the Service Qualification says `upliftAvailable`. nbn
+                replaces the premises' copper access (FTTN, FTTB or FTTC) with fibre, on a new NTD. A 12-month term applies.
 
-                A `new` or `additional` install takes no `resourceId` and needs a
-                technician appointment, on NBN and Opticomm alike: without an
+                A `new` or `additional` install takes no `resourceId`. It needs a
+                technician appointment, on NBN and Opticomm alike. Without an
                 `appointmentId` the order waits for one (`order.appointmentRequired`).
                 It is a 422 where the location does not offer it.
 
-                A `fibreUplift` takes no `resourceId`, `transferType` or `serviceRef`,
-                and is ordered on an uplift plan: a `bandwidthProductSku` ending
-                `-UPL`. Any other plan is a 422, and an uplift plan on any other order
-                is too. nbn's own uplift qualification (GET
-                /nbn/service_qualification/fibre_uplift) is read again before the
-                order is drafted, and a location it no longer offers is a 422. A
-                technician installs the NTD: without an `appointmentId` the order
-                waits for one (`order.appointmentRequired`). Its timeslots (GET
-                /data/orders/{orderId}/timeslots) are the uplift's own; reserve one
-                with `alternativeTechnology` `Fibre` (POST /nbn/appointments/reserve).
+                A `fibreUplift` takes no `resourceId`, `transferType` or `serviceRef`.
+                You order it on an uplift plan, which is a `bandwidthProductSku` ending
+                `-UPL`. Any other plan is a 422. An uplift plan on any other order is
+                a 422 too. We read nbn's own uplift qualification
+                (`GET /nbn/service_qualification/fibre_uplift`) again before we draft
+                the order. A location it no longer offers is a 422. A technician
+                installs the NTD. Without an `appointmentId` the order waits for one
+                (`order.appointmentRequired`). The timeslots from
+                `GET /data/orders/{orderId}/timeslots` are the uplift's own. Reserve
+                one with `alternativeTechnology` `Fibre` on
+                `POST /nbn/appointments/reserve`.
                  Default: 'existing'.
             transfer_type (DataOrderCreateTransferTypeType1 | DataOrderCreateTransferTypeType2Type1 |
-                DataOrderCreateTransferTypeType3Type1 | None | Unset): (Optional) Take over a service another provider has at
-                the premises, in this one call. On NBN, as the NBN order routes take it, with `serviceRef` and
-                `customerAuthorityDate`. On Opticomm, `Service Transfer` or `Service Transfer Reversal` with
+                DataOrderCreateTransferTypeType3Type1 | None | Unset): Optional. Takes over a service another provider has at
+                the premises, in this one call. On NBN, send it as the NBN order routes take it, with `serviceRef` and
+                `customerAuthorityDate`. On Opticomm, send `Service Transfer` or `Service Transfer Reversal` with
                 `customerAuthorityDate` and no `serviceRef`.
-            service_ref (None | str | Unset): (Conditional, NBN transfer) The AVC of the service being taken over. Example:
+            service_ref (None | str | Unset): The AVC of the service being taken over. For an NBN transfer only. Example:
                 AVC000012345678.
-            customer_authority_date (datetime.date | None | Unset): (Conditional, transfer) The day the end user authorised
-                the transfer. Required with `transferType`. Today or earlier, on your account's time zone (or the one you sent
-                in `CN-Time-Zone`). Example: 2026-11-20.
+            customer_authority_date (datetime.date | None | Unset): The day the end user authorised the transfer. Required
+                with `transferType`. It is today or earlier, in your account's time zone, or the one you sent in `CN-Time-Zone`.
+                Example: 2026-11-20.
      """
 
     loc_id: str

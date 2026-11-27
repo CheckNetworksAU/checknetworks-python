@@ -115,24 +115,23 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusUserOnlineResponse200 | GetDataRadiusUserOnlineResponse202]:
     """ Check Whether a User Is Online
 
-     Whether the user has a session up right now. A session that has stopped
-    reporting accounting is treated as gone.
+     Says whether the user has a session up right now. A session that has
+    stopped reporting accounting counts as gone.
 
-    For a service on Kinetix's RADIUS, the answer is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502
-    rather than guess.
+    For some services we read the answer live on each request. If it cannot
+    be read, the request fails with a 502 rather than guess.
 
     For a service on Opticomm's RADIUS, the answer comes from the latest
-    session check at Opticomm, with `retrievedAt` saying when Opticomm
-    reported it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
-    `status: NotChecked`, and neither online nor offline.
+    session check at Opticomm. `retrievedAt` says when Opticomm reported it.
+    Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
+    `status: NotChecked`, which is neither online nor offline.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, and neither online nor
-    offline.
+    our RADIUS. It answers `status: NotOnOurRadius`, which is neither online
+    nor offline.
 
     Limit: 2 a second and 30 a minute for the account, shared with
     `DELETE /data/radius/{ref}/session`.
@@ -168,24 +167,23 @@ def sync(
 ) -> Error | GetDataRadiusUserOnlineResponse200 | GetDataRadiusUserOnlineResponse202 | None:
     """ Check Whether a User Is Online
 
-     Whether the user has a session up right now. A session that has stopped
-    reporting accounting is treated as gone.
+     Says whether the user has a session up right now. A session that has
+    stopped reporting accounting counts as gone.
 
-    For a service on Kinetix's RADIUS, the answer is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502
-    rather than guess.
+    For some services we read the answer live on each request. If it cannot
+    be read, the request fails with a 502 rather than guess.
 
     For a service on Opticomm's RADIUS, the answer comes from the latest
-    session check at Opticomm, with `retrievedAt` saying when Opticomm
-    reported it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
-    `status: NotChecked`, and neither online nor offline.
+    session check at Opticomm. `retrievedAt` says when Opticomm reported it.
+    Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
+    `status: NotChecked`, which is neither online nor offline.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, and neither online nor
-    offline.
+    our RADIUS. It answers `status: NotOnOurRadius`, which is neither online
+    nor offline.
 
     Limit: 2 a second and 30 a minute for the account, shared with
     `DELETE /data/radius/{ref}/session`.
@@ -216,24 +214,23 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusUserOnlineResponse200 | GetDataRadiusUserOnlineResponse202]:
     """ Check Whether a User Is Online
 
-     Whether the user has a session up right now. A session that has stopped
-    reporting accounting is treated as gone.
+     Says whether the user has a session up right now. A session that has
+    stopped reporting accounting counts as gone.
 
-    For a service on Kinetix's RADIUS, the answer is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502
-    rather than guess.
+    For some services we read the answer live on each request. If it cannot
+    be read, the request fails with a 502 rather than guess.
 
     For a service on Opticomm's RADIUS, the answer comes from the latest
-    session check at Opticomm, with `retrievedAt` saying when Opticomm
-    reported it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
-    `status: NotChecked`, and neither online nor offline.
+    session check at Opticomm. `retrievedAt` says when Opticomm reported it.
+    Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
+    `status: NotChecked`, which is neither online nor offline.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, and neither online nor
-    offline.
+    our RADIUS. It answers `status: NotOnOurRadius`, which is neither online
+    nor offline.
 
     Limit: 2 a second and 30 a minute for the account, shared with
     `DELETE /data/radius/{ref}/session`.
@@ -269,24 +266,23 @@ async def asyncio(
 ) -> Error | GetDataRadiusUserOnlineResponse200 | GetDataRadiusUserOnlineResponse202 | None:
     """ Check Whether a User Is Online
 
-     Whether the user has a session up right now. A session that has stopped
-    reporting accounting is treated as gone.
+     Says whether the user has a session up right now. A session that has
+    stopped reporting accounting counts as gone.
 
-    For a service on Kinetix's RADIUS, the answer is read live from Kinetix
-    on each request. If Kinetix does not answer, the request fails with a 502
-    rather than guess.
+    For some services we read the answer live on each request. If it cannot
+    be read, the request fails with a 502 rather than guess.
 
     For a service on Opticomm's RADIUS, the answer comes from the latest
-    session check at Opticomm, with `retrievedAt` saying when Opticomm
-    reported it. Reading never asks Opticomm: a check is asked for with
-    `POST /data/radius/{ref}/session-check`. While one is on its way this
-    answers `202`: call again after `Retry-After`, or subscribe to
-    `data.radius.sessionRetrieved`. With no check held it answers
-    `status: NotChecked`, and neither online nor offline.
+    session check at Opticomm. `retrievedAt` says when Opticomm reported it.
+    Reading never asks Opticomm. To ask for a check, call
+    `POST /data/radius/{ref}/session-check`. While a check is on its way,
+    this answers `202`. Call again after `Retry-After`, or subscribe to
+    `data.radius.sessionRetrieved`. With no check held, it answers
+    `status: NotChecked`, which is neither online nor offline.
 
     A service handed to you at layer 2 on your interconnect never logs on to
-    our RADIUS: it answers `status: NotOnOurRadius`, and neither online nor
-    offline.
+    our RADIUS. It answers `status: NotOnOurRadius`, which is neither online
+    nor offline.
 
     Limit: 2 a second and 30 a minute for the account, shared with
     `DELETE /data/radius/{ref}/session`.

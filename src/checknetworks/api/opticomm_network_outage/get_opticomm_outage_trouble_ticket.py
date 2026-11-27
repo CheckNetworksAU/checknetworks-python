@@ -127,11 +127,12 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Detail for an unplanned outage — a LIVE carrier read, upstream's
-    `TroubleTicket` document verbatim; `?extended=true` answers the fuller
-    record (condition, reason, estimated restoration, comments), as
-    upstream. Returned only when the outage affects one of your services;
-    its `oacIds` name only your own, and comment authors are omitted.
+    Returns the detail of an unplanned outage. We read it live from the
+    carrier and return the carrier's `TroubleTicket` document as it is.
+    `?extended=true` answers the fuller record, as the carrier does. That is
+    the condition, reason, estimated restoration and comments. We return it
+    only when the outage affects one of your services. Its `oacIds` name
+    only your own, and we leave out comment authors.
 
     Args:
         ott_id (str):
@@ -169,11 +170,12 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Detail for an unplanned outage — a LIVE carrier read, upstream's
-    `TroubleTicket` document verbatim; `?extended=true` answers the fuller
-    record (condition, reason, estimated restoration, comments), as
-    upstream. Returned only when the outage affects one of your services;
-    its `oacIds` name only your own, and comment authors are omitted.
+    Returns the detail of an unplanned outage. We read it live from the
+    carrier and return the carrier's `TroubleTicket` document as it is.
+    `?extended=true` answers the fuller record, as the carrier does. That is
+    the condition, reason, estimated restoration and comments. We return it
+    only when the outage affects one of your services. Its `oacIds` name
+    only your own, and we leave out comment authors.
 
     Args:
         ott_id (str):
@@ -206,11 +208,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Detail for an unplanned outage — a LIVE carrier read, upstream's
-    `TroubleTicket` document verbatim; `?extended=true` answers the fuller
-    record (condition, reason, estimated restoration, comments), as
-    upstream. Returned only when the outage affects one of your services;
-    its `oacIds` name only your own, and comment authors are omitted.
+    Returns the detail of an unplanned outage. We read it live from the
+    carrier and return the carrier's `TroubleTicket` document as it is.
+    `?extended=true` answers the fuller record, as the carrier does. That is
+    the condition, reason, estimated restoration and comments. We return it
+    only when the outage affects one of your services. Its `oacIds` name
+    only your own, and we leave out comment authors.
 
     Args:
         ott_id (str):
@@ -248,11 +251,12 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Detail for an unplanned outage — a LIVE carrier read, upstream's
-    `TroubleTicket` document verbatim; `?extended=true` answers the fuller
-    record (condition, reason, estimated restoration, comments), as
-    upstream. Returned only when the outage affects one of your services;
-    its `oacIds` name only your own, and comment authors are omitted.
+    Returns the detail of an unplanned outage. We read it live from the
+    carrier and return the carrier's `TroubleTicket` document as it is.
+    `?extended=true` answers the fuller record, as the carrier does. That is
+    the condition, reason, estimated restoration and comments. We return it
+    only when the outage affects one of your services. Its `oacIds` name
+    only your own, and we leave out comment authors.
 
     Args:
         ott_id (str):

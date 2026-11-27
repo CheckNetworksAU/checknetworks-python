@@ -30,9 +30,9 @@ class ProductResultDeletion:
             deleted_date_time (datetime.datetime | Unset): When the Product Instance was Deleted
             deleted_method (ProductResultDeletionDeletedMethod | Unset): Why/How this Product Instance was Deleted. Example:
                 Disconnect.
-            gaining_access_seeker (str | Unset): The nbn Reference of the Access Seeker that this service transferred to.
-                Associated with the EPID MNP Allocated Value 4-Character reference.
-                For 'Service Transfer' and 'Service Transfer Reversal'.
+            gaining_access_seeker (str | Unset): The nbn reference of the Access Seeker this service transferred to. It
+                matches the 4-character EPID MNP Allocated Value reference.
+                It applies to 'Service Transfer' and 'Service Transfer Reversal'.
      """
 
     deleted_date_time: datetime.datetime | Unset = UNSET

@@ -29,7 +29,7 @@ class HealthCategory:
         Attributes:
             type_ (str | Unset): The group, such as `OperationalStatus`, `Speed`, `Dropouts`, `Cpe`,
                 `SeamLessRateAdaptation`, `InHomeWiring`, `DynamicLineManagement` or `Outage`. Which groups appear depends on
-                the access technology, and nbn may add more. Example: Speed.
+                the access technology. nbn may add more. Example: Speed.
             version (str | Unset):  Example: 1.0.
             health_category_item (list[HealthCategoryItem] | Unset):
      """

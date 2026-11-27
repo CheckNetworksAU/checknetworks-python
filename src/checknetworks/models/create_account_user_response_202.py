@@ -26,8 +26,8 @@ T = TypeVar("T", bound="CreateAccountUserResponse202")
 class CreateAccountUserResponse202:
     """ 
         Attributes:
-            result (CreateAccountUserResponse202Result | Unset): The pending invitation. It has no user id yet: the login,
-                with its own `id` in `GET /account/users`, exists once the invitation is accepted.
+            result (CreateAccountUserResponse202Result | Unset): The pending invitation. It has no user id yet. The login
+                exists once the invitation is accepted, and then has its own `id` in `GET /account/users`.
      """
 
     result: CreateAccountUserResponse202Result | Unset = UNSET

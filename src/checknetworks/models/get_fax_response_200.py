@@ -25,8 +25,8 @@ T = TypeVar("T", bound="GetFaxResponse200")
 class GetFaxResponse200:
     """ 
         Attributes:
-            result (FaxDocument): One fax sent or received on your numbers, as Fax History in the portal shows it. Metadata
-                only: never the document or a link to it.
+            result (FaxDocument): One fax sent or received on your numbers, as Fax History in the portal shows it. It holds
+                metadata only, never the document or a link to it.
      """
 
     result: FaxDocument

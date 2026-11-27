@@ -27,7 +27,7 @@ class ListActiveCallsResponse200:
     """ 
         Attributes:
             per_page (int | Unset):
-            next_cursor (None | str | Unset): Pass back as `cursor` for the next page; `null` on the last page.
+            next_cursor (None | str | Unset): Pass back as `cursor` for the next page. It is `null` on the last page.
             results (list[ListActiveCallsResponse200ResultsItem] | Unset):
      """
 

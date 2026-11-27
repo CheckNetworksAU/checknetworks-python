@@ -89,7 +89,7 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One group on our invoice, with the services in it.
+    Returns one group on our invoice, with the services in it.
 
     Args:
         group_id (UUID):
@@ -124,7 +124,7 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    One group on our invoice, with the services in it.
+    Returns one group on our invoice, with the services in it.
 
     Args:
         group_id (UUID):
@@ -154,7 +154,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One group on our invoice, with the services in it.
+    Returns one group on our invoice, with the services in it.
 
     Args:
         group_id (UUID):
@@ -189,7 +189,7 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    One group on our invoice, with the services in it.
+    Returns one group on our invoice, with the services in it.
 
     Args:
         group_id (UUID):

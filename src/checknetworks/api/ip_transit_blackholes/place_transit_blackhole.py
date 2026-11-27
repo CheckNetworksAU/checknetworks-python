@@ -136,26 +136,27 @@ def sync_detailed(
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
     """ Blackhole an Address (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:create` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:create` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:create
 
-    Drop all traffic to one of the service's addresses, to stop an attack on
-    it reaching your service. The traffic is dropped at our border within a
-    minute or two. It is not signalled to our upstream carriers.
+    Drops all traffic to one of the service's addresses, to stop an attack on
+    it reaching your service. We drop the traffic at our border within a
+    minute or two. We do not signal it beyond our network.
 
     The blackhole must be:
       - **One address**, IPv4 or IPv6, with no prefix length.
       - **Inside one of the service's own prefixes.** For a BGP service
         ordered with an AS-SET, that includes any route registered under the
-        AS-SET in the routing registry (IRR), which is asked when you place
-        the blackhole. Any other address is refused, and so is every address
-        if the registry cannot be reached: try again, or signal the blackhole
-        over BGP.
+        AS-SET in the routing registry (IRR). We ask the registry when you
+        place the blackhole. We refuse any other address. We refuse every
+        address if we cannot reach the registry. Try again, or signal the
+        blackhole over BGP.
       - **On a live service.**
-      - **Given an expiry**, of at most 24 hours. It lifts by itself then;
-        place it again if the attack is still running.
+      - **Given an expiry**, of at most 24 hours. It lifts by itself then.
+        Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
     one to expire, to place another.
@@ -197,26 +198,27 @@ def sync(
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
     """ Blackhole an Address (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:create` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:create` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:create
 
-    Drop all traffic to one of the service's addresses, to stop an attack on
-    it reaching your service. The traffic is dropped at our border within a
-    minute or two. It is not signalled to our upstream carriers.
+    Drops all traffic to one of the service's addresses, to stop an attack on
+    it reaching your service. We drop the traffic at our border within a
+    minute or two. We do not signal it beyond our network.
 
     The blackhole must be:
       - **One address**, IPv4 or IPv6, with no prefix length.
       - **Inside one of the service's own prefixes.** For a BGP service
         ordered with an AS-SET, that includes any route registered under the
-        AS-SET in the routing registry (IRR), which is asked when you place
-        the blackhole. Any other address is refused, and so is every address
-        if the registry cannot be reached: try again, or signal the blackhole
-        over BGP.
+        AS-SET in the routing registry (IRR). We ask the registry when you
+        place the blackhole. We refuse any other address. We refuse every
+        address if we cannot reach the registry. Try again, or signal the
+        blackhole over BGP.
       - **On a live service.**
-      - **Given an expiry**, of at most 24 hours. It lifts by itself then;
-        place it again if the attack is still running.
+      - **Given an expiry**, of at most 24 hours. It lifts by itself then.
+        Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
     one to expire, to place another.
@@ -253,26 +255,27 @@ async def asyncio_detailed(
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
     """ Blackhole an Address (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:create` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:create` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:create
 
-    Drop all traffic to one of the service's addresses, to stop an attack on
-    it reaching your service. The traffic is dropped at our border within a
-    minute or two. It is not signalled to our upstream carriers.
+    Drops all traffic to one of the service's addresses, to stop an attack on
+    it reaching your service. We drop the traffic at our border within a
+    minute or two. We do not signal it beyond our network.
 
     The blackhole must be:
       - **One address**, IPv4 or IPv6, with no prefix length.
       - **Inside one of the service's own prefixes.** For a BGP service
         ordered with an AS-SET, that includes any route registered under the
-        AS-SET in the routing registry (IRR), which is asked when you place
-        the blackhole. Any other address is refused, and so is every address
-        if the registry cannot be reached: try again, or signal the blackhole
-        over BGP.
+        AS-SET in the routing registry (IRR). We ask the registry when you
+        place the blackhole. We refuse any other address. We refuse every
+        address if we cannot reach the registry. Try again, or signal the
+        blackhole over BGP.
       - **On a live service.**
-      - **Given an expiry**, of at most 24 hours. It lifts by itself then;
-        place it again if the attack is still running.
+      - **Given an expiry**, of at most 24 hours. It lifts by itself then.
+        Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
     one to expire, to place another.
@@ -314,26 +317,27 @@ async def asyncio(
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
     """ Blackhole an Address (Not Available Yet)
 
-     **Not available yet.** IP transit is not offered by API yet: this
-    endpoint answers `404` and `transit:create` cannot be granted until it is.
+     **Not available yet.** IP transit is not offered by API yet. This
+    endpoint answers `404`, and `transit:create` cannot be granted until it
+    is.
 
     >**Required Scope(s):** transit:create
 
-    Drop all traffic to one of the service's addresses, to stop an attack on
-    it reaching your service. The traffic is dropped at our border within a
-    minute or two. It is not signalled to our upstream carriers.
+    Drops all traffic to one of the service's addresses, to stop an attack on
+    it reaching your service. We drop the traffic at our border within a
+    minute or two. We do not signal it beyond our network.
 
     The blackhole must be:
       - **One address**, IPv4 or IPv6, with no prefix length.
       - **Inside one of the service's own prefixes.** For a BGP service
         ordered with an AS-SET, that includes any route registered under the
-        AS-SET in the routing registry (IRR), which is asked when you place
-        the blackhole. Any other address is refused, and so is every address
-        if the registry cannot be reached: try again, or signal the blackhole
-        over BGP.
+        AS-SET in the routing registry (IRR). We ask the registry when you
+        place the blackhole. We refuse any other address. We refuse every
+        address if we cannot reach the registry. Try again, or signal the
+        blackhole over BGP.
       - **On a live service.**
-      - **Given an expiry**, of at most 24 hours. It lifts by itself then;
-        place it again if the attack is still running.
+      - **Given an expiry**, of at most 24 hours. It lifts by itself then.
+        Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
     one to expire, to place another.

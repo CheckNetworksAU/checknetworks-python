@@ -88,10 +88,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The disputes on one invoice, and whether you can raise another: how much
-    is still disputable and when the window closes. `refusal` says why not
-    when `canDispute` is false. While invoice disputes are switched off, this
-    answers `404`.
+    Returns the disputes on one invoice, and whether you can raise another. It
+    shows how much is still disputable and when the window closes. `refusal`
+    says why not when `canDispute` is false. While invoice disputes are
+    switched off, this answers `404`.
 
     Args:
         invoice_id (str):
@@ -126,10 +126,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    The disputes on one invoice, and whether you can raise another: how much
-    is still disputable and when the window closes. `refusal` says why not
-    when `canDispute` is false. While invoice disputes are switched off, this
-    answers `404`.
+    Returns the disputes on one invoice, and whether you can raise another. It
+    shows how much is still disputable and when the window closes. `refusal`
+    says why not when `canDispute` is false. While invoice disputes are
+    switched off, this answers `404`.
 
     Args:
         invoice_id (str):
@@ -159,10 +159,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    The disputes on one invoice, and whether you can raise another: how much
-    is still disputable and when the window closes. `refusal` says why not
-    when `canDispute` is false. While invoice disputes are switched off, this
-    answers `404`.
+    Returns the disputes on one invoice, and whether you can raise another. It
+    shows how much is still disputable and when the window closes. `refusal`
+    says why not when `canDispute` is false. While invoice disputes are
+    switched off, this answers `404`.
 
     Args:
         invoice_id (str):
@@ -197,10 +197,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    The disputes on one invoice, and whether you can raise another: how much
-    is still disputable and when the window closes. `refusal` says why not
-    when `canDispute` is false. While invoice disputes are switched off, this
-    answers `404`.
+    Returns the disputes on one invoice, and whether you can raise another. It
+    shows how much is still disputable and when the window closes. `refusal`
+    says why not when `canDispute` is false. While invoice disputes are
+    switched off, this answers `404`.
 
     Args:
         invoice_id (str):

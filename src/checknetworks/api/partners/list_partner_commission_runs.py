@@ -141,9 +141,9 @@ def sync_detailed(
      >**Required Scope(s):** billing:read
 
     Your partners' monthly commission runs, newest first, as the portal's
-    Partners page lists them. Read only: rates, finalising and recording a
-    payout stay in the portal. While partner commissions are switched off,
-    this answers `404`.
+    Partners page lists them. This is read only. Rates, finalising and
+    recording a payout stay in the portal. While partner commissions are
+    switched off, this answers `404`.
 
     Args:
         partner (UUID | Unset):
@@ -188,9 +188,9 @@ def sync(
      >**Required Scope(s):** billing:read
 
     Your partners' monthly commission runs, newest first, as the portal's
-    Partners page lists them. Read only: rates, finalising and recording a
-    payout stay in the portal. While partner commissions are switched off,
-    this answers `404`.
+    Partners page lists them. This is read only. Rates, finalising and
+    recording a payout stay in the portal. While partner commissions are
+    switched off, this answers `404`.
 
     Args:
         partner (UUID | Unset):
@@ -230,9 +230,9 @@ async def asyncio_detailed(
      >**Required Scope(s):** billing:read
 
     Your partners' monthly commission runs, newest first, as the portal's
-    Partners page lists them. Read only: rates, finalising and recording a
-    payout stay in the portal. While partner commissions are switched off,
-    this answers `404`.
+    Partners page lists them. This is read only. Rates, finalising and
+    recording a payout stay in the portal. While partner commissions are
+    switched off, this answers `404`.
 
     Args:
         partner (UUID | Unset):
@@ -277,9 +277,9 @@ async def asyncio(
      >**Required Scope(s):** billing:read
 
     Your partners' monthly commission runs, newest first, as the portal's
-    Partners page lists them. Read only: rates, finalising and recording a
-    payout stay in the portal. While partner commissions are switched off,
-    this answers `404`.
+    Partners page lists them. This is read only. Rates, finalising and
+    recording a payout stay in the portal. While partner commissions are
+    switched off, this answers `404`.
 
     Args:
         partner (UUID | Unset):

@@ -34,12 +34,12 @@ class WebhookEndUserSpendEventData:
             limit (str): The monthly spend limit, in dollars, GST-inclusive. Example: 100.00.
             spent_ex_gst (str): Spent so far this month without GST, in dollars. Example: 77.27.
             spent_gst (str):  Example: 7.73.
-            spent_inc_gst (str): Spent so far with GST: the figure compared with `limit`. Example: 85.00.
+            spent_inc_gst (str): Spent so far with GST. We compare this figure with `limit`. Example: 85.00.
             currency (str):  Example: AUD.
             percent (int): Whole per cent of the limit spent, rounded down. Example: 85.
             tiers_reached (list[EndUserSpendTiersReachedItem]): The alert tiers (50, 85 and 100 per cent) reached this
                 month. Example: [50, 85].
-            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate; the figure is
+            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate. The figure is
                 their services and charges only.
             tier (WebhookEndUserSpendEventDataTier): The tier this event is for. Each is sent once a month.
             period_start (datetime.date | Unset):  Example: 2026-11-01.

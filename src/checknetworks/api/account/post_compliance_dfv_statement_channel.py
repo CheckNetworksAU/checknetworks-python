@@ -122,9 +122,10 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Add a way for an affected person to reach you, last in order. A web form
+    Adds a way for an affected person to reach you, last in order. A web form
     never counts as reaching a person, so `connectsToIndividual` is stored
-    false for one. 404 while the end-user portal is off on your account.
+    false for one. Answers `404` while the end-user portal is off on your
+    account.
 
     Args:
         idempotency_key (str | Unset):
@@ -162,9 +163,10 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Add a way for an affected person to reach you, last in order. A web form
+    Adds a way for an affected person to reach you, last in order. A web form
     never counts as reaching a person, so `connectsToIndividual` is stored
-    false for one. 404 while the end-user portal is off on your account.
+    false for one. Answers `404` while the end-user portal is off on your
+    account.
 
     Args:
         idempotency_key (str | Unset):
@@ -197,9 +199,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Add a way for an affected person to reach you, last in order. A web form
+    Adds a way for an affected person to reach you, last in order. A web form
     never counts as reaching a person, so `connectsToIndividual` is stored
-    false for one. 404 while the end-user portal is off on your account.
+    false for one. Answers `404` while the end-user portal is off on your
+    account.
 
     Args:
         idempotency_key (str | Unset):
@@ -237,9 +240,10 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Add a way for an affected person to reach you, last in order. A web form
+    Adds a way for an affected person to reach you, last in order. A web form
     never counts as reaching a person, so `connectsToIndividual` is stored
-    false for one. 404 while the end-user portal is off on your account.
+    false for one. Answers `404` while the end-user portal is off on your
+    account.
 
     Args:
         idempotency_key (str | Unset):

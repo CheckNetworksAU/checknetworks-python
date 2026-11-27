@@ -122,9 +122,9 @@ def sync_detailed(
     help page before you use it.
 
     Returns the contacts a family violence safety record masks on every
-    other end-user read. Every call is audited as a reveal, naming this key,
-    whether or not anything was masked. Without this scope, no call shows
-    them.
+    other end-user read. We audit every call as a reveal that names this
+    key, whether or not anything was masked. No call shows these contacts
+    without this scope.
 
     Args:
         end_user (str):
@@ -166,9 +166,9 @@ def sync(
     help page before you use it.
 
     Returns the contacts a family violence safety record masks on every
-    other end-user read. Every call is audited as a reveal, naming this key,
-    whether or not anything was masked. Without this scope, no call shows
-    them.
+    other end-user read. We audit every call as a reveal that names this
+    key, whether or not anything was masked. No call shows these contacts
+    without this scope.
 
     Args:
         end_user (str):
@@ -205,9 +205,9 @@ async def asyncio_detailed(
     help page before you use it.
 
     Returns the contacts a family violence safety record masks on every
-    other end-user read. Every call is audited as a reveal, naming this key,
-    whether or not anything was masked. Without this scope, no call shows
-    them.
+    other end-user read. We audit every call as a reveal that names this
+    key, whether or not anything was masked. No call shows these contacts
+    without this scope.
 
     Args:
         end_user (str):
@@ -249,9 +249,9 @@ async def asyncio(
     help page before you use it.
 
     Returns the contacts a family violence safety record masks on every
-    other end-user read. Every call is audited as a reveal, naming this key,
-    whether or not anything was masked. Without this scope, no call shows
-    them.
+    other end-user read. We audit every call as a reveal that names this
+    key, whether or not anything was masked. No call shows these contacts
+    without this scope.
 
     Args:
         end_user (str):

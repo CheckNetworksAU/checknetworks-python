@@ -109,15 +109,15 @@ def sync_detailed(
 
      >**Required Scope(s):** secrets:read
 
-    Returns a trunk's current SIP username and password, for setting up a PBX
-    on an existing trunk without rotating its password.
+    Returns a trunk's current SIP username and password. Use it to set up a
+    PBX on an existing trunk without rotating its password.
 
-    Reading a secret has its own scope: `voice:read` does not reveal it. Each
-    reveal is recorded in the trunk's history with the API key that read it
-    (never the password itself), as a reveal in the portal is.
+    Reading a secret has its own scope. `voice:read` does not reveal it. We
+    record each reveal in the trunk's history with the API key that read it,
+    as we do for a reveal in the portal. We never record the password itself.
 
-    A cancelled trunk answers 404, as does a trunk whose password cannot be
-    read back: rotate it to get a new one.
+    A cancelled trunk answers 404. So does a trunk whose password cannot be
+    read back. Rotate it to get a new one.
 
     Args:
         username (str):
@@ -152,15 +152,15 @@ def sync(
 
      >**Required Scope(s):** secrets:read
 
-    Returns a trunk's current SIP username and password, for setting up a PBX
-    on an existing trunk without rotating its password.
+    Returns a trunk's current SIP username and password. Use it to set up a
+    PBX on an existing trunk without rotating its password.
 
-    Reading a secret has its own scope: `voice:read` does not reveal it. Each
-    reveal is recorded in the trunk's history with the API key that read it
-    (never the password itself), as a reveal in the portal is.
+    Reading a secret has its own scope. `voice:read` does not reveal it. We
+    record each reveal in the trunk's history with the API key that read it,
+    as we do for a reveal in the portal. We never record the password itself.
 
-    A cancelled trunk answers 404, as does a trunk whose password cannot be
-    read back: rotate it to get a new one.
+    A cancelled trunk answers 404. So does a trunk whose password cannot be
+    read back. Rotate it to get a new one.
 
     Args:
         username (str):
@@ -190,15 +190,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** secrets:read
 
-    Returns a trunk's current SIP username and password, for setting up a PBX
-    on an existing trunk without rotating its password.
+    Returns a trunk's current SIP username and password. Use it to set up a
+    PBX on an existing trunk without rotating its password.
 
-    Reading a secret has its own scope: `voice:read` does not reveal it. Each
-    reveal is recorded in the trunk's history with the API key that read it
-    (never the password itself), as a reveal in the portal is.
+    Reading a secret has its own scope. `voice:read` does not reveal it. We
+    record each reveal in the trunk's history with the API key that read it,
+    as we do for a reveal in the portal. We never record the password itself.
 
-    A cancelled trunk answers 404, as does a trunk whose password cannot be
-    read back: rotate it to get a new one.
+    A cancelled trunk answers 404. So does a trunk whose password cannot be
+    read back. Rotate it to get a new one.
 
     Args:
         username (str):
@@ -233,15 +233,15 @@ async def asyncio(
 
      >**Required Scope(s):** secrets:read
 
-    Returns a trunk's current SIP username and password, for setting up a PBX
-    on an existing trunk without rotating its password.
+    Returns a trunk's current SIP username and password. Use it to set up a
+    PBX on an existing trunk without rotating its password.
 
-    Reading a secret has its own scope: `voice:read` does not reveal it. Each
-    reveal is recorded in the trunk's history with the API key that read it
-    (never the password itself), as a reveal in the portal is.
+    Reading a secret has its own scope. `voice:read` does not reveal it. We
+    record each reveal in the trunk's history with the API key that read it,
+    as we do for a reveal in the portal. We never record the password itself.
 
-    A cancelled trunk answers 404, as does a trunk whose password cannot be
-    read back: rotate it to get a new one.
+    A cancelled trunk answers 404. So does a trunk whose password cannot be
+    read back. Rotate it to get a new one.
 
     Args:
         username (str):

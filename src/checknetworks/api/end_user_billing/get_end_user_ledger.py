@@ -146,15 +146,16 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Every invoice, payment, credit note and adjustment on the end user's
-    account between `from` and `to` (dates on your calendar), oldest first,
-    with the opening, running and closing balance. Defaults to the first of
-    the month two months back up to today. Pages by cursor: pass
-    `nextCursor` back as `cursor` until it is `null`.
+    Lists every invoice, payment, credit note and adjustment on the end
+    user's account between `from` and `to`, oldest first. The dates are on
+    your calendar. You also get the opening, running and closing balance.
+    The range defaults to the first of the month two months back, up to
+    today. The list pages by cursor. Pass `nextCursor` back as `cursor`
+    until it is `null`.
 
-    One request covers at most 12 months: `to` may be up to 12 months after
-    `from` (1 January to the next 1 January is the longest). A longer range
-    answers 400; ask for it a year at a time.
+    One request covers at most 12 months. `to` can be up to 12 months after
+    `from`, so 1 January to the next 1 January is the longest. A longer
+    range answers 400. Ask for it a year at a time.
 
     Args:
         end_user (str):
@@ -201,15 +202,16 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Every invoice, payment, credit note and adjustment on the end user's
-    account between `from` and `to` (dates on your calendar), oldest first,
-    with the opening, running and closing balance. Defaults to the first of
-    the month two months back up to today. Pages by cursor: pass
-    `nextCursor` back as `cursor` until it is `null`.
+    Lists every invoice, payment, credit note and adjustment on the end
+    user's account between `from` and `to`, oldest first. The dates are on
+    your calendar. You also get the opening, running and closing balance.
+    The range defaults to the first of the month two months back, up to
+    today. The list pages by cursor. Pass `nextCursor` back as `cursor`
+    until it is `null`.
 
-    One request covers at most 12 months: `to` may be up to 12 months after
-    `from` (1 January to the next 1 January is the longest). A longer range
-    answers 400; ask for it a year at a time.
+    One request covers at most 12 months. `to` can be up to 12 months after
+    `from`, so 1 January to the next 1 January is the longest. A longer
+    range answers 400. Ask for it a year at a time.
 
     Args:
         end_user (str):
@@ -251,15 +253,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Every invoice, payment, credit note and adjustment on the end user's
-    account between `from` and `to` (dates on your calendar), oldest first,
-    with the opening, running and closing balance. Defaults to the first of
-    the month two months back up to today. Pages by cursor: pass
-    `nextCursor` back as `cursor` until it is `null`.
+    Lists every invoice, payment, credit note and adjustment on the end
+    user's account between `from` and `to`, oldest first. The dates are on
+    your calendar. You also get the opening, running and closing balance.
+    The range defaults to the first of the month two months back, up to
+    today. The list pages by cursor. Pass `nextCursor` back as `cursor`
+    until it is `null`.
 
-    One request covers at most 12 months: `to` may be up to 12 months after
-    `from` (1 January to the next 1 January is the longest). A longer range
-    answers 400; ask for it a year at a time.
+    One request covers at most 12 months. `to` can be up to 12 months after
+    `from`, so 1 January to the next 1 January is the longest. A longer
+    range answers 400. Ask for it a year at a time.
 
     Args:
         end_user (str):
@@ -306,15 +309,16 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Every invoice, payment, credit note and adjustment on the end user's
-    account between `from` and `to` (dates on your calendar), oldest first,
-    with the opening, running and closing balance. Defaults to the first of
-    the month two months back up to today. Pages by cursor: pass
-    `nextCursor` back as `cursor` until it is `null`.
+    Lists every invoice, payment, credit note and adjustment on the end
+    user's account between `from` and `to`, oldest first. The dates are on
+    your calendar. You also get the opening, running and closing balance.
+    The range defaults to the first of the month two months back, up to
+    today. The list pages by cursor. Pass `nextCursor` back as `cursor`
+    until it is `null`.
 
-    One request covers at most 12 months: `to` may be up to 12 months after
-    `from` (1 January to the next 1 January is the longest). A longer range
-    answers 400; ask for it a year at a time.
+    One request covers at most 12 months. `to` can be up to 12 months after
+    `from`, so 1 January to the next 1 January is the longest. A longer
+    range answers 400. Ask for it a year at a time.
 
     Args:
         end_user (str):

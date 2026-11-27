@@ -27,19 +27,19 @@ T = TypeVar("T", bound="WebhookEndUserDisputeEvent")
 
 @_attrs_define
 class WebhookEndUserDisputeEvent:
-    """ The delivery envelope for `endUser.dispute.raised` and `endUser.dispute.decided`: a dispute an end user raised on
-    one of your bills to them, from their portal, and your decision on it (in the portal or by API). While it is open,
-    the disputed amount is not chased. Disputes on our invoices to you send `dispute.raised` and `dispute.decided`
-    instead. Only for an account that bills its end users.
+    """ The delivery envelope for `endUser.dispute.raised` and `endUser.dispute.decided`. They cover a dispute an end user
+    raised on one of your bills to them, from their portal, and your decision on it, made in the portal or by API. While
+    it is open, we do not chase the disputed amount. Disputes on our invoices to you send `dispute.raised` and
+    `dispute.decided` instead. Only for an account that bills its end users.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookEndUserDisputeEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookEndUserDisputeEventData):
      """

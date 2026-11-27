@@ -26,10 +26,10 @@ T = TypeVar("T", bound="UpdateEmergencyAddressResponse200")
 class UpdateEmergencyAddressResponse200:
     """ 
         Attributes:
-            result (EmergencyAddress | Unset): The address emergency services are given for a number, with the customer it
-                is listed under. In Australia this is the number's IPND (Integrated Public Number Database) listing, and every
+            result (EmergencyAddress | Unset): The address emergency services get for a number, with the customer it is
+                listed under. In Australia this is the number's IPND (Integrated Public Number Database) listing. Every
                 Australian number needs one linked before it can be routed. Link a number to an address with
-                `emergencyAddressId` on `PATCH /numbers/{number}`. Fields are the IPND's own, with its lengths.
+                `emergencyAddressId` on `PATCH /numbers/{number}`. The fields and their lengths are the IPND's own.
      """
 
     result: EmergencyAddress | Unset = UNSET

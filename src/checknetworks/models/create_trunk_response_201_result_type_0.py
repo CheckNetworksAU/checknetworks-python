@@ -64,37 +64,38 @@ class CreateTrunkResponse201ResultType0:
                 it as `trunkId`. The internal database id is never exposed. Example: 9b2f6c1e-4a7d-4f0e-8d3a-2c5b7e9f1a04.
             name (str | Unset): A friendly name for this trunk.
             description (None | str | Unset): An optional description for this trunk.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
-            auth_method (SipTrunkAuthMethod | Unset): The SIP authentication method. A trunk is always `both`: it accepts
-                either registration with its credential or a source IP on its IP ACL. The other values remain for compatibility
-                and are not returned for a trunk.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            auth_method (SipTrunkAuthMethod | Unset): The SIP authentication method. A trunk is always `both`. It accepts
+                either registration with its credential or a source IP on its IP ACL. The other values remain for compatibility.
+                We never return them for a trunk.
             sip_username (None | str | Unset): The trunk's platform-generated SIP digest username. Every
-                `/trunks/{username}` endpoint accepts it, as it accepts `id`. Null on a trunk set up without a SIP credential,
-                which authenticates only by IP: address that trunk by its `id`. Example: 784512.
+                `/trunks/{username}` endpoint accepts it, as it accepts `id`. Null on a trunk set up without a SIP credential.
+                That trunk authenticates only by IP, so address it by its `id`. Example: 784512.
             sip_domain (str | Unset): The SIP domain for this trunk. Example: sip.checknetworks.com.au.
-            type_ (SipTrunkType | Unset): The trunk's plan. This is what decides the price: on `ultimate` each channel is a
-                recurring billed assignment, on `payg` the channels are a ceiling and outbound calls are metered per use.
+            type_ (SipTrunkType | Unset): The trunk's plan. It decides the price. On `ultimate` each channel is a recurring
+                billed assignment. On `payg` the channels are a ceiling and outbound calls are metered per use.
             channels (int | Unset): Maximum concurrent calls allowed on this trunk. On `ultimate` this is also the number of
                 channels billed.
             max_international (int | None | Unset): Maximum concurrent international calls. **Null means no trunk-level
-                limit** — the trunk inherits your account's cap rather than being capped at zero. Setting it to `0` is a
-                different thing entirely: that blocks international calling on this trunk. A limit applies only while
-                `International` is among `callingPermissions`; without it this is null.
+                limit.** The trunk inherits your account's cap. It is not capped at zero. Setting it to `0` is different, and
+                blocks international calling on this trunk. A limit applies only while `International` is among
+                `callingPermissions`. Without it this is null.
             cps_limit (int | Unset): Maximum calls per second.
             fax_enabled (bool | Unset): Whether T.38 fax is enabled.
             active_calls (int | Unset): Calls up on the trunk now, as the portal's Concurrency card counts them. `GET
                 /voice/calls/active?trunk=` lists them.
             recording_enabled (bool | Unset): Whether call recording is on. When it is, every call on the trunk is recorded.
-            calling_permissions (list[CallingPermission] | Unset): The calling-permission classes applied to this trunk (its
-                call barring). `AUEmergency` and `AUFreecall` are always listed: 000 and freecall numbers are never barred.
+            calling_permissions (list[CallingPermission] | Unset): The calling-permission classes applied to this trunk,
+                which is its call barring. `AUEmergency` and `AUFreecall` are always listed. We never bar 000 or freecall
+                numbers.
             default_caller_id (None | str | Unset): The default outbound caller ID presented for calls from this trunk.
             force_private_cli (bool | Unset): Whether all outbound calls present as Private/Anonymous regardless of the
                 caller ID set.
@@ -102,49 +103,50 @@ class CreateTrunkResponse201ResultType0:
                 the PBX sends.
             default_state (None | SipTrunkDefaultStateType1 | SipTrunkDefaultStateType2Type1 |
                 SipTrunkDefaultStateType3Type1 | Unset): The default registration state for this trunk. Null when none is set.
-            status (SipTrunkStatus | Unset): A `suspended` trunk makes and receives no calls: new outbound calls are
-                refused, and calls to its numbers are refused before they reach your PBX. It still places 000 (and 112 and 106)
-                calls, and for an hour after one, calls to its numbers are delivered so the emergency service can call back. See
-                `suspendedBy`.
+            status (SipTrunkStatus | Unset): A `suspended` trunk makes and receives no calls. We refuse new outbound calls.
+                We refuse calls to its numbers before they reach your PBX. It still places 000 (and 112 and 106) calls. For an
+                hour after one, we deliver calls to its numbers so the emergency service can call back. See `suspendedBy`.
             suspended_by (None | SipTrunkSuspendedByType1 | SipTrunkSuspendedByType2Type1 | SipTrunkSuspendedByType3Type1 |
-                Unset): Who suspended the trunk, while `status` is `suspended`. `account`: you did (in the portal or with `POST
-                /trunks/{username}/suspend`), and you can resume it. `checkNetworks`: we placed a hold (for example for non-
-                payment or fraud), which only we lift; `POST /trunks/{username}/resume` answers 409. Null when the trunk is not
-                suspended.
+                Unset): Who suspended the trunk, while `status` is `suspended`. `account` means you did, in the portal or with
+                `POST /trunks/{username}/suspend`. You can resume it. `checkNetworks` means we placed a hold, for example for
+                non-payment or fraud. Only we lift it, and `POST /trunks/{username}/resume` answers 409. Null when the trunk is
+                not suspended.
             called_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
             caller_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
             provisioning_state (SipTrunkProvisioningState | Unset): Whether the trunk's latest change (to the trunk, its SIP
-                credential or its IP ACL) has reached every customer SBC. `pending` until the next network reload, which runs
-                every minute; `active` once every SBC has it. A new trunk reads `pending` at first: wait for `active` before a
-                test call.
+                credential or its IP ACL) has reached every customer SBC. It is `pending` until the next network reload, which
+                runs every minute. It is `active` once every SBC has the change. A new trunk reads `pending` at first. Wait for
+                `active` before a test call.
             provisioned_at (datetime.datetime | None | Unset): When the voice network was first confirmed to hold the
                 trunk's latest change. Null while `provisioningState` is `pending`.
             international_hold (None | SipTrunkInternationalHoldType0 | Unset): An international-cap hold on the trunk, or
-                null. While it is in force the trunk's international calls are refused; calls within Australia, and 000, still
-                go. Raise a support ticket to have it released.
+                null. While it is in force we refuse the trunk's international calls. Calls within Australia, and 000, still go.
+                Raise a support ticket to have it released.
             pending_plan_change (None | SipTrunkPendingPlanChangeType0 | Unset): A plan or channel change booked for the
-                next billing cycle, or null. A downgrade made with `PATCH /trunks/{username}` is booked this way; `DELETE
+                next billing cycle, or null. A downgrade made with `PATCH /trunks/{username}` is booked this way. `DELETE
                 /trunks/{username}/plan-change` cancels it.
             booked_change (BookedChangeRefType0 | None | Unset): The change booked on this service or trunk for a later
-                date, as `GET /account/booked-changes` lists it in full, or null when none is. `DELETE /account/booked-
+                date, or null when there is none. `GET /account/booked-changes` lists it in full. `DELETE /account/booked-
                 changes/{id}` cancels it.
             connection (SipTrunkConnection | Unset): What a PBX needs to connect to the trunk, as the portal's Trunk
                 Configuration panel shows it.
-            end_user (None | str | Unset): The end user this trunk belongs to, by its public number; its calls are billed to
+            end_user (None | str | Unset): The end user this trunk belongs to, by its public number. Its calls are billed to
                 that end user. Null when the trunk is your own. Example: 100042.
             allowed_countries (list[str] | None | Unset): This trunk's own list of countries it may call (ISO 3166 alpha-2),
                 or null when it follows your account's list. Example: ['GB'].
-            effective_allowed_countries (list[str] | Unset): The countries this trunk's international calls may reach: its
-                own list, else your account's. A call to any other country is refused. Calls to Australia and New Zealand follow
-                `callingPermissions` (New Zealand is `NZMobile` and `NZNational`, and is never in a list), high-risk
-                destinations stay blocked whatever the list says, and 000 always connects. Example: ['GB', 'US'].
+            effective_allowed_countries (list[str] | Unset): The countries this trunk's international calls may reach. It is
+                the trunk's own list, else your account's. We refuse a call to any other country. Calls to Australia and New
+                Zealand follow `callingPermissions`. New Zealand is `NZMobile` and `NZNational`, and is never in a list. High-
+                risk destinations stay blocked whatever the list says. 000 always connects. Example: ['GB', 'US'].
             follows_account_list (bool | Unset): True when the trunk has no list of its own and follows your account's.
-            daily_spend_cap_ex_gst (None | str | Unset): The trunk's daily spend cap, ex GST, as a dollar string; null is no
-                cap. The cap is measured on our rated cost to you for the trunk's outbound calls since midnight Brisbane time.
+            daily_spend_cap_ex_gst (None | str | Unset): The trunk's daily spend cap, ex GST, as a dollar string. Null is no
+                cap. We measure the cap on our rated cost to you for the trunk's outbound calls since midnight Brisbane time.
                 Example: 50.00.
             daily_spend_cap_gst (None | str | Unset): The GST on the cap. Example: 5.00.
             daily_spend_cap_inc_gst (None | str | Unset): The cap with GST. Example: 55.00.
@@ -152,8 +154,8 @@ class CreateTrunkResponse201ResultType0:
                 counts when it ends, so calls still up are not in it yet. Example: 12.40.
             spend_today_gst (str | Unset):  Example: 1.24.
             spend_today_inc_gst (str | Unset):  Example: 13.64.
-            spend_cap_held (bool | Unset): True while the trunk is held for reaching its daily spend cap: its outbound calls
-                are refused, all but 000 and 1800. Inbound calls are not affected.
+            spend_cap_held (bool | Unset): True while the trunk is held for reaching its daily spend cap. We refuse its
+                outbound calls, all but 000 and 1800. Inbound calls are not affected.
             spend_cap_releases_at (datetime.datetime | None | Unset): When the hold lifts by itself, the next midnight
                 Brisbane time. Null when the trunk is not held. Release Spend Cap Hold lifts it sooner.
             currency (SipTrunkCurrency | Unset):

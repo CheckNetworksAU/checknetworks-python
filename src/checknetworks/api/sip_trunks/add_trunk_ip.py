@@ -131,23 +131,24 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Add a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
+    Adds a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
     from an address on the list are accepted without registration.
 
-    A **host name** (such as `pbx.example.com`) is resolved now and again on
-    its DNS TTL, and allows the public addresses it resolves to. It is stored
-    lower-cased and listed with `type: host`. It must be a full name with a
-    dot; one already on another trunk is refused.
+    A **host name**, such as `pbx.example.com`, is resolved now and again on
+    its DNS TTL. It allows the public addresses it resolves to. We store it
+    lower-cased and list it with `type: host`. It must be a full name with a
+    dot. A host name already on another trunk is refused.
 
-    An address must be:
-      - **An IPv4 host or a range no wider than `/24`** (256 addresses), **or
-        a single IPv6 host** (`/128`; IPv6 ranges are refused). A bare
-        address is stored, and returned, as `/32` or `/128`.
-      - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
-        refused.
-      - **Not on any other trunk**, yours or another account's: a source
-        address identifies the trunk a call belongs to, so ranges cannot
-        overlap. If an address has moved to you, contact support.
+    An address must meet all of these:
+
+    - **An IPv4 host or a range no wider than `/24`**, which is 256
+      addresses. Or **a single IPv6 host** (`/128`). IPv6 ranges are refused.
+      We store and return a bare address as `/32` or `/128`.
+    - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
+      refused.
+    - **Not on any other trunk**, yours or another account's. A source
+      address identifies the trunk a call belongs to, so ranges cannot
+      overlap. If an address has moved to you, contact support.
 
     Args:
         username (str):
@@ -188,23 +189,24 @@ def sync(
 
      >**Required Scope(s):** voice:create
 
-    Add a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
+    Adds a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
     from an address on the list are accepted without registration.
 
-    A **host name** (such as `pbx.example.com`) is resolved now and again on
-    its DNS TTL, and allows the public addresses it resolves to. It is stored
-    lower-cased and listed with `type: host`. It must be a full name with a
-    dot; one already on another trunk is refused.
+    A **host name**, such as `pbx.example.com`, is resolved now and again on
+    its DNS TTL. It allows the public addresses it resolves to. We store it
+    lower-cased and list it with `type: host`. It must be a full name with a
+    dot. A host name already on another trunk is refused.
 
-    An address must be:
-      - **An IPv4 host or a range no wider than `/24`** (256 addresses), **or
-        a single IPv6 host** (`/128`; IPv6 ranges are refused). A bare
-        address is stored, and returned, as `/32` or `/128`.
-      - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
-        refused.
-      - **Not on any other trunk**, yours or another account's: a source
-        address identifies the trunk a call belongs to, so ranges cannot
-        overlap. If an address has moved to you, contact support.
+    An address must meet all of these:
+
+    - **An IPv4 host or a range no wider than `/24`**, which is 256
+      addresses. Or **a single IPv6 host** (`/128`). IPv6 ranges are refused.
+      We store and return a bare address as `/32` or `/128`.
+    - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
+      refused.
+    - **Not on any other trunk**, yours or another account's. A source
+      address identifies the trunk a call belongs to, so ranges cannot
+      overlap. If an address has moved to you, contact support.
 
     Args:
         username (str):
@@ -240,23 +242,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:create
 
-    Add a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
+    Adds a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
     from an address on the list are accepted without registration.
 
-    A **host name** (such as `pbx.example.com`) is resolved now and again on
-    its DNS TTL, and allows the public addresses it resolves to. It is stored
-    lower-cased and listed with `type: host`. It must be a full name with a
-    dot; one already on another trunk is refused.
+    A **host name**, such as `pbx.example.com`, is resolved now and again on
+    its DNS TTL. It allows the public addresses it resolves to. We store it
+    lower-cased and list it with `type: host`. It must be a full name with a
+    dot. A host name already on another trunk is refused.
 
-    An address must be:
-      - **An IPv4 host or a range no wider than `/24`** (256 addresses), **or
-        a single IPv6 host** (`/128`; IPv6 ranges are refused). A bare
-        address is stored, and returned, as `/32` or `/128`.
-      - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
-        refused.
-      - **Not on any other trunk**, yours or another account's: a source
-        address identifies the trunk a call belongs to, so ranges cannot
-        overlap. If an address has moved to you, contact support.
+    An address must meet all of these:
+
+    - **An IPv4 host or a range no wider than `/24`**, which is 256
+      addresses. Or **a single IPv6 host** (`/128`). IPv6 ranges are refused.
+      We store and return a bare address as `/32` or `/128`.
+    - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
+      refused.
+    - **Not on any other trunk**, yours or another account's. A source
+      address identifies the trunk a call belongs to, so ranges cannot
+      overlap. If an address has moved to you, contact support.
 
     Args:
         username (str):
@@ -297,23 +300,24 @@ async def asyncio(
 
      >**Required Scope(s):** voice:create
 
-    Add a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
+    Adds a new IP address, CIDR range or host name to a trunk's IP ACL. Calls
     from an address on the list are accepted without registration.
 
-    A **host name** (such as `pbx.example.com`) is resolved now and again on
-    its DNS TTL, and allows the public addresses it resolves to. It is stored
-    lower-cased and listed with `type: host`. It must be a full name with a
-    dot; one already on another trunk is refused.
+    A **host name**, such as `pbx.example.com`, is resolved now and again on
+    its DNS TTL. It allows the public addresses it resolves to. We store it
+    lower-cased and list it with `type: host`. It must be a full name with a
+    dot. A host name already on another trunk is refused.
 
-    An address must be:
-      - **An IPv4 host or a range no wider than `/24`** (256 addresses), **or
-        a single IPv6 host** (`/128`; IPv6 ranges are refused). A bare
-        address is stored, and returned, as `/32` or `/128`.
-      - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
-        refused.
-      - **Not on any other trunk**, yours or another account's: a source
-        address identifies the trunk a call belongs to, so ranges cannot
-        overlap. If an address has moved to you, contact support.
+    An address must meet all of these:
+
+    - **An IPv4 host or a range no wider than `/24`**, which is 256
+      addresses. Or **a single IPv6 host** (`/128`). IPv6 ranges are refused.
+      We store and return a bare address as `/32` or `/128`.
+    - **Public.** Private, CGNAT (`100.64.0.0/10`) and reserved ranges are
+      refused.
+    - **Not on any other trunk**, yours or another account's. A source
+      address identifies the trunk a call belongs to, so ranges cannot
+      overlap. If an address has moved to you, contact support.
 
     Args:
         username (str):

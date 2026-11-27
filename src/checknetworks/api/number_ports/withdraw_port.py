@@ -125,18 +125,22 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraw a port-in you no longer want, before its cutover is locked in,
-    as the port-in terms allow and the portal offers. The port moves to
-    `cancelled` with `statusReason` saying you withdrew it, and the step is
-    sent as `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, before its cutover is locked in.
+    The port-in terms allow this, and the portal offers it. The port moves to
+    `cancelled`, and `statusReason` says you withdrew it. We send the step as
+    `order.statusChanged` like any other.
 
-    A port can be withdrawn in these states: `requested`, `submitted`,
-    `confirmed` (fixed line, 13/1300/1800), and `ppv_sent`, `ppv_validated`
-    (mobile). Once it is `scheduled`, or a mobile port is
-    `submitted_upstream`, the cutover is locked in: that, and a port that is
-    complete, rejected or cancelled by us, is a 409 with the reason. A
-    port-out is worked by our team and cannot be withdrawn here (409).
-    Withdrawing a port you already withdrew answers 200 with the port.
+    You can withdraw a port in these states:
+
+    - `requested`, `submitted` and `confirmed` for a fixed line or a
+      13, 1300 or 1800 number.
+    - `ppv_sent` and `ppv_validated` for a mobile number.
+
+    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
+    the cutover is locked in. That is a 409 with the reason. So is a port that
+    is complete, rejected or cancelled by us. A port-out is worked by our team
+    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
+    already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -174,18 +178,22 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraw a port-in you no longer want, before its cutover is locked in,
-    as the port-in terms allow and the portal offers. The port moves to
-    `cancelled` with `statusReason` saying you withdrew it, and the step is
-    sent as `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, before its cutover is locked in.
+    The port-in terms allow this, and the portal offers it. The port moves to
+    `cancelled`, and `statusReason` says you withdrew it. We send the step as
+    `order.statusChanged` like any other.
 
-    A port can be withdrawn in these states: `requested`, `submitted`,
-    `confirmed` (fixed line, 13/1300/1800), and `ppv_sent`, `ppv_validated`
-    (mobile). Once it is `scheduled`, or a mobile port is
-    `submitted_upstream`, the cutover is locked in: that, and a port that is
-    complete, rejected or cancelled by us, is a 409 with the reason. A
-    port-out is worked by our team and cannot be withdrawn here (409).
-    Withdrawing a port you already withdrew answers 200 with the port.
+    You can withdraw a port in these states:
+
+    - `requested`, `submitted` and `confirmed` for a fixed line or a
+      13, 1300 or 1800 number.
+    - `ppv_sent` and `ppv_validated` for a mobile number.
+
+    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
+    the cutover is locked in. That is a 409 with the reason. So is a port that
+    is complete, rejected or cancelled by us. A port-out is worked by our team
+    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
+    already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -218,18 +226,22 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraw a port-in you no longer want, before its cutover is locked in,
-    as the port-in terms allow and the portal offers. The port moves to
-    `cancelled` with `statusReason` saying you withdrew it, and the step is
-    sent as `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, before its cutover is locked in.
+    The port-in terms allow this, and the portal offers it. The port moves to
+    `cancelled`, and `statusReason` says you withdrew it. We send the step as
+    `order.statusChanged` like any other.
 
-    A port can be withdrawn in these states: `requested`, `submitted`,
-    `confirmed` (fixed line, 13/1300/1800), and `ppv_sent`, `ppv_validated`
-    (mobile). Once it is `scheduled`, or a mobile port is
-    `submitted_upstream`, the cutover is locked in: that, and a port that is
-    complete, rejected or cancelled by us, is a 409 with the reason. A
-    port-out is worked by our team and cannot be withdrawn here (409).
-    Withdrawing a port you already withdrew answers 200 with the port.
+    You can withdraw a port in these states:
+
+    - `requested`, `submitted` and `confirmed` for a fixed line or a
+      13, 1300 or 1800 number.
+    - `ppv_sent` and `ppv_validated` for a mobile number.
+
+    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
+    the cutover is locked in. That is a 409 with the reason. So is a port that
+    is complete, rejected or cancelled by us. A port-out is worked by our team
+    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
+    already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -267,18 +279,22 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraw a port-in you no longer want, before its cutover is locked in,
-    as the port-in terms allow and the portal offers. The port moves to
-    `cancelled` with `statusReason` saying you withdrew it, and the step is
-    sent as `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, before its cutover is locked in.
+    The port-in terms allow this, and the portal offers it. The port moves to
+    `cancelled`, and `statusReason` says you withdrew it. We send the step as
+    `order.statusChanged` like any other.
 
-    A port can be withdrawn in these states: `requested`, `submitted`,
-    `confirmed` (fixed line, 13/1300/1800), and `ppv_sent`, `ppv_validated`
-    (mobile). Once it is `scheduled`, or a mobile port is
-    `submitted_upstream`, the cutover is locked in: that, and a port that is
-    complete, rejected or cancelled by us, is a 409 with the reason. A
-    port-out is worked by our team and cannot be withdrawn here (409).
-    Withdrawing a port you already withdrew answers 200 with the port.
+    You can withdraw a port in these states:
+
+    - `requested`, `submitted` and `confirmed` for a fixed line or a
+      13, 1300 or 1800 number.
+    - `ppv_sent` and `ppv_validated` for a mobile number.
+
+    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
+    the cutover is locked in. That is a 409 with the reason. So is a port that
+    is complete, rejected or cancelled by us. A port-out is worked by our team
+    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
+    already withdrew answers 200 with the port.
 
     Args:
         reference (str):

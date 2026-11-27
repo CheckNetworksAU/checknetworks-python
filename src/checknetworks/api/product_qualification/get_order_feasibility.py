@@ -240,13 +240,13 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    NBN will analyse and evaluate a 'Connect' order without reserving or committing any services or
-    resources.  Other order types, such as 'Amend', 'Modify', 'Disconnect' and 'Service Transfer' are
-    not supported.
-    Pass the order you intend to place as query parameters: the Connect order's fields for the
+    Asks nbn to evaluate a 'Connect' order without reserving or committing any services or resources.
+    Other order types are not supported. These are 'Amend', 'Modify', 'Disconnect' and 'Service
+    Transfer'.
+    Send the order you intend to place as query parameters. Use the Connect order's fields for the
     location's technology, without `orderReference` and `ntdId`. No order is created.
 
-    The following Primary Access Technologies are supported:
+    These Primary Access Technologies are supported:
      - Fibre
      - FTTB
      - FTTN
@@ -254,7 +254,7 @@ def sync_detailed(
      - Wireless
      - Satellite
 
-    These technologies are not supported, and are refused with a 422:
+    These technologies are not supported. We refuse them with a 422:
      - HFC
      - Enterprise Ethernet
 
@@ -342,13 +342,13 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    NBN will analyse and evaluate a 'Connect' order without reserving or committing any services or
-    resources.  Other order types, such as 'Amend', 'Modify', 'Disconnect' and 'Service Transfer' are
-    not supported.
-    Pass the order you intend to place as query parameters: the Connect order's fields for the
+    Asks nbn to evaluate a 'Connect' order without reserving or committing any services or resources.
+    Other order types are not supported. These are 'Amend', 'Modify', 'Disconnect' and 'Service
+    Transfer'.
+    Send the order you intend to place as query parameters. Use the Connect order's fields for the
     location's technology, without `orderReference` and `ntdId`. No order is created.
 
-    The following Primary Access Technologies are supported:
+    These Primary Access Technologies are supported:
      - Fibre
      - FTTB
      - FTTN
@@ -356,7 +356,7 @@ def sync(
      - Wireless
      - Satellite
 
-    These technologies are not supported, and are refused with a 422:
+    These technologies are not supported. We refuse them with a 422:
      - HFC
      - Enterprise Ethernet
 
@@ -439,13 +439,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    NBN will analyse and evaluate a 'Connect' order without reserving or committing any services or
-    resources.  Other order types, such as 'Amend', 'Modify', 'Disconnect' and 'Service Transfer' are
-    not supported.
-    Pass the order you intend to place as query parameters: the Connect order's fields for the
+    Asks nbn to evaluate a 'Connect' order without reserving or committing any services or resources.
+    Other order types are not supported. These are 'Amend', 'Modify', 'Disconnect' and 'Service
+    Transfer'.
+    Send the order you intend to place as query parameters. Use the Connect order's fields for the
     location's technology, without `orderReference` and `ntdId`. No order is created.
 
-    The following Primary Access Technologies are supported:
+    These Primary Access Technologies are supported:
      - Fibre
      - FTTB
      - FTTN
@@ -453,7 +453,7 @@ async def asyncio_detailed(
      - Wireless
      - Satellite
 
-    These technologies are not supported, and are refused with a 422:
+    These technologies are not supported. We refuse them with a 422:
      - HFC
      - Enterprise Ethernet
 
@@ -541,13 +541,13 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    NBN will analyse and evaluate a 'Connect' order without reserving or committing any services or
-    resources.  Other order types, such as 'Amend', 'Modify', 'Disconnect' and 'Service Transfer' are
-    not supported.
-    Pass the order you intend to place as query parameters: the Connect order's fields for the
+    Asks nbn to evaluate a 'Connect' order without reserving or committing any services or resources.
+    Other order types are not supported. These are 'Amend', 'Modify', 'Disconnect' and 'Service
+    Transfer'.
+    Send the order you intend to place as query parameters. Use the Connect order's fields for the
     location's technology, without `orderReference` and `ntdId`. No order is created.
 
-    The following Primary Access Technologies are supported:
+    These Primary Access Technologies are supported:
      - Fibre
      - FTTB
      - FTTN
@@ -555,7 +555,7 @@ async def asyncio(
      - Wireless
      - Satellite
 
-    These technologies are not supported, and are refused with a 422:
+    These technologies are not supported. We refuse them with a 422:
      - HFC
      - Enterprise Ethernet
 

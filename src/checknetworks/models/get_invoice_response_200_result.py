@@ -33,15 +33,15 @@ T = TypeVar("T", bound="GetInvoiceResponse200Result")
 class GetInvoiceResponse200Result:
     """ 
         Attributes:
-            id (str | Unset): The invoice's id, as `GET /account/invoices/{invoiceId}` takes it. Opaque: compare it, never
-                parse it. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
+            id (str | Unset): The invoice's id, as `GET /account/invoices/{invoiceId}` takes it. It is opaque. Compare it,
+                never parse it. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
             created_at (datetime.datetime | None | Unset): When the invoice was created, in UTC.
             updated_at (datetime.datetime | None | Unset): When the invoice last changed, in UTC.
-            type_ (BillingInvoiceType | Unset): Always `invoice`. An explicit discriminator matching the `type` field on
-                /account/credit-notes rows.
+            type_ (BillingInvoiceType | Unset): Always `invoice`. It matches the `type` field on `/account/credit-notes`
+                rows, so you can tell the two apart.
             invoice_number (str | Unset):  Example: INV-000123.
             status (BillingInvoiceStatus | Unset):
-            total (str | Unset): This invoice's new charges with GST. Deprecated: read `totalIncGst`. Example: 110.00.
+            total (str | Unset): This invoice's new charges with GST. Deprecated. Read `totalIncGst`. Example: 110.00.
             total_ex_gst (str | Unset): This invoice's new charges without GST. Example: 100.00.
             total_gst (str | Unset): The GST on this invoice's new charges. Example: 10.00.
             total_inc_gst (str | Unset): This invoice's new charges with GST. Example: 110.00.
@@ -59,15 +59,15 @@ class GetInvoiceResponse200Result:
             due_date (datetime.date | None | Unset):
             issued_at (datetime.datetime | None | Unset):
             paid_at (datetime.datetime | None | Unset): The date the invoice settled. `null` while any amount is still
-                outstanding, and cleared again if a payment is later dishonoured and the invoice reopens. This is the settlement
-                date of the payment that closed the invoice, not the time it was recorded.
-            tax (str | Unset): The GST on this invoice's new charges. Deprecated: read `totalGst`. Example: 10.00.
+                outstanding. It is cleared again if a payment is later dishonoured and the invoice reopens. It is the settlement
+                date of the payment that closed the invoice, not the time we recorded it.
+            tax (str | Unset): The GST on this invoice's new charges. Deprecated, so read `totalGst`. Example: 10.00.
             amount_in_flight (str | Unset): The card and direct debit charges on this invoice still processing, with GST.
                 They are not in your balance yet. `0.00` once each settles or fails. Example: 0.00.
             charges (list[PaymentCharge] | Unset): Every card and direct debit charge on this invoice, newest first.
             line_items (list[BillingInvoiceLine] | Unset):
             invoice_groups (list[InvoiceGroupSection] | Unset): The invoice's group sections as issued, in name order with
-                Other last, each with its PO, cost centre and subtotal. Empty when no line carries a group, label, PO or cost
+                Other last. Each has its PO, cost centre and subtotal. Empty when no line carries a group, label, PO or cost
                 centre.
      """
 

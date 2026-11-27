@@ -144,15 +144,15 @@ def sync_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for an IPoE (DHCP) Layer 3 service.
-    Call it after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    Call it after you place the order. Send only the IP preferences. We
+    take everything else from the order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -191,15 +191,15 @@ def sync(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for an IPoE (DHCP) Layer 3 service.
-    Call it after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    Call it after you place the order. Send only the IP preferences. We
+    take everything else from the order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -233,15 +233,15 @@ async def asyncio_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for an IPoE (DHCP) Layer 3 service.
-    Call it after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    Call it after you place the order. Send only the IP preferences. We
+    take everything else from the order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -280,15 +280,15 @@ async def asyncio(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for an IPoE (DHCP) Layer 3 service.
-    Call it after placing the order; only the IP preferences are needed —
-    everything else is derived from the order.
+    Call it after you place the order. Send only the IP preferences. We
+    take everything else from the order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):

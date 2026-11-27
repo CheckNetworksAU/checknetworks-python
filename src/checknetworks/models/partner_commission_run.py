@@ -26,8 +26,8 @@ T = TypeVar("T", bound="PartnerCommissionRun")
 
 @_attrs_define
 class PartnerCommissionRun:
-    """ One month's commission for one of your partners. Figures are stored without GST; each carries its GST and the figure
-    with GST. `gstShown`, beside the results, says which the portal shows.
+    """ One month's commission for one of your partners. We store figures without GST. Each one comes with its GST and the
+    figure with GST. `gstShown`, beside the results, says which the portal shows.
 
         Attributes:
             id (UUID | Unset): The run's public id, for `GET /partners/commission-runs/{runId}`.

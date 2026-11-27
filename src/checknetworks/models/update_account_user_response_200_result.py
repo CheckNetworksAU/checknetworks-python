@@ -25,14 +25,12 @@ T = TypeVar("T", bound="UpdateAccountUserResponse200Result")
 
 @_attrs_define
 class UpdateAccountUserResponse200Result:
-    """ JSON Object containing the request result.
+    """ The result of the change.
 
         Attributes:
-            id (str | Unset): The User ID of the Modified User.
-            old_details (UpdateAccountUserResponse200ResultOldDetails | Unset): A JSON Object containing the details as they
-                were previously stored with Check Networks.
-            new_details (UpdateAccountUserResponse200ResultNewDetails | Unset): A JSON Object containing the details as they
-                are now stored with Check Networks.
+            id (str | Unset): The id of the user you changed.
+            old_details (UpdateAccountUserResponse200ResultOldDetails | Unset): The details as they were before the change.
+            new_details (UpdateAccountUserResponse200ResultNewDetails | Unset): The details as they are now.
      """
 
     id: str | Unset = UNSET

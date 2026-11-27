@@ -25,14 +25,14 @@ T = TypeVar("T", bound="DataUsageRow")
 class DataUsageRow:
     """ 
         Attributes:
-            id (str): The service's product reference (PRI, Opticomm product). Example: PRI000123456789.
+            id (str): The service's product reference. It is a PRI or an Opticomm product. Example: PRI000123456789.
             network (DataUsageRowNetwork):
             end_user (None | str): The end user's public number, or null when none is assigned. Example: 100042.
             download_bytes (int): Bytes sent to the end user in the month.
             upload_bytes (int): Bytes the end user sent in the month.
             total_bytes (int):
             allowance_bytes (int | None): The plan's monthly allowance, or null for an unlimited plan.
-            percent_used (float | None): The total as a percentage of the allowance, to one decimal place; null with no
+            percent_used (float | None): The total as a percentage of the allowance, to one decimal place. Null with no
                 allowance. Example: 42.5.
             complete (bool): False for the current month, which is counted up to now.
      """

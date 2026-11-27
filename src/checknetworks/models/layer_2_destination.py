@@ -26,23 +26,23 @@ T = TypeVar("T", bound="Layer2Destination")
 
 @_attrs_define
 class Layer2Destination:
-    """ A Layer 2 link destination — one of your active customer-interconnect outer VLANs (S-Tags), where a Layer 2 service
-    can be handed off to you.
+    """ A Layer 2 link destination. It is one of your active customer-interconnect outer VLANs (S-Tags), where we can hand a
+    Layer 2 service off to you.
 
         Attributes:
             interconnect_ref (str | Unset): The customer interconnect this destination belongs to.
             outer_vlan (int | None | Unset): The POI's tag on the interconnect port, for a per-POI destination. Null for a
-                `0NAT` destination: on a single-tag interconnect each service has its own tag on the port, given when the
-                service is built.
-            poi_code (str | Unset): The Point of Interconnect code. `0NAT` is a reserved code for a single-tag interconnect
-                — one outer VLAN carries all your services across every POI and carrier, rather than a separate tag per POI —
-                and therefore serves both NBN and Opticomm.
-            poi_name (None | str | Unset): The Point of Interconnect name (null for a `0NAT` destination).
-            carriers (list[Layer2DestinationCarriersItem] | Unset): The carrier network(s) this destination serves.
+                `0NAT` destination. On a single-tag interconnect each service has its own tag on the port, which we give when we
+                build the service.
+            poi_code (str | Unset): The Point of Interconnect code. `0NAT` is a reserved code for a single-tag interconnect.
+                One outer VLAN carries all your services across every POI and carrier, instead of a separate tag per POI. It
+                therefore serves both NBN and Opticomm.
+            poi_name (None | str | Unset): The Point of Interconnect name. Null for a `0NAT` destination.
+            carriers (list[Layer2DestinationCarriersItem] | Unset): The carrier networks this destination serves.
             is_default (bool | Unset): Whether this is the default destination on its interconnect.
-            port_state (Layer2DestinationPortState | Unset): The interconnect port's own state, read from our switch every
-                minute. `waiting_for_link` until the port is first up, then `up`, or `down` if it drops. Services can be ordered
-                while it waits for link.
+            port_state (Layer2DestinationPortState | Unset): The interconnect port's own state, which we read from our
+                switch every minute. It is `waiting_for_link` until the port is first up, then `up`, or `down` if it drops. You
+                can order services while it waits for link.
             lldp_neighbour (None | str | Unset): The system name your device on the port sends over LLDP, while the port is
                 up. Null when the port is not up or no name is sent.
      """

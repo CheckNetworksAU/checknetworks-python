@@ -139,15 +139,19 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Changes a usage alert. Send only the fields you change; `trunk: null`
-    moves it back to the whole account. A new `metric` in another unit
-    (spend to minutes or SMS, or back) needs a new `threshold` in that unit,
-    or the request is `422` and the alert is left as it was; between the two
-    spend metrics, or the two counts, the threshold is kept.
-    `recipients`, when sent, replaces the alert's whole list (`[]` empties
-    it); to add or remove one person, use the alert's `recipients` routes.
-    A change to `channels` or `recipients` that leaves a channel with nobody
-    on it (`email` with no address, `sms` with no mobile) is `422`.
+    Changes a usage alert. Send only the fields you change. `trunk: null`
+    moves it back to the whole account.
+
+    A new `metric` in another unit needs a new `threshold` in that unit. That
+    is a change from spend to minutes or SMS, or back. Without the new
+    threshold the request is `422` and the alert is left as it was. Between the
+    two spend metrics, or the two counts, we keep the threshold.
+
+    `recipients`, when you send it, replaces the alert's whole list. `[]`
+    empties it. To add or remove one person, use the alert's `recipients`
+    routes. A change to `channels` or `recipients` that leaves a channel with
+    nobody on it is `422`. That means `email` with no address, or `sms` with no
+    mobile.
 
     Args:
         alert_id (UUID):
@@ -188,15 +192,19 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Changes a usage alert. Send only the fields you change; `trunk: null`
-    moves it back to the whole account. A new `metric` in another unit
-    (spend to minutes or SMS, or back) needs a new `threshold` in that unit,
-    or the request is `422` and the alert is left as it was; between the two
-    spend metrics, or the two counts, the threshold is kept.
-    `recipients`, when sent, replaces the alert's whole list (`[]` empties
-    it); to add or remove one person, use the alert's `recipients` routes.
-    A change to `channels` or `recipients` that leaves a channel with nobody
-    on it (`email` with no address, `sms` with no mobile) is `422`.
+    Changes a usage alert. Send only the fields you change. `trunk: null`
+    moves it back to the whole account.
+
+    A new `metric` in another unit needs a new `threshold` in that unit. That
+    is a change from spend to minutes or SMS, or back. Without the new
+    threshold the request is `422` and the alert is left as it was. Between the
+    two spend metrics, or the two counts, we keep the threshold.
+
+    `recipients`, when you send it, replaces the alert's whole list. `[]`
+    empties it. To add or remove one person, use the alert's `recipients`
+    routes. A change to `channels` or `recipients` that leaves a channel with
+    nobody on it is `422`. That means `email` with no address, or `sms` with no
+    mobile.
 
     Args:
         alert_id (UUID):
@@ -232,15 +240,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Changes a usage alert. Send only the fields you change; `trunk: null`
-    moves it back to the whole account. A new `metric` in another unit
-    (spend to minutes or SMS, or back) needs a new `threshold` in that unit,
-    or the request is `422` and the alert is left as it was; between the two
-    spend metrics, or the two counts, the threshold is kept.
-    `recipients`, when sent, replaces the alert's whole list (`[]` empties
-    it); to add or remove one person, use the alert's `recipients` routes.
-    A change to `channels` or `recipients` that leaves a channel with nobody
-    on it (`email` with no address, `sms` with no mobile) is `422`.
+    Changes a usage alert. Send only the fields you change. `trunk: null`
+    moves it back to the whole account.
+
+    A new `metric` in another unit needs a new `threshold` in that unit. That
+    is a change from spend to minutes or SMS, or back. Without the new
+    threshold the request is `422` and the alert is left as it was. Between the
+    two spend metrics, or the two counts, we keep the threshold.
+
+    `recipients`, when you send it, replaces the alert's whole list. `[]`
+    empties it. To add or remove one person, use the alert's `recipients`
+    routes. A change to `channels` or `recipients` that leaves a channel with
+    nobody on it is `422`. That means `email` with no address, or `sms` with no
+    mobile.
 
     Args:
         alert_id (UUID):
@@ -281,15 +293,19 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Changes a usage alert. Send only the fields you change; `trunk: null`
-    moves it back to the whole account. A new `metric` in another unit
-    (spend to minutes or SMS, or back) needs a new `threshold` in that unit,
-    or the request is `422` and the alert is left as it was; between the two
-    spend metrics, or the two counts, the threshold is kept.
-    `recipients`, when sent, replaces the alert's whole list (`[]` empties
-    it); to add or remove one person, use the alert's `recipients` routes.
-    A change to `channels` or `recipients` that leaves a channel with nobody
-    on it (`email` with no address, `sms` with no mobile) is `422`.
+    Changes a usage alert. Send only the fields you change. `trunk: null`
+    moves it back to the whole account.
+
+    A new `metric` in another unit needs a new `threshold` in that unit. That
+    is a change from spend to minutes or SMS, or back. Without the new
+    threshold the request is `422` and the alert is left as it was. Between the
+    two spend metrics, or the two counts, we keep the threshold.
+
+    `recipients`, when you send it, replaces the alert's whole list. `[]`
+    empties it. To add or remove one person, use the alert's `recipients`
+    routes. A change to `channels` or `recipients` that leaves a channel with
+    nobody on it is `422`. That means `email` with no address, or `sms` with no
+    mobile.
 
     Args:
         alert_id (UUID):

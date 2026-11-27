@@ -22,7 +22,7 @@ T = TypeVar("T", bound="BundleDraftRemovalType0")
 
 @_attrs_define
 class BundleDraftRemovalType0:
-    """ The first date one of the bundle's drafts is removed if it is not checked out, and whether Keep (`POST
+    """ The first date one of the bundle's drafts is removed if you do not check it out. It also says whether Keep (`POST
     /bundles/{id}/keep`) can still keep any of them. Each item's `draftRemoval` has its own date. Null when none of its
     drafts is removed.
 

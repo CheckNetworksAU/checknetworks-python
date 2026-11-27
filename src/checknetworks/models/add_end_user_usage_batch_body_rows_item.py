@@ -28,17 +28,17 @@ T = TypeVar("T", bound="AddEndUserUsageBatchBodyRowsItem")
 class AddEndUserUsageBatchBodyRowsItem:
     """ 
         Attributes:
-            usage_date (datetime.date): The day of the usage. Not in the future, and not in a bill period the end user
-                already has a held or issued invoice for. Example: 2026-07-10.
+            usage_date (datetime.date): The day of the usage. It cannot be in the future. It cannot be in a bill period the
+                end user already has a held or issued invoice for. Example: 2026-07-10.
             description (str): What the usage was. On a summary invoice, records with the same description, unit, unit price
-                and GST treatment are one line; on a detailed invoice each record is its own line. Example: Managed service
+                and GST treatment make one line. On a detailed invoice each record is its own line. Example: Managed service
                 hours.
             quantity (float | str): How much, above 0, to up to four decimal places. Example: 1.5.
             unit (str):  Example: hours.
-            unit_price (float | str): The price of one unit in dollars, **ex GST**, from 0, to up to five decimal places.
-                Example: 120.00.
-            reference (str): Your own reference for the record, unique on your account: a record with a reference already
-                added is refused, so you can resend safely. Example: JOB-20931.
+            unit_price (float | str): The price of one unit in dollars, **ex GST**. It starts from 0 and can have up to five
+                decimal places. Example: 120.00.
+            reference (str): Your own reference for the record. It is unique on your account. We refuse a record whose
+                reference you already added, so you can resend safely. Example: JOB-20931.
             end_user (str): The end user's number. Example: 5012345678.
             gst (EndUserUsageInputGst | Unset): The GST treatment. `gst` when left out. Default: 'gst'.
             service (None | Unset | UUID): One of the end user's services the usage relates to, by its `assignmentId` from

@@ -27,7 +27,7 @@ class PostRequestReportResponse201Result:
         Attributes:
             hr_id (str | Unset): The Service Health record identifier (HRI Example: HRI0000000000001.
             request_status (str | Unset): Carrier acceptance status of the request. Example: Pending.
-            overall (None | str | Unset): Overall condition — null until the report completes.
+            overall (None | str | Unset): The overall condition. It is null until the report completes.
             requested_at (datetime.datetime | Unset): When the report was requested.
      """
 

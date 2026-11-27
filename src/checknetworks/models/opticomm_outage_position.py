@@ -22,8 +22,8 @@ T = TypeVar("T", bound="OpticommOutagePosition")
 
 @_attrs_define
 class OpticommOutagePosition:
-    """ The carrier's own npis-networkoutage position answer for a service — upstream's `NoOutage`, `CurrentOutage` or
-    `FutureOutage` body, verbatim. A service with no outage carries only `currentOutage: false`; the id arrays appear
+    """ The carrier's own npis-networkoutage position answer for a service. It is upstream's `NoOutage`, `CurrentOutage` or
+    `FutureOutage` body, verbatim. A service with no outage carries only `currentOutage: false`. The id arrays appear
     only when the carrier sends them.
 
         Attributes:

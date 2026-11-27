@@ -35,12 +35,12 @@ class NumberBulkJob:
             job_id (UUID):
             action (NumberBulkJobAction):
             status (NumberBulkJobStatus): `done` once every number has its result. A release is then queued, and the number
-                reads `releasing` until it is gone. `running` while the call is still working through the numbers; a job left
-                `running` stopped part way (the call timed out), and `results` are the numbers it reached.
+                reads `releasing` until it is gone. `running` means the call is still working through the numbers. A job left
+                `running` stopped part way because the call timed out, and `results` are the numbers it reached.
             created_at (datetime.datetime):
-            done (int): How many numbers were changed (a release asked for).
+            done (int): How many numbers were changed, or for a release, asked for release.
             skipped (int): How many were left alone, each with its reason.
-            failed (int): How many could not be changed just now; try those again.
+            failed (int): How many could not be changed just now. Try those again.
             results (list[NumberBulkJobResultsItem]): One per number, in the order sent.
      """
 

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.opticomm_appointment import OpticommAppointment
 from ...models.opticomm_carrier_error import OpticommCarrierError
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     appointment_id: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -146,7 +148,7 @@ def sync_detailed(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Cancel an Appointment
@@ -155,12 +157,12 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel the appointment (upstream `deleteAppointment`). Answers `200`
-    with the CANCELLED document in a single-element array, as upstream.
+    Cancels the appointment. The call answers `200` with the CANCELLED
+    document in a single-element array, as the carrier does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,7 +189,7 @@ def sync(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Cancel an Appointment
@@ -196,12 +198,12 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel the appointment (upstream `deleteAppointment`). Answers `200`
-    with the CANCELLED document in a single-element array, as upstream.
+    Cancels the appointment. The call answers `200` with the CANCELLED
+    document in a single-element array, as the carrier does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -223,7 +225,7 @@ async def asyncio_detailed(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Cancel an Appointment
@@ -232,12 +234,12 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel the appointment (upstream `deleteAppointment`). Answers `200`
-    with the CANCELLED document in a single-element array, as upstream.
+    Cancels the appointment. The call answers `200` with the CANCELLED
+    document in a single-element array, as the carrier does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -264,7 +266,7 @@ async def asyncio(
     appointment_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Cancel an Appointment
@@ -273,12 +275,12 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Cancel the appointment (upstream `deleteAppointment`). Answers `200`
-    with the CANCELLED document in a single-element array, as upstream.
+    Cancels the appointment. The call answers `200` with the CANCELLED
+    document in a single-element array, as the carrier does.
 
     Args:
         appointment_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -24,7 +24,7 @@ T = TypeVar("T", bound="NbnEnterpriseEthernetQualification")
 
 @_attrs_define
 class NbnEnterpriseEthernetQualification:
-    """ nbn's Enterprise Ethernet qualification, as Kinetix returns it. Each `siteRestriction` carries `status`,
+    """ nbn's Enterprise Ethernet qualification, in nbn's own shape. Each `siteRestriction` carries `status`,
     `supportingTechnology`, the EE boundaries in `supportingRelatedSiteBoundaries` (`region`, `zone`, `routeTypeZone`,
     `businessFibreZone`, `localPOI`, `onNetAvailability`, `poiId`) and the `fibreBuildCategory` in
     `supportingRelatedLocationFeatures`.

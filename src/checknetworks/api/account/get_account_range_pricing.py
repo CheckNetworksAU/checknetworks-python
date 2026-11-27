@@ -116,10 +116,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing for a Specific Range.
+    Returns your current wholesale pricing for one product range.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         range_ (str):
@@ -154,10 +153,9 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing for a Specific Range.
+    Returns your current wholesale pricing for one product range.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         range_ (str):
@@ -187,10 +185,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing for a Specific Range.
+    Returns your current wholesale pricing for one product range.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         range_ (str):
@@ -225,10 +222,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Use this endpoint to get your Current Wholesale Pricing for a Specific Range.
+    Returns your current wholesale pricing for one product range.
 
-    **Note:** This pricing is the price that you pay and should not be disclosed to customers or
-    publicly.
+    This is the price you pay. Do not disclose it to your customers or publicly.
 
     Args:
         range_ (str):

@@ -21,8 +21,8 @@ T = TypeVar("T", bound="DataServicePlanType0")
 
 @_attrs_define
 class DataServicePlanType0:
-    """ The plan you are billed for, by our SKU and name; before the service has a plan, the SKU it was ordered on, with
-    `name` null.
+    """ The plan you are billed for, by our SKU and name. Before the service has a plan, this is the SKU it was ordered on,
+    with `name` null.
 
         Attributes:
             sku (str):  Example: CN-NBN-100-40.

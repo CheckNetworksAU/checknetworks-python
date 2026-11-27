@@ -25,8 +25,8 @@ T = TypeVar("T", bound="BillingLineDetailRow")
 
 @_attrs_define
 class BillingLineDetailRow:
-    """ One row behind an invoice line. `kind` says which fields it has: a `call` (the calls a usage line charges) or a
-    `burst_settlement` (the 95th percentile behind a transit burst line).
+    """ One row behind an invoice line. `kind` says which fields it has. A `call` is one of the calls a usage line charges.
+    A `burst_settlement` is the 95th percentile behind a transit burst line.
 
         Attributes:
             kind (BillingLineDetailRowKind):

@@ -136,9 +136,9 @@ def sync_detailed(
 ) -> Response[Error | GetServiceTelemetryResponse200]:
     """ Service Health Telemetry
 
-     Retrieve the Telemetry for a Service Health Record for a given Service.
-    Read live from nbn on each call, so it counts against the same rate limit
-    as the other live carrier reads.
+     Returns the Telemetry for a Service Health Record for a Service. We read it
+    live from nbn on each call. It counts against the same rate limit as the
+    other live carrier reads.
 
     Args:
         service_ref (str):
@@ -177,9 +177,9 @@ def sync(
 ) -> Error | GetServiceTelemetryResponse200 | None:
     """ Service Health Telemetry
 
-     Retrieve the Telemetry for a Service Health Record for a given Service.
-    Read live from nbn on each call, so it counts against the same rate limit
-    as the other live carrier reads.
+     Returns the Telemetry for a Service Health Record for a Service. We read it
+    live from nbn on each call. It counts against the same rate limit as the
+    other live carrier reads.
 
     Args:
         service_ref (str):
@@ -213,9 +213,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetServiceTelemetryResponse200]:
     """ Service Health Telemetry
 
-     Retrieve the Telemetry for a Service Health Record for a given Service.
-    Read live from nbn on each call, so it counts against the same rate limit
-    as the other live carrier reads.
+     Returns the Telemetry for a Service Health Record for a Service. We read it
+    live from nbn on each call. It counts against the same rate limit as the
+    other live carrier reads.
 
     Args:
         service_ref (str):
@@ -254,9 +254,9 @@ async def asyncio(
 ) -> Error | GetServiceTelemetryResponse200 | None:
     """ Service Health Telemetry
 
-     Retrieve the Telemetry for a Service Health Record for a given Service.
-    Read live from nbn on each call, so it counts against the same rate limit
-    as the other live carrier reads.
+     Returns the Telemetry for a Service Health Record for a Service. We read it
+    live from nbn on each call. It counts against the same rate limit as the
+    other live carrier reads.
 
     Args:
         service_ref (str):

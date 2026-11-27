@@ -167,16 +167,17 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Search the Opticomm property dataset with the upstream npis-address
-    parameters — a bare array of the carrier's own `geographicAddress`
-    documents. Served from Check Networks' daily-imported copy of the
-    carrier feed, so there is no carrier round-trip and no rate concern.
+    Searches the Opticomm property dataset with the carrier's npis-address
+    parameters. The answer is a bare array of the carrier's own
+    `geographicAddress` documents. We serve it from our copy of the carrier
+    feed, which we import daily. There is no call to the carrier, so you
+    have no rate to worry about.
 
-    At least one search parameter is required: the unbounded dataset read
-    is upstream's `bulkDownload`, which this API does not expose.
-    Serviceability truth (service class, offered products) stays with the
-    live single-site qualification read — the dataset's values can lag the
-    carrier by up to a day.
+    Send at least one search parameter. The carrier offers an unbounded
+    dataset read called `bulkDownload`, and this API does not expose it.
+    For the truth on serviceability (service class and offered products),
+    use the live single-site qualification read. The dataset's values can
+    lag the carrier by up to a day.
 
     Args:
         lot_number (str | Unset):
@@ -244,16 +245,17 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Search the Opticomm property dataset with the upstream npis-address
-    parameters — a bare array of the carrier's own `geographicAddress`
-    documents. Served from Check Networks' daily-imported copy of the
-    carrier feed, so there is no carrier round-trip and no rate concern.
+    Searches the Opticomm property dataset with the carrier's npis-address
+    parameters. The answer is a bare array of the carrier's own
+    `geographicAddress` documents. We serve it from our copy of the carrier
+    feed, which we import daily. There is no call to the carrier, so you
+    have no rate to worry about.
 
-    At least one search parameter is required: the unbounded dataset read
-    is upstream's `bulkDownload`, which this API does not expose.
-    Serviceability truth (service class, offered products) stays with the
-    live single-site qualification read — the dataset's values can lag the
-    carrier by up to a day.
+    Send at least one search parameter. The carrier offers an unbounded
+    dataset read called `bulkDownload`, and this API does not expose it.
+    For the truth on serviceability (service class and offered products),
+    use the live single-site qualification read. The dataset's values can
+    lag the carrier by up to a day.
 
     Args:
         lot_number (str | Unset):
@@ -316,16 +318,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Search the Opticomm property dataset with the upstream npis-address
-    parameters — a bare array of the carrier's own `geographicAddress`
-    documents. Served from Check Networks' daily-imported copy of the
-    carrier feed, so there is no carrier round-trip and no rate concern.
+    Searches the Opticomm property dataset with the carrier's npis-address
+    parameters. The answer is a bare array of the carrier's own
+    `geographicAddress` documents. We serve it from our copy of the carrier
+    feed, which we import daily. There is no call to the carrier, so you
+    have no rate to worry about.
 
-    At least one search parameter is required: the unbounded dataset read
-    is upstream's `bulkDownload`, which this API does not expose.
-    Serviceability truth (service class, offered products) stays with the
-    live single-site qualification read — the dataset's values can lag the
-    carrier by up to a day.
+    Send at least one search parameter. The carrier offers an unbounded
+    dataset read called `bulkDownload`, and this API does not expose it.
+    For the truth on serviceability (service class and offered products),
+    use the live single-site qualification read. The dataset's values can
+    lag the carrier by up to a day.
 
     Args:
         lot_number (str | Unset):
@@ -393,16 +396,17 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Search the Opticomm property dataset with the upstream npis-address
-    parameters — a bare array of the carrier's own `geographicAddress`
-    documents. Served from Check Networks' daily-imported copy of the
-    carrier feed, so there is no carrier round-trip and no rate concern.
+    Searches the Opticomm property dataset with the carrier's npis-address
+    parameters. The answer is a bare array of the carrier's own
+    `geographicAddress` documents. We serve it from our copy of the carrier
+    feed, which we import daily. There is no call to the carrier, so you
+    have no rate to worry about.
 
-    At least one search parameter is required: the unbounded dataset read
-    is upstream's `bulkDownload`, which this API does not expose.
-    Serviceability truth (service class, offered products) stays with the
-    live single-site qualification read — the dataset's values can lag the
-    carrier by up to a day.
+    Send at least one search parameter. The carrier offers an unbounded
+    dataset read called `bulkDownload`, and this API does not expose it.
+    For the truth on serviceability (service class and offered products),
+    use the live single-site qualification read. The dataset's values can
+    lag the carrier by up to a day.
 
     Args:
         lot_number (str | Unset):

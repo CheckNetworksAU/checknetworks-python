@@ -114,13 +114,13 @@ def sync_detailed(
 ) -> Response[Error | GetDataOrderTimeslotsResponse200]:
     """ Timeslots for a Waiting Order
 
-     The technician timeslots for an order waiting for an appointment, read
-    live from its network for the appointment type the order needs. The read
-    starts at the order's `preferredAppointmentDate`, or today, and looks two
-    weeks ahead on Opticomm.
+     Returns the technician timeslots for an order waiting for an appointment.
+    We read them live from the order's network, for the appointment type the
+    order needs. The read starts at the order's `preferredAppointmentDate`,
+    or today. On Opticomm it looks two weeks ahead.
 
     Reserve a slot on the network's appointment endpoint (/nbn/appointments
-    or /opticomm/appointments), then attach it with PATCH
+    or /opticomm/appointments). Then attach it with PATCH
     /data/orders/{orderId}. `timeslots` is that network's own timeslot
     document, as its appointment search returns it.
 
@@ -155,13 +155,13 @@ def sync(
 ) -> Error | GetDataOrderTimeslotsResponse200 | None:
     """ Timeslots for a Waiting Order
 
-     The technician timeslots for an order waiting for an appointment, read
-    live from its network for the appointment type the order needs. The read
-    starts at the order's `preferredAppointmentDate`, or today, and looks two
-    weeks ahead on Opticomm.
+     Returns the technician timeslots for an order waiting for an appointment.
+    We read them live from the order's network, for the appointment type the
+    order needs. The read starts at the order's `preferredAppointmentDate`,
+    or today. On Opticomm it looks two weeks ahead.
 
     Reserve a slot on the network's appointment endpoint (/nbn/appointments
-    or /opticomm/appointments), then attach it with PATCH
+    or /opticomm/appointments). Then attach it with PATCH
     /data/orders/{orderId}. `timeslots` is that network's own timeslot
     document, as its appointment search returns it.
 
@@ -191,13 +191,13 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataOrderTimeslotsResponse200]:
     """ Timeslots for a Waiting Order
 
-     The technician timeslots for an order waiting for an appointment, read
-    live from its network for the appointment type the order needs. The read
-    starts at the order's `preferredAppointmentDate`, or today, and looks two
-    weeks ahead on Opticomm.
+     Returns the technician timeslots for an order waiting for an appointment.
+    We read them live from the order's network, for the appointment type the
+    order needs. The read starts at the order's `preferredAppointmentDate`,
+    or today. On Opticomm it looks two weeks ahead.
 
     Reserve a slot on the network's appointment endpoint (/nbn/appointments
-    or /opticomm/appointments), then attach it with PATCH
+    or /opticomm/appointments). Then attach it with PATCH
     /data/orders/{orderId}. `timeslots` is that network's own timeslot
     document, as its appointment search returns it.
 
@@ -232,13 +232,13 @@ async def asyncio(
 ) -> Error | GetDataOrderTimeslotsResponse200 | None:
     """ Timeslots for a Waiting Order
 
-     The technician timeslots for an order waiting for an appointment, read
-    live from its network for the appointment type the order needs. The read
-    starts at the order's `preferredAppointmentDate`, or today, and looks two
-    weeks ahead on Opticomm.
+     Returns the technician timeslots for an order waiting for an appointment.
+    We read them live from the order's network, for the appointment type the
+    order needs. The read starts at the order's `preferredAppointmentDate`,
+    or today. On Opticomm it looks two weeks ahead.
 
     Reserve a slot on the network's appointment endpoint (/nbn/appointments
-    or /opticomm/appointments), then attach it with PATCH
+    or /opticomm/appointments). Then attach it with PATCH
     /data/orders/{orderId}. `timeslots` is that network's own timeslot
     document, as its appointment search returns it.
 

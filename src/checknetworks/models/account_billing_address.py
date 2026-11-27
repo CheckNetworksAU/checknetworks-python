@@ -22,16 +22,16 @@ T = TypeVar("T", bound="AccountBillingAddress")
 
 @_attrs_define
 class AccountBillingAddress:
-    """ The address printed on our invoices to you (#4891), in the same shape as the account's `address`. Each line is null
-    when not on file.
+    """ The address printed on our invoices to you, in the same shape as the account's `address`. Each line is null when not
+    on file.
 
         Attributes:
             address1 (None | str | Unset):
             address2 (None | str | Unset):
             address3 (None | str | Unset):
             locality (None | str | Unset): The city or suburb.
-            state (None | str | Unset): The state or territory. A change by API must be one of ACT, NSW, NT, QLD, SA, TAS,
-                VIC or WA; an address our staff entered may hold another.
+            state (None | str | Unset): The state or territory. A change you make by API must be one of ACT, NSW, NT, QLD,
+                SA, TAS, VIC or WA. An address our staff entered may hold another.
             postcode (None | str | Unset): Four digits when changed by API.
             country (None | str | Unset): Australia when an address is saved without one.
      """

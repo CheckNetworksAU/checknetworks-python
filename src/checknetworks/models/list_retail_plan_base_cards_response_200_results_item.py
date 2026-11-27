@@ -27,7 +27,7 @@ class ListRetailPlanBaseCardsResponse200ResultsItem:
             id (UUID | Unset): The card's public id. Example: 7a2c9e41-5b3d-4f86-8e1a-2d6b9f0c4e73.
             code (str | Unset):  Example: WS_BASE.
             name (str | Unset):  Example: Wholesale Voice.
-            own_plan (bool | Unset): True for one of your own plans; false for a card you are billed on.
+            own_plan (bool | Unset): True for one of your own plans. False for a card you are billed on.
      """
 
     id: UUID | Unset = UNSET

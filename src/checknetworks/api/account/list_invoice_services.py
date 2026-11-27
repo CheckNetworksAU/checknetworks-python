@@ -79,8 +79,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every live service on our invoice to you, with its invoice group and its
-    own billing label, PO number and cost centre.
+    Returns every live service on our invoice to you, with its invoice group
+    and its own billing label, PO number and cost centre.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,8 +110,8 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Every live service on our invoice to you, with its invoice group and its
-    own billing label, PO number and cost centre.
+    Returns every live service on our invoice to you, with its invoice group
+    and its own billing label, PO number and cost centre.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,8 +136,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every live service on our invoice to you, with its invoice group and its
-    own billing label, PO number and cost centre.
+    Returns every live service on our invoice to you, with its invoice group
+    and its own billing label, PO number and cost centre.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,8 +167,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Every live service on our invoice to you, with its invoice group and its
-    own billing label, PO number and cost centre.
+    Returns every live service on our invoice to you, with its invoice group
+    and its own billing label, PO number and cost centre.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

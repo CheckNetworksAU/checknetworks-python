@@ -31,8 +31,8 @@ class WebhookInvoiceEventData:
                 `totalExGst` on `GET /account/invoices`. Example: 100.00.
             total_gst (str | Unset): The GST on those charges, as the invoice states it. Example: 10.00.
             total_inc_gst (str | Unset): The charges with GST. `totalExGst` plus `totalGst`. Example: 110.00.
-            total_cents (int | Unset): Deprecated: use `totalIncGst`. The invoice total in cents (inc. GST), sent for one
-                more release and then removed.
+            total_cents (int | Unset): Deprecated. Use `totalIncGst`. The invoice total in cents, including GST. We send it
+                for one more release and then remove it.
             currency (str | Unset):  Example: AUD.
             issued_at (datetime.datetime | None | Unset):
             due_date (datetime.date | None | Unset):

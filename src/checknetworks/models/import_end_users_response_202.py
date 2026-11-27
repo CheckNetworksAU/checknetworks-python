@@ -27,7 +27,7 @@ class ImportEndUsersResponse202:
     """ 
         Attributes:
             result (EndUserImport | Unset): One end-user import, as the portal's Import page lists it. The counts are
-                null while it is `processing`. A `failed` import stopped part-way: its
+                null while it is `processing`. A `failed` import stopped part-way. Its
                 counts are of the rows it wrote, and the rest of the `total` were not run.
      """
 

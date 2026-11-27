@@ -25,7 +25,7 @@ class OpticommProductOrderAppointment:
 
         Attributes:
             id (str | Unset):
-            href (str | Unset): Link to the appointment on the Check Networks API.
+            href (str | Unset): Link to the appointment on this API.
             referred_type (str | Unset):
      """
 

@@ -34,9 +34,10 @@ class WebhookFaxEventData:
             pages (int):
             fax_plan_id (None | UUID): The fax plan a sent fax went out under, or the plan the receiving number is on. Null
                 when there is none.
-            status (str): `sent` or `failed` for a sent fax. For one received: `delivered` (kept for the portal), `emailed`,
-                or `failed` (it could not be passed on; `failureReason` says why). Example: sent.
-            failure_reason (None | str): Why it failed; null otherwise.
+            status (str): `sent` or `failed` for a sent fax. For a received fax it is `delivered`, `emailed` or `failed`.
+                `delivered` means we kept it for the portal. `failed` means we could not pass it on, and `failureReason` says
+                why. Example: sent.
+            failure_reason (None | str): Why it failed. Null otherwise.
             at (datetime.datetime): When the fax was received or sent.
      """
 

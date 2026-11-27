@@ -26,7 +26,7 @@ T = TypeVar("T", bound="EndUserSpend")
 @_attrs_define
 class EndUserSpend:
     """ An end user's spend this month against the monthly spend limit you set on them. Spent is their Next Bill Estimate so
-    far, with GST: the same figure their spend alerts and your portal show. The limit is an alert only; nothing is
+    far, with GST. Their spend alerts and your portal show the same figure. The limit is an alert only. Nothing is
     stopped when it is reached.
 
         Attributes:
@@ -35,12 +35,12 @@ class EndUserSpend:
             limit (str): The monthly spend limit, in dollars, GST-inclusive. Example: 100.00.
             spent_ex_gst (str): Spent so far this month without GST, in dollars. Example: 77.27.
             spent_gst (str):  Example: 7.73.
-            spent_inc_gst (str): Spent so far with GST: the figure compared with `limit`. Example: 85.00.
+            spent_inc_gst (str): Spent so far with GST. We compare this figure with `limit`. Example: 85.00.
             currency (str):  Example: AUD.
             percent (int): Whole per cent of the limit spent, rounded down. Example: 85.
             tiers_reached (list[EndUserSpendTiersReachedItem]): The alert tiers (50, 85 and 100 per cent) reached this
                 month. Example: [50, 85].
-            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate; the figure is
+            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate. The figure is
                 their services and charges only.
             period_start (datetime.date | Unset):  Example: 2026-11-01.
             period_end (datetime.date | Unset):  Example: 2026-11-30.

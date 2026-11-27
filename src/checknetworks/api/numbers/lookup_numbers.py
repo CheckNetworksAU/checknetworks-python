@@ -122,18 +122,19 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Who an Australian number was assigned to, who serves it now, its
-    numbering area, whether it is already porting and whether we already hold
-    it, for a batch of numbers, as the portal's Number Lookup shows. Use it as
-    the first step of a port, before asking the end user for paperwork.
+    Looks up a batch of Australian numbers, as the portal's Number Lookup
+    does. For each number it returns who it was assigned to, who serves it
+    now, its numbering area, whether it is already porting and whether we
+    already hold it. Use it as the first step of a port, before you ask the
+    end user for paperwork.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
-    Each number counts against your account's daily lookup allowance, the
-    same one the portal uses. A batch that would go over it is refused whole
-    with `429`, the allowance in `error.allowance`, and `Retry-After` set to
-    the seconds until it resets at midnight Brisbane time.
+    Each number counts against your account's daily lookup allowance. The
+    portal uses the same allowance. We refuse a batch that would go over it
+    whole, with `429`. The allowance is in `error.allowance`, and
+    `Retry-After` is the seconds until it resets at midnight Brisbane time.
 
     Args:
         idempotency_key (str | Unset):
@@ -171,18 +172,19 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Who an Australian number was assigned to, who serves it now, its
-    numbering area, whether it is already porting and whether we already hold
-    it, for a batch of numbers, as the portal's Number Lookup shows. Use it as
-    the first step of a port, before asking the end user for paperwork.
+    Looks up a batch of Australian numbers, as the portal's Number Lookup
+    does. For each number it returns who it was assigned to, who serves it
+    now, its numbering area, whether it is already porting and whether we
+    already hold it. Use it as the first step of a port, before you ask the
+    end user for paperwork.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
-    Each number counts against your account's daily lookup allowance, the
-    same one the portal uses. A batch that would go over it is refused whole
-    with `429`, the allowance in `error.allowance`, and `Retry-After` set to
-    the seconds until it resets at midnight Brisbane time.
+    Each number counts against your account's daily lookup allowance. The
+    portal uses the same allowance. We refuse a batch that would go over it
+    whole, with `429`. The allowance is in `error.allowance`, and
+    `Retry-After` is the seconds until it resets at midnight Brisbane time.
 
     Args:
         idempotency_key (str | Unset):
@@ -215,18 +217,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Who an Australian number was assigned to, who serves it now, its
-    numbering area, whether it is already porting and whether we already hold
-    it, for a batch of numbers, as the portal's Number Lookup shows. Use it as
-    the first step of a port, before asking the end user for paperwork.
+    Looks up a batch of Australian numbers, as the portal's Number Lookup
+    does. For each number it returns who it was assigned to, who serves it
+    now, its numbering area, whether it is already porting and whether we
+    already hold it. Use it as the first step of a port, before you ask the
+    end user for paperwork.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
-    Each number counts against your account's daily lookup allowance, the
-    same one the portal uses. A batch that would go over it is refused whole
-    with `429`, the allowance in `error.allowance`, and `Retry-After` set to
-    the seconds until it resets at midnight Brisbane time.
+    Each number counts against your account's daily lookup allowance. The
+    portal uses the same allowance. We refuse a batch that would go over it
+    whole, with `429`. The allowance is in `error.allowance`, and
+    `Retry-After` is the seconds until it resets at midnight Brisbane time.
 
     Args:
         idempotency_key (str | Unset):
@@ -264,18 +267,19 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Who an Australian number was assigned to, who serves it now, its
-    numbering area, whether it is already porting and whether we already hold
-    it, for a batch of numbers, as the portal's Number Lookup shows. Use it as
-    the first step of a port, before asking the end user for paperwork.
+    Looks up a batch of Australian numbers, as the portal's Number Lookup
+    does. For each number it returns who it was assigned to, who serves it
+    now, its numbering area, whether it is already porting and whether we
+    already hold it. Use it as the first step of a port, before you ask the
+    end user for paperwork.
 
-    It only reads, so a suspended account may still call it, as it may any
+    It only reads. A suspended account can still call it, as it can any
     `GET`.
 
-    Each number counts against your account's daily lookup allowance, the
-    same one the portal uses. A batch that would go over it is refused whole
-    with `429`, the allowance in `error.allowance`, and `Retry-After` set to
-    the seconds until it resets at midnight Brisbane time.
+    Each number counts against your account's daily lookup allowance. The
+    portal uses the same allowance. We refuse a batch that would go over it
+    whole, with `429`. The allowance is in `error.allowance`, and
+    `Retry-After` is the seconds until it resets at midnight Brisbane time.
 
     Args:
         idempotency_key (str | Unset):

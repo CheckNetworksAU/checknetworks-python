@@ -143,14 +143,14 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    Disputes your end users raised about charges on their invoices, newest
-    first. While one is open, the disputed amount is not taken by
-    automatic payment and is left out of payment reminders.
+    Lists the disputes your end users raised about charges on their
+    invoices, newest first. While a dispute is open, automatic payment does
+    not take the disputed amount, and payment reminders leave it out.
 
     **Your obligations.** A dispute handled through the API carries the
-    same obligations as one handled in the portal (the complaints-handling
-    and financial hardship rules you are bound by as the end user's
-    supplier), and you are responsible for meeting them.
+    same obligations as one handled in the portal. These are the
+    complaints-handling and financial hardship rules you are bound by as the
+    end user's supplier. You are responsible for meeting them.
 
     Args:
         end_user (str | Unset):
@@ -194,14 +194,14 @@ def sync(
 
      >**Required Scope(s):** retail-cases:read
 
-    Disputes your end users raised about charges on their invoices, newest
-    first. While one is open, the disputed amount is not taken by
-    automatic payment and is left out of payment reminders.
+    Lists the disputes your end users raised about charges on their
+    invoices, newest first. While a dispute is open, automatic payment does
+    not take the disputed amount, and payment reminders leave it out.
 
     **Your obligations.** A dispute handled through the API carries the
-    same obligations as one handled in the portal (the complaints-handling
-    and financial hardship rules you are bound by as the end user's
-    supplier), and you are responsible for meeting them.
+    same obligations as one handled in the portal. These are the
+    complaints-handling and financial hardship rules you are bound by as the
+    end user's supplier. You are responsible for meeting them.
 
     Args:
         end_user (str | Unset):
@@ -240,14 +240,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    Disputes your end users raised about charges on their invoices, newest
-    first. While one is open, the disputed amount is not taken by
-    automatic payment and is left out of payment reminders.
+    Lists the disputes your end users raised about charges on their
+    invoices, newest first. While a dispute is open, automatic payment does
+    not take the disputed amount, and payment reminders leave it out.
 
     **Your obligations.** A dispute handled through the API carries the
-    same obligations as one handled in the portal (the complaints-handling
-    and financial hardship rules you are bound by as the end user's
-    supplier), and you are responsible for meeting them.
+    same obligations as one handled in the portal. These are the
+    complaints-handling and financial hardship rules you are bound by as the
+    end user's supplier. You are responsible for meeting them.
 
     Args:
         end_user (str | Unset):
@@ -291,14 +291,14 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:read
 
-    Disputes your end users raised about charges on their invoices, newest
-    first. While one is open, the disputed amount is not taken by
-    automatic payment and is left out of payment reminders.
+    Lists the disputes your end users raised about charges on their
+    invoices, newest first. While a dispute is open, automatic payment does
+    not take the disputed amount, and payment reminders leave it out.
 
     **Your obligations.** A dispute handled through the API carries the
-    same obligations as one handled in the portal (the complaints-handling
-    and financial hardship rules you are bound by as the end user's
-    supplier), and you are responsible for meeting them.
+    same obligations as one handled in the portal. These are the
+    complaints-handling and financial hardship rules you are bound by as the
+    end user's supplier. You are responsible for meeting them.
 
     Args:
         end_user (str | Unset):

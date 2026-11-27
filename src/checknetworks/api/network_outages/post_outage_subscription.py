@@ -130,20 +130,25 @@ def sync_detailed(
      >**Required Scope(s):** account:update
 
     Subscribes a team mailbox or an on-call mobile to our outage notices, as
-    the sign-up on the public status page does. The person is sent a link to
-    confirm, by email or by text, and the subscription stays `pending` until
-    they follow it: notices start only then. Asking again for a pending
-    address sends a new link once 5 minutes have passed since the last one;
-    a mobile is sent at most 3 links, after which subscribe it by email.
+    the sign-up on the public status page does. We send the person a link to
+    confirm, by email or by text. The subscription stays `pending` until
+    they follow it, and notices start only then.
 
-    The subscription is your account's own, with its own confirmation: an
-    address also signed up on the public status page, or by another account,
-    is confirmed again for your list, and theirs is left as it is. Someone on
-    more than one list is sent each notice once. Stop yours with
-    `DELETE /outages/subscriptions/{id}`, which leaves the address's other
-    lists as they are. The unsubscribe link in a notice is the person's own
-    choice, and stops every status notice to the address: the public list,
-    yours and every other account's. Their subscription then leaves
+    Ask again for a pending address and we send a new link once 5 minutes
+    have passed since the last one. We send a mobile at most 3 links. After
+    that, subscribe it by email.
+
+    The subscription is your account's own, with its own confirmation. If an
+    address is also signed up on the public status page, or by another
+    account, it is confirmed again for your list and theirs is left as it
+    is. Someone on more than one list is sent each notice once.
+
+    Stop yours with `DELETE /outages/subscriptions/{id}`. That leaves the
+    address's other lists as they are.
+
+    The unsubscribe link in a notice is the person's own choice. It stops
+    every status notice to the address, on the public list, yours and every
+    other account's. Their subscription then leaves
     `GET /outages/subscriptions`, as one you removed does.
 
     Args:
@@ -183,20 +188,25 @@ def sync(
      >**Required Scope(s):** account:update
 
     Subscribes a team mailbox or an on-call mobile to our outage notices, as
-    the sign-up on the public status page does. The person is sent a link to
-    confirm, by email or by text, and the subscription stays `pending` until
-    they follow it: notices start only then. Asking again for a pending
-    address sends a new link once 5 minutes have passed since the last one;
-    a mobile is sent at most 3 links, after which subscribe it by email.
+    the sign-up on the public status page does. We send the person a link to
+    confirm, by email or by text. The subscription stays `pending` until
+    they follow it, and notices start only then.
 
-    The subscription is your account's own, with its own confirmation: an
-    address also signed up on the public status page, or by another account,
-    is confirmed again for your list, and theirs is left as it is. Someone on
-    more than one list is sent each notice once. Stop yours with
-    `DELETE /outages/subscriptions/{id}`, which leaves the address's other
-    lists as they are. The unsubscribe link in a notice is the person's own
-    choice, and stops every status notice to the address: the public list,
-    yours and every other account's. Their subscription then leaves
+    Ask again for a pending address and we send a new link once 5 minutes
+    have passed since the last one. We send a mobile at most 3 links. After
+    that, subscribe it by email.
+
+    The subscription is your account's own, with its own confirmation. If an
+    address is also signed up on the public status page, or by another
+    account, it is confirmed again for your list and theirs is left as it
+    is. Someone on more than one list is sent each notice once.
+
+    Stop yours with `DELETE /outages/subscriptions/{id}`. That leaves the
+    address's other lists as they are.
+
+    The unsubscribe link in a notice is the person's own choice. It stops
+    every status notice to the address, on the public list, yours and every
+    other account's. Their subscription then leaves
     `GET /outages/subscriptions`, as one you removed does.
 
     Args:
@@ -231,20 +241,25 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:update
 
     Subscribes a team mailbox or an on-call mobile to our outage notices, as
-    the sign-up on the public status page does. The person is sent a link to
-    confirm, by email or by text, and the subscription stays `pending` until
-    they follow it: notices start only then. Asking again for a pending
-    address sends a new link once 5 minutes have passed since the last one;
-    a mobile is sent at most 3 links, after which subscribe it by email.
+    the sign-up on the public status page does. We send the person a link to
+    confirm, by email or by text. The subscription stays `pending` until
+    they follow it, and notices start only then.
 
-    The subscription is your account's own, with its own confirmation: an
-    address also signed up on the public status page, or by another account,
-    is confirmed again for your list, and theirs is left as it is. Someone on
-    more than one list is sent each notice once. Stop yours with
-    `DELETE /outages/subscriptions/{id}`, which leaves the address's other
-    lists as they are. The unsubscribe link in a notice is the person's own
-    choice, and stops every status notice to the address: the public list,
-    yours and every other account's. Their subscription then leaves
+    Ask again for a pending address and we send a new link once 5 minutes
+    have passed since the last one. We send a mobile at most 3 links. After
+    that, subscribe it by email.
+
+    The subscription is your account's own, with its own confirmation. If an
+    address is also signed up on the public status page, or by another
+    account, it is confirmed again for your list and theirs is left as it
+    is. Someone on more than one list is sent each notice once.
+
+    Stop yours with `DELETE /outages/subscriptions/{id}`. That leaves the
+    address's other lists as they are.
+
+    The unsubscribe link in a notice is the person's own choice. It stops
+    every status notice to the address, on the public list, yours and every
+    other account's. Their subscription then leaves
     `GET /outages/subscriptions`, as one you removed does.
 
     Args:
@@ -284,20 +299,25 @@ async def asyncio(
      >**Required Scope(s):** account:update
 
     Subscribes a team mailbox or an on-call mobile to our outage notices, as
-    the sign-up on the public status page does. The person is sent a link to
-    confirm, by email or by text, and the subscription stays `pending` until
-    they follow it: notices start only then. Asking again for a pending
-    address sends a new link once 5 minutes have passed since the last one;
-    a mobile is sent at most 3 links, after which subscribe it by email.
+    the sign-up on the public status page does. We send the person a link to
+    confirm, by email or by text. The subscription stays `pending` until
+    they follow it, and notices start only then.
 
-    The subscription is your account's own, with its own confirmation: an
-    address also signed up on the public status page, or by another account,
-    is confirmed again for your list, and theirs is left as it is. Someone on
-    more than one list is sent each notice once. Stop yours with
-    `DELETE /outages/subscriptions/{id}`, which leaves the address's other
-    lists as they are. The unsubscribe link in a notice is the person's own
-    choice, and stops every status notice to the address: the public list,
-    yours and every other account's. Their subscription then leaves
+    Ask again for a pending address and we send a new link once 5 minutes
+    have passed since the last one. We send a mobile at most 3 links. After
+    that, subscribe it by email.
+
+    The subscription is your account's own, with its own confirmation. If an
+    address is also signed up on the public status page, or by another
+    account, it is confirmed again for your list and theirs is left as it
+    is. Someone on more than one list is sent each notice once.
+
+    Stop yours with `DELETE /outages/subscriptions/{id}`. That leaves the
+    address's other lists as they are.
+
+    The unsubscribe link in a notice is the person's own choice. It stops
+    every status notice to the address, on the public list, yours and every
+    other account's. Their subscription then leaves
     `GET /outages/subscriptions`, as one you removed does.
 
     Args:

@@ -25,7 +25,7 @@ class PatchAccountNotificationSettingsBodyUsageNotifications:
     """ 
         Attributes:
             enabled (bool):
-            sms_sender (None | str | Unset): Left out, the current sender is kept.
+            sms_sender (None | str | Unset): If you leave it out, we keep the current sender.
      """
 
     enabled: bool

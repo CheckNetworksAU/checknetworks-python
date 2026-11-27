@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.opticomm_carrier_error import OpticommCarrierError
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     product_id: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -144,7 +146,7 @@ def sync_detailed(
     product_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error | Error | OpticommCarrierError]:
     """ Add or Remove Layer 3 Service Static IP
@@ -153,18 +155,18 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Toggle the static-IP add-on on a Layer 3 service at the carrier — the
-    upstream surface's own (state-changing) GET, relayed. Answers `200`
-    with no body, as the carrier does; the applied policy shows on the
-    service document at `/opticomm/product/{productId}` once the carrier
-    confirms it.
+    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
+    is the carrier's own GET, which changes state, and we pass it on. It
+    answers `200` with no body, as the carrier does. Once the carrier
+    confirms, the applied policy shows on the service document at
+    `/opticomm/product/{productId}`.
 
-    It changes the service, so it is a write: a suspended account is
+    It changes the service, so it is a write. A suspended account is
     refused with `403` `account_suspended`, as on any other write.
 
     Args:
         product_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,7 +193,7 @@ def sync(
     product_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | Error | OpticommCarrierError | None:
     """ Add or Remove Layer 3 Service Static IP
@@ -200,18 +202,18 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Toggle the static-IP add-on on a Layer 3 service at the carrier — the
-    upstream surface's own (state-changing) GET, relayed. Answers `200`
-    with no body, as the carrier does; the applied policy shows on the
-    service document at `/opticomm/product/{productId}` once the carrier
-    confirms it.
+    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
+    is the carrier's own GET, which changes state, and we pass it on. It
+    answers `200` with no body, as the carrier does. Once the carrier
+    confirms, the applied policy shows on the service document at
+    `/opticomm/product/{productId}`.
 
-    It changes the service, so it is a write: a suspended account is
+    It changes the service, so it is a write. A suspended account is
     refused with `403` `account_suspended`, as on any other write.
 
     Args:
         product_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -233,7 +235,7 @@ async def asyncio_detailed(
     product_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error | Error | OpticommCarrierError]:
     """ Add or Remove Layer 3 Service Static IP
@@ -242,18 +244,18 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Toggle the static-IP add-on on a Layer 3 service at the carrier — the
-    upstream surface's own (state-changing) GET, relayed. Answers `200`
-    with no body, as the carrier does; the applied policy shows on the
-    service document at `/opticomm/product/{productId}` once the carrier
-    confirms it.
+    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
+    is the carrier's own GET, which changes state, and we pass it on. It
+    answers `200` with no body, as the carrier does. Once the carrier
+    confirms, the applied policy shows on the service document at
+    `/opticomm/product/{productId}`.
 
-    It changes the service, so it is a write: a suspended account is
+    It changes the service, so it is a write. A suspended account is
     refused with `403` `account_suspended`, as on any other write.
 
     Args:
         product_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -280,7 +282,7 @@ async def asyncio(
     product_id: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | Error | OpticommCarrierError | None:
     """ Add or Remove Layer 3 Service Static IP
@@ -289,18 +291,18 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Toggle the static-IP add-on on a Layer 3 service at the carrier — the
-    upstream surface's own (state-changing) GET, relayed. Answers `200`
-    with no body, as the carrier does; the applied policy shows on the
-    service document at `/opticomm/product/{productId}` once the carrier
-    confirms it.
+    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
+    is the carrier's own GET, which changes state, and we pass it on. It
+    answers `200` with no body, as the carrier does. Once the carrier
+    confirms, the applied policy shows on the service document at
+    `/opticomm/product/{productId}`.
 
-    It changes the service, so it is a write: a suspended account is
+    It changes the service, so it is a write. A suspended account is
     refused with `403` `account_suspended`, as on any other write.
 
     Args:
         product_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

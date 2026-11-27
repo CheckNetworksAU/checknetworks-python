@@ -132,8 +132,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change a product's price. `price` is **ex-GST**. Every end user on the
-    product moves to the new price: there are no grandfathered prices. A
+    Changes a product's price. `price` is **ex-GST**. Every end user on the
+    product moves to the new price. There are no grandfathered prices. A
     month already invoiced keeps what it was charged.
 
     Args:
@@ -175,8 +175,8 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Change a product's price. `price` is **ex-GST**. Every end user on the
-    product moves to the new price: there are no grandfathered prices. A
+    Changes a product's price. `price` is **ex-GST**. Every end user on the
+    product moves to the new price. There are no grandfathered prices. A
     month already invoiced keeps what it was charged.
 
     Args:
@@ -213,8 +213,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change a product's price. `price` is **ex-GST**. Every end user on the
-    product moves to the new price: there are no grandfathered prices. A
+    Changes a product's price. `price` is **ex-GST**. Every end user on the
+    product moves to the new price. There are no grandfathered prices. A
     month already invoiced keeps what it was charged.
 
     Args:
@@ -256,8 +256,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Change a product's price. `price` is **ex-GST**. Every end user on the
-    product moves to the new price: there are no grandfathered prices. A
+    Changes a product's price. `price` is **ex-GST**. Every end user on the
+    product moves to the new price. There are no grandfathered prices. A
     month already invoiced keeps what it was charged.
 
     Args:

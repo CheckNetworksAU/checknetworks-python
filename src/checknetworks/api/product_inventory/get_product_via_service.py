@@ -114,9 +114,9 @@ def sync_detailed(
 ) -> Response[Error | GetProductViaServiceResponse200]:
     """ Retrieve Product Instance details via the Service Ref
 
-     Retrieve one of your NBN product instances by its service reference
-    (the AVC). Returns the same detail as `/nbn/products/{productId}`,
-    keyed by the service ref instead of the PRI.
+     Returns one of your NBN product instances by its service reference (the
+    AVC). The detail is the same as `/nbn/products/{productId}`, but you look
+    it up by the service ref instead of the PRI.
 
     Args:
         service_ref (str):
@@ -149,9 +149,9 @@ def sync(
 ) -> Error | GetProductViaServiceResponse200 | None:
     """ Retrieve Product Instance details via the Service Ref
 
-     Retrieve one of your NBN product instances by its service reference
-    (the AVC). Returns the same detail as `/nbn/products/{productId}`,
-    keyed by the service ref instead of the PRI.
+     Returns one of your NBN product instances by its service reference (the
+    AVC). The detail is the same as `/nbn/products/{productId}`, but you look
+    it up by the service ref instead of the PRI.
 
     Args:
         service_ref (str):
@@ -179,9 +179,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetProductViaServiceResponse200]:
     """ Retrieve Product Instance details via the Service Ref
 
-     Retrieve one of your NBN product instances by its service reference
-    (the AVC). Returns the same detail as `/nbn/products/{productId}`,
-    keyed by the service ref instead of the PRI.
+     Returns one of your NBN product instances by its service reference (the
+    AVC). The detail is the same as `/nbn/products/{productId}`, but you look
+    it up by the service ref instead of the PRI.
 
     Args:
         service_ref (str):
@@ -214,9 +214,9 @@ async def asyncio(
 ) -> Error | GetProductViaServiceResponse200 | None:
     """ Retrieve Product Instance details via the Service Ref
 
-     Retrieve one of your NBN product instances by its service reference
-    (the AVC). Returns the same detail as `/nbn/products/{productId}`,
-    keyed by the service ref instead of the PRI.
+     Returns one of your NBN product instances by its service reference (the
+    AVC). The detail is the same as `/nbn/products/{productId}`, but you look
+    it up by the service ref instead of the PRI.
 
     Args:
         service_ref (str):

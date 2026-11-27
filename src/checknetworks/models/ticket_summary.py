@@ -40,56 +40,56 @@ class TicketSummary:
             reference (str): The public ticket reference, e.g. `INC-7K3F9Q`. Use this to address the ticket in all other
                 endpoints. Example: INC-7K3F9Q.
             subject (str):  Example: Service down at Head Office.
-            status (TicketSummaryStatus): `open` and `pending` are active states; `resolved` and `closed` are closed-out.
-                `pending` means Check Networks is waiting for your reply, and the response time clock is stopped until you
-                reply. Replying to a resolved/closed ticket re-opens it.
+            status (TicketSummaryStatus): `open` and `pending` are active states. `resolved` and `closed` are closed out.
+                `pending` means we are waiting for your reply, and the response time clock is stopped until you reply. Replying
+                to a resolved or closed ticket re-opens it.
             priority (TicketSummaryPriority):
-            category (TicketCategory): The ticket's category — what kind of work it is, used for routing and for
-                filtering the list.
+            category (TicketCategory): The ticket's category. It says what kind of work the ticket is. We use it
+                for routing, and you can filter the list by it.
 
-                Declared in one place and referenced everywhere a category appears
-                (filter, create, and the ticket body), so the values you may send are
-                always exactly the values you can be returned.
+                The same values apply everywhere a category appears, which is the filter,
+                create and the ticket body. The values you may send are exactly the values
+                you can be returned.
 
-                `security_incident` is a first-class category rather than a technical
-                ticket with a note, because the ticket register doubles as the
-                security-incident register.
+                `security_incident` is its own category. It is not a technical ticket with a
+                note.
 
                 `remote_hands` is on-site hands-and-eyes work at a facility.
                 `scam_traceback` is a scam-call traceback handed to a wholesale client to
-                continue tracing their own end customer; both are raised by us and appear
-                on your tickets, so an integration filtering the list must expect them.
-                `scam_report` is yours to raise: a scam call or SMS, or a spoofed number,
-                reported by you or your customer.
+                continue tracing their own end customer. We raise both of these, and they
+                appear on your tickets. An integration that filters the list must expect
+                them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
+                spoofed number, reported by you or your customer.
             related_service (None | TicketSummaryRelatedServiceType0): What the ticket is linked to, by the same public
-                reference `POST /tickets` takes: a data service's PRI (its AVC when it has none), a trunk's SIP username (its id
-                when it has none), a number in E.164 without the `+`, or an invoice number. Null when the ticket is linked to
-                none of these.
+                reference `POST /tickets` takes. That is a data service's PRI (its AVC when it has none), a trunk's SIP username
+                (its id when it has none), a number in E.164 without the `+`, or an invoice number. Null when the ticket is
+                linked to none of these.
             is_complaint (bool): Whether the ticket is a complaint. `complaint` carries its deadlines.
-            complaint (None | TicketComplaintType0): The complaint and its clocks, null when the ticket is not a complaint.
+            complaint (None | TicketComplaintType0): The complaint and its clocks. Null when the ticket is not a complaint.
                 A complaint about one of your end users is yours to handle under the Telecommunications Consumer Complaints
-                Handling Standard: acknowledge it by `acknowledgeDueAt`, answer an urgent one by `urgentResponseDueAt`, resolve
-                it by `resolutionDueAt`, and answer a TIO case by `tioDueAt`. The due times count in working days from when the
+                Handling Standard. Acknowledge it by `acknowledgeDueAt`. Answer an urgent one by `urgentResponseDueAt`. Resolve
+                it by `resolutionDueAt`. Answer a TIO case by `tioDueAt`. The due times count in working days from when the
                 complaint was received.
             awaiting_customer_reply (bool): True while the ticket is `pending`, waiting on your reply.
             can_resolve (bool): Whether `PATCH` with `status=resolved` would succeed now.
-            resolve_blocked_reason (None | TicketSummaryResolveBlockedReasonType0): Why the ticket cannot be resolved now,
-                or null. A refused resolve answers 422 with the same `code`.
-            can_reopen (bool): Whether `PATCH` with `status=open` would re-open the ticket (it is resolved or closed).
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            resolve_blocked_reason (None | TicketSummaryResolveBlockedReasonType0): Why the ticket cannot be resolved now.
+                Null when it can. A refused resolve answers 422 with the same `code`.
+            can_reopen (bool): Whether `PATCH` with `status=open` would re-open the ticket. It can only when the ticket is
+                resolved or closed.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             end_user (None | str | Unset): The end user the ticket is about, by its public number. Null when the ticket is
                 your own. Example: 100042.
             created_at (datetime.datetime | Unset):
             updated_at (datetime.datetime | None | Unset): When the ticket last changed, in UTC.
-            last_activity_at (datetime.datetime | Unset): Bumped on every message and state change — the list sorts by this,
+            last_activity_at (datetime.datetime | Unset): Updated on every message and state change. The list sorts by this,
                 newest first.
      """
 

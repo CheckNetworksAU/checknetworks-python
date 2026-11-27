@@ -30,13 +30,14 @@ T = TypeVar("T", bound="EndUserLedgerEntry")
 
 @_attrs_define
 class EndUserLedgerEntry:
-    """ One transaction on an end user's account. Money is a decimal dollar string, inc. GST unless named otherwise.
+    """ One transaction on an end user's account. Money is a decimal dollar string, including GST unless the field name says
+    otherwise.
 
         Attributes:
             id (UUID): The entry's public id.
-            date (datetime.date): On your calendar.
+            date (datetime.date): The date on your calendar.
             type_ (EndUserLedgerEntryType):
-            direction (EndUserLedgerEntryDirection): `debit` adds to what they owe; `credit` takes off it.
+            direction (EndUserLedgerEntryDirection): `debit` adds to what they owe. `credit` takes off it.
             debit (str):  Example: 49.95.
             credit (str):  Example: 0.00.
             balance (str): The running balance after this transaction.
@@ -45,7 +46,7 @@ class EndUserLedgerEntry:
             amount_ex_gst (str | Unset):
             amount_gst (str | Unset):
             amount_inc_gst (str | Unset):
-            paid_on (datetime.date | None | Unset): On an invoice, the day it was paid in full.
+            paid_on (datetime.date | None | Unset): For an invoice, the day it was paid in full.
             document (EndUserLedgerEntryDocumentType0 | None | Unset):
      """
 

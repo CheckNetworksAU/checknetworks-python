@@ -133,8 +133,8 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Pins or unpins a note. A note's text never changes (422 if you send
-    `body`): add a new note to correct one.
+    Pins or unpins a note. A note's text never changes, and sending `body`
+    answers 422. To correct a note, add a new one.
 
     Args:
         end_user (str):
@@ -178,8 +178,8 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Pins or unpins a note. A note's text never changes (422 if you send
-    `body`): add a new note to correct one.
+    Pins or unpins a note. A note's text never changes, and sending `body`
+    answers 422. To correct a note, add a new one.
 
     Args:
         end_user (str):
@@ -218,8 +218,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Pins or unpins a note. A note's text never changes (422 if you send
-    `body`): add a new note to correct one.
+    Pins or unpins a note. A note's text never changes, and sending `body`
+    answers 422. To correct a note, add a new one.
 
     Args:
         end_user (str):
@@ -263,8 +263,8 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Pins or unpins a note. A note's text never changes (422 if you send
-    `body`): add a new note to correct one.
+    Pins or unpins a note. A note's text never changes, and sending `body`
+    answers 422. To correct a note, add a new one.
 
     Args:
         end_user (str):

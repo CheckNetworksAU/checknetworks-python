@@ -146,12 +146,12 @@ def sync_detailed(
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message
-    arrived and show on the ticket's `complaint`; the acknowledgement is
-    sent to the consumer. Marking a complaint again changes nothing and
-    answers the ticket as it stands. A network outage complaint, which our
-    staff handle on its own track, is `409`. A safety-sensitive complaint is
-    `404`, as on every ticket call. The audit log names the API key.
+    complaint's deadlines start from when the ticket's first message arrived.
+    They show on the ticket's `complaint`. We send the acknowledgement to the
+    consumer. Marking a complaint again changes nothing and answers the
+    ticket as it stands. A network outage complaint is `409`, because our
+    staff handle it on its own track. A safety-sensitive complaint is `404`,
+    as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
@@ -191,12 +191,12 @@ def sync(
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message
-    arrived and show on the ticket's `complaint`; the acknowledgement is
-    sent to the consumer. Marking a complaint again changes nothing and
-    answers the ticket as it stands. A network outage complaint, which our
-    staff handle on its own track, is `409`. A safety-sensitive complaint is
-    `404`, as on every ticket call. The audit log names the API key.
+    complaint's deadlines start from when the ticket's first message arrived.
+    They show on the ticket's `complaint`. We send the acknowledgement to the
+    consumer. Marking a complaint again changes nothing and answers the
+    ticket as it stands. A network outage complaint is `409`, because our
+    staff handle it on its own track. A safety-sensitive complaint is `404`,
+    as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
@@ -231,12 +231,12 @@ async def asyncio_detailed(
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message
-    arrived and show on the ticket's `complaint`; the acknowledgement is
-    sent to the consumer. Marking a complaint again changes nothing and
-    answers the ticket as it stands. A network outage complaint, which our
-    staff handle on its own track, is `409`. A safety-sensitive complaint is
-    `404`, as on every ticket call. The audit log names the API key.
+    complaint's deadlines start from when the ticket's first message arrived.
+    They show on the ticket's `complaint`. We send the acknowledgement to the
+    consumer. Marking a complaint again changes nothing and answers the
+    ticket as it stands. A network outage complaint is `409`, because our
+    staff handle it on its own track. A safety-sensitive complaint is `404`,
+    as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
@@ -276,12 +276,12 @@ async def asyncio(
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message
-    arrived and show on the ticket's `complaint`; the acknowledgement is
-    sent to the consumer. Marking a complaint again changes nothing and
-    answers the ticket as it stands. A network outage complaint, which our
-    staff handle on its own track, is `409`. A safety-sensitive complaint is
-    `404`, as on every ticket call. The audit log names the API key.
+    complaint's deadlines start from when the ticket's first message arrived.
+    They show on the ticket's `complaint`. We send the acknowledgement to the
+    consumer. Marking a complaint again changes nothing and answers the
+    ticket as it stands. A network outage complaint is `409`, because our
+    staff handle it on its own track. A safety-sensitive complaint is `404`,
+    as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):

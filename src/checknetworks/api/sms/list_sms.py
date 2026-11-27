@@ -201,24 +201,28 @@ def sync_detailed(
 
      >**Required Scope(s):** sms:read
 
-    Every SMS on your account, newest first — sent and received, whatever
-    sender it went out from.
+    Returns every SMS on your account, newest first. It covers sent and
+    received messages, whatever sender they went out from.
 
-    This is the endpoint to use when you want your account's traffic rather
-    than one number's. It also covers senders that `GET /sms/{number}` cannot
-    reach on their own. To follow one message you sent, read
-    `GET /sms/messages/{messageId}` (the `Location` of the send).
+    Use this endpoint when you want your account's traffic rather than one
+    number's. It also covers senders that `GET /sms/{number}` cannot reach on
+    their own. To follow one message you sent, read
+    `GET /sms/messages/{messageId}`. That is the `Location` of the send.
 
-    Filter by `direction`, a `from`/`to` range on when the message was sent,
-    a `q` search over the numbers and the text, and `status`. For a large pull,
-    `format=csv` or `format=ndjson` streams every match as one download.
+    Filter by `direction`, by a `from` and `to` range on when the message was
+    sent, by a `q` search over the numbers and the text, and by `status`. For
+    a large pull, `format=csv` or `format=ndjson` streams every match as one
+    download.
 
-    To walk every message while new ones arrive, follow `nextCursor`: pass it
+    To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only.
 
-    Reads of message content are audited, an export once with its filters and
-    count, never the text.
+    We audit reads of message content. An export is audited once, with its
+    filters and count. We never record the text.
+
+    A key limited to one end user sees only that end user's messages. Messages
+    of your own and of your other end users are left out.
 
     Args:
         direction (list[ListSmsDirectionItem] | Unset):
@@ -289,24 +293,28 @@ def sync(
 
      >**Required Scope(s):** sms:read
 
-    Every SMS on your account, newest first — sent and received, whatever
-    sender it went out from.
+    Returns every SMS on your account, newest first. It covers sent and
+    received messages, whatever sender they went out from.
 
-    This is the endpoint to use when you want your account's traffic rather
-    than one number's. It also covers senders that `GET /sms/{number}` cannot
-    reach on their own. To follow one message you sent, read
-    `GET /sms/messages/{messageId}` (the `Location` of the send).
+    Use this endpoint when you want your account's traffic rather than one
+    number's. It also covers senders that `GET /sms/{number}` cannot reach on
+    their own. To follow one message you sent, read
+    `GET /sms/messages/{messageId}`. That is the `Location` of the send.
 
-    Filter by `direction`, a `from`/`to` range on when the message was sent,
-    a `q` search over the numbers and the text, and `status`. For a large pull,
-    `format=csv` or `format=ndjson` streams every match as one download.
+    Filter by `direction`, by a `from` and `to` range on when the message was
+    sent, by a `q` search over the numbers and the text, and by `status`. For
+    a large pull, `format=csv` or `format=ndjson` streams every match as one
+    download.
 
-    To walk every message while new ones arrive, follow `nextCursor`: pass it
+    To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only.
 
-    Reads of message content are audited, an export once with its filters and
-    count, never the text.
+    We audit reads of message content. An export is audited once, with its
+    filters and count. We never record the text.
+
+    A key limited to one end user sees only that end user's messages. Messages
+    of your own and of your other end users are left out.
 
     Args:
         direction (list[ListSmsDirectionItem] | Unset):
@@ -372,24 +380,28 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** sms:read
 
-    Every SMS on your account, newest first — sent and received, whatever
-    sender it went out from.
+    Returns every SMS on your account, newest first. It covers sent and
+    received messages, whatever sender they went out from.
 
-    This is the endpoint to use when you want your account's traffic rather
-    than one number's. It also covers senders that `GET /sms/{number}` cannot
-    reach on their own. To follow one message you sent, read
-    `GET /sms/messages/{messageId}` (the `Location` of the send).
+    Use this endpoint when you want your account's traffic rather than one
+    number's. It also covers senders that `GET /sms/{number}` cannot reach on
+    their own. To follow one message you sent, read
+    `GET /sms/messages/{messageId}`. That is the `Location` of the send.
 
-    Filter by `direction`, a `from`/`to` range on when the message was sent,
-    a `q` search over the numbers and the text, and `status`. For a large pull,
-    `format=csv` or `format=ndjson` streams every match as one download.
+    Filter by `direction`, by a `from` and `to` range on when the message was
+    sent, by a `q` search over the numbers and the text, and by `status`. For
+    a large pull, `format=csv` or `format=ndjson` streams every match as one
+    download.
 
-    To walk every message while new ones arrive, follow `nextCursor`: pass it
+    To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only.
 
-    Reads of message content are audited, an export once with its filters and
-    count, never the text.
+    We audit reads of message content. An export is audited once, with its
+    filters and count. We never record the text.
+
+    A key limited to one end user sees only that end user's messages. Messages
+    of your own and of your other end users are left out.
 
     Args:
         direction (list[ListSmsDirectionItem] | Unset):
@@ -460,24 +472,28 @@ async def asyncio(
 
      >**Required Scope(s):** sms:read
 
-    Every SMS on your account, newest first — sent and received, whatever
-    sender it went out from.
+    Returns every SMS on your account, newest first. It covers sent and
+    received messages, whatever sender they went out from.
 
-    This is the endpoint to use when you want your account's traffic rather
-    than one number's. It also covers senders that `GET /sms/{number}` cannot
-    reach on their own. To follow one message you sent, read
-    `GET /sms/messages/{messageId}` (the `Location` of the send).
+    Use this endpoint when you want your account's traffic rather than one
+    number's. It also covers senders that `GET /sms/{number}` cannot reach on
+    their own. To follow one message you sent, read
+    `GET /sms/messages/{messageId}`. That is the `Location` of the send.
 
-    Filter by `direction`, a `from`/`to` range on when the message was sent,
-    a `q` search over the numbers and the text, and `status`. For a large pull,
-    `format=csv` or `format=ndjson` streams every match as one download.
+    Filter by `direction`, by a `from` and `to` range on when the message was
+    sent, by a `q` search over the numbers and the text, and by `status`. For
+    a large pull, `format=csv` or `format=ndjson` streams every match as one
+    download.
 
-    To walk every message while new ones arrive, follow `nextCursor`: pass it
+    To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
     `nextCursor` and `results` only.
 
-    Reads of message content are audited, an export once with its filters and
-    count, never the text.
+    We audit reads of message content. An export is audited once, with its
+    filters and count. We never record the text.
+
+    A key limited to one end user sees only that end user's messages. Messages
+    of your own and of your other end users are left out.
 
     Args:
         direction (list[ListSmsDirectionItem] | Unset):

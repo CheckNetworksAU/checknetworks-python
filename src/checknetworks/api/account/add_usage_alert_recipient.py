@@ -139,17 +139,17 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Adds one person to a usage alert: send `email` or `mobile`, not both. An
+    Adds one person to a usage alert. Send `email` or `mobile`, not both. An
     alert takes up to 10 addresses and 10 mobiles. Someone already on the
-    alert, or a mobile that is not an Australian mobile, answers `422`.
-    An alert that is not on your account answers `404`.
+    alert answers `422`, and so does a mobile that is not an Australian
+    mobile. An alert that is not on your account answers `404`.
 
     Args:
         alert_id (UUID):
         idempotency_key (str | Unset):
-        body (UsageAlertRecipientInput): One recipient: send `email` or `mobile`, not both. A
-            mobile may be written in any usual form (`0491 570 006`, `+61491570006`); one that is not
-            an Australian mobile answers `422`.
+        body (UsageAlertRecipientInput): One recipient. Send `email` or `mobile`, not both. A
+            mobile may be written in any usual form, such as `0491 570 006` or `+61491570006`. One
+            that is not an Australian mobile answers `422`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -185,17 +185,17 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Adds one person to a usage alert: send `email` or `mobile`, not both. An
+    Adds one person to a usage alert. Send `email` or `mobile`, not both. An
     alert takes up to 10 addresses and 10 mobiles. Someone already on the
-    alert, or a mobile that is not an Australian mobile, answers `422`.
-    An alert that is not on your account answers `404`.
+    alert answers `422`, and so does a mobile that is not an Australian
+    mobile. An alert that is not on your account answers `404`.
 
     Args:
         alert_id (UUID):
         idempotency_key (str | Unset):
-        body (UsageAlertRecipientInput): One recipient: send `email` or `mobile`, not both. A
-            mobile may be written in any usual form (`0491 570 006`, `+61491570006`); one that is not
-            an Australian mobile answers `422`.
+        body (UsageAlertRecipientInput): One recipient. Send `email` or `mobile`, not both. A
+            mobile may be written in any usual form, such as `0491 570 006` or `+61491570006`. One
+            that is not an Australian mobile answers `422`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -226,17 +226,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Adds one person to a usage alert: send `email` or `mobile`, not both. An
+    Adds one person to a usage alert. Send `email` or `mobile`, not both. An
     alert takes up to 10 addresses and 10 mobiles. Someone already on the
-    alert, or a mobile that is not an Australian mobile, answers `422`.
-    An alert that is not on your account answers `404`.
+    alert answers `422`, and so does a mobile that is not an Australian
+    mobile. An alert that is not on your account answers `404`.
 
     Args:
         alert_id (UUID):
         idempotency_key (str | Unset):
-        body (UsageAlertRecipientInput): One recipient: send `email` or `mobile`, not both. A
-            mobile may be written in any usual form (`0491 570 006`, `+61491570006`); one that is not
-            an Australian mobile answers `422`.
+        body (UsageAlertRecipientInput): One recipient. Send `email` or `mobile`, not both. A
+            mobile may be written in any usual form, such as `0491 570 006` or `+61491570006`. One
+            that is not an Australian mobile answers `422`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -272,17 +272,17 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Adds one person to a usage alert: send `email` or `mobile`, not both. An
+    Adds one person to a usage alert. Send `email` or `mobile`, not both. An
     alert takes up to 10 addresses and 10 mobiles. Someone already on the
-    alert, or a mobile that is not an Australian mobile, answers `422`.
-    An alert that is not on your account answers `404`.
+    alert answers `422`, and so does a mobile that is not an Australian
+    mobile. An alert that is not on your account answers `404`.
 
     Args:
         alert_id (UUID):
         idempotency_key (str | Unset):
-        body (UsageAlertRecipientInput): One recipient: send `email` or `mobile`, not both. A
-            mobile may be written in any usual form (`0491 570 006`, `+61491570006`); one that is not
-            an Australian mobile answers `422`.
+        body (UsageAlertRecipientInput): One recipient. Send `email` or `mobile`, not both. A
+            mobile may be written in any usual form, such as `0491 570 006` or `+61491570006`. One
+            that is not an Australian mobile answers `422`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -30,10 +30,10 @@ T = TypeVar("T", bound="OpticommSiteRestriction")
 
 @_attrs_define
 class OpticommSiteRestriction:
-    """ The qualification body — the property's serviceability, features, charges, boundaries, NTD/port inventory and
-    technology, exactly as the carrier answers them. Upstream resource links that do not resolve here
-    (`supportingProduct[].href`, `supportingResource[].href`, product catalog hrefs) are omitted; `siteRestriction.href`
-    points at this API's own address resource.
+    """ The qualification body. It holds the property's serviceability, features, charges, boundaries, NTD/port inventory
+    and technology, exactly as the carrier answers them. We omit upstream resource links that do not resolve here. They
+    are `supportingProduct[].href`, `supportingResource[].href` and product catalog hrefs. `siteRestriction.href` points
+    at this API's own address resource.
 
         Attributes:
             href (str | Unset): The qualified property on this API. Example:
@@ -44,17 +44,17 @@ class OpticommSiteRestriction:
             customer_authority_date (datetime.date | Unset): Echoed on a transfer qualification.
             serviceability_status (str | Unset): Serviceable / Rejected, as upstream enumerates it. Example: Serviceable.
             supporting_product (list[OpticommSiteRestrictionSupportingProductItem] | Unset): Product instances already at
-                the property. `serviceProviderId` names the RSP the end user deals with today and is kept; the upstream `href`
-                is not resolvable here and is omitted.
+                the property. `serviceProviderId` names the RSP the end user deals with today, and we keep it. We omit the
+                upstream `href`, which does not resolve here.
             supporting_product_features (OpticommSiteRestrictionSupportingProductFeatures | Unset): Feature availability at
-                the property, as one object: the carrier's swagger declares an array, but the live carrier sends one object, and
-                this API relays what the carrier sends. `productAvailability` is present only when the request asked for it
-                (`?productAvailability=true`).
+                the property, as one object. The carrier's swagger declares an array, but the live carrier sends one object, and
+                this API relays what the carrier sends. `productAvailability` is present only when you ask for it with
+                `?productAvailability=true`.
             supporting_related_location_features (OpticommSiteRestrictionSupportingRelatedLocationFeatures | Unset):
                 Charges, activity flags and demand/transfer availability.
             supporting_related_site_boundaries (OpticommSiteRestrictionSupportingRelatedSiteBoundaries | Unset):
-            supporting_resource (list[OpticommSiteRestrictionSupportingResourceItem] | Unset): The NTD (OTD) inventory —
-                device, bandwidth, UNI ports.
+            supporting_resource (list[OpticommSiteRestrictionSupportingResourceItem] | Unset): The NTD (OTD) inventory. It
+                covers the device, bandwidth and UNI ports.
             supporting_technology (OpticommSiteRestrictionSupportingTechnology | Unset):
             base_type (str | Unset):
             schema_location (str | Unset):

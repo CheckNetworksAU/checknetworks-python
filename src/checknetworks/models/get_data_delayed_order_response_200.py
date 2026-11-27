@@ -25,9 +25,9 @@ T = TypeVar("T", bound="GetDataDelayedOrderResponse200")
 class GetDataDelayedOrderResponse200:
     """ 
         Attributes:
-            result (DataDelayedOrder): A held (Delayed) order in full — the create-time fields plus the scheduled submission
-                time. The hold is Check Networks' own: nothing has been sent to any carrier, which is why the reference is a
-                Check Networks pending reference rather than a carrier order id.
+            result (DataDelayedOrder): A held (Delayed) order in full. It has the fields you sent when you created it, plus
+                the scheduled submission time. We hold the order ourselves. Nothing has gone to any carrier. That is why the
+                reference is a Check Networks pending reference and not a carrier order id.
      """
 
     result: DataDelayedOrder

@@ -36,13 +36,14 @@ class NumberLookupResult:
             ported_action_indicator (None | str): The register's ported action indicator. A blank is a real state; null
                 means the register has no entry.
             already_porting (bool | None): Whether a port of the number is in progress. Null when the register could not
-                say; `reason` says why (for a mobile, it is not an Australian fixed line).
+                say. `reason` says why. For a mobile, it is not an Australian fixed line.
             held_by_us (bool): True when the number is already on our books.
-            portable (bool | None): A hint only, from `alreadyPorting` and `heldByUs`: false when we hold the number or a
-                port is already in progress, true when neither, null when the register could not say. It is not a check that a
-                port will be accepted.
+            portable (bool | None): A hint only, worked out from `alreadyPorting` and `heldByUs`. It is false when we hold
+                the number or a port is already in progress. It is true when neither applies. It is null when the register could
+                not say. It does not check that a port will be accepted.
             reason (None | str): The register's own explanation, when it gave one.
-            source (NumberLookupResultSource): Where the answer came from.
+            source (NumberLookupResultSource): Where the answer came from: `register` is our copy of the carrier register,
+                `carrier` a live lookup at the carrier.
             as_at (datetime.datetime | None): How current the answer is, the register file's date or the time it was asked.
      """
 

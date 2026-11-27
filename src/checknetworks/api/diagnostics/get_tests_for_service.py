@@ -116,12 +116,11 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Will only show results within the last 30 days
+    Shows results from the last 30 days only.
 
-    Use `serviceRef` value of "AVC000000000000" to get an example response.
+    For an example response, use the `serviceRef` "AVC000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         service_ref (str):
@@ -156,12 +155,11 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Will only show results within the last 30 days
+    Shows results from the last 30 days only.
 
-    Use `serviceRef` value of "AVC000000000000" to get an example response.
+    For an example response, use the `serviceRef` "AVC000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         service_ref (str):
@@ -191,12 +189,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Will only show results within the last 30 days
+    Shows results from the last 30 days only.
 
-    Use `serviceRef` value of "AVC000000000000" to get an example response.
+    For an example response, use the `serviceRef` "AVC000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         service_ref (str):
@@ -231,12 +228,11 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Will only show results within the last 30 days
+    Shows results from the last 30 days only.
 
-    Use `serviceRef` value of "AVC000000000000" to get an example response.
+    For an example response, use the `serviceRef` "AVC000000000000".
 
-    This can only retrieve the results of tests run through Check Networks
-    Tools.
+    It returns only the results of tests run through Check Networks Tools.
 
     Args:
         service_ref (str):

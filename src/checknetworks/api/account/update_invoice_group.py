@@ -111,15 +111,15 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Rename a group or change its description, PO number or cost centre.
-    Only the fields sent change. It applies from the next invoice; issued
-    invoices keep the values they were issued with.
+    Renames a group or changes its description, PO number or cost centre.
+    Only the fields you send change. The change applies from the next invoice.
+    Issued invoices keep the values they were issued with.
 
     Args:
         group_id (UUID):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,15 +155,15 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Rename a group or change its description, PO number or cost centre.
-    Only the fields sent change. It applies from the next invoice; issued
-    invoices keep the values they were issued with.
+    Renames a group or changes its description, PO number or cost centre.
+    Only the fields you send change. The change applies from the next invoice.
+    Issued invoices keep the values they were issued with.
 
     Args:
         group_id (UUID):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,15 +194,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Rename a group or change its description, PO number or cost centre.
-    Only the fields sent change. It applies from the next invoice; issued
-    invoices keep the values they were issued with.
+    Renames a group or changes its description, PO number or cost centre.
+    Only the fields you send change. The change applies from the next invoice.
+    Issued invoices keep the values they were issued with.
 
     Args:
         group_id (UUID):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -238,15 +238,15 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Rename a group or change its description, PO number or cost centre.
-    Only the fields sent change. It applies from the next invoice; issued
-    invoices keep the values they were issued with.
+    Renames a group or changes its description, PO number or cost centre.
+    Only the fields you send change. The change applies from the next invoice.
+    Issued invoices keep the values they were issued with.
 
     Args:
         group_id (UUID):
         idempotency_key (str | Unset):
-        body (InvoiceGroupInput): A group's fields. On create, `name` is required; on update, only
-            the fields sent change, and a blank or null description, PO or cost centre clears it.
+        body (InvoiceGroupInput): A group's fields. On create, `name` is required. On update, only
+            the fields you send change. A blank or null description, PO or cost centre clears it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

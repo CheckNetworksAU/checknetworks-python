@@ -94,9 +94,9 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Remove a stored method, as the portal does. When it was the default,
-    another stored method becomes the default. A method not on your account
-    answers `404`. This never takes a payment.
+    Removes a stored method, as the portal does. When it was the default,
+    another stored method becomes the default. A method that is not on your
+    account answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -134,9 +134,9 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Remove a stored method, as the portal does. When it was the default,
-    another stored method becomes the default. A method not on your account
-    answers `404`. This never takes a payment.
+    Removes a stored method, as the portal does. When it was the default,
+    another stored method becomes the default. A method that is not on your
+    account answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -169,9 +169,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Remove a stored method, as the portal does. When it was the default,
-    another stored method becomes the default. A method not on your account
-    answers `404`. This never takes a payment.
+    Removes a stored method, as the portal does. When it was the default,
+    another stored method becomes the default. A method that is not on your
+    account answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):
@@ -209,9 +209,9 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Remove a stored method, as the portal does. When it was the default,
-    another stored method becomes the default. A method not on your account
-    answers `404`. This never takes a payment.
+    Removes a stored method, as the portal does. When it was the default,
+    another stored method becomes the default. A method that is not on your
+    account answers `404`. This never takes a payment.
 
     Args:
         method_id (UUID):

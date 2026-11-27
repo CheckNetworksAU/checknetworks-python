@@ -22,8 +22,8 @@ T = TypeVar("T", bound="PostOpticommAppointmentsBodyAppointmentSlotValidFor")
 
 @_attrs_define
 class PostOpticommAppointmentsBodyAppointmentSlotValidFor:
-    """ The slot as `GET /opticomm/timeSlots` returned it: a date-time with or without an offset, passed to Opticomm as
-    given.
+    """ The slot as `GET /opticomm/timeSlots` returned it. It is a date-time with or without an offset, and we pass it to
+    Opticomm as you give it.
 
         Attributes:
             start_date_time (datetime.datetime | str):

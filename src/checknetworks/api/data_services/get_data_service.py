@@ -128,22 +128,21 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceResponse200]:
     """ Retrieve a Service
 
-     One of your data services, with its speed and whether it is connected
-    right now.
+     Returns one of your data services, with its speed and whether it is
+    connected right now.
 
-    Address it by its product reference (`id`: an NBN PRI or an Opticomm
+    Address it by its product reference (`id`, an NBN PRI or an Opticomm
     product) or its service reference (`serviceId`, such as an AVC).
 
-    The live status is read from our RADIUS, or live from the network for a
-    service on Kinetix's. Where a network can only tell us by running a test,
-    `session.status` is `OnRequest`: ask GET /data/radius/{ref}/online with
-    the service's `radiusUser`.
+    We read the live status from our RADIUS. Some networks can only tell us by running
+    a test. Then `session.status` is `OnRequest`. Ask
+    GET /data/radius/{ref}/online with the service's `radiusUser`.
 
-    `contract` is the term end and what disconnecting today would charge,
-    or null with no term.
+    `contract` is the term end and what disconnecting today would charge. It
+    is null when there is no term.
 
-    Where a carrier reference was reused, the live service answers, then a
-    suspended one, then the newest.
+    If a carrier reference was reused, the live service answers first. A
+    suspended one comes next, then the newest.
 
     Args:
         ref (str):
@@ -179,22 +178,21 @@ def sync(
 ) -> Error | GetDataServiceResponse200 | None:
     """ Retrieve a Service
 
-     One of your data services, with its speed and whether it is connected
-    right now.
+     Returns one of your data services, with its speed and whether it is
+    connected right now.
 
-    Address it by its product reference (`id`: an NBN PRI or an Opticomm
+    Address it by its product reference (`id`, an NBN PRI or an Opticomm
     product) or its service reference (`serviceId`, such as an AVC).
 
-    The live status is read from our RADIUS, or live from the network for a
-    service on Kinetix's. Where a network can only tell us by running a test,
-    `session.status` is `OnRequest`: ask GET /data/radius/{ref}/online with
-    the service's `radiusUser`.
+    We read the live status from our RADIUS. Some networks can only tell us by running
+    a test. Then `session.status` is `OnRequest`. Ask
+    GET /data/radius/{ref}/online with the service's `radiusUser`.
 
-    `contract` is the term end and what disconnecting today would charge,
-    or null with no term.
+    `contract` is the term end and what disconnecting today would charge. It
+    is null when there is no term.
 
-    Where a carrier reference was reused, the live service answers, then a
-    suspended one, then the newest.
+    If a carrier reference was reused, the live service answers first. A
+    suspended one comes next, then the newest.
 
     Args:
         ref (str):
@@ -225,22 +223,21 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceResponse200]:
     """ Retrieve a Service
 
-     One of your data services, with its speed and whether it is connected
-    right now.
+     Returns one of your data services, with its speed and whether it is
+    connected right now.
 
-    Address it by its product reference (`id`: an NBN PRI or an Opticomm
+    Address it by its product reference (`id`, an NBN PRI or an Opticomm
     product) or its service reference (`serviceId`, such as an AVC).
 
-    The live status is read from our RADIUS, or live from the network for a
-    service on Kinetix's. Where a network can only tell us by running a test,
-    `session.status` is `OnRequest`: ask GET /data/radius/{ref}/online with
-    the service's `radiusUser`.
+    We read the live status from our RADIUS. Some networks can only tell us by running
+    a test. Then `session.status` is `OnRequest`. Ask
+    GET /data/radius/{ref}/online with the service's `radiusUser`.
 
-    `contract` is the term end and what disconnecting today would charge,
-    or null with no term.
+    `contract` is the term end and what disconnecting today would charge. It
+    is null when there is no term.
 
-    Where a carrier reference was reused, the live service answers, then a
-    suspended one, then the newest.
+    If a carrier reference was reused, the live service answers first. A
+    suspended one comes next, then the newest.
 
     Args:
         ref (str):
@@ -276,22 +273,21 @@ async def asyncio(
 ) -> Error | GetDataServiceResponse200 | None:
     """ Retrieve a Service
 
-     One of your data services, with its speed and whether it is connected
-    right now.
+     Returns one of your data services, with its speed and whether it is
+    connected right now.
 
-    Address it by its product reference (`id`: an NBN PRI or an Opticomm
+    Address it by its product reference (`id`, an NBN PRI or an Opticomm
     product) or its service reference (`serviceId`, such as an AVC).
 
-    The live status is read from our RADIUS, or live from the network for a
-    service on Kinetix's. Where a network can only tell us by running a test,
-    `session.status` is `OnRequest`: ask GET /data/radius/{ref}/online with
-    the service's `radiusUser`.
+    We read the live status from our RADIUS. Some networks can only tell us by running
+    a test. Then `session.status` is `OnRequest`. Ask
+    GET /data/radius/{ref}/online with the service's `radiusUser`.
 
-    `contract` is the term end and what disconnecting today would charge,
-    or null with no term.
+    `contract` is the term end and what disconnecting today would charge. It
+    is null when there is no term.
 
-    Where a carrier reference was reused, the live service answers, then a
-    suspended one, then the newest.
+    If a carrier reference was reused, the live service answers first. A
+    suspended one comes next, then the newest.
 
     Args:
         ref (str):

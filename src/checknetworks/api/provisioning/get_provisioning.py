@@ -117,12 +117,12 @@ def sync_detailed(
      >**Required Scope(s):** data:read
 
     Returns the provisioning status for one of your orders or provisioning
-    requests. Accepts either an order reference (`PND…`/`ORD…`/`OPO…`) or a
-    carrier provisioning-request id (`PRV…`) — both resolve to the same status.
+    requests. Send either an order reference (`PND…`/`ORD…`/`OPO…`) or a
+    carrier provisioning-request id (`PRV…`). Both give the same status.
 
-    The `provisioning` block carries the carrier's connection detail (protocol,
-    IP, speed plan, Layer 2 handoff tags) once the service has been provisioned;
-    it is empty for an order still in flight.
+    Once the service is provisioned, the `provisioning` block carries the
+    carrier's connection detail: protocol, IP, speed plan and Layer 2 handoff
+    tags. It is empty for an order still in progress.
 
     Args:
         reference (str):
@@ -158,12 +158,12 @@ def sync(
      >**Required Scope(s):** data:read
 
     Returns the provisioning status for one of your orders or provisioning
-    requests. Accepts either an order reference (`PND…`/`ORD…`/`OPO…`) or a
-    carrier provisioning-request id (`PRV…`) — both resolve to the same status.
+    requests. Send either an order reference (`PND…`/`ORD…`/`OPO…`) or a
+    carrier provisioning-request id (`PRV…`). Both give the same status.
 
-    The `provisioning` block carries the carrier's connection detail (protocol,
-    IP, speed plan, Layer 2 handoff tags) once the service has been provisioned;
-    it is empty for an order still in flight.
+    Once the service is provisioned, the `provisioning` block carries the
+    carrier's connection detail: protocol, IP, speed plan and Layer 2 handoff
+    tags. It is empty for an order still in progress.
 
     Args:
         reference (str):
@@ -194,12 +194,12 @@ async def asyncio_detailed(
      >**Required Scope(s):** data:read
 
     Returns the provisioning status for one of your orders or provisioning
-    requests. Accepts either an order reference (`PND…`/`ORD…`/`OPO…`) or a
-    carrier provisioning-request id (`PRV…`) — both resolve to the same status.
+    requests. Send either an order reference (`PND…`/`ORD…`/`OPO…`) or a
+    carrier provisioning-request id (`PRV…`). Both give the same status.
 
-    The `provisioning` block carries the carrier's connection detail (protocol,
-    IP, speed plan, Layer 2 handoff tags) once the service has been provisioned;
-    it is empty for an order still in flight.
+    Once the service is provisioned, the `provisioning` block carries the
+    carrier's connection detail: protocol, IP, speed plan and Layer 2 handoff
+    tags. It is empty for an order still in progress.
 
     Args:
         reference (str):
@@ -235,12 +235,12 @@ async def asyncio(
      >**Required Scope(s):** data:read
 
     Returns the provisioning status for one of your orders or provisioning
-    requests. Accepts either an order reference (`PND…`/`ORD…`/`OPO…`) or a
-    carrier provisioning-request id (`PRV…`) — both resolve to the same status.
+    requests. Send either an order reference (`PND…`/`ORD…`/`OPO…`) or a
+    carrier provisioning-request id (`PRV…`). Both give the same status.
 
-    The `provisioning` block carries the carrier's connection detail (protocol,
-    IP, speed plan, Layer 2 handoff tags) once the service has been provisioned;
-    it is empty for an order still in flight.
+    Once the service is provisioned, the `provisioning` block carries the
+    carrier's connection detail: protocol, IP, speed plan and Layer 2 handoff
+    tags. It is empty for an order still in progress.
 
     Args:
         reference (str):

@@ -26,8 +26,8 @@ T = TypeVar("T", bound="GetRetailReminderScheduleResponse200")
 class GetRetailReminderScheduleResponse200:
     """ 
         Attributes:
-            result (RetailReminderSchedule | Unset): When your end users are reminded of an overdue invoice. Reminders only:
-                no end user is suspended automatically.
+            result (RetailReminderSchedule | Unset): When your end users are reminded of an overdue invoice. These are
+                reminders only. We never suspend an end user automatically.
      """
 
     result: RetailReminderSchedule | Unset = UNSET

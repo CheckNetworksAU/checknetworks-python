@@ -88,10 +88,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The groups that section the invoices you send this end user, by name.
-    Each group prints as its own section with its PO number and subtotal;
-    lines in no group print under Other. `404` unless you bill your end
-    users.
+    Lists the groups that section the invoices you send this end user, by
+    name. Each group prints as its own section with its PO number and
+    subtotal. Lines in no group print under Other. It answers `404` unless
+    you bill your end users.
 
     Args:
         end_user (str):
@@ -126,10 +126,10 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The groups that section the invoices you send this end user, by name.
-    Each group prints as its own section with its PO number and subtotal;
-    lines in no group print under Other. `404` unless you bill your end
-    users.
+    Lists the groups that section the invoices you send this end user, by
+    name. Each group prints as its own section with its PO number and
+    subtotal. Lines in no group print under Other. It answers `404` unless
+    you bill your end users.
 
     Args:
         end_user (str):
@@ -159,10 +159,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The groups that section the invoices you send this end user, by name.
-    Each group prints as its own section with its PO number and subtotal;
-    lines in no group print under Other. `404` unless you bill your end
-    users.
+    Lists the groups that section the invoices you send this end user, by
+    name. Each group prints as its own section with its PO number and
+    subtotal. Lines in no group print under Other. It answers `404` unless
+    you bill your end users.
 
     Args:
         end_user (str):
@@ -197,10 +197,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The groups that section the invoices you send this end user, by name.
-    Each group prints as its own section with its PO number and subtotal;
-    lines in no group print under Other. `404` unless you bill your end
-    users.
+    Lists the groups that section the invoices you send this end user, by
+    name. Each group prints as its own section with its PO number and
+    subtotal. Lines in no group print under Other. It answers `404` unless
+    you bill your end users.
 
     Args:
         end_user (str):

@@ -107,13 +107,18 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Your markups and every product you have priced for your end users. A
-    product given to an end user bills, in order, at the service's own
-    price, else its price here, else its type's markup on what we charge
-    you, else your default markup, else nothing (and the end user's invoice
-    is held for you to approve). Calls are priced by a call plan only.
+    Returns your markups and every product you have priced for your end users.
+    A product given to an end user bills at the first of these that applies:
 
-    Answers 404 unless your account bills its end users.
+    1. The service's own price.
+    2. Its price here.
+    3. Its type's markup on what we charge you.
+    4. Your default markup.
+    5. Nothing. The end user's invoice is held for you to approve.
+
+    Only a call plan prices calls.
+
+    The call answers 404 unless your account bills its end users.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,13 +148,18 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Your markups and every product you have priced for your end users. A
-    product given to an end user bills, in order, at the service's own
-    price, else its price here, else its type's markup on what we charge
-    you, else your default markup, else nothing (and the end user's invoice
-    is held for you to approve). Calls are priced by a call plan only.
+    Returns your markups and every product you have priced for your end users.
+    A product given to an end user bills at the first of these that applies:
 
-    Answers 404 unless your account bills its end users.
+    1. The service's own price.
+    2. Its price here.
+    3. Its type's markup on what we charge you.
+    4. Your default markup.
+    5. Nothing. The end user's invoice is held for you to approve.
+
+    Only a call plan prices calls.
+
+    The call answers 404 unless your account bills its end users.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,13 +184,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Your markups and every product you have priced for your end users. A
-    product given to an end user bills, in order, at the service's own
-    price, else its price here, else its type's markup on what we charge
-    you, else your default markup, else nothing (and the end user's invoice
-    is held for you to approve). Calls are priced by a call plan only.
+    Returns your markups and every product you have priced for your end users.
+    A product given to an end user bills at the first of these that applies:
 
-    Answers 404 unless your account bills its end users.
+    1. The service's own price.
+    2. Its price here.
+    3. Its type's markup on what we charge you.
+    4. Your default markup.
+    5. Nothing. The end user's invoice is held for you to approve.
+
+    Only a call plan prices calls.
+
+    The call answers 404 unless your account bills its end users.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -210,13 +225,18 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Your markups and every product you have priced for your end users. A
-    product given to an end user bills, in order, at the service's own
-    price, else its price here, else its type's markup on what we charge
-    you, else your default markup, else nothing (and the end user's invoice
-    is held for you to approve). Calls are priced by a call plan only.
+    Returns your markups and every product you have priced for your end users.
+    A product given to an end user bills at the first of these that applies:
 
-    Answers 404 unless your account bills its end users.
+    1. The service's own price.
+    2. Its price here.
+    3. Its type's markup on what we charge you.
+    4. Your default markup.
+    5. Nothing. The end user's invoice is held for you to approve.
+
+    Only a call plan prices calls.
+
+    The call answers 404 unless your account bills its end users.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -127,8 +127,8 @@ def sync_detailed(
      >**Required Scope(s):** voice:update
 
     Turns the daily or monthly export on or off, as the portal's SFTP Access
-    card does. The change is audited with the API key that made it. The SFTP
-    login itself is managed in the portal only. An unknown cadence is a `404`.
+    card does. We audit the change with the API key that made it. You manage
+    the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
     Args:
         cadence (SetCdrExportCadence):
@@ -170,8 +170,8 @@ def sync(
      >**Required Scope(s):** voice:update
 
     Turns the daily or monthly export on or off, as the portal's SFTP Access
-    card does. The change is audited with the API key that made it. The SFTP
-    login itself is managed in the portal only. An unknown cadence is a `404`.
+    card does. We audit the change with the API key that made it. You manage
+    the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
     Args:
         cadence (SetCdrExportCadence):
@@ -208,8 +208,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** voice:update
 
     Turns the daily or monthly export on or off, as the portal's SFTP Access
-    card does. The change is audited with the API key that made it. The SFTP
-    login itself is managed in the portal only. An unknown cadence is a `404`.
+    card does. We audit the change with the API key that made it. You manage
+    the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
     Args:
         cadence (SetCdrExportCadence):
@@ -251,8 +251,8 @@ async def asyncio(
      >**Required Scope(s):** voice:update
 
     Turns the daily or monthly export on or off, as the portal's SFTP Access
-    card does. The change is audited with the API key that made it. The SFTP
-    login itself is managed in the portal only. An unknown cadence is a `404`.
+    card does. We audit the change with the API key that made it. You manage
+    the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
     Args:
         cadence (SetCdrExportCadence):

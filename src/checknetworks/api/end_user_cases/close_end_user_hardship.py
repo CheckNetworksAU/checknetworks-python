@@ -134,14 +134,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A closed case
-    is a 409.
+    Closes a case as `completed`, `cancelled` or `declined`. A case that is
+    already closed answers 409.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as closing it in the portal, and you are responsible for
-    meeting them. It is recorded as made by the user who created the API
-    key.
+    Standard 2024 as closing it in the portal. You are responsible for
+    meeting them. We record it as made by the user who created the API key.
 
     Args:
         end_user (str):
@@ -185,14 +184,13 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A closed case
-    is a 409.
+    Closes a case as `completed`, `cancelled` or `declined`. A case that is
+    already closed answers 409.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as closing it in the portal, and you are responsible for
-    meeting them. It is recorded as made by the user who created the API
-    key.
+    Standard 2024 as closing it in the portal. You are responsible for
+    meeting them. We record it as made by the user who created the API key.
 
     Args:
         end_user (str):
@@ -231,14 +229,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A closed case
-    is a 409.
+    Closes a case as `completed`, `cancelled` or `declined`. A case that is
+    already closed answers 409.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as closing it in the portal, and you are responsible for
-    meeting them. It is recorded as made by the user who created the API
-    key.
+    Standard 2024 as closing it in the portal. You are responsible for
+    meeting them. We record it as made by the user who created the API key.
 
     Args:
         end_user (str):
@@ -282,14 +279,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A closed case
-    is a 409.
+    Closes a case as `completed`, `cancelled` or `declined`. A case that is
+    already closed answers 409.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
-    Standard 2024 as closing it in the portal, and you are responsible for
-    meeting them. It is recorded as made by the user who created the API
-    key.
+    Standard 2024 as closing it in the portal. You are responsible for
+    meeting them. We record it as made by the user who created the API key.
 
     Args:
         end_user (str):

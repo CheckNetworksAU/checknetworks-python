@@ -22,7 +22,7 @@ T = TypeVar("T", bound="AccountBillingContact")
 
 @_attrs_define
 class AccountBillingContact:
-    """ Your billing contact (#4891), where invoices and billing notices go. Each field is null when not on file.
+    """ Your billing contact, where invoices and billing notices go. Each field is null when not on file.
 
         Attributes:
             name (None | str | Unset):

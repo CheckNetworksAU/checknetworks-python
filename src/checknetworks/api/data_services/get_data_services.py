@@ -234,26 +234,26 @@ def sync_detailed(
 ) -> Response[Error | GetDataServicesResponse200]:
     """ List Your Services
 
-     Every data service you hold, on NBN and Opticomm, in one shape, the most
-    recently requested first, as the portal's Services list opens. Filter by
-    `network`, `status`, `endUser`, `technology`, `customerReference`, `plan`,
-    `locationId` or `tag`, as the portal's filters of the same names do; each
-    narrows the list, and a value outside its set or its form is `422`, never
-    a quietly wider list. `q` searches what the portal's search does: the
-    product and service references, the RADIUS username, the carrier order,
-    the address, your customer reference, and the end user's reference and
-    name.
+     Lists every data service you hold, on NBN and Opticomm, in one shape. The
+    most recently requested comes first, as the portal's Services list opens.
+    Narrow the list with `network`, `status`, `endUser`, `technology`,
+    `customerReference`, `plan`, `locationId` or `tag`. They work as the
+    portal's filters of the same names do. A value outside its set or its
+    form is `422`. It never gives you a wider list instead. `q` searches what
+    the portal's search does. That is the product and service references,
+    the RADIUS username, the carrier order, the address, your customer
+    reference, and the end user's reference and name.
 
-    `expand=endUser` gives each service's end user in full, as
+    Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
 
-    A connect still in flight is an order (GET /data/orders), not a service:
-    it appears here once it is live.
+    A connect still in flight is an order (GET /data/orders), not a service.
+    It appears here once it is live.
 
-    A service with no request date, such as one taken over from another
-    provider, comes after every service that has one, in the default order
-    and in any `sort`. So does any service with no value in the field a
-    `sort` names, such as `activatedAt` before it is live.
+    A service with no request date comes after every service that has one.
+    An example is a service taken over from another provider. This holds in
+    the default order and in any `sort`. So does any service with no value
+    in the field a `sort` names, such as `activatedAt` before it is live.
 
     Args:
         network (list[GetDataServicesNetworkItem] | Unset):
@@ -337,26 +337,26 @@ def sync(
 ) -> Error | GetDataServicesResponse200 | None:
     """ List Your Services
 
-     Every data service you hold, on NBN and Opticomm, in one shape, the most
-    recently requested first, as the portal's Services list opens. Filter by
-    `network`, `status`, `endUser`, `technology`, `customerReference`, `plan`,
-    `locationId` or `tag`, as the portal's filters of the same names do; each
-    narrows the list, and a value outside its set or its form is `422`, never
-    a quietly wider list. `q` searches what the portal's search does: the
-    product and service references, the RADIUS username, the carrier order,
-    the address, your customer reference, and the end user's reference and
-    name.
+     Lists every data service you hold, on NBN and Opticomm, in one shape. The
+    most recently requested comes first, as the portal's Services list opens.
+    Narrow the list with `network`, `status`, `endUser`, `technology`,
+    `customerReference`, `plan`, `locationId` or `tag`. They work as the
+    portal's filters of the same names do. A value outside its set or its
+    form is `422`. It never gives you a wider list instead. `q` searches what
+    the portal's search does. That is the product and service references,
+    the RADIUS username, the carrier order, the address, your customer
+    reference, and the end user's reference and name.
 
-    `expand=endUser` gives each service's end user in full, as
+    Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
 
-    A connect still in flight is an order (GET /data/orders), not a service:
-    it appears here once it is live.
+    A connect still in flight is an order (GET /data/orders), not a service.
+    It appears here once it is live.
 
-    A service with no request date, such as one taken over from another
-    provider, comes after every service that has one, in the default order
-    and in any `sort`. So does any service with no value in the field a
-    `sort` names, such as `activatedAt` before it is live.
+    A service with no request date comes after every service that has one.
+    An example is a service taken over from another provider. This holds in
+    the default order and in any `sort`. So does any service with no value
+    in the field a `sort` names, such as `activatedAt` before it is live.
 
     Args:
         network (list[GetDataServicesNetworkItem] | Unset):
@@ -435,26 +435,26 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServicesResponse200]:
     """ List Your Services
 
-     Every data service you hold, on NBN and Opticomm, in one shape, the most
-    recently requested first, as the portal's Services list opens. Filter by
-    `network`, `status`, `endUser`, `technology`, `customerReference`, `plan`,
-    `locationId` or `tag`, as the portal's filters of the same names do; each
-    narrows the list, and a value outside its set or its form is `422`, never
-    a quietly wider list. `q` searches what the portal's search does: the
-    product and service references, the RADIUS username, the carrier order,
-    the address, your customer reference, and the end user's reference and
-    name.
+     Lists every data service you hold, on NBN and Opticomm, in one shape. The
+    most recently requested comes first, as the portal's Services list opens.
+    Narrow the list with `network`, `status`, `endUser`, `technology`,
+    `customerReference`, `plan`, `locationId` or `tag`. They work as the
+    portal's filters of the same names do. A value outside its set or its
+    form is `422`. It never gives you a wider list instead. `q` searches what
+    the portal's search does. That is the product and service references,
+    the RADIUS username, the carrier order, the address, your customer
+    reference, and the end user's reference and name.
 
-    `expand=endUser` gives each service's end user in full, as
+    Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
 
-    A connect still in flight is an order (GET /data/orders), not a service:
-    it appears here once it is live.
+    A connect still in flight is an order (GET /data/orders), not a service.
+    It appears here once it is live.
 
-    A service with no request date, such as one taken over from another
-    provider, comes after every service that has one, in the default order
-    and in any `sort`. So does any service with no value in the field a
-    `sort` names, such as `activatedAt` before it is live.
+    A service with no request date comes after every service that has one.
+    An example is a service taken over from another provider. This holds in
+    the default order and in any `sort`. So does any service with no value
+    in the field a `sort` names, such as `activatedAt` before it is live.
 
     Args:
         network (list[GetDataServicesNetworkItem] | Unset):
@@ -538,26 +538,26 @@ async def asyncio(
 ) -> Error | GetDataServicesResponse200 | None:
     """ List Your Services
 
-     Every data service you hold, on NBN and Opticomm, in one shape, the most
-    recently requested first, as the portal's Services list opens. Filter by
-    `network`, `status`, `endUser`, `technology`, `customerReference`, `plan`,
-    `locationId` or `tag`, as the portal's filters of the same names do; each
-    narrows the list, and a value outside its set or its form is `422`, never
-    a quietly wider list. `q` searches what the portal's search does: the
-    product and service references, the RADIUS username, the carrier order,
-    the address, your customer reference, and the end user's reference and
-    name.
+     Lists every data service you hold, on NBN and Opticomm, in one shape. The
+    most recently requested comes first, as the portal's Services list opens.
+    Narrow the list with `network`, `status`, `endUser`, `technology`,
+    `customerReference`, `plan`, `locationId` or `tag`. They work as the
+    portal's filters of the same names do. A value outside its set or its
+    form is `422`. It never gives you a wider list instead. `q` searches what
+    the portal's search does. That is the product and service references,
+    the RADIUS username, the carrier order, the address, your customer
+    reference, and the end user's reference and name.
 
-    `expand=endUser` gives each service's end user in full, as
+    Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
 
-    A connect still in flight is an order (GET /data/orders), not a service:
-    it appears here once it is live.
+    A connect still in flight is an order (GET /data/orders), not a service.
+    It appears here once it is live.
 
-    A service with no request date, such as one taken over from another
-    provider, comes after every service that has one, in the default order
-    and in any `sort`. So does any service with no value in the field a
-    `sort` names, such as `activatedAt` before it is live.
+    A service with no request date comes after every service that has one.
+    An example is a service taken over from another provider. This holds in
+    the default order and in any `sort`. So does any service with no value
+    in the field a `sort` names, such as `activatedAt` before it is live.
 
     Args:
         network (list[GetDataServicesNetworkItem] | Unset):

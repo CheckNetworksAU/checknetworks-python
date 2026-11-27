@@ -31,20 +31,20 @@ T = TypeVar("T", bound="EmergencyAddress")
 
 @_attrs_define
 class EmergencyAddress:
-    """ The address emergency services are given for a number, with the customer it is listed under. In Australia this is
-    the number's IPND (Integrated Public Number Database) listing, and every Australian number needs one linked before
-    it can be routed. Link a number to an address with `emergencyAddressId` on `PATCH /numbers/{number}`. Fields are the
-    IPND's own, with its lengths.
+    """ The address emergency services get for a number, with the customer it is listed under. In Australia this is the
+    number's IPND (Integrated Public Number Database) listing. Every Australian number needs one linked before it can be
+    routed. Link a number to an address with `emergencyAddressId` on `PATCH /numbers/{number}`. The fields and their
+    lengths are the IPND's own.
 
         Attributes:
             id (UUID | Unset): The address's identifier, as `emergencyAddressId` on a number names it. Example:
                 9b2f4c1e-6a7d-4e0b-9c3a-2d5e8f1a7b64.
             country (EmergencyAddressCountry | Unset): The country whose emergency register lists the address. `AU` is the
-                only value today; it may be omitted when creating one. Example: AU.
+                only value today. You can leave it out when you create an address. Example: AU.
             label (str | Unset): Your name for the address. Unique on your account. Example: Head Office.
             listing (EmergencyAddressListing | Unset):
             customer (EmergencyAddressCustomer | Unset):
-            service_address (EmergencyAddressServiceAddress | Unset): Where the service is used, which is the address
+            service_address (EmergencyAddressServiceAddress | Unset): Where the service is used. This is the address
                 emergency services are sent to. Give a `streetName` or a `buildingProperty`.
             directory_address (EmergencyAddressDirectoryAddress | Unset): The address printed in directories. On an `LE` or
                 `SA` listing that does not use the service address, `locality`, `state`, `postcode` and a `streetName` or

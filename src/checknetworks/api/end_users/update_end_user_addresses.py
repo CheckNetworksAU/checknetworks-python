@@ -138,24 +138,24 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Changes the end user's service address, billing address, or both, as
-    the end user can on their Profile page in the end-user portal. This is
-    the only call that changes an end user's addresses.
+    Changes the end user's service address, billing address, or both. The
+    end user can do the same on their Profile page in the end-user portal.
+    This is the only call that changes an end user's addresses.
 
-    The service address is also the address emergency services are given
-    for the end user's numbers (their IPND record). When it moves, `ipnd`
-    says what happened to that record:
+    The service address is also the address we give emergency services for
+    the end user's numbers. This is their IPND record. When the service
+    address moves, `ipnd` says what happened to that record.
 
-    - `applied`: the address was picked from `GET /addresses/search` (send
-      its `gnafId`), and the record is being updated.
-    - `referred`: the address was typed in, so it cannot be carried into
-      the record. Confirm the end user's emergency address yourself.
+    - `applied`: you picked the address from `GET /addresses/search` and
+      sent its `gnafId`. We are updating the record.
+    - `referred`: you typed the address in, so we cannot carry it into the
+      record. Confirm the end user's emergency address yourself.
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
     While a family violence safety record withholds the end user's
-    contacts, the change is made but the addresses are not returned.
-    An archived end user is not changed (409).
+    contacts, we make the change but do not return the addresses. An
+    archived end user is not changed. The call answers 409.
 
     Args:
         end_user (str):
@@ -197,24 +197,24 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Changes the end user's service address, billing address, or both, as
-    the end user can on their Profile page in the end-user portal. This is
-    the only call that changes an end user's addresses.
+    Changes the end user's service address, billing address, or both. The
+    end user can do the same on their Profile page in the end-user portal.
+    This is the only call that changes an end user's addresses.
 
-    The service address is also the address emergency services are given
-    for the end user's numbers (their IPND record). When it moves, `ipnd`
-    says what happened to that record:
+    The service address is also the address we give emergency services for
+    the end user's numbers. This is their IPND record. When the service
+    address moves, `ipnd` says what happened to that record.
 
-    - `applied`: the address was picked from `GET /addresses/search` (send
-      its `gnafId`), and the record is being updated.
-    - `referred`: the address was typed in, so it cannot be carried into
-      the record. Confirm the end user's emergency address yourself.
+    - `applied`: you picked the address from `GET /addresses/search` and
+      sent its `gnafId`. We are updating the record.
+    - `referred`: you typed the address in, so we cannot carry it into the
+      record. Confirm the end user's emergency address yourself.
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
     While a family violence safety record withholds the end user's
-    contacts, the change is made but the addresses are not returned.
-    An archived end user is not changed (409).
+    contacts, we make the change but do not return the addresses. An
+    archived end user is not changed. The call answers 409.
 
     Args:
         end_user (str):
@@ -251,24 +251,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Changes the end user's service address, billing address, or both, as
-    the end user can on their Profile page in the end-user portal. This is
-    the only call that changes an end user's addresses.
+    Changes the end user's service address, billing address, or both. The
+    end user can do the same on their Profile page in the end-user portal.
+    This is the only call that changes an end user's addresses.
 
-    The service address is also the address emergency services are given
-    for the end user's numbers (their IPND record). When it moves, `ipnd`
-    says what happened to that record:
+    The service address is also the address we give emergency services for
+    the end user's numbers. This is their IPND record. When the service
+    address moves, `ipnd` says what happened to that record.
 
-    - `applied`: the address was picked from `GET /addresses/search` (send
-      its `gnafId`), and the record is being updated.
-    - `referred`: the address was typed in, so it cannot be carried into
-      the record. Confirm the end user's emergency address yourself.
+    - `applied`: you picked the address from `GET /addresses/search` and
+      sent its `gnafId`. We are updating the record.
+    - `referred`: you typed the address in, so we cannot carry it into the
+      record. Confirm the end user's emergency address yourself.
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
     While a family violence safety record withholds the end user's
-    contacts, the change is made but the addresses are not returned.
-    An archived end user is not changed (409).
+    contacts, we make the change but do not return the addresses. An
+    archived end user is not changed. The call answers 409.
 
     Args:
         end_user (str):
@@ -310,24 +310,24 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Changes the end user's service address, billing address, or both, as
-    the end user can on their Profile page in the end-user portal. This is
-    the only call that changes an end user's addresses.
+    Changes the end user's service address, billing address, or both. The
+    end user can do the same on their Profile page in the end-user portal.
+    This is the only call that changes an end user's addresses.
 
-    The service address is also the address emergency services are given
-    for the end user's numbers (their IPND record). When it moves, `ipnd`
-    says what happened to that record:
+    The service address is also the address we give emergency services for
+    the end user's numbers. This is their IPND record. When the service
+    address moves, `ipnd` says what happened to that record.
 
-    - `applied`: the address was picked from `GET /addresses/search` (send
-      its `gnafId`), and the record is being updated.
-    - `referred`: the address was typed in, so it cannot be carried into
-      the record. Confirm the end user's emergency address yourself.
+    - `applied`: you picked the address from `GET /addresses/search` and
+      sent its `gnafId`. We are updating the record.
+    - `referred`: you typed the address in, so we cannot carry it into the
+      record. Confirm the end user's emergency address yourself.
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
     While a family violence safety record withholds the end user's
-    contacts, the change is made but the addresses are not returned.
-    An archived end user is not changed (409).
+    contacts, we make the change but do not return the addresses. An
+    archived end user is not changed. The call answers 409.
 
     Args:
         end_user (str):

@@ -28,8 +28,8 @@ class CreateAccountUserBody:
             first_name (str): The first name of the person to invite.
             last_name (str): The last name of the person to invite.
             email (str): The email address to invite. It must not already be in use by another login.
-            role (CreateAccountUserBodyRole): What the user may do: `admin` manages the account, its services, users and API
-                keys; `billing` sees invoices and payments; `readonly` reads only.
+            role (CreateAccountUserBodyRole): What the user may do. `admin` manages the account, its services, users and API
+                keys. `billing` sees invoices and payments. `readonly` reads only.
      """
 
     first_name: str

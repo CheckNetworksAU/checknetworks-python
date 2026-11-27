@@ -27,18 +27,18 @@ T = TypeVar("T", bound="WebhookUsageAlertEvent")
 
 @_attrs_define
 class WebhookUsageAlertEvent:
-    """ The delivery envelope for `usageAlert.triggered`: one of the usage alerts you set passed its threshold. Sent once
-    per period (the day for `callSpendToday`, the month otherwise, on the Brisbane calendar our bill runs on), with the
-    email and SMS the alert chose. An alert is a warning only: nothing is blocked.
+    """ The delivery envelope for `usageAlert.triggered`. One of the usage alerts you set passed its threshold. We send it
+    once per period, with the email and SMS the alert chose. The period is the day for `callSpendToday` and the month
+    otherwise, on the Brisbane calendar our bill runs on. An alert is a warning only. Nothing is blocked.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookUsageAlertEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookUsageAlertEventData):
      """

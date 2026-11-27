@@ -115,12 +115,12 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change any of the branding fields: only the fields you send change, and
-    the portal's rules apply to the result. The display name is required,
-    so set it with your first change. A brand colour that does not reach
-    4.5:1 contrast against white is refused with its ratio. Logos are set
-    with `PUT /end-user-portal/logos/{variant}`. Each change is in your
-    audit log under this key's name.
+    Send the branding fields you want to change. Only the fields you send
+    change, and the portal's rules apply to the result. The display name is
+    required, so set it with your first change. We refuse a brand colour
+    that has less than 4.5:1 contrast against white, and the error gives
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
+    change is in your audit log under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -158,12 +158,12 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Change any of the branding fields: only the fields you send change, and
-    the portal's rules apply to the result. The display name is required,
-    so set it with your first change. A brand colour that does not reach
-    4.5:1 contrast against white is refused with its ratio. Logos are set
-    with `PUT /end-user-portal/logos/{variant}`. Each change is in your
-    audit log under this key's name.
+    Send the branding fields you want to change. Only the fields you send
+    change, and the portal's rules apply to the result. The display name is
+    required, so set it with your first change. We refuse a brand colour
+    that has less than 4.5:1 contrast against white, and the error gives
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
+    change is in your audit log under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -196,12 +196,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Change any of the branding fields: only the fields you send change, and
-    the portal's rules apply to the result. The display name is required,
-    so set it with your first change. A brand colour that does not reach
-    4.5:1 contrast against white is refused with its ratio. Logos are set
-    with `PUT /end-user-portal/logos/{variant}`. Each change is in your
-    audit log under this key's name.
+    Send the branding fields you want to change. Only the fields you send
+    change, and the portal's rules apply to the result. The display name is
+    required, so set it with your first change. We refuse a brand colour
+    that has less than 4.5:1 contrast against white, and the error gives
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
+    change is in your audit log under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -239,12 +239,12 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Change any of the branding fields: only the fields you send change, and
-    the portal's rules apply to the result. The display name is required,
-    so set it with your first change. A brand colour that does not reach
-    4.5:1 contrast against white is refused with its ratio. Logos are set
-    with `PUT /end-user-portal/logos/{variant}`. Each change is in your
-    audit log under this key's name.
+    Send the branding fields you want to change. Only the fields you send
+    change, and the portal's rules apply to the result. The display name is
+    required, so set it with your first change. We refuse a brand colour
+    that has less than 4.5:1 contrast against white, and the error gives
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
+    change is in your audit log under this key's name.
 
     Args:
         idempotency_key (str | Unset):

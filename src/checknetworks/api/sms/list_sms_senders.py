@@ -98,11 +98,14 @@ def sync_detailed(
 ) -> Response[Error | ListSmsSendersResponse200]:
     """ List SMS Senders
 
-     >**Required Scope(s):** sms:read
+     >**Required Scope(s):** sms-senders:read
 
-    Every sender your account has asked for or holds, with its status: the
-    portal's **Approved Senders** list. Numbers you hold with us are approved
-    automatically and appear here too.
+    Returns every sender your account has asked for or holds, with its status.
+    It is the portal's **Approved Senders** list. Numbers you hold with us are
+    approved automatically and appear here too.
+
+    A key limited to one end user lists only that end user's senders. Those
+    are the senders they asked for and the mobile numbers they hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,11 +133,14 @@ def sync(
 ) -> Error | ListSmsSendersResponse200 | None:
     """ List SMS Senders
 
-     >**Required Scope(s):** sms:read
+     >**Required Scope(s):** sms-senders:read
 
-    Every sender your account has asked for or holds, with its status: the
-    portal's **Approved Senders** list. Numbers you hold with us are approved
-    automatically and appear here too.
+    Returns every sender your account has asked for or holds, with its status.
+    It is the portal's **Approved Senders** list. Numbers you hold with us are
+    approved automatically and appear here too.
+
+    A key limited to one end user lists only that end user's senders. Those
+    are the senders they asked for and the mobile numbers they hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,11 +163,14 @@ async def asyncio_detailed(
 ) -> Response[Error | ListSmsSendersResponse200]:
     """ List SMS Senders
 
-     >**Required Scope(s):** sms:read
+     >**Required Scope(s):** sms-senders:read
 
-    Every sender your account has asked for or holds, with its status: the
-    portal's **Approved Senders** list. Numbers you hold with us are approved
-    automatically and appear here too.
+    Returns every sender your account has asked for or holds, with its status.
+    It is the portal's **Approved Senders** list. Numbers you hold with us are
+    approved automatically and appear here too.
+
+    A key limited to one end user lists only that end user's senders. Those
+    are the senders they asked for and the mobile numbers they hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -189,11 +198,14 @@ async def asyncio(
 ) -> Error | ListSmsSendersResponse200 | None:
     """ List SMS Senders
 
-     >**Required Scope(s):** sms:read
+     >**Required Scope(s):** sms-senders:read
 
-    Every sender your account has asked for or holds, with its status: the
-    portal's **Approved Senders** list. Numbers you hold with us are approved
-    automatically and appear here too.
+    Returns every sender your account has asked for or holds, with its status.
+    It is the portal's **Approved Senders** list. Numbers you hold with us are
+    approved automatically and appear here too.
+
+    A key limited to one end user lists only that end user's senders. Those
+    are the senders they asked for and the mobile numbers they hold.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -103,8 +103,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove one of this end user's groups with no services in it. A group
-    that still has services answers `422`: move them first.
+    Removes one of this end user's groups that has no services in it. A
+    group that still has services answers `422`. Move the services first.
 
     Args:
         end_user (str):
@@ -145,8 +145,8 @@ def sync(
 
      >**Required Scope(s):** retail:delete
 
-    Remove one of this end user's groups with no services in it. A group
-    that still has services answers `422`: move them first.
+    Removes one of this end user's groups that has no services in it. A
+    group that still has services answers `422`. Move the services first.
 
     Args:
         end_user (str):
@@ -182,8 +182,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:delete
 
-    Remove one of this end user's groups with no services in it. A group
-    that still has services answers `422`: move them first.
+    Removes one of this end user's groups that has no services in it. A
+    group that still has services answers `422`. Move the services first.
 
     Args:
         end_user (str):
@@ -224,8 +224,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail:delete
 
-    Remove one of this end user's groups with no services in it. A group
-    that still has services answers `422`: move them first.
+    Removes one of this end user's groups that has no services in it. A
+    group that still has services answers `422`. Move the services first.
 
     Args:
         end_user (str):

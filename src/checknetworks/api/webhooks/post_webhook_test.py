@@ -140,15 +140,21 @@ def sync_detailed(
     """ Test a Webhook Endpoint
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Queues a `ping` event delivery to the endpoint (regardless of its
-    subscribed event list) so you can verify connectivity and
-    authentication. With an `eventType`, it queues a sample of that event
-    instead, in the event's own shape, so you can test your handler for it.
+    Queues a `ping` event delivery to the endpoint, whatever its subscribed
+    event list. Use it to check connectivity and authentication.
+
+    Send an `eventType` to queue a sample of that event instead, in the
+    event's own shape. Use it to test your handler for that event.
+
     Either way the delivery has `test: true` and its `data` describes
-    nothing real. A `409` is returned if the endpoint is disabled, or
+    nothing real. The call answers `409` if the endpoint is disabled, or
     already holds 100 queued deliveries.
+
+    A key limited to one end user tests only that end user's endpoints. Any
+    other endpoint is `404`. It may send a `ping`, or a sample of an SMS or
+    fax event. Any other `eventType` is `422`.
 
     Args:
         webhook_id (UUID):
@@ -188,15 +194,21 @@ def sync(
     """ Test a Webhook Endpoint
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Queues a `ping` event delivery to the endpoint (regardless of its
-    subscribed event list) so you can verify connectivity and
-    authentication. With an `eventType`, it queues a sample of that event
-    instead, in the event's own shape, so you can test your handler for it.
+    Queues a `ping` event delivery to the endpoint, whatever its subscribed
+    event list. Use it to check connectivity and authentication.
+
+    Send an `eventType` to queue a sample of that event instead, in the
+    event's own shape. Use it to test your handler for that event.
+
     Either way the delivery has `test: true` and its `data` describes
-    nothing real. A `409` is returned if the endpoint is disabled, or
+    nothing real. The call answers `409` if the endpoint is disabled, or
     already holds 100 queued deliveries.
+
+    A key limited to one end user tests only that end user's endpoints. Any
+    other endpoint is `404`. It may send a `ping`, or a sample of an SMS or
+    fax event. Any other `eventType` is `422`.
 
     Args:
         webhook_id (UUID):
@@ -231,15 +243,21 @@ async def asyncio_detailed(
     """ Test a Webhook Endpoint
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Queues a `ping` event delivery to the endpoint (regardless of its
-    subscribed event list) so you can verify connectivity and
-    authentication. With an `eventType`, it queues a sample of that event
-    instead, in the event's own shape, so you can test your handler for it.
+    Queues a `ping` event delivery to the endpoint, whatever its subscribed
+    event list. Use it to check connectivity and authentication.
+
+    Send an `eventType` to queue a sample of that event instead, in the
+    event's own shape. Use it to test your handler for that event.
+
     Either way the delivery has `test: true` and its `data` describes
-    nothing real. A `409` is returned if the endpoint is disabled, or
+    nothing real. The call answers `409` if the endpoint is disabled, or
     already holds 100 queued deliveries.
+
+    A key limited to one end user tests only that end user's endpoints. Any
+    other endpoint is `404`. It may send a `ping`, or a sample of an SMS or
+    fax event. Any other `eventType` is `422`.
 
     Args:
         webhook_id (UUID):
@@ -279,15 +297,21 @@ async def asyncio(
     """ Test a Webhook Endpoint
 
      Limit: 10 per minute for the account (webhook send), shared by test, redeliver, replay-dead and
-    event re-send.
+    event re-send. Each end user's keys have their own 10, apart from yours.
 
-    Queues a `ping` event delivery to the endpoint (regardless of its
-    subscribed event list) so you can verify connectivity and
-    authentication. With an `eventType`, it queues a sample of that event
-    instead, in the event's own shape, so you can test your handler for it.
+    Queues a `ping` event delivery to the endpoint, whatever its subscribed
+    event list. Use it to check connectivity and authentication.
+
+    Send an `eventType` to queue a sample of that event instead, in the
+    event's own shape. Use it to test your handler for that event.
+
     Either way the delivery has `test: true` and its `data` describes
-    nothing real. A `409` is returned if the endpoint is disabled, or
+    nothing real. The call answers `409` if the endpoint is disabled, or
     already holds 100 queued deliveries.
+
+    A key limited to one end user tests only that end user's endpoints. Any
+    other endpoint is `404`. It may send a `ping`, or a sample of an SMS or
+    fax event. Any other `eventType` is `422`.
 
     Args:
         webhook_id (UUID):

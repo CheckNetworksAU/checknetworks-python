@@ -29,7 +29,7 @@ class GetDataRadiusUserOnlineResponse200ResultType0:
         Attributes:
             id (str):  Example: USR123456789011.
             source (GetDataRadiusUserOnlineResponse200ResultType0Source): Where the answer came from: our own RADIUS
-                sessions, Kinetix's RADIUS, read live, or Opticomm's session history.
+                sessions, or Opticomm's session history.
             online (bool):
             retrieved_at (datetime.datetime | Unset): For an `opticomm` answer only: when Opticomm reported it.
      """

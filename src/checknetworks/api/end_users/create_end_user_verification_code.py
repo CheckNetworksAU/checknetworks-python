@@ -131,19 +131,21 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Sends a six digit code to the end user's own mobile (`sms`) or email,
-    so you can check the person you are talking to controls it. You never
-    supply the address: the code goes to the contact on file. While a family
-    violence safety record is active on the end user, it goes only to the
-    record's agreed safe contact for that channel, or not at all (422).
+    Sends a six digit code to the end user's own mobile (`sms`) or email.
+    You use it to check that the person you are talking to controls that
+    contact. You never supply the address. The code goes to the contact on
+    file. While a family violence safety record is active on the end user,
+    the code goes only to the record's agreed safe contact for that channel.
+    If there is none, nothing is sent and the call answers 422.
 
     The SMS goes from one of your approved SMS senders. With more than one,
     name it in `smsFrom`. The email goes in your branding.
 
-    The code is advisory: a right code records `lastVerifiedAt` on the end
-    user, and no other call needs it. It expires in 10 minutes. At most five
-    codes go to one end user in an hour (429 after that). Each send is
-    audited with the reason and this key's name, never the code.
+    The code is advisory. A right code records `lastVerifiedAt` on the end
+    user, and no other call needs it. The code expires in 10 minutes. We send
+    at most five codes to one end user in an hour, and the call answers 429
+    after that. We audit each send with the reason and this key's name,
+    never the code.
 
     Args:
         end_user (str):
@@ -184,19 +186,21 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Sends a six digit code to the end user's own mobile (`sms`) or email,
-    so you can check the person you are talking to controls it. You never
-    supply the address: the code goes to the contact on file. While a family
-    violence safety record is active on the end user, it goes only to the
-    record's agreed safe contact for that channel, or not at all (422).
+    Sends a six digit code to the end user's own mobile (`sms`) or email.
+    You use it to check that the person you are talking to controls that
+    contact. You never supply the address. The code goes to the contact on
+    file. While a family violence safety record is active on the end user,
+    the code goes only to the record's agreed safe contact for that channel.
+    If there is none, nothing is sent and the call answers 422.
 
     The SMS goes from one of your approved SMS senders. With more than one,
     name it in `smsFrom`. The email goes in your branding.
 
-    The code is advisory: a right code records `lastVerifiedAt` on the end
-    user, and no other call needs it. It expires in 10 minutes. At most five
-    codes go to one end user in an hour (429 after that). Each send is
-    audited with the reason and this key's name, never the code.
+    The code is advisory. A right code records `lastVerifiedAt` on the end
+    user, and no other call needs it. The code expires in 10 minutes. We send
+    at most five codes to one end user in an hour, and the call answers 429
+    after that. We audit each send with the reason and this key's name,
+    never the code.
 
     Args:
         end_user (str):
@@ -232,19 +236,21 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Sends a six digit code to the end user's own mobile (`sms`) or email,
-    so you can check the person you are talking to controls it. You never
-    supply the address: the code goes to the contact on file. While a family
-    violence safety record is active on the end user, it goes only to the
-    record's agreed safe contact for that channel, or not at all (422).
+    Sends a six digit code to the end user's own mobile (`sms`) or email.
+    You use it to check that the person you are talking to controls that
+    contact. You never supply the address. The code goes to the contact on
+    file. While a family violence safety record is active on the end user,
+    the code goes only to the record's agreed safe contact for that channel.
+    If there is none, nothing is sent and the call answers 422.
 
     The SMS goes from one of your approved SMS senders. With more than one,
     name it in `smsFrom`. The email goes in your branding.
 
-    The code is advisory: a right code records `lastVerifiedAt` on the end
-    user, and no other call needs it. It expires in 10 minutes. At most five
-    codes go to one end user in an hour (429 after that). Each send is
-    audited with the reason and this key's name, never the code.
+    The code is advisory. A right code records `lastVerifiedAt` on the end
+    user, and no other call needs it. The code expires in 10 minutes. We send
+    at most five codes to one end user in an hour, and the call answers 429
+    after that. We audit each send with the reason and this key's name,
+    never the code.
 
     Args:
         end_user (str):
@@ -285,19 +291,21 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Sends a six digit code to the end user's own mobile (`sms`) or email,
-    so you can check the person you are talking to controls it. You never
-    supply the address: the code goes to the contact on file. While a family
-    violence safety record is active on the end user, it goes only to the
-    record's agreed safe contact for that channel, or not at all (422).
+    Sends a six digit code to the end user's own mobile (`sms`) or email.
+    You use it to check that the person you are talking to controls that
+    contact. You never supply the address. The code goes to the contact on
+    file. While a family violence safety record is active on the end user,
+    the code goes only to the record's agreed safe contact for that channel.
+    If there is none, nothing is sent and the call answers 422.
 
     The SMS goes from one of your approved SMS senders. With more than one,
     name it in `smsFrom`. The email goes in your branding.
 
-    The code is advisory: a right code records `lastVerifiedAt` on the end
-    user, and no other call needs it. It expires in 10 minutes. At most five
-    codes go to one end user in an hour (429 after that). Each send is
-    audited with the reason and this key's name, never the code.
+    The code is advisory. A right code records `lastVerifiedAt` on the end
+    user, and no other call needs it. The code expires in 10 minutes. We send
+    at most five codes to one end user in an hour, and the call answers 429
+    after that. We audit each send with the reason and this key's name,
+    never the code.
 
     Args:
         end_user (str):

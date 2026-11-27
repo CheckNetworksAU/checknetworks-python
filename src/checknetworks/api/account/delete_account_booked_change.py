@@ -122,18 +122,18 @@ def sync_detailed(
 
      >**Required Scope(s):** `data:delete` to cancel a disconnect, `voice:update` to cancel a plan change
 
-    Cancels a booked change before its date, so it does not apply: a
-    disconnect booked for a later day (the service stays live and billed),
-    or a trunk plan change booked for the next billing cycle (the trunk keeps
-    its current plan). It is the same cancel as the data service's and the
-    trunk's own (`DELETE /trunks/{username}/plan-change`), and sends
-    `bookedChange.cancelled`, beside `trunk.planChangeCancelled` for a plan
-    change.
+    Cancels a booked change before its date, so it does not apply. It can
+    cancel a disconnect booked for a later day, and the service stays live and
+    billed. It can cancel a trunk plan change booked for the next billing
+    cycle, and the trunk keeps its current plan. It is the same cancel as the
+    data service's and the trunk's own, `DELETE /trunks/{username}/plan-change`.
+    It sends `bookedChange.cancelled`, and for a plan change it also sends
+    `trunk.planChangeCancelled`.
 
-    A key without the cancelling kind's scope gets `403`. Another account's
-    change, and one already applied or cancelled, are `404`, as an unknown
-    id is. A disconnect that can no longer be cancelled is `409` with the
-    reason.
+    A key without the scope for the kind of change gets `403`. Another
+    account's change, and one already applied or cancelled, are `404`, as an
+    unknown id is. A disconnect that can no longer be cancelled is `409` with
+    the reason.
 
     Args:
         id (UUID):
@@ -171,18 +171,18 @@ def sync(
 
      >**Required Scope(s):** `data:delete` to cancel a disconnect, `voice:update` to cancel a plan change
 
-    Cancels a booked change before its date, so it does not apply: a
-    disconnect booked for a later day (the service stays live and billed),
-    or a trunk plan change booked for the next billing cycle (the trunk keeps
-    its current plan). It is the same cancel as the data service's and the
-    trunk's own (`DELETE /trunks/{username}/plan-change`), and sends
-    `bookedChange.cancelled`, beside `trunk.planChangeCancelled` for a plan
-    change.
+    Cancels a booked change before its date, so it does not apply. It can
+    cancel a disconnect booked for a later day, and the service stays live and
+    billed. It can cancel a trunk plan change booked for the next billing
+    cycle, and the trunk keeps its current plan. It is the same cancel as the
+    data service's and the trunk's own, `DELETE /trunks/{username}/plan-change`.
+    It sends `bookedChange.cancelled`, and for a plan change it also sends
+    `trunk.planChangeCancelled`.
 
-    A key without the cancelling kind's scope gets `403`. Another account's
-    change, and one already applied or cancelled, are `404`, as an unknown
-    id is. A disconnect that can no longer be cancelled is `409` with the
-    reason.
+    A key without the scope for the kind of change gets `403`. Another
+    account's change, and one already applied or cancelled, are `404`, as an
+    unknown id is. A disconnect that can no longer be cancelled is `409` with
+    the reason.
 
     Args:
         id (UUID):
@@ -215,18 +215,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** `data:delete` to cancel a disconnect, `voice:update` to cancel a plan change
 
-    Cancels a booked change before its date, so it does not apply: a
-    disconnect booked for a later day (the service stays live and billed),
-    or a trunk plan change booked for the next billing cycle (the trunk keeps
-    its current plan). It is the same cancel as the data service's and the
-    trunk's own (`DELETE /trunks/{username}/plan-change`), and sends
-    `bookedChange.cancelled`, beside `trunk.planChangeCancelled` for a plan
-    change.
+    Cancels a booked change before its date, so it does not apply. It can
+    cancel a disconnect booked for a later day, and the service stays live and
+    billed. It can cancel a trunk plan change booked for the next billing
+    cycle, and the trunk keeps its current plan. It is the same cancel as the
+    data service's and the trunk's own, `DELETE /trunks/{username}/plan-change`.
+    It sends `bookedChange.cancelled`, and for a plan change it also sends
+    `trunk.planChangeCancelled`.
 
-    A key without the cancelling kind's scope gets `403`. Another account's
-    change, and one already applied or cancelled, are `404`, as an unknown
-    id is. A disconnect that can no longer be cancelled is `409` with the
-    reason.
+    A key without the scope for the kind of change gets `403`. Another
+    account's change, and one already applied or cancelled, are `404`, as an
+    unknown id is. A disconnect that can no longer be cancelled is `409` with
+    the reason.
 
     Args:
         id (UUID):
@@ -264,18 +264,18 @@ async def asyncio(
 
      >**Required Scope(s):** `data:delete` to cancel a disconnect, `voice:update` to cancel a plan change
 
-    Cancels a booked change before its date, so it does not apply: a
-    disconnect booked for a later day (the service stays live and billed),
-    or a trunk plan change booked for the next billing cycle (the trunk keeps
-    its current plan). It is the same cancel as the data service's and the
-    trunk's own (`DELETE /trunks/{username}/plan-change`), and sends
-    `bookedChange.cancelled`, beside `trunk.planChangeCancelled` for a plan
-    change.
+    Cancels a booked change before its date, so it does not apply. It can
+    cancel a disconnect booked for a later day, and the service stays live and
+    billed. It can cancel a trunk plan change booked for the next billing
+    cycle, and the trunk keeps its current plan. It is the same cancel as the
+    data service's and the trunk's own, `DELETE /trunks/{username}/plan-change`.
+    It sends `bookedChange.cancelled`, and for a plan change it also sends
+    `trunk.planChangeCancelled`.
 
-    A key without the cancelling kind's scope gets `403`. Another account's
-    change, and one already applied or cancelled, are `404`, as an unknown
-    id is. A disconnect that can no longer be cancelled is `409` with the
-    reason.
+    A key without the scope for the kind of change gets `403`. Another
+    account's change, and one already applied or cancelled, are `404`, as an
+    unknown id is. A disconnect that can no longer be cancelled is `409` with
+    the reason.
 
     Args:
         id (UUID):

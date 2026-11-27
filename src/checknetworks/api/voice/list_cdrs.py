@@ -231,47 +231,48 @@ def sync_detailed(
 
     Returns a paginated list of Call Detail Records (CDRs) for your account.
 
-    Results can be filtered by date range using the `from` and `to` query parameters. Dates must be
-    provided in ISO 8601 format (e.g. `2024-01-01T00:00:00Z`). Invalid `from`/`to` values return `422`.
-    When `from` is omitted the window is the **31 days** before `to`; when `to`
-    is omitted it is now. `period=unbilled` starts the window at the start of
-    this month instead (it cannot be combined with `from`), and `invoice` with
-    no `from` has no lower bound: the invoice bounds the calls. Every response
-    says the window it used in `window`, and a cursor keeps the first page's
-    window, so a walk does not drift as new calls arrive.
+    Filter by date range with the `from` and `to` query parameters. Send dates in ISO 8601 format, such
+    as `2024-01-01T00:00:00Z`. An invalid `from` or `to` returns `422`.
+
+    When you leave out `from`, the window is the **31 days** before `to`. When you leave out `to`, it is
+    now. `period=unbilled` starts the window at the start of
+    this month instead. You cannot combine it with `from`. `invoice` with no
+    `from` has no lower bound, because the invoice bounds the calls. Every
+    response gives the window it used in `window`. A cursor keeps the first
+    page's window, so a walk does not drift as new calls arrive.
 
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
-    `invoice` and `q`; `GET /voice/cdrs/summary` gives the totals for the same
-    filters, and `GET /voice/cdrs/{cgrid}` one call. An unknown trunk, end
-    user or invoice, or a value outside an enum, is a `422`.
+    `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
+    filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
+    end user or invoice, or a value outside an enum, is a `422`.
 
-    A maximum of 200 records can be returned per page. `q` searches the source
-    and destination.
+    A page holds at most 200 records. `q` searches the source and destination.
 
-    A re-rated call is listed once, under its `cgrid`, at its new price, with
-    `rerated: true` and the price before the most recent re-rate in
+    A re-rated call is listed once, under its `cgrid`, at its new price. It
+    has `rerated: true`, and the price before the most recent re-rate is in
     `previousCostExGst`, `previousCostGst` and `previousCostIncGst`. The
     summary counts it once.
 
     ### Walking a large window
 
-    Page numbers reach at most 10,000 records into the window (`page × perPage`);
-    a deeper page returns `422`. `total` is exact up to 10,000 and reported as
-    10,000 with `totalIsBounded: true` beyond it. To walk every record, follow
-    `nextCursor`: pass it back as `cursor` to get the next page, until it is
-    `null`. A cursor page carries `perPage`, `nextCursor` and `results` only,
-    and each record is returned exactly once, however many there are.
+    Page numbers reach at most 10,000 records into the window, which is
+    `page × perPage`. A deeper page returns `422`. `total` is exact up to
+    10,000. Beyond that it reads 10,000 with `totalIsBounded: true`. To walk
+    every record, follow `nextCursor`. Pass it back as `cursor` to get the next
+    page, until it is `null`. A cursor page carries `perPage`, `nextCursor` and
+    `results` only. Each record is returned exactly once, however many there
+    are.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    filtered result set (the `from`/`to` window still applies) as a single
-    download instead of paged JSON. `page`/`perPage` are ignored in this mode.
-    `csv` returns `text/csv` (header row + one row per call); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`. An export
-    covers at most **93 days**: a longer window answers `422` on `from`. Each
-    export is audited with the API key that made it.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    the **entire** filtered result set as a single download instead of paged
+    JSON. The `from` and `to` window still applies. `page` and `perPage` are
+    ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`. An export covers at most **93 days**. A longer window answers `422`
+    on `from`. We audit each export with the API key that made it.
 
     Args:
         format_ (ListCdrsFormat | Unset):
@@ -356,47 +357,48 @@ def sync(
 
     Returns a paginated list of Call Detail Records (CDRs) for your account.
 
-    Results can be filtered by date range using the `from` and `to` query parameters. Dates must be
-    provided in ISO 8601 format (e.g. `2024-01-01T00:00:00Z`). Invalid `from`/`to` values return `422`.
-    When `from` is omitted the window is the **31 days** before `to`; when `to`
-    is omitted it is now. `period=unbilled` starts the window at the start of
-    this month instead (it cannot be combined with `from`), and `invoice` with
-    no `from` has no lower bound: the invoice bounds the calls. Every response
-    says the window it used in `window`, and a cursor keeps the first page's
-    window, so a walk does not drift as new calls arrive.
+    Filter by date range with the `from` and `to` query parameters. Send dates in ISO 8601 format, such
+    as `2024-01-01T00:00:00Z`. An invalid `from` or `to` returns `422`.
+
+    When you leave out `from`, the window is the **31 days** before `to`. When you leave out `to`, it is
+    now. `period=unbilled` starts the window at the start of
+    this month instead. You cannot combine it with `from`. `invoice` with no
+    `from` has no lower bound, because the invoice bounds the calls. Every
+    response gives the window it used in `window`. A cursor keeps the first
+    page's window, so a walk does not drift as new calls arrive.
 
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
-    `invoice` and `q`; `GET /voice/cdrs/summary` gives the totals for the same
-    filters, and `GET /voice/cdrs/{cgrid}` one call. An unknown trunk, end
-    user or invoice, or a value outside an enum, is a `422`.
+    `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
+    filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
+    end user or invoice, or a value outside an enum, is a `422`.
 
-    A maximum of 200 records can be returned per page. `q` searches the source
-    and destination.
+    A page holds at most 200 records. `q` searches the source and destination.
 
-    A re-rated call is listed once, under its `cgrid`, at its new price, with
-    `rerated: true` and the price before the most recent re-rate in
+    A re-rated call is listed once, under its `cgrid`, at its new price. It
+    has `rerated: true`, and the price before the most recent re-rate is in
     `previousCostExGst`, `previousCostGst` and `previousCostIncGst`. The
     summary counts it once.
 
     ### Walking a large window
 
-    Page numbers reach at most 10,000 records into the window (`page × perPage`);
-    a deeper page returns `422`. `total` is exact up to 10,000 and reported as
-    10,000 with `totalIsBounded: true` beyond it. To walk every record, follow
-    `nextCursor`: pass it back as `cursor` to get the next page, until it is
-    `null`. A cursor page carries `perPage`, `nextCursor` and `results` only,
-    and each record is returned exactly once, however many there are.
+    Page numbers reach at most 10,000 records into the window, which is
+    `page × perPage`. A deeper page returns `422`. `total` is exact up to
+    10,000. Beyond that it reads 10,000 with `totalIsBounded: true`. To walk
+    every record, follow `nextCursor`. Pass it back as `cursor` to get the next
+    page, until it is `null`. A cursor page carries `perPage`, `nextCursor` and
+    `results` only. Each record is returned exactly once, however many there
+    are.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    filtered result set (the `from`/`to` window still applies) as a single
-    download instead of paged JSON. `page`/`perPage` are ignored in this mode.
-    `csv` returns `text/csv` (header row + one row per call); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`. An export
-    covers at most **93 days**: a longer window answers `422` on `from`. Each
-    export is audited with the API key that made it.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    the **entire** filtered result set as a single download instead of paged
+    JSON. The `from` and `to` window still applies. `page` and `perPage` are
+    ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`. An export covers at most **93 days**. A longer window answers `422`
+    on `from`. We audit each export with the API key that made it.
 
     Args:
         format_ (ListCdrsFormat | Unset):
@@ -476,47 +478,48 @@ async def asyncio_detailed(
 
     Returns a paginated list of Call Detail Records (CDRs) for your account.
 
-    Results can be filtered by date range using the `from` and `to` query parameters. Dates must be
-    provided in ISO 8601 format (e.g. `2024-01-01T00:00:00Z`). Invalid `from`/`to` values return `422`.
-    When `from` is omitted the window is the **31 days** before `to`; when `to`
-    is omitted it is now. `period=unbilled` starts the window at the start of
-    this month instead (it cannot be combined with `from`), and `invoice` with
-    no `from` has no lower bound: the invoice bounds the calls. Every response
-    says the window it used in `window`, and a cursor keeps the first page's
-    window, so a walk does not drift as new calls arrive.
+    Filter by date range with the `from` and `to` query parameters. Send dates in ISO 8601 format, such
+    as `2024-01-01T00:00:00Z`. An invalid `from` or `to` returns `422`.
+
+    When you leave out `from`, the window is the **31 days** before `to`. When you leave out `to`, it is
+    now. `period=unbilled` starts the window at the start of
+    this month instead. You cannot combine it with `from`. `invoice` with no
+    `from` has no lower bound, because the invoice bounds the calls. Every
+    response gives the window it used in `window`. A cursor keeps the first
+    page's window, so a walk does not drift as new calls arrive.
 
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
-    `invoice` and `q`; `GET /voice/cdrs/summary` gives the totals for the same
-    filters, and `GET /voice/cdrs/{cgrid}` one call. An unknown trunk, end
-    user or invoice, or a value outside an enum, is a `422`.
+    `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
+    filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
+    end user or invoice, or a value outside an enum, is a `422`.
 
-    A maximum of 200 records can be returned per page. `q` searches the source
-    and destination.
+    A page holds at most 200 records. `q` searches the source and destination.
 
-    A re-rated call is listed once, under its `cgrid`, at its new price, with
-    `rerated: true` and the price before the most recent re-rate in
+    A re-rated call is listed once, under its `cgrid`, at its new price. It
+    has `rerated: true`, and the price before the most recent re-rate is in
     `previousCostExGst`, `previousCostGst` and `previousCostIncGst`. The
     summary counts it once.
 
     ### Walking a large window
 
-    Page numbers reach at most 10,000 records into the window (`page × perPage`);
-    a deeper page returns `422`. `total` is exact up to 10,000 and reported as
-    10,000 with `totalIsBounded: true` beyond it. To walk every record, follow
-    `nextCursor`: pass it back as `cursor` to get the next page, until it is
-    `null`. A cursor page carries `perPage`, `nextCursor` and `results` only,
-    and each record is returned exactly once, however many there are.
+    Page numbers reach at most 10,000 records into the window, which is
+    `page × perPage`. A deeper page returns `422`. `total` is exact up to
+    10,000. Beyond that it reads 10,000 with `totalIsBounded: true`. To walk
+    every record, follow `nextCursor`. Pass it back as `cursor` to get the next
+    page, until it is `null`. A cursor page carries `perPage`, `nextCursor` and
+    `results` only. Each record is returned exactly once, however many there
+    are.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    filtered result set (the `from`/`to` window still applies) as a single
-    download instead of paged JSON. `page`/`perPage` are ignored in this mode.
-    `csv` returns `text/csv` (header row + one row per call); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`. An export
-    covers at most **93 days**: a longer window answers `422` on `from`. Each
-    export is audited with the API key that made it.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    the **entire** filtered result set as a single download instead of paged
+    JSON. The `from` and `to` window still applies. `page` and `perPage` are
+    ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`. An export covers at most **93 days**. A longer window answers `422`
+    on `from`. We audit each export with the API key that made it.
 
     Args:
         format_ (ListCdrsFormat | Unset):
@@ -601,47 +604,48 @@ async def asyncio(
 
     Returns a paginated list of Call Detail Records (CDRs) for your account.
 
-    Results can be filtered by date range using the `from` and `to` query parameters. Dates must be
-    provided in ISO 8601 format (e.g. `2024-01-01T00:00:00Z`). Invalid `from`/`to` values return `422`.
-    When `from` is omitted the window is the **31 days** before `to`; when `to`
-    is omitted it is now. `period=unbilled` starts the window at the start of
-    this month instead (it cannot be combined with `from`), and `invoice` with
-    no `from` has no lower bound: the invoice bounds the calls. Every response
-    says the window it used in `window`, and a cursor keeps the first page's
-    window, so a walk does not drift as new calls arrive.
+    Filter by date range with the `from` and `to` query parameters. Send dates in ISO 8601 format, such
+    as `2024-01-01T00:00:00Z`. An invalid `from` or `to` returns `422`.
+
+    When you leave out `from`, the window is the **31 days** before `to`. When you leave out `to`, it is
+    now. `period=unbilled` starts the window at the start of
+    this month instead. You cannot combine it with `from`. `invoice` with no
+    `from` has no lower bound, because the invoice bounds the calls. Every
+    response gives the window it used in `window`. A cursor keeps the first
+    page's window, so a walk does not drift as new calls arrive.
 
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
-    `invoice` and `q`; `GET /voice/cdrs/summary` gives the totals for the same
-    filters, and `GET /voice/cdrs/{cgrid}` one call. An unknown trunk, end
-    user or invoice, or a value outside an enum, is a `422`.
+    `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
+    filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
+    end user or invoice, or a value outside an enum, is a `422`.
 
-    A maximum of 200 records can be returned per page. `q` searches the source
-    and destination.
+    A page holds at most 200 records. `q` searches the source and destination.
 
-    A re-rated call is listed once, under its `cgrid`, at its new price, with
-    `rerated: true` and the price before the most recent re-rate in
+    A re-rated call is listed once, under its `cgrid`, at its new price. It
+    has `rerated: true`, and the price before the most recent re-rate is in
     `previousCostExGst`, `previousCostGst` and `previousCostIncGst`. The
     summary counts it once.
 
     ### Walking a large window
 
-    Page numbers reach at most 10,000 records into the window (`page × perPage`);
-    a deeper page returns `422`. `total` is exact up to 10,000 and reported as
-    10,000 with `totalIsBounded: true` beyond it. To walk every record, follow
-    `nextCursor`: pass it back as `cursor` to get the next page, until it is
-    `null`. A cursor page carries `perPage`, `nextCursor` and `results` only,
-    and each record is returned exactly once, however many there are.
+    Page numbers reach at most 10,000 records into the window, which is
+    `page × perPage`. A deeper page returns `422`. `total` is exact up to
+    10,000. Beyond that it reads 10,000 with `totalIsBounded: true`. To walk
+    every record, follow `nextCursor`. Pass it back as `cursor` to get the next
+    page, until it is `null`. A cursor page carries `perPage`, `nextCursor` and
+    `results` only. Each record is returned exactly once, however many there
+    are.
 
     ### Bulk export
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream the **entire**
-    filtered result set (the `from`/`to` window still applies) as a single
-    download instead of paged JSON. `page`/`perPage` are ignored in this mode.
-    `csv` returns `text/csv` (header row + one row per call); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`. An export
-    covers at most **93 days**: a longer window answers `422` on `from`. Each
-    export is audited with the API key that made it.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    the **entire** filtered result set as a single download instead of paged
+    JSON. The `from` and `to` window still applies. `page` and `perPage` are
+    ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    `ndjson` returns `application/x-ndjson`, with one JSON object per line,
+    each identical to a `results[]` item. An unrecognised `format` returns
+    `422`. An export covers at most **93 days**. A longer window answers `422`
+    on `from`. We audit each export with the API key that made it.
 
     Args:
         format_ (ListCdrsFormat | Unset):

@@ -36,19 +36,18 @@ T = TypeVar("T", bound="OpticommProductOrder")
 
 @_attrs_define
 class OpticommProductOrder:
-    """ An Opticomm product order — the carrier's own `ProductOrder` document (npis-product-order), relayed as Opticomm
-    produces it. Exactly two classes of difference from the carrier's response: Check Networks' account and interconnect
-    identifiers are removed, and hyperlinks point at this API instead of the carrier. `externalId` carries YOUR
-    reference (Check Networks holds its own reference with the carrier, so two customers can never collide on one
-    value).
+    """ An Opticomm product order. It is the carrier's own `ProductOrder` document (npis-product-order), relayed as Opticomm
+    produces it. It differs from the carrier's response in two ways. We remove our account and interconnect identifiers.
+    Hyperlinks point at this API instead of the carrier. `externalId` carries your reference. We hold our own reference
+    with the carrier, so two customers can never collide on one value.
 
         Attributes:
-            id (str | Unset): The Opticomm Order ID (OPO #) — the order key across this API. Example: OPO000000000000.
-            href (str | Unset): Link to this order on the Check Networks API.
+            id (str | Unset): The Opticomm Order ID (OPO #). It is the order key across this API. Example: OPO000000000000.
+            href (str | Unset): Link to this order on this API.
             order_type (OpticommProductOrderOrderType | Unset): The type of order: Connect a new service, Modify an existing
                 service, or Disconnect an existing service.
-            state (OpticommProductOrderState | Unset): The current state of the order, as per the Opticomm Product Order
-                state model (verbatim — including the space in `In Progress`).
+            state (OpticommProductOrderState | Unset): The current state of the order, from the Opticomm Product Order state
+                model, verbatim. That includes the space in `In Progress`.
             sub_state (OpticommProductOrderSubState | Unset): The current substate, when Opticomm has the order Held or
                 Pending.
             order_date (datetime.datetime | Unset): When the order was created.

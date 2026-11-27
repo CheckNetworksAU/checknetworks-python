@@ -102,8 +102,8 @@ def sync_detailed(
 
     Your own family violence statement, its support channels, its approval
     and whether it is ready to publish, as the portal's Retail Settings
-    shows it. Approve and publish it in the portal, at `portalUrl`. 404 while
-    the end-user portal is off on your account.
+    shows it. Approve and publish it in the portal, at `portalUrl`. Answers
+    `404` while the end-user portal is off on your account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,8 +135,8 @@ def sync(
 
     Your own family violence statement, its support channels, its approval
     and whether it is ready to publish, as the portal's Retail Settings
-    shows it. Approve and publish it in the portal, at `portalUrl`. 404 while
-    the end-user portal is off on your account.
+    shows it. Approve and publish it in the portal, at `portalUrl`. Answers
+    `404` while the end-user portal is off on your account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,8 +163,8 @@ async def asyncio_detailed(
 
     Your own family violence statement, its support channels, its approval
     and whether it is ready to publish, as the portal's Retail Settings
-    shows it. Approve and publish it in the portal, at `portalUrl`. 404 while
-    the end-user portal is off on your account.
+    shows it. Approve and publish it in the portal, at `portalUrl`. Answers
+    `404` while the end-user portal is off on your account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,8 +196,8 @@ async def asyncio(
 
     Your own family violence statement, its support channels, its approval
     and whether it is ready to publish, as the portal's Retail Settings
-    shows it. Approve and publish it in the portal, at `portalUrl`. 404 while
-    the end-user portal is off on your account.
+    shows it. Approve and publish it in the portal, at `portalUrl`. Answers
+    `404` while the end-user portal is off on your account.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -26,37 +26,37 @@ T = TypeVar("T", bound="EndUserServiceBilling")
 @_attrs_define
 class EndUserServiceBilling:
     """ How one service you have given an end user bills. Its own price and setup
-    fee, when set, win over your price book; null means the book applies.
-    Prices are ex-GST, with the GST worked out under your tax settings.
+    fee, when set, win over your price book. Null means the book applies.
+    Prices are ex-GST. We work out the GST under your tax settings.
 
         Attributes:
             assignment_id (UUID): The service's public id. Example: 4b8e2d17-6c3f-4a90-9d5e-1f7a3c6b2e08.
             product (None | str):  Example: SIP Trunk.
             sku (None | str):  Example: SIP_TRUNK.
-            plan_id (None | UUID): The call plan pinned to this service, one of your own, by its public id. Null uses the
-                product's default plan. Example: 1d6f3b84-7e2a-4c91-a5d0-6b9e2f4c8a17.
+            plan_id (None | UUID): The call plan pinned to this service, by its public id. It is one of your own. Null uses
+                the product's default plan. Example: 1d6f3b84-7e2a-4c91-a5d0-6b9e2f4c8a17.
             price_ex_gst (None | str): This service's own price each period, ex-GST. Null when the price book applies.
                 Example: 45.00.
             price_gst (None | str):  Example: 4.50.
             price_inc_gst (None | str):  Example: 49.50.
-            setup_fee_ex_gst (None | str): This service's own setup fee, ex-GST. Null when the price book applies; "0.00" is
+            setup_fee_ex_gst (None | str): This service's own setup fee, ex-GST. Null when the price book applies. "0.00" is
                 free.
             setup_fee_gst (None | str):
             setup_fee_inc_gst (None | str):
-            not_billed (bool): True when the whole service, its fees and its usage, is left off the
-                end user's invoices. Our invoice to you is not changed.
+            not_billed (bool): True when the whole service, with its fees and its usage, is left off
+                the end user's invoices. Our invoice to you does not change.
             ends_on (datetime.date | None): The last day the service is billed to the end user, once ended.
             currency (str):  Example: AUD.
             bills_at (RetailPriceSourced): The price that will bill today, ex-GST with its GST, and where it comes
-                from: `service_price` (this service's own price), `retail_book` (your
-                price book), `default_markup` (your markup on what we charge you) or
-                `unpriced` (nothing prices it: it bills nothing and holds the end user's
-                invoice for you to approve).
+                from. `service_price` is this service's own price. `retail_book` is your
+                price book. `default_markup` is your markup on what we charge you.
+                `unpriced` means nothing prices it. It bills nothing and holds the end
+                user's invoice for you to approve.
             setup_bills_at (RetailPriceSourced): The price that will bill today, ex-GST with its GST, and where it comes
-                from: `service_price` (this service's own price), `retail_book` (your
-                price book), `default_markup` (your markup on what we charge you) or
-                `unpriced` (nothing prices it: it bills nothing and holds the end user's
-                invoice for you to approve).
+                from. `service_price` is this service's own price. `retail_book` is your
+                price book. `default_markup` is your markup on what we charge you.
+                `unpriced` means nothing prices it. It bills nothing and holds the end
+                user's invoice for you to approve.
      """
 
     assignment_id: UUID

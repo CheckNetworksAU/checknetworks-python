@@ -25,8 +25,10 @@ T = TypeVar("T", bound="PostWebhooksResponse201")
 class PostWebhooksResponse201:
     """ 
         Attributes:
-            result (WebhookSubscription): A registered webhook endpoint. The signing secret is returned once — at
-                registration or rotation — and is never readable afterwards.
+            result (WebhookSubscription): A registered webhook endpoint. We return the signing secret once, at registration
+                or rotation. You cannot read it afterwards. An endpoint a key limited to one end user registers belongs to that
+                end user. It gets only that end user's SMS and fax events. Under `/webhooks` only keys for that end user see it.
+                You can list and remove it with `/end-users/{endUser}/webhooks`.
             secret (str): The endpoint's signing secret — shown only in this response. Example: whsec_kJ8s....
      """
 

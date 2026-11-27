@@ -30,21 +30,22 @@ T = TypeVar("T", bound="BundleItem")
 
 @_attrs_define
 class BundleItem:
-    """ One item of a bundle: a data order, a number order or a voice trunk, in the bundle's order.
+    """ One item of a bundle, in the bundle's order. It is a data order, a number order or a voice trunk.
 
         Attributes:
-            id (str): The item's own id: a data order's carrier order id once placed, else its `PND` reference; a number
-                order's `id`; a trunk's id in the bundle, which `POST /numbers` takes as `trunk` to put numbers on it. Example:
-                PND000000000901.
+            id (str): The item's own id. For a data order it is the carrier order id once placed, and its `PND` reference
+                before then. For a number order it is the order's `id`. For a trunk it is the trunk's id in the bundle. Send
+                that id as `trunk` to `POST /numbers` to put numbers on the trunk. Example: PND000000000901.
             kind (BundleItemKind):
-            href (None | str): Where the item is read on its own: the data order once the carrier has it, the number order,
-                or the trunk once it is set up. Null until then.
+            href (None | str): Where you read the item on its own. That is the data order once the carrier has it, the
+                number order, or the trunk once it is set up. Null until then.
             label (str): What the portal calls the item. Example: Data order PND000000000901.
-            position (int): Its place in the bundle; 1 is first.
+            position (int): Its place in the bundle. 1 is first.
             waits_for_previous (bool): Whether it starts only once every item above it has completed. Numbers on the
                 bundle's own trunk always do.
-            state (BundleItemState): `draft` until it is released, `inProgress` once it has been sent (also while we resend
-                an order the carrier asked us to try again), then `completed`, or `failed` when it ended without completing.
+            state (BundleItemState): `draft` until it is released. `inProgress` once it has been sent, and also while we
+                resend an order the carrier asked us to try again. Then `completed`, or `failed` when it ended without
+                completing.
             waiting_for (list[str]): The ids of the items above it it is still waiting on.
             outcome_reason (None | str): Why it ended without completing, or null.
             price (DraftOrderPrice | None): A draft data order's price today. When `checkoutBlockedReason` is
@@ -52,13 +53,13 @@ class BundleItem:
                 prices do not cover, and for a key without `billing:read`.
             can_checkout (bool | None): Whether this draft data order can be checked out now. Null for any item that is not
                 a draft data order still to be sent.
-            checkout_blocked_reason (CheckoutBlockedReason | None): Why it cannot be checked out now, and the reason a
-                submit that names it refuses it with. Null when it can, and for any item that is not a draft data order still to
-                be sent.
+            checkout_blocked_reason (CheckoutBlockedReason | None): Why it cannot be checked out now. A submit that names
+                the item refuses it with this reason. Null when it can be, and for any item that is not a draft data order still
+                to be sent.
             checkout_blocked_message (None | str): What to do about `checkoutBlockedReason`, in words for this draft.
                 Example: The price has gone up since this draft was added. Accept the new price to check it out..
-            draft_removal (BundleItemDraftRemovalType0 | None): When this draft is removed if it is not checked out. Null
-                for anything that is never removed: a delayed order, an order the carrier already has, a draft that has been
+            draft_removal (BundleItemDraftRemovalType0 | None): When this draft is removed if you do not check it out. Null
+                for anything we never remove. That is a delayed order, an order the carrier already has, a draft that has been
                 checked out, a number order or a trunk.
      """
 

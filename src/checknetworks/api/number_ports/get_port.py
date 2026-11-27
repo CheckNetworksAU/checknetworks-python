@@ -109,12 +109,19 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One port, as the portal's port page shows it: its real `state`, who it
-    is `waitingOn` and the `nextStep`, whether it needs `attention` and why,
-    its `history` step by step with dates, the cutover you asked for
-    (`preferredCutoverOn`) and the booked one (`scheduledFor`), and why it
-    stopped (`statusReason`). A mobile port carries its `verificationCode`
-    dates and the wrong codes it can still take.
+    Returns one port, as the portal's port page shows it. You get these
+    fields:
+
+    - Its real `state`.
+    - Who it is `waitingOn`, and the `nextStep`.
+    - Whether it needs `attention`, and why.
+    - Its `history`, step by step with dates.
+    - The cutover you asked for (`preferredCutoverOn`) and the booked one
+      (`scheduledFor`).
+    - Why it stopped (`statusReason`).
+
+    A mobile port also carries its `verificationCode` dates and the number of
+    wrong codes it can still take.
 
     Args:
         reference (str):
@@ -149,12 +156,19 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    One port, as the portal's port page shows it: its real `state`, who it
-    is `waitingOn` and the `nextStep`, whether it needs `attention` and why,
-    its `history` step by step with dates, the cutover you asked for
-    (`preferredCutoverOn`) and the booked one (`scheduledFor`), and why it
-    stopped (`statusReason`). A mobile port carries its `verificationCode`
-    dates and the wrong codes it can still take.
+    Returns one port, as the portal's port page shows it. You get these
+    fields:
+
+    - Its real `state`.
+    - Who it is `waitingOn`, and the `nextStep`.
+    - Whether it needs `attention`, and why.
+    - Its `history`, step by step with dates.
+    - The cutover you asked for (`preferredCutoverOn`) and the booked one
+      (`scheduledFor`).
+    - Why it stopped (`statusReason`).
+
+    A mobile port also carries its `verificationCode` dates and the number of
+    wrong codes it can still take.
 
     Args:
         reference (str):
@@ -184,12 +198,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    One port, as the portal's port page shows it: its real `state`, who it
-    is `waitingOn` and the `nextStep`, whether it needs `attention` and why,
-    its `history` step by step with dates, the cutover you asked for
-    (`preferredCutoverOn`) and the booked one (`scheduledFor`), and why it
-    stopped (`statusReason`). A mobile port carries its `verificationCode`
-    dates and the wrong codes it can still take.
+    Returns one port, as the portal's port page shows it. You get these
+    fields:
+
+    - Its real `state`.
+    - Who it is `waitingOn`, and the `nextStep`.
+    - Whether it needs `attention`, and why.
+    - Its `history`, step by step with dates.
+    - The cutover you asked for (`preferredCutoverOn`) and the booked one
+      (`scheduledFor`).
+    - Why it stopped (`statusReason`).
+
+    A mobile port also carries its `verificationCode` dates and the number of
+    wrong codes it can still take.
 
     Args:
         reference (str):
@@ -224,12 +245,19 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    One port, as the portal's port page shows it: its real `state`, who it
-    is `waitingOn` and the `nextStep`, whether it needs `attention` and why,
-    its `history` step by step with dates, the cutover you asked for
-    (`preferredCutoverOn`) and the booked one (`scheduledFor`), and why it
-    stopped (`statusReason`). A mobile port carries its `verificationCode`
-    dates and the wrong codes it can still take.
+    Returns one port, as the portal's port page shows it. You get these
+    fields:
+
+    - Its real `state`.
+    - Who it is `waitingOn`, and the `nextStep`.
+    - Whether it needs `attention`, and why.
+    - Its `history`, step by step with dates.
+    - The cutover you asked for (`preferredCutoverOn`) and the booked one
+      (`scheduledFor`).
+    - Why it stopped (`statusReason`).
+
+    A mobile port also carries its `verificationCode` dates and the number of
+    wrong codes it can still take.
 
     Args:
         reference (str):

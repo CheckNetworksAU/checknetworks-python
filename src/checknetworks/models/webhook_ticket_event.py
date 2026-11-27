@@ -29,31 +29,32 @@ T = TypeVar("T", bound="WebhookTicketEvent")
 @_attrs_define
 class WebhookTicketEvent:
     """ The delivery envelope for `ticket.*` events. `data` carries the ticket's header (its reference, subject, status,
-    priority, category, times and your own reference) plus the fields of the event. For the whole ticket, as you may act
-    on it now, read `resourceUrl` (`GET /tickets/{ticketRef}`).
+    priority, category, times and your own reference) plus the fields of the event. To get the whole ticket, as you may
+    act on it now, read `resourceUrl` (`GET /tickets/{ticketRef}`).
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookTicketEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
-            data (WebhookTicketEventData): Exactly what every ticket event sends, and the event's own fields. What depends
-                on who reads the ticket (`canResolve`, `actions` and the like) is on the ticket read only.
-            api_version (str | Unset): The API version the event's `data` follows: `2`, as the `/v2` paths. Fields are only
-                ever added to an event within a version, so ignore ones you do not know. Example: 2.
-            livemode (bool | Unset): `false` when the event comes from the sandbox, so you can send both to one endpoint and
+            data (WebhookTicketEventData): What every ticket event sends, and the event's own fields. Anything that depends
+                on who reads the ticket, such as `canResolve` and `actions`, is on the ticket read only.
+            api_version (str | Unset): The API version the event's `data` follows. It is `2`, as in the `/v2` paths. Within
+                a version we only ever add fields to an event. Ignore fields you do not know. Example: 2.
+            livemode (bool | Unset): `false` when the event comes from the sandbox. You can send both to one endpoint and
                 tell them apart.
-            test (bool | Unset): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`: a ping, or a
-                sample event whose `data` describes nothing real. Do not act on it.
-            account_id (None | str | Unset): The account the event belongs to, as `clientNumber` on `GET /account`. Example:
-                840100.
+            test (bool | Unset): `true` for a delivery you asked for with `POST /webhooks/{webhookId}/test`. It is a ping,
+                or a sample event whose `data` describes nothing real. Do not act on it.
+            account_id (None | str | Unset): The account the event belongs to, as `clientNumber` on `GET /account`. A
+                delivery to an endpoint that a key limited to one end user registered leaves it out, tests, redeliveries and
+                replays included. Example: 840100.
             resource_url (None | str | Unset): Where to read the current state of what the event is about. Events can arrive
-                late or out of order, so re-read it rather than trusting the event alone. Null when there is no single resource
-                to read, and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
+                late or out of order. Re-read it rather than trusting the event alone. Null when there is no single resource to
+                read, and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
      """
 
     event_id: UUID

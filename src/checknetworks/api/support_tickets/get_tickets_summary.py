@@ -134,15 +134,16 @@ def sync_detailed(
 ) -> Response[Error | GetTicketsSummaryResponse200]:
     """ Summarise Support Tickets
 
-     The figures the portal's Support Reports page shows, over the tickets
-    raised in a date range: counts by status, priority and category, volume
-    by month, how often the first response and the resolution met their
-    targets, the average response and resolution times, and satisfaction.
-    Without `from` and `to` the range is the last 90 days to today. The days
-    are calendar days in your account's time zone (Australia/Brisbane unless
-    you set another), and months in `volumeByMonth` are too. A
-    safety-sensitive complaint is in none of the figures, as it is in no
-    ticket list. `GET /tickets/export` gives the rows behind them.
+     Returns the figures the portal's Support Reports page shows, over the
+    tickets raised in a date range. They are counts by status, priority and
+    category, volume by month, how often the first response and the
+    resolution met their targets, the average response and resolution times,
+    and satisfaction. Without `from` and `to`, the range is the last 90 days
+    to today. The days are calendar days in your account's time zone, and so
+    are the months in `volumeByMonth`. That time zone is Australia/Brisbane
+    unless you set another. A safety-sensitive complaint is in none of the
+    figures, as it is in no ticket list. `GET /tickets/export` gives the rows
+    behind them.
 
     Args:
         from_ (datetime.date | Unset):
@@ -178,15 +179,16 @@ def sync(
 ) -> Error | GetTicketsSummaryResponse200 | None:
     """ Summarise Support Tickets
 
-     The figures the portal's Support Reports page shows, over the tickets
-    raised in a date range: counts by status, priority and category, volume
-    by month, how often the first response and the resolution met their
-    targets, the average response and resolution times, and satisfaction.
-    Without `from` and `to` the range is the last 90 days to today. The days
-    are calendar days in your account's time zone (Australia/Brisbane unless
-    you set another), and months in `volumeByMonth` are too. A
-    safety-sensitive complaint is in none of the figures, as it is in no
-    ticket list. `GET /tickets/export` gives the rows behind them.
+     Returns the figures the portal's Support Reports page shows, over the
+    tickets raised in a date range. They are counts by status, priority and
+    category, volume by month, how often the first response and the
+    resolution met their targets, the average response and resolution times,
+    and satisfaction. Without `from` and `to`, the range is the last 90 days
+    to today. The days are calendar days in your account's time zone, and so
+    are the months in `volumeByMonth`. That time zone is Australia/Brisbane
+    unless you set another. A safety-sensitive complaint is in none of the
+    figures, as it is in no ticket list. `GET /tickets/export` gives the rows
+    behind them.
 
     Args:
         from_ (datetime.date | Unset):
@@ -217,15 +219,16 @@ async def asyncio_detailed(
 ) -> Response[Error | GetTicketsSummaryResponse200]:
     """ Summarise Support Tickets
 
-     The figures the portal's Support Reports page shows, over the tickets
-    raised in a date range: counts by status, priority and category, volume
-    by month, how often the first response and the resolution met their
-    targets, the average response and resolution times, and satisfaction.
-    Without `from` and `to` the range is the last 90 days to today. The days
-    are calendar days in your account's time zone (Australia/Brisbane unless
-    you set another), and months in `volumeByMonth` are too. A
-    safety-sensitive complaint is in none of the figures, as it is in no
-    ticket list. `GET /tickets/export` gives the rows behind them.
+     Returns the figures the portal's Support Reports page shows, over the
+    tickets raised in a date range. They are counts by status, priority and
+    category, volume by month, how often the first response and the
+    resolution met their targets, the average response and resolution times,
+    and satisfaction. Without `from` and `to`, the range is the last 90 days
+    to today. The days are calendar days in your account's time zone, and so
+    are the months in `volumeByMonth`. That time zone is Australia/Brisbane
+    unless you set another. A safety-sensitive complaint is in none of the
+    figures, as it is in no ticket list. `GET /tickets/export` gives the rows
+    behind them.
 
     Args:
         from_ (datetime.date | Unset):
@@ -261,15 +264,16 @@ async def asyncio(
 ) -> Error | GetTicketsSummaryResponse200 | None:
     """ Summarise Support Tickets
 
-     The figures the portal's Support Reports page shows, over the tickets
-    raised in a date range: counts by status, priority and category, volume
-    by month, how often the first response and the resolution met their
-    targets, the average response and resolution times, and satisfaction.
-    Without `from` and `to` the range is the last 90 days to today. The days
-    are calendar days in your account's time zone (Australia/Brisbane unless
-    you set another), and months in `volumeByMonth` are too. A
-    safety-sensitive complaint is in none of the figures, as it is in no
-    ticket list. `GET /tickets/export` gives the rows behind them.
+     Returns the figures the portal's Support Reports page shows, over the
+    tickets raised in a date range. They are counts by status, priority and
+    category, volume by month, how often the first response and the
+    resolution met their targets, the average response and resolution times,
+    and satisfaction. Without `from` and `to`, the range is the last 90 days
+    to today. The days are calendar days in your account's time zone, and so
+    are the months in `volumeByMonth`. That time zone is Australia/Brisbane
+    unless you set another. A safety-sensitive complaint is in none of the
+    figures, as it is in no ticket list. `GET /tickets/export` gives the rows
+    behind them.
 
     Args:
         from_ (datetime.date | Unset):

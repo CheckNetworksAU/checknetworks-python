@@ -129,13 +129,13 @@ def sync_detailed(
 
      >**Required Scope(s):** account:create
 
-    Emails an invitation to a partner login. On accepting, the partner sees
-    only the end users and products named here; give it permissions after
-    with `PUT /partners/{partnerId}/scope`.
+    Emails an invitation to a partner login. Once the partner accepts, they
+    see only the end users and products named here. Give them permissions
+    afterwards with `PUT /partners/{partnerId}/scope`.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`. An email that
-    already has a login on your account, or an open invitation, is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`. So does an
+    email that already has a login on your account, or an open invitation.
 
     Args:
         idempotency_key (str | Unset):
@@ -173,13 +173,13 @@ def sync(
 
      >**Required Scope(s):** account:create
 
-    Emails an invitation to a partner login. On accepting, the partner sees
-    only the end users and products named here; give it permissions after
-    with `PUT /partners/{partnerId}/scope`.
+    Emails an invitation to a partner login. Once the partner accepts, they
+    see only the end users and products named here. Give them permissions
+    afterwards with `PUT /partners/{partnerId}/scope`.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`. An email that
-    already has a login on your account, or an open invitation, is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`. So does an
+    email that already has a login on your account, or an open invitation.
 
     Args:
         idempotency_key (str | Unset):
@@ -212,13 +212,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:create
 
-    Emails an invitation to a partner login. On accepting, the partner sees
-    only the end users and products named here; give it permissions after
-    with `PUT /partners/{partnerId}/scope`.
+    Emails an invitation to a partner login. Once the partner accepts, they
+    see only the end users and products named here. Give them permissions
+    afterwards with `PUT /partners/{partnerId}/scope`.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`. An email that
-    already has a login on your account, or an open invitation, is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`. So does an
+    email that already has a login on your account, or an open invitation.
 
     Args:
         idempotency_key (str | Unset):
@@ -256,13 +256,13 @@ async def asyncio(
 
      >**Required Scope(s):** account:create
 
-    Emails an invitation to a partner login. On accepting, the partner sees
-    only the end users and products named here; give it permissions after
-    with `PUT /partners/{partnerId}/scope`.
+    Emails an invitation to a partner login. Once the partner accepts, they
+    see only the end users and products named here. Give them permissions
+    afterwards with `PUT /partners/{partnerId}/scope`.
 
-    `endUsers` are end-user numbers on your account; `products` are product
-    ids on your retail price book. An unknown one is `422`. An email that
-    already has a login on your account, or an open invitation, is `422`.
+    `endUsers` are end-user numbers on your account. `products` are product
+    ids on your retail price book. An unknown one answers `422`. So does an
+    email that already has a login on your account, or an open invitation.
 
     Args:
         idempotency_key (str | Unset):

@@ -28,15 +28,14 @@ class WebhookOntUpgradeCompletedEventData:
         Attributes:
             service_type (WebhookOntUpgradeCompletedEventDataServiceType):
             service_id (None | str): The service id used by the data endpoints. Example: OAC000000123456.
-            succeeded (bool): Whether the ONT was upgraded. False when the carrier closed the upgrade without doing it; the
+            succeeded (bool): Whether the ONT was upgraded. False when the carrier closed the upgrade without doing it. The
                 service is unchanged.
-            target_sku (None | str): The speed asked for with the upgrade, by its SKU, or null when none was recorded.
-                Example: Opt-WSL3-500-50.
+            target_sku (None | str): The speed asked for with the upgrade, by its SKU. Null when none was recorded. Example:
+                Opt-WSL3-500-50.
             target_speed (None | str): The same speed, by its name. Example: Opticomm Home 500/50.
             speed_change_submitted (bool): Whether the change to the target speed was submitted after the upgrade. Always
-                false when `succeeded` is false. When the upgrade succeeded but this is false, the change could not be sent yet
-                (most often the site does not offer the speed yet): our staff are told and follow it up, and the service stays
-                on its current speed.
+                false when `succeeded` is false. When the upgrade succeeded but this is false, we could not send the change yet.
+                Most often the site does not offer the speed yet. We follow it up, and the service stays on its current speed.
             completed_at (datetime.datetime): When we recorded the outcome.
      """
 

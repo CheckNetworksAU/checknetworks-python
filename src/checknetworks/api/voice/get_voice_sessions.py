@@ -107,11 +107,11 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the current number of active call sessions on your account. This is useful for real-time
-    capacity monitoring and integrations that need to track concurrent call usage.
+    Returns the current number of active call sessions on your account. Use it for real-time capacity
+    monitoring, or to track concurrent call usage.
 
-    The count is the calls the platform is rating on your account right now, across every trunk. If the
-    count cannot be read the endpoint returns `503` rather than a misleading `0`.
+    The count is the calls we are rating on your account right now, across every trunk. If we cannot
+    read the count, the endpoint returns `503` rather than a misleading `0`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,11 +141,11 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Returns the current number of active call sessions on your account. This is useful for real-time
-    capacity monitoring and integrations that need to track concurrent call usage.
+    Returns the current number of active call sessions on your account. Use it for real-time capacity
+    monitoring, or to track concurrent call usage.
 
-    The count is the calls the platform is rating on your account right now, across every trunk. If the
-    count cannot be read the endpoint returns `503` rather than a misleading `0`.
+    The count is the calls we are rating on your account right now, across every trunk. If we cannot
+    read the count, the endpoint returns `503` rather than a misleading `0`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,11 +170,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the current number of active call sessions on your account. This is useful for real-time
-    capacity monitoring and integrations that need to track concurrent call usage.
+    Returns the current number of active call sessions on your account. Use it for real-time capacity
+    monitoring, or to track concurrent call usage.
 
-    The count is the calls the platform is rating on your account right now, across every trunk. If the
-    count cannot be read the endpoint returns `503` rather than a misleading `0`.
+    The count is the calls we are rating on your account right now, across every trunk. If we cannot
+    read the count, the endpoint returns `503` rather than a misleading `0`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,11 +204,11 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Returns the current number of active call sessions on your account. This is useful for real-time
-    capacity monitoring and integrations that need to track concurrent call usage.
+    Returns the current number of active call sessions on your account. Use it for real-time capacity
+    monitoring, or to track concurrent call usage.
 
-    The count is the calls the platform is rating on your account right now, across every trunk. If the
-    count cannot be read the endpoint returns `503` rather than a misleading `0`.
+    The count is the calls we are rating on your account right now, across every trunk. If we cannot
+    read the count, the endpoint returns `503` rather than a misleading `0`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -116,10 +116,10 @@ def sync_detailed(
 ) -> Response[Error | GetHealthReportTestResponse200]:
     """ Get Service Health Test
 
-     Retrieve the details of a Service Health Test for a given Service Health Record.
-    The results of each test a report links in `relatedServiceTest` are fetched
-    when the report completes and served from then on; a test not yet fetched
-    answers 404.
+     Returns the details of a Service Health Test for a Service Health Record.
+    We fetch the results of each test a report links in `relatedServiceTest`
+    when the report completes, and serve them from then on. A test we have not
+    fetched yet answers 404.
 
     Args:
         hr_id (str):
@@ -155,10 +155,10 @@ def sync(
 ) -> Error | GetHealthReportTestResponse200 | None:
     """ Get Service Health Test
 
-     Retrieve the details of a Service Health Test for a given Service Health Record.
-    The results of each test a report links in `relatedServiceTest` are fetched
-    when the report completes and served from then on; a test not yet fetched
-    answers 404.
+     Returns the details of a Service Health Test for a Service Health Record.
+    We fetch the results of each test a report links in `relatedServiceTest`
+    when the report completes, and serve them from then on. A test we have not
+    fetched yet answers 404.
 
     Args:
         hr_id (str):
@@ -189,10 +189,10 @@ async def asyncio_detailed(
 ) -> Response[Error | GetHealthReportTestResponse200]:
     """ Get Service Health Test
 
-     Retrieve the details of a Service Health Test for a given Service Health Record.
-    The results of each test a report links in `relatedServiceTest` are fetched
-    when the report completes and served from then on; a test not yet fetched
-    answers 404.
+     Returns the details of a Service Health Test for a Service Health Record.
+    We fetch the results of each test a report links in `relatedServiceTest`
+    when the report completes, and serve them from then on. A test we have not
+    fetched yet answers 404.
 
     Args:
         hr_id (str):
@@ -228,10 +228,10 @@ async def asyncio(
 ) -> Error | GetHealthReportTestResponse200 | None:
     """ Get Service Health Test
 
-     Retrieve the details of a Service Health Test for a given Service Health Record.
-    The results of each test a report links in `relatedServiceTest` are fetched
-    when the report completes and served from then on; a test not yet fetched
-    answers 404.
+     Returns the details of a Service Health Test for a Service Health Record.
+    We fetch the results of each test a report links in `relatedServiceTest`
+    when the report completes, and serve them from then on. A test we have not
+    fetched yet answers 404.
 
     Args:
         hr_id (str):

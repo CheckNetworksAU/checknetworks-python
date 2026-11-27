@@ -142,14 +142,14 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceQualificationResponse200]:
     """ Qualify a premises on whichever network serves it
 
-     One carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
-    qualification plus an Enterprise Ethernet check; an Opticomm Property ID runs the Opticomm
-    qualification and, where the premises also has an NBN footprint, the Enterprise Ethernet check
-    against it. The carrier-shape endpoints under /nbn/service_qualification and
+     Returns one carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
+    qualification plus an Enterprise Ethernet check. An Opticomm Property ID runs the Opticomm
+    qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
+    against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
-    The Service Transfer parameters apply to NBN locations only — either with an Opticomm Property ID is
-    rejected with a 422 naming the field.
+    The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
+    Property ID is rejected with a 422 naming the field.
 
     Args:
         loc_id (str):
@@ -191,14 +191,14 @@ def sync(
 ) -> Error | GetDataServiceQualificationResponse200 | None:
     """ Qualify a premises on whichever network serves it
 
-     One carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
-    qualification plus an Enterprise Ethernet check; an Opticomm Property ID runs the Opticomm
-    qualification and, where the premises also has an NBN footprint, the Enterprise Ethernet check
-    against it. The carrier-shape endpoints under /nbn/service_qualification and
+     Returns one carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
+    qualification plus an Enterprise Ethernet check. An Opticomm Property ID runs the Opticomm
+    qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
+    against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
-    The Service Transfer parameters apply to NBN locations only — either with an Opticomm Property ID is
-    rejected with a 422 naming the field.
+    The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
+    Property ID is rejected with a 422 naming the field.
 
     Args:
         loc_id (str):
@@ -235,14 +235,14 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceQualificationResponse200]:
     """ Qualify a premises on whichever network serves it
 
-     One carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
-    qualification plus an Enterprise Ethernet check; an Opticomm Property ID runs the Opticomm
-    qualification and, where the premises also has an NBN footprint, the Enterprise Ethernet check
-    against it. The carrier-shape endpoints under /nbn/service_qualification and
+     Returns one carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
+    qualification plus an Enterprise Ethernet check. An Opticomm Property ID runs the Opticomm
+    qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
+    against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
-    The Service Transfer parameters apply to NBN locations only — either with an Opticomm Property ID is
-    rejected with a 422 naming the field.
+    The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
+    Property ID is rejected with a 422 naming the field.
 
     Args:
         loc_id (str):
@@ -284,14 +284,14 @@ async def asyncio(
 ) -> Error | GetDataServiceQualificationResponse200 | None:
     """ Qualify a premises on whichever network serves it
 
-     One carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
-    qualification plus an Enterprise Ethernet check; an Opticomm Property ID runs the Opticomm
-    qualification and, where the premises also has an NBN footprint, the Enterprise Ethernet check
-    against it. The carrier-shape endpoints under /nbn/service_qualification and
+     Returns one carrier-neutral qualification document. An NBN Location ID runs the NBN single-site
+    qualification plus an Enterprise Ethernet check. An Opticomm Property ID runs the Opticomm
+    qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
+    against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
-    The Service Transfer parameters apply to NBN locations only — either with an Opticomm Property ID is
-    rejected with a 422 naming the field.
+    The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
+    Property ID is rejected with a 422 naming the field.
 
     Args:
         loc_id (str):

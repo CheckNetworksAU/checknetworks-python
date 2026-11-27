@@ -27,8 +27,8 @@ class ChangeRetailPriceResponse200:
     """ 
         Attributes:
             result (RetailPriceBookItem | Unset): One product in your retail price book: what your end users are charged for
-                it. Prices are held ex-GST; the GST and the price with GST are worked out
-                under your own tax settings and the product's GST treatment.
+                it. We hold prices ex-GST. We work out the GST and the price with GST
+                from your own tax settings and the product's GST treatment.
      """
 
     result: RetailPriceBookItem | Unset = UNSET

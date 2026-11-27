@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_data_service_sessions_refresh_response_202 import PostDataServiceSessionsRefreshResponse202
 from ...models.post_data_service_sessions_refresh_response_409 import PostDataServiceSessionsRefreshResponse409
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -124,27 +126,27 @@ def sync_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceSessionsRefreshResponse202 | PostDataServiceSessionsRefreshResponse409]:
     """ Refresh a Service's Sessions
 
-     Ask Opticomm for the service's sessions now, by starting a Session
-    History test there. For an Opticomm Layer 3 service only: our own
-    network's sessions are always current. This is a request to the
+     Asks Opticomm for the service's sessions now, by starting a Session
+    History test there. It works for an Opticomm Layer 3 service only. Our
+    own network's sessions are always current. This is a request to the
     carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the test is asked for. The sessions are on GET
-    /data/services/{ref}/sessions once Opticomm answers, usually within a
+    `202` says we asked for the test. Once Opticomm answers, the sessions
+    are on GET /data/services/{ref}/sessions. That is usually within a
     minute or two, and the `data.radius.sessionRetrieved` webhook says when.
-    `409` says a test is already on its way: `error.testId` names it, and
+    `409` says a test is already on its way. `error.testId` names it, and
     its answer will be on the read.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,27 +173,27 @@ def sync(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceSessionsRefreshResponse202 | PostDataServiceSessionsRefreshResponse409 | None:
     """ Refresh a Service's Sessions
 
-     Ask Opticomm for the service's sessions now, by starting a Session
-    History test there. For an Opticomm Layer 3 service only: our own
-    network's sessions are always current. This is a request to the
+     Asks Opticomm for the service's sessions now, by starting a Session
+    History test there. It works for an Opticomm Layer 3 service only. Our
+    own network's sessions are always current. This is a request to the
     carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the test is asked for. The sessions are on GET
-    /data/services/{ref}/sessions once Opticomm answers, usually within a
+    `202` says we asked for the test. Once Opticomm answers, the sessions
+    are on GET /data/services/{ref}/sessions. That is usually within a
     minute or two, and the `data.radius.sessionRetrieved` webhook says when.
-    `409` says a test is already on its way: `error.testId` names it, and
+    `409` says a test is already on its way. `error.testId` names it, and
     its answer will be on the read.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -213,27 +215,27 @@ async def asyncio_detailed(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceSessionsRefreshResponse202 | PostDataServiceSessionsRefreshResponse409]:
     """ Refresh a Service's Sessions
 
-     Ask Opticomm for the service's sessions now, by starting a Session
-    History test there. For an Opticomm Layer 3 service only: our own
-    network's sessions are always current. This is a request to the
+     Asks Opticomm for the service's sessions now, by starting a Session
+    History test there. It works for an Opticomm Layer 3 service only. Our
+    own network's sessions are always current. This is a request to the
     carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the test is asked for. The sessions are on GET
-    /data/services/{ref}/sessions once Opticomm answers, usually within a
+    `202` says we asked for the test. Once Opticomm answers, the sessions
+    are on GET /data/services/{ref}/sessions. That is usually within a
     minute or two, and the `data.radius.sessionRetrieved` webhook says when.
-    `409` says a test is already on its way: `error.testId` names it, and
+    `409` says a test is already on its way. `error.testId` names it, and
     its answer will be on the read.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -260,27 +262,27 @@ async def asyncio(
     ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceSessionsRefreshResponse202 | PostDataServiceSessionsRefreshResponse409 | None:
     """ Refresh a Service's Sessions
 
-     Ask Opticomm for the service's sessions now, by starting a Session
-    History test there. For an Opticomm Layer 3 service only: our own
-    network's sessions are always current. This is a request to the
+     Asks Opticomm for the service's sessions now, by starting a Session
+    History test there. It works for an Opticomm Layer 3 service only. Our
+    own network's sessions are always current. This is a request to the
     carrier, so it needs `data:update`.
 
     Limit: 30 per minute for the account (carrier write).
 
-    `202` says the test is asked for. The sessions are on GET
-    /data/services/{ref}/sessions once Opticomm answers, usually within a
+    `202` says we asked for the test. Once Opticomm answers, the sessions
+    are on GET /data/services/{ref}/sessions. That is usually within a
     minute or two, and the `data.radius.sessionRetrieved` webhook says when.
-    `409` says a test is already on its way: `error.testId` names it, and
+    `409` says a test is already on its way. `error.testId` names it, and
     its answer will be on the read.
 
     Args:
         ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

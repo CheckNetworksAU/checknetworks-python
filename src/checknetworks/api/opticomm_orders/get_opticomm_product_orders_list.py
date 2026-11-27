@@ -145,10 +145,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm product orders, as the carrier's own `ProductOrder`
-    documents — a bare array, most recent first, mirroring the upstream
-    npis-product-order surface. Filter by your reference (`externalId`)
-    or bound the order date with `start` / `end`.
+    Lists your Opticomm product orders as the carrier's own `ProductOrder`
+    documents. The answer is a bare array, most recent first, like the
+    carrier's npis-product-order surface. Filter by your reference
+    (`externalId`), or bound the order date with `start` and `end`.
 
     Args:
         external_id (str | Unset):
@@ -189,10 +189,10 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm product orders, as the carrier's own `ProductOrder`
-    documents — a bare array, most recent first, mirroring the upstream
-    npis-product-order surface. Filter by your reference (`externalId`)
-    or bound the order date with `start` / `end`.
+    Lists your Opticomm product orders as the carrier's own `ProductOrder`
+    documents. The answer is a bare array, most recent first, like the
+    carrier's npis-product-order surface. Filter by your reference
+    (`externalId`), or bound the order date with `start` and `end`.
 
     Args:
         external_id (str | Unset):
@@ -228,10 +228,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm product orders, as the carrier's own `ProductOrder`
-    documents — a bare array, most recent first, mirroring the upstream
-    npis-product-order surface. Filter by your reference (`externalId`)
-    or bound the order date with `start` / `end`.
+    Lists your Opticomm product orders as the carrier's own `ProductOrder`
+    documents. The answer is a bare array, most recent first, like the
+    carrier's npis-product-order surface. Filter by your reference
+    (`externalId`), or bound the order date with `start` and `end`.
 
     Args:
         external_id (str | Unset):
@@ -272,10 +272,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm product orders, as the carrier's own `ProductOrder`
-    documents — a bare array, most recent first, mirroring the upstream
-    npis-product-order surface. Filter by your reference (`externalId`)
-    or bound the order date with `start` / `end`.
+    Lists your Opticomm product orders as the carrier's own `ProductOrder`
+    documents. The answer is a bare array, most recent first, like the
+    carrier's npis-product-order surface. Filter by your reference
+    (`externalId`), or bound the order date with `start` and `end`.
 
     Args:
         external_id (str | Unset):

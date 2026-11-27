@@ -127,8 +127,8 @@ def sync_detailed(
 ) -> Response[Error | NbnEnterpriseEthernetQualification]:
     """ Enterprise Ethernet Site Qualification query
 
-     Return information about the availability of Enterprise Ethernet services at a given NBN Location
-    ID: nbn's own body, as Kinetix returns it and without a `result` wrapper.
+     Returns information about the availability of Enterprise Ethernet services at an nbn Location ID.
+    The body is nbn's own, without a `result` wrapper.
 
     Args:
         loc_id (str | Unset):
@@ -164,8 +164,8 @@ def sync(
 ) -> Error | NbnEnterpriseEthernetQualification | None:
     """ Enterprise Ethernet Site Qualification query
 
-     Return information about the availability of Enterprise Ethernet services at a given NBN Location
-    ID: nbn's own body, as Kinetix returns it and without a `result` wrapper.
+     Returns information about the availability of Enterprise Ethernet services at an nbn Location ID.
+    The body is nbn's own, without a `result` wrapper.
 
     Args:
         loc_id (str | Unset):
@@ -196,8 +196,8 @@ async def asyncio_detailed(
 ) -> Response[Error | NbnEnterpriseEthernetQualification]:
     """ Enterprise Ethernet Site Qualification query
 
-     Return information about the availability of Enterprise Ethernet services at a given NBN Location
-    ID: nbn's own body, as Kinetix returns it and without a `result` wrapper.
+     Returns information about the availability of Enterprise Ethernet services at an nbn Location ID.
+    The body is nbn's own, without a `result` wrapper.
 
     Args:
         loc_id (str | Unset):
@@ -233,8 +233,8 @@ async def asyncio(
 ) -> Error | NbnEnterpriseEthernetQualification | None:
     """ Enterprise Ethernet Site Qualification query
 
-     Return information about the availability of Enterprise Ethernet services at a given NBN Location
-    ID: nbn's own body, as Kinetix returns it and without a `result` wrapper.
+     Returns information about the availability of Enterprise Ethernet services at an nbn Location ID.
+    The body is nbn's own, without a `result` wrapper.
 
     Args:
         loc_id (str | Unset):

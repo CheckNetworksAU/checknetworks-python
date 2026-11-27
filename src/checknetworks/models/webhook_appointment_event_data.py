@@ -31,15 +31,14 @@ class WebhookAppointmentEventData:
             appointment_id (str | Unset): The carrier's appointment reference, matching the appointment endpoints. Example:
                 APT000012345678.
             network (WebhookAppointmentEventDataNetwork | Unset):
-            status (WebhookAppointmentEventDataStatus | Unset): The appointment's status in the words the appointment
-                endpoints publish, never the carrier's raw string.
+            status (WebhookAppointmentEventDataStatus | Unset): The appointment's status, in the words the appointment
+                endpoints publish. It is never the carrier's raw string.
             previous_status (None | str | Unset): What it was immediately before this change.
-            slot_start (None | str | Unset): The appointment window, relayed as the carrier's own ISO-8601 string with its
-                offset intact — the time your end user was told, not a normalised UTC rendering of it.
+            slot_start (None | str | Unset): The appointment window, as the carrier's own ISO-8601 string with its offset
+                intact. It is the time your end user was told. It is not converted to UTC.
             slot_end (None | str | Unset):
             previous_slot_start (None | str | Unset): The window this appointment used to hold. Present on
-                `appointment.rescheduled` only, so you can find the booking in your own calendar rather than guessing which one
-                moved.
+                `appointment.rescheduled` only. Use it to find the booking in your own calendar.
             previous_slot_end (None | str | Unset):
             order_id (None | str | Unset): The order the appointment belongs to, in the same reference `/data/orders`
                 publishes. Null for an appointment not yet attached to an order.

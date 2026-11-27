@@ -130,26 +130,26 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceSessionsResponse200]:
     """ List a Service's Sessions
 
-     The service's connection sessions, newest first, as the portal's service
-    page shows them: when each started and ended, how long it ran, its
-    address, the bytes each way, the router's MAC and why it ended. Use it
-    when your customer says the internet keeps dropping.
+     Lists the service's connection sessions, newest first, as the portal's
+    service page shows them. Each shows when it started and ended, how long
+    it ran, its address, the bytes each way, the router's MAC and why it
+    ended. Use it when your customer says the internet keeps dropping.
 
     - A service on our own network: our RADIUS accounting (`source`
       `checknetworks`).
     - An Opticomm Layer 3 service: the sessions in the last Session History
-      test Opticomm answered (`source` `opticomm`), and `retrievedAt` says
-      when. Reading never starts a test at Opticomm; POST
+      test Opticomm answered (`source` `opticomm`). `retrievedAt` says when.
+      Reading never starts a test at Opticomm. POST
       /data/services/{ref}/sessions/refresh asks for a new one.
-    - A service whose sessions another carrier holds, such as a Kinetix
-      Layer 3 service, has no history here: `422`. Its current session is on
-      GET /data/radius/{ref}/session.
+    - A service whose sessions another carrier holds has no history here.
+      That is `422`. Its current
+      session is on GET /data/radius/{ref}/session.
 
-    `from` and `to` keep the sessions that ran in that window: started by
-    `to`, and still open or ended at or after `from`. One request covers at
-    most 90 days: `to` defaults to now and `from` to 90 days before `to`,
-    and a longer window is `422` naming `from`. Read an older or longer
-    period 90 days at a time.
+    `from` and `to` keep the sessions that ran in that window. That is
+    sessions started by `to` that are still open or ended at or after
+    `from`. One request covers at most 90 days. `to` defaults to now, and
+    `from` defaults to 90 days before `to`. A longer window is `422` naming
+    `from`. To read an older or longer period, go 90 days at a time.
 
     Args:
         ref (str):
@@ -194,26 +194,26 @@ def sync(
 ) -> Error | GetDataServiceSessionsResponse200 | None:
     """ List a Service's Sessions
 
-     The service's connection sessions, newest first, as the portal's service
-    page shows them: when each started and ended, how long it ran, its
-    address, the bytes each way, the router's MAC and why it ended. Use it
-    when your customer says the internet keeps dropping.
+     Lists the service's connection sessions, newest first, as the portal's
+    service page shows them. Each shows when it started and ended, how long
+    it ran, its address, the bytes each way, the router's MAC and why it
+    ended. Use it when your customer says the internet keeps dropping.
 
     - A service on our own network: our RADIUS accounting (`source`
       `checknetworks`).
     - An Opticomm Layer 3 service: the sessions in the last Session History
-      test Opticomm answered (`source` `opticomm`), and `retrievedAt` says
-      when. Reading never starts a test at Opticomm; POST
+      test Opticomm answered (`source` `opticomm`). `retrievedAt` says when.
+      Reading never starts a test at Opticomm. POST
       /data/services/{ref}/sessions/refresh asks for a new one.
-    - A service whose sessions another carrier holds, such as a Kinetix
-      Layer 3 service, has no history here: `422`. Its current session is on
-      GET /data/radius/{ref}/session.
+    - A service whose sessions another carrier holds has no history here.
+      That is `422`. Its current
+      session is on GET /data/radius/{ref}/session.
 
-    `from` and `to` keep the sessions that ran in that window: started by
-    `to`, and still open or ended at or after `from`. One request covers at
-    most 90 days: `to` defaults to now and `from` to 90 days before `to`,
-    and a longer window is `422` naming `from`. Read an older or longer
-    period 90 days at a time.
+    `from` and `to` keep the sessions that ran in that window. That is
+    sessions started by `to` that are still open or ended at or after
+    `from`. One request covers at most 90 days. `to` defaults to now, and
+    `from` defaults to 90 days before `to`. A longer window is `422` naming
+    `from`. To read an older or longer period, go 90 days at a time.
 
     Args:
         ref (str):
@@ -253,26 +253,26 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceSessionsResponse200]:
     """ List a Service's Sessions
 
-     The service's connection sessions, newest first, as the portal's service
-    page shows them: when each started and ended, how long it ran, its
-    address, the bytes each way, the router's MAC and why it ended. Use it
-    when your customer says the internet keeps dropping.
+     Lists the service's connection sessions, newest first, as the portal's
+    service page shows them. Each shows when it started and ended, how long
+    it ran, its address, the bytes each way, the router's MAC and why it
+    ended. Use it when your customer says the internet keeps dropping.
 
     - A service on our own network: our RADIUS accounting (`source`
       `checknetworks`).
     - An Opticomm Layer 3 service: the sessions in the last Session History
-      test Opticomm answered (`source` `opticomm`), and `retrievedAt` says
-      when. Reading never starts a test at Opticomm; POST
+      test Opticomm answered (`source` `opticomm`). `retrievedAt` says when.
+      Reading never starts a test at Opticomm. POST
       /data/services/{ref}/sessions/refresh asks for a new one.
-    - A service whose sessions another carrier holds, such as a Kinetix
-      Layer 3 service, has no history here: `422`. Its current session is on
-      GET /data/radius/{ref}/session.
+    - A service whose sessions another carrier holds has no history here.
+      That is `422`. Its current
+      session is on GET /data/radius/{ref}/session.
 
-    `from` and `to` keep the sessions that ran in that window: started by
-    `to`, and still open or ended at or after `from`. One request covers at
-    most 90 days: `to` defaults to now and `from` to 90 days before `to`,
-    and a longer window is `422` naming `from`. Read an older or longer
-    period 90 days at a time.
+    `from` and `to` keep the sessions that ran in that window. That is
+    sessions started by `to` that are still open or ended at or after
+    `from`. One request covers at most 90 days. `to` defaults to now, and
+    `from` defaults to 90 days before `to`. A longer window is `422` naming
+    `from`. To read an older or longer period, go 90 days at a time.
 
     Args:
         ref (str):
@@ -317,26 +317,26 @@ async def asyncio(
 ) -> Error | GetDataServiceSessionsResponse200 | None:
     """ List a Service's Sessions
 
-     The service's connection sessions, newest first, as the portal's service
-    page shows them: when each started and ended, how long it ran, its
-    address, the bytes each way, the router's MAC and why it ended. Use it
-    when your customer says the internet keeps dropping.
+     Lists the service's connection sessions, newest first, as the portal's
+    service page shows them. Each shows when it started and ended, how long
+    it ran, its address, the bytes each way, the router's MAC and why it
+    ended. Use it when your customer says the internet keeps dropping.
 
     - A service on our own network: our RADIUS accounting (`source`
       `checknetworks`).
     - An Opticomm Layer 3 service: the sessions in the last Session History
-      test Opticomm answered (`source` `opticomm`), and `retrievedAt` says
-      when. Reading never starts a test at Opticomm; POST
+      test Opticomm answered (`source` `opticomm`). `retrievedAt` says when.
+      Reading never starts a test at Opticomm. POST
       /data/services/{ref}/sessions/refresh asks for a new one.
-    - A service whose sessions another carrier holds, such as a Kinetix
-      Layer 3 service, has no history here: `422`. Its current session is on
-      GET /data/radius/{ref}/session.
+    - A service whose sessions another carrier holds has no history here.
+      That is `422`. Its current
+      session is on GET /data/radius/{ref}/session.
 
-    `from` and `to` keep the sessions that ran in that window: started by
-    `to`, and still open or ended at or after `from`. One request covers at
-    most 90 days: `to` defaults to now and `from` to 90 days before `to`,
-    and a longer window is `422` naming `from`. Read an older or longer
-    period 90 days at a time.
+    `from` and `to` keep the sessions that ran in that window. That is
+    sessions started by `to` that are still open or ended at or after
+    `from`. One request covers at most 90 days. `to` defaults to now, and
+    `from` defaults to 90 days before `to`. A longer window is `422` naming
+    `from`. To read an older or longer period, go 90 days at a time.
 
     Args:
         ref (str):

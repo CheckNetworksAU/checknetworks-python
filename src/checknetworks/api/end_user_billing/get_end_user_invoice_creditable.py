@@ -102,8 +102,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    How much of this invoice is left to credit: its total less the credit
-    notes already issued against it. Zero on a void invoice.
+    Returns how much of this invoice is left to credit. That is its total
+    less the credit notes already issued against it. It is zero on a void
+    invoice.
 
     Args:
         invoice_id (str):
@@ -138,8 +139,9 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    How much of this invoice is left to credit: its total less the credit
-    notes already issued against it. Zero on a void invoice.
+    Returns how much of this invoice is left to credit. That is its total
+    less the credit notes already issued against it. It is zero on a void
+    invoice.
 
     Args:
         invoice_id (str):
@@ -169,8 +171,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    How much of this invoice is left to credit: its total less the credit
-    notes already issued against it. Zero on a void invoice.
+    Returns how much of this invoice is left to credit. That is its total
+    less the credit notes already issued against it. It is zero on a void
+    invoice.
 
     Args:
         invoice_id (str):
@@ -205,8 +208,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    How much of this invoice is left to credit: its total less the credit
-    notes already issued against it. Zero on a void invoice.
+    Returns how much of this invoice is left to credit. That is its total
+    less the credit notes already issued against it. It is zero on a void
+    invoice.
 
     Args:
         invoice_id (str):

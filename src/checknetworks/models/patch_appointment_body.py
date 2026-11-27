@@ -53,8 +53,7 @@ class PatchAppointmentBody:
                 CPR Training Course', 'nbn Safety And Awareness', 'Permit', 'Police Check Required', 'Power Awareness', 'Remove
                 non friable Asbestos', 'Security Clearance', 'Site Induction Essential', 'Site Access Clearance', 'Supervised
                 Asbestos Removal', 'Working At Heights', 'Working With Children', 'Other')
-                If the value "Other" is selected, additional free text can be added to the string.  e.g., "Other Your Details
-                Here".
+                If you pick "Other", you can add free text to the string. For example, "Other Your Details Here".
                 Max length: 500
             site_access_operational_hours (str | Unset): (Optional) Site Access, Operational hours of the site
             site_access_hazards (str | Unset): (Optional) Site Access Details: Information relating to any hazards nbn
@@ -69,13 +68,13 @@ class PatchAppointmentBody:
                 AHA will apply to the following demand types:
                  • Standard Installation
                  • Non-Standard Installation
-            start_date_time (datetime.datetime | Unset): (Conditional) Set the start time of a new timeslot
-                Must be a future time, but only up to 90 days.
-                Use /appointments/query/reschedule to find available slots.
+            start_date_time (datetime.datetime | Unset): (Conditional) The start time of a new timeslot.
+                It must be a future time, up to 90 days ahead.
+                Find available slots with /appointments/query/reschedule.
                 Example: "2020-07-27T06:52:52+10:00"
-            end_date_time (datetime.datetime | Unset): (Optional) Set the end time of a new timeslot.
-                Must be a future time but only up to 90 days, and must be after the `startDateTime`.
-                Use /appointments/query/reschedule to find available slots.
+            end_date_time (datetime.datetime | Unset): (Optional) The end time of a new timeslot.
+                It must be a future time, up to 90 days ahead, and after the `startDateTime`.
+                Find available slots with /appointments/query/reschedule.
                 Example: "2020-07-27T06:52:52+10:00"
      """
 

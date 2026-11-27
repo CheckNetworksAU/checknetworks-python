@@ -128,15 +128,14 @@ def sync_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Use this endpoint to delete a user on your Wholesale Account.
+    Deletes a user on your wholesale account.
 
-    **Important Note:** This will immediately delete the supplied user with no additional confirmation.
-    Check Networks may be unable to recover the user after this has been run. We strongly recommend
-    restricting access to this API Endpoint.
+    **Important:** This deletes the user at once, with no confirmation. We may be unable to recover the
+    user afterwards. We strongly recommend restricting access to this endpoint.
 
-    This is to be used to delete staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
-    A key acts as an Admin, which may never remove an Owner: the request is
+    A key acts as an Admin, which may never remove an Owner. That request is
     refused with `403` and `error.code` `owner_protected`. The portal's
     other refusals are a `422` naming why. The removal is audited as the
     portal's is, naming the API key.
@@ -177,15 +176,14 @@ def sync(
 
      >**Required Scope(s):** account:delete
 
-    Use this endpoint to delete a user on your Wholesale Account.
+    Deletes a user on your wholesale account.
 
-    **Important Note:** This will immediately delete the supplied user with no additional confirmation.
-    Check Networks may be unable to recover the user after this has been run. We strongly recommend
-    restricting access to this API Endpoint.
+    **Important:** This deletes the user at once, with no confirmation. We may be unable to recover the
+    user afterwards. We strongly recommend restricting access to this endpoint.
 
-    This is to be used to delete staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
-    A key acts as an Admin, which may never remove an Owner: the request is
+    A key acts as an Admin, which may never remove an Owner. That request is
     refused with `403` and `error.code` `owner_protected`. The portal's
     other refusals are a `422` naming why. The removal is audited as the
     portal's is, naming the API key.
@@ -221,15 +219,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:delete
 
-    Use this endpoint to delete a user on your Wholesale Account.
+    Deletes a user on your wholesale account.
 
-    **Important Note:** This will immediately delete the supplied user with no additional confirmation.
-    Check Networks may be unable to recover the user after this has been run. We strongly recommend
-    restricting access to this API Endpoint.
+    **Important:** This deletes the user at once, with no confirmation. We may be unable to recover the
+    user afterwards. We strongly recommend restricting access to this endpoint.
 
-    This is to be used to delete staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
-    A key acts as an Admin, which may never remove an Owner: the request is
+    A key acts as an Admin, which may never remove an Owner. That request is
     refused with `403` and `error.code` `owner_protected`. The portal's
     other refusals are a `422` naming why. The removal is audited as the
     portal's is, naming the API key.
@@ -270,15 +267,14 @@ async def asyncio(
 
      >**Required Scope(s):** account:delete
 
-    Use this endpoint to delete a user on your Wholesale Account.
+    Deletes a user on your wholesale account.
 
-    **Important Note:** This will immediately delete the supplied user with no additional confirmation.
-    Check Networks may be unable to recover the user after this has been run. We strongly recommend
-    restricting access to this API Endpoint.
+    **Important:** This deletes the user at once, with no confirmation. We may be unable to recover the
+    user afterwards. We strongly recommend restricting access to this endpoint.
 
-    This is to be used to delete staff accounts, not client accounts.
+    This is for your staff users, not your clients' users.
 
-    A key acts as an Admin, which may never remove an Owner: the request is
+    A key acts as an Admin, which may never remove an Owner. That request is
     refused with `403` and `error.code` `owner_protected`. The portal's
     other refusals are a `422` naming why. The removal is audited as the
     portal's is, naming the API key.

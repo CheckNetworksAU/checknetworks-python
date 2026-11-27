@@ -43,9 +43,9 @@ class ProductResult:
             id (str | Unset): The NBN Reference # for the product instance
             product_type (ProductResultProductType | Unset): The Product Type of the Product Instance Example: TC1.
             status (ProductResultStatus | Unset): The Status of the Product Instance Example: Active.
-            suspension_takes_effect (ProductResultSuspensionTakesEffect | Unset): Check Networks' own field, present only
-                while we hold the service suspended (the carrier's product stays Active): how soon the suspension takes effect.
-                Absent otherwise. Example: within 15 minutes.
+            suspension_takes_effect (ProductResultSuspensionTakesEffect | Unset): Our own field. It is present only while we
+                hold the service suspended, and the carrier's product stays Active. It says how soon the suspension takes
+                effect. Absent otherwise. Example: within 15 minutes.
             customer_ref (str | Unset): The Reseller Customer Account # of the Product Instance
             technology (ProductResultTechnology | Unset): The Technology of the Product Instance Example: NFAS.
             primary_access_technology (ProductResultPrimaryAccessTechnology | Unset): The Primary Access Technology of the

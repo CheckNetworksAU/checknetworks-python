@@ -134,13 +134,13 @@ def sync_detailed(
 ) -> Response[Error | GetDataCapacityResponse200]:
     """ Check whether a premises' path has room for more services
 
-     Before placing many orders in one area, ask whether the path that would serve them has room. The
-    path is the one an order at this premises would ride: our NNI to the carrier at the premises' POI
-    and, for a Layer 2 handoff, your own interconnect as well. The answer is `hasCapacity` only; no
-    headroom, utilisation or contracted figure is returned.
+     Asks whether the path that would serve your orders has room. Use it before you place many orders in
+    one area. The path is the one an order at this premises would use. That is our NNI to the carrier at
+    the premises' POI. For a Layer 2 handoff it also includes your own interconnect. The answer is
+    `hasCapacity` only. We return no headroom, utilisation or contracted figure.
 
-    The check is advice. An order placed while it answers false is still accepted and built; a path over
-    capacity is slower at busy times, not refused.
+    The check is advice. If it answers false, we still accept and build an order you place. A path over
+    capacity is slower at busy times. We don't refuse the order.
 
     Args:
         loc_id (str):
@@ -182,13 +182,13 @@ def sync(
 ) -> Error | GetDataCapacityResponse200 | None:
     """ Check whether a premises' path has room for more services
 
-     Before placing many orders in one area, ask whether the path that would serve them has room. The
-    path is the one an order at this premises would ride: our NNI to the carrier at the premises' POI
-    and, for a Layer 2 handoff, your own interconnect as well. The answer is `hasCapacity` only; no
-    headroom, utilisation or contracted figure is returned.
+     Asks whether the path that would serve your orders has room. Use it before you place many orders in
+    one area. The path is the one an order at this premises would use. That is our NNI to the carrier at
+    the premises' POI. For a Layer 2 handoff it also includes your own interconnect. The answer is
+    `hasCapacity` only. We return no headroom, utilisation or contracted figure.
 
-    The check is advice. An order placed while it answers false is still accepted and built; a path over
-    capacity is slower at busy times, not refused.
+    The check is advice. If it answers false, we still accept and build an order you place. A path over
+    capacity is slower at busy times. We don't refuse the order.
 
     Args:
         loc_id (str):
@@ -225,13 +225,13 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataCapacityResponse200]:
     """ Check whether a premises' path has room for more services
 
-     Before placing many orders in one area, ask whether the path that would serve them has room. The
-    path is the one an order at this premises would ride: our NNI to the carrier at the premises' POI
-    and, for a Layer 2 handoff, your own interconnect as well. The answer is `hasCapacity` only; no
-    headroom, utilisation or contracted figure is returned.
+     Asks whether the path that would serve your orders has room. Use it before you place many orders in
+    one area. The path is the one an order at this premises would use. That is our NNI to the carrier at
+    the premises' POI. For a Layer 2 handoff it also includes your own interconnect. The answer is
+    `hasCapacity` only. We return no headroom, utilisation or contracted figure.
 
-    The check is advice. An order placed while it answers false is still accepted and built; a path over
-    capacity is slower at busy times, not refused.
+    The check is advice. If it answers false, we still accept and build an order you place. A path over
+    capacity is slower at busy times. We don't refuse the order.
 
     Args:
         loc_id (str):
@@ -273,13 +273,13 @@ async def asyncio(
 ) -> Error | GetDataCapacityResponse200 | None:
     """ Check whether a premises' path has room for more services
 
-     Before placing many orders in one area, ask whether the path that would serve them has room. The
-    path is the one an order at this premises would ride: our NNI to the carrier at the premises' POI
-    and, for a Layer 2 handoff, your own interconnect as well. The answer is `hasCapacity` only; no
-    headroom, utilisation or contracted figure is returned.
+     Asks whether the path that would serve your orders has room. Use it before you place many orders in
+    one area. The path is the one an order at this premises would use. That is our NNI to the carrier at
+    the premises' POI. For a Layer 2 handoff it also includes your own interconnect. The answer is
+    `hasCapacity` only. We return no headroom, utilisation or contracted figure.
 
-    The check is advice. An order placed while it answers false is still accepted and built; a path over
-    capacity is slower at busy times, not refused.
+    The check is advice. If it answers false, we still accept and build an order you place. A path over
+    capacity is slower at busy times. We don't refuse the order.
 
     Args:
         loc_id (str):

@@ -33,8 +33,8 @@ class WebhookVoiceRecordingEventData:
     """ 
         Attributes:
             recording_id (UUID): The recording's public id, for `GET /voice/recordings/{id}`.
-            service_id (None | str): The trunk the call was on, by its SIP username: the `sipUsername` `GET /trunks` returns
-                and the `serviceId` the trunk events carry.
+            service_id (None | str): The trunk the call was on, by its SIP username. It is the `sipUsername` `GET /trunks`
+                returns and the `serviceId` the trunk events carry.
             duration_seconds (int):
             recorded_at (datetime.datetime):
             cgrid (None | str | Unset): The call the recording belongs to, as `GET /voice/cdrs/{cgrid}` names it.

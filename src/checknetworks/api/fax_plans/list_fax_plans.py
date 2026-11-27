@@ -160,12 +160,14 @@ def sync_detailed(
 ) -> Response[Error | ListFaxPlansResponse200]:
     """ List Fax Plans
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns the account's fax plans, oldest first, paged like every list.
-    Open plans by default; pass `status=closed` for closed ones, or
+    You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
     reference.
+
+    A key for one end user gets only that end user's plans.
 
     Args:
         status (list[ListFaxPlansStatusItem] | Unset):
@@ -219,12 +221,14 @@ def sync(
 ) -> Error | ListFaxPlansResponse200 | None:
     """ List Fax Plans
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns the account's fax plans, oldest first, paged like every list.
-    Open plans by default; pass `status=closed` for closed ones, or
+    You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
     reference.
+
+    A key for one end user gets only that end user's plans.
 
     Args:
         status (list[ListFaxPlansStatusItem] | Unset):
@@ -273,12 +277,14 @@ async def asyncio_detailed(
 ) -> Response[Error | ListFaxPlansResponse200]:
     """ List Fax Plans
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns the account's fax plans, oldest first, paged like every list.
-    Open plans by default; pass `status=closed` for closed ones, or
+    You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
     reference.
+
+    A key for one end user gets only that end user's plans.
 
     Args:
         status (list[ListFaxPlansStatusItem] | Unset):
@@ -332,12 +338,14 @@ async def asyncio(
 ) -> Error | ListFaxPlansResponse200 | None:
     """ List Fax Plans
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
     Returns the account's fax plans, oldest first, paged like every list.
-    Open plans by default; pass `status=closed` for closed ones, or
+    You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
     reference.
+
+    A key for one end user gets only that end user's plans.
 
     Args:
         status (list[ListFaxPlansStatusItem] | Unset):

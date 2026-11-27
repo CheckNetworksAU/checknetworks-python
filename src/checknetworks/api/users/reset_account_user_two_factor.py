@@ -119,13 +119,12 @@ def sync_detailed(
      >**Required Scope(s):** account:update
 
     Clears a staff user's second factor, for someone who has lost their
-    device. They set it up again the next time they sign in; on an account
+    device. They set it up again the next time they sign in. On an account
     that requires two-factor, they cannot go further until they do.
 
-    An Owner's two-factor cannot be reset through the API (`403`,
-    `owner_protected`): another
-    Owner resets it in the portal. `reset` is `false` when the user had no
-    second factor.
+    You cannot reset an Owner's two-factor through the API. It answers `403`
+    with `owner_protected`. Another Owner resets it in the portal. `reset` is
+    `false` when the user had no second factor.
 
     Args:
         user_id (str):
@@ -164,13 +163,12 @@ def sync(
      >**Required Scope(s):** account:update
 
     Clears a staff user's second factor, for someone who has lost their
-    device. They set it up again the next time they sign in; on an account
+    device. They set it up again the next time they sign in. On an account
     that requires two-factor, they cannot go further until they do.
 
-    An Owner's two-factor cannot be reset through the API (`403`,
-    `owner_protected`): another
-    Owner resets it in the portal. `reset` is `false` when the user had no
-    second factor.
+    You cannot reset an Owner's two-factor through the API. It answers `403`
+    with `owner_protected`. Another Owner resets it in the portal. `reset` is
+    `false` when the user had no second factor.
 
     Args:
         user_id (str):
@@ -204,13 +202,12 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:update
 
     Clears a staff user's second factor, for someone who has lost their
-    device. They set it up again the next time they sign in; on an account
+    device. They set it up again the next time they sign in. On an account
     that requires two-factor, they cannot go further until they do.
 
-    An Owner's two-factor cannot be reset through the API (`403`,
-    `owner_protected`): another
-    Owner resets it in the portal. `reset` is `false` when the user had no
-    second factor.
+    You cannot reset an Owner's two-factor through the API. It answers `403`
+    with `owner_protected`. Another Owner resets it in the portal. `reset` is
+    `false` when the user had no second factor.
 
     Args:
         user_id (str):
@@ -249,13 +246,12 @@ async def asyncio(
      >**Required Scope(s):** account:update
 
     Clears a staff user's second factor, for someone who has lost their
-    device. They set it up again the next time they sign in; on an account
+    device. They set it up again the next time they sign in. On an account
     that requires two-factor, they cannot go further until they do.
 
-    An Owner's two-factor cannot be reset through the API (`403`,
-    `owner_protected`): another
-    Owner resets it in the portal. `reset` is `false` when the user had no
-    second factor.
+    You cannot reset an Owner's two-factor through the API. It answers `403`
+    with `owner_protected`. Another Owner resets it in the portal. `reset` is
+    `false` when the user had no second factor.
 
     Args:
         user_id (str):

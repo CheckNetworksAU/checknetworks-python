@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_account_user_body import CreateAccountUserBody
 from ...models.create_account_user_response_202 import CreateAccountUserResponse202
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateAccountUserBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -120,35 +122,35 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateAccountUserResponse202 | Error]:
     """ Add New User
 
      >**Required Scope(s):** account:create
 
-    Use this endpoint to invite a new user to your Wholesale Account, as the
-    Users page in the portal does.
+    Invites a new user to your wholesale account, as the Users page in the
+    portal does.
 
-    This is to be used to add new staff, not client accounts.
+    This is for adding staff, not your clients' users.
 
-    The person is sent the normal invitation email. No login exists until
-    they accept it, and they choose their own password when they do; a
-    `password` in the request is refused with `422`. The invitation lasts 72
-    hours. Inviting the same address again replaces the open invitation.
+    We send the person the normal invitation email. No login exists until
+    they accept it. They choose their own password then, and a `password` in
+    the request is refused with `422`. The invitation lasts 72 hours. Inviting
+    the same address again replaces the open invitation.
 
-    An `Idempotency-Key` is required, so a retry returns the first answer
-    instead of sending a second email that cancels the link in the first.
-    Without it the request answers `400`. A client written before 2.0.0-pre.3,
-    when the key was optional here, must now send it.
+    An `Idempotency-Key` is required. A retry then returns the first answer,
+    and does not send a second email that cancels the link in the first.
+    Without the key the request answers `400`. A client written before
+    2.0.0-pre.3, when the key was optional here, must now send it.
 
-    `role` is `admin`, `billing` or `readonly`. An API key assigns what an
-    Administrator may, so it can never make an Owner. The account's Owners
-    are emailed when a user is invited, naming the API key that made the
-    request. Only an Owner can grant a key the `account:create` scope.
+    `role` is `admin`, `billing` or `readonly`. An API key may assign only what
+    an Administrator may, so it can never make an Owner. We email the account's
+    Owners when a user is invited, naming the API key that made the request.
+    Only an Owner can grant a key the `account:create` scope.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
     Raises:
@@ -176,35 +178,35 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateAccountUserResponse202 | Error | None:
     """ Add New User
 
      >**Required Scope(s):** account:create
 
-    Use this endpoint to invite a new user to your Wholesale Account, as the
-    Users page in the portal does.
+    Invites a new user to your wholesale account, as the Users page in the
+    portal does.
 
-    This is to be used to add new staff, not client accounts.
+    This is for adding staff, not your clients' users.
 
-    The person is sent the normal invitation email. No login exists until
-    they accept it, and they choose their own password when they do; a
-    `password` in the request is refused with `422`. The invitation lasts 72
-    hours. Inviting the same address again replaces the open invitation.
+    We send the person the normal invitation email. No login exists until
+    they accept it. They choose their own password then, and a `password` in
+    the request is refused with `422`. The invitation lasts 72 hours. Inviting
+    the same address again replaces the open invitation.
 
-    An `Idempotency-Key` is required, so a retry returns the first answer
-    instead of sending a second email that cancels the link in the first.
-    Without it the request answers `400`. A client written before 2.0.0-pre.3,
-    when the key was optional here, must now send it.
+    An `Idempotency-Key` is required. A retry then returns the first answer,
+    and does not send a second email that cancels the link in the first.
+    Without the key the request answers `400`. A client written before
+    2.0.0-pre.3, when the key was optional here, must now send it.
 
-    `role` is `admin`, `billing` or `readonly`. An API key assigns what an
-    Administrator may, so it can never make an Owner. The account's Owners
-    are emailed when a user is invited, naming the API key that made the
-    request. Only an Owner can grant a key the `account:create` scope.
+    `role` is `admin`, `billing` or `readonly`. An API key may assign only what
+    an Administrator may, so it can never make an Owner. We email the account's
+    Owners when a user is invited, naming the API key that made the request.
+    Only an Owner can grant a key the `account:create` scope.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
     Raises:
@@ -227,35 +229,35 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateAccountUserResponse202 | Error]:
     """ Add New User
 
      >**Required Scope(s):** account:create
 
-    Use this endpoint to invite a new user to your Wholesale Account, as the
-    Users page in the portal does.
+    Invites a new user to your wholesale account, as the Users page in the
+    portal does.
 
-    This is to be used to add new staff, not client accounts.
+    This is for adding staff, not your clients' users.
 
-    The person is sent the normal invitation email. No login exists until
-    they accept it, and they choose their own password when they do; a
-    `password` in the request is refused with `422`. The invitation lasts 72
-    hours. Inviting the same address again replaces the open invitation.
+    We send the person the normal invitation email. No login exists until
+    they accept it. They choose their own password then, and a `password` in
+    the request is refused with `422`. The invitation lasts 72 hours. Inviting
+    the same address again replaces the open invitation.
 
-    An `Idempotency-Key` is required, so a retry returns the first answer
-    instead of sending a second email that cancels the link in the first.
-    Without it the request answers `400`. A client written before 2.0.0-pre.3,
-    when the key was optional here, must now send it.
+    An `Idempotency-Key` is required. A retry then returns the first answer,
+    and does not send a second email that cancels the link in the first.
+    Without the key the request answers `400`. A client written before
+    2.0.0-pre.3, when the key was optional here, must now send it.
 
-    `role` is `admin`, `billing` or `readonly`. An API key assigns what an
-    Administrator may, so it can never make an Owner. The account's Owners
-    are emailed when a user is invited, naming the API key that made the
-    request. Only an Owner can grant a key the `account:create` scope.
+    `role` is `admin`, `billing` or `readonly`. An API key may assign only what
+    an Administrator may, so it can never make an Owner. We email the account's
+    Owners when a user is invited, naming the API key that made the request.
+    Only an Owner can grant a key the `account:create` scope.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
     Raises:
@@ -283,35 +285,35 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateAccountUserResponse202 | Error | None:
     """ Add New User
 
      >**Required Scope(s):** account:create
 
-    Use this endpoint to invite a new user to your Wholesale Account, as the
-    Users page in the portal does.
+    Invites a new user to your wholesale account, as the Users page in the
+    portal does.
 
-    This is to be used to add new staff, not client accounts.
+    This is for adding staff, not your clients' users.
 
-    The person is sent the normal invitation email. No login exists until
-    they accept it, and they choose their own password when they do; a
-    `password` in the request is refused with `422`. The invitation lasts 72
-    hours. Inviting the same address again replaces the open invitation.
+    We send the person the normal invitation email. No login exists until
+    they accept it. They choose their own password then, and a `password` in
+    the request is refused with `422`. The invitation lasts 72 hours. Inviting
+    the same address again replaces the open invitation.
 
-    An `Idempotency-Key` is required, so a retry returns the first answer
-    instead of sending a second email that cancels the link in the first.
-    Without it the request answers `400`. A client written before 2.0.0-pre.3,
-    when the key was optional here, must now send it.
+    An `Idempotency-Key` is required. A retry then returns the first answer,
+    and does not send a second email that cancels the link in the first.
+    Without the key the request answers `400`. A client written before
+    2.0.0-pre.3, when the key was optional here, must now send it.
 
-    `role` is `admin`, `billing` or `readonly`. An API key assigns what an
-    Administrator may, so it can never make an Owner. The account's Owners
-    are emailed when a user is invited, naming the API key that made the
-    request. Only an Owner can grant a key the `account:create` scope.
+    `role` is `admin`, `billing` or `readonly`. An API key may assign only what
+    an Administrator may, so it can never make an Owner. We email the account's
+    Owners when a user is invited, naming the API key that made the request.
+    Only an Owner can grant a key the `account:create` scope.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
     Raises:

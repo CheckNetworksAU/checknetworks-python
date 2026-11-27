@@ -32,8 +32,9 @@ T = TypeVar("T", bound="ApiExport")
 
 @_attrs_define
 class ApiExport:
-    """ A background export (`POST /exports`): its state, and once it is `ready` the file's size, its row count and a signed
-    link to download it. The webhook events carry the same fields without the link.
+    """ A background export, started with `POST /exports`. It shows the export's state. Once it is `ready`, it also shows
+    the file's size, its row count and a signed link to download it. The webhook events carry the same fields without
+    the link.
 
         Attributes:
             id (UUID): The export's id.
@@ -50,9 +51,9 @@ class ApiExport:
             created_at (datetime.datetime | None):
             finished_at (datetime.datetime | None):
             expires_at (datetime.datetime | None): When the file is removed, 7 days after it was ready.
-            download_url (None | str | Unset): While it is ready and kept, a signed link to the file, good for one hour and
-                needing no token. Each read gives a new one; an expired link answers `403`. Only on the API's reads, not in
-                webhook events.
+            download_url (None | str | Unset): While the export is ready and kept, a signed link to the file. It is good for
+                one hour and needs no token. Each read gives a new link. An expired link answers `403`. It is on the API's reads
+                only, not in webhook events.
             download_url_expires_at (datetime.datetime | None | Unset): When `downloadUrl` stops working.
      """
 

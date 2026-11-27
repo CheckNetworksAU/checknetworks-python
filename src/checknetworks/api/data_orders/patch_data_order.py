@@ -11,6 +11,7 @@ from ... import errors
 from ...models.data_order_answer import DataOrderAnswer
 from ...models.error import Error
 from ...models.patch_data_order_response_200 import PatchDataOrderResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     order_id: str,
     *,
     body: DataOrderAnswer,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -143,7 +145,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: DataOrderAnswer,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDataOrderResponse200]:
     """ Answer a Waiting Order
@@ -152,24 +154,25 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Give an order waiting for you (`actionRequired` on the order, and the
-    `order.appointmentRequired` or `order.ntdFull` webhook) what it needs,
-    and it is placed with the carrier, keeping its ID.
+    Gives an order that is waiting for you what it needs. You see this on the
+    order as `actionRequired`, and in the `order.appointmentRequired` or
+    `order.ntdFull` webhook. We then place the order with the carrier, and it
+    keeps its ID.
 
-    - **Appointment required:** `appointmentId`, an appointment you reserved
-      from the order's timeslots.
-    - **NTD full:** `appointmentId` for a technician to install another NTD,
-      or `resourceId` for the port to take over, with `serviceId` (the AVC on
-      NBN) and `customerAuthorityDate`.
+    - **Appointment required:** send `appointmentId`, an appointment you
+      reserved from the order's timeslots.
+    - **NTD full:** send `appointmentId` for a technician to install another
+      NTD, or `resourceId` for the port to take over. With `resourceId`, also
+      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
 
-    The order is checked again as when it was placed, so a mistake comes back
-    as a 422 with the reason and the order keeps waiting.
+    We check the order again as when it was placed. A mistake comes back as
+    a 422 with the reason, and the order keeps waiting.
 
     Args:
         order_id (str):
-        idempotency_key (str):
-        body (DataOrderAnswer): What an order waiting for you needs: an appointment, or a port to
-            take over. Send `appointmentId` or `resourceId`.
+        idempotency_key (str | Unset):
+        body (DataOrderAnswer): What an order waiting for you needs. That is an appointment, or a
+            port to take over. Send `appointmentId` or `resourceId`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,7 +201,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: DataOrderAnswer,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDataOrderResponse200 | None:
     """ Answer a Waiting Order
@@ -207,24 +210,25 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Give an order waiting for you (`actionRequired` on the order, and the
-    `order.appointmentRequired` or `order.ntdFull` webhook) what it needs,
-    and it is placed with the carrier, keeping its ID.
+    Gives an order that is waiting for you what it needs. You see this on the
+    order as `actionRequired`, and in the `order.appointmentRequired` or
+    `order.ntdFull` webhook. We then place the order with the carrier, and it
+    keeps its ID.
 
-    - **Appointment required:** `appointmentId`, an appointment you reserved
-      from the order's timeslots.
-    - **NTD full:** `appointmentId` for a technician to install another NTD,
-      or `resourceId` for the port to take over, with `serviceId` (the AVC on
-      NBN) and `customerAuthorityDate`.
+    - **Appointment required:** send `appointmentId`, an appointment you
+      reserved from the order's timeslots.
+    - **NTD full:** send `appointmentId` for a technician to install another
+      NTD, or `resourceId` for the port to take over. With `resourceId`, also
+      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
 
-    The order is checked again as when it was placed, so a mistake comes back
-    as a 422 with the reason and the order keeps waiting.
+    We check the order again as when it was placed. A mistake comes back as
+    a 422 with the reason, and the order keeps waiting.
 
     Args:
         order_id (str):
-        idempotency_key (str):
-        body (DataOrderAnswer): What an order waiting for you needs: an appointment, or a port to
-            take over. Send `appointmentId` or `resourceId`.
+        idempotency_key (str | Unset):
+        body (DataOrderAnswer): What an order waiting for you needs. That is an appointment, or a
+            port to take over. Send `appointmentId` or `resourceId`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -248,7 +252,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: DataOrderAnswer,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDataOrderResponse200]:
     """ Answer a Waiting Order
@@ -257,24 +261,25 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Give an order waiting for you (`actionRequired` on the order, and the
-    `order.appointmentRequired` or `order.ntdFull` webhook) what it needs,
-    and it is placed with the carrier, keeping its ID.
+    Gives an order that is waiting for you what it needs. You see this on the
+    order as `actionRequired`, and in the `order.appointmentRequired` or
+    `order.ntdFull` webhook. We then place the order with the carrier, and it
+    keeps its ID.
 
-    - **Appointment required:** `appointmentId`, an appointment you reserved
-      from the order's timeslots.
-    - **NTD full:** `appointmentId` for a technician to install another NTD,
-      or `resourceId` for the port to take over, with `serviceId` (the AVC on
-      NBN) and `customerAuthorityDate`.
+    - **Appointment required:** send `appointmentId`, an appointment you
+      reserved from the order's timeslots.
+    - **NTD full:** send `appointmentId` for a technician to install another
+      NTD, or `resourceId` for the port to take over. With `resourceId`, also
+      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
 
-    The order is checked again as when it was placed, so a mistake comes back
-    as a 422 with the reason and the order keeps waiting.
+    We check the order again as when it was placed. A mistake comes back as
+    a 422 with the reason, and the order keeps waiting.
 
     Args:
         order_id (str):
-        idempotency_key (str):
-        body (DataOrderAnswer): What an order waiting for you needs: an appointment, or a port to
-            take over. Send `appointmentId` or `resourceId`.
+        idempotency_key (str | Unset):
+        body (DataOrderAnswer): What an order waiting for you needs. That is an appointment, or a
+            port to take over. Send `appointmentId` or `resourceId`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -303,7 +308,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: DataOrderAnswer,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDataOrderResponse200 | None:
     """ Answer a Waiting Order
@@ -312,24 +317,25 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Give an order waiting for you (`actionRequired` on the order, and the
-    `order.appointmentRequired` or `order.ntdFull` webhook) what it needs,
-    and it is placed with the carrier, keeping its ID.
+    Gives an order that is waiting for you what it needs. You see this on the
+    order as `actionRequired`, and in the `order.appointmentRequired` or
+    `order.ntdFull` webhook. We then place the order with the carrier, and it
+    keeps its ID.
 
-    - **Appointment required:** `appointmentId`, an appointment you reserved
-      from the order's timeslots.
-    - **NTD full:** `appointmentId` for a technician to install another NTD,
-      or `resourceId` for the port to take over, with `serviceId` (the AVC on
-      NBN) and `customerAuthorityDate`.
+    - **Appointment required:** send `appointmentId`, an appointment you
+      reserved from the order's timeslots.
+    - **NTD full:** send `appointmentId` for a technician to install another
+      NTD, or `resourceId` for the port to take over. With `resourceId`, also
+      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
 
-    The order is checked again as when it was placed, so a mistake comes back
-    as a 422 with the reason and the order keeps waiting.
+    We check the order again as when it was placed. A mistake comes back as
+    a 422 with the reason, and the order keeps waiting.
 
     Args:
         order_id (str):
-        idempotency_key (str):
-        body (DataOrderAnswer): What an order waiting for you needs: an appointment, or a port to
-            take over. Send `appointmentId` or `resourceId`.
+        idempotency_key (str | Unset):
+        body (DataOrderAnswer): What an order waiting for you needs. That is an appointment, or a
+            port to take over. Send `appointmentId` or `resourceId`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

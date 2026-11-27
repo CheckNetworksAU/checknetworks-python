@@ -135,8 +135,8 @@ def sync_detailed(
      >**Required Scope(s):** retail:update
 
     Changes a destination on the plan's draft, opening the draft first when
-    there is none. Send only the fields to change. The prefix cannot change:
-    remove the destination and add the new prefix. A prefix not on the
+    there is none. Send only the fields to change. The prefix cannot change.
+    Remove the destination and add the new prefix instead. A prefix not on the
     working version answers `404`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
@@ -184,8 +184,8 @@ def sync(
      >**Required Scope(s):** retail:update
 
     Changes a destination on the plan's draft, opening the draft first when
-    there is none. Send only the fields to change. The prefix cannot change:
-    remove the destination and add the new prefix. A prefix not on the
+    there is none. Send only the fields to change. The prefix cannot change.
+    Remove the destination and add the new prefix instead. A prefix not on the
     working version answers `404`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
@@ -228,8 +228,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:update
 
     Changes a destination on the plan's draft, opening the draft first when
-    there is none. Send only the fields to change. The prefix cannot change:
-    remove the destination and add the new prefix. A prefix not on the
+    there is none. Send only the fields to change. The prefix cannot change.
+    Remove the destination and add the new prefix instead. A prefix not on the
     working version answers `404`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
@@ -277,8 +277,8 @@ async def asyncio(
      >**Required Scope(s):** retail:update
 
     Changes a destination on the plan's draft, opening the draft first when
-    there is none. Send only the fields to change. The prefix cannot change:
-    remove the destination and add the new prefix. A prefix not on the
+    there is none. Send only the fields to change. The prefix cannot change.
+    Remove the destination and add the new prefix instead. A prefix not on the
     working version answers `404`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.

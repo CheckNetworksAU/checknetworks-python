@@ -106,8 +106,8 @@ def sync_detailed(
      >**Required Scope(s):** account:update
 
     Release the domain and any claim on it. The end-user portal stops
-    answering on it, and open end-user invites, whose links are built on
-    it, are revoked. 404 when no domain is claimed.
+    answering on it. Open end-user invites are revoked, because their links
+    use the domain. It answers 404 when you have not claimed a domain.
 
     Args:
         idempotency_key (str | Unset):
@@ -143,8 +143,8 @@ def sync(
      >**Required Scope(s):** account:update
 
     Release the domain and any claim on it. The end-user portal stops
-    answering on it, and open end-user invites, whose links are built on
-    it, are revoked. 404 when no domain is claimed.
+    answering on it. Open end-user invites are revoked, because their links
+    use the domain. It answers 404 when you have not claimed a domain.
 
     Args:
         idempotency_key (str | Unset):
@@ -175,8 +175,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:update
 
     Release the domain and any claim on it. The end-user portal stops
-    answering on it, and open end-user invites, whose links are built on
-    it, are revoked. 404 when no domain is claimed.
+    answering on it. Open end-user invites are revoked, because their links
+    use the domain. It answers 404 when you have not claimed a domain.
 
     Args:
         idempotency_key (str | Unset):
@@ -212,8 +212,8 @@ async def asyncio(
      >**Required Scope(s):** account:update
 
     Release the domain and any claim on it. The end-user portal stops
-    answering on it, and open end-user invites, whose links are built on
-    it, are revoked. 404 when no domain is claimed.
+    answering on it. Open end-user invites are revoked, because their links
+    use the domain. It answers 404 when you have not claimed a domain.
 
     Args:
         idempotency_key (str | Unset):

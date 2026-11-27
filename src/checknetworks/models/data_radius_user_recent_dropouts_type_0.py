@@ -23,7 +23,7 @@ T = TypeVar("T", bound="DataRadiusUserRecentDropoutsType0")
 
 @_attrs_define
 class DataRadiusUserRecentDropoutsType0:
-    """ Sessions that ended within the recent window (five days).
+    """ Sessions that ended within the recent window of five days.
 
         Attributes:
             count (int | Unset):  Example: 0.

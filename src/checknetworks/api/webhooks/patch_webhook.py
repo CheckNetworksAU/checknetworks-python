@@ -137,30 +137,36 @@ def sync_detailed(
 ) -> Response[Error | PatchWebhookResponse200]:
     """ Update a Webhook Endpoint
 
-     Change the URL or subscribed events, re-enable a disabled endpoint
-    (`isActive: true` — resets the failure streak), or rotate the secret
-    (`rotateSecret: true` — the new secret is returned once in this
-    response).
+     Changes the URL or subscribed events. It can also re-enable a disabled
+    endpoint with `isActive: true`, which resets the failure streak. And it
+    can rotate the secret with `rotateSecret: true`. The new secret comes
+    back once, in this response.
 
     **Rotating without dropping a delivery.** The previous secret stays valid
-    for `rotationOverlapHours` (default `24`, at most `168` — 7 days; `0`
-    ends it at once). During that window every delivery's `X-CN-Signature`
-    carries two signatures, the new secret's first:
-    `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any** `v1`
-    matches a secret you hold, so you can deploy the new secret whenever
-    suits within the window. `previousSecretExpiresAt` on the endpoint says
-    when the old one stops. Once your receiver checks the new secret, send
-    `endRotationOverlap: true` to stop the old one at once.
+    for `rotationOverlapHours`. The default is `24` and the most is `168`,
+    which is 7 days. `0` ends it at once. During that window every
+    delivery's `X-CN-Signature` carries two signatures, the new secret's
+    first: `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any**
+    `v1` matches a secret you hold. You can then deploy the new secret
+    whenever suits within the window. `previousSecretExpiresAt` on the
+    endpoint says when the old one stops. Once your receiver checks the new
+    secret, send `endRotationOverlap: true` to stop the old one at once.
 
-    `filters` replaces the endpoint's filters; empty lists remove them.
+    `filters` replaces the endpoint's filters. Empty lists remove them.
 
-    `rotateSecret: true` REQUIRES an `Idempotency-Key` header (`400`
-    without one) — rotation is not naturally idempotent, so a client retrying
-    a request whose response it never saw must not silently rotate a secret
-    it never read. With the header set, a retry of the exact same request
-    replays the already-rotated secret instead of minting another one. An
-    update that does not rotate the secret runs without the header too, but
-    send one on every update so a client never has to tell them apart.
+    `rotateSecret: true` REQUIRES an `Idempotency-Key` header. Without one
+    the call answers `400`. Rotation is not naturally idempotent, and a
+    client that retries a request whose response it never saw must not
+    silently rotate a secret it never read. With the header set, a retry of
+    the exact same request replays the already-rotated secret instead of
+    minting another one. An update that does not rotate the secret runs
+    without the header too. Send one on every update anyway, so a client
+    never has to tell them apart.
+
+    A key limited to one end user changes only that end user's endpoints,
+    and rotates their secrets the same way. Any other endpoint is `404`. Its
+    `events` may list only the SMS and fax events, and any other type, or
+    `*`, is `422`. Sending `filters` is `422` too.
 
     Args:
         webhook_id (UUID):
@@ -199,30 +205,36 @@ def sync(
 ) -> Error | PatchWebhookResponse200 | None:
     """ Update a Webhook Endpoint
 
-     Change the URL or subscribed events, re-enable a disabled endpoint
-    (`isActive: true` — resets the failure streak), or rotate the secret
-    (`rotateSecret: true` — the new secret is returned once in this
-    response).
+     Changes the URL or subscribed events. It can also re-enable a disabled
+    endpoint with `isActive: true`, which resets the failure streak. And it
+    can rotate the secret with `rotateSecret: true`. The new secret comes
+    back once, in this response.
 
     **Rotating without dropping a delivery.** The previous secret stays valid
-    for `rotationOverlapHours` (default `24`, at most `168` — 7 days; `0`
-    ends it at once). During that window every delivery's `X-CN-Signature`
-    carries two signatures, the new secret's first:
-    `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any** `v1`
-    matches a secret you hold, so you can deploy the new secret whenever
-    suits within the window. `previousSecretExpiresAt` on the endpoint says
-    when the old one stops. Once your receiver checks the new secret, send
-    `endRotationOverlap: true` to stop the old one at once.
+    for `rotationOverlapHours`. The default is `24` and the most is `168`,
+    which is 7 days. `0` ends it at once. During that window every
+    delivery's `X-CN-Signature` carries two signatures, the new secret's
+    first: `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any**
+    `v1` matches a secret you hold. You can then deploy the new secret
+    whenever suits within the window. `previousSecretExpiresAt` on the
+    endpoint says when the old one stops. Once your receiver checks the new
+    secret, send `endRotationOverlap: true` to stop the old one at once.
 
-    `filters` replaces the endpoint's filters; empty lists remove them.
+    `filters` replaces the endpoint's filters. Empty lists remove them.
 
-    `rotateSecret: true` REQUIRES an `Idempotency-Key` header (`400`
-    without one) — rotation is not naturally idempotent, so a client retrying
-    a request whose response it never saw must not silently rotate a secret
-    it never read. With the header set, a retry of the exact same request
-    replays the already-rotated secret instead of minting another one. An
-    update that does not rotate the secret runs without the header too, but
-    send one on every update so a client never has to tell them apart.
+    `rotateSecret: true` REQUIRES an `Idempotency-Key` header. Without one
+    the call answers `400`. Rotation is not naturally idempotent, and a
+    client that retries a request whose response it never saw must not
+    silently rotate a secret it never read. With the header set, a retry of
+    the exact same request replays the already-rotated secret instead of
+    minting another one. An update that does not rotate the secret runs
+    without the header too. Send one on every update anyway, so a client
+    never has to tell them apart.
+
+    A key limited to one end user changes only that end user's endpoints,
+    and rotates their secrets the same way. Any other endpoint is `404`. Its
+    `events` may list only the SMS and fax events, and any other type, or
+    `*`, is `422`. Sending `filters` is `422` too.
 
     Args:
         webhook_id (UUID):
@@ -256,30 +268,36 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchWebhookResponse200]:
     """ Update a Webhook Endpoint
 
-     Change the URL or subscribed events, re-enable a disabled endpoint
-    (`isActive: true` — resets the failure streak), or rotate the secret
-    (`rotateSecret: true` — the new secret is returned once in this
-    response).
+     Changes the URL or subscribed events. It can also re-enable a disabled
+    endpoint with `isActive: true`, which resets the failure streak. And it
+    can rotate the secret with `rotateSecret: true`. The new secret comes
+    back once, in this response.
 
     **Rotating without dropping a delivery.** The previous secret stays valid
-    for `rotationOverlapHours` (default `24`, at most `168` — 7 days; `0`
-    ends it at once). During that window every delivery's `X-CN-Signature`
-    carries two signatures, the new secret's first:
-    `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any** `v1`
-    matches a secret you hold, so you can deploy the new secret whenever
-    suits within the window. `previousSecretExpiresAt` on the endpoint says
-    when the old one stops. Once your receiver checks the new secret, send
-    `endRotationOverlap: true` to stop the old one at once.
+    for `rotationOverlapHours`. The default is `24` and the most is `168`,
+    which is 7 days. `0` ends it at once. During that window every
+    delivery's `X-CN-Signature` carries two signatures, the new secret's
+    first: `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any**
+    `v1` matches a secret you hold. You can then deploy the new secret
+    whenever suits within the window. `previousSecretExpiresAt` on the
+    endpoint says when the old one stops. Once your receiver checks the new
+    secret, send `endRotationOverlap: true` to stop the old one at once.
 
-    `filters` replaces the endpoint's filters; empty lists remove them.
+    `filters` replaces the endpoint's filters. Empty lists remove them.
 
-    `rotateSecret: true` REQUIRES an `Idempotency-Key` header (`400`
-    without one) — rotation is not naturally idempotent, so a client retrying
-    a request whose response it never saw must not silently rotate a secret
-    it never read. With the header set, a retry of the exact same request
-    replays the already-rotated secret instead of minting another one. An
-    update that does not rotate the secret runs without the header too, but
-    send one on every update so a client never has to tell them apart.
+    `rotateSecret: true` REQUIRES an `Idempotency-Key` header. Without one
+    the call answers `400`. Rotation is not naturally idempotent, and a
+    client that retries a request whose response it never saw must not
+    silently rotate a secret it never read. With the header set, a retry of
+    the exact same request replays the already-rotated secret instead of
+    minting another one. An update that does not rotate the secret runs
+    without the header too. Send one on every update anyway, so a client
+    never has to tell them apart.
+
+    A key limited to one end user changes only that end user's endpoints,
+    and rotates their secrets the same way. Any other endpoint is `404`. Its
+    `events` may list only the SMS and fax events, and any other type, or
+    `*`, is `422`. Sending `filters` is `422` too.
 
     Args:
         webhook_id (UUID):
@@ -318,30 +336,36 @@ async def asyncio(
 ) -> Error | PatchWebhookResponse200 | None:
     """ Update a Webhook Endpoint
 
-     Change the URL or subscribed events, re-enable a disabled endpoint
-    (`isActive: true` — resets the failure streak), or rotate the secret
-    (`rotateSecret: true` — the new secret is returned once in this
-    response).
+     Changes the URL or subscribed events. It can also re-enable a disabled
+    endpoint with `isActive: true`, which resets the failure streak. And it
+    can rotate the secret with `rotateSecret: true`. The new secret comes
+    back once, in this response.
 
     **Rotating without dropping a delivery.** The previous secret stays valid
-    for `rotationOverlapHours` (default `24`, at most `168` — 7 days; `0`
-    ends it at once). During that window every delivery's `X-CN-Signature`
-    carries two signatures, the new secret's first:
-    `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any** `v1`
-    matches a secret you hold, so you can deploy the new secret whenever
-    suits within the window. `previousSecretExpiresAt` on the endpoint says
-    when the old one stops. Once your receiver checks the new secret, send
-    `endRotationOverlap: true` to stop the old one at once.
+    for `rotationOverlapHours`. The default is `24` and the most is `168`,
+    which is 7 days. `0` ends it at once. During that window every
+    delivery's `X-CN-Signature` carries two signatures, the new secret's
+    first: `t=<timestamp>,v1=<new>,v1=<old>`. Accept a delivery if **any**
+    `v1` matches a secret you hold. You can then deploy the new secret
+    whenever suits within the window. `previousSecretExpiresAt` on the
+    endpoint says when the old one stops. Once your receiver checks the new
+    secret, send `endRotationOverlap: true` to stop the old one at once.
 
-    `filters` replaces the endpoint's filters; empty lists remove them.
+    `filters` replaces the endpoint's filters. Empty lists remove them.
 
-    `rotateSecret: true` REQUIRES an `Idempotency-Key` header (`400`
-    without one) — rotation is not naturally idempotent, so a client retrying
-    a request whose response it never saw must not silently rotate a secret
-    it never read. With the header set, a retry of the exact same request
-    replays the already-rotated secret instead of minting another one. An
-    update that does not rotate the secret runs without the header too, but
-    send one on every update so a client never has to tell them apart.
+    `rotateSecret: true` REQUIRES an `Idempotency-Key` header. Without one
+    the call answers `400`. Rotation is not naturally idempotent, and a
+    client that retries a request whose response it never saw must not
+    silently rotate a secret it never read. With the header set, a retry of
+    the exact same request replays the already-rotated secret instead of
+    minting another one. An update that does not rotate the secret runs
+    without the header too. Send one on every update anyway, so a client
+    never has to tell them apart.
+
+    A key limited to one end user changes only that end user's endpoints,
+    and rotates their secrets the same way. Any other endpoint is `404`. Its
+    `events` may list only the SMS and fax events, and any other type, or
+    `*`, is `422`. Sending `filters` is `422` too.
 
     Args:
         webhook_id (UUID):

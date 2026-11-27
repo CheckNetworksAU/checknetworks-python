@@ -197,6 +197,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
+    Lists the timeslots available for a new appointment.
+
     Args:
         loc_id (str):
         start_date_time (datetime.datetime):
@@ -254,6 +256,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
+    Lists the timeslots available for a new appointment.
+
     Args:
         loc_id (str):
         start_date_time (datetime.datetime):
@@ -305,6 +309,8 @@ async def asyncio_detailed(
     """ Find timeslots for making a new Appointment
 
      >**Required Scope(s):** data:read
+
+    Lists the timeslots available for a new appointment.
 
     Args:
         loc_id (str):
@@ -362,6 +368,8 @@ async def asyncio(
     """ Find timeslots for making a new Appointment
 
      >**Required Scope(s):** data:read
+
+    Lists the timeslots available for a new appointment.
 
     Args:
         loc_id (str):

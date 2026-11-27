@@ -26,10 +26,10 @@ class GetComplianceComplaintsProcessResponse200:
     """ 
         Attributes:
             result (ComplaintsProcess): Your own complaints-handling process and network outage
-                complaints-handling process (Consumer Complaints Handling Industry
-                Standard 2018, s8(1)(f), s10A, s10B), shown on your end-user portal once
-                published, else ours. Approval by a named person and publishing are done
-                in the portal, at `portalUrl`.
+                complaints-handling process, under the Consumer Complaints Handling
+                Industry Standard 2018 (s8(1)(f), s10A, s10B). Your end-user portal shows
+                yours once it is published, and ours until then. Approval by a named person
+                and publishing both happen in the portal, at `portalUrl`.
      """
 
     result: ComplaintsProcess

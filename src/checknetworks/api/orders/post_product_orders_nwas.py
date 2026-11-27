@@ -9,20 +9,22 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.error import Error
-from ...models.post_product_orders_nwas_body import PostProductOrdersNwasBody
+from ...models.nwas_product_order_request import NwasProductOrderRequest
 from ...models.post_product_orders_nwas_response_200 import PostProductOrdersNwasResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
     *,
-    body: PostProductOrdersNwasBody,
-    idempotency_key: str,
+    body: NwasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -126,57 +128,60 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNwasBody,
-    idempotency_key: str,
+    body: NwasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNwasResponse200]:
     """ Submit an Order to NBN for a NWAS Product
 
-     NWAS Products include: Wireless and Fixed Wireless
+     Places an order with nbn for an NWAS product. NWAS products include
+    Wireless and Fixed Wireless.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`, and optionally an
-    `installationWorkforce`), taking a spare port on an installed NTD
-    (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are the same
-    set as the NFAS endpoint, plus:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`,
+      and optionally an `installationWorkforce`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are the same as for the
+    NFAS endpoint, plus:
 
      - `installation_workforce_not_allowed` the NTD is already installed
      - `installation_workforce_invalid` see the `installationWorkforce` field for the accepted values
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNwasBody):
+        idempotency_key (str | Unset):
+        body (NwasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -202,57 +207,60 @@ idempotency_key=idempotency_key,
 def sync(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNwasBody,
-    idempotency_key: str,
+    body: NwasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNwasResponse200 | None:
     """ Submit an Order to NBN for a NWAS Product
 
-     NWAS Products include: Wireless and Fixed Wireless
+     Places an order with nbn for an NWAS product. NWAS products include
+    Wireless and Fixed Wireless.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`, and optionally an
-    `installationWorkforce`), taking a spare port on an installed NTD
-    (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are the same
-    set as the NFAS endpoint, plus:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`,
+      and optionally an `installationWorkforce`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are the same as for the
+    NFAS endpoint, plus:
 
      - `installation_workforce_not_allowed` the NTD is already installed
      - `installation_workforce_invalid` see the `installationWorkforce` field for the accepted values
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNwasBody):
+        idempotency_key (str | Unset):
+        body (NwasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -273,57 +281,60 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNwasBody,
-    idempotency_key: str,
+    body: NwasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostProductOrdersNwasResponse200]:
     """ Submit an Order to NBN for a NWAS Product
 
-     NWAS Products include: Wireless and Fixed Wireless
+     Places an order with nbn for an NWAS product. NWAS products include
+    Wireless and Fixed Wireless.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`, and optionally an
-    `installationWorkforce`), taking a spare port on an installed NTD
-    (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are the same
-    set as the NFAS endpoint, plus:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`,
+      and optionally an `installationWorkforce`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are the same as for the
+    NFAS endpoint, plus:
 
      - `installation_workforce_not_allowed` the NTD is already installed
      - `installation_workforce_invalid` see the `installationWorkforce` field for the accepted values
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNwasBody):
+        idempotency_key (str | Unset):
+        body (NwasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -349,57 +360,60 @@ idempotency_key=idempotency_key,
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: PostProductOrdersNwasBody,
-    idempotency_key: str,
+    body: NwasProductOrderRequest,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostProductOrdersNwasResponse200 | None:
     """ Submit an Order to NBN for a NWAS Product
 
-     NWAS Products include: Wireless and Fixed Wireless
+     Places an order with nbn for an NWAS product. NWAS products include
+    Wireless and Fixed Wireless.
 
     Limit: 30 per minute for the account (carrier write).
 
-
-    A successful submission will result in an "Acknowledged" response.
-    The order status can be checked when viewing the Order Details.
-
-    If nbn cannot accept an order as Check Networks sent it, the answer is
-    still a success, with `state` "PendingReview" and the order's PND as its
-    `id`: the fault is ours, and Check Networks will correct and resubmit it.
-    Poll the PND on the Order Details. A genuine refusal from nbn, such as
-    informed consent not evidenced or no NTD capacity, is a 422 instead.
-
-    Use the Callbacks API to register a callback URL for receiving
-    notifications when the order is "Accepted", "Complete" or "Rejected".
-
-    Use the Service Qualification API first — the Service Class, the NTDs at
-    the premises and the UNI-D port status determine which fields this order
+    Run the Service Qualification API first. The Service Class, the NTDs at
+    the premises and the UNI-D port status decide which fields the order
     needs.
 
+    A successful submission answers "Acknowledged". Check the order's status
+    on the Order Details.
 
-    VALIDATION>
+    If nbn cannot accept the order as we sent it, the answer is still a
+    success. The `state` is "PendingReview" and the order's PND is its `id`.
+    The fault is ours, and we correct and resubmit the order. Poll the PND on
+    the Order Details. A genuine refusal from nbn, such as informed consent not
+    evidenced or no NTD capacity, is a 422 instead.
 
-    An order is one of four things: a new install (`ntdId` "NEW" with a
-    "Standard Install" `appointmentId`, and optionally an
-    `installationWorkforce`), taking a spare port on an installed NTD
-    (`ntdId` and optionally `unidPortId`), a Service Transfer (adding
-    `transferType`, `serviceRef` and `customerAuthorityDate`), or a Connect
-    Outstanding (as a transfer, but without `serviceRef` — the previous
-    occupant's AVC is unknown). A transfer moving to a different UNI-D
-    Port without downtime adds `overlapPeriod` "4" and `fromPortId`.
+    To hear when the order is "Accepted", "Complete" or "Rejected", register a
+    callback URL with the Callbacks API.
 
-    Orders are checked against the Service Qualification for the Location
-    before they are sent to nbn, so a mistake comes straight back as a 422
-    with the reason — no order is created at nbn when an error is found in
-    pre-validation. The reasons are the same
-    set as the NFAS endpoint, plus:
+    ## Validation
+
+    An order is one of four things.
+
+    - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`,
+      and optionally an `installationWorkforce`.
+    - A spare port on an installed NTD: send `ntdId`, and optionally
+      `unidPortId`.
+    - A Service Transfer: add `transferType`, `serviceRef` and
+      `customerAuthorityDate`.
+    - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
+      previous occupant's AVC is unknown.
+
+    A transfer that moves to a different UNI-D Port without downtime adds
+    `overlapPeriod` "4" and `fromPortId`.
+
+    We check the order against the Service Qualification for the Location
+    before we send it to nbn. A mistake comes straight back as a 422 with the
+    reason, and no order is created at nbn. The reasons are the same as for the
+    NFAS endpoint, plus:
 
      - `installation_workforce_not_allowed` the NTD is already installed
      - `installation_workforce_invalid` see the `installationWorkforce` field for the accepted values
 
     Args:
-        idempotency_key (str):
-        body (PostProductOrdersNwasBody):
+        idempotency_key (str | Unset):
+        body (NwasProductOrderRequest):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

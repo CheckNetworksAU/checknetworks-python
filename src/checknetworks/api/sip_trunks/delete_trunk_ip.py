@@ -117,7 +117,7 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Remove an IP address from a trunk's IP ACL.
+    Removes an IP address from a trunk's IP ACL.
 
     Args:
         username (str):
@@ -158,7 +158,7 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    Remove an IP address from a trunk's IP ACL.
+    Removes an IP address from a trunk's IP ACL.
 
     Args:
         username (str):
@@ -194,7 +194,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Remove an IP address from a trunk's IP ACL.
+    Removes an IP address from a trunk's IP ACL.
 
     Args:
         username (str):
@@ -235,7 +235,7 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    Remove an IP address from a trunk's IP ACL.
+    Removes an IP address from a trunk's IP ACL.
 
     Args:
         username (str):

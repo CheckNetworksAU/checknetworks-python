@@ -26,7 +26,7 @@ T = TypeVar("T", bound="GetAccountRangePricingResponse200")
 class GetAccountRangePricingResponse200:
     """ 
         Attributes:
-            results (list[PricingItem] | Unset): An Array of Products that you have access to within the Product Range.
+            results (list[PricingItem] | Unset): The products you have access to within the product range.
      """
 
     results: list[PricingItem] | Unset = UNSET

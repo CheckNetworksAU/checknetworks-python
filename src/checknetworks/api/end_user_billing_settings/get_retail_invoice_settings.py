@@ -100,12 +100,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The settings printed on every invoice to your end users: the name and
-    ABN you bill as, default payment terms and delivery, the copy address,
-    summary or detailed format, the number prefix and next number, and how
-    end users pay you outside a gateway.
+    Returns the settings printed on every invoice to your end users. They are
+    the name and ABN you bill as, default payment terms and delivery, the copy
+    address, summary or detailed format, the number prefix and next number,
+    and how end users pay you outside a gateway.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,12 +136,13 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The settings printed on every invoice to your end users: the name and
-    ABN you bill as, default payment terms and delivery, the copy address,
-    summary or detailed format, the number prefix and next number, and how
-    end users pay you outside a gateway.
+    Returns the settings printed on every invoice to your end users. They are
+    the name and ABN you bill as, default payment terms and delivery, the copy
+    address, summary or detailed format, the number prefix and next number,
+    and how end users pay you outside a gateway.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,12 +167,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The settings printed on every invoice to your end users: the name and
-    ABN you bill as, default payment terms and delivery, the copy address,
-    summary or detailed format, the number prefix and next number, and how
-    end users pay you outside a gateway.
+    Returns the settings printed on every invoice to your end users. They are
+    the name and ABN you bill as, default payment terms and delivery, the copy
+    address, summary or detailed format, the number prefix and next number,
+    and how end users pay you outside a gateway.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -200,12 +203,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The settings printed on every invoice to your end users: the name and
-    ABN you bill as, default payment terms and delivery, the copy address,
-    summary or detailed format, the number prefix and next number, and how
-    end users pay you outside a gateway.
+    Returns the settings printed on every invoice to your end users. They are
+    the name and ABN you bill as, default payment terms and delivery, the copy
+    address, summary or detailed format, the number prefix and next number,
+    and how end users pay you outside a gateway.
 
-    Only for an account that bills its end users: otherwise this answers 404.
+    This is only for an account that bills its end users. Otherwise it
+    answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

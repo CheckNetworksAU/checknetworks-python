@@ -131,23 +131,23 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Replaces both lists. Send both every time; empty lists lift every
-    restriction you set. The change reaches the SBC on its next policy reload
-    and is recorded in the trunk's history, with the entries it removed.
+    Replaces both lists. Send both every time. Empty lists lift every
+    restriction you set. The change reaches the SBC on its next policy
+    reload. We record it in the trunk's history, with the entries it removed.
 
-    Entries Check Networks added (for example to stop fraud) are returned in
-    the lists but are not yours to remove: a replace keeps them, so they are
+    Entries Check Networks added, for example to stop fraud, are returned in
+    the lists but are not yours to remove. A replace keeps them, so they are
     still in the lists it returns. Contact support about one.
 
-    Addresses must be public: private, CGNAT and reserved ranges are refused.
-    A refused entry answers 422 naming the entry and its place in the list
-    (for example `cidrs.1` or `countries.0`); nothing is changed.
+    Addresses must be public. Private, CGNAT and reserved ranges are refused.
+    A refused entry answers 422 naming the entry and its place in the list,
+    for example `cidrs.1` or `countries.0`. Nothing is changed.
 
-    So a typo cannot lock you out, a `cidrs` list that is not empty and does
+    A typo must not lock you out. So a `cidrs` list that is not empty and does
     not hold the address this request came from answers 422 on `cidrs`,
-    naming the address, and nothing is changed. A source in an allowed
-    country is still accepted, but the check does not look the country up.
-    Send `confirmLockout: true` to save the list anyway. Empty lists always go
+    naming the address. Nothing is changed. A source in an allowed country is
+    still accepted, but the check does not look the country up. Send
+    `confirmLockout: true` to save the list anyway. Empty lists always go
     through.
 
     Args:
@@ -189,23 +189,23 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Replaces both lists. Send both every time; empty lists lift every
-    restriction you set. The change reaches the SBC on its next policy reload
-    and is recorded in the trunk's history, with the entries it removed.
+    Replaces both lists. Send both every time. Empty lists lift every
+    restriction you set. The change reaches the SBC on its next policy
+    reload. We record it in the trunk's history, with the entries it removed.
 
-    Entries Check Networks added (for example to stop fraud) are returned in
-    the lists but are not yours to remove: a replace keeps them, so they are
+    Entries Check Networks added, for example to stop fraud, are returned in
+    the lists but are not yours to remove. A replace keeps them, so they are
     still in the lists it returns. Contact support about one.
 
-    Addresses must be public: private, CGNAT and reserved ranges are refused.
-    A refused entry answers 422 naming the entry and its place in the list
-    (for example `cidrs.1` or `countries.0`); nothing is changed.
+    Addresses must be public. Private, CGNAT and reserved ranges are refused.
+    A refused entry answers 422 naming the entry and its place in the list,
+    for example `cidrs.1` or `countries.0`. Nothing is changed.
 
-    So a typo cannot lock you out, a `cidrs` list that is not empty and does
+    A typo must not lock you out. So a `cidrs` list that is not empty and does
     not hold the address this request came from answers 422 on `cidrs`,
-    naming the address, and nothing is changed. A source in an allowed
-    country is still accepted, but the check does not look the country up.
-    Send `confirmLockout: true` to save the list anyway. Empty lists always go
+    naming the address. Nothing is changed. A source in an allowed country is
+    still accepted, but the check does not look the country up. Send
+    `confirmLockout: true` to save the list anyway. Empty lists always go
     through.
 
     Args:
@@ -242,23 +242,23 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Replaces both lists. Send both every time; empty lists lift every
-    restriction you set. The change reaches the SBC on its next policy reload
-    and is recorded in the trunk's history, with the entries it removed.
+    Replaces both lists. Send both every time. Empty lists lift every
+    restriction you set. The change reaches the SBC on its next policy
+    reload. We record it in the trunk's history, with the entries it removed.
 
-    Entries Check Networks added (for example to stop fraud) are returned in
-    the lists but are not yours to remove: a replace keeps them, so they are
+    Entries Check Networks added, for example to stop fraud, are returned in
+    the lists but are not yours to remove. A replace keeps them, so they are
     still in the lists it returns. Contact support about one.
 
-    Addresses must be public: private, CGNAT and reserved ranges are refused.
-    A refused entry answers 422 naming the entry and its place in the list
-    (for example `cidrs.1` or `countries.0`); nothing is changed.
+    Addresses must be public. Private, CGNAT and reserved ranges are refused.
+    A refused entry answers 422 naming the entry and its place in the list,
+    for example `cidrs.1` or `countries.0`. Nothing is changed.
 
-    So a typo cannot lock you out, a `cidrs` list that is not empty and does
+    A typo must not lock you out. So a `cidrs` list that is not empty and does
     not hold the address this request came from answers 422 on `cidrs`,
-    naming the address, and nothing is changed. A source in an allowed
-    country is still accepted, but the check does not look the country up.
-    Send `confirmLockout: true` to save the list anyway. Empty lists always go
+    naming the address. Nothing is changed. A source in an allowed country is
+    still accepted, but the check does not look the country up. Send
+    `confirmLockout: true` to save the list anyway. Empty lists always go
     through.
 
     Args:
@@ -300,23 +300,23 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Replaces both lists. Send both every time; empty lists lift every
-    restriction you set. The change reaches the SBC on its next policy reload
-    and is recorded in the trunk's history, with the entries it removed.
+    Replaces both lists. Send both every time. Empty lists lift every
+    restriction you set. The change reaches the SBC on its next policy
+    reload. We record it in the trunk's history, with the entries it removed.
 
-    Entries Check Networks added (for example to stop fraud) are returned in
-    the lists but are not yours to remove: a replace keeps them, so they are
+    Entries Check Networks added, for example to stop fraud, are returned in
+    the lists but are not yours to remove. A replace keeps them, so they are
     still in the lists it returns. Contact support about one.
 
-    Addresses must be public: private, CGNAT and reserved ranges are refused.
-    A refused entry answers 422 naming the entry and its place in the list
-    (for example `cidrs.1` or `countries.0`); nothing is changed.
+    Addresses must be public. Private, CGNAT and reserved ranges are refused.
+    A refused entry answers 422 naming the entry and its place in the list,
+    for example `cidrs.1` or `countries.0`. Nothing is changed.
 
-    So a typo cannot lock you out, a `cidrs` list that is not empty and does
+    A typo must not lock you out. So a `cidrs` list that is not empty and does
     not hold the address this request came from answers 422 on `cidrs`,
-    naming the address, and nothing is changed. A source in an allowed
-    country is still accepted, but the check does not look the country up.
-    Send `confirmLockout: true` to save the list anyway. Empty lists always go
+    naming the address. Nothing is changed. A source in an allowed country is
+    still accepted, but the check does not look the country up. Send
+    `confirmLockout: true` to save the list anyway. Empty lists always go
     through.
 
     Args:

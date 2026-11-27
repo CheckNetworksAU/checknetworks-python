@@ -25,9 +25,10 @@ T = TypeVar("T", bound="GetComplianceDfvStatementResponse200")
 class GetComplianceDfvStatementResponse200:
     """ 
         Attributes:
-            result (DfvStatement): Your own domestic and family violence statement (F2025L00664, ss16-18), shown
-                on your end-user portal once published, else ours. Approval by your most
-                senior executive and publishing are done in the portal, at `portalUrl`.
+            result (DfvStatement): Your own domestic and family violence statement, under F2025L00664
+                (ss16-18). Your end-user portal shows yours once it is published, and ours
+                until then. Approval by your most senior executive and publishing both
+                happen in the portal, at `portalUrl`.
      """
 
     result: DfvStatement

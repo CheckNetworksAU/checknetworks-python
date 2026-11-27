@@ -100,8 +100,8 @@ def sync_detailed(
 ) -> Response[Error | GetDataProvisioningRequestResponse200]:
     """ Retrieve a Provisioning Request
 
-     One provisioning request, by its own reference or by the order id it
-    belongs to — whichever you have to hand.
+     Returns one provisioning request. Look it up by its own reference or by
+    the order id it belongs to.
 
     Args:
         ref (str):
@@ -134,8 +134,8 @@ def sync(
 ) -> Error | GetDataProvisioningRequestResponse200 | None:
     """ Retrieve a Provisioning Request
 
-     One provisioning request, by its own reference or by the order id it
-    belongs to — whichever you have to hand.
+     Returns one provisioning request. Look it up by its own reference or by
+    the order id it belongs to.
 
     Args:
         ref (str):
@@ -163,8 +163,8 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataProvisioningRequestResponse200]:
     """ Retrieve a Provisioning Request
 
-     One provisioning request, by its own reference or by the order id it
-    belongs to — whichever you have to hand.
+     Returns one provisioning request. Look it up by its own reference or by
+    the order id it belongs to.
 
     Args:
         ref (str):
@@ -197,8 +197,8 @@ async def asyncio(
 ) -> Error | GetDataProvisioningRequestResponse200 | None:
     """ Retrieve a Provisioning Request
 
-     One provisioning request, by its own reference or by the order id it
-    belongs to — whichever you have to hand.
+     Returns one provisioning request. Look it up by its own reference or by
+    the order id it belongs to.
 
     Args:
         ref (str):

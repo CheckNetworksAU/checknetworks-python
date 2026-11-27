@@ -136,7 +136,7 @@ def sync_detailed(
 ) -> Response[Error | GetServiceHealthReportsResponse200]:
     """ List the recent Service Health Reports for a Service
 
-     Will only show results within the last 30 days
+     Lists the reports from the last 30 days only.
 
     Args:
         service_ref (str):
@@ -175,7 +175,7 @@ def sync(
 ) -> Error | GetServiceHealthReportsResponse200 | None:
     """ List the recent Service Health Reports for a Service
 
-     Will only show results within the last 30 days
+     Lists the reports from the last 30 days only.
 
     Args:
         service_ref (str):
@@ -209,7 +209,7 @@ async def asyncio_detailed(
 ) -> Response[Error | GetServiceHealthReportsResponse200]:
     """ List the recent Service Health Reports for a Service
 
-     Will only show results within the last 30 days
+     Lists the reports from the last 30 days only.
 
     Args:
         service_ref (str):
@@ -248,7 +248,7 @@ async def asyncio(
 ) -> Error | GetServiceHealthReportsResponse200 | None:
     """ List the recent Service Health Reports for a Service
 
-     Will only show results within the last 30 days
+     Lists the reports from the last 30 days only.
 
     Args:
         service_ref (str):

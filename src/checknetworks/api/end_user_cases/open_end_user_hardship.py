@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.open_end_user_hardship_body import OpenEndUserHardshipBody
 from ...models.open_end_user_hardship_response_201 import OpenEndUserHardshipResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     end_user: str,
     *,
     body: OpenEndUserHardshipBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -129,7 +131,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: OpenEndUserHardshipBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpenEndUserHardshipResponse201]:
     """ Open a Hardship Case
@@ -137,28 +139,31 @@ def sync_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Records an arrangement agreed with the end user (`status: active`), or
-    an application to assess (`status: proposed`), which then has an
-    assessment deadline in business days on your calendar. The end user is
-    sent the acknowledgement or the written confirmation under your brand,
-    as from the portal. `options` must be ones you offer
-    (/retail/hardship-options); a payment plan needs `instalmentAmount` and
-    `instalmentCount`, and fee or debt relief `reliefAmount`.
+    an application to assess (`status: proposed`). An application has an
+    assessment deadline in business days on your calendar. We send the end
+    user the acknowledgement or the written confirmation under your brand,
+    as the portal does.
 
-    An end user has one case at a time: while one is under assessment
+    `options` must be ones you offer (`/retail/hardship-options`). A payment
+    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
+    needs `reliefAmount`.
+
+    An end user has one case at a time. While one is under assessment
     (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first. Send an `Idempotency-Key`: it
-    is required, so a retry after a timeout replays the first answer and
-    never opens a second case or sends a second notice.
+    nothing. Assess or close that case first.
+
+    An `Idempotency-Key` is required. A retry after a timeout replays the
+    first answer and never opens a second case or sends a second notice.
 
     **Your obligations.** Opening a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
     Standard 2024 as opening it in the portal. You are responsible for
-    meeting them, and the case is recorded as made by the user who created
-    the API key.
+    meeting them. We record the case as made by the user who created the
+    API key.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpenEndUserHardshipBody):
 
     Raises:
@@ -188,7 +193,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OpenEndUserHardshipBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpenEndUserHardshipResponse201 | None:
     """ Open a Hardship Case
@@ -196,28 +201,31 @@ def sync(
      >**Required Scope(s):** retail-cases:update
 
     Records an arrangement agreed with the end user (`status: active`), or
-    an application to assess (`status: proposed`), which then has an
-    assessment deadline in business days on your calendar. The end user is
-    sent the acknowledgement or the written confirmation under your brand,
-    as from the portal. `options` must be ones you offer
-    (/retail/hardship-options); a payment plan needs `instalmentAmount` and
-    `instalmentCount`, and fee or debt relief `reliefAmount`.
+    an application to assess (`status: proposed`). An application has an
+    assessment deadline in business days on your calendar. We send the end
+    user the acknowledgement or the written confirmation under your brand,
+    as the portal does.
 
-    An end user has one case at a time: while one is under assessment
+    `options` must be ones you offer (`/retail/hardship-options`). A payment
+    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
+    needs `reliefAmount`.
+
+    An end user has one case at a time. While one is under assessment
     (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first. Send an `Idempotency-Key`: it
-    is required, so a retry after a timeout replays the first answer and
-    never opens a second case or sends a second notice.
+    nothing. Assess or close that case first.
+
+    An `Idempotency-Key` is required. A retry after a timeout replays the
+    first answer and never opens a second case or sends a second notice.
 
     **Your obligations.** Opening a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
     Standard 2024 as opening it in the portal. You are responsible for
-    meeting them, and the case is recorded as made by the user who created
-    the API key.
+    meeting them. We record the case as made by the user who created the
+    API key.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpenEndUserHardshipBody):
 
     Raises:
@@ -242,7 +250,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: OpenEndUserHardshipBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OpenEndUserHardshipResponse201]:
     """ Open a Hardship Case
@@ -250,28 +258,31 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Records an arrangement agreed with the end user (`status: active`), or
-    an application to assess (`status: proposed`), which then has an
-    assessment deadline in business days on your calendar. The end user is
-    sent the acknowledgement or the written confirmation under your brand,
-    as from the portal. `options` must be ones you offer
-    (/retail/hardship-options); a payment plan needs `instalmentAmount` and
-    `instalmentCount`, and fee or debt relief `reliefAmount`.
+    an application to assess (`status: proposed`). An application has an
+    assessment deadline in business days on your calendar. We send the end
+    user the acknowledgement or the written confirmation under your brand,
+    as the portal does.
 
-    An end user has one case at a time: while one is under assessment
+    `options` must be ones you offer (`/retail/hardship-options`). A payment
+    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
+    needs `reliefAmount`.
+
+    An end user has one case at a time. While one is under assessment
     (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first. Send an `Idempotency-Key`: it
-    is required, so a retry after a timeout replays the first answer and
-    never opens a second case or sends a second notice.
+    nothing. Assess or close that case first.
+
+    An `Idempotency-Key` is required. A retry after a timeout replays the
+    first answer and never opens a second case or sends a second notice.
 
     **Your obligations.** Opening a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
     Standard 2024 as opening it in the portal. You are responsible for
-    meeting them, and the case is recorded as made by the user who created
-    the API key.
+    meeting them. We record the case as made by the user who created the
+    API key.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpenEndUserHardshipBody):
 
     Raises:
@@ -301,7 +312,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OpenEndUserHardshipBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OpenEndUserHardshipResponse201 | None:
     """ Open a Hardship Case
@@ -309,28 +320,31 @@ async def asyncio(
      >**Required Scope(s):** retail-cases:update
 
     Records an arrangement agreed with the end user (`status: active`), or
-    an application to assess (`status: proposed`), which then has an
-    assessment deadline in business days on your calendar. The end user is
-    sent the acknowledgement or the written confirmation under your brand,
-    as from the portal. `options` must be ones you offer
-    (/retail/hardship-options); a payment plan needs `instalmentAmount` and
-    `instalmentCount`, and fee or debt relief `reliefAmount`.
+    an application to assess (`status: proposed`). An application has an
+    assessment deadline in business days on your calendar. We send the end
+    user the acknowledgement or the written confirmation under your brand,
+    as the portal does.
 
-    An end user has one case at a time: while one is under assessment
+    `options` must be ones you offer (`/retail/hardship-options`). A payment
+    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
+    needs `reliefAmount`.
+
+    An end user has one case at a time. While one is under assessment
     (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first. Send an `Idempotency-Key`: it
-    is required, so a retry after a timeout replays the first answer and
-    never opens a second case or sends a second notice.
+    nothing. Assess or close that case first.
+
+    An `Idempotency-Key` is required. A retry after a timeout replays the
+    first answer and never opens a second case or sends a second notice.
 
     **Your obligations.** Opening a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
     Standard 2024 as opening it in the portal. You are responsible for
-    meeting them, and the case is recorded as made by the user who created
-    the API key.
+    meeting them. We record the case as made by the user who created the
+    API key.
 
     Args:
         end_user (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OpenEndUserHardshipBody):
 
     Raises:

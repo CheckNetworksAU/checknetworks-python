@@ -102,9 +102,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One invoice you issued to an end user, with its lines. An invoice of
-    Check Networks', a draft, one held for approval or another account's
-    answers 404.
+    Returns one invoice you issued to an end user, with its lines. It
+    answers 404 for an invoice Check Networks issued, a draft, an invoice
+    held for approval, or another account's invoice.
 
     Args:
         invoice_id (str):
@@ -139,9 +139,9 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    One invoice you issued to an end user, with its lines. An invoice of
-    Check Networks', a draft, one held for approval or another account's
-    answers 404.
+    Returns one invoice you issued to an end user, with its lines. It
+    answers 404 for an invoice Check Networks issued, a draft, an invoice
+    held for approval, or another account's invoice.
 
     Args:
         invoice_id (str):
@@ -171,9 +171,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One invoice you issued to an end user, with its lines. An invoice of
-    Check Networks', a draft, one held for approval or another account's
-    answers 404.
+    Returns one invoice you issued to an end user, with its lines. It
+    answers 404 for an invoice Check Networks issued, a draft, an invoice
+    held for approval, or another account's invoice.
 
     Args:
         invoice_id (str):
@@ -208,9 +208,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    One invoice you issued to an end user, with its lines. An invoice of
-    Check Networks', a draft, one held for approval or another account's
-    answers 404.
+    Returns one invoice you issued to an end user, with its lines. It
+    answers 404 for an invoice Check Networks issued, a draft, an invoice
+    held for approval, or another account's invoice.
 
     Args:
         invoice_id (str):

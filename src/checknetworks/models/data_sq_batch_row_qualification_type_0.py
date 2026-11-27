@@ -23,8 +23,8 @@ T = TypeVar("T", bound="DataSqBatchRowQualificationType0")
 
 @_attrs_define
 class DataSqBatchRowQualificationType0:
-    """ Once the row resolved to a location, its qualification summary in the field names of `GET /data/sq/{locId}`. Follow
-    `href` for the full qualification. Null until then, and for an unresolved row.
+    """ The row's qualification summary, once it resolves to a location. It uses the field names of `GET /data/sq/{locId}`.
+    Follow `href` for the full qualification. Null until then, and for an unresolved row.
 
         Attributes:
             id (str): The location id (LOC… or OPC…). Example: LOC000000000001.

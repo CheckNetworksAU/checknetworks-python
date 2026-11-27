@@ -152,11 +152,12 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm appointments, as the carrier's own `Appointment`
-    documents — a bare array, newest first, served from the held documents
-    (no carrier round-trip). Filter by property (`place`), your reference
-    (`externalId`), `status` (the carrier's vocabulary, e.g. RESERVED),
-    or a slot-start window (`startDateTime`/`endDateTime`).
+    Lists your Opticomm appointments as the carrier's own `Appointment`
+    documents. The answer is a bare array, newest first. We serve it from the
+    documents we hold, so there is no call to the carrier. Filter by
+    property (`place`), your reference (`externalId`), `status` (the
+    carrier's vocabulary, such as RESERVED), or a slot-start window
+    (`startDateTime` and `endDateTime`).
 
     Args:
         place (str | Unset):
@@ -203,11 +204,12 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm appointments, as the carrier's own `Appointment`
-    documents — a bare array, newest first, served from the held documents
-    (no carrier round-trip). Filter by property (`place`), your reference
-    (`externalId`), `status` (the carrier's vocabulary, e.g. RESERVED),
-    or a slot-start window (`startDateTime`/`endDateTime`).
+    Lists your Opticomm appointments as the carrier's own `Appointment`
+    documents. The answer is a bare array, newest first. We serve it from the
+    documents we hold, so there is no call to the carrier. Filter by
+    property (`place`), your reference (`externalId`), `status` (the
+    carrier's vocabulary, such as RESERVED), or a slot-start window
+    (`startDateTime` and `endDateTime`).
 
     Args:
         place (str | Unset):
@@ -249,11 +251,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm appointments, as the carrier's own `Appointment`
-    documents — a bare array, newest first, served from the held documents
-    (no carrier round-trip). Filter by property (`place`), your reference
-    (`externalId`), `status` (the carrier's vocabulary, e.g. RESERVED),
-    or a slot-start window (`startDateTime`/`endDateTime`).
+    Lists your Opticomm appointments as the carrier's own `Appointment`
+    documents. The answer is a bare array, newest first. We serve it from the
+    documents we hold, so there is no call to the carrier. Filter by
+    property (`place`), your reference (`externalId`), `status` (the
+    carrier's vocabulary, such as RESERVED), or a slot-start window
+    (`startDateTime` and `endDateTime`).
 
     Args:
         place (str | Unset):
@@ -300,11 +303,12 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Your Opticomm appointments, as the carrier's own `Appointment`
-    documents — a bare array, newest first, served from the held documents
-    (no carrier round-trip). Filter by property (`place`), your reference
-    (`externalId`), `status` (the carrier's vocabulary, e.g. RESERVED),
-    or a slot-start window (`startDateTime`/`endDateTime`).
+    Lists your Opticomm appointments as the carrier's own `Appointment`
+    documents. The answer is a bare array, newest first. We serve it from the
+    documents we hold, so there is no call to the carrier. Filter by
+    property (`place`), your reference (`externalId`), `status` (the
+    carrier's vocabulary, such as RESERVED), or a slot-start window
+    (`startDateTime` and `endDateTime`).
 
     Args:
         place (str | Unset):

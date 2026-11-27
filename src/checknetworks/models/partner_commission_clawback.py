@@ -24,8 +24,8 @@ T = TypeVar("T", bound="PartnerCommissionClawback")
 
 @_attrs_define
 class PartnerCommissionClawback:
-    """ Commission taken back because revenue it was paid on was reversed: a credit note, a write-off or a dishonoured
-    payment. It comes off the partner's next runs until `remaining` is zero.
+    """ Commission taken back because revenue it was paid on was reversed. That is a credit note, a write-off or a
+    dishonoured payment. It comes off the partner's next runs until `remaining` is zero.
 
         Attributes:
             id (UUID | Unset): The clawback's public id.

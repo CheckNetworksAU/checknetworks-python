@@ -23,9 +23,9 @@ T = TypeVar("T", bound="FaxDomainCheckInbound")
 
 @_attrs_define
 class FaxDomainCheckInbound:
-    """ Whether mail to `<number>@` the domain reaches us, from its public MX records. `ok`: delivered to us directly.
-    `forwarding`: it points elsewhere, which works if that mail is forwarded to us; send a test fax by email to be sure.
-    `fail`: no MX record. `error`: the lookup failed.
+    """ Whether mail to `<number>@` the domain reaches us, from its public MX records. `ok` means it is delivered to us
+    directly. `forwarding` means it points elsewhere. That works if the mail is forwarded to us. Send a test fax by
+    email to be sure. `fail` means there is no MX record. `error` means the lookup failed.
 
         Attributes:
             status (FaxDomainCheckInboundStatus):

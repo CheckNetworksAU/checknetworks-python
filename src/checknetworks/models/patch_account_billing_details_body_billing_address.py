@@ -38,7 +38,7 @@ class PatchAccountBillingDetailsBodyBillingAddress:
                 PatchAccountBillingDetailsBodyBillingAddressStateType2Type1 |
                 PatchAccountBillingDetailsBodyBillingAddressStateType3Type1 | Unset):
             postcode (None | str | Unset):
-            country (None | str | Unset): Left blank, an address is saved as in Australia.
+            country (None | str | Unset): If you leave it blank, we save the address as in Australia.
      """
 
     address1: None | str | Unset = UNSET

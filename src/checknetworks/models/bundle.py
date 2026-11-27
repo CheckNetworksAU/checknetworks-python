@@ -29,7 +29,8 @@ T = TypeVar("T", bound="Bundle")
 
 @_attrs_define
 class Bundle:
-    """ A bundle: data orders, numbers and a voice trunk ordered together, in sequence, as the portal's Bundles page.
+    """ A bundle of data orders, numbers and a voice trunk, ordered together in sequence. It matches the portal's Bundles
+    page.
 
         Attributes:
             id (UUID):
@@ -38,19 +39,19 @@ class Bundle:
             title (None | str):
             status (BundleStatus): `draft` until something in it has been sent, `inProgress` while its items run, then
                 `completed` or `cancelled`.
-            submitted (bool): Whether it has been submitted. A submitted bundle takes nothing more and is not rearranged;
-                the items that wait are released as the items before them complete.
+            submitted (bool): Whether it has been submitted. A submitted bundle takes nothing more and is not rearranged.
+                The items that wait are released as the items before them complete.
             submitted_at (datetime.datetime | None):
-            send_at (datetime.datetime | None): The time the bundle's submit holds it for, its draft data orders, number
-                orders and trunk alike, sent then; null when it holds nothing.
+            send_at (datetime.datetime | None): The time the bundle's submit holds it for. Its draft data orders, number
+                orders and trunk are all sent then. Null when it holds nothing.
             blocked_reason (None | str): Why the bundle could not move on at its last attempt, or null.
             end_user (None | str): The end user the bundle is for, by its public number, or null.
             total (BundleTotalType0 | None): The running total of the bundle's draft data orders at today's prices, as the
-                portal's bundle page shows it: each draft's `price` added up. A draft with no plan yet, or one your prices do
+                portal's bundle page shows it. It adds up each draft's `price`. A draft with no plan yet, or one your prices do
                 not cover, is counted in `unpricedDrafts` and left out of the sum. Number orders and the trunk are not in it.
                 Null for a key without `billing:read`.
-            draft_removal (BundleDraftRemovalType0 | None): The first date one of the bundle's drafts is removed if it is
-                not checked out, and whether Keep (`POST /bundles/{id}/keep`) can still keep any of them. Each item's
+            draft_removal (BundleDraftRemovalType0 | None): The first date one of the bundle's drafts is removed if you do
+                not check it out. It also says whether Keep (`POST /bundles/{id}/keep`) can still keep any of them. Each item's
                 `draftRemoval` has its own date. Null when none of its drafts is removed.
             items (list[BundleItem]):
             created_at (datetime.datetime):

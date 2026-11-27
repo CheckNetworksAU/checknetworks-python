@@ -29,11 +29,11 @@ T = TypeVar("T", bound="WebhookOrderAwaitingEventData")
 class WebhookOrderAwaitingEventData:
     """ 
         Attributes:
-            order_id (str | Unset): The order's id until the carrier has it: a Check Networks PND. It keeps finding the
-                order on /data/orders/{orderId} afterwards. Example: PND000000012345.
+            order_id (str | Unset): The order's id until the carrier has it. It is our PND. It keeps finding the order on
+                /data/orders/{orderId} afterwards. Example: PND000000012345.
             order_type (WebhookOrderAwaitingEventDataOrderType | Unset):
             network (WebhookOrderAwaitingEventDataNetwork | Unset):
-            location_id (str | Unset): The premises the order is for (LOC Example: LOC000079427928.
+            location_id (str | Unset): The premises the order is for (LOC # or OPC #). Example: LOC000079427928.
             order_reference (None | str | Unset): Your own reference, as supplied when the order was placed.
             status_reason (str | Unset): What the order needs from you.
             demand_type (None | str | Unset): The appointment type a technician visit for this order needs, as the order's

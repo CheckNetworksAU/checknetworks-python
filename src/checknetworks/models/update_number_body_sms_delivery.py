@@ -40,10 +40,10 @@ class UpdateNumberBodySmsDelivery:
             method (None | Unset | UpdateNumberBodySmsDeliveryMethodType1 | UpdateNumberBodySmsDeliveryMethodType2Type1 |
                 UpdateNumberBodySmsDeliveryMethodType3Type1):
             vendor (None | Unset | UpdateNumberBodySmsDeliveryVendorType1 | UpdateNumberBodySmsDeliveryVendorType2Type1 |
-                UpdateNumberBodySmsDeliveryVendorType3Type1): The webhook payload shape; `generic` when left out.
+                UpdateNumberBodySmsDeliveryVendorType3Type1): The webhook payload shape. It is `generic` when you leave it out.
             destination (None | str | Unset): The webhook URL or email address.
-            secret (None | str | Unset): The signing secret. Required for `yeastar` while none is stored; generated for
-                `generic` and `3cx` when left out.
+            secret (None | str | Unset): The signing secret. Required for `yeastar` while none is stored. For `generic` and
+                `3cx`, we generate one when you leave it out.
      """
 
     method: None | Unset | UpdateNumberBodySmsDeliveryMethodType1 | UpdateNumberBodySmsDeliveryMethodType2Type1 | UpdateNumberBodySmsDeliveryMethodType3Type1 = UNSET

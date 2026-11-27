@@ -111,10 +111,10 @@ def sync_detailed(
 
     Limit: 5 per minute for the account (domain verify), as each call makes DNS lookups.
 
-    Check the claimed domain's DNS records now. When both pass, the domain
-    is verified and the end-user portal answers on it; otherwise the
-    response says which record is missing. 404 when no claim is waiting
-    to be verified.
+    Checks the claimed domain's DNS records now. When both pass, the domain
+    is verified and the end-user portal answers on it. Otherwise the
+    response says which record is missing. It answers 404 when no claim is
+    waiting to be verified.
 
     Args:
         idempotency_key (str | Unset):
@@ -151,10 +151,10 @@ def sync(
 
     Limit: 5 per minute for the account (domain verify), as each call makes DNS lookups.
 
-    Check the claimed domain's DNS records now. When both pass, the domain
-    is verified and the end-user portal answers on it; otherwise the
-    response says which record is missing. 404 when no claim is waiting
-    to be verified.
+    Checks the claimed domain's DNS records now. When both pass, the domain
+    is verified and the end-user portal answers on it. Otherwise the
+    response says which record is missing. It answers 404 when no claim is
+    waiting to be verified.
 
     Args:
         idempotency_key (str | Unset):
@@ -186,10 +186,10 @@ async def asyncio_detailed(
 
     Limit: 5 per minute for the account (domain verify), as each call makes DNS lookups.
 
-    Check the claimed domain's DNS records now. When both pass, the domain
-    is verified and the end-user portal answers on it; otherwise the
-    response says which record is missing. 404 when no claim is waiting
-    to be verified.
+    Checks the claimed domain's DNS records now. When both pass, the domain
+    is verified and the end-user portal answers on it. Otherwise the
+    response says which record is missing. It answers 404 when no claim is
+    waiting to be verified.
 
     Args:
         idempotency_key (str | Unset):
@@ -226,10 +226,10 @@ async def asyncio(
 
     Limit: 5 per minute for the account (domain verify), as each call makes DNS lookups.
 
-    Check the claimed domain's DNS records now. When both pass, the domain
-    is verified and the end-user portal answers on it; otherwise the
-    response says which record is missing. 404 when no claim is waiting
-    to be verified.
+    Checks the claimed domain's DNS records now. When both pass, the domain
+    is verified and the end-user portal answers on it. Otherwise the
+    response says which record is missing. It answers 404 when no claim is
+    waiting to be verified.
 
     Args:
         idempotency_key (str | Unset):

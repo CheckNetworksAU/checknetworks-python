@@ -124,16 +124,17 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Save your own subject and body (Markdown) for a notice. The wording is
-    checked as in the portal, and refused with a 422 listing each problem
-    when it:
-      - drops a placeholder in `requiredContent`;
-      - uses a placeholder the notice does not offer;
-      - types a working-days timeframe as text where the notice has a
-        placeholder for it.
+    Saves your own subject and body, in Markdown, for a notice. We check the
+    wording as the portal does. A 422 lists each problem. The wording is
+    refused when it does any of these:
 
-    A notice's statutory footer is added on every send and cannot be
-    changed. To test a notice, send it to yourself from the portal.
+    - It drops a placeholder in `requiredContent`.
+    - It uses a placeholder the notice does not offer.
+    - It types a working-days timeframe as text where the notice has a
+      placeholder for it.
+
+    We add a notice's statutory footer on every send. You cannot change it. To
+    test a notice, send it to yourself from the portal.
 
     Args:
         key (str):
@@ -174,16 +175,17 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Save your own subject and body (Markdown) for a notice. The wording is
-    checked as in the portal, and refused with a 422 listing each problem
-    when it:
-      - drops a placeholder in `requiredContent`;
-      - uses a placeholder the notice does not offer;
-      - types a working-days timeframe as text where the notice has a
-        placeholder for it.
+    Saves your own subject and body, in Markdown, for a notice. We check the
+    wording as the portal does. A 422 lists each problem. The wording is
+    refused when it does any of these:
 
-    A notice's statutory footer is added on every send and cannot be
-    changed. To test a notice, send it to yourself from the portal.
+    - It drops a placeholder in `requiredContent`.
+    - It uses a placeholder the notice does not offer.
+    - It types a working-days timeframe as text where the notice has a
+      placeholder for it.
+
+    We add a notice's statutory footer on every send. You cannot change it. To
+    test a notice, send it to yourself from the portal.
 
     Args:
         key (str):
@@ -219,16 +221,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Save your own subject and body (Markdown) for a notice. The wording is
-    checked as in the portal, and refused with a 422 listing each problem
-    when it:
-      - drops a placeholder in `requiredContent`;
-      - uses a placeholder the notice does not offer;
-      - types a working-days timeframe as text where the notice has a
-        placeholder for it.
+    Saves your own subject and body, in Markdown, for a notice. We check the
+    wording as the portal does. A 422 lists each problem. The wording is
+    refused when it does any of these:
 
-    A notice's statutory footer is added on every send and cannot be
-    changed. To test a notice, send it to yourself from the portal.
+    - It drops a placeholder in `requiredContent`.
+    - It uses a placeholder the notice does not offer.
+    - It types a working-days timeframe as text where the notice has a
+      placeholder for it.
+
+    We add a notice's statutory footer on every send. You cannot change it. To
+    test a notice, send it to yourself from the portal.
 
     Args:
         key (str):
@@ -269,16 +272,17 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Save your own subject and body (Markdown) for a notice. The wording is
-    checked as in the portal, and refused with a 422 listing each problem
-    when it:
-      - drops a placeholder in `requiredContent`;
-      - uses a placeholder the notice does not offer;
-      - types a working-days timeframe as text where the notice has a
-        placeholder for it.
+    Saves your own subject and body, in Markdown, for a notice. We check the
+    wording as the portal does. A 422 lists each problem. The wording is
+    refused when it does any of these:
 
-    A notice's statutory footer is added on every send and cannot be
-    changed. To test a notice, send it to yourself from the portal.
+    - It drops a placeholder in `requiredContent`.
+    - It uses a placeholder the notice does not offer.
+    - It types a working-days timeframe as text where the notice has a
+      placeholder for it.
+
+    We add a notice's statutory footer on every send. You cannot change it. To
+    test a notice, send it to yourself from the portal.
 
     Args:
         key (str):

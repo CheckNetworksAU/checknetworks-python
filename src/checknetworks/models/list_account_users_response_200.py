@@ -26,10 +26,10 @@ T = TypeVar("T", bound="ListAccountUsersResponse200")
 class ListAccountUsersResponse200:
     """ 
         Attributes:
-            total (int | Unset): Total number of users linked to your Wholesale Account.
+            total (int | Unset): How many users your account has.
             page (int | Unset): The page number returned.
             per_page (int | Unset): The number of users per page.
-            results (list[AccountUser] | Unset): Array containing individual objects per user.
+            results (list[AccountUser] | Unset): The users on this page.
      """
 
     total: int | Unset = UNSET

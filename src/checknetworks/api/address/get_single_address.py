@@ -123,11 +123,11 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own address body, without a `result` wrapper.
+    Returns the address body in nbn's own shape, without a `result` wrapper.
 
     To try calls without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of
-    your account's [test addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of
+    your account's [test addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
     Args:
         loc_id (str):
@@ -162,11 +162,11 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own address body, without a `result` wrapper.
+    Returns the address body in nbn's own shape, without a `result` wrapper.
 
     To try calls without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of
-    your account's [test addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of
+    your account's [test addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
     Args:
         loc_id (str):
@@ -196,11 +196,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own address body, without a `result` wrapper.
+    Returns the address body in nbn's own shape, without a `result` wrapper.
 
     To try calls without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of
-    your account's [test addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of
+    your account's [test addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
     Args:
         loc_id (str):
@@ -235,11 +235,11 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Kinetix's own address body, without a `result` wrapper.
+    Returns the address body in nbn's own shape, without a `result` wrapper.
 
     To try calls without reaching the carrier, use the
-    [sandbox](https://help.checknetworks.tools/api/sandbox/) with one of
-    your account's [test addresses](https://help.checknetworks.tools/api/sandbox/#addresses).
+    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/) with one of
+    your account's [test addresses](https://api.checknetworks.tools/docs/start/sandbox/#addresses).
 
     Args:
         loc_id (str):

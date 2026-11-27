@@ -124,34 +124,38 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:sign-in
 
-    A link that signs one of the end user's logins in to your end-user
-    portal and opens the page you choose: their dashboard, their bills, one
-    bill, one service or their support tickets. Send the end user to it from
-    your own app, for example to pay by card or direct debit, which only the
-    end-user portal takes.
+    Returns a link that signs one of the end user's logins in to your
+    end-user portal. The link opens the page you choose. That can be their
+    dashboard, their bills, one bill, one service or their support tickets.
+    Send the end user to it from your own app. For example, send them there
+    to pay by card or direct debit, which only the end-user portal takes.
 
     The link works once, for 5 minutes, on your portal's own domain.
-    Opening it shows a page with a **Continue to your portal** button, and
-    only pressing the button uses the link, so a mail scanner or link
-    preview that fetches it leaves it working. It replaces the password
-    only: when the login has two-factor on, the portal
-    asks for the code first, and no page opens until it is given
-    (`twoFactor` says so). It signs in as `portalUser`, one of the end
-    user's active logins (see List End-User Logins). There is no default:
-    always name the login.
+    Opening it shows a page with a **Continue to your portal** button. Only
+    pressing the button uses the link. A mail scanner or link preview that
+    fetches the link leaves it working.
 
-    With `returnUrl`, the end user is sent there once signed in (after the
-    two-factor code, when asked for) instead of to `landing`. It must be an
-    `https` address on your own website's host or your end-user portal's
-    domain; any other is a `422`.
+    The link replaces the password only. When the login has two-factor on,
+    the portal asks for the code first, and no page opens until the end user
+    gives it. `twoFactor` tells you this.
 
-    Refused with `403` and the code `no_end_user_portal_access` when the end
-    user cannot use the portal: the portal is off or has no domain, the end
-    user is archived, or they have no active login. A `portalUser`,
-    `invoiceId` or `assignmentId` that is not theirs is a `422`.
+    It signs in as `portalUser`, one of the end user's active logins. See
+    List End-User Logins. There is no default, so always name the login.
 
-    Each link is recorded in the end user's activity, naming the API key
-    and the login.
+    With `returnUrl`, we send the end user there once they are signed in,
+    instead of to `landing`. If the portal asks for a two-factor code, that
+    comes first. `returnUrl` must be an `https` address on your own
+    website's host or your end-user portal's domain. Any other answers
+    `422`.
+
+    The call answers `403` with the code `no_end_user_portal_access` when
+    the end user cannot use the portal. That happens when the portal is off
+    or has no domain, the end user is archived, or they have no active
+    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    answers `422`.
+
+    We record each link in the end user's activity, naming the API key and
+    the login.
 
     Args:
         end_user (str):
@@ -192,34 +196,38 @@ def sync(
 
      >**Required Scope(s):** end-users:sign-in
 
-    A link that signs one of the end user's logins in to your end-user
-    portal and opens the page you choose: their dashboard, their bills, one
-    bill, one service or their support tickets. Send the end user to it from
-    your own app, for example to pay by card or direct debit, which only the
-    end-user portal takes.
+    Returns a link that signs one of the end user's logins in to your
+    end-user portal. The link opens the page you choose. That can be their
+    dashboard, their bills, one bill, one service or their support tickets.
+    Send the end user to it from your own app. For example, send them there
+    to pay by card or direct debit, which only the end-user portal takes.
 
     The link works once, for 5 minutes, on your portal's own domain.
-    Opening it shows a page with a **Continue to your portal** button, and
-    only pressing the button uses the link, so a mail scanner or link
-    preview that fetches it leaves it working. It replaces the password
-    only: when the login has two-factor on, the portal
-    asks for the code first, and no page opens until it is given
-    (`twoFactor` says so). It signs in as `portalUser`, one of the end
-    user's active logins (see List End-User Logins). There is no default:
-    always name the login.
+    Opening it shows a page with a **Continue to your portal** button. Only
+    pressing the button uses the link. A mail scanner or link preview that
+    fetches the link leaves it working.
 
-    With `returnUrl`, the end user is sent there once signed in (after the
-    two-factor code, when asked for) instead of to `landing`. It must be an
-    `https` address on your own website's host or your end-user portal's
-    domain; any other is a `422`.
+    The link replaces the password only. When the login has two-factor on,
+    the portal asks for the code first, and no page opens until the end user
+    gives it. `twoFactor` tells you this.
 
-    Refused with `403` and the code `no_end_user_portal_access` when the end
-    user cannot use the portal: the portal is off or has no domain, the end
-    user is archived, or they have no active login. A `portalUser`,
-    `invoiceId` or `assignmentId` that is not theirs is a `422`.
+    It signs in as `portalUser`, one of the end user's active logins. See
+    List End-User Logins. There is no default, so always name the login.
 
-    Each link is recorded in the end user's activity, naming the API key
-    and the login.
+    With `returnUrl`, we send the end user there once they are signed in,
+    instead of to `landing`. If the portal asks for a two-factor code, that
+    comes first. `returnUrl` must be an `https` address on your own
+    website's host or your end-user portal's domain. Any other answers
+    `422`.
+
+    The call answers `403` with the code `no_end_user_portal_access` when
+    the end user cannot use the portal. That happens when the portal is off
+    or has no domain, the end user is archived, or they have no active
+    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    answers `422`.
+
+    We record each link in the end user's activity, naming the API key and
+    the login.
 
     Args:
         end_user (str):
@@ -255,34 +263,38 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:sign-in
 
-    A link that signs one of the end user's logins in to your end-user
-    portal and opens the page you choose: their dashboard, their bills, one
-    bill, one service or their support tickets. Send the end user to it from
-    your own app, for example to pay by card or direct debit, which only the
-    end-user portal takes.
+    Returns a link that signs one of the end user's logins in to your
+    end-user portal. The link opens the page you choose. That can be their
+    dashboard, their bills, one bill, one service or their support tickets.
+    Send the end user to it from your own app. For example, send them there
+    to pay by card or direct debit, which only the end-user portal takes.
 
     The link works once, for 5 minutes, on your portal's own domain.
-    Opening it shows a page with a **Continue to your portal** button, and
-    only pressing the button uses the link, so a mail scanner or link
-    preview that fetches it leaves it working. It replaces the password
-    only: when the login has two-factor on, the portal
-    asks for the code first, and no page opens until it is given
-    (`twoFactor` says so). It signs in as `portalUser`, one of the end
-    user's active logins (see List End-User Logins). There is no default:
-    always name the login.
+    Opening it shows a page with a **Continue to your portal** button. Only
+    pressing the button uses the link. A mail scanner or link preview that
+    fetches the link leaves it working.
 
-    With `returnUrl`, the end user is sent there once signed in (after the
-    two-factor code, when asked for) instead of to `landing`. It must be an
-    `https` address on your own website's host or your end-user portal's
-    domain; any other is a `422`.
+    The link replaces the password only. When the login has two-factor on,
+    the portal asks for the code first, and no page opens until the end user
+    gives it. `twoFactor` tells you this.
 
-    Refused with `403` and the code `no_end_user_portal_access` when the end
-    user cannot use the portal: the portal is off or has no domain, the end
-    user is archived, or they have no active login. A `portalUser`,
-    `invoiceId` or `assignmentId` that is not theirs is a `422`.
+    It signs in as `portalUser`, one of the end user's active logins. See
+    List End-User Logins. There is no default, so always name the login.
 
-    Each link is recorded in the end user's activity, naming the API key
-    and the login.
+    With `returnUrl`, we send the end user there once they are signed in,
+    instead of to `landing`. If the portal asks for a two-factor code, that
+    comes first. `returnUrl` must be an `https` address on your own
+    website's host or your end-user portal's domain. Any other answers
+    `422`.
+
+    The call answers `403` with the code `no_end_user_portal_access` when
+    the end user cannot use the portal. That happens when the portal is off
+    or has no domain, the end user is archived, or they have no active
+    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    answers `422`.
+
+    We record each link in the end user's activity, naming the API key and
+    the login.
 
     Args:
         end_user (str):
@@ -323,34 +335,38 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:sign-in
 
-    A link that signs one of the end user's logins in to your end-user
-    portal and opens the page you choose: their dashboard, their bills, one
-    bill, one service or their support tickets. Send the end user to it from
-    your own app, for example to pay by card or direct debit, which only the
-    end-user portal takes.
+    Returns a link that signs one of the end user's logins in to your
+    end-user portal. The link opens the page you choose. That can be their
+    dashboard, their bills, one bill, one service or their support tickets.
+    Send the end user to it from your own app. For example, send them there
+    to pay by card or direct debit, which only the end-user portal takes.
 
     The link works once, for 5 minutes, on your portal's own domain.
-    Opening it shows a page with a **Continue to your portal** button, and
-    only pressing the button uses the link, so a mail scanner or link
-    preview that fetches it leaves it working. It replaces the password
-    only: when the login has two-factor on, the portal
-    asks for the code first, and no page opens until it is given
-    (`twoFactor` says so). It signs in as `portalUser`, one of the end
-    user's active logins (see List End-User Logins). There is no default:
-    always name the login.
+    Opening it shows a page with a **Continue to your portal** button. Only
+    pressing the button uses the link. A mail scanner or link preview that
+    fetches the link leaves it working.
 
-    With `returnUrl`, the end user is sent there once signed in (after the
-    two-factor code, when asked for) instead of to `landing`. It must be an
-    `https` address on your own website's host or your end-user portal's
-    domain; any other is a `422`.
+    The link replaces the password only. When the login has two-factor on,
+    the portal asks for the code first, and no page opens until the end user
+    gives it. `twoFactor` tells you this.
 
-    Refused with `403` and the code `no_end_user_portal_access` when the end
-    user cannot use the portal: the portal is off or has no domain, the end
-    user is archived, or they have no active login. A `portalUser`,
-    `invoiceId` or `assignmentId` that is not theirs is a `422`.
+    It signs in as `portalUser`, one of the end user's active logins. See
+    List End-User Logins. There is no default, so always name the login.
 
-    Each link is recorded in the end user's activity, naming the API key
-    and the login.
+    With `returnUrl`, we send the end user there once they are signed in,
+    instead of to `landing`. If the portal asks for a two-factor code, that
+    comes first. `returnUrl` must be an `https` address on your own
+    website's host or your end-user portal's domain. Any other answers
+    `422`.
+
+    The call answers `403` with the code `no_end_user_portal_access` when
+    the end user cannot use the portal. That happens when the portal is off
+    or has no domain, the end user is archived, or they have no active
+    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    answers `422`.
+
+    We record each link in the end user's activity, naming the API key and
+    the login.
 
     Args:
         end_user (str):

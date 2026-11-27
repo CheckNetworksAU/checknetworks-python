@@ -27,13 +27,14 @@ class RecordEndUserSafetySupportAdvisedResponse200:
     """ 
         Attributes:
             result (EndUserSafetyRecord | Unset): A family violence safety record on an end user (F2025L00664). Legal
-                obligations attach to this data: see the End users safety help page. While
-                one is active with `suppressContactDisclosure`, the end user's contacts are
-                masked on every other read. The record's own safe contacts (the safe
-                number, email and postal address) are masked on every read of it, this one
-                included: `safeContactNumber`, `safeContactEmail` and `safePostalAddress`
-                are always null here, `safeContactsMasked` says whether any is recorded,
-                and only `POST /end-users/{endUser}/safety-records/{recordId}/safe-contacts/reveal`
+                obligations attach to this data. See the End users safety help page. While
+                a record is active with `suppressContactDisclosure`, the end user's
+                contacts are masked on every other read. The record's own safe contacts
+                are the safe number, email and postal address. They are masked on every
+                read of the record, this one included. `safeContactNumber`,
+                `safeContactEmail` and `safePostalAddress` are always null here.
+                `safeContactsMasked` says whether any is recorded. Only
+                `POST /end-users/{endUser}/safety-records/{recordId}/safe-contacts/reveal`
                 returns them.
      """
 

@@ -129,23 +129,23 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set or clear your default markup, your markups by product type, or
+    Sets or clears your default markup, your markups by product type, or
     both. A product you have not priced bills at what we charge you plus
-    its type's markup, else the default markup. With neither, a product you
-    have not priced bills nothing, and its end user's invoice is held for
+    its type's markup, or else the default markup. With neither, a product
+    you have not priced bills nothing, and its end user's invoice is held for
     you to approve. A price you set for a product or a service always wins
     over a markup.
 
     A call with no call plan bills at what we charged you for it plus its
-    call category's markup (such as `au_mobile_calls`), else the default
-    markup; a call plan always wins. Send at least one of the two fields; one you leave out stays as it
-    is.
+    call category's markup, such as `au_mobile_calls`, or else the default
+    markup. A call plan always wins. Send at least one of the two fields. A
+    field you leave out stays as it is.
 
     While you bill your end users, clearing the default or a type's markup
     is `422` on `defaultMarkupPct` when it would leave a live service of an
-    end user you bill with nothing to price it. The error counts them and
-    names up to five; nothing is changed. Both fields are checked together,
-    so a type's markup set in the same request counts.
+    end user you bill with nothing to price it. The error counts those
+    services and names up to five. Nothing is changed. We check both fields
+    together, so a type's markup set in the same request counts.
 
     Args:
         idempotency_key (str | Unset):
@@ -183,23 +183,23 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Set or clear your default markup, your markups by product type, or
+    Sets or clears your default markup, your markups by product type, or
     both. A product you have not priced bills at what we charge you plus
-    its type's markup, else the default markup. With neither, a product you
-    have not priced bills nothing, and its end user's invoice is held for
+    its type's markup, or else the default markup. With neither, a product
+    you have not priced bills nothing, and its end user's invoice is held for
     you to approve. A price you set for a product or a service always wins
     over a markup.
 
     A call with no call plan bills at what we charged you for it plus its
-    call category's markup (such as `au_mobile_calls`), else the default
-    markup; a call plan always wins. Send at least one of the two fields; one you leave out stays as it
-    is.
+    call category's markup, such as `au_mobile_calls`, or else the default
+    markup. A call plan always wins. Send at least one of the two fields. A
+    field you leave out stays as it is.
 
     While you bill your end users, clearing the default or a type's markup
     is `422` on `defaultMarkupPct` when it would leave a live service of an
-    end user you bill with nothing to price it. The error counts them and
-    names up to five; nothing is changed. Both fields are checked together,
-    so a type's markup set in the same request counts.
+    end user you bill with nothing to price it. The error counts those
+    services and names up to five. Nothing is changed. We check both fields
+    together, so a type's markup set in the same request counts.
 
     Args:
         idempotency_key (str | Unset):
@@ -232,23 +232,23 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Set or clear your default markup, your markups by product type, or
+    Sets or clears your default markup, your markups by product type, or
     both. A product you have not priced bills at what we charge you plus
-    its type's markup, else the default markup. With neither, a product you
-    have not priced bills nothing, and its end user's invoice is held for
+    its type's markup, or else the default markup. With neither, a product
+    you have not priced bills nothing, and its end user's invoice is held for
     you to approve. A price you set for a product or a service always wins
     over a markup.
 
     A call with no call plan bills at what we charged you for it plus its
-    call category's markup (such as `au_mobile_calls`), else the default
-    markup; a call plan always wins. Send at least one of the two fields; one you leave out stays as it
-    is.
+    call category's markup, such as `au_mobile_calls`, or else the default
+    markup. A call plan always wins. Send at least one of the two fields. A
+    field you leave out stays as it is.
 
     While you bill your end users, clearing the default or a type's markup
     is `422` on `defaultMarkupPct` when it would leave a live service of an
-    end user you bill with nothing to price it. The error counts them and
-    names up to five; nothing is changed. Both fields are checked together,
-    so a type's markup set in the same request counts.
+    end user you bill with nothing to price it. The error counts those
+    services and names up to five. Nothing is changed. We check both fields
+    together, so a type's markup set in the same request counts.
 
     Args:
         idempotency_key (str | Unset):
@@ -286,23 +286,23 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Set or clear your default markup, your markups by product type, or
+    Sets or clears your default markup, your markups by product type, or
     both. A product you have not priced bills at what we charge you plus
-    its type's markup, else the default markup. With neither, a product you
-    have not priced bills nothing, and its end user's invoice is held for
+    its type's markup, or else the default markup. With neither, a product
+    you have not priced bills nothing, and its end user's invoice is held for
     you to approve. A price you set for a product or a service always wins
     over a markup.
 
     A call with no call plan bills at what we charged you for it plus its
-    call category's markup (such as `au_mobile_calls`), else the default
-    markup; a call plan always wins. Send at least one of the two fields; one you leave out stays as it
-    is.
+    call category's markup, such as `au_mobile_calls`, or else the default
+    markup. A call plan always wins. Send at least one of the two fields. A
+    field you leave out stays as it is.
 
     While you bill your end users, clearing the default or a type's markup
     is `422` on `defaultMarkupPct` when it would leave a live service of an
-    end user you bill with nothing to price it. The error counts them and
-    names up to five; nothing is changed. Both fields are checked together,
-    so a type's markup set in the same request counts.
+    end user you bill with nothing to price it. The error counts those
+    services and names up to five. Nothing is changed. We check both fields
+    together, so a type's markup set in the same request counts.
 
     Args:
         idempotency_key (str | Unset):

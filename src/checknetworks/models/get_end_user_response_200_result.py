@@ -47,8 +47,9 @@ class GetEndUserResponse200Result:
             end_user (str): The end user's number. Every end-user call names the end user by it. Example: 820412.
             type_ (EndUserType):
             name (str): The person's name, or the contact name for a business. Example: Jane Citizen.
-            status (EndUserStatus): `suspended`: its voice services are cut off (a 000 call still goes
-                through). `archived`: a former end user, put away; it can be restored.
+            status (EndUserStatus): `suspended` means its voice services are cut off. A 000 call still goes
+                through. `archived` means a former end user, put away. You can restore
+                it.
             contacts_masked (bool): True while a family violence safety record withholds the contacts and addresses below.
             invoice_delivery (EndUserInvoiceDelivery):
             usage_notification_method (EndUserUsageNotificationMethod): How the end user is told about their data usage.
@@ -66,8 +67,8 @@ class GetEndUserResponse200Result:
                 user by it with `GET /end-users?externalRef=`. Example: CRM-10442.
             suspend_reason (None | str | Unset): The reason given when it was suspended. Null unless `status` is
                 `suspended`.
-            last_verified_at (datetime.datetime | None | Unset): When a one-time code sent to the end user last proved who
-                was on the call (`POST /end-users/{endUser}/verification-codes`). Nothing requires it.
+            last_verified_at (datetime.datetime | None | Unset): When a one-time code we sent to the end user last proved
+                who was on the call. You send the code with `POST /end-users/{endUser}/verification-codes`. Nothing requires it.
             email (None | str | Unset):
             phone (None | str | Unset):
             alt_contact_name (None | str | Unset): Another person to contact.
@@ -80,13 +81,13 @@ class GetEndUserResponse200Result:
             payment_terms_days (int | None | Unset): Days to pay their bills. Null uses your default.
             invoice_format (EndUserInvoiceFormatType1 | EndUserInvoiceFormatType2Type1 | EndUserInvoiceFormatType3Type1 |
                 None | Unset): Summary or detailed bills. Null uses your default.
-            timezone (None | str | Unset): The end user's own time zone: their bills are cut on it, and their
+            timezone (None | str | Unset): The end user's own time zone. Their bills are cut on it, and their
                 portal shows times in it. Null is your zone. Change it with
-                `PATCH /end-users/{endUser}`; a change applies from their next billing
+                `PATCH /end-users/{endUser}`. A change applies from their next billing
                 period.
                  Example: Australia/Perth.
             credit_limit (None | str | Unset): A credit limit for your own records, in dollars including GST. Nothing
-                reads it: it stops no call and no service. Null is none.
+                reads it. It stops no call and no service. Null is none.
                  Example: 500.00.
             spend_limit (None | str | Unset): A monthly spend limit, in dollars including GST. The end user is
                 emailed when the month's bill reaches 50, 85 and 100 per cent of it.

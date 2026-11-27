@@ -124,24 +124,25 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceIncidentsResponse200]:
     """ List a Service's Outages, Planned Work and Degradations
 
-     Is anything wrong at this service right now? Three lists in one answer,
-    as your portal's service page shows them, on either network:
+     Tells you whether anything is wrong at this service right now. It
+    returns three lists in one answer, as your portal's service page shows
+    them, on either network.
 
     - `outages`: the entries on our outage register that cover the service's
       address, in the shape `GET /outages` gives. Each carries what you need
-      to report it: `cause`, `premisesAffected`, and `serviceCounts`, the
-      count of services hit by each affected type (null for a type we have
-      no count of), and `updates`, each update we posted on it with its
-      time, newest last.
+      to report it. That is `cause`, `premisesAffected`, `serviceCounts` and
+      `updates`. `serviceCounts` is the count of services hit by each
+      affected type, and is null for a type we have no count of. `updates`
+      is each update we posted on it, with its time, newest last.
     - `plannedWork`: the maintenance windows you were sent notice of whose
       area takes in the service's address. A window that names no area
       covers every service it was noticed for.
     - `degradations`: the Potential Service Degradations at the service's
-      point of interconnect: slower at peak, not down.
+      point of interconnect. The service is slower at peak, not down.
 
-    Open ones only by default. `include=resolved` adds those resolved in the
-    last 30 days. A service with nothing on it answers three empty lists.
-    Every time is UTC.
+    You get open ones only by default. `include=resolved` adds those
+    resolved in the last 30 days. A service with nothing on it answers three
+    empty lists. Every time is UTC.
 
     Args:
         ref (str):
@@ -177,24 +178,25 @@ def sync(
 ) -> Error | GetDataServiceIncidentsResponse200 | None:
     """ List a Service's Outages, Planned Work and Degradations
 
-     Is anything wrong at this service right now? Three lists in one answer,
-    as your portal's service page shows them, on either network:
+     Tells you whether anything is wrong at this service right now. It
+    returns three lists in one answer, as your portal's service page shows
+    them, on either network.
 
     - `outages`: the entries on our outage register that cover the service's
       address, in the shape `GET /outages` gives. Each carries what you need
-      to report it: `cause`, `premisesAffected`, and `serviceCounts`, the
-      count of services hit by each affected type (null for a type we have
-      no count of), and `updates`, each update we posted on it with its
-      time, newest last.
+      to report it. That is `cause`, `premisesAffected`, `serviceCounts` and
+      `updates`. `serviceCounts` is the count of services hit by each
+      affected type, and is null for a type we have no count of. `updates`
+      is each update we posted on it, with its time, newest last.
     - `plannedWork`: the maintenance windows you were sent notice of whose
       area takes in the service's address. A window that names no area
       covers every service it was noticed for.
     - `degradations`: the Potential Service Degradations at the service's
-      point of interconnect: slower at peak, not down.
+      point of interconnect. The service is slower at peak, not down.
 
-    Open ones only by default. `include=resolved` adds those resolved in the
-    last 30 days. A service with nothing on it answers three empty lists.
-    Every time is UTC.
+    You get open ones only by default. `include=resolved` adds those
+    resolved in the last 30 days. A service with nothing on it answers three
+    empty lists. Every time is UTC.
 
     Args:
         ref (str):
@@ -225,24 +227,25 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceIncidentsResponse200]:
     """ List a Service's Outages, Planned Work and Degradations
 
-     Is anything wrong at this service right now? Three lists in one answer,
-    as your portal's service page shows them, on either network:
+     Tells you whether anything is wrong at this service right now. It
+    returns three lists in one answer, as your portal's service page shows
+    them, on either network.
 
     - `outages`: the entries on our outage register that cover the service's
       address, in the shape `GET /outages` gives. Each carries what you need
-      to report it: `cause`, `premisesAffected`, and `serviceCounts`, the
-      count of services hit by each affected type (null for a type we have
-      no count of), and `updates`, each update we posted on it with its
-      time, newest last.
+      to report it. That is `cause`, `premisesAffected`, `serviceCounts` and
+      `updates`. `serviceCounts` is the count of services hit by each
+      affected type, and is null for a type we have no count of. `updates`
+      is each update we posted on it, with its time, newest last.
     - `plannedWork`: the maintenance windows you were sent notice of whose
       area takes in the service's address. A window that names no area
       covers every service it was noticed for.
     - `degradations`: the Potential Service Degradations at the service's
-      point of interconnect: slower at peak, not down.
+      point of interconnect. The service is slower at peak, not down.
 
-    Open ones only by default. `include=resolved` adds those resolved in the
-    last 30 days. A service with nothing on it answers three empty lists.
-    Every time is UTC.
+    You get open ones only by default. `include=resolved` adds those
+    resolved in the last 30 days. A service with nothing on it answers three
+    empty lists. Every time is UTC.
 
     Args:
         ref (str):
@@ -278,24 +281,25 @@ async def asyncio(
 ) -> Error | GetDataServiceIncidentsResponse200 | None:
     """ List a Service's Outages, Planned Work and Degradations
 
-     Is anything wrong at this service right now? Three lists in one answer,
-    as your portal's service page shows them, on either network:
+     Tells you whether anything is wrong at this service right now. It
+    returns three lists in one answer, as your portal's service page shows
+    them, on either network.
 
     - `outages`: the entries on our outage register that cover the service's
       address, in the shape `GET /outages` gives. Each carries what you need
-      to report it: `cause`, `premisesAffected`, and `serviceCounts`, the
-      count of services hit by each affected type (null for a type we have
-      no count of), and `updates`, each update we posted on it with its
-      time, newest last.
+      to report it. That is `cause`, `premisesAffected`, `serviceCounts` and
+      `updates`. `serviceCounts` is the count of services hit by each
+      affected type, and is null for a type we have no count of. `updates`
+      is each update we posted on it, with its time, newest last.
     - `plannedWork`: the maintenance windows you were sent notice of whose
       area takes in the service's address. A window that names no area
       covers every service it was noticed for.
     - `degradations`: the Potential Service Degradations at the service's
-      point of interconnect: slower at peak, not down.
+      point of interconnect. The service is slower at peak, not down.
 
-    Open ones only by default. `include=resolved` adds those resolved in the
-    last 30 days. A service with nothing on it answers three empty lists.
-    Every time is UTC.
+    You get open ones only by default. `include=resolved` adds those
+    resolved in the last 30 days. A service with nothing on it answers three
+    empty lists. Every time is UTC.
 
     Args:
         ref (str):

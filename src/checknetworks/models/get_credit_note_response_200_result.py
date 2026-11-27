@@ -35,12 +35,12 @@ class GetCreditNoteResponse200Result:
                 01jd3z8b2c4d6f8g0h2j4k6m8n.
             created_at (datetime.datetime | None | Unset): When the credit note was created, in UTC.
             updated_at (datetime.datetime | None | Unset): When the credit note last changed, in UTC.
-            type_ (GetCreditNoteResponse200ResultType | Unset): Always `credit_note`, the discriminator matching the `type`
-                field on invoice rows.
+            type_ (GetCreditNoteResponse200ResultType | Unset): Always `credit_note`. It matches the `type` field on invoice
+                rows.
             credit_note_number (str | Unset):  Example: CN-000045.
             status (GetCreditNoteResponse200ResultStatus | Unset):
-            total (str | Unset): Credit-note total with GST. Deprecated: read `totalIncGst`. Example: 12.50.
-            tax (str | Unset): The GST. Deprecated: read `totalGst`. Example: 1.14.
+            total (str | Unset): The credit note total with GST. Deprecated, so read `totalIncGst`. Example: 12.50.
+            tax (str | Unset): The GST. Deprecated, so read `totalGst`. Example: 1.14.
             total_ex_gst (str | Unset):  Example: 11.36.
             total_gst (str | Unset):  Example: 1.14.
             total_inc_gst (str | Unset):  Example: 12.50.

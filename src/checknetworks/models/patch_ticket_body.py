@@ -32,15 +32,15 @@ class PatchTicketBody:
 
         Attributes:
             status (PatchTicketBodyStatus | Unset): Required unless the request sends `externalRef` or `metadata`.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
-                replaces the one held; `{}` or null clears it.
+                replaces the one we hold. `{}` or null clears it.
             complaint_outcome (PatchTicketBodyComplaintOutcome | Unset): The outcome recorded when resolving a complaint.
-                Default `resolved`; ignored for other tickets.
+                The default is `resolved`. It is ignored for other tickets.
             comment (str | Unset): A public reply posted with the status change.
      """
 

@@ -132,19 +132,19 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Send only the fields to change; the others are kept. The address that
-    results is checked whole, as on create. A change to an address your
-    numbers are listed at is lodged with the emergency register for each of
+    Send only the fields to change. The others are kept. We check the
+    resulting address as a whole, as on create. If your numbers are listed at
+    this address, we lodge the change with the emergency register for each of
     them.
 
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services are given for a number, with the
+        body (EmergencyAddress): The address emergency services get for a number, with the
             customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing, and every Australian number needs one linked before it can be
+            Number Database) listing. Every Australian number needs one linked before it can be
             routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. Fields are the IPND's own, with its lengths.
+            /numbers/{number}`. The fields and their lengths are the IPND's own.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,19 +180,19 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Send only the fields to change; the others are kept. The address that
-    results is checked whole, as on create. A change to an address your
-    numbers are listed at is lodged with the emergency register for each of
+    Send only the fields to change. The others are kept. We check the
+    resulting address as a whole, as on create. If your numbers are listed at
+    this address, we lodge the change with the emergency register for each of
     them.
 
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services are given for a number, with the
+        body (EmergencyAddress): The address emergency services get for a number, with the
             customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing, and every Australian number needs one linked before it can be
+            Number Database) listing. Every Australian number needs one linked before it can be
             routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. Fields are the IPND's own, with its lengths.
+            /numbers/{number}`. The fields and their lengths are the IPND's own.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -223,19 +223,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Send only the fields to change; the others are kept. The address that
-    results is checked whole, as on create. A change to an address your
-    numbers are listed at is lodged with the emergency register for each of
+    Send only the fields to change. The others are kept. We check the
+    resulting address as a whole, as on create. If your numbers are listed at
+    this address, we lodge the change with the emergency register for each of
     them.
 
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services are given for a number, with the
+        body (EmergencyAddress): The address emergency services get for a number, with the
             customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing, and every Australian number needs one linked before it can be
+            Number Database) listing. Every Australian number needs one linked before it can be
             routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. Fields are the IPND's own, with its lengths.
+            /numbers/{number}`. The fields and their lengths are the IPND's own.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -271,19 +271,19 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Send only the fields to change; the others are kept. The address that
-    results is checked whole, as on create. A change to an address your
-    numbers are listed at is lodged with the emergency register for each of
+    Send only the fields to change. The others are kept. We check the
+    resulting address as a whole, as on create. If your numbers are listed at
+    this address, we lodge the change with the emergency register for each of
     them.
 
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services are given for a number, with the
+        body (EmergencyAddress): The address emergency services get for a number, with the
             customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing, and every Australian number needs one linked before it can be
+            Number Database) listing. Every Australian number needs one linked before it can be
             routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. Fields are the IPND's own, with its lengths.
+            /numbers/{number}`. The fields and their lengths are the IPND's own.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

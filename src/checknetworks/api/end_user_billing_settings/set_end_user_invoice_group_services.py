@@ -113,9 +113,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Make the group's services exactly this list, as
-    `PUT /account/invoice-groups/{groupId}/services` does. Only this end
-    user's own services can be listed; any other answers `422`.
+    Makes the group's services exactly the list you send. It works as
+    `PUT /account/invoice-groups/{groupId}/services` does. You can list only
+    this end user's own services. Any other service answers `422`.
 
     Args:
         end_user (str):
@@ -159,9 +159,9 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Make the group's services exactly this list, as
-    `PUT /account/invoice-groups/{groupId}/services` does. Only this end
-    user's own services can be listed; any other answers `422`.
+    Makes the group's services exactly the list you send. It works as
+    `PUT /account/invoice-groups/{groupId}/services` does. You can list only
+    this end user's own services. Any other service answers `422`.
 
     Args:
         end_user (str):
@@ -200,9 +200,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Make the group's services exactly this list, as
-    `PUT /account/invoice-groups/{groupId}/services` does. Only this end
-    user's own services can be listed; any other answers `422`.
+    Makes the group's services exactly the list you send. It works as
+    `PUT /account/invoice-groups/{groupId}/services` does. You can list only
+    this end user's own services. Any other service answers `422`.
 
     Args:
         end_user (str):
@@ -246,9 +246,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Make the group's services exactly this list, as
-    `PUT /account/invoice-groups/{groupId}/services` does. Only this end
-    user's own services can be listed; any other answers `422`.
+    Makes the group's services exactly the list you send. It works as
+    `PUT /account/invoice-groups/{groupId}/services` does. You can list only
+    this end user's own services. Any other service answers `422`.
 
     Args:
         end_user (str):

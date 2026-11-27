@@ -141,8 +141,8 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of one version's destinations, by name then
-    prefix. Without `version`, the working version: the draft, else the
-    version in effect, else the latest.
+    prefix. Without `version`, you get the working version. That is the draft,
+    or else the version in effect, or else the latest.
 
     Args:
         plan_id (UUID):
@@ -190,8 +190,8 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of one version's destinations, by name then
-    prefix. Without `version`, the working version: the draft, else the
-    version in effect, else the latest.
+    prefix. Without `version`, you get the working version. That is the draft,
+    or else the version in effect, or else the latest.
 
     Args:
         plan_id (UUID):
@@ -234,8 +234,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of one version's destinations, by name then
-    prefix. Without `version`, the working version: the draft, else the
-    version in effect, else the latest.
+    prefix. Without `version`, you get the working version. That is the draft,
+    or else the version in effect, or else the latest.
 
     Args:
         plan_id (UUID):
@@ -283,8 +283,8 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns a paginated list of one version's destinations, by name then
-    prefix. Without `version`, the working version: the draft, else the
-    version in effect, else the latest.
+    prefix. Without `version`, you get the working version. That is the draft,
+    or else the version in effect, or else the latest.
 
     Args:
         plan_id (UUID):

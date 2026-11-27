@@ -33,54 +33,57 @@ class ErrorError:
     """ 
         Attributes:
             status (int): HTTP status code for the error. Example: 404.
-            code (ErrorErrorCode): A stable code to branch on; `reason` is free text and may change. Each has an entry at
-                `docUrl` saying what to do. A refusal says why: `key_revoked`, `key_expired`, `secret_rotated`, `scopes_changed`
-                and `missing_scope` need a new key, token or scope; `ip_not_allowed` needs the caller's address on the key's
-                allowlist; `account_suspended` and `account_inactive` need a person on your side; `owner_protected` is a change
-                to an Owner (name, email, role, two-factor or removal), which a key, acting as an Admin, may never make;
-                `app_disabled` and `app_access_revoked` (an OAuth app's token) mean the app must be connected again;
-                `idempotency_in_progress` (with `Retry-After`) means retry later, and `idempotency_key_reused` means send the
-                new request under a new key. The `carrier_` codes and the five before them are the canonical carrier errors, the
-                same whichever carrier refused: `address_not_serviceable`, `duplicate_order`, `insufficient_capacity`,
-                `auth_validation_failed`, `customer_authority_required` and `charge_acknowledgement_required` are a carrier
-                refusing the request on its merits; `carrier_bad_request` is a carrier refusing it for any other reason (its own
-                code is in `carrierCode`); `carrier_unauthenticated`, `carrier_rate_limited` and `carrier_unavailable` are our
-                link to the carrier failing, so retry later; `carrier_unknown` is a carrier failure we could not classify.
-                `caller_id_authorisation_required` is a trunk's caller ID that your account neither holds nor has had approved:
-                ask for it with `POST /caller-id-authorisations`. `hold_expired` is a number order naming a hold that has run
-                out: hold the number again. `no_end_user_portal_access` is a sign-in link asked for an end user who cannot use
-                the end-user portal. `sender_not_approved` is a `POST /sms` from a sender your account has no approval for:
-                request one with `POST /sms/senders`. `emergency_call` is a hang-up refused because the call is to 000, 112 or
-                106. `sq_batch_allowance_exceeded` is a qualification batch over your account's allowance: `remainingRows` says
-                how many rows you may still send today. `no_live_session` is a session reset with nothing connected to drop, and
-                `session_not_resettable` one on a network where a reset is not possible. `res_line_needs_number` is a change
-                that would leave a Res Line with no number: `resLines` names each line, and the request is sent again with a
-                `resLineResolutions` choice for each. `bundle_draft_limit` is a data order for a bundle that already holds as
-                many draft orders as one may: send or remove some of its drafts, or start another bundle. New codes may be
-                added: treat an unknown code by its `status`. Example: not_found.
+            code (ErrorErrorCode): A stable code to branch on. `reason` is free text and may change. Each code has an entry
+                at `docUrl` saying what to do. A refusal says why. `key_revoked`, `key_expired`, `secret_rotated`,
+                `scopes_changed` and `missing_scope` need a new key, token or scope. `ip_not_allowed` needs the caller's address
+                on the key's allowlist. `account_suspended` and `account_inactive` need a person on your side.
+                `end_user_keys_off` is a key limited to one end user while their provider has API keys switched off for them.
+                `owner_protected` is a change to an Owner, which a key, acting as an Admin, may never make. That covers an
+                Owner's name, email, role, two-factor or removal. `app_disabled` and `app_access_revoked` mean the app must be
+                connected again. Both come from an OAuth app's token. `idempotency_in_progress` comes with `Retry-After` and
+                means retry later. `idempotency_key_reused` means send the new request under a new key. The `carrier_` codes and
+                the five before them are the canonical carrier errors. They are the same whichever carrier refused.
+                `address_not_serviceable`, `duplicate_order`, `insufficient_capacity`, `auth_validation_failed`,
+                `customer_authority_required` and `charge_acknowledgement_required` mean a carrier refused the request on its
+                merits. `carrier_bad_request` means a carrier refused it for any other reason, and its own code is in
+                `carrierCode`. `carrier_unauthenticated`, `carrier_rate_limited` and `carrier_unavailable` mean our link to the
+                carrier failed, so retry later. `carrier_unknown` is a carrier failure we could not classify.
+                `caller_id_authorisation_required` means a trunk's caller ID is one your account neither holds nor has had
+                approved. Ask for it with `POST /caller-id-authorisations`. `hold_expired` means a number order named a hold
+                that has run out. Hold the number again. `no_end_user_portal_access` means you asked for a sign-in link for an
+                end user who cannot use the end-user portal. `sender_not_approved` means a `POST /sms` or `POST /sms/bulk` used
+                a sender your account has no approval for. Request one with `POST /sms/senders`. `emergency_call` means we
+                refused a hang-up because the call is to 000, 112 or 106. `sq_batch_allowance_exceeded` means a qualification
+                batch is over your account's allowance. `remainingRows` says how many rows you may still send today.
+                `no_live_session` means you asked for a session reset with nothing connected to drop. `session_not_resettable`
+                means you asked for one on a network where a reset is not possible. `res_line_needs_number` means a change would
+                leave a Res Line with no number. `resLines` names each line. Send the request again with a `resLineResolutions`
+                choice for each. `bundle_draft_limit` means you sent a data order for a bundle that already holds as many draft
+                orders as one may. Send or remove some of its drafts, or start another bundle. We may add codes. Treat an
+                unknown code by its `status`. Example: not_found.
             reason (str): Client-friendly reason for the error. Example: Resource not found..
             message_id (str | Unset): This request's id, the same as the `CN-Message-Id` response header. Quote it to
                 support. Example: 01JD3Q5V8Y6W2K4N7R9T1B3C5E.
-            doc_url (str | Unset): The `code`'s entry on the error reference page. Example:
-                https://help.checknetworks.tools/api/errors/#not_found.
-            carrier_code (str | Unset): The upstream carrier's own error code, where the failure was a carrier rejection of
-                the request (e.g. NBN's RJ002003 or 001013). Absent when the error did not originate at a carrier. Example:
+            doc_url (str | Unset): The `code`'s entry on the developer site's errors page. Example:
+                https://api.checknetworks.tools/docs/concepts/errors/#not_found.
+            carrier_code (str | Unset): The carrier's own error code, where the failure was a carrier rejection of the
+                request. Examples are NBN's RJ002003 and 001013. Absent when the error did not originate at a carrier. Example:
                 RJ002003.
             remaining_rows (int | None | Unset): On a `sq_batch_allowance_exceeded` error, the rows your account may still
-                qualify by batch today; null when the day has no row limit and the refusal is the hourly batch count. Absent on
+                qualify by batch today. Null when the day has no row limit and the refusal is the hourly batch count. Absent on
                 every other error. Example: 120.
             charge (ErrorErrorCharge | Unset): On a `charge_acknowledgement_required` error, the charge the request would
                 incur. Repeat the request accepting it to go ahead. Absent on every other error.
             consent (str | Unset): On a `charge_acknowledgement_required` error for call recording, the consent you accept
                 by sending `acknowledgeRecording: true`. Absent on every other error.
-            hold_id (str | Unset): On a `POST /numbers` that bought a number from our supplier but could not place the
-                order, a hold on the number bought, until `heldUntil`. Order again with this `holdId` (same `type`, `szu` and
-                `blockSize`) and the number is taken without buying it again. Absent on every other error.
+            hold_id (str | Unset): On a `POST /numbers` that took an offered number but could not place the order, a hold on
+                that number, until `heldUntil`. Order again with this `holdId` and the same `type`, `szu` and `blockSize`. That
+                order takes the same number. Absent on every other error.
             held_until (datetime.datetime | Unset): When the `holdId` beside it runs out. Absent on every other error.
             allowance (ErrorErrorAllowance | Unset): On a `rate_limited` error from `POST /numbers/lookup`, the account's
-                daily number lookup allowance: how many it allows, how many were used today, and how many the refused batch
-                asked for. It resets at midnight Brisbane time; `Retry-After` gives the seconds until then. Absent on every
-                other error.
+                daily number lookup allowance. It says how many lookups the account is allowed, how many it used today, and how
+                many the refused batch asked for. It resets at midnight Brisbane time. `Retry-After` gives the seconds until
+                then. Absent on every other error.
             res_lines (list[ErrorErrorResLinesItem] | Unset): On a `res_line_needs_number` error, each Res Line the change
                 would leave with no number, and the choices for it. Send the request again with `resLineResolutions` holding one
                 choice per line. Absent on every other error.

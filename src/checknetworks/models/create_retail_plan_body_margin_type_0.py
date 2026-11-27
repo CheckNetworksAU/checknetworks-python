@@ -28,13 +28,13 @@ T = TypeVar("T", bound="CreateRetailPlanBodyMarginType0")
 
 @_attrs_define
 class CreateRetailPlanBodyMarginType0:
-    """ The margin over the base card. Used with `margin` only, and then `value` is required.
+    """ The margin over the base card. Send it with `margin` mode only. `value` is then required.
 
         Attributes:
             type_ (CreateRetailPlanBodyMarginType0TypeType1 | CreateRetailPlanBodyMarginType0TypeType2Type1 |
                 CreateRetailPlanBodyMarginType0TypeType3Type1 | None | Unset): `percent` marks the per-minute rate and the
                 connection fee up by `value` per cent. `fixed` adds `value` dollars to the per-minute rate. Default: 'percent'.
-            value (float | None | str | Unset): Per cent for `percent`; dollars per minute, ex-GST, for `fixed`. Up to 6
+            value (float | None | str | Unset): Per cent for `percent`. Dollars per minute, ex-GST, for `fixed`. Up to 6
                 decimal places. Example: 25.
             rounding_step (float | None | str | Unset): Sell rates round up to this step, in dollars, at most 5 decimal
                 places. Defaults to `0.00001`. Example: 0.001.

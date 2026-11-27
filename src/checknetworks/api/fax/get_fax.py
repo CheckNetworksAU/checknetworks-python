@@ -108,11 +108,14 @@ def sync_detailed(
 ) -> Response[Error | GetFaxResponse200]:
     """ Get a Fax
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    One fax on your account, by the id `GET /fax/documents`, `POST
-    /fax/documents` and the `fax.*` webhook events give it. Metadata only,
-    never the document. `404` for any other id.
+    Returns one fax on your account. Use the id from `GET /fax/documents`,
+    `POST /fax/documents` or the `fax.*` webhook events. You get metadata
+    only, never the document. Any other id is `404`.
+
+    A key for one end user gets only that end user's faxes. Any other fax is
+    `404`.
 
     Args:
         id (UUID):
@@ -145,11 +148,14 @@ def sync(
 ) -> Error | GetFaxResponse200 | None:
     """ Get a Fax
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    One fax on your account, by the id `GET /fax/documents`, `POST
-    /fax/documents` and the `fax.*` webhook events give it. Metadata only,
-    never the document. `404` for any other id.
+    Returns one fax on your account. Use the id from `GET /fax/documents`,
+    `POST /fax/documents` or the `fax.*` webhook events. You get metadata
+    only, never the document. Any other id is `404`.
+
+    A key for one end user gets only that end user's faxes. Any other fax is
+    `404`.
 
     Args:
         id (UUID):
@@ -177,11 +183,14 @@ async def asyncio_detailed(
 ) -> Response[Error | GetFaxResponse200]:
     """ Get a Fax
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    One fax on your account, by the id `GET /fax/documents`, `POST
-    /fax/documents` and the `fax.*` webhook events give it. Metadata only,
-    never the document. `404` for any other id.
+    Returns one fax on your account. Use the id from `GET /fax/documents`,
+    `POST /fax/documents` or the `fax.*` webhook events. You get metadata
+    only, never the document. Any other id is `404`.
+
+    A key for one end user gets only that end user's faxes. Any other fax is
+    `404`.
 
     Args:
         id (UUID):
@@ -214,11 +223,14 @@ async def asyncio(
 ) -> Error | GetFaxResponse200 | None:
     """ Get a Fax
 
-     >**Required Scope(s):** voice:read
+     >**Required Scope(s):** fax:read
 
-    One fax on your account, by the id `GET /fax/documents`, `POST
-    /fax/documents` and the `fax.*` webhook events give it. Metadata only,
-    never the document. `404` for any other id.
+    Returns one fax on your account. Use the id from `GET /fax/documents`,
+    `POST /fax/documents` or the `fax.*` webhook events. You get metadata
+    only, never the document. Any other id is `404`.
+
+    A key for one end user gets only that end user's faxes. Any other fax is
+    `404`.
 
     Args:
         id (UUID):

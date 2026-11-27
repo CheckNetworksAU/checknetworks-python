@@ -26,17 +26,17 @@ T = TypeVar("T", bound="NumberOffer")
 @_attrs_define
 class NumberOffer:
     """ A number, or the start of a block, you can order now, with its price per number. The price is the monthly price at
-    the tier your holding of this type reaches with these numbers, as your invoice will charge it.
+    the tier your holding of this type reaches with these numbers. Your invoice charges it the same way.
 
         Attributes:
             number (str): The number, or the first number of the block, as E.164 digits with no `+`. Example: 61755512340.
-            last_number (str): The last number of the block; the same as `number` for a single number. Example: 61755512349.
+            last_number (str): The last number of the block. It is the same as `number` for a single number. Example:
+                61755512349.
             block_size (NumberOfferBlockSize):
-            source (NumberOfferSource): `stock`: a number we hold. Hold a single one with `POST /numbers/holds` and order it
-                with the `holdId`; order a block by its type, area and size, which takes this block. `supplier`: a number our
-                supplier offers where we hold none; order it with `offerId`. Nothing is reserved with the supplier until you
-                order.
-            offer_id (None | str): For a `supplier` number, the reference to order it by; null for `stock`.
+            source (NumberOfferSource): `stock` is a number we hold. Hold a single one with `POST /numbers/holds` and order
+                it with the `holdId`. Order a block by its type, area and size, which takes this block. `offer` is offered where
+                we hold none. Order it with `offerId`. Nothing is reserved until you order.
+            offer_id (None | str): For an `offer` number, the reference to order it by. Null for `stock`.
             monthly_price_ex_gst (None | str): The monthly price per number without GST, in dollars. Null when no price
                 applies. Example: 2.50.
             monthly_price_gst (None | str):  Example: 0.25.

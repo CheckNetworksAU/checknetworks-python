@@ -42,24 +42,24 @@ class GetDataServiceIncidentsResponse200ResultOutagesItem:
     """ 
         Attributes:
             updates (list[GetDataServiceIncidentsResponse200ResultOutagesItemUpdatesItem]): Each update we posted on the
-                outage, with its time, oldest first so the newest is last: the one current when the outage was published, and
-                every one since. The newest is the outage's `additionalInfo`.
+                outage, with its time, oldest first, so the newest is last. The list starts with the update that was current
+                when we published the outage, and includes every one since. The newest is the outage's `additionalInfo`.
             service_counts (GetDataServiceIncidentsResponse200ResultOutagesItemServiceCounts): The count of services the
-                outage hit, by each of its `affectedServiceTypes`; null for a type we have no count of. Example:
+                outage hit, by each of its `affectedServiceTypes`. It is null for a type we have no count of. Example:
                 {'fixed_broadband': 40, 'fttp': None}.
             reference (str | Unset): The Check Networks outage reference Example: OUT-4K7P2M.
             title (str | Unset): Short plain-English description of the outage Example: Fibre break affecting Ballarat
                 exchange.
             type_ (NetworkOutageType | Unset): Whether the outage is planned maintenance or an unplanned outage
             severity (NetworkOutageSeverityType1 | NetworkOutageSeverityType2Type1 | NetworkOutageSeverityType3Type1 | None
-                | Unset): For an unplanned outage, its class under the Standard: `major` (at least 100,000 services or a whole
-                State, for more than 60 minutes) or `significant_local` (at least 1,000 regional or 250 remote services, for
-                more than 6 or 3 hours). Null for planned maintenance.
+                | Unset): For an unplanned outage, its class under the Standard. `major` is at least 100,000 services or a whole
+                State, for more than 60 minutes. `significant_local` is at least 1,000 regional or 250 remote services, for more
+                than 6 or 3 hours. Null for planned maintenance.
             status (NetworkOutageStatus | Unset): Whether the outage is still in progress or has been resolved
             started_at (datetime.datetime | Unset): When the outage began, in UTC like every time the API returns
             resolved_at (datetime.datetime | None | Unset): When service was restored. Null while the outage is open.
-            estimated_restoration_at (datetime.datetime | None | Unset): Current estimate for restoration. Null when no
-                estimate is available yet — absence of an estimate is itself meaningful and is not a placeholder.
+            estimated_restoration_at (datetime.datetime | None | Unset): The current estimate for restoration. Null when
+                there is no estimate yet. That is meaningful, not a placeholder.
             timezone (str | Unset): IANA timezone of the affected area, for showing the UTC times in local time Example:
                 Australia/Sydney.
             affected_suburbs (list[str] | Unset): Affected suburbs/towns
@@ -80,10 +80,10 @@ class GetDataServiceIncidentsResponse200ResultOutagesItem:
             last_rectified_at (datetime.datetime | None | Unset): When this register entry was last corrected, if it has
                 been
             your_affected_service_count (int | None | Unset): How many of your services this outage hit, from the footprint
-                we recorded when it was published; 0 when it reaches your area but none of your services. Null for planned
-                maintenance, where we do not record which services a window touches. Example: 3.
+                we recorded when we published it. It is 0 when the outage reaches your area but none of your services. Null for
+                planned maintenance, because we do not record which services a window touches. Example: 3.
             your_affected_services (list[NetworkOutageYourAffectedServicesType0Item] | None | Unset): Each of your services
-                this outage hit, including those of your end users, so you can tell them. Null for planned maintenance.
+                this outage hit, including your end users' services. Use it to tell them. Null for planned maintenance.
      """
 
     updates: list[GetDataServiceIncidentsResponse200ResultOutagesItemUpdatesItem]

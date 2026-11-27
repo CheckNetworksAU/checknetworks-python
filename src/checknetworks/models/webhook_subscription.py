@@ -34,29 +34,32 @@ T = TypeVar("T", bound="WebhookSubscription")
 
 @_attrs_define
 class WebhookSubscription:
-    """ A registered webhook endpoint. The signing secret is returned once — at registration or rotation — and is never
-    readable afterwards.
+    """ A registered webhook endpoint. We return the signing secret once, at registration or rotation. You cannot read it
+    afterwards. An endpoint a key limited to one end user registers belongs to that end user. It gets only that end
+    user's SMS and fax events. Under `/webhooks` only keys for that end user see it. You can list and remove it with
+    `/end-users/{endUser}/webhooks`.
 
         Attributes:
             id (UUID): The endpoint's id, as `/webhooks/{webhookId}` takes it. Opaque. Example:
                 0192f0c4-5b7e-7c1a-9d3e-2f6a8b4c1d21.
-            url (str): Your HTTPS endpoint. Must resolve to a public address (port 443 or 8443). Example:
+            url (str): Your HTTPS endpoint. It must resolve to a public address, on port 443 or 8443. Example:
                 https://example.com/hooks/checknetworks.
             events (list[WebhookEventType]): Subscribed event types, or `["*"]` for all events.
-            is_active (bool): Endpoints are disabled automatically after 20 consecutive dead deliveries (each delivery is 6
-                attempts over ~8.6h). While disabled, events are still recorded as `dead` deliveries with zero attempts rather
-                than dropped. Re-enable with a PATCH once your endpoint is healthy, then replay dead deliveries to catch up.
-            filters (WebhookFilters | Unset): Limits an endpoint to some services or end users. An event about a service is
-                sent when its service is in `serviceIds` or its end user is in `endUserIds`. An event about no service or end
-                user (an invoice, a ticket) is sent only when the endpoint names its type in `events`, not through `*`. Empty
-                lists, or no filters, mean every event the endpoint takes.
-            consecutive_failures (int | Unset): Dead deliveries in a row; the endpoint is disabled automatically at 20.
-                Resets to zero on a successful delivery or re-enable — the dead deliveries themselves remain in the delivery
-                history.
+            is_active (bool): We disable an endpoint automatically after 20 consecutive dead deliveries. Each delivery is 6
+                attempts over about 8.6 hours. While the endpoint is disabled, we still record events as `dead` deliveries with
+                zero attempts. We do not drop them. Re-enable with a PATCH once your endpoint is healthy, then replay dead
+                deliveries to catch up.
+            filters (WebhookFilters | Unset): Limits an endpoint to some services or end users. We send an event about a
+                service when its service is in `serviceIds` or its end user is in `endUserIds`. We send an event about no
+                service or end user, such as an invoice or a ticket, only when the endpoint names its type in `events`. `*` does
+                not cover it. Empty lists, or no filters, mean every event the endpoint takes.
+            consecutive_failures (int | Unset): Dead deliveries in a row. We disable the endpoint automatically at 20. The
+                count resets to zero on a successful delivery or a re-enable. The dead deliveries themselves stay in the
+                delivery history.
             disabled_at (datetime.datetime | None | Unset):
             disabled_reason (None | Unset | WebhookSubscriptionDisabledReasonType1 |
                 WebhookSubscriptionDisabledReasonType2Type1 | WebhookSubscriptionDisabledReasonType3Type1): Why the endpoint is
-                off: `auto` after 20 dead deliveries in a row, `manual` when you turned it off. Null while it is on.
+                off. `auto` means 20 dead deliveries in a row. `manual` means you turned it off. Null while it is on.
             last_delivered_at (datetime.datetime | None | Unset): When a delivery last succeeded, or null if none has.
             last_error (None | str | Unset): Why the latest dead delivery failed. Cleared by the next successful delivery.
                 Example: Endpoint answered HTTP 503..

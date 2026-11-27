@@ -160,16 +160,17 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Qualifies an Opticomm property for service — the carrier's own
-    `SiteQualification` document: serviceability status and class, access
-    technology, NTD and port inventory, applicable charges, and (with
-    `productAvailability=true`) the bandwidth products offered at the
-    premises.
+    Qualifies an Opticomm property for service. The answer is the carrier's
+    own `SiteQualification` document. It has the serviceability status and
+    class, access technology, NTD and port inventory, and applicable
+    charges. With `productAvailability=true`, it also has the bandwidth
+    products offered at the premises.
 
-    Served from Check Networks' qualification cache, fresh until 01:00
-    Sydney the next day. A request carrying `customerAuthorityDate` (a
-    transfer qualification — the carrier's answer depends on it) is always
-    answered live and never served from, or written over, the cache.
+    We serve it from our qualification cache, which is fresh until 01:00
+    Sydney the next day. A request with `customerAuthorityDate` is a
+    transfer qualification, and the carrier's answer depends on it. We
+    always answer it live. We never serve it from the cache or write it
+    over the cache.
 
     Args:
         opc_id (str):
@@ -210,16 +211,17 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Qualifies an Opticomm property for service — the carrier's own
-    `SiteQualification` document: serviceability status and class, access
-    technology, NTD and port inventory, applicable charges, and (with
-    `productAvailability=true`) the bandwidth products offered at the
-    premises.
+    Qualifies an Opticomm property for service. The answer is the carrier's
+    own `SiteQualification` document. It has the serviceability status and
+    class, access technology, NTD and port inventory, and applicable
+    charges. With `productAvailability=true`, it also has the bandwidth
+    products offered at the premises.
 
-    Served from Check Networks' qualification cache, fresh until 01:00
-    Sydney the next day. A request carrying `customerAuthorityDate` (a
-    transfer qualification — the carrier's answer depends on it) is always
-    answered live and never served from, or written over, the cache.
+    We serve it from our qualification cache, which is fresh until 01:00
+    Sydney the next day. A request with `customerAuthorityDate` is a
+    transfer qualification, and the carrier's answer depends on it. We
+    always answer it live. We never serve it from the cache or write it
+    over the cache.
 
     Args:
         opc_id (str):
@@ -255,16 +257,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Qualifies an Opticomm property for service — the carrier's own
-    `SiteQualification` document: serviceability status and class, access
-    technology, NTD and port inventory, applicable charges, and (with
-    `productAvailability=true`) the bandwidth products offered at the
-    premises.
+    Qualifies an Opticomm property for service. The answer is the carrier's
+    own `SiteQualification` document. It has the serviceability status and
+    class, access technology, NTD and port inventory, and applicable
+    charges. With `productAvailability=true`, it also has the bandwidth
+    products offered at the premises.
 
-    Served from Check Networks' qualification cache, fresh until 01:00
-    Sydney the next day. A request carrying `customerAuthorityDate` (a
-    transfer qualification — the carrier's answer depends on it) is always
-    answered live and never served from, or written over, the cache.
+    We serve it from our qualification cache, which is fresh until 01:00
+    Sydney the next day. A request with `customerAuthorityDate` is a
+    transfer qualification, and the carrier's answer depends on it. We
+    always answer it live. We never serve it from the cache or write it
+    over the cache.
 
     Args:
         opc_id (str):
@@ -305,16 +308,17 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Qualifies an Opticomm property for service — the carrier's own
-    `SiteQualification` document: serviceability status and class, access
-    technology, NTD and port inventory, applicable charges, and (with
-    `productAvailability=true`) the bandwidth products offered at the
-    premises.
+    Qualifies an Opticomm property for service. The answer is the carrier's
+    own `SiteQualification` document. It has the serviceability status and
+    class, access technology, NTD and port inventory, and applicable
+    charges. With `productAvailability=true`, it also has the bandwidth
+    products offered at the premises.
 
-    Served from Check Networks' qualification cache, fresh until 01:00
-    Sydney the next day. A request carrying `customerAuthorityDate` (a
-    transfer qualification — the carrier's answer depends on it) is always
-    answered live and never served from, or written over, the cache.
+    We serve it from our qualification cache, which is fresh until 01:00
+    Sydney the next day. A request with `customerAuthorityDate` is a
+    transfer qualification, and the carrier's answer depends on it. We
+    always answer it live. We never serve it from the cache or write it
+    over the cache.
 
     Args:
         opc_id (str):

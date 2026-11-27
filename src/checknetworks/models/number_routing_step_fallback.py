@@ -36,7 +36,7 @@ T = TypeVar("T", bound="NumberRoutingStepFallback")
 
 @_attrs_define
 class NumberRoutingStepFallback:
-    """ For `time_of_day` and `geographic`, required there; where the call goes when no window or rule matches.
+    """ Where the call goes when no window or rule matches. Required for `time_of_day` and `geographic`.
 
         Attributes:
             route_type (NumberRoutingStepFallbackRouteType):

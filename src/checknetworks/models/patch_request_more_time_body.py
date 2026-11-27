@@ -22,7 +22,7 @@ T = TypeVar("T", bound="PatchRequestMoreTimeBody")
 class PatchRequestMoreTimeBody:
     """ 
         Attributes:
-            order_id (str): NBN Order ID to request more time for.
+            order_id (str): The nbn Order ID to ask for more time on.
                 For Example: "ORD000000000000"
      """
 

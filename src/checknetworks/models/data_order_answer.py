@@ -23,18 +23,19 @@ T = TypeVar("T", bound="DataOrderAnswer")
 
 @_attrs_define
 class DataOrderAnswer:
-    """ What an order waiting for you needs: an appointment, or a port to take over. Send `appointmentId` or `resourceId`.
+    """ What an order waiting for you needs. That is an appointment, or a port to take over. Send `appointmentId` or
+    `resourceId`.
 
         Attributes:
-            appointment_id (str | Unset): An appointment you reserved from the order's timeslots (GET
-                /data/orders/{orderId}/timeslots). On an NTD with no free port, a technician installs another NTD on it.
-                Example: APT000000000000.
-            resource_id (str | Unset): On an NTD with no free port: the port to take over, from the Service Qualification's
-                `resources`. Example: 1-UNI-D2.
-            service_id (str | Unset): The service on that port, taken over by this order (the AVC on NBN). Example:
+            appointment_id (str | Unset): An appointment you reserved from the order's timeslots, from `GET
+                /data/orders/{orderId}/timeslots`. On an NTD with no free port, a technician installs another NTD. Example:
+                APT000000000000.
+            resource_id (str | Unset): For an NTD with no free port, the port to take over. Take it from the Service
+                Qualification's `resources`. Example: 1-UNI-D2.
+            service_id (str | Unset): The service on that port, which this order takes over. On NBN it is the AVC. Example:
                 AVC000123456789.
-            customer_authority_date (datetime.date | Unset): When the End User authorised taking the service over. Required
-                with `serviceId`. Example: 2026-10-28.
+            customer_authority_date (datetime.date | Unset): The date the End User authorised you to take the service over.
+                Required with `serviceId`. Example: 2026-10-28.
      """
 
     appointment_id: str | Unset = UNSET

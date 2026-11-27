@@ -28,18 +28,18 @@ T = TypeVar("T", bound="TicketComplaintType0")
 
 @_attrs_define
 class TicketComplaintType0:
-    """ The complaint and its clocks, null when the ticket is not a complaint. A complaint about one of your end users is
-    yours to handle under the Telecommunications Consumer Complaints Handling Standard: acknowledge it by
-    `acknowledgeDueAt`, answer an urgent one by `urgentResponseDueAt`, resolve it by `resolutionDueAt`, and answer a TIO
+    """ The complaint and its clocks. Null when the ticket is not a complaint. A complaint about one of your end users is
+    yours to handle under the Telecommunications Consumer Complaints Handling Standard. Acknowledge it by
+    `acknowledgeDueAt`. Answer an urgent one by `urgentResponseDueAt`. Resolve it by `resolutionDueAt`. Answer a TIO
     case by `tioDueAt`. The due times count in working days from when the complaint was received.
 
         Attributes:
             urgent (bool): An urgent complaint has a shorter resolution deadline.
             received_at (datetime.datetime | None): When the complaint arrived, which the deadlines count from.
-            acknowledged_at (datetime.datetime | None): When the complaint was acknowledged to the consumer, or null while
-                it has not been.
+            acknowledged_at (datetime.datetime | None): When the complaint was acknowledged to the consumer. Null while it
+                has not been.
             acknowledge_due_at (datetime.datetime | None):
-            urgent_response_due_at (datetime.datetime | None): Set when the consumer asked for urgent handling; null
+            urgent_response_due_at (datetime.datetime | None): Set when the consumer asked for urgent handling. Null
                 otherwise.
             resolution_due_at (datetime.datetime | None): When the complaint must be resolved. Not the support target of the
                 same name on the ticket.

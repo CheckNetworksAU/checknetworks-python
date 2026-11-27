@@ -114,11 +114,11 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Set the service's own billing label, PO number and cost centre on our
-    invoice. Only the fields sent change; null or blank clears one, and a
+    Sets the service's own billing label, PO number and cost centre on our
+    invoice. Only the fields you send change. Null or blank clears one, and a
     cleared PO or cost centre falls back to the group's. Place the service
-    in a group with `PUT /account/invoice-groups/{groupId}/services`. It
-    applies from the next invoice.
+    in a group with `PUT /account/invoice-groups/{groupId}/services`. The
+    change applies from the next invoice.
 
     Args:
         service_type (SetInvoiceServiceServiceType):
@@ -162,11 +162,11 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Set the service's own billing label, PO number and cost centre on our
-    invoice. Only the fields sent change; null or blank clears one, and a
+    Sets the service's own billing label, PO number and cost centre on our
+    invoice. Only the fields you send change. Null or blank clears one, and a
     cleared PO or cost centre falls back to the group's. Place the service
-    in a group with `PUT /account/invoice-groups/{groupId}/services`. It
-    applies from the next invoice.
+    in a group with `PUT /account/invoice-groups/{groupId}/services`. The
+    change applies from the next invoice.
 
     Args:
         service_type (SetInvoiceServiceServiceType):
@@ -205,11 +205,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Set the service's own billing label, PO number and cost centre on our
-    invoice. Only the fields sent change; null or blank clears one, and a
+    Sets the service's own billing label, PO number and cost centre on our
+    invoice. Only the fields you send change. Null or blank clears one, and a
     cleared PO or cost centre falls back to the group's. Place the service
-    in a group with `PUT /account/invoice-groups/{groupId}/services`. It
-    applies from the next invoice.
+    in a group with `PUT /account/invoice-groups/{groupId}/services`. The
+    change applies from the next invoice.
 
     Args:
         service_type (SetInvoiceServiceServiceType):
@@ -253,11 +253,11 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Set the service's own billing label, PO number and cost centre on our
-    invoice. Only the fields sent change; null or blank clears one, and a
+    Sets the service's own billing label, PO number and cost centre on our
+    invoice. Only the fields you send change. Null or blank clears one, and a
     cleared PO or cost centre falls back to the group's. Place the service
-    in a group with `PUT /account/invoice-groups/{groupId}/services`. It
-    applies from the next invoice.
+    in a group with `PUT /account/invoice-groups/{groupId}/services`. The
+    change applies from the next invoice.
 
     Args:
         service_type (SetInvoiceServiceServiceType):

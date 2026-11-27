@@ -108,11 +108,12 @@ def sync_detailed(
 ) -> Response[Error | GetVpnUserProfileResponse200]:
     """ Get a VPN User's Profile
 
-     A link to download the user's OpenVPN profile (`.ovpn`), working for 5
-    minutes. The profile holds the user's private key, so it needs its own
-    scope, `vpn:credentials`, and each link given is recorded. `409`
-    while the profile is still being made (`profileReady` is false), or
-    while the user is suspended.
+     A link to download the user's OpenVPN profile (`.ovpn`). The link works
+    for 5 minutes. The profile holds the user's private key, so it needs its
+    own scope, `vpn:credentials`, and we record each link we give.
+
+    The call answers `409` while the profile is still being made
+    (`profileReady` is false), or while the user is suspended.
 
     Args:
         id (UUID):
@@ -145,11 +146,12 @@ def sync(
 ) -> Error | GetVpnUserProfileResponse200 | None:
     """ Get a VPN User's Profile
 
-     A link to download the user's OpenVPN profile (`.ovpn`), working for 5
-    minutes. The profile holds the user's private key, so it needs its own
-    scope, `vpn:credentials`, and each link given is recorded. `409`
-    while the profile is still being made (`profileReady` is false), or
-    while the user is suspended.
+     A link to download the user's OpenVPN profile (`.ovpn`). The link works
+    for 5 minutes. The profile holds the user's private key, so it needs its
+    own scope, `vpn:credentials`, and we record each link we give.
+
+    The call answers `409` while the profile is still being made
+    (`profileReady` is false), or while the user is suspended.
 
     Args:
         id (UUID):
@@ -177,11 +179,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetVpnUserProfileResponse200]:
     """ Get a VPN User's Profile
 
-     A link to download the user's OpenVPN profile (`.ovpn`), working for 5
-    minutes. The profile holds the user's private key, so it needs its own
-    scope, `vpn:credentials`, and each link given is recorded. `409`
-    while the profile is still being made (`profileReady` is false), or
-    while the user is suspended.
+     A link to download the user's OpenVPN profile (`.ovpn`). The link works
+    for 5 minutes. The profile holds the user's private key, so it needs its
+    own scope, `vpn:credentials`, and we record each link we give.
+
+    The call answers `409` while the profile is still being made
+    (`profileReady` is false), or while the user is suspended.
 
     Args:
         id (UUID):
@@ -214,11 +217,12 @@ async def asyncio(
 ) -> Error | GetVpnUserProfileResponse200 | None:
     """ Get a VPN User's Profile
 
-     A link to download the user's OpenVPN profile (`.ovpn`), working for 5
-    minutes. The profile holds the user's private key, so it needs its own
-    scope, `vpn:credentials`, and each link given is recorded. `409`
-    while the profile is still being made (`profileReady` is false), or
-    while the user is suspended.
+     A link to download the user's OpenVPN profile (`.ovpn`). The link works
+    for 5 minutes. The profile holds the user's private key, so it needs its
+    own scope, `vpn:credentials`, and we record each link we give.
+
+    The call answers `409` while the profile is still being made
+    (`profileReady` is false), or while the user is suspended.
 
     Args:
         id (UUID):

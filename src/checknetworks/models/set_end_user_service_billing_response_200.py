@@ -28,8 +28,8 @@ class SetEndUserServiceBillingResponse200:
         Attributes:
             result (EndUserServiceBilling | Unset): How one service you have given an end user bills. Its own price and
                 setup
-                fee, when set, win over your price book; null means the book applies.
-                Prices are ex-GST, with the GST worked out under your tax settings.
+                fee, when set, win over your price book. Null means the book applies.
+                Prices are ex-GST. We work out the GST under your tax settings.
      """
 
     result: EndUserServiceBilling | Unset = UNSET

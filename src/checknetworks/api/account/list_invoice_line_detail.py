@@ -134,10 +134,10 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every row behind one invoice line, a page at a time: the calls a usage
-    line charges, or a transit burst settlement. The invoice itself carries the
-    first 50 in each line's `detail`; a line with more gives this route as its
-    `detailHref`.
+    Returns every row behind one invoice line, a page at a time. The rows are
+    the calls a usage line charges, or a transit burst settlement. The invoice
+    itself carries the first 50 in each line's `detail`. A line with more gives
+    this route as its `detailHref`.
 
     Args:
         invoice_id (str):
@@ -181,10 +181,10 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Every row behind one invoice line, a page at a time: the calls a usage
-    line charges, or a transit burst settlement. The invoice itself carries the
-    first 50 in each line's `detail`; a line with more gives this route as its
-    `detailHref`.
+    Returns every row behind one invoice line, a page at a time. The rows are
+    the calls a usage line charges, or a transit burst settlement. The invoice
+    itself carries the first 50 in each line's `detail`. A line with more gives
+    this route as its `detailHref`.
 
     Args:
         invoice_id (str):
@@ -223,10 +223,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Every row behind one invoice line, a page at a time: the calls a usage
-    line charges, or a transit burst settlement. The invoice itself carries the
-    first 50 in each line's `detail`; a line with more gives this route as its
-    `detailHref`.
+    Returns every row behind one invoice line, a page at a time. The rows are
+    the calls a usage line charges, or a transit burst settlement. The invoice
+    itself carries the first 50 in each line's `detail`. A line with more gives
+    this route as its `detailHref`.
 
     Args:
         invoice_id (str):
@@ -270,10 +270,10 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Every row behind one invoice line, a page at a time: the calls a usage
-    line charges, or a transit burst settlement. The invoice itself carries the
-    first 50 in each line's `detail`; a line with more gives this route as its
-    `detailHref`.
+    Returns every row behind one invoice line, a page at a time. The rows are
+    the calls a usage line charges, or a transit burst settlement. The invoice
+    itself carries the first 50 in each line's `detail`. A line with more gives
+    this route as its `detailHref`.
 
     Args:
         invoice_id (str):

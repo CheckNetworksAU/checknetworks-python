@@ -29,8 +29,8 @@ T = TypeVar("T", bound="InvoiceService")
 
 @_attrs_define
 class InvoiceService:
-    """ A service's place on one owner's invoice: its invoice group (at most one) and its own billing label, PO number and
-    cost centre, which override the group's. The service is named as invoice lines name it.
+    """ A service's place on one owner's invoice. It has an invoice group, at most one, and its own billing label, PO number
+    and cost centre. These override the group's. The service is named as invoice lines name it.
 
         Attributes:
             service_type (InvoiceServiceServiceTypeType1 | InvoiceServiceServiceTypeType2Type1 |
@@ -38,8 +38,8 @@ class InvoiceService:
             service_ref (None | str | Unset):  Example: AVC000123456789.
             end_user (None | str | Unset): The number of the end user the service is set on, if any. Example: 100245.
             product (None | str | Unset):  Example: nbn 100/20.
-            invoice_group_id (None | Unset | UUID): The group the service is in, by its public id. Null for none, which
-                prints under Other. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
+            invoice_group_id (None | Unset | UUID): The group the service is in, by its public id. Null for none. That
+                service prints under Other. Example: 8d3f1a62-4c9e-4b07-a2d5-6e1b9c7f3a48.
             invoice_group (None | str | Unset):  Example: Brisbane office.
             invoice_label (None | str | Unset): The service's own billing label, printed with its lines. Example: Reception.
             po_number (None | str | Unset): The service's own PO number. Null uses its group's.

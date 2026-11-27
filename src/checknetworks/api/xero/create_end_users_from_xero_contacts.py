@@ -150,27 +150,27 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:update, end-users:create
 
-    Create an end user from each contact you name in your Xero organisation
-    (see Search Xero Contacts), linked to that contact, as the portal's
-    Create End Users from Xero does. Each is a business, named after the
-    contact, with its email and, when it is a valid ABN, its tax number. Each
-    gets the welcome email, as any new end user does, and its invoices,
-    credit notes and payments go to the contact from then on.
+    Creates an end user from each contact you name in your Xero organisation
+    (see Search Xero Contacts), as the portal's Create End Users from Xero
+    does. Each end user is linked to its contact. Each is a business, named
+    after the contact, with its email. It also gets its tax number when that
+    is a valid ABN. Each gets the welcome email, as any new end user does.
+    From then on, its invoices, credit notes and payments go to the contact.
 
-    A contact already linked to one of your end users, archived in Xero, or
-    not found is passed over and listed in `skipped`, so sending the same
-    list again makes no second end user.
+    We pass over a contact that is already linked to one of your end users,
+    archived in Xero, or not found, and list it in `skipped`. Sending the
+    same list again makes no second end user.
 
-    Up to 50 contacts a call. Answers `409` while the account has no working
-    Xero connection.
+    You can send up to 50 contacts a call. The call answers `409` while the
+    account has no working Xero connection.
 
-    The contacts are read from Xero one at a time, in the order sent. If
-    Xero fails part way, the end users already made stand (each has had its
-    welcome email): the answer is still `201`, with them in `created`, the
-    failure in `error`, and the contact it failed on and every one after it
-    in `notTried`. Send the list again to finish: the ones made are passed
-    over. If Xero fails before any end user is made, the answer is the error
-    alone, as for any other Xero call.
+    We read the contacts from Xero one at a time, in the order sent. If Xero
+    fails part way, the end users already made stand, and each has had its
+    welcome email. The answer is still `201`. It lists them in `created`,
+    the failure in `error`, and the contact it failed on and every one after
+    it in `notTried`. Send the list again to finish, and we pass over the
+    ones already made. If Xero fails before any end user is made, the answer
+    is the error alone, as for any other Xero call.
 
     Args:
         idempotency_key (str | Unset):
@@ -208,27 +208,27 @@ def sync(
 
      >**Required Scope(s):** integrations:update, end-users:create
 
-    Create an end user from each contact you name in your Xero organisation
-    (see Search Xero Contacts), linked to that contact, as the portal's
-    Create End Users from Xero does. Each is a business, named after the
-    contact, with its email and, when it is a valid ABN, its tax number. Each
-    gets the welcome email, as any new end user does, and its invoices,
-    credit notes and payments go to the contact from then on.
+    Creates an end user from each contact you name in your Xero organisation
+    (see Search Xero Contacts), as the portal's Create End Users from Xero
+    does. Each end user is linked to its contact. Each is a business, named
+    after the contact, with its email. It also gets its tax number when that
+    is a valid ABN. Each gets the welcome email, as any new end user does.
+    From then on, its invoices, credit notes and payments go to the contact.
 
-    A contact already linked to one of your end users, archived in Xero, or
-    not found is passed over and listed in `skipped`, so sending the same
-    list again makes no second end user.
+    We pass over a contact that is already linked to one of your end users,
+    archived in Xero, or not found, and list it in `skipped`. Sending the
+    same list again makes no second end user.
 
-    Up to 50 contacts a call. Answers `409` while the account has no working
-    Xero connection.
+    You can send up to 50 contacts a call. The call answers `409` while the
+    account has no working Xero connection.
 
-    The contacts are read from Xero one at a time, in the order sent. If
-    Xero fails part way, the end users already made stand (each has had its
-    welcome email): the answer is still `201`, with them in `created`, the
-    failure in `error`, and the contact it failed on and every one after it
-    in `notTried`. Send the list again to finish: the ones made are passed
-    over. If Xero fails before any end user is made, the answer is the error
-    alone, as for any other Xero call.
+    We read the contacts from Xero one at a time, in the order sent. If Xero
+    fails part way, the end users already made stand, and each has had its
+    welcome email. The answer is still `201`. It lists them in `created`,
+    the failure in `error`, and the contact it failed on and every one after
+    it in `notTried`. Send the list again to finish, and we pass over the
+    ones already made. If Xero fails before any end user is made, the answer
+    is the error alone, as for any other Xero call.
 
     Args:
         idempotency_key (str | Unset):
@@ -261,27 +261,27 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:update, end-users:create
 
-    Create an end user from each contact you name in your Xero organisation
-    (see Search Xero Contacts), linked to that contact, as the portal's
-    Create End Users from Xero does. Each is a business, named after the
-    contact, with its email and, when it is a valid ABN, its tax number. Each
-    gets the welcome email, as any new end user does, and its invoices,
-    credit notes and payments go to the contact from then on.
+    Creates an end user from each contact you name in your Xero organisation
+    (see Search Xero Contacts), as the portal's Create End Users from Xero
+    does. Each end user is linked to its contact. Each is a business, named
+    after the contact, with its email. It also gets its tax number when that
+    is a valid ABN. Each gets the welcome email, as any new end user does.
+    From then on, its invoices, credit notes and payments go to the contact.
 
-    A contact already linked to one of your end users, archived in Xero, or
-    not found is passed over and listed in `skipped`, so sending the same
-    list again makes no second end user.
+    We pass over a contact that is already linked to one of your end users,
+    archived in Xero, or not found, and list it in `skipped`. Sending the
+    same list again makes no second end user.
 
-    Up to 50 contacts a call. Answers `409` while the account has no working
-    Xero connection.
+    You can send up to 50 contacts a call. The call answers `409` while the
+    account has no working Xero connection.
 
-    The contacts are read from Xero one at a time, in the order sent. If
-    Xero fails part way, the end users already made stand (each has had its
-    welcome email): the answer is still `201`, with them in `created`, the
-    failure in `error`, and the contact it failed on and every one after it
-    in `notTried`. Send the list again to finish: the ones made are passed
-    over. If Xero fails before any end user is made, the answer is the error
-    alone, as for any other Xero call.
+    We read the contacts from Xero one at a time, in the order sent. If Xero
+    fails part way, the end users already made stand, and each has had its
+    welcome email. The answer is still `201`. It lists them in `created`,
+    the failure in `error`, and the contact it failed on and every one after
+    it in `notTried`. Send the list again to finish, and we pass over the
+    ones already made. If Xero fails before any end user is made, the answer
+    is the error alone, as for any other Xero call.
 
     Args:
         idempotency_key (str | Unset):
@@ -319,27 +319,27 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:update, end-users:create
 
-    Create an end user from each contact you name in your Xero organisation
-    (see Search Xero Contacts), linked to that contact, as the portal's
-    Create End Users from Xero does. Each is a business, named after the
-    contact, with its email and, when it is a valid ABN, its tax number. Each
-    gets the welcome email, as any new end user does, and its invoices,
-    credit notes and payments go to the contact from then on.
+    Creates an end user from each contact you name in your Xero organisation
+    (see Search Xero Contacts), as the portal's Create End Users from Xero
+    does. Each end user is linked to its contact. Each is a business, named
+    after the contact, with its email. It also gets its tax number when that
+    is a valid ABN. Each gets the welcome email, as any new end user does.
+    From then on, its invoices, credit notes and payments go to the contact.
 
-    A contact already linked to one of your end users, archived in Xero, or
-    not found is passed over and listed in `skipped`, so sending the same
-    list again makes no second end user.
+    We pass over a contact that is already linked to one of your end users,
+    archived in Xero, or not found, and list it in `skipped`. Sending the
+    same list again makes no second end user.
 
-    Up to 50 contacts a call. Answers `409` while the account has no working
-    Xero connection.
+    You can send up to 50 contacts a call. The call answers `409` while the
+    account has no working Xero connection.
 
-    The contacts are read from Xero one at a time, in the order sent. If
-    Xero fails part way, the end users already made stand (each has had its
-    welcome email): the answer is still `201`, with them in `created`, the
-    failure in `error`, and the contact it failed on and every one after it
-    in `notTried`. Send the list again to finish: the ones made are passed
-    over. If Xero fails before any end user is made, the answer is the error
-    alone, as for any other Xero call.
+    We read the contacts from Xero one at a time, in the order sent. If Xero
+    fails part way, the end users already made stand, and each has had its
+    welcome email. The answer is still `201`. It lists them in `created`,
+    the failure in `error`, and the contact it failed on and every one after
+    it in `notTried`. Send the list again to finish, and we pass over the
+    ones already made. If Xero fails before any end user is made, the answer
+    is the error alone, as for any other Xero call.
 
     Args:
         idempotency_key (str | Unset):

@@ -131,10 +131,10 @@ def sync_detailed(
 
      >**Required Scope(s):** watch:update
 
-    Change where a watch's emails go, or which updates it sends. Only the
-    fields you send change; the reference and whether the watch is active stay
-    as they are. Each field you send **replaces** what the watch had: send
-    `eventTypes: null` to go back to every update.
+    Changes where a watch's emails go, or which updates it sends. Only the
+    fields you send change. The reference and whether the watch is active
+    stay as they are. Each field you send **replaces** what the watch had.
+    Send `eventTypes: null` to go back to every update.
 
     Args:
         watch_id (str):
@@ -175,10 +175,10 @@ def sync(
 
      >**Required Scope(s):** watch:update
 
-    Change where a watch's emails go, or which updates it sends. Only the
-    fields you send change; the reference and whether the watch is active stay
-    as they are. Each field you send **replaces** what the watch had: send
-    `eventTypes: null` to go back to every update.
+    Changes where a watch's emails go, or which updates it sends. Only the
+    fields you send change. The reference and whether the watch is active
+    stay as they are. Each field you send **replaces** what the watch had.
+    Send `eventTypes: null` to go back to every update.
 
     Args:
         watch_id (str):
@@ -214,10 +214,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** watch:update
 
-    Change where a watch's emails go, or which updates it sends. Only the
-    fields you send change; the reference and whether the watch is active stay
-    as they are. Each field you send **replaces** what the watch had: send
-    `eventTypes: null` to go back to every update.
+    Changes where a watch's emails go, or which updates it sends. Only the
+    fields you send change. The reference and whether the watch is active
+    stay as they are. Each field you send **replaces** what the watch had.
+    Send `eventTypes: null` to go back to every update.
 
     Args:
         watch_id (str):
@@ -258,10 +258,10 @@ async def asyncio(
 
      >**Required Scope(s):** watch:update
 
-    Change where a watch's emails go, or which updates it sends. Only the
-    fields you send change; the reference and whether the watch is active stay
-    as they are. Each field you send **replaces** what the watch had: send
-    `eventTypes: null` to go back to every update.
+    Changes where a watch's emails go, or which updates it sends. Only the
+    fields you send change. The reference and whether the watch is active
+    stay as they are. Each field you send **replaces** what the watch had.
+    Send `eventTypes: null` to go back to every update.
 
     Args:
         watch_id (str):

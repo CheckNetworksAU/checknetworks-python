@@ -125,9 +125,9 @@ def sync_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Remove an end user's link to their Xero contact, so the next push matches
-    them again (by their number, then exactly by name) or waits for you to
-    choose one. Nothing already in Xero changes.
+    Removes an end user's link to their Xero contact. The next push matches
+    them again, by their number and then exactly by name. Otherwise it waits
+    for you to choose a contact. Nothing already in Xero changes.
 
     Args:
         end_user (str):
@@ -165,9 +165,9 @@ def sync(
 
      >**Required Scope(s):** integrations:update
 
-    Remove an end user's link to their Xero contact, so the next push matches
-    them again (by their number, then exactly by name) or waits for you to
-    choose one. Nothing already in Xero changes.
+    Removes an end user's link to their Xero contact. The next push matches
+    them again, by their number and then exactly by name. Otherwise it waits
+    for you to choose a contact. Nothing already in Xero changes.
 
     Args:
         end_user (str):
@@ -200,9 +200,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** integrations:update
 
-    Remove an end user's link to their Xero contact, so the next push matches
-    them again (by their number, then exactly by name) or waits for you to
-    choose one. Nothing already in Xero changes.
+    Removes an end user's link to their Xero contact. The next push matches
+    them again, by their number and then exactly by name. Otherwise it waits
+    for you to choose a contact. Nothing already in Xero changes.
 
     Args:
         end_user (str):
@@ -240,9 +240,9 @@ async def asyncio(
 
      >**Required Scope(s):** integrations:update
 
-    Remove an end user's link to their Xero contact, so the next push matches
-    them again (by their number, then exactly by name) or waits for you to
-    choose one. Nothing already in Xero changes.
+    Removes an end user's link to their Xero contact. The next push matches
+    them again, by their number and then exactly by name. Otherwise it waits
+    for you to choose a contact. Nothing already in Xero changes.
 
     Args:
         end_user (str):

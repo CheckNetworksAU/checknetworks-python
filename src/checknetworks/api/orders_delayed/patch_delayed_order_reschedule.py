@@ -150,12 +150,12 @@ def sync_detailed(
 ) -> Response[Error | PatchDelayedOrderRescheduleResponse200]:
     """ Change the Submission Time for a Delayed Order
 
-     Changes when a Delayed Order will be submitted to nbn. The order
-    remains held (nothing is sent to the carrier) until the new time.
+     Changes when a Delayed Order is submitted to nbn. The order stays held
+    until the new time, and nothing is sent to the carrier.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) has its appointment's day: this answers
-    409 `placed_with_appointment`. Move the appointment instead, with
+    `POST /nbn/orders/delayed`) keeps its appointment's day. This call
+    answers 409 `placed_with_appointment`. Move the appointment instead, with
     `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`.
 
     Args:
@@ -195,12 +195,12 @@ def sync(
 ) -> Error | PatchDelayedOrderRescheduleResponse200 | None:
     """ Change the Submission Time for a Delayed Order
 
-     Changes when a Delayed Order will be submitted to nbn. The order
-    remains held (nothing is sent to the carrier) until the new time.
+     Changes when a Delayed Order is submitted to nbn. The order stays held
+    until the new time, and nothing is sent to the carrier.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) has its appointment's day: this answers
-    409 `placed_with_appointment`. Move the appointment instead, with
+    `POST /nbn/orders/delayed`) keeps its appointment's day. This call
+    answers 409 `placed_with_appointment`. Move the appointment instead, with
     `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`.
 
     Args:
@@ -235,12 +235,12 @@ async def asyncio_detailed(
 ) -> Response[Error | PatchDelayedOrderRescheduleResponse200]:
     """ Change the Submission Time for a Delayed Order
 
-     Changes when a Delayed Order will be submitted to nbn. The order
-    remains held (nothing is sent to the carrier) until the new time.
+     Changes when a Delayed Order is submitted to nbn. The order stays held
+    until the new time, and nothing is sent to the carrier.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) has its appointment's day: this answers
-    409 `placed_with_appointment`. Move the appointment instead, with
+    `POST /nbn/orders/delayed`) keeps its appointment's day. This call
+    answers 409 `placed_with_appointment`. Move the appointment instead, with
     `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`.
 
     Args:
@@ -280,12 +280,12 @@ async def asyncio(
 ) -> Error | PatchDelayedOrderRescheduleResponse200 | None:
     """ Change the Submission Time for a Delayed Order
 
-     Changes when a Delayed Order will be submitted to nbn. The order
-    remains held (nothing is sent to the carrier) until the new time.
+     Changes when a Delayed Order is submitted to nbn. The order stays held
+    until the new time, and nothing is sent to the carrier.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) has its appointment's day: this answers
-    409 `placed_with_appointment`. Move the appointment instead, with
+    `POST /nbn/orders/delayed`) keeps its appointment's day. This call
+    answers 409 `placed_with_appointment`. Move the appointment instead, with
     `PATCH /nbn/appointments/appointment/{appointmentId}/reschedule`.
 
     Args:

@@ -138,21 +138,29 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Sets the end user's default for international calls to their lines,
-    for example after a scam-call complaint. It screens incoming calls only:
-    it never affects an outgoing call, and never a 000 call. A field you
-    leave out stays as it is. An archived end user is not changed (409).
+    Sets the end user's default for international calls to their lines. Use
+    it, for example, after a scam-call complaint. It screens incoming calls
+    only. It never affects an outgoing call, and never a 000 call. A field
+    you leave out stays as it is. An archived end user is not changed, and
+    the call answers 409.
 
-    `billingSms: false` stops their billing texts when they ask you to,
-    as the switch on their page in the portal does; `true` starts them again.
-    Their billing emails still go.
+    `billingSms: false` stops their billing texts when they ask you to. The
+    switch on their page in the portal does the same. `true` starts them
+    again. Their billing emails still go.
 
-    `isBilled: false` stops billing them through the platform, for an end
-    user you bill some other way; `true` bills them again from their next
-    bill, which covers its whole period, never an earlier one. While you
-    bill your end users, `true` is refused (422) until every service of
-    theirs has a retail price, a call plan or a markup that covers it; the
-    error says what to set. Each change is in your Audit Log.
+    `isBilled: false` stops billing them through the platform. Use it for an
+    end user you bill some other way. `true` bills them again from their
+    next bill. That bill covers its whole period, and never an earlier one.
+    While you bill your end users, `true` answers 422 until every service of
+    theirs has a retail price, a call plan or a markup that covers it. The
+    error says what to set.
+
+    `allowApiKeys: true` lets API keys limited to this end user work. You
+    make those keys under API Keys in the portal. `false` refuses every call
+    they make with `403 end_user_keys_off`. The keys are not revoked, and
+    they work again when you send `true`.
+
+    Each change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -193,21 +201,29 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Sets the end user's default for international calls to their lines,
-    for example after a scam-call complaint. It screens incoming calls only:
-    it never affects an outgoing call, and never a 000 call. A field you
-    leave out stays as it is. An archived end user is not changed (409).
+    Sets the end user's default for international calls to their lines. Use
+    it, for example, after a scam-call complaint. It screens incoming calls
+    only. It never affects an outgoing call, and never a 000 call. A field
+    you leave out stays as it is. An archived end user is not changed, and
+    the call answers 409.
 
-    `billingSms: false` stops their billing texts when they ask you to,
-    as the switch on their page in the portal does; `true` starts them again.
-    Their billing emails still go.
+    `billingSms: false` stops their billing texts when they ask you to. The
+    switch on their page in the portal does the same. `true` starts them
+    again. Their billing emails still go.
 
-    `isBilled: false` stops billing them through the platform, for an end
-    user you bill some other way; `true` bills them again from their next
-    bill, which covers its whole period, never an earlier one. While you
-    bill your end users, `true` is refused (422) until every service of
-    theirs has a retail price, a call plan or a markup that covers it; the
-    error says what to set. Each change is in your Audit Log.
+    `isBilled: false` stops billing them through the platform. Use it for an
+    end user you bill some other way. `true` bills them again from their
+    next bill. That bill covers its whole period, and never an earlier one.
+    While you bill your end users, `true` answers 422 until every service of
+    theirs has a retail price, a call plan or a markup that covers it. The
+    error says what to set.
+
+    `allowApiKeys: true` lets API keys limited to this end user work. You
+    make those keys under API Keys in the portal. `false` refuses every call
+    they make with `403 end_user_keys_off`. The keys are not revoked, and
+    they work again when you send `true`.
+
+    Each change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -243,21 +259,29 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Sets the end user's default for international calls to their lines,
-    for example after a scam-call complaint. It screens incoming calls only:
-    it never affects an outgoing call, and never a 000 call. A field you
-    leave out stays as it is. An archived end user is not changed (409).
+    Sets the end user's default for international calls to their lines. Use
+    it, for example, after a scam-call complaint. It screens incoming calls
+    only. It never affects an outgoing call, and never a 000 call. A field
+    you leave out stays as it is. An archived end user is not changed, and
+    the call answers 409.
 
-    `billingSms: false` stops their billing texts when they ask you to,
-    as the switch on their page in the portal does; `true` starts them again.
-    Their billing emails still go.
+    `billingSms: false` stops their billing texts when they ask you to. The
+    switch on their page in the portal does the same. `true` starts them
+    again. Their billing emails still go.
 
-    `isBilled: false` stops billing them through the platform, for an end
-    user you bill some other way; `true` bills them again from their next
-    bill, which covers its whole period, never an earlier one. While you
-    bill your end users, `true` is refused (422) until every service of
-    theirs has a retail price, a call plan or a markup that covers it; the
-    error says what to set. Each change is in your Audit Log.
+    `isBilled: false` stops billing them through the platform. Use it for an
+    end user you bill some other way. `true` bills them again from their
+    next bill. That bill covers its whole period, and never an earlier one.
+    While you bill your end users, `true` answers 422 until every service of
+    theirs has a retail price, a call plan or a markup that covers it. The
+    error says what to set.
+
+    `allowApiKeys: true` lets API keys limited to this end user work. You
+    make those keys under API Keys in the portal. `false` refuses every call
+    they make with `403 end_user_keys_off`. The keys are not revoked, and
+    they work again when you send `true`.
+
+    Each change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -298,21 +322,29 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Sets the end user's default for international calls to their lines,
-    for example after a scam-call complaint. It screens incoming calls only:
-    it never affects an outgoing call, and never a 000 call. A field you
-    leave out stays as it is. An archived end user is not changed (409).
+    Sets the end user's default for international calls to their lines. Use
+    it, for example, after a scam-call complaint. It screens incoming calls
+    only. It never affects an outgoing call, and never a 000 call. A field
+    you leave out stays as it is. An archived end user is not changed, and
+    the call answers 409.
 
-    `billingSms: false` stops their billing texts when they ask you to,
-    as the switch on their page in the portal does; `true` starts them again.
-    Their billing emails still go.
+    `billingSms: false` stops their billing texts when they ask you to. The
+    switch on their page in the portal does the same. `true` starts them
+    again. Their billing emails still go.
 
-    `isBilled: false` stops billing them through the platform, for an end
-    user you bill some other way; `true` bills them again from their next
-    bill, which covers its whole period, never an earlier one. While you
-    bill your end users, `true` is refused (422) until every service of
-    theirs has a retail price, a call plan or a markup that covers it; the
-    error says what to set. Each change is in your Audit Log.
+    `isBilled: false` stops billing them through the platform. Use it for an
+    end user you bill some other way. `true` bills them again from their
+    next bill. That bill covers its whole period, and never an earlier one.
+    While you bill your end users, `true` answers 422 until every service of
+    theirs has a retail price, a call plan or a markup that covers it. The
+    error says what to set.
+
+    `allowApiKeys: true` lets API keys limited to this end user work. You
+    make those keys under API Keys in the portal. `false` refuses every call
+    they make with `403 end_user_keys_off`. The keys are not revoked, and
+    they work again when you send `true`.
+
+    Each change is in your Audit Log.
 
     Args:
         end_user (str):

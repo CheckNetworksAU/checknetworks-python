@@ -27,8 +27,8 @@ T = TypeVar("T", bound="OpticommSearchTimeSlot")
 
 @_attrs_define
 class OpticommSearchTimeSlot:
-    """ One upstream npis-appointments `SearchTimeSlot` — the availability answer for a property and window, with `workZone`
-    and `place` kept as the carrier sends them and hrefs pointed at this API's own resources.
+    """ One upstream npis-appointments `SearchTimeSlot`. It is the availability answer for a property and window. `workZone`
+    and `place` stay as the carrier sends them, and hrefs point at this API's own resources.
 
         Attributes:
             search_date (str | Unset):

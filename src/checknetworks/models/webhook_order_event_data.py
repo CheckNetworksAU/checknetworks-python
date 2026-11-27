@@ -43,8 +43,8 @@ class WebhookOrderEventData:
         Attributes:
             order_id (str | Unset): The order's id, matching `/data/orders` and `/data/orders/{orderId}`. Example:
                 OPO000123456.
-            from_ (WebhookOrderEventDataFrom | Unset): The previous published status, or null when the order had not been
-                published before (a draft order is not visible on `/data/orders`, so its first event has no `from`).
+            from_ (WebhookOrderEventDataFrom | Unset): The previous published status. Null when the order had not been
+                published before. A draft order is not visible on `/data/orders`, so its first event has no `from`.
             to (WebhookOrderEventDataTo | Unset):
             status_reason (None | str | Unset): Why the order failed. Present only when `to` is `Failed`. On a `numberPort`,
                 why it was rejected, withdrawn or cancelled.
@@ -54,37 +54,38 @@ class WebhookOrderEventData:
             previous_step (None | PortStep | Unset): On a `numberPort`, the step before this event. The same as `step` when
                 the event is a moved cutover (`scheduledFor` changed).
             waiting_on (None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1 | Unset): Who the port
-                is waiting on now, so you can tell whether to act or wait: `wholesaler` (you: a verification code to enter),
-                `us` (Check Networks works the next step), `losingCarrier` (the carrier the numbers are leaving, on a port-in)
-                or `gainingCarrier` (the carrier taking the number, on a port-out). Null once the port has finished. See
+                is waiting on now, so you can tell whether to act or wait. `wholesaler` is you, for example with a verification
+                code to enter. `us` means we work the next step. `losingCarrier` is the carrier the numbers are leaving, on a
+                port-in. `gainingCarrier` is the carrier taking the number, on a port-out. Null once the port has finished. See
                 `PortState` for the party each state waits on. Example: wholesaler.
-            scheduled_for (datetime.datetime | None | Unset): On a `numberPort`, the booked cutover (on a port-out, the
-                agreed date), once there is one.
+            scheduled_for (datetime.datetime | None | Unset): On a `numberPort`, the booked cutover, once there is one. On a
+                port-out it is the agreed date.
             port_out_response_code (None | str | Unset): On a port `out`, the industry response code we gave the gaining
-                carrier: `000` approved, otherwise why it was refused. Example: 000.
+                carrier. `000` means approved. Any other code says why it was refused. Example: 000.
             order_type (WebhookOrderEventDataOrderType | Unset): What kind of order this is. `data` is a carrier
-                connect/disconnect order on `/data/orders`. `numberPort` is a number moving between carriers — see `numbers`,
-                and note that a port OUT reaching `Completed` means the numbers have left you. Default: 'data'.
+                connect/disconnect order on `/data/orders`. `numberPort` is a number moving between carriers. See `numbers`. A
+                port OUT reaching `Completed` means the numbers have left you. Default: 'data'.
             direction (WebhookOrderEventDataDirection | Unset): Which way a `numberPort` is moving the numbers. `in` brings
                 them onto your account; `out` takes them off it. Present on `numberPort` only.
 
-                **Read this together with `to`.** On an `out` port, `Completed` means the numbers have LEFT you — the opposite
-                of what `Completed` means on every other order. Branch on `direction`, not on the fact that something finished.
-            network (None | str | Unset): The carrier delivering the order. Null on a `numberPort`: a port has a losing
+                **Read this together with `to`.** On an `out` port, `Completed` means the numbers have LEFT you. That is the
+                opposite of what `Completed` means on every other order. Branch on `direction`, not on the fact that something
+                finished.
+            network (None | str | Unset): The carrier delivering the order. Null on a `numberPort`. A port has a losing
                 carrier and a gaining one, and naming either as "the network" would be wrong half the time. See `losingCarrier`
                 and `gainingCarrier`. Example: opticomm.
             losing_carrier (None | str | Unset): Who the numbers are moving FROM, on a `numberPort`. On a port `in` this is
                 the customer's previous provider; on a port `out` it is us. Null when we hold no name for them. Example:
                 Telstra.
             gaining_carrier (None | str | Unset): Who the numbers are moving TO, on a `numberPort`. On a port `in` this is
-                us. On a port `out` it is **null**: we buy wholesale rather than porting as a carrier, so the receiving carrier
-                reaches us by email and is not recorded — null means we do not know it, not that there isn't one. Example: Check
-                Networks.
+                us. On a port `out` it is **null**. We buy wholesale rather than porting as a carrier, so the receiving carrier
+                reaches us by email and is not recorded. Null means we do not know it. It does not mean there isn't one.
+                Example: Check Networks.
             order_reference (None | str | Unset): Your own reference, as supplied when the order was placed.
             sales_reference (None | str | Unset): The same value as `orderReference`, under the name your own reference has
                 on trunks, numbers and services (`externalRef`).
             service_id (None | str | Unset): The service the order produced, once one exists. Null until the carrier has
-                allocated it — expect it to be populated by the time the order reaches `Completed`. Always null on a
+                allocated it. Expect it to be populated by the time the order reaches `Completed`. Always null on a
                 `numberPort`, which moves an existing number rather than producing a service.
             numbers (list[str] | Unset): The numbers on a `numberPort`, in E.164. Absent on other order types. Example:
                 ['61755512345'].

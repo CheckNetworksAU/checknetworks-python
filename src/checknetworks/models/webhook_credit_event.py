@@ -27,20 +27,20 @@ T = TypeVar("T", bound="WebhookCreditEvent")
 
 @_attrs_define
 class WebhookCreditEvent:
-    """ The delivery envelope for `credit.thresholdReached`, `credit.callsBlocked` and `credit.callsRestored`. Credit is
-    checked every minute: credit used is what you owe us plus usage not yet invoiced, and available credit is your
-    credit limit less that. All three figures are without GST, as credit control works them out.
+    """ The delivery envelope for `credit.thresholdReached`, `credit.callsBlocked` and `credit.callsRestored`. We check
+    credit every minute. Credit used is what you owe us plus usage not yet invoiced. Available credit is your credit
+    limit less that. All three figures are without GST.
 
     A block stops new outbound calls on your trunks. It never stops a call to 000.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookCreditEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookCreditEventData):
      """

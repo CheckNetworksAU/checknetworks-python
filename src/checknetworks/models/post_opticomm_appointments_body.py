@@ -47,16 +47,16 @@ class PostOpticommAppointmentsBody:
             appointment_type (PostOpticommAppointmentsBodyAppointmentType | Unset):
             appointment_sla (PostOpticommAppointmentsBodyAppointmentSLA | Unset):
             end_user_type (PostOpticommAppointmentsBodyEndUserType | Unset):
-            priority_assist (PostOpticommAppointmentsBodyPriorityAssist | Unset): (Optional) Sent to the carrier as its
-                priority assist flag. "Yes" is accepted only for a customer on our Priority Assistance register (the end user
-                named in `endUser`, or when none is named the account or your own end user); otherwise the reservation is
-                refused with a 422 on `priorityAssist` before the carrier is asked.
-            end_user (str | Unset): (Optional) Ours, not the carrier's: the number of the end user the appointment is for,
-                as `POST /data/orders` takes it. With `priorityAssist` "Yes" it is that end user's registration that counts; an
-                end user that is not this account's is refused with a 422 on `priorityAssist`. Left out, the account's own
-                registration counts, or the one on your own end user (made when you register yourself); another end user's
-                counts only when named.
-            site_access (PostOpticommAppointmentsBodySiteAccess | Unset): The full upstream site-access block.
+            priority_assist (PostOpticommAppointmentsBodyPriorityAssist | Unset): We send this to the carrier as its
+                priority assist flag. "Yes" is accepted only for a customer on our Priority Assistance register. That is the end
+                user named in `endUser`, or the account or your own end user when none is named. Otherwise we refuse the
+                reservation with a 422 on `priorityAssist` before we ask the carrier.
+            end_user (str | Unset): The number of the end user the appointment is for, as `POST /data/orders` takes it. This
+                field is ours, not the carrier's. With `priorityAssist` "Yes", that end user's registration is the one that
+                counts. An end user that is not this account's is refused with a 422 on `priorityAssist`. If you leave it out,
+                the account's own registration counts, or the one on your own end user (made when you register yourself).
+                Another end user's registration counts only when you name that end user.
+            site_access (PostOpticommAppointmentsBodySiteAccess | Unset): The carrier's full site-access block.
      """
 
     demand_type: PostOpticommAppointmentsBodyDemandType

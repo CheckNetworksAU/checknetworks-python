@@ -116,8 +116,9 @@ def sync_detailed(
      >**Required Scope(s):** account:read
 
     The email addresses and mobiles your keys have subscribed to our outage
-    notices, newest first, pending or active. An address someone signed up on
-    the public status page, or another account subscribed, is never listed.
+    notices, newest first. Each is pending or active. We never list an
+    address that someone signed up on the public status page, or that
+    another account subscribed.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -156,8 +157,9 @@ def sync(
      >**Required Scope(s):** account:read
 
     The email addresses and mobiles your keys have subscribed to our outage
-    notices, newest first, pending or active. An address someone signed up on
-    the public status page, or another account subscribed, is never listed.
+    notices, newest first. Each is pending or active. We never list an
+    address that someone signed up on the public status page, or that
+    another account subscribed.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -191,8 +193,9 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:read
 
     The email addresses and mobiles your keys have subscribed to our outage
-    notices, newest first, pending or active. An address someone signed up on
-    the public status page, or another account subscribed, is never listed.
+    notices, newest first. Each is pending or active. We never list an
+    address that someone signed up on the public status page, or that
+    another account subscribed.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -231,8 +234,9 @@ async def asyncio(
      >**Required Scope(s):** account:read
 
     The email addresses and mobiles your keys have subscribed to our outage
-    notices, newest first, pending or active. An address someone signed up on
-    the public status page, or another account subscribed, is never listed.
+    notices, newest first. Each is pending or active. We never list an
+    address that someone signed up on the public status page, or that
+    another account subscribed.
 
     Args:
         page (int | Unset):  Default: 1.

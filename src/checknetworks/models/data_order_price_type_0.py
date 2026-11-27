@@ -20,8 +20,8 @@ T = TypeVar("T", bound="DataOrderPriceType0")
 
 @_attrs_define
 class DataOrderPriceType0:
-    """ The monthly charge and the one-off charges the order will start: the plan and each add-on times its quantity, at
-    your prices. Null for a key without `billing:read`, or where the plan is not priced for you.
+    """ The monthly charge and the one-off charges the order will start. It adds the plan and each add-on times its
+    quantity, at your prices. Null for a key without `billing:read`, or where the plan is not priced for you.
 
         Attributes:
             currency (str):  Example: AUD.

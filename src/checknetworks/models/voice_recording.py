@@ -33,7 +33,7 @@ class VoiceRecording:
     """ One call recording.
 
         Attributes:
-            id (UUID | Unset): The recording's public id; fetch it with `GET /voice/recordings/{id}`. Example:
+            id (UUID | Unset): The recording's public id. Fetch it with `GET /voice/recordings/{id}`. Example:
                 5a7c1e93-2d4b-4f86-9e0a-b3c6d8f1a274.
             cgrid (None | str | Unset): The call's id in `GET /voice/cdrs/{cgrid}`.
             trunk (None | str | Unset): The sipUsername of the trunk the call was on.

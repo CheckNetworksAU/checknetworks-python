@@ -114,11 +114,11 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    The NPIS diagnostic test catalogue (`testSpecificationRef` templates)
-    eligible for the service. The RADIUS-side templates (Auth / Session
-    History) only appear where Opticomm provides the Layer 3 — on a
-    service where Check Networks terminates the Layer 3 the session lives
-    on our BNG, not the carrier's.
+    Lists the NPIS diagnostic test catalogue (`testSpecificationRef`
+    templates) eligible for the service. The RADIUS-side templates (Auth and
+    Session History) appear only where Opticomm provides the Layer 3. On a
+    service where we terminate the Layer 3, the session lives on our BNG,
+    not the carrier's.
 
     Args:
         service_ref (str):
@@ -153,11 +153,11 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    The NPIS diagnostic test catalogue (`testSpecificationRef` templates)
-    eligible for the service. The RADIUS-side templates (Auth / Session
-    History) only appear where Opticomm provides the Layer 3 — on a
-    service where Check Networks terminates the Layer 3 the session lives
-    on our BNG, not the carrier's.
+    Lists the NPIS diagnostic test catalogue (`testSpecificationRef`
+    templates) eligible for the service. The RADIUS-side templates (Auth and
+    Session History) appear only where Opticomm provides the Layer 3. On a
+    service where we terminate the Layer 3, the session lives on our BNG,
+    not the carrier's.
 
     Args:
         service_ref (str):
@@ -187,11 +187,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    The NPIS diagnostic test catalogue (`testSpecificationRef` templates)
-    eligible for the service. The RADIUS-side templates (Auth / Session
-    History) only appear where Opticomm provides the Layer 3 — on a
-    service where Check Networks terminates the Layer 3 the session lives
-    on our BNG, not the carrier's.
+    Lists the NPIS diagnostic test catalogue (`testSpecificationRef`
+    templates) eligible for the service. The RADIUS-side templates (Auth and
+    Session History) appear only where Opticomm provides the Layer 3. On a
+    service where we terminate the Layer 3, the session lives on our BNG,
+    not the carrier's.
 
     Args:
         service_ref (str):
@@ -226,11 +226,11 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    The NPIS diagnostic test catalogue (`testSpecificationRef` templates)
-    eligible for the service. The RADIUS-side templates (Auth / Session
-    History) only appear where Opticomm provides the Layer 3 — on a
-    service where Check Networks terminates the Layer 3 the session lives
-    on our BNG, not the carrier's.
+    Lists the NPIS diagnostic test catalogue (`testSpecificationRef`
+    templates) eligible for the service. The RADIUS-side templates (Auth and
+    Session History) appear only where Opticomm provides the Layer 3. On a
+    service where we terminate the Layer 3, the session lives on our BNG,
+    not the carrier's.
 
     Args:
         service_ref (str):

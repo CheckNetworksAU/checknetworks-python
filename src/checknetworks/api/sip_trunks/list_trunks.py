@@ -182,12 +182,13 @@ def sync_detailed(
     list does. A trunk's `connection.allowList` is on `GET /trunks/{username}`
     only, not here.
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream **every**
-    matching trunk as a single download instead of paged JSON. `page`/`perPage`
-    are ignored in this mode. `csv` returns `text/csv` (a header row and one row
-    per trunk, with arrays and objects as JSON in their cells); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    **every** matching trunk as a single download instead of paged JSON, and
+    `page` and `perPage` are ignored. `csv` returns `text/csv`. It has a header
+    row, then one row per trunk, with arrays and objects as JSON in their
+    cells. `ndjson` returns `application/x-ndjson`. It has one JSON object per
+    line, each identical to a `results[]` item. An unrecognised `format`
+    returns `422`.
 
     Args:
         status (ListTrunksStatus | Unset):
@@ -258,12 +259,13 @@ def sync(
     list does. A trunk's `connection.allowList` is on `GET /trunks/{username}`
     only, not here.
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream **every**
-    matching trunk as a single download instead of paged JSON. `page`/`perPage`
-    are ignored in this mode. `csv` returns `text/csv` (a header row and one row
-    per trunk, with arrays and objects as JSON in their cells); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    **every** matching trunk as a single download instead of paged JSON, and
+    `page` and `perPage` are ignored. `csv` returns `text/csv`. It has a header
+    row, then one row per trunk, with arrays and objects as JSON in their
+    cells. `ndjson` returns `application/x-ndjson`. It has one JSON object per
+    line, each identical to a `results[]` item. An unrecognised `format`
+    returns `422`.
 
     Args:
         status (ListTrunksStatus | Unset):
@@ -329,12 +331,13 @@ async def asyncio_detailed(
     list does. A trunk's `connection.allowList` is on `GET /trunks/{username}`
     only, not here.
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream **every**
-    matching trunk as a single download instead of paged JSON. `page`/`perPage`
-    are ignored in this mode. `csv` returns `text/csv` (a header row and one row
-    per trunk, with arrays and objects as JSON in their cells); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    **every** matching trunk as a single download instead of paged JSON, and
+    `page` and `perPage` are ignored. `csv` returns `text/csv`. It has a header
+    row, then one row per trunk, with arrays and objects as JSON in their
+    cells. `ndjson` returns `application/x-ndjson`. It has one JSON object per
+    line, each identical to a `results[]` item. An unrecognised `format`
+    returns `422`.
 
     Args:
         status (ListTrunksStatus | Unset):
@@ -405,12 +408,13 @@ async def asyncio(
     list does. A trunk's `connection.allowList` is on `GET /trunks/{username}`
     only, not here.
 
-    For bulk pulls, set `format=csv` or `format=ndjson` to stream **every**
-    matching trunk as a single download instead of paged JSON. `page`/`perPage`
-    are ignored in this mode. `csv` returns `text/csv` (a header row and one row
-    per trunk, with arrays and objects as JSON in their cells); `ndjson` returns
-    `application/x-ndjson` (one JSON object per line, each identical to a
-    `results[]` item). An unrecognised `format` returns `422`.
+    For bulk pulls, set `format=csv` or `format=ndjson`. The response streams
+    **every** matching trunk as a single download instead of paged JSON, and
+    `page` and `perPage` are ignored. `csv` returns `text/csv`. It has a header
+    row, then one row per trunk, with arrays and objects as JSON in their
+    cells. `ndjson` returns `application/x-ndjson`. It has one JSON object per
+    line, each identical to a `results[]` item. An unrecognised `format`
+    returns `422`.
 
     Args:
         status (ListTrunksStatus | Unset):

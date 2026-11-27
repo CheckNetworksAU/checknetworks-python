@@ -22,15 +22,15 @@ T = TypeVar("T", bound="EmergencyAddressServiceAddress")
 
 @_attrs_define
 class EmergencyAddressServiceAddress:
-    """ Where the service is used, which is the address emergency services are sent to. Give a `streetName` or a
+    """ Where the service is used. This is the address emergency services are sent to. Give a `streetName` or a
     `buildingProperty`.
 
         Attributes:
-            gnaf_pid (None | str | Unset): The G-NAF address detail PID, the `gnafId` of a `GET /addresses/search` result.
-                Sent on a create or an update, it fills every other service address field from that address in the shape the
-                IPND record needs (building, unit, level, street number and suffix, street name and type, locality, state,
-                postcode), as the portal's address search does; a field sent beside it wins over the filled one. An unknown PID
-                answers `422` on this field. The answer shows the filled address.
+            gnaf_pid (None | str | Unset): The G-NAF address detail PID. It is the `gnafId` of a `GET /addresses/search`
+                result. Send it on a create or an update and it fills every other service address field from that address, in
+                the shape the IPND record needs. That covers building, unit, level, street number and suffix, street name and
+                type, locality, state and postcode. The portal's address search does the same. A field you send beside it wins
+                over the filled one. An unknown PID answers `422` on this field. The answer shows the filled address.
             building_type (None | str | Unset):
             building_number (None | str | Unset):
             building_number_suffix (None | str | Unset):

@@ -128,8 +128,8 @@ def sync_detailed(
 ) -> Response[Error | GetDataOrderResponse200]:
     """ Retrieve an Order
 
-     One order, whichever network delivers it, in the same shape for all of
-    them. Use the ID from the order list.
+     Returns one order, in the same shape on every network. Use the ID from
+    the order list.
 
     Args:
         order_id (str):
@@ -165,8 +165,8 @@ def sync(
 ) -> Error | GetDataOrderResponse200 | None:
     """ Retrieve an Order
 
-     One order, whichever network delivers it, in the same shape for all of
-    them. Use the ID from the order list.
+     Returns one order, in the same shape on every network. Use the ID from
+    the order list.
 
     Args:
         order_id (str):
@@ -197,8 +197,8 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataOrderResponse200]:
     """ Retrieve an Order
 
-     One order, whichever network delivers it, in the same shape for all of
-    them. Use the ID from the order list.
+     Returns one order, in the same shape on every network. Use the ID from
+    the order list.
 
     Args:
         order_id (str):
@@ -234,8 +234,8 @@ async def asyncio(
 ) -> Error | GetDataOrderResponse200 | None:
     """ Retrieve an Order
 
-     One order, whichever network delivers it, in the same shape for all of
-    them. Use the ID from the order list.
+     Returns one order, in the same shape on every network. Use the ID from
+    the order list.
 
     Args:
         order_id (str):

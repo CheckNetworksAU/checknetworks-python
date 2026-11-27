@@ -36,62 +36,66 @@ T = TypeVar("T", bound="UpdateTrunkBody")
 
 @_attrs_define
 class UpdateTrunkBody:
-    """ `cpsLimit` and `faxEnabled` are managed by Check Networks; a request that sends either is refused.
+    """ Check Networks manages `cpsLimit` and `faxEnabled`. A request that sends either is refused.
 
         Attributes:
             name (str | Unset):
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
-                replaces the one held; `{}` or null clears it.
+                replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): Your free-text notes on the trunk, up to 500 characters. Null clears them.
-            type_ (UpdateTrunkBodyType | Unset): The trunk's billing plan. Omit to leave it unchanged. Moving onto
-                `ultimate` requires `channels`, since each channel is a recurring charge and one will never be assumed for you.
-            channels (int | Unset): Maximum concurrent calls on this trunk. On `ultimate` this is the number of billed
-                channels, and changing it is an upgrade or a downgrade (see above); omit it to leave the count alone. On `payg`
-                it is a concurrency ceiling only, with no billing effect. An `ultimate` trunk needs at least 1.
-            max_international (int | None | Unset): Maximum concurrent international calls; null removes the trunk's own
-                limit. Only for a trunk that may call internationally: a limit sent while `International` is not among the
-                calling permissions (after this request's change) is refused with a 422. Removing `International` clears the
-                limit.
-            calling_permissions (list[CallingPermission] | Unset): The trunk's call barring: the calling-permission classes
-                it may dial, replacing the current list. Remove `International` to cut international calling in one call. 000
-                and freecall are never barred: `AUEmergency` and `AUFreecall` stay on whether sent or not, and the answer's
-                `callingPermissionsKept` names any this list left out.
+            type_ (UpdateTrunkBodyType | Unset): The trunk's billing plan. Leave it out to keep the plan. Moving onto
+                `ultimate` requires `channels`. Each channel is a recurring charge, so we never assume a count for you.
+            channels (int | Unset): Maximum concurrent calls on this trunk. On `ultimate`, it is the number of billed
+                channels. Changing it is an upgrade or a downgrade, as described above. Leave it out to keep the count. On
+                `payg`, it is a concurrency ceiling only, with no billing effect. An `ultimate` trunk needs at least 1.
+            max_international (int | None | Unset): Maximum concurrent international calls. Send null to remove the trunk's
+                own limit. It applies only to a trunk that may call internationally. A limit sent while `International` is not
+                among the calling permissions, after this request's change, is refused with a 422. Removing `International`
+                clears the limit.
+            calling_permissions (list[CallingPermission] | Unset): The trunk's call barring. It is the calling-permission
+                classes the trunk may dial, and it replaces the current list. Remove `International` to cut international
+                calling in one call. 000 and freecall are never barred. `AUEmergency` and `AUFreecall` stay on whether you send
+                them or not. The answer's `callingPermissionsKept` names any this list left out.
             default_state (None | Unset | UpdateTrunkBodyDefaultStateType1 | UpdateTrunkBodyDefaultStateType2Type1 |
                 UpdateTrunkBodyDefaultStateType3Type1): The trunk's default state; null clears it.
-            default_caller_id (str | Unset): Default outbound caller ID: a number on your account, or one approved through
-                `POST /caller-id-authorisations`. Digits, which may include `+` and spaces. Any other number is a 422 with the
-                code `caller_id_authorisation_required`. The change is in the trunk's history with its before and after values.
+            default_caller_id (str | Unset): Default outbound caller ID. It is a number on your account, or one approved
+                through `POST /caller-id-authorisations`. Send digits, which may include `+` and spaces. Any other number is a
+                422 with the code `caller_id_authorisation_required`. The change is in the trunk's history with its before and
+                after values.
             force_outbound_cli (bool | Unset): Present `defaultCallerId` on every outbound call, whatever caller ID the PBX
                 sends. The caller ID must pass the same checks as `defaultCallerId`.
             force_private_cli (bool | Unset): Force all outbound calls to present as Private/Anonymous.
-            recording_enabled (bool | Unset): `true` orders call recording, a monthly charge per trunk; `false` cancels it,
-                and recordings already made are kept. Every call is recorded, with no announcement: you are responsible for
-                telling your callers that calls may be recorded. Turning it on needs `acknowledgeRecording: true`, and an
-                account that may place orders.
-            acknowledge_recording (bool | Unset): With `recordingEnabled: true` on a trunk without recording, confirms that
-                you accept the monthly recording charge and are responsible for telling your callers. Without it the request
-                answers `422` `charge_acknowledgement_required`, with `error.consent` and `error.charge`. A credit hold answers
-                `422` and nothing is ordered. Not needed to turn recording off. Default: False.
+            recording_enabled (bool | Unset): `true` orders call recording, for a monthly charge per trunk. `false` cancels
+                it, and recordings already made are kept. Every call is recorded, with no announcement. You are responsible for
+                telling your callers that calls may be recorded. Turning it on needs `acknowledgeRecording: true` and an account
+                that may place orders.
+            acknowledge_recording (bool | Unset): With `recordingEnabled: true` on a trunk without recording, this confirms
+                that you accept the monthly recording charge and are responsible for telling your callers. Without it the
+                request answers `422` `charge_acknowledgement_required`, with `error.consent` and `error.charge`. A credit hold
+                answers `422` and nothing is ordered. You do not need it to turn recording off. Default: False.
             allowed_countries (list[str] | None | Unset): This trunk's own list of countries it may call, as ISO 3166
-                alpha-2 codes (the United Kingdom is `GB`). `null` drops the override, so the trunk follows your account's list
-                again (Get Allowed Countries). It applies when `International` is in `callingPermissions`; calls to Australia
-                and New Zealand follow their own permissions, high-risk destinations stay blocked, and 000 always connects.
+                alpha-2 codes. The United Kingdom is `GB`. `null` drops the override, so the trunk follows your account's list
+                again, which Get Allowed Countries returns. The list applies when `International` is in `callingPermissions`.
+                Calls to Australia and New Zealand follow their own permissions. High-risk destinations stay blocked, and 000
+                always connects.
             daily_spend_cap_ex_gst (None | str | Unset): The most this trunk's outbound calls may cost in a day, ex GST, as
-                a dollar string. At the cap its new outbound calls stop until midnight Brisbane time; calls already up carry on.
-                Spend counts a call when it ends. A cap at or below `spendTodayExGst`, `"0.00"` included, holds the trunk at
-                once, and the answer reads `spendCapHeld: true`; raising it above `spendTodayExGst` resumes calls at once.
-                `null` removes the cap. 000 always connects. Example: 50.00.
+                a dollar string. At the cap, its new outbound calls stop until midnight Brisbane time. Calls already up carry
+                on. Spend counts a call when it ends. A cap at or below `spendTodayExGst` holds the trunk at once, and `"0.00"`
+                does too. The answer then reads `spendCapHeld: true`. Raising the cap above `spendTodayExGst` resumes calls at
+                once. `null` removes the cap. 000 always connects. Example: 50.00.
             called_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
             caller_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
-                trunk. `national`: `0` plus the national number (`0755501234`). `international`: with a plus (`+61755501234`).
-                `internationalDigits`: international digits only, with no plus (`61755501234`). Example: international.
+                trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
+                with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
+                (`61755501234`). Example: international.
      """
 
     name: str | Unset = UNSET

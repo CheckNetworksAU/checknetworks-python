@@ -172,13 +172,14 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The invoices you issued to your end users, newest first: issued, paid
-    and void ones. An invoice held for approval is on
+    Lists the invoices you issued to your end users, newest first. It
+    includes issued, paid and void invoices. An invoice held for approval is
+    on
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
-    /account/invoices, and never here.
+    `/account/invoices`, and never here.
 
-    Answers 404 unless your account bills its end users.
+    It answers 404 unless your account bills its end users.
 
     `?format=csv` or `?format=ndjson` streams every matching invoice instead
     of a page.
@@ -237,13 +238,14 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The invoices you issued to your end users, newest first: issued, paid
-    and void ones. An invoice held for approval is on
+    Lists the invoices you issued to your end users, newest first. It
+    includes issued, paid and void invoices. An invoice held for approval is
+    on
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
-    /account/invoices, and never here.
+    `/account/invoices`, and never here.
 
-    Answers 404 unless your account bills its end users.
+    It answers 404 unless your account bills its end users.
 
     `?format=csv` or `?format=ndjson` streams every matching invoice instead
     of a page.
@@ -297,13 +299,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The invoices you issued to your end users, newest first: issued, paid
-    and void ones. An invoice held for approval is on
+    Lists the invoices you issued to your end users, newest first. It
+    includes issued, paid and void invoices. An invoice held for approval is
+    on
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
-    /account/invoices, and never here.
+    `/account/invoices`, and never here.
 
-    Answers 404 unless your account bills its end users.
+    It answers 404 unless your account bills its end users.
 
     `?format=csv` or `?format=ndjson` streams every matching invoice instead
     of a page.
@@ -362,13 +365,14 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The invoices you issued to your end users, newest first: issued, paid
-    and void ones. An invoice held for approval is on
+    Lists the invoices you issued to your end users, newest first. It
+    includes issued, paid and void invoices. An invoice held for approval is
+    on
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
-    /account/invoices, and never here.
+    `/account/invoices`, and never here.
 
-    Answers 404 unless your account bills its end users.
+    It answers 404 unless your account bills its end users.
 
     `?format=csv` or `?format=ndjson` streams every matching invoice instead
     of a page.

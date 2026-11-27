@@ -31,10 +31,10 @@ class TrunkIpEntry:
         Attributes:
             id (UUID | Unset): The entry's id, as `DELETE /trunks/{username}/ips/{ipId}` takes it. Example:
                 0192f0c4-5b7e-7c1a-9d3e-2f6a8b4c1d20.
-            ip_address (str | Unset): The allowed address in CIDR form (a single host is `/32`, or `/128` for IPv6), or the
-                host name when `type` is `host`. Example: 203.0.113.10/32.
-            type_ (TrunkIpEntryType | Unset): `cidr` for an address or range; `host` for a host name, which is resolved on
-                its DNS TTL and allows the addresses it resolves to.
+            ip_address (str | Unset): The allowed address in CIDR form, or the host name when `type` is `host`. A single
+                host is `/32`, or `/128` for IPv6. Example: 203.0.113.10/32.
+            type_ (TrunkIpEntryType | Unset): `cidr` is an address or range. `host` is a host name. We resolve it on its DNS
+                TTL and allow the addresses it resolves to.
             description (None | str | Unset): A label for this IP entry.
             created_at (datetime.datetime | None | Unset): When the entry was added, in UTC.
             updated_at (datetime.datetime | None | Unset): When the entry last changed, in UTC.

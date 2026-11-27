@@ -28,12 +28,12 @@ T = TypeVar("T", bound="OrderItem")
 class OrderItem:
     """ 
         Attributes:
-            id (str | Unset): Identifier of the line item (generally it is a sequence number 01, 02, 03, ...). Default is
-                "01"
+            id (str | Unset): The line item's identifier. It is usually a sequence number, such as 01, 02 or 03. The default
+                is "01".
             action (OrderItemAction | Unset): The action to be carried out on the Product. Example: ADD.
             product (BaseProductReferenceOrValue | Unset): A product, resource or service on an order. The identifier is
-                always present; the remaining fields are those nbn returns for the kind of thing it is (a Product Instance, an
-                NTD, a UNI-D port, or an AVC), so a given record carries the subset that applies to it.
+                always present. The other fields are the ones nbn returns for the kind of thing it is: a Product Instance, an
+                NTD, a UNI-D port or an AVC. A record carries only the fields that apply to it.
      """
 
     id: str | Unset = UNSET

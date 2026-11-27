@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.patch_delayed_order_submit_response_200 import PatchDelayedOrderSubmitResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     delayed_order_ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -130,20 +132,20 @@ def sync_detailed(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDelayedOrderSubmitResponse200]:
     """ Submit a Delayed Order now, ignoring the Submission Time
 
      Limit: 30 per minute for the account (carrier write).
 
-    Submits the Delayed Order to nbn immediately instead of waiting for
-    its scheduled time. Submission is final — the order cannot be
-    recalled once it has been sent to the carrier.
+    Submits the Delayed Order to nbn now, instead of waiting for its
+    scheduled time. Submission is final. You cannot recall the order once it
+    is sent to the carrier.
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,20 +172,20 @@ def sync(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDelayedOrderSubmitResponse200 | None:
     """ Submit a Delayed Order now, ignoring the Submission Time
 
      Limit: 30 per minute for the account (carrier write).
 
-    Submits the Delayed Order to nbn immediately instead of waiting for
-    its scheduled time. Submission is final — the order cannot be
-    recalled once it has been sent to the carrier.
+    Submits the Delayed Order to nbn now, instead of waiting for its
+    scheduled time. Submission is final. You cannot recall the order once it
+    is sent to the carrier.
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -205,20 +207,20 @@ async def asyncio_detailed(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchDelayedOrderSubmitResponse200]:
     """ Submit a Delayed Order now, ignoring the Submission Time
 
      Limit: 30 per minute for the account (carrier write).
 
-    Submits the Delayed Order to nbn immediately instead of waiting for
-    its scheduled time. Submission is final — the order cannot be
-    recalled once it has been sent to the carrier.
+    Submits the Delayed Order to nbn now, instead of waiting for its
+    scheduled time. Submission is final. You cannot recall the order once it
+    is sent to the carrier.
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -245,20 +247,20 @@ async def asyncio(
     delayed_order_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchDelayedOrderSubmitResponse200 | None:
     """ Submit a Delayed Order now, ignoring the Submission Time
 
      Limit: 30 per minute for the account (carrier write).
 
-    Submits the Delayed Order to nbn immediately instead of waiting for
-    its scheduled time. Submission is final — the order cannot be
-    recalled once it has been sent to the carrier.
+    Submits the Delayed Order to nbn now, instead of waiting for its
+    scheduled time. Submission is final. You cannot recall the order once it
+    is sent to the carrier.
 
     Args:
         delayed_order_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

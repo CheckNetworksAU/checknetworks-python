@@ -11,6 +11,7 @@ from ... import errors
 from ...models.create_data_order_delegation_body import CreateDataOrderDelegationBody
 from ...models.create_data_order_delegation_response_201 import CreateDataOrderDelegationResponse201
 from ...models.error import Error
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ def _get_kwargs(
     order_id: str,
     *,
     body: CreateDataOrderDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -129,41 +131,43 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateDataOrderDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateDataOrderDelegationResponse201 | Error]:
     """ Hand an Order's Step to a Person
 
      >**Required Scope(s):** data:update
 
-    Email a named person a one-use link to do one step of this order, when
-    you cannot do it yourself. `pickAppointment`: someone at the site picks
-    the technician's install time from the carrier's free slots and gives
-    the name and phone number the technician should call. Offered on an
-    NBN or Opticomm connect with no appointment yet, including an order
-    waiting for your appointment (`order.appointmentRequired`); any other
-    is a `409`.
+    Emails a named person a one-use link to do one step of this order, for
+    when you cannot do it yourself. The one step is `pickAppointment`.
+    Someone at the site picks the technician's install time from the
+    carrier's free slots. They also give the name and phone number the
+    technician should call. You can offer it on an NBN or Opticomm connect
+    with no appointment yet. That includes an order waiting for your
+    appointment (`order.appointmentRequired`). Any other order is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the site's address
-    and the free install times, and books one once. The appointment is put on the order as the
-    portal's Appointment card puts it; an order waiting for its appointment
-    is then sent to the carrier. The link works for 7 days. When it is used
-    you get `delegation.used`.
+    person is first emailed a code there. They then see only the site's
+    address and the free install times, and book one once. We put the
+    appointment on the order as the portal's Appointment card does. An order
+    waiting for its appointment is then sent to the carrier. The link works
+    for 7 days. When it is used, you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    You get a `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
+    One link is open per step at a time. While one is open (`sent` and not
     expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    sends nothing. Resend the open link, or cancel it and hand the step over
+    again.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateDataOrderDelegationBody):
 
     Raises:
@@ -193,41 +197,43 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateDataOrderDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateDataOrderDelegationResponse201 | Error | None:
     """ Hand an Order's Step to a Person
 
      >**Required Scope(s):** data:update
 
-    Email a named person a one-use link to do one step of this order, when
-    you cannot do it yourself. `pickAppointment`: someone at the site picks
-    the technician's install time from the carrier's free slots and gives
-    the name and phone number the technician should call. Offered on an
-    NBN or Opticomm connect with no appointment yet, including an order
-    waiting for your appointment (`order.appointmentRequired`); any other
-    is a `409`.
+    Emails a named person a one-use link to do one step of this order, for
+    when you cannot do it yourself. The one step is `pickAppointment`.
+    Someone at the site picks the technician's install time from the
+    carrier's free slots. They also give the name and phone number the
+    technician should call. You can offer it on an NBN or Opticomm connect
+    with no appointment yet. That includes an order waiting for your
+    appointment (`order.appointmentRequired`). Any other order is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the site's address
-    and the free install times, and books one once. The appointment is put on the order as the
-    portal's Appointment card puts it; an order waiting for its appointment
-    is then sent to the carrier. The link works for 7 days. When it is used
-    you get `delegation.used`.
+    person is first emailed a code there. They then see only the site's
+    address and the free install times, and book one once. We put the
+    appointment on the order as the portal's Appointment card does. An order
+    waiting for its appointment is then sent to the carrier. The link works
+    for 7 days. When it is used, you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    You get a `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
+    One link is open per step at a time. While one is open (`sent` and not
     expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    sends nothing. Resend the open link, or cancel it and hand the step over
+    again.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateDataOrderDelegationBody):
 
     Raises:
@@ -252,41 +258,43 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateDataOrderDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateDataOrderDelegationResponse201 | Error]:
     """ Hand an Order's Step to a Person
 
      >**Required Scope(s):** data:update
 
-    Email a named person a one-use link to do one step of this order, when
-    you cannot do it yourself. `pickAppointment`: someone at the site picks
-    the technician's install time from the carrier's free slots and gives
-    the name and phone number the technician should call. Offered on an
-    NBN or Opticomm connect with no appointment yet, including an order
-    waiting for your appointment (`order.appointmentRequired`); any other
-    is a `409`.
+    Emails a named person a one-use link to do one step of this order, for
+    when you cannot do it yourself. The one step is `pickAppointment`.
+    Someone at the site picks the technician's install time from the
+    carrier's free slots. They also give the name and phone number the
+    technician should call. You can offer it on an NBN or Opticomm connect
+    with no appointment yet. That includes an order waiting for your
+    appointment (`order.appointmentRequired`). Any other order is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the site's address
-    and the free install times, and books one once. The appointment is put on the order as the
-    portal's Appointment card puts it; an order waiting for its appointment
-    is then sent to the carrier. The link works for 7 days. When it is used
-    you get `delegation.used`.
+    person is first emailed a code there. They then see only the site's
+    address and the free install times, and book one once. We put the
+    appointment on the order as the portal's Appointment card does. An order
+    waiting for its appointment is then sent to the carrier. The link works
+    for 7 days. When it is used, you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    You get a `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
+    One link is open per step at a time. While one is open (`sent` and not
     expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    sends nothing. Resend the open link, or cancel it and hand the step over
+    again.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateDataOrderDelegationBody):
 
     Raises:
@@ -316,41 +324,43 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateDataOrderDelegationBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreateDataOrderDelegationResponse201 | Error | None:
     """ Hand an Order's Step to a Person
 
      >**Required Scope(s):** data:update
 
-    Email a named person a one-use link to do one step of this order, when
-    you cannot do it yourself. `pickAppointment`: someone at the site picks
-    the technician's install time from the carrier's free slots and gives
-    the name and phone number the technician should call. Offered on an
-    NBN or Opticomm connect with no appointment yet, including an order
-    waiting for your appointment (`order.appointmentRequired`); any other
-    is a `409`.
+    Emails a named person a one-use link to do one step of this order, for
+    when you cannot do it yourself. The one step is `pickAppointment`.
+    Someone at the site picks the technician's install time from the
+    carrier's free slots. They also give the name and phone number the
+    technician should call. You can offer it on an NBN or Opticomm connect
+    with no appointment yet. That includes an order waiting for your
+    appointment (`order.appointmentRequired`). Any other order is a `409`.
 
     The link opens a page on your end-user portal, in your branding. The
-    person is emailed a code there first, then sees only the site's address
-    and the free install times, and books one once. The appointment is put on the order as the
-    portal's Appointment card puts it; an order waiting for its appointment
-    is then sent to the carrier. The link works for 7 days. When it is used
-    you get `delegation.used`.
+    person is first emailed a code there. They then see only the site's
+    address and the free install times, and book one once. We put the
+    appointment on the order as the portal's Appointment card does. An order
+    waiting for its appointment is then sent to the carrier. The link works
+    for 7 days. When it is used, you get `delegation.used`.
 
-    Refused with `403` and the code `no_end_user_portal_access` when your
-    account has no end-user portal (turned off, or no domain).
+    You get a `403` with the code `no_end_user_portal_access` when your
+    account has no end-user portal. That is when it is turned off, or has no
+    domain.
 
-    The `Idempotency-Key` is required, so a retry after a timeout answers
-    with the first delegation and sends no second email.
+    The `Idempotency-Key` is required. A retry after a timeout answers with
+    the first delegation and sends no second email.
 
-    One link is open per step at a time: while one is open (`sent` and not
+    One link is open per step at a time. While one is open (`sent` and not
     expired), another for the same step is a `409`, to any address, and
-    sends nothing. Resend it, or cancel it and hand the step over again.
+    sends nothing. Resend the open link, or cancel it and hand the step over
+    again.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (CreateDataOrderDelegationBody):
 
     Raises:

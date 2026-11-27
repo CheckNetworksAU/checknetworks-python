@@ -109,9 +109,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the full details for a single SIP trunk on your account, including
-    its IP ACL entries and, in `connection.allowList`, the addresses to allow
-    through your firewall (read from DNS, so returned here and not on the list).
+    Returns the full details for a single SIP trunk on your account. They
+    include its IP ACL entries. They also include `connection.allowList`, the
+    addresses to allow through your firewall. We read those from DNS, so they
+    come back here and not on the list.
 
     Args:
         username (str):
@@ -146,9 +147,10 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Returns the full details for a single SIP trunk on your account, including
-    its IP ACL entries and, in `connection.allowList`, the addresses to allow
-    through your firewall (read from DNS, so returned here and not on the list).
+    Returns the full details for a single SIP trunk on your account. They
+    include its IP ACL entries. They also include `connection.allowList`, the
+    addresses to allow through your firewall. We read those from DNS, so they
+    come back here and not on the list.
 
     Args:
         username (str):
@@ -178,9 +180,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns the full details for a single SIP trunk on your account, including
-    its IP ACL entries and, in `connection.allowList`, the addresses to allow
-    through your firewall (read from DNS, so returned here and not on the list).
+    Returns the full details for a single SIP trunk on your account. They
+    include its IP ACL entries. They also include `connection.allowList`, the
+    addresses to allow through your firewall. We read those from DNS, so they
+    come back here and not on the list.
 
     Args:
         username (str):
@@ -215,9 +218,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Returns the full details for a single SIP trunk on your account, including
-    its IP ACL entries and, in `connection.allowList`, the addresses to allow
-    through your firewall (read from DNS, so returned here and not on the list).
+    Returns the full details for a single SIP trunk on your account. They
+    include its IP ACL entries. They also include `connection.allowList`, the
+    addresses to allow through your firewall. We read those from DNS, so they
+    come back here and not on the list.
 
     Args:
         username (str):

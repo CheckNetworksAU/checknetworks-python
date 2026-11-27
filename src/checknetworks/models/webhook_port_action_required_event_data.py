@@ -38,12 +38,12 @@ class WebhookPortActionRequiredEventData:
             direction (WebhookPortActionRequiredEventDataDirection | Unset):
             step (PortStep | Unset): A port state as the port webhooks name it.
             waiting_on (WebhookPortActionRequiredEventDataWaitingOn | Unset):
-            action (WebhookPortActionRequiredEventDataAction | Unset): What is needed. `enterVerificationCode`: confirm the
-                code with `POST /ports/{reference}/confirm`. `openPort`: read the port for what it needs.
+            action (WebhookPortActionRequiredEventDataAction | Unset): What is needed. For `enterVerificationCode`, confirm
+                the code with `POST /ports/{reference}/confirm`. For `openPort`, read the port for what it needs.
             action_description (None | str | Unset): The same, in plain words. Example: Enter the verification code the
                 number's holder was sent..
-            expires_at (datetime.datetime | None | Unset): When the verification code lapses (30 minutes after it was sent).
-                A fresh one can be sent with `POST /ports/{reference}/verification-code`.
+            expires_at (datetime.datetime | None | Unset): When the verification code lapses. That is 30 minutes after it
+                was sent. Send a fresh one with `POST /ports/{reference}/verification-code`.
             numbers (list[str] | Unset):
      """
 

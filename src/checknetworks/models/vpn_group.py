@@ -30,9 +30,9 @@ class VpnGroup:
         Attributes:
             id (UUID): The group's id.
             name (str):  Example: Head office.
-            access_mode (VpnGroupAccessMode): `split`: only `destinations` go through the tunnel. `full`: all the user's
-                internet traffic does.
-            destinations (list[str]): For a `split` group, the networks its users reach through the tunnel, as CIDRs; a bare
+            access_mode (VpnGroupAccessMode): With `split`, only `destinations` go through the tunnel. With `full`, all the
+                user's internet traffic does.
+            destinations (list[str]): For a `split` group, the networks its users reach through the tunnel, as CIDRs. A bare
                 address is a /32. Empty for a `full` group.
             notes (None | str):
             dedicated_egress_ip (None | str): The group's own public address on the internet, when we have given it one

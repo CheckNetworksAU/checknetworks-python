@@ -100,13 +100,13 @@ def sync_detailed(
 ) -> Response[Error | GetDataRadiusUserPasswordResponse200]:
     """ Retrieve a User's Password
 
-     The password this user authenticates with.
+     Returns the password this user authenticates with.
 
-    A password is a secret, so this call needs the `data:credentials` scope;
-    a `data:read` key gets `403`. Only a live service answers: a cancelled or
+    A password is a secret, so this call needs the `data:credentials` scope.
+    A `data:read` key gets `403`. Only a live service answers. A cancelled or
     suspended one is `404`.
 
-    Every read is recorded against the service. A service that authenticates
+    We record every read against the service. A service that authenticates
     on its access circuit has no password to return.
 
     Args:
@@ -140,13 +140,13 @@ def sync(
 ) -> Error | GetDataRadiusUserPasswordResponse200 | None:
     """ Retrieve a User's Password
 
-     The password this user authenticates with.
+     Returns the password this user authenticates with.
 
-    A password is a secret, so this call needs the `data:credentials` scope;
-    a `data:read` key gets `403`. Only a live service answers: a cancelled or
+    A password is a secret, so this call needs the `data:credentials` scope.
+    A `data:read` key gets `403`. Only a live service answers. A cancelled or
     suspended one is `404`.
 
-    Every read is recorded against the service. A service that authenticates
+    We record every read against the service. A service that authenticates
     on its access circuit has no password to return.
 
     Args:
@@ -175,13 +175,13 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataRadiusUserPasswordResponse200]:
     """ Retrieve a User's Password
 
-     The password this user authenticates with.
+     Returns the password this user authenticates with.
 
-    A password is a secret, so this call needs the `data:credentials` scope;
-    a `data:read` key gets `403`. Only a live service answers: a cancelled or
+    A password is a secret, so this call needs the `data:credentials` scope.
+    A `data:read` key gets `403`. Only a live service answers. A cancelled or
     suspended one is `404`.
 
-    Every read is recorded against the service. A service that authenticates
+    We record every read against the service. A service that authenticates
     on its access circuit has no password to return.
 
     Args:
@@ -215,13 +215,13 @@ async def asyncio(
 ) -> Error | GetDataRadiusUserPasswordResponse200 | None:
     """ Retrieve a User's Password
 
-     The password this user authenticates with.
+     Returns the password this user authenticates with.
 
-    A password is a secret, so this call needs the `data:credentials` scope;
-    a `data:read` key gets `403`. Only a live service answers: a cancelled or
+    A password is a secret, so this call needs the `data:credentials` scope.
+    A `data:read` key gets `403`. Only a live service answers. A cancelled or
     suspended one is `404`.
 
-    Every read is recorded against the service. A service that authenticates
+    We record every read against the service. A service that authenticates
     on its access circuit has no password to return.
 
     Args:

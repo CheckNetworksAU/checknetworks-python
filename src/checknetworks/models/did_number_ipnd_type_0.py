@@ -32,20 +32,21 @@ T = TypeVar("T", bound="DidNumberIpndType0")
 
 @_attrs_define
 class DidNumberIpndType0:
-    """ The last IPND record sent for this number and what the IPND said about it; null when none has been sent. The IPND
-    record is the number's address, uploaded to the national database after the fact: it never changes how a call is
+    """ The last IPND record we sent for this number and what the IPND said about it. Null when we have sent none. The IPND
+    record is the number's address. We upload it to the national database after the fact. It never changes how a call is
     routed or connected, and a call to 000 goes through whatever it says. A rejected record needs the emergency address
-    fixed so emergency services are given the right one.
+    fixed, so emergency services get the right one.
 
         Attributes:
-            status (DidNumberIpndType0Status): `waiting` until the IPND answers; `accepted`; `rejected` when it refused the
-                record, with the reasons in `errors`; `fileRejected` when the whole upload it was in was refused, so the record
-                itself is not at fault.
-            last_submitted_at (datetime.datetime | None): When the record was uploaded; null while it waits to go.
+            status (DidNumberIpndType0Status): `waiting` until the IPND answers. `accepted` means the IPND took the record.
+                `rejected` means it refused the record, and `errors` has the reasons. `fileRejected` means it refused the whole
+                upload the record was in, so the record itself is not at fault.
+            last_submitted_at (datetime.datetime | None): When we uploaded the record. Null while it waits to go.
             directory_listing (DidNumberIpndType0DirectoryListingType1 | DidNumberIpndType0DirectoryListingType2Type1 |
                 DidNumberIpndType0DirectoryListingType3Type1 | None): Whether the record lists the number in the public
-                directory, as the emergency address's list code sets it: `unlisted`; listed at the service address; or listed at
-                a separate directory address. Null when the address is no longer on the account.
+                directory, as the emergency address's list code sets it. `unlisted` means it is not listed. `serviceAddress`
+                means it is listed at the service address. `separateAddress` means it is listed at a separate directory address.
+                Null when the address is no longer on the account.
             errors (list[DidNumberIpndType0ErrorsItem]): Each code the IPND returned, explained. Empty when there were none.
      """
 

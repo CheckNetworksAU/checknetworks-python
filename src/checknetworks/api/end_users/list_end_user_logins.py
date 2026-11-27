@@ -109,8 +109,8 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The logins to the end user's own portal, and the invites not yet
-    accepted, as on the Logins card of their page in the portal.
+    Lists the logins to the end user's own portal, and the invites not yet
+    accepted. The Logins card on their page in the portal shows the same.
 
     Args:
         end_user (str):
@@ -145,8 +145,8 @@ def sync(
 
      >**Required Scope(s):** end-users:read
 
-    The logins to the end user's own portal, and the invites not yet
-    accepted, as on the Logins card of their page in the portal.
+    Lists the logins to the end user's own portal, and the invites not yet
+    accepted. The Logins card on their page in the portal shows the same.
 
     Args:
         end_user (str):
@@ -176,8 +176,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:read
 
-    The logins to the end user's own portal, and the invites not yet
-    accepted, as on the Logins card of their page in the portal.
+    Lists the logins to the end user's own portal, and the invites not yet
+    accepted. The Logins card on their page in the portal shows the same.
 
     Args:
         end_user (str):
@@ -212,8 +212,8 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:read
 
-    The logins to the end user's own portal, and the invites not yet
-    accepted, as on the Logins card of their page in the portal.
+    Lists the logins to the end user's own portal, and the invites not yet
+    accepted. The Logins card on their page in the portal shows the same.
 
     Args:
         end_user (str):

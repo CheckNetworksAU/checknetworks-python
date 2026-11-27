@@ -29,10 +29,10 @@ class AddRetailPriceBody:
             product_id (UUID): The product's public id, as the unpriced queue and the price book return it. Example:
                 6f1c2a9e-4b7d-4e2a-9c1f-2d8b5e7a3c10.
             price (float | str): The price each period, ex-GST, in dollars, up to two decimals. Example: 79.00.
-            setup_fee (float | None | str | Unset): The setup fee, ex-GST, in dollars. Leave it out or null for
-                none set; 0 is a free connection. Example: 99.00.
-            effective_from (datetime.date | None | Unset): The day the price applies from. Today when left out or null.
-                Example: 2026-12-01.
+            setup_fee (float | None | str | Unset): The setup fee, ex-GST, in dollars. Leave it out, or send null,
+                for none set. 0 is a free connection. Example: 99.00.
+            effective_from (datetime.date | None | Unset): The day the price applies from. It is today when you leave it out
+                or send null. Example: 2026-12-01.
      """
 
     product_id: UUID

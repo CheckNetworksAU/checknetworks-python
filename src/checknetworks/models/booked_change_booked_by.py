@@ -25,9 +25,9 @@ T = TypeVar("T", bound="BookedChangeBookedBy")
 class BookedChangeBookedBy:
     """ 
         Attributes:
-            type_ (BookedChangeBookedByType): `user`: one of your portal users. `apiKey`: one of your API keys.
-                `checkNetworks`: our staff, at your request. `system`: booked by the platform itself.
-            name (None | str): The user's or the key's name; null for Check Networks and the platform.
+            type_ (BookedChangeBookedByType): `user` is one of your portal users. `apiKey` is one of your API keys.
+                `checkNetworks` is our staff, at your request. `system` is the platform itself.
+            name (None | str): The user's or the key's name. Null for Check Networks and the platform.
      """
 
     type_: BookedChangeBookedByType

@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.opticomm_appointment import OpticommAppointment
 from ...models.opticomm_carrier_error import OpticommCarrierError
 from ...models.post_opticomm_appointments_body import PostOpticommAppointmentsBody
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostOpticommAppointmentsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -164,7 +166,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommAppointmentsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Create (Reserve) an Appointment
@@ -173,25 +175,26 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserve a technician slot (upstream `createAppointment`) — the body is
-    the carrier's own `Appointment` create shape. The carrier answers the
-    appointment RESERVED with a sunset timer; attach it to a Connect order
-    before the timer lapses to book it. Answers `200` with the created
-    document in a single-element array, exactly as upstream.
+    Reserves a technician slot. The body is the carrier's own `Appointment`
+    create shape. The carrier answers the appointment RESERVED with a sunset
+    timer. Attach it to a Connect order before the timer lapses to book it.
+    The call answers `200` with the created document in a single-element
+    array, as the carrier does.
 
-    `externalId` is YOUR reference and is held on the Check Networks side;
-    the carrier-side correlation key is ours. `accessSeekerContact` is
-    server-owned and refused. `Service Restoration` and `Single Truck
-    Roll` require the caller to hold a service at the property.
+    `externalId` is your reference, and we hold it on our side. We set
+    `accessSeekerContact` ourselves, so a request that sends it is refused.
+    `Service Restoration` and `Single Truck Roll` need you to hold a service
+    at the property.
 
-    An account may hold at most **5 open install reservations**
-    (`Standard Install` or `Additional Install`, RESERVED, not yet attached
-    to an order, timer not lapsed). The next one answers `409`: waiting does
-    not free a place, so attach one to a Connect order or cancel it first. Like every carrier
-    write, it needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**. An open
+    install reservation is a `Standard Install` or `Additional Install` that
+    is RESERVED, not yet attached to an order, with its timer not lapsed.
+    The next one answers `409`. Waiting does not free a place, so attach one
+    to a Connect order or cancel it first. Like every carrier write, it
+    needs an `Idempotency-Key`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommAppointmentsBody):
 
     Raises:
@@ -219,7 +222,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostOpticommAppointmentsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Create (Reserve) an Appointment
@@ -228,25 +231,26 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserve a technician slot (upstream `createAppointment`) — the body is
-    the carrier's own `Appointment` create shape. The carrier answers the
-    appointment RESERVED with a sunset timer; attach it to a Connect order
-    before the timer lapses to book it. Answers `200` with the created
-    document in a single-element array, exactly as upstream.
+    Reserves a technician slot. The body is the carrier's own `Appointment`
+    create shape. The carrier answers the appointment RESERVED with a sunset
+    timer. Attach it to a Connect order before the timer lapses to book it.
+    The call answers `200` with the created document in a single-element
+    array, as the carrier does.
 
-    `externalId` is YOUR reference and is held on the Check Networks side;
-    the carrier-side correlation key is ours. `accessSeekerContact` is
-    server-owned and refused. `Service Restoration` and `Single Truck
-    Roll` require the caller to hold a service at the property.
+    `externalId` is your reference, and we hold it on our side. We set
+    `accessSeekerContact` ourselves, so a request that sends it is refused.
+    `Service Restoration` and `Single Truck Roll` need you to hold a service
+    at the property.
 
-    An account may hold at most **5 open install reservations**
-    (`Standard Install` or `Additional Install`, RESERVED, not yet attached
-    to an order, timer not lapsed). The next one answers `409`: waiting does
-    not free a place, so attach one to a Connect order or cancel it first. Like every carrier
-    write, it needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**. An open
+    install reservation is a `Standard Install` or `Additional Install` that
+    is RESERVED, not yet attached to an order, with its timer not lapsed.
+    The next one answers `409`. Waiting does not free a place, so attach one
+    to a Connect order or cancel it first. Like every carrier write, it
+    needs an `Idempotency-Key`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommAppointmentsBody):
 
     Raises:
@@ -269,7 +273,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostOpticommAppointmentsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | list[OpticommAppointment]]:
     """ Create (Reserve) an Appointment
@@ -278,25 +282,26 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserve a technician slot (upstream `createAppointment`) — the body is
-    the carrier's own `Appointment` create shape. The carrier answers the
-    appointment RESERVED with a sunset timer; attach it to a Connect order
-    before the timer lapses to book it. Answers `200` with the created
-    document in a single-element array, exactly as upstream.
+    Reserves a technician slot. The body is the carrier's own `Appointment`
+    create shape. The carrier answers the appointment RESERVED with a sunset
+    timer. Attach it to a Connect order before the timer lapses to book it.
+    The call answers `200` with the created document in a single-element
+    array, as the carrier does.
 
-    `externalId` is YOUR reference and is held on the Check Networks side;
-    the carrier-side correlation key is ours. `accessSeekerContact` is
-    server-owned and refused. `Service Restoration` and `Single Truck
-    Roll` require the caller to hold a service at the property.
+    `externalId` is your reference, and we hold it on our side. We set
+    `accessSeekerContact` ourselves, so a request that sends it is refused.
+    `Service Restoration` and `Single Truck Roll` need you to hold a service
+    at the property.
 
-    An account may hold at most **5 open install reservations**
-    (`Standard Install` or `Additional Install`, RESERVED, not yet attached
-    to an order, timer not lapsed). The next one answers `409`: waiting does
-    not free a place, so attach one to a Connect order or cancel it first. Like every carrier
-    write, it needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**. An open
+    install reservation is a `Standard Install` or `Additional Install` that
+    is RESERVED, not yet attached to an order, with its timer not lapsed.
+    The next one answers `409`. Waiting does not free a place, so attach one
+    to a Connect order or cancel it first. Like every carrier write, it
+    needs an `Idempotency-Key`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommAppointmentsBody):
 
     Raises:
@@ -324,7 +329,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostOpticommAppointmentsBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | list[OpticommAppointment] | None:
     """ Create (Reserve) an Appointment
@@ -333,25 +338,26 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Reserve a technician slot (upstream `createAppointment`) — the body is
-    the carrier's own `Appointment` create shape. The carrier answers the
-    appointment RESERVED with a sunset timer; attach it to a Connect order
-    before the timer lapses to book it. Answers `200` with the created
-    document in a single-element array, exactly as upstream.
+    Reserves a technician slot. The body is the carrier's own `Appointment`
+    create shape. The carrier answers the appointment RESERVED with a sunset
+    timer. Attach it to a Connect order before the timer lapses to book it.
+    The call answers `200` with the created document in a single-element
+    array, as the carrier does.
 
-    `externalId` is YOUR reference and is held on the Check Networks side;
-    the carrier-side correlation key is ours. `accessSeekerContact` is
-    server-owned and refused. `Service Restoration` and `Single Truck
-    Roll` require the caller to hold a service at the property.
+    `externalId` is your reference, and we hold it on our side. We set
+    `accessSeekerContact` ourselves, so a request that sends it is refused.
+    `Service Restoration` and `Single Truck Roll` need you to hold a service
+    at the property.
 
-    An account may hold at most **5 open install reservations**
-    (`Standard Install` or `Additional Install`, RESERVED, not yet attached
-    to an order, timer not lapsed). The next one answers `409`: waiting does
-    not free a place, so attach one to a Connect order or cancel it first. Like every carrier
-    write, it needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**. An open
+    install reservation is a `Standard Install` or `Additional Install` that
+    is RESERVED, not yet attached to an order, with its timer not lapsed.
+    The next one answers `409`. Waiting does not free a place, so attach one
+    to a Connect order or cancel it first. Like every carrier write, it
+    needs an `Idempotency-Key`.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostOpticommAppointmentsBody):
 
     Raises:

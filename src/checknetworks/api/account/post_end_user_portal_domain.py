@@ -115,11 +115,11 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Claim a hostname for your end-user portal, replacing any earlier claim.
-    Publish the records in the response, then call
+    Claim a hostname for your end-user portal. A new claim replaces any
+    earlier one. Publish the records in the response, then call
     `POST /end-user-portal/domain/verify`. A hostname already in use on the
-    platform, or our own edge hostname, is refused with a 422. An unverified
-    claim holds the hostname for seven days.
+    platform, or our own edge hostname, answers 422. An unverified claim
+    holds the hostname for seven days.
 
     Args:
         idempotency_key (str | Unset):
@@ -157,11 +157,11 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Claim a hostname for your end-user portal, replacing any earlier claim.
-    Publish the records in the response, then call
+    Claim a hostname for your end-user portal. A new claim replaces any
+    earlier one. Publish the records in the response, then call
     `POST /end-user-portal/domain/verify`. A hostname already in use on the
-    platform, or our own edge hostname, is refused with a 422. An unverified
-    claim holds the hostname for seven days.
+    platform, or our own edge hostname, answers 422. An unverified claim
+    holds the hostname for seven days.
 
     Args:
         idempotency_key (str | Unset):
@@ -194,11 +194,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Claim a hostname for your end-user portal, replacing any earlier claim.
-    Publish the records in the response, then call
+    Claim a hostname for your end-user portal. A new claim replaces any
+    earlier one. Publish the records in the response, then call
     `POST /end-user-portal/domain/verify`. A hostname already in use on the
-    platform, or our own edge hostname, is refused with a 422. An unverified
-    claim holds the hostname for seven days.
+    platform, or our own edge hostname, answers 422. An unverified claim
+    holds the hostname for seven days.
 
     Args:
         idempotency_key (str | Unset):
@@ -236,11 +236,11 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Claim a hostname for your end-user portal, replacing any earlier claim.
-    Publish the records in the response, then call
+    Claim a hostname for your end-user portal. A new claim replaces any
+    earlier one. Publish the records in the response, then call
     `POST /end-user-portal/domain/verify`. A hostname already in use on the
-    platform, or our own edge hostname, is refused with a 422. An unverified
-    claim holds the hostname for seven days.
+    platform, or our own edge hostname, answers 422. An unverified claim
+    holds the hostname for seven days.
 
     Args:
         idempotency_key (str | Unset):

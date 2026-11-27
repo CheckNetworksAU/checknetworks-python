@@ -131,26 +131,27 @@ def sync_detailed(
 
     Limit: 20 per minute for the key.
 
-    Finds the one end user a caller is, from the details they give you, such
-    as a name, an email and a mobile. Built for a front desk or phone tool
-    that should find one caller without listing everyone.
+    Finds the one end user a caller is, from the details the caller gives
+    you, such as a name, an email and a mobile. It suits a front desk or
+    phone tool that needs to find one caller without listing everyone.
 
     It answers only when **at least three** of the details you send match
-    the same end user exactly. The name counts as one. Case and spacing are
-    ignored, a phone number is compared in one format (0400 000 001 and +61
-    400 000 001 are the same), and an ABN by its digits.
+    the same end user exactly. The name counts as one. It ignores case and
+    spacing. It compares a phone number in one format, so 0400 000 001 and
+    +61 400 000 001 are the same. It compares an ABN by its digits.
 
-    Every miss answers the same `404`: too few details, a wrong one, no end
-    user, or more than one. The call cannot tell you which detail was wrong.
+    Every miss answers the same `404`. That covers too few details, a wrong
+    detail, no end user, and more than one end user. The call cannot tell you
+    which detail was wrong.
 
-    - A POST, so the details never appear in a URL or a log.
-    - Each call is audited with the names of the details sent, never their
+    - It is a POST, so the details never appear in a URL or a log.
+    - We audit each call with the names of the details sent, never their
       values, and whether it matched.
-    - The answer carries no contact details, so it is the same for an end
+    - The answer carries no contact details. It is the same for an end
       user whose contacts a family violence safety record withholds.
     - For such an end user, their email, phone and service address never
-      count as a match, so a lookup that needs one of them is the same `404`
-      as for no end user. Their name and ABN alone are too few.
+      count as a match. A lookup that needs one of them answers the same
+      `404` as for no end user. Their name and ABN alone are too few.
 
     Args:
         idempotency_key (str | Unset):
@@ -190,26 +191,27 @@ def sync(
 
     Limit: 20 per minute for the key.
 
-    Finds the one end user a caller is, from the details they give you, such
-    as a name, an email and a mobile. Built for a front desk or phone tool
-    that should find one caller without listing everyone.
+    Finds the one end user a caller is, from the details the caller gives
+    you, such as a name, an email and a mobile. It suits a front desk or
+    phone tool that needs to find one caller without listing everyone.
 
     It answers only when **at least three** of the details you send match
-    the same end user exactly. The name counts as one. Case and spacing are
-    ignored, a phone number is compared in one format (0400 000 001 and +61
-    400 000 001 are the same), and an ABN by its digits.
+    the same end user exactly. The name counts as one. It ignores case and
+    spacing. It compares a phone number in one format, so 0400 000 001 and
+    +61 400 000 001 are the same. It compares an ABN by its digits.
 
-    Every miss answers the same `404`: too few details, a wrong one, no end
-    user, or more than one. The call cannot tell you which detail was wrong.
+    Every miss answers the same `404`. That covers too few details, a wrong
+    detail, no end user, and more than one end user. The call cannot tell you
+    which detail was wrong.
 
-    - A POST, so the details never appear in a URL or a log.
-    - Each call is audited with the names of the details sent, never their
+    - It is a POST, so the details never appear in a URL or a log.
+    - We audit each call with the names of the details sent, never their
       values, and whether it matched.
-    - The answer carries no contact details, so it is the same for an end
+    - The answer carries no contact details. It is the same for an end
       user whose contacts a family violence safety record withholds.
     - For such an end user, their email, phone and service address never
-      count as a match, so a lookup that needs one of them is the same `404`
-      as for no end user. Their name and ABN alone are too few.
+      count as a match. A lookup that needs one of them answers the same
+      `404` as for no end user. Their name and ABN alone are too few.
 
     Args:
         idempotency_key (str | Unset):
@@ -244,26 +246,27 @@ async def asyncio_detailed(
 
     Limit: 20 per minute for the key.
 
-    Finds the one end user a caller is, from the details they give you, such
-    as a name, an email and a mobile. Built for a front desk or phone tool
-    that should find one caller without listing everyone.
+    Finds the one end user a caller is, from the details the caller gives
+    you, such as a name, an email and a mobile. It suits a front desk or
+    phone tool that needs to find one caller without listing everyone.
 
     It answers only when **at least three** of the details you send match
-    the same end user exactly. The name counts as one. Case and spacing are
-    ignored, a phone number is compared in one format (0400 000 001 and +61
-    400 000 001 are the same), and an ABN by its digits.
+    the same end user exactly. The name counts as one. It ignores case and
+    spacing. It compares a phone number in one format, so 0400 000 001 and
+    +61 400 000 001 are the same. It compares an ABN by its digits.
 
-    Every miss answers the same `404`: too few details, a wrong one, no end
-    user, or more than one. The call cannot tell you which detail was wrong.
+    Every miss answers the same `404`. That covers too few details, a wrong
+    detail, no end user, and more than one end user. The call cannot tell you
+    which detail was wrong.
 
-    - A POST, so the details never appear in a URL or a log.
-    - Each call is audited with the names of the details sent, never their
+    - It is a POST, so the details never appear in a URL or a log.
+    - We audit each call with the names of the details sent, never their
       values, and whether it matched.
-    - The answer carries no contact details, so it is the same for an end
+    - The answer carries no contact details. It is the same for an end
       user whose contacts a family violence safety record withholds.
     - For such an end user, their email, phone and service address never
-      count as a match, so a lookup that needs one of them is the same `404`
-      as for no end user. Their name and ABN alone are too few.
+      count as a match. A lookup that needs one of them answers the same
+      `404` as for no end user. Their name and ABN alone are too few.
 
     Args:
         idempotency_key (str | Unset):
@@ -303,26 +306,27 @@ async def asyncio(
 
     Limit: 20 per minute for the key.
 
-    Finds the one end user a caller is, from the details they give you, such
-    as a name, an email and a mobile. Built for a front desk or phone tool
-    that should find one caller without listing everyone.
+    Finds the one end user a caller is, from the details the caller gives
+    you, such as a name, an email and a mobile. It suits a front desk or
+    phone tool that needs to find one caller without listing everyone.
 
     It answers only when **at least three** of the details you send match
-    the same end user exactly. The name counts as one. Case and spacing are
-    ignored, a phone number is compared in one format (0400 000 001 and +61
-    400 000 001 are the same), and an ABN by its digits.
+    the same end user exactly. The name counts as one. It ignores case and
+    spacing. It compares a phone number in one format, so 0400 000 001 and
+    +61 400 000 001 are the same. It compares an ABN by its digits.
 
-    Every miss answers the same `404`: too few details, a wrong one, no end
-    user, or more than one. The call cannot tell you which detail was wrong.
+    Every miss answers the same `404`. That covers too few details, a wrong
+    detail, no end user, and more than one end user. The call cannot tell you
+    which detail was wrong.
 
-    - A POST, so the details never appear in a URL or a log.
-    - Each call is audited with the names of the details sent, never their
+    - It is a POST, so the details never appear in a URL or a log.
+    - We audit each call with the names of the details sent, never their
       values, and whether it matched.
-    - The answer carries no contact details, so it is the same for an end
+    - The answer carries no contact details. It is the same for an end
       user whose contacts a family violence safety record withholds.
     - For such an end user, their email, phone and service address never
-      count as a match, so a lookup that needs one of them is the same `404`
-      as for no end user. Their name and ABN alone are too few.
+      count as a match. A lookup that needs one of them answers the same
+      `404` as for no end user. Their name and ABN alone are too few.
 
     Args:
         idempotency_key (str | Unset):

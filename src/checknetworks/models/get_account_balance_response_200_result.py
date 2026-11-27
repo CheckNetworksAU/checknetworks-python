@@ -28,19 +28,19 @@ class GetAccountBalanceResponse200Result:
         Attributes:
             account_type (CreditPositionAccountType | Unset):
             amount_owed (str | Unset): What you owe us on invoices, less payments and credits, with GST. Positive when you
-                owe us; negative when you hold credit with us. Example: 125.00.
+                owe us. Negative when you hold credit with us. Example: 125.00.
             credit_limit (str | Unset): Your credit limit with us, without GST. Two decimals. Example: 5000.00.
-            credit_used (str | Unset): How much of the credit limit is used, without GST: what you owe plus usage not yet
-                invoiced. Never below `0.00`. Example: 1130.00.
+            credit_used (str | Unset): How much of the credit limit is used, without GST. It is what you owe plus usage not
+                yet invoiced. Never below `0.00`. Example: 1130.00.
             available_credit (str | Unset): The credit limit less credit used, without GST. Below zero when you are over
                 your limit. Example: 3870.00.
-            credit_used_percent (int | Unset): Credit used as a whole percentage of the limit, the figure the credit
-                warnings at 80, 90, 95 and 100% are sent on. Example: 22.
-            balance (str | Unset): The amount owed on a postpaid account, and the credit left on a prepaid one, so its
-                meaning turns with the account type. Deprecated: read `amountOwed` and `accountType`. Example: 49.95.
+            credit_used_percent (int | Unset): Credit used as a whole percentage of the limit. We send credit warnings at
+                80, 90, 95 and 100% of this figure. Example: 22.
+            balance (str | Unset): The amount owed on a postpaid account, and the credit left on a prepaid one. Its meaning
+                changes with the account type. Deprecated, so read `amountOwed` and `accountType`. Example: 49.95.
             currency (str | Unset): The currency of every amount here. Example: AUD.
             unbilled_usage (None | str | Unset): Metered usage not yet invoiced, with GST, as a decimal string in dollars.
-                Always present; null when the figure is unavailable. Not in `amountOwed`. Example: 12.50.
+                Always present. Null when the figure is unavailable. Not in `amountOwed`. Example: 12.50.
      """
 
     account_type: CreditPositionAccountType | Unset = UNSET

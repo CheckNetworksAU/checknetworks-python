@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.send_fax_body import SendFaxBody
 from ...models.send_fax_response_202 import SendFaxResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: SendFaxBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -141,32 +143,43 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendFaxResponse202]:
     """ Send a Fax
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:send
 
-    Send from one of your numbers that is on a fax plan, to one or more
-    Australian landlines, mobiles and 13, 1300 and 1800 numbers: one fax per
-    destination, each billed per page. A fax cannot be recalled.
+    Sends a fax from one of your numbers that is on a fax plan. Send to one
+    or more Australian landlines, mobiles and 13, 1300 and 1800 numbers. We
+    send one fax per destination and bill each per page. A fax cannot be
+    recalled.
 
-    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5
-    of them, each at most 10 MB. A cover page, when it is on in your fax
-    settings, goes first and shows the subject, note and `replyEmail`.
+    A key for one end user sends only from a number on one of that end user's
+    fax plans. Any other number is refused as a number on no plan. We record
+    each fax against that end user and bill it to you as usual.
 
-    **`Idempotency-Key` is required** (`400` without one): a retry with the
-    same key returns the first send's faxes instead of faxing again.
+    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
+    them, each at most 10 MB. If the cover page is on in your fax settings, it
+    goes first and shows the subject, note and `replyEmail`.
 
-    `202` with one fax per destination, `pending`. Follow each with
-    `GET /fax/documents/{id}` or the `fax.sent` and `fax.failed` webhook
-    events. `422` when the number is not yours or not on a fax plan, a
-    destination cannot be faxed, a document is the wrong type or too large,
-    there are too many, or a document fails the virus scan.
+    `Idempotency-Key` is required. Without one the call answers `400`. A retry
+    with the same key returns the first send's faxes instead of faxing again.
+
+    The call answers `202` with one fax per destination, each `pending`.
+    Follow each one with `GET /fax/documents/{id}` or the `fax.sent` and
+    `fax.failed` webhook events.
+
+    The call answers `422` in these cases:
+
+    - The number is not yours or not on a fax plan.
+    - A destination cannot be faxed.
+    - A document is the wrong type or too large.
+    - There are too many documents.
+    - A document fails the virus scan.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SendFaxBody):
 
     Raises:
@@ -194,32 +207,43 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendFaxResponse202 | None:
     """ Send a Fax
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:send
 
-    Send from one of your numbers that is on a fax plan, to one or more
-    Australian landlines, mobiles and 13, 1300 and 1800 numbers: one fax per
-    destination, each billed per page. A fax cannot be recalled.
+    Sends a fax from one of your numbers that is on a fax plan. Send to one
+    or more Australian landlines, mobiles and 13, 1300 and 1800 numbers. We
+    send one fax per destination and bill each per page. A fax cannot be
+    recalled.
 
-    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5
-    of them, each at most 10 MB. A cover page, when it is on in your fax
-    settings, goes first and shows the subject, note and `replyEmail`.
+    A key for one end user sends only from a number on one of that end user's
+    fax plans. Any other number is refused as a number on no plan. We record
+    each fax against that end user and bill it to you as usual.
 
-    **`Idempotency-Key` is required** (`400` without one): a retry with the
-    same key returns the first send's faxes instead of faxing again.
+    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
+    them, each at most 10 MB. If the cover page is on in your fax settings, it
+    goes first and shows the subject, note and `replyEmail`.
 
-    `202` with one fax per destination, `pending`. Follow each with
-    `GET /fax/documents/{id}` or the `fax.sent` and `fax.failed` webhook
-    events. `422` when the number is not yours or not on a fax plan, a
-    destination cannot be faxed, a document is the wrong type or too large,
-    there are too many, or a document fails the virus scan.
+    `Idempotency-Key` is required. Without one the call answers `400`. A retry
+    with the same key returns the first send's faxes instead of faxing again.
+
+    The call answers `202` with one fax per destination, each `pending`.
+    Follow each one with `GET /fax/documents/{id}` or the `fax.sent` and
+    `fax.failed` webhook events.
+
+    The call answers `422` in these cases:
+
+    - The number is not yours or not on a fax plan.
+    - A destination cannot be faxed.
+    - A document is the wrong type or too large.
+    - There are too many documents.
+    - A document fails the virus scan.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SendFaxBody):
 
     Raises:
@@ -242,32 +266,43 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendFaxResponse202]:
     """ Send a Fax
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:send
 
-    Send from one of your numbers that is on a fax plan, to one or more
-    Australian landlines, mobiles and 13, 1300 and 1800 numbers: one fax per
-    destination, each billed per page. A fax cannot be recalled.
+    Sends a fax from one of your numbers that is on a fax plan. Send to one
+    or more Australian landlines, mobiles and 13, 1300 and 1800 numbers. We
+    send one fax per destination and bill each per page. A fax cannot be
+    recalled.
 
-    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5
-    of them, each at most 10 MB. A cover page, when it is on in your fax
-    settings, goes first and shows the subject, note and `replyEmail`.
+    A key for one end user sends only from a number on one of that end user's
+    fax plans. Any other number is refused as a number on no plan. We record
+    each fax against that end user and bill it to you as usual.
 
-    **`Idempotency-Key` is required** (`400` without one): a retry with the
-    same key returns the first send's faxes instead of faxing again.
+    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
+    them, each at most 10 MB. If the cover page is on in your fax settings, it
+    goes first and shows the subject, note and `replyEmail`.
 
-    `202` with one fax per destination, `pending`. Follow each with
-    `GET /fax/documents/{id}` or the `fax.sent` and `fax.failed` webhook
-    events. `422` when the number is not yours or not on a fax plan, a
-    destination cannot be faxed, a document is the wrong type or too large,
-    there are too many, or a document fails the virus scan.
+    `Idempotency-Key` is required. Without one the call answers `400`. A retry
+    with the same key returns the first send's faxes instead of faxing again.
+
+    The call answers `202` with one fax per destination, each `pending`.
+    Follow each one with `GET /fax/documents/{id}` or the `fax.sent` and
+    `fax.failed` webhook events.
+
+    The call answers `422` in these cases:
+
+    - The number is not yours or not on a fax plan.
+    - A destination cannot be faxed.
+    - A document is the wrong type or too large.
+    - There are too many documents.
+    - A document fails the virus scan.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SendFaxBody):
 
     Raises:
@@ -295,32 +330,43 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendFaxResponse202 | None:
     """ Send a Fax
 
-     >**Required Scope(s):** voice:create
+     >**Required Scope(s):** fax:send
 
-    Send from one of your numbers that is on a fax plan, to one or more
-    Australian landlines, mobiles and 13, 1300 and 1800 numbers: one fax per
-    destination, each billed per page. A fax cannot be recalled.
+    Sends a fax from one of your numbers that is on a fax plan. Send to one
+    or more Australian landlines, mobiles and 13, 1300 and 1800 numbers. We
+    send one fax per destination and bill each per page. A fax cannot be
+    recalled.
 
-    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5
-    of them, each at most 10 MB. A cover page, when it is on in your fax
-    settings, goes first and shows the subject, note and `replyEmail`.
+    A key for one end user sends only from a number on one of that end user's
+    fax plans. Any other number is refused as a number on no plan. We record
+    each fax against that end user and bill it to you as usual.
 
-    **`Idempotency-Key` is required** (`400` without one): a retry with the
-    same key returns the first send's faxes instead of faxing again.
+    Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
+    them, each at most 10 MB. If the cover page is on in your fax settings, it
+    goes first and shows the subject, note and `replyEmail`.
 
-    `202` with one fax per destination, `pending`. Follow each with
-    `GET /fax/documents/{id}` or the `fax.sent` and `fax.failed` webhook
-    events. `422` when the number is not yours or not on a fax plan, a
-    destination cannot be faxed, a document is the wrong type or too large,
-    there are too many, or a document fails the virus scan.
+    `Idempotency-Key` is required. Without one the call answers `400`. A retry
+    with the same key returns the first send's faxes instead of faxing again.
+
+    The call answers `202` with one fax per destination, each `pending`.
+    Follow each one with `GET /fax/documents/{id}` or the `fax.sent` and
+    `fax.failed` webhook events.
+
+    The call answers `422` in these cases:
+
+    - The number is not yours or not on a fax plan.
+    - A destination cannot be faxed.
+    - A document is the wrong type or too large.
+    - There are too many documents.
+    - A document fails the virus scan.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (SendFaxBody):
 
     Raises:

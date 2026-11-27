@@ -132,14 +132,14 @@ def sync_detailed(
 ) -> Response[Error | ListProducts]:
     """ List Product Instances still being provisioned (always empty)
 
-     **Always answers an empty list, by design.** A service does not exist as
-    a Product Instance until its order completes, so there is never anything
-    to list here. The path is kept so that clients built against the
-    published contract keep working.
+     **Always answers an empty list, by design.** A service is not a Product
+    Instance until its order completes, so there is never anything to list
+    here. We keep the path so that clients built against the published
+    contract keep working.
 
-    To see orders in flight (quoting, ordered, provisioning, or waiting for
-    you), use `GET /data/orders`, which covers NBN and Opticomm alike and
-    carries each order's status and what it needs next.
+    To see orders in progress, use `GET /data/orders`. That covers quoting,
+    ordered, provisioning, or waiting for you. It covers NBN and Opticomm
+    alike, and gives each order's status and what it needs next.
 
     Args:
         product_type (GetInProgressProductsProductType | Unset):
@@ -175,14 +175,14 @@ def sync(
 ) -> Error | ListProducts | None:
     """ List Product Instances still being provisioned (always empty)
 
-     **Always answers an empty list, by design.** A service does not exist as
-    a Product Instance until its order completes, so there is never anything
-    to list here. The path is kept so that clients built against the
-    published contract keep working.
+     **Always answers an empty list, by design.** A service is not a Product
+    Instance until its order completes, so there is never anything to list
+    here. We keep the path so that clients built against the published
+    contract keep working.
 
-    To see orders in flight (quoting, ordered, provisioning, or waiting for
-    you), use `GET /data/orders`, which covers NBN and Opticomm alike and
-    carries each order's status and what it needs next.
+    To see orders in progress, use `GET /data/orders`. That covers quoting,
+    ordered, provisioning, or waiting for you. It covers NBN and Opticomm
+    alike, and gives each order's status and what it needs next.
 
     Args:
         product_type (GetInProgressProductsProductType | Unset):
@@ -213,14 +213,14 @@ async def asyncio_detailed(
 ) -> Response[Error | ListProducts]:
     """ List Product Instances still being provisioned (always empty)
 
-     **Always answers an empty list, by design.** A service does not exist as
-    a Product Instance until its order completes, so there is never anything
-    to list here. The path is kept so that clients built against the
-    published contract keep working.
+     **Always answers an empty list, by design.** A service is not a Product
+    Instance until its order completes, so there is never anything to list
+    here. We keep the path so that clients built against the published
+    contract keep working.
 
-    To see orders in flight (quoting, ordered, provisioning, or waiting for
-    you), use `GET /data/orders`, which covers NBN and Opticomm alike and
-    carries each order's status and what it needs next.
+    To see orders in progress, use `GET /data/orders`. That covers quoting,
+    ordered, provisioning, or waiting for you. It covers NBN and Opticomm
+    alike, and gives each order's status and what it needs next.
 
     Args:
         product_type (GetInProgressProductsProductType | Unset):
@@ -256,14 +256,14 @@ async def asyncio(
 ) -> Error | ListProducts | None:
     """ List Product Instances still being provisioned (always empty)
 
-     **Always answers an empty list, by design.** A service does not exist as
-    a Product Instance until its order completes, so there is never anything
-    to list here. The path is kept so that clients built against the
-    published contract keep working.
+     **Always answers an empty list, by design.** A service is not a Product
+    Instance until its order completes, so there is never anything to list
+    here. We keep the path so that clients built against the published
+    contract keep working.
 
-    To see orders in flight (quoting, ordered, provisioning, or waiting for
-    you), use `GET /data/orders`, which covers NBN and Opticomm alike and
-    carries each order's status and what it needs next.
+    To see orders in progress, use `GET /data/orders`. That covers quoting,
+    ordered, provisioning, or waiting for you. It covers NBN and Opticomm
+    alike, and gives each order's status and what it needs next.
 
     Args:
         product_type (GetInProgressProductsProductType | Unset):

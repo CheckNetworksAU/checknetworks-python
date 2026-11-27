@@ -92,8 +92,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One service's place on our invoice. A service not on your account
-    answers `404`.
+    Returns one service's place on our invoice. A service that is not on your
+    account answers `404`.
 
     Args:
         service_type (GetInvoiceServiceServiceType):
@@ -131,8 +131,8 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    One service's place on our invoice. A service not on your account
-    answers `404`.
+    Returns one service's place on our invoice. A service that is not on your
+    account answers `404`.
 
     Args:
         service_type (GetInvoiceServiceServiceType):
@@ -165,8 +165,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    One service's place on our invoice. A service not on your account
-    answers `404`.
+    Returns one service's place on our invoice. A service that is not on your
+    account answers `404`.
 
     Args:
         service_type (GetInvoiceServiceServiceType):
@@ -204,8 +204,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    One service's place on our invoice. A service not on your account
-    answers `404`.
+    Returns one service's place on our invoice. A service that is not on your
+    account answers `404`.
 
     Args:
         service_type (GetInvoiceServiceServiceType):

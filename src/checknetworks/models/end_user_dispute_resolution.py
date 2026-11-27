@@ -25,13 +25,13 @@ T = TypeVar("T", bound="EndUserDisputeResolution")
 class EndUserDisputeResolution:
     """ 
         Attributes:
-            in_progress (bool | Unset): A decision is queued and has neither landed nor failed.
+            in_progress (bool | Unset): True when a decision is queued and has neither landed nor failed.
             requested (None | str | Unset): The last decision asked for.
             requested_at (datetime.datetime | None | Unset):
             error (None | str | Unset): Why the last decision could not be completed. Retry sends it again.
             notes (None | str | Unset):
             resolved_at (datetime.datetime | None | Unset):
-            credit_note_id (None | str | Unset): On a credited dispute, the credit note (/end-users/credit-notes/{id}).
+            credit_note_id (None | str | Unset): On a credited dispute, the credit note, at `/end-users/credit-notes/{id}`.
      """
 
     in_progress: bool | Unset = UNSET

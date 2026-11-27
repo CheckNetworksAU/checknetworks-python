@@ -45,58 +45,59 @@ class DataServiceDetail:
     """ One of your data services, with its live status.
 
         Attributes:
-            id (str): The product reference: an NBN PRI, or an Opticomm product. Use it, or `serviceId`, to address the
+            id (str): The product reference. It is an NBN PRI or an Opticomm product. Use it, or `serviceId`, to address the
                 service. Example: PRI000123456789.
             href (str): Link to this service on the Check Networks API. Example:
                 https://api.checknetworks.com.au/data/services/PRI000123456789.
             network (DataServiceNetwork): The network that delivers the service.
-            status (DataServiceStatus): Where the service is. A connect still in flight is an order, not a service.
+            status (DataServiceStatus): Where the service is up to. A connect still in flight is an order, not a service.
             speed (DataServiceSpeed): The speed of the service's plan, in Mbps.
             contract (DataServiceDetailContractType0 | None): The service's contract term, as the portal's Contract Term
-                card shows it: when it ends, and what disconnecting today would charge, the plan's and every add-on's together.
-                Null for a service with no term. For another cease date, GET /data/services/{ref}/disconnect-quote.
+                card shows it. It says when the term ends, and what disconnecting today would charge, with the plan's and every
+                add-on's charge together. Null for a service with no term. For another cease date, use `GET
+                /data/services/{ref}/disconnect-quote`.
             session (DataServiceDetailSessionType0 | None): Whether the service is connected right now. Null for a service
                 that is not Live.
             service_id (None | str | Unset): The service reference on the network, such as an NBN AVC. Example:
                 AVC000248080281.
             suspension_takes_effect (None | SuspensionTakesEffectType1 | SuspensionTakesEffectType2Type1 |
-                SuspensionTakesEffectType3Type1 | Unset): On a suspended data service, how soon the suspension takes effect:
-                `within 15 minutes` for a service we cut, a service handed to you at layer 2 on your interconnect included, and
-                `within 1 business day` for an Opticomm L3 service, which the carrier suspends for us. Null while the service is
-                not suspended. Example: within 15 minutes.
+                SuspensionTakesEffectType3Type1 | Unset): On a suspended data service, how soon the suspension takes effect. It
+                is `within 15 minutes` for a service we cut, which includes a service handed to you at layer 2 on your
+                interconnect. It is `within 1 business day` for an Opticomm L3 service, which the carrier suspends for us. Null
+                while the service is not suspended. Example: within 15 minutes.
             technology (None | str | Unset): The access technology. Example: FTTP.
             address (None | str | Unset): The service address. Example: 1 Example Street, Brisbane QLD 4000.
             location_id (None | str | Unset): The premises the service is at, an NBN location id or an Opticomm one.
                 Example: LOC000079427928.
             poi (DataServicePoiType0 | None | Unset): The NBN point of interconnect the service is carried through, where we
                 hold it.
-            plan (DataServicePlanType0 | None | Unset): The plan you are billed for, by our SKU and name; before the service
-                has a plan, the SKU it was ordered on, with `name` null.
+            plan (DataServicePlanType0 | None | Unset): The plan you are billed for, by our SKU and name. Before the service
+                has a plan, this is the SKU it was ordered on, with `name` null.
             customer_reference (None | str | Unset): Your own reference for the service. Example: CUST-0042.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
-            tags (list[str] | Unset): Your own tags on the service, in the order you set them (PUT
-                /data/services/{ref}/tags). A Connect's tags are carried to the service it builds. Example: ['Site 12'].
-            radius_user (None | str | Unset): The service's RADIUS user reference, for the RADIUS endpoints (GET
-                /data/radius/{ref}). Example: USR123456789011.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            tags (list[str] | Unset): Your own tags on the service, in the order you set them with `PUT
+                /data/services/{ref}/tags`. A Connect's tags carry over to the service it builds. Example: ['Site 12'].
+            radius_user (None | str | Unset): The service's RADIUS user reference, for the RADIUS endpoints such as `GET
+                /data/radius/{ref}`. Example: USR123456789011.
             end_user (None | str | Unset): The retail customer you assigned the service to, by its public number, or null.
                 Example: 100042.
             end_user_name (None | str | Unset): That end user's name, or null. Example: Acme Pty Ltd.
-            end_user_detail (DataServiceEndUserDetailType0 | None | Unset): Present only with `expand=endUser`: the end user
-                in full, or null when the service has none.
+            end_user_detail (DataServiceEndUserDetailType0 | None | Unset): Present only with `expand=endUser`. It is the
+                end user in full, or null when the service has none.
             requested_at (datetime.datetime | None | Unset): When the service was ordered. The list opens newest first on
                 this.
             activated_at (datetime.datetime | None | Unset): When the service went live.
             cancelled_at (datetime.datetime | None | Unset): When the service was disconnected.
             booked_change (BookedChangeRefType0 | None | Unset): The change booked on this service or trunk for a later
-                date, as `GET /account/booked-changes` lists it in full, or null when none is. `DELETE /account/booked-
+                date, or null when there is none. `GET /account/booked-changes` lists it in full. `DELETE /account/booked-
                 changes/{id}` cancels it.
             updated_at (datetime.datetime | None | Unset): When the service last changed.
      """

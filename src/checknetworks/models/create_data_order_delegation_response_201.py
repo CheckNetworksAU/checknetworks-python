@@ -26,7 +26,7 @@ class CreateDataOrderDelegationResponse201:
     """ 
         Attributes:
             result (StepDelegation): One step of a port or a data order handed to a named person by a one-use emailed link.
-                The link and the email code are never returned: only the person they were sent to can use them.
+                We never return the link or the email code. Only the person they were sent to can use them.
      """
 
     result: StepDelegation

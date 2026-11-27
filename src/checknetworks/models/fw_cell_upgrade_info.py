@@ -23,11 +23,10 @@ T = TypeVar("T", bound="FWCellUpgradeInfo")
 class FWCellUpgradeInfo:
     """ 
         Attributes:
-            forecast_date (str | Unset): Forecast date on which nbn is likely to undertake the physical/technical upgrade to
-                the Cell.
-            priority_forecast_date (str | Unset): Forecast date that the Wireless Network cell is expected to become a
-                Priority Upgrade Cell during the next six months.
-            comments (str | Unset): Comments are provided when no forecast upgrade date is provided.
+            forecast_date (str | Unset): The date nbn is likely to do the physical or technical upgrade to the Cell.
+            priority_forecast_date (str | Unset): The date the Wireless Network cell is expected to become a Priority
+                Upgrade Cell, within the next six months.
+            comments (str | Unset): Comments, given when no forecast upgrade date is provided.
      """
 
     forecast_date: str | Unset = UNSET

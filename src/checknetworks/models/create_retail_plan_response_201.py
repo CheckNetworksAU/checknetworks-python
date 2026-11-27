@@ -26,9 +26,9 @@ T = TypeVar("T", bound="CreateRetailPlanResponse201")
 class CreateRetailPlanResponse201:
     """ 
         Attributes:
-            result (RetailPlan | Unset): One of your own call plans for your end users. A plan is versioned: published
-                versions never change, and every edit goes to the plan's one draft, which is opened from the latest version on
-                the first edit. A published version prices calls from its `effectiveFrom` date.
+            result (RetailPlan | Unset): One of your own call plans for your end users. A plan is versioned. Published
+                versions never change. Every edit goes to the plan's one draft, which opens from the latest version on the first
+                edit. A published version prices calls from its `effectiveFrom` date.
      """
 
     result: RetailPlan | Unset = UNSET

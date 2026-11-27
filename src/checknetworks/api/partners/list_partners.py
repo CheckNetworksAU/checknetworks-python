@@ -123,7 +123,8 @@ def sync_detailed(
      >**Required Scope(s):** account:read
 
     Your partners, by name, with the end users, products and permissions
-    each may reach: Company Settings > Partners.
+    each may reach. It is the list under Company Settings > Partners in the
+    portal.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -162,7 +163,8 @@ def sync(
      >**Required Scope(s):** account:read
 
     Your partners, by name, with the end users, products and permissions
-    each may reach: Company Settings > Partners.
+    each may reach. It is the list under Company Settings > Partners in the
+    portal.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -196,7 +198,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:read
 
     Your partners, by name, with the end users, products and permissions
-    each may reach: Company Settings > Partners.
+    each may reach. It is the list under Company Settings > Partners in the
+    portal.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -235,7 +238,8 @@ async def asyncio(
      >**Required Scope(s):** account:read
 
     Your partners, by name, with the end users, products and permissions
-    each may reach: Company Settings > Partners.
+    each may reach. It is the list under Company Settings > Partners in the
+    portal.
 
     Args:
         page (int | Unset):  Default: 1.

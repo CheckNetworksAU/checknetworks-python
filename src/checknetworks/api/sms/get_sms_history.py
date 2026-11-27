@@ -212,13 +212,16 @@ def sync_detailed(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results are returned in reverse chronological order (newest first). To
-    walk every message while new ones arrive, follow `nextCursor`: pass it
-    back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    Results come newest first. To walk every message while new ones arrive,
+    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
+
+    A key limited to one end user reads only a number that end user holds,
+    or a sender of theirs, and only their messages on it. Any other number
+    answers `404`, as a missing one does.
 
     Args:
         number (str):
@@ -294,13 +297,16 @@ def sync(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results are returned in reverse chronological order (newest first). To
-    walk every message while new ones arrive, follow `nextCursor`: pass it
-    back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    Results come newest first. To walk every message while new ones arrive,
+    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
+
+    A key limited to one end user reads only a number that end user holds,
+    or a sender of theirs, and only their messages on it. Any other number
+    answers `404`, as a missing one does.
 
     Args:
         number (str):
@@ -371,13 +377,16 @@ async def asyncio_detailed(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results are returned in reverse chronological order (newest first). To
-    walk every message while new ones arrive, follow `nextCursor`: pass it
-    back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    Results come newest first. To walk every message while new ones arrive,
+    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
+
+    A key limited to one end user reads only a number that end user holds,
+    or a sender of theirs, and only their messages on it. Any other number
+    answers `404`, as a missing one does.
 
     Args:
         number (str):
@@ -453,13 +462,16 @@ async def asyncio(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results are returned in reverse chronological order (newest first). To
-    walk every message while new ones arrive, follow `nextCursor`: pass it
-    back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    Results come newest first. To walk every message while new ones arrive,
+    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
+    page carries `perPage`, `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
+
+    A key limited to one end user reads only a number that end user holds,
+    or a sender of theirs, and only their messages on it. Any other number
+    answers `404`, as a missing one does.
 
     Args:
         number (str):

@@ -124,10 +124,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Drop a draft from the bundle and discard it: a data order, numbers (their
-    hold is freed) or a trunk. Remove the numbers ordered for the bundle's
-    trunk before the trunk itself. Something already sent, or a bundle that
-    has been submitted, is a `409`.
+    Drops a draft from the bundle and discards it. The draft can be a data
+    order, numbers or a trunk. Numbers have their hold freed. Remove the
+    numbers ordered for the bundle's trunk before the trunk itself. Something
+    already sent, or a bundle that has been submitted, answers `409`.
 
     Args:
         id (UUID):
@@ -168,10 +168,10 @@ def sync(
 
      >**Required Scope(s):** data:delete
 
-    Drop a draft from the bundle and discard it: a data order, numbers (their
-    hold is freed) or a trunk. Remove the numbers ordered for the bundle's
-    trunk before the trunk itself. Something already sent, or a bundle that
-    has been submitted, is a `409`.
+    Drops a draft from the bundle and discards it. The draft can be a data
+    order, numbers or a trunk. Numbers have their hold freed. Remove the
+    numbers ordered for the bundle's trunk before the trunk itself. Something
+    already sent, or a bundle that has been submitted, answers `409`.
 
     Args:
         id (UUID):
@@ -207,10 +207,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:delete
 
-    Drop a draft from the bundle and discard it: a data order, numbers (their
-    hold is freed) or a trunk. Remove the numbers ordered for the bundle's
-    trunk before the trunk itself. Something already sent, or a bundle that
-    has been submitted, is a `409`.
+    Drops a draft from the bundle and discards it. The draft can be a data
+    order, numbers or a trunk. Numbers have their hold freed. Remove the
+    numbers ordered for the bundle's trunk before the trunk itself. Something
+    already sent, or a bundle that has been submitted, answers `409`.
 
     Args:
         id (UUID):
@@ -251,10 +251,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:delete
 
-    Drop a draft from the bundle and discard it: a data order, numbers (their
-    hold is freed) or a trunk. Remove the numbers ordered for the bundle's
-    trunk before the trunk itself. Something already sent, or a bundle that
-    has been submitted, is a `409`.
+    Drops a draft from the bundle and discards it. The draft can be a data
+    order, numbers or a trunk. Numbers have their hold freed. Remove the
+    numbers ordered for the bundle's trunk before the trunk itself. Something
+    already sent, or a bundle that has been submitted, answers `409`.
 
     Args:
         id (UUID):

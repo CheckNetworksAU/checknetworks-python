@@ -139,12 +139,12 @@ def sync_detailed(
 ) -> Response[Error | GetDataProvisioningRequestsResponse200]:
     """ List Your Provisioning Requests
 
-     Every provisioning request you have made, newest first, whichever network
-    delivers the service.
+     Lists every provisioning request you have made, newest first, on any
+    network.
 
-    A request appears as soon as it is configured — before the carrier has
-    accepted — so this is where you watch it go from Pending to Complete and
-    pick up the tags or login you need to configure your own side.
+    A request appears as soon as it is configured, before the carrier has
+    accepted it. Watch it here as it goes from Pending to Complete. When it
+    is done, pick up the tags or login you need to configure your own side.
 
     `q` searches the provisioning request reference, the carrier order id and
     your reference.
@@ -198,12 +198,12 @@ def sync(
 ) -> Error | GetDataProvisioningRequestsResponse200 | None:
     """ List Your Provisioning Requests
 
-     Every provisioning request you have made, newest first, whichever network
-    delivers the service.
+     Lists every provisioning request you have made, newest first, on any
+    network.
 
-    A request appears as soon as it is configured — before the carrier has
-    accepted — so this is where you watch it go from Pending to Complete and
-    pick up the tags or login you need to configure your own side.
+    A request appears as soon as it is configured, before the carrier has
+    accepted it. Watch it here as it goes from Pending to Complete. When it
+    is done, pick up the tags or login you need to configure your own side.
 
     `q` searches the provisioning request reference, the carrier order id and
     your reference.
@@ -252,12 +252,12 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataProvisioningRequestsResponse200]:
     """ List Your Provisioning Requests
 
-     Every provisioning request you have made, newest first, whichever network
-    delivers the service.
+     Lists every provisioning request you have made, newest first, on any
+    network.
 
-    A request appears as soon as it is configured — before the carrier has
-    accepted — so this is where you watch it go from Pending to Complete and
-    pick up the tags or login you need to configure your own side.
+    A request appears as soon as it is configured, before the carrier has
+    accepted it. Watch it here as it goes from Pending to Complete. When it
+    is done, pick up the tags or login you need to configure your own side.
 
     `q` searches the provisioning request reference, the carrier order id and
     your reference.
@@ -311,12 +311,12 @@ async def asyncio(
 ) -> Error | GetDataProvisioningRequestsResponse200 | None:
     """ List Your Provisioning Requests
 
-     Every provisioning request you have made, newest first, whichever network
-    delivers the service.
+     Lists every provisioning request you have made, newest first, on any
+    network.
 
-    A request appears as soon as it is configured — before the carrier has
-    accepted — so this is where you watch it go from Pending to Complete and
-    pick up the tags or login you need to configure your own side.
+    A request appears as soon as it is configured, before the carrier has
+    accepted it. Watch it here as it goes from Pending to Complete. When it
+    is done, pick up the tags or login you need to configure your own side.
 
     `q` searches the provisioning request reference, the carrier order id and
     your reference.

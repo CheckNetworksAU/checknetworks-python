@@ -144,15 +144,15 @@ def sync_detailed(
      >**Required Scope(s):** integrations:read
 
     The end-user ledger entries behind one of the counts in Get Xero Status,
-    newest first, each with the end user, the invoice, credit note or payment
-    it is for, and why it is not in Xero:
+    newest first. Each shows the end user, the invoice, credit note or
+    payment it is for, and why it is not in Xero. Pick the list with `state`.
 
       - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
       - `unmatched`: the end user has no Xero contact yet. Link one with Link
         Xero Contact, or create one.
       - `partial`: sent in part. The next push finishes them.
-      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
-        and the next push tries again.
+      - `failed`: Xero refused them, and `reason` says why. Fix it in Xero or
+        here, and the next push tries again.
 
     Answers `409` while the account has no working Xero connection.
 
@@ -196,15 +196,15 @@ def sync(
      >**Required Scope(s):** integrations:read
 
     The end-user ledger entries behind one of the counts in Get Xero Status,
-    newest first, each with the end user, the invoice, credit note or payment
-    it is for, and why it is not in Xero:
+    newest first. Each shows the end user, the invoice, credit note or
+    payment it is for, and why it is not in Xero. Pick the list with `state`.
 
       - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
       - `unmatched`: the end user has no Xero contact yet. Link one with Link
         Xero Contact, or create one.
       - `partial`: sent in part. The next push finishes them.
-      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
-        and the next push tries again.
+      - `failed`: Xero refused them, and `reason` says why. Fix it in Xero or
+        here, and the next push tries again.
 
     Answers `409` while the account has no working Xero connection.
 
@@ -243,15 +243,15 @@ async def asyncio_detailed(
      >**Required Scope(s):** integrations:read
 
     The end-user ledger entries behind one of the counts in Get Xero Status,
-    newest first, each with the end user, the invoice, credit note or payment
-    it is for, and why it is not in Xero:
+    newest first. Each shows the end user, the invoice, credit note or
+    payment it is for, and why it is not in Xero. Pick the list with `state`.
 
       - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
       - `unmatched`: the end user has no Xero contact yet. Link one with Link
         Xero Contact, or create one.
       - `partial`: sent in part. The next push finishes them.
-      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
-        and the next push tries again.
+      - `failed`: Xero refused them, and `reason` says why. Fix it in Xero or
+        here, and the next push tries again.
 
     Answers `409` while the account has no working Xero connection.
 
@@ -295,15 +295,15 @@ async def asyncio(
      >**Required Scope(s):** integrations:read
 
     The end-user ledger entries behind one of the counts in Get Xero Status,
-    newest first, each with the end user, the invoice, credit note or payment
-    it is for, and why it is not in Xero:
+    newest first. Each shows the end user, the invoice, credit note or
+    payment it is for, and why it is not in Xero. Pick the list with `state`.
 
       - `waiting`: not tried yet. The nightly push, or Send to Xero, sends them.
       - `unmatched`: the end user has no Xero contact yet. Link one with Link
         Xero Contact, or create one.
       - `partial`: sent in part. The next push finishes them.
-      - `failed`: Xero refused them; `reason` says why. Fix it in Xero or here,
-        and the next push tries again.
+      - `failed`: Xero refused them, and `reason` says why. Fix it in Xero or
+        here, and the next push tries again.
 
     Answers `409` while the account has no working Xero connection.
 

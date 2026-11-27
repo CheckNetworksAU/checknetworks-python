@@ -39,33 +39,33 @@ class WebhookServiceEventData:
             service_type (WebhookServiceEventDataServiceType | Unset): `data` for a data service (NBN, Opticomm), `voice`
                 for a SIP trunk, `transit` for an IP transit circuit, `colocation` for a rack or part-rack with its power.
             service_id (str | Unset): How to address the service. For `data`, the service id used by the data endpoints. For
-                `voice`, the trunk's `sipUsername`, or its `id` when it has no SIP credential — never a numeric id. For
+                `voice`, the trunk's `sipUsername`, or its `id` when it has no SIP credential. It is never a numeric id. For
                 `transit` and `colocation`, the service's uuid, which is what the portal shows. Example: AVC000123456789.
             trunk_id (UUID | Unset): On a `voice` event only: the trunk's `id`, which every trunk has. Absent for other
                 service types.
-            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id, so you
-                need not keep a map from our ids to yours. Up to 64 letters, digits, `_`, `.` or `-`. Unique on your account for
-                each kind of object (two trunks cannot share one, but a trunk and a ticket can); matched exactly by the list's
-                `externalRef` filter. Set it on create or with PATCH; send null to clear it. Null when none is set. Example:
-                CUST-1042.
-            metadata (Metadata | Unset): Your own key-value pairs on this object: at most 20 keys, each up to 40 letters,
-                digits, `_`, `.` or `-`, each value text of up to 255 characters. We store them and send them back on reads and
-                webhooks; we never act on them. A map you send replaces the one held; send `{}` or null to clear it. An empty
-                object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
+                is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             status (WebhookServiceEventDataStatus | Unset): Where the service ended up. `data` and `transit` services report
-                `Live`; `voice` trunks and `colocation` services report `Active`; all four use `Suspended` and `Cancelled`.
-            previous_status (None | str | Unset): Where it was before, or null when the service had no prior state (a newly
-                provisioned service).
-            reason (WebhookServiceEventDataReason | Unset): Why it changed. `nonPayment` for a suspension or restore under
-                the payment rules; `fraud` or `scam` for a suspension our staff recorded as fraud or a scam, on you or one of
-                your end users, and for its lift; `customerRequest` for a change you asked for (a disconnect you ordered, a
-                trunk you paused, an agreed hardship pause); `carrier` for one the carrier made, such as a cease we did not
-                order; `staff` for an operator hold or other staff action. A fraud cap on a trunk holds its international calls
-                without changing the service, so it sends no `service.*` event. More values may be added: treat one you do not
-                know as `staff`. Example: nonPayment.
-            source (WebhookServiceEventDataSource | Unset): Who made the change: our `staff`, you (the `wholesaler`, in the
-                portal or this API), the `carrier`, or the platform itself (`system`, such as the payment reminder ladder).
-                Example: system.
+                `Live`. `voice` trunks and `colocation` services report `Active`. All four use `Suspended` and `Cancelled`.
+            previous_status (None | str | Unset): Where it was before. Null when the service had no prior state, such as a
+                newly provisioned service.
+            reason (WebhookServiceEventDataReason | Unset): Why it changed. `nonPayment` is a suspension or restore under
+                the payment rules. `fraud` or `scam` is a suspension our staff recorded as fraud or a scam, on you or one of
+                your end users. It is also used for the lift. `customerRequest` is a change you asked for, such as a disconnect
+                you ordered, a trunk you paused or an agreed hardship pause. `carrier` is a change the carrier made, such as a
+                cease we did not order. `staff` is an operator hold or other staff action. A fraud cap on a trunk holds its
+                international calls without changing the service, so it sends no `service.*` event. We may add more values.
+                Treat one you do not know as `staff`. Example: nonPayment.
+            source (WebhookServiceEventDataSource | Unset): Who made the change. `staff` is our staff. `wholesaler` is you,
+                in the portal or this API. `carrier` is the carrier. `system` is the platform itself, such as the payment
+                reminder ladder. Example: system.
             effective_at (datetime.datetime | Unset): When the change took effect.
      """
 

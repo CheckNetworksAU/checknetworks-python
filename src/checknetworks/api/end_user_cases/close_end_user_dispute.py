@@ -138,16 +138,18 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Resolves a dispute without a credit: `reject` (the charge stands) or
-    `no_change` (nothing owed either way, for example they withdrew it).
-    Collection of the amount resumes. Runs on our side and answers 202. A
-    resolved dispute, or one with a decision already in progress, is a 409.
-    503 means billing could not be reached.
+    Resolves a dispute without a credit. Send `outcome` as `reject` when the
+    charge stands. Send `no_change` when nothing is owed either way, for
+    example when they withdrew it. Collection of the amount resumes.
+
+    The decision runs on our side, and the call answers 202. A resolved
+    dispute, or one with a decision already in progress, answers 409. 503
+    means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
-    meeting them. The end user is emailed the decision. It is the API
-    key's own decision, and the audit log names the key.
+    meeting them. We email the end user the decision. It is the API key's
+    own decision, and the audit log names the key.
 
     Args:
         dispute_id (str):
@@ -188,16 +190,18 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Resolves a dispute without a credit: `reject` (the charge stands) or
-    `no_change` (nothing owed either way, for example they withdrew it).
-    Collection of the amount resumes. Runs on our side and answers 202. A
-    resolved dispute, or one with a decision already in progress, is a 409.
-    503 means billing could not be reached.
+    Resolves a dispute without a credit. Send `outcome` as `reject` when the
+    charge stands. Send `no_change` when nothing is owed either way, for
+    example when they withdrew it. Collection of the amount resumes.
+
+    The decision runs on our side, and the call answers 202. A resolved
+    dispute, or one with a decision already in progress, answers 409. 503
+    means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
-    meeting them. The end user is emailed the decision. It is the API
-    key's own decision, and the audit log names the key.
+    meeting them. We email the end user the decision. It is the API key's
+    own decision, and the audit log names the key.
 
     Args:
         dispute_id (str):
@@ -233,16 +237,18 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Resolves a dispute without a credit: `reject` (the charge stands) or
-    `no_change` (nothing owed either way, for example they withdrew it).
-    Collection of the amount resumes. Runs on our side and answers 202. A
-    resolved dispute, or one with a decision already in progress, is a 409.
-    503 means billing could not be reached.
+    Resolves a dispute without a credit. Send `outcome` as `reject` when the
+    charge stands. Send `no_change` when nothing is owed either way, for
+    example when they withdrew it. Collection of the amount resumes.
+
+    The decision runs on our side, and the call answers 202. A resolved
+    dispute, or one with a decision already in progress, answers 409. 503
+    means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
-    meeting them. The end user is emailed the decision. It is the API
-    key's own decision, and the audit log names the key.
+    meeting them. We email the end user the decision. It is the API key's
+    own decision, and the audit log names the key.
 
     Args:
         dispute_id (str):
@@ -283,16 +289,18 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Resolves a dispute without a credit: `reject` (the charge stands) or
-    `no_change` (nothing owed either way, for example they withdrew it).
-    Collection of the amount resumes. Runs on our side and answers 202. A
-    resolved dispute, or one with a decision already in progress, is a 409.
-    503 means billing could not be reached.
+    Resolves a dispute without a credit. Send `outcome` as `reject` when the
+    charge stands. Send `no_change` when nothing is owed either way, for
+    example when they withdrew it. Collection of the amount resumes.
+
+    The decision runs on our side, and the call answers 202. A resolved
+    dispute, or one with a decision already in progress, answers 409. 503
+    means billing could not be reached.
 
     **Your obligations.** A decision made through the API carries the same
     obligations as one made in the portal, and you are responsible for
-    meeting them. The end user is emailed the decision. It is the API
-    key's own decision, and the audit log names the key.
+    meeting them. We email the end user the decision. It is the API key's
+    own decision, and the audit log names the key.
 
     Args:
         dispute_id (str):

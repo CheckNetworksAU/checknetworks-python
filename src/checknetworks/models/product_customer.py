@@ -23,7 +23,7 @@ T = TypeVar("T", bound="ProductCustomer")
 class ProductCustomer:
     """ 
         Attributes:
-            account_ref (str | Unset): The Check Networks Reference # of the Customer Account managing this record
+            account_ref (str | Unset): Our reference # of the Customer Account that manages this record.
             name (str | Unset): The display name of the Customer Account managing this record
      """
 

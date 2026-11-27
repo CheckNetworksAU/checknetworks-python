@@ -31,18 +31,18 @@ class EndUserImportDetail:
 
         Attributes:
             id (UUID): The import's id.
-            status (EndUserImportStatus): `processing` on the queue, `finished`, or `failed` when its run
-                stopped part-way or had not started an hour after it was queued
-                (then nothing was written). Import the rows not run again: those already
-                made are skipped as duplicates.
-            source (str): Where it was sent from, `api` or the portal (`wholesale`). Example: api.
+            status (EndUserImportStatus): `processing` while it is on the queue, then `finished`. It is `failed`
+                when its run stopped part-way, or had not started an hour after we
+                queued it, in which case we wrote nothing. Import the rows not run
+                again. We skip those already made as duplicates.
+            source (str): Where it was sent from. It is `api`, or `wholesale` for the portal. Example: api.
             filename (None | str): The file's name, or null for rows sent as JSON.
             total (int): The rows read from the file.
             created (int | None): End users made.
             skipped (int | None): Rows passed over as duplicates of an end user already there, or of a row earlier in the
                 file.
-            failed (int | None): Rows not made because a check failed (a missing name, a business with no business name, a
-                bad email, an invite with no email) or an unexpected error.
+            failed (int | None): Rows we did not make because a check failed or an unexpected error occurred. A check fails
+                for a missing name, a business with no business name, a bad email, or an invite with no email.
             created_at (datetime.datetime):
             finished_at (datetime.datetime | None):
             rows (list[EndUserImportDetailRowsItem]): Each row read, in file order. Empty while the import is `processing`.

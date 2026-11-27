@@ -19,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: RotateOwnApiKeyBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -130,32 +131,32 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: RotateOwnApiKeyBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | RotateOwnApiKeyResponse200]:
     """ Rotate This API Key's Secret
 
      >**Required Scope(s):** none. Any token rotates the key it was issued to.
 
-    Gives the calling key a new secret, returned in this response only:
-    store it before anything else. Use it to roll a secret on a schedule
-    without an outage.
+    Gives the calling key a new secret. The secret is returned in this
+    response only, so store it before anything else. Use this to roll a secret
+    on a schedule without an outage.
 
-    `rotationOverlapHours` (0 to 168, default 24) keeps the old secret
-    working for that long: both secrets mint tokens, and tokens from before
-    the rotation keep working, until `result.previousSecretExpiresAt`. A
-    token the old secret mints in the overlap ends with it. With `0`, the
-    old secret and every token minted with it stop at once, including the
-    token that asked. Rotating again ends the earlier overlap: only the
-    secret just replaced still works.
+    `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
+    secret working for that long. Both secrets mint tokens, and tokens from
+    before the rotation keep working, until `result.previousSecretExpiresAt`. A
+    token the old secret mints in the overlap ends with it. With `0`, the old
+    secret and every token minted with it stop at once, including the token
+    that asked. Rotating again ends the earlier overlap. Only the secret just
+    replaced still works.
 
-    The account's Owners are emailed each time a key rotates itself.
+    We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
-    same new secret instead of rotating again.
+    An `Idempotency-Key` is required. A retry with the same key returns the
+    same new secret and does not rotate again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (RotateOwnApiKeyBody | Unset):
 
     Raises:
@@ -183,32 +184,32 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: RotateOwnApiKeyBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | RotateOwnApiKeyResponse200 | None:
     """ Rotate This API Key's Secret
 
      >**Required Scope(s):** none. Any token rotates the key it was issued to.
 
-    Gives the calling key a new secret, returned in this response only:
-    store it before anything else. Use it to roll a secret on a schedule
-    without an outage.
+    Gives the calling key a new secret. The secret is returned in this
+    response only, so store it before anything else. Use this to roll a secret
+    on a schedule without an outage.
 
-    `rotationOverlapHours` (0 to 168, default 24) keeps the old secret
-    working for that long: both secrets mint tokens, and tokens from before
-    the rotation keep working, until `result.previousSecretExpiresAt`. A
-    token the old secret mints in the overlap ends with it. With `0`, the
-    old secret and every token minted with it stop at once, including the
-    token that asked. Rotating again ends the earlier overlap: only the
-    secret just replaced still works.
+    `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
+    secret working for that long. Both secrets mint tokens, and tokens from
+    before the rotation keep working, until `result.previousSecretExpiresAt`. A
+    token the old secret mints in the overlap ends with it. With `0`, the old
+    secret and every token minted with it stop at once, including the token
+    that asked. Rotating again ends the earlier overlap. Only the secret just
+    replaced still works.
 
-    The account's Owners are emailed each time a key rotates itself.
+    We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
-    same new secret instead of rotating again.
+    An `Idempotency-Key` is required. A retry with the same key returns the
+    same new secret and does not rotate again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (RotateOwnApiKeyBody | Unset):
 
     Raises:
@@ -231,32 +232,32 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: RotateOwnApiKeyBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | RotateOwnApiKeyResponse200]:
     """ Rotate This API Key's Secret
 
      >**Required Scope(s):** none. Any token rotates the key it was issued to.
 
-    Gives the calling key a new secret, returned in this response only:
-    store it before anything else. Use it to roll a secret on a schedule
-    without an outage.
+    Gives the calling key a new secret. The secret is returned in this
+    response only, so store it before anything else. Use this to roll a secret
+    on a schedule without an outage.
 
-    `rotationOverlapHours` (0 to 168, default 24) keeps the old secret
-    working for that long: both secrets mint tokens, and tokens from before
-    the rotation keep working, until `result.previousSecretExpiresAt`. A
-    token the old secret mints in the overlap ends with it. With `0`, the
-    old secret and every token minted with it stop at once, including the
-    token that asked. Rotating again ends the earlier overlap: only the
-    secret just replaced still works.
+    `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
+    secret working for that long. Both secrets mint tokens, and tokens from
+    before the rotation keep working, until `result.previousSecretExpiresAt`. A
+    token the old secret mints in the overlap ends with it. With `0`, the old
+    secret and every token minted with it stop at once, including the token
+    that asked. Rotating again ends the earlier overlap. Only the secret just
+    replaced still works.
 
-    The account's Owners are emailed each time a key rotates itself.
+    We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
-    same new secret instead of rotating again.
+    An `Idempotency-Key` is required. A retry with the same key returns the
+    same new secret and does not rotate again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (RotateOwnApiKeyBody | Unset):
 
     Raises:
@@ -284,32 +285,32 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: RotateOwnApiKeyBody | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | RotateOwnApiKeyResponse200 | None:
     """ Rotate This API Key's Secret
 
      >**Required Scope(s):** none. Any token rotates the key it was issued to.
 
-    Gives the calling key a new secret, returned in this response only:
-    store it before anything else. Use it to roll a secret on a schedule
-    without an outage.
+    Gives the calling key a new secret. The secret is returned in this
+    response only, so store it before anything else. Use this to roll a secret
+    on a schedule without an outage.
 
-    `rotationOverlapHours` (0 to 168, default 24) keeps the old secret
-    working for that long: both secrets mint tokens, and tokens from before
-    the rotation keep working, until `result.previousSecretExpiresAt`. A
-    token the old secret mints in the overlap ends with it. With `0`, the
-    old secret and every token minted with it stop at once, including the
-    token that asked. Rotating again ends the earlier overlap: only the
-    secret just replaced still works.
+    `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
+    secret working for that long. Both secrets mint tokens, and tokens from
+    before the rotation keep working, until `result.previousSecretExpiresAt`. A
+    token the old secret mints in the overlap ends with it. With `0`, the old
+    secret and every token minted with it stop at once, including the token
+    that asked. Rotating again ends the earlier overlap. Only the secret just
+    replaced still works.
 
-    The account's Owners are emailed each time a key rotates itself.
+    We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required: a retry with the same key returns the
-    same new secret instead of rotating again.
+    An `Idempotency-Key` is required. A retry with the same key returns the
+    same new secret and does not rotate again.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (RotateOwnApiKeyBody | Unset):
 
     Raises:

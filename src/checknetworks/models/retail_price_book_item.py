@@ -24,8 +24,8 @@ T = TypeVar("T", bound="RetailPriceBookItem")
 @_attrs_define
 class RetailPriceBookItem:
     """ One product in your retail price book: what your end users are charged for
-    it. Prices are held ex-GST; the GST and the price with GST are worked out
-    under your own tax settings and the product's GST treatment.
+    it. We hold prices ex-GST. We work out the GST and the price with GST
+    from your own tax settings and the product's GST treatment.
 
         Attributes:
             id (UUID): The price's public id, used to change or remove it. Example: 9c4e7b21-3a5f-4d18-b6e2-0f8a1c5d7e94.
@@ -35,8 +35,8 @@ class RetailPriceBookItem:
             price_ex_gst (str): The price each period (a month, or a year for an annual product), ex-GST. Example: 79.00.
             price_gst (str):  Example: 7.90.
             price_inc_gst (str):  Example: 86.90.
-            setup_fee_ex_gst (None | str): The setup fee, ex-GST. Null when none is set, so the setup fee falls
-                back to your default markup on ours; "0.00" is a free connection. Example: 99.00.
+            setup_fee_ex_gst (None | str): The setup fee, ex-GST. Null when none is set. The setup fee then falls
+                back to your default markup on ours. "0.00" is a free connection. Example: 99.00.
             setup_fee_gst (None | str):  Example: 9.90.
             setup_fee_inc_gst (None | str):  Example: 108.90.
             currency (str):  Example: AUD.

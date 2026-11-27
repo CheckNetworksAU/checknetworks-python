@@ -112,10 +112,12 @@ def sync_detailed(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file, good for
-    one hour; each read gives a new one, so read the export again when a
-    link has expired. Another account's export is `404`, as an unknown id
-    is; a key without the type's read scope gets `403`.
+    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    good for one hour. Each read gives a new one, so read the export again
+    when a link has expired.
+
+    Another account's export answers `404`, as an unknown id does. A key
+    without the type's read scope gets `403`.
 
     Args:
         export_id (UUID):
@@ -152,10 +154,12 @@ def sync(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file, good for
-    one hour; each read gives a new one, so read the export again when a
-    link has expired. Another account's export is `404`, as an unknown id
-    is; a key without the type's read scope gets `403`.
+    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    good for one hour. Each read gives a new one, so read the export again
+    when a link has expired.
+
+    Another account's export answers `404`, as an unknown id does. A key
+    without the type's read scope gets `403`.
 
     Args:
         export_id (UUID):
@@ -187,10 +191,12 @@ async def asyncio_detailed(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file, good for
-    one hour; each read gives a new one, so read the export again when a
-    link has expired. Another account's export is `404`, as an unknown id
-    is; a key without the type's read scope gets `403`.
+    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    good for one hour. Each read gives a new one, so read the export again
+    when a link has expired.
+
+    Another account's export answers `404`, as an unknown id does. A key
+    without the type's read scope gets `403`.
 
     Args:
         export_id (UUID):
@@ -227,10 +233,12 @@ async def asyncio(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file, good for
-    one hour; each read gives a new one, so read the export again when a
-    link has expired. Another account's export is `404`, as an unknown id
-    is; a key without the type's read scope gets `403`.
+    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    good for one hour. Each read gives a new one, so read the export again
+    when a link has expired.
+
+    Another account's export answers `404`, as an unknown id does. A key
+    without the type's read scope gets `403`.
 
     Args:
         export_id (UUID):

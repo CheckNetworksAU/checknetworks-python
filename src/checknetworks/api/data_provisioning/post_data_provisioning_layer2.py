@@ -144,23 +144,23 @@ def sync_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after placing the order.
+    Call it after you place the order.
 
-    The service is not billed from its build: billing starts once its path to
-    your interconnect is applied, on the day it is first seen live or 10
-    business days after the path is applied, whichever comes first.
+    Billing does not start when we build the service. It starts once the
+    path to your interconnect is applied. It starts on the day the service
+    is first seen live, or 10 business days after the path is applied,
+    whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations
-    (as listed by `GET /data/layer2/destinations`). Omit it and the
-    service is handed off on your default destination for the order's
-    POI.
+    The optional `handoff` names one of your Layer 2 link destinations, as
+    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
+    the service off on your default destination for the order's POI.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -199,23 +199,23 @@ def sync(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after placing the order.
+    Call it after you place the order.
 
-    The service is not billed from its build: billing starts once its path to
-    your interconnect is applied, on the day it is first seen live or 10
-    business days after the path is applied, whichever comes first.
+    Billing does not start when we build the service. It starts once the
+    path to your interconnect is applied. It starts on the day the service
+    is first seen live, or 10 business days after the path is applied,
+    whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations
-    (as listed by `GET /data/layer2/destinations`). Omit it and the
-    service is handed off on your default destination for the order's
-    POI.
+    The optional `handoff` names one of your Layer 2 link destinations, as
+    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
+    the service off on your default destination for the order's POI.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -249,23 +249,23 @@ async def asyncio_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after placing the order.
+    Call it after you place the order.
 
-    The service is not billed from its build: billing starts once its path to
-    your interconnect is applied, on the day it is first seen live or 10
-    business days after the path is applied, whichever comes first.
+    Billing does not start when we build the service. It starts once the
+    path to your interconnect is applied. It starts on the day the service
+    is first seen live, or 10 business days after the path is applied,
+    whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations
-    (as listed by `GET /data/layer2/destinations`). Omit it and the
-    service is handed off on your default destination for the order's
-    POI.
+    The optional `handoff` names one of your Layer 2 link destinations, as
+    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
+    the service off on your default destination for the order's POI.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):
@@ -304,23 +304,23 @@ async def asyncio(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after placing the order.
+    Call it after you place the order.
 
-    The service is not billed from its build: billing starts once its path to
-    your interconnect is applied, on the day it is first seen live or 10
-    business days after the path is applied, whichever comes first.
+    Billing does not start when we build the service. It starts once the
+    path to your interconnect is applied. It starts on the day the service
+    is first seen live, or 10 business days after the path is applied,
+    whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations
-    (as listed by `GET /data/layer2/destinations`). Omit it and the
-    service is handed off on your default destination for the order's
-    POI.
+    The optional `handoff` names one of your Layer 2 link destinations, as
+    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
+    the service off on your default destination for the order's POI.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if no provisioning step is called for an
-    order, the service never goes live.
+    not provision anything by itself. If you call no provisioning step for
+    an order, the service never goes live.
 
-    Accepted until the service is built; after that, changes require a
-    Modify Order.
+    We accept this call until the service is built. After that, a change
+    needs a Modify Order.
 
     Args:
         idempotency_key (str | Unset):

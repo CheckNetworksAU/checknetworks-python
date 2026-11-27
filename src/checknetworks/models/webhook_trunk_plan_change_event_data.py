@@ -44,8 +44,8 @@ class WebhookTrunkPlanChangeEventData:
             previous_channels (int): The channels billed before the change; 0 on `payg`.
             type_ (WebhookTrunkPlanChangeEventDataType): The plan the change moves the trunk to.
             channels (int): The channels billed after the change; 0 on `payg`.
-            effective_on (datetime.date): When the change takes effect: the start of the next billing cycle for a booked
-                change, today for an upgrade that applied at once.
+            effective_on (datetime.date): When the change takes effect. For a booked change it is the start of the next
+                billing cycle. For an upgrade that applied at once it is today.
      """
 
     service_type: WebhookTrunkPlanChangeEventDataServiceType

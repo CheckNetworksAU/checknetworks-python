@@ -26,8 +26,8 @@ class XeroStatusCounts:
             pushed (int): In Xero.
             waiting (int): Not tried yet. The nightly push, or Send Now, sends them.
             unmatched (int): Waiting on a Xero contact for the end user. Link one with Link Xero Contact.
-            partial (int): Sent in part: the next push finishes them.
-            failed (int): Xero refused them. `reason` on each says why; the next push tries again.
+            partial (int): Sent in part. The next push finishes them.
+            failed (int): Xero refused them. `reason` on each says why. The next push tries again.
      """
 
     pushed: int

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_data_services_assign_body import PostDataServicesAssignBody
 from ...models.post_data_services_assign_response_200 import PostDataServicesAssignResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostDataServicesAssignBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -113,19 +115,19 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServicesAssignBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServicesAssignResponse200]:
     """ Assign Services to an End User
 
-     Link up to 100 of your data services to one end user in one call, or
-    unlink them all with `endUser: null`. This is the portal's bulk
-    **Assign to End User** on the Data Services list, with the same rule and
-    the same audit entry for each service changed. The link is local: it
-    shows the service in the end user's portal and puts its charges and
-    usage on their bill; nothing changes at the carrier.
+     Links up to 100 of your data services to one end user in one call. Send
+    `endUser: null` to unlink them all. This is the portal's bulk **Assign
+    to End User** on the Data Services list. It follows the same rule and
+    makes the same audit entry for each service changed. The link is local.
+    It shows the service in the end user's portal and puts its charges and
+    usage on their bill. Nothing changes at the carrier.
 
-    Each service is answered on its own, in the order sent:
+    Each service is answered on its own, in the order you sent them.
 
     - `assigned`: now linked as asked (to the end user, or to none).
     - `unchanged`: it already was.
@@ -136,11 +138,11 @@ def sync_detailed(
     yours, or is archived, refuses the whole call with a 422 and changes
     nothing.
 
-    The `Idempotency-Key` is required, as on the other bulk writes: a retry
+    The `Idempotency-Key` is required, as on the other bulk writes. A retry
     with the same key answers as the first call did.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServicesAssignBody):
 
     Raises:
@@ -168,19 +170,19 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDataServicesAssignBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServicesAssignResponse200 | None:
     """ Assign Services to an End User
 
-     Link up to 100 of your data services to one end user in one call, or
-    unlink them all with `endUser: null`. This is the portal's bulk
-    **Assign to End User** on the Data Services list, with the same rule and
-    the same audit entry for each service changed. The link is local: it
-    shows the service in the end user's portal and puts its charges and
-    usage on their bill; nothing changes at the carrier.
+     Links up to 100 of your data services to one end user in one call. Send
+    `endUser: null` to unlink them all. This is the portal's bulk **Assign
+    to End User** on the Data Services list. It follows the same rule and
+    makes the same audit entry for each service changed. The link is local.
+    It shows the service in the end user's portal and puts its charges and
+    usage on their bill. Nothing changes at the carrier.
 
-    Each service is answered on its own, in the order sent:
+    Each service is answered on its own, in the order you sent them.
 
     - `assigned`: now linked as asked (to the end user, or to none).
     - `unchanged`: it already was.
@@ -191,11 +193,11 @@ def sync(
     yours, or is archived, refuses the whole call with a 422 and changes
     nothing.
 
-    The `Idempotency-Key` is required, as on the other bulk writes: a retry
+    The `Idempotency-Key` is required, as on the other bulk writes. A retry
     with the same key answers as the first call did.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServicesAssignBody):
 
     Raises:
@@ -218,19 +220,19 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServicesAssignBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServicesAssignResponse200]:
     """ Assign Services to an End User
 
-     Link up to 100 of your data services to one end user in one call, or
-    unlink them all with `endUser: null`. This is the portal's bulk
-    **Assign to End User** on the Data Services list, with the same rule and
-    the same audit entry for each service changed. The link is local: it
-    shows the service in the end user's portal and puts its charges and
-    usage on their bill; nothing changes at the carrier.
+     Links up to 100 of your data services to one end user in one call. Send
+    `endUser: null` to unlink them all. This is the portal's bulk **Assign
+    to End User** on the Data Services list. It follows the same rule and
+    makes the same audit entry for each service changed. The link is local.
+    It shows the service in the end user's portal and puts its charges and
+    usage on their bill. Nothing changes at the carrier.
 
-    Each service is answered on its own, in the order sent:
+    Each service is answered on its own, in the order you sent them.
 
     - `assigned`: now linked as asked (to the end user, or to none).
     - `unchanged`: it already was.
@@ -241,11 +243,11 @@ async def asyncio_detailed(
     yours, or is archived, refuses the whole call with a 422 and changes
     nothing.
 
-    The `Idempotency-Key` is required, as on the other bulk writes: a retry
+    The `Idempotency-Key` is required, as on the other bulk writes. A retry
     with the same key answers as the first call did.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServicesAssignBody):
 
     Raises:
@@ -273,19 +275,19 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDataServicesAssignBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServicesAssignResponse200 | None:
     """ Assign Services to an End User
 
-     Link up to 100 of your data services to one end user in one call, or
-    unlink them all with `endUser: null`. This is the portal's bulk
-    **Assign to End User** on the Data Services list, with the same rule and
-    the same audit entry for each service changed. The link is local: it
-    shows the service in the end user's portal and puts its charges and
-    usage on their bill; nothing changes at the carrier.
+     Links up to 100 of your data services to one end user in one call. Send
+    `endUser: null` to unlink them all. This is the portal's bulk **Assign
+    to End User** on the Data Services list. It follows the same rule and
+    makes the same audit entry for each service changed. The link is local.
+    It shows the service in the end user's portal and puts its charges and
+    usage on their bill. Nothing changes at the carrier.
 
-    Each service is answered on its own, in the order sent:
+    Each service is answered on its own, in the order you sent them.
 
     - `assigned`: now linked as asked (to the end user, or to none).
     - `unchanged`: it already was.
@@ -296,11 +298,11 @@ async def asyncio(
     yours, or is archived, refuses the whole call with a 422 and changes
     nothing.
 
-    The `Idempotency-Key` is required, as on the other bulk writes: a retry
+    The `Idempotency-Key` is required, as on the other bulk writes. A retry
     with the same key answers as the first call did.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostDataServicesAssignBody):
 
     Raises:

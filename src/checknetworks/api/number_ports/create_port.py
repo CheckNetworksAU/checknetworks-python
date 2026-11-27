@@ -12,6 +12,7 @@ from ...models.create_port_files_body import CreatePortFilesBody
 from ...models.create_port_response_201 import CreatePortResponse201
 from ...models.error import Error
 from ...models.port_in_request import PortInRequest
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -19,11 +20,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -126,55 +128,58 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortResponse201 | Error]:
     """ Request a Port-In
 
      >**Required Scope(s):** voice:create
 
-    Ask for numbers to be ported to you from another carrier, as the portal's
-    port request form does, with the same checks and the same refusals.
+    Asks for numbers to be ported to you from another carrier. It is the
+    portal's port request form, with the same checks and the same refusals.
 
-    - `portType` picks the kind of port: `CatA` (one fixed-line number),
-      `CatC` (a list of fixed-line numbers; an entry ending `#` is a range of
-      10, `##` a range of 100), `Mob` (one mobile number) or `Inbound` (one
-      13, 1300 or 1800 number). Every type but `CatC` takes one number.
-    - `trunk` (a `sipUsername` from `GET /trunks`) and `emergencyAddressId`
-      (from `GET /emergency-addresses`) are where the numbers land when the
-      port completes.
-    - The most recent bill from the losing provider, as a PDF of up to 8 MB,
-      is required on every port except a prepaid mobile one, whose holder's
-      `dateOfBirth` is the proof instead. Send the request as
-      `multipart/form-data` to attach it.
-    - A mobile port needs `accountType`: `postpaid` with the losing carrier's
-      `accountNumber`, or `prepaid` with `dateOfBirth`.
-    - `consents.portingAuthority` and `consents.terms` must be accepted;
-      `consents.authorisedAgent` is recommended. Your API key is recorded as
-      the one who gave them (its name, as it was then), not a user.
+    - `portType` picks the kind of port. `CatA` is one fixed-line number.
+      `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
+      of 10, and `##` is a range of 100. `Mob` is one mobile number.
+      `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
+      one number.
+    - `trunk` and `emergencyAddressId` are where the numbers land when the
+      port completes. `trunk` is a `sipUsername` from `GET /trunks`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`.
+    - Attach the most recent bill from the losing provider as a PDF of up to
+      8 MB. Send the request as `multipart/form-data` to attach it. Every
+      port needs the bill except a prepaid mobile one. For that, the holder's
+      `dateOfBirth` is the proof instead.
+    - A mobile port needs `accountType`. Send `postpaid` with the losing
+      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - You must accept `consents.portingAuthority` and `consents.terms`.
+      `consents.authorisedAgent` is recommended. We record your API key as
+      the one who gave the consents, under the name it had then. We do not
+      record a user.
     - To have the number's holder give the Porting Authority instead, send
-      `authorityHolder` with their `name` and `email` and leave out
-      `consents.portingAuthority` (any port but `Mob`). The port is saved in
-      `awaiting_authority` and the holder is emailed a link
-      (`confirmAuthority`, on `/ports/{reference}/delegations`) on your
-      end-user portal. Their confirmation, with their name and position, is
-      the port's Porting Authority and covers the Agent Authority; the port
-      then moves to `requested` and we lodge it. They are reminded after 7
-      days, and the port is cancelled after 14 without it. An account with
-      no end-user portal is a `403` with `no_end_user_portal_access`.
+      `authorityHolder` with their `name` and `email`. Leave out
+      `consents.portingAuthority`. This works for any port but `Mob`. We save
+      the port in `awaiting_authority` and email the holder a link on your
+      end-user portal. The link is `confirmAuthority` on
+      `/ports/{reference}/delegations`. Their confirmation, with their name
+      and position, becomes the port's Porting Authority and covers the Agent
+      Authority. The port then moves to `requested` and we lodge it. We
+      remind them after 7 days. We cancel the port after 14 days without a
+      confirmation. An account with no end-user portal gets a `403` with
+      `no_end_user_portal_access`.
 
-    A mobile port sends a verification code to the number straight away:
-    confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
-    `verificationCodeSent: false` means it could not be sent yet; send one
+    A mobile port sends a verification code to the number straight away.
+    Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
+    `verificationCodeSent: false` means we could not send it yet. Send one
     with `POST /ports/{reference}/verification-code`.
 
-    A number the account may not port is a 422 on `numbers.0`: one that does
-    not match the port type, or a mobile number already on another open
-    port, or whose verification failed in the last day. An account that may
-    not place orders is a 403.
+    A number the account may not port is a 422 on `numbers.0`. That is a
+    number that does not match the port type, a mobile number already on
+    another open port, or one whose verification failed in the last day. An
+    account that may not place orders gets a 403.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
 
@@ -203,55 +208,58 @@ def sync(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortResponse201 | Error | None:
     """ Request a Port-In
 
      >**Required Scope(s):** voice:create
 
-    Ask for numbers to be ported to you from another carrier, as the portal's
-    port request form does, with the same checks and the same refusals.
+    Asks for numbers to be ported to you from another carrier. It is the
+    portal's port request form, with the same checks and the same refusals.
 
-    - `portType` picks the kind of port: `CatA` (one fixed-line number),
-      `CatC` (a list of fixed-line numbers; an entry ending `#` is a range of
-      10, `##` a range of 100), `Mob` (one mobile number) or `Inbound` (one
-      13, 1300 or 1800 number). Every type but `CatC` takes one number.
-    - `trunk` (a `sipUsername` from `GET /trunks`) and `emergencyAddressId`
-      (from `GET /emergency-addresses`) are where the numbers land when the
-      port completes.
-    - The most recent bill from the losing provider, as a PDF of up to 8 MB,
-      is required on every port except a prepaid mobile one, whose holder's
-      `dateOfBirth` is the proof instead. Send the request as
-      `multipart/form-data` to attach it.
-    - A mobile port needs `accountType`: `postpaid` with the losing carrier's
-      `accountNumber`, or `prepaid` with `dateOfBirth`.
-    - `consents.portingAuthority` and `consents.terms` must be accepted;
-      `consents.authorisedAgent` is recommended. Your API key is recorded as
-      the one who gave them (its name, as it was then), not a user.
+    - `portType` picks the kind of port. `CatA` is one fixed-line number.
+      `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
+      of 10, and `##` is a range of 100. `Mob` is one mobile number.
+      `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
+      one number.
+    - `trunk` and `emergencyAddressId` are where the numbers land when the
+      port completes. `trunk` is a `sipUsername` from `GET /trunks`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`.
+    - Attach the most recent bill from the losing provider as a PDF of up to
+      8 MB. Send the request as `multipart/form-data` to attach it. Every
+      port needs the bill except a prepaid mobile one. For that, the holder's
+      `dateOfBirth` is the proof instead.
+    - A mobile port needs `accountType`. Send `postpaid` with the losing
+      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - You must accept `consents.portingAuthority` and `consents.terms`.
+      `consents.authorisedAgent` is recommended. We record your API key as
+      the one who gave the consents, under the name it had then. We do not
+      record a user.
     - To have the number's holder give the Porting Authority instead, send
-      `authorityHolder` with their `name` and `email` and leave out
-      `consents.portingAuthority` (any port but `Mob`). The port is saved in
-      `awaiting_authority` and the holder is emailed a link
-      (`confirmAuthority`, on `/ports/{reference}/delegations`) on your
-      end-user portal. Their confirmation, with their name and position, is
-      the port's Porting Authority and covers the Agent Authority; the port
-      then moves to `requested` and we lodge it. They are reminded after 7
-      days, and the port is cancelled after 14 without it. An account with
-      no end-user portal is a `403` with `no_end_user_portal_access`.
+      `authorityHolder` with their `name` and `email`. Leave out
+      `consents.portingAuthority`. This works for any port but `Mob`. We save
+      the port in `awaiting_authority` and email the holder a link on your
+      end-user portal. The link is `confirmAuthority` on
+      `/ports/{reference}/delegations`. Their confirmation, with their name
+      and position, becomes the port's Porting Authority and covers the Agent
+      Authority. The port then moves to `requested` and we lodge it. We
+      remind them after 7 days. We cancel the port after 14 days without a
+      confirmation. An account with no end-user portal gets a `403` with
+      `no_end_user_portal_access`.
 
-    A mobile port sends a verification code to the number straight away:
-    confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
-    `verificationCodeSent: false` means it could not be sent yet; send one
+    A mobile port sends a verification code to the number straight away.
+    Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
+    `verificationCodeSent: false` means we could not send it yet. Send one
     with `POST /ports/{reference}/verification-code`.
 
-    A number the account may not port is a 422 on `numbers.0`: one that does
-    not match the port type, or a mobile number already on another open
-    port, or whose verification failed in the last day. An account that may
-    not place orders is a 403.
+    A number the account may not port is a 422 on `numbers.0`. That is a
+    number that does not match the port type, a mobile number already on
+    another open port, or one whose verification failed in the last day. An
+    account that may not place orders gets a 403.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
 
@@ -275,55 +283,58 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortResponse201 | Error]:
     """ Request a Port-In
 
      >**Required Scope(s):** voice:create
 
-    Ask for numbers to be ported to you from another carrier, as the portal's
-    port request form does, with the same checks and the same refusals.
+    Asks for numbers to be ported to you from another carrier. It is the
+    portal's port request form, with the same checks and the same refusals.
 
-    - `portType` picks the kind of port: `CatA` (one fixed-line number),
-      `CatC` (a list of fixed-line numbers; an entry ending `#` is a range of
-      10, `##` a range of 100), `Mob` (one mobile number) or `Inbound` (one
-      13, 1300 or 1800 number). Every type but `CatC` takes one number.
-    - `trunk` (a `sipUsername` from `GET /trunks`) and `emergencyAddressId`
-      (from `GET /emergency-addresses`) are where the numbers land when the
-      port completes.
-    - The most recent bill from the losing provider, as a PDF of up to 8 MB,
-      is required on every port except a prepaid mobile one, whose holder's
-      `dateOfBirth` is the proof instead. Send the request as
-      `multipart/form-data` to attach it.
-    - A mobile port needs `accountType`: `postpaid` with the losing carrier's
-      `accountNumber`, or `prepaid` with `dateOfBirth`.
-    - `consents.portingAuthority` and `consents.terms` must be accepted;
-      `consents.authorisedAgent` is recommended. Your API key is recorded as
-      the one who gave them (its name, as it was then), not a user.
+    - `portType` picks the kind of port. `CatA` is one fixed-line number.
+      `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
+      of 10, and `##` is a range of 100. `Mob` is one mobile number.
+      `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
+      one number.
+    - `trunk` and `emergencyAddressId` are where the numbers land when the
+      port completes. `trunk` is a `sipUsername` from `GET /trunks`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`.
+    - Attach the most recent bill from the losing provider as a PDF of up to
+      8 MB. Send the request as `multipart/form-data` to attach it. Every
+      port needs the bill except a prepaid mobile one. For that, the holder's
+      `dateOfBirth` is the proof instead.
+    - A mobile port needs `accountType`. Send `postpaid` with the losing
+      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - You must accept `consents.portingAuthority` and `consents.terms`.
+      `consents.authorisedAgent` is recommended. We record your API key as
+      the one who gave the consents, under the name it had then. We do not
+      record a user.
     - To have the number's holder give the Porting Authority instead, send
-      `authorityHolder` with their `name` and `email` and leave out
-      `consents.portingAuthority` (any port but `Mob`). The port is saved in
-      `awaiting_authority` and the holder is emailed a link
-      (`confirmAuthority`, on `/ports/{reference}/delegations`) on your
-      end-user portal. Their confirmation, with their name and position, is
-      the port's Porting Authority and covers the Agent Authority; the port
-      then moves to `requested` and we lodge it. They are reminded after 7
-      days, and the port is cancelled after 14 without it. An account with
-      no end-user portal is a `403` with `no_end_user_portal_access`.
+      `authorityHolder` with their `name` and `email`. Leave out
+      `consents.portingAuthority`. This works for any port but `Mob`. We save
+      the port in `awaiting_authority` and email the holder a link on your
+      end-user portal. The link is `confirmAuthority` on
+      `/ports/{reference}/delegations`. Their confirmation, with their name
+      and position, becomes the port's Porting Authority and covers the Agent
+      Authority. The port then moves to `requested` and we lodge it. We
+      remind them after 7 days. We cancel the port after 14 days without a
+      confirmation. An account with no end-user portal gets a `403` with
+      `no_end_user_portal_access`.
 
-    A mobile port sends a verification code to the number straight away:
-    confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
-    `verificationCodeSent: false` means it could not be sent yet; send one
+    A mobile port sends a verification code to the number straight away.
+    Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
+    `verificationCodeSent: false` means we could not send it yet. Send one
     with `POST /ports/{reference}/verification-code`.
 
-    A number the account may not port is a 422 on `numbers.0`: one that does
-    not match the port type, or a mobile number already on another open
-    port, or whose verification failed in the last day. An account that may
-    not place orders is a 403.
+    A number the account may not port is a 422 on `numbers.0`. That is a
+    number that does not match the port type, a mobile number already on
+    another open port, or one whose verification failed in the last day. An
+    account that may not place orders gets a 403.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
 
@@ -352,55 +363,58 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortResponse201 | Error | None:
     """ Request a Port-In
 
      >**Required Scope(s):** voice:create
 
-    Ask for numbers to be ported to you from another carrier, as the portal's
-    port request form does, with the same checks and the same refusals.
+    Asks for numbers to be ported to you from another carrier. It is the
+    portal's port request form, with the same checks and the same refusals.
 
-    - `portType` picks the kind of port: `CatA` (one fixed-line number),
-      `CatC` (a list of fixed-line numbers; an entry ending `#` is a range of
-      10, `##` a range of 100), `Mob` (one mobile number) or `Inbound` (one
-      13, 1300 or 1800 number). Every type but `CatC` takes one number.
-    - `trunk` (a `sipUsername` from `GET /trunks`) and `emergencyAddressId`
-      (from `GET /emergency-addresses`) are where the numbers land when the
-      port completes.
-    - The most recent bill from the losing provider, as a PDF of up to 8 MB,
-      is required on every port except a prepaid mobile one, whose holder's
-      `dateOfBirth` is the proof instead. Send the request as
-      `multipart/form-data` to attach it.
-    - A mobile port needs `accountType`: `postpaid` with the losing carrier's
-      `accountNumber`, or `prepaid` with `dateOfBirth`.
-    - `consents.portingAuthority` and `consents.terms` must be accepted;
-      `consents.authorisedAgent` is recommended. Your API key is recorded as
-      the one who gave them (its name, as it was then), not a user.
+    - `portType` picks the kind of port. `CatA` is one fixed-line number.
+      `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
+      of 10, and `##` is a range of 100. `Mob` is one mobile number.
+      `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
+      one number.
+    - `trunk` and `emergencyAddressId` are where the numbers land when the
+      port completes. `trunk` is a `sipUsername` from `GET /trunks`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`.
+    - Attach the most recent bill from the losing provider as a PDF of up to
+      8 MB. Send the request as `multipart/form-data` to attach it. Every
+      port needs the bill except a prepaid mobile one. For that, the holder's
+      `dateOfBirth` is the proof instead.
+    - A mobile port needs `accountType`. Send `postpaid` with the losing
+      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - You must accept `consents.portingAuthority` and `consents.terms`.
+      `consents.authorisedAgent` is recommended. We record your API key as
+      the one who gave the consents, under the name it had then. We do not
+      record a user.
     - To have the number's holder give the Porting Authority instead, send
-      `authorityHolder` with their `name` and `email` and leave out
-      `consents.portingAuthority` (any port but `Mob`). The port is saved in
-      `awaiting_authority` and the holder is emailed a link
-      (`confirmAuthority`, on `/ports/{reference}/delegations`) on your
-      end-user portal. Their confirmation, with their name and position, is
-      the port's Porting Authority and covers the Agent Authority; the port
-      then moves to `requested` and we lodge it. They are reminded after 7
-      days, and the port is cancelled after 14 without it. An account with
-      no end-user portal is a `403` with `no_end_user_portal_access`.
+      `authorityHolder` with their `name` and `email`. Leave out
+      `consents.portingAuthority`. This works for any port but `Mob`. We save
+      the port in `awaiting_authority` and email the holder a link on your
+      end-user portal. The link is `confirmAuthority` on
+      `/ports/{reference}/delegations`. Their confirmation, with their name
+      and position, becomes the port's Porting Authority and covers the Agent
+      Authority. The port then moves to `requested` and we lodge it. We
+      remind them after 7 days. We cancel the port after 14 days without a
+      confirmation. An account with no end-user portal gets a `403` with
+      `no_end_user_portal_access`.
 
-    A mobile port sends a verification code to the number straight away:
-    confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
-    `verificationCodeSent: false` means it could not be sent yet; send one
+    A mobile port sends a verification code to the number straight away.
+    Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
+    `verificationCodeSent: false` means we could not send it yet. Send one
     with `POST /ports/{reference}/verification-code`.
 
-    A number the account may not port is a 422 on `numbers.0`: one that does
-    not match the port type, or a mobile number already on another open
-    port, or whose verification failed in the last day. An account that may
-    not place orders is a 403.
+    A number the account may not port is a 422 on `numbers.0`. That is a
+    number that does not match the port type, a mobile number already on
+    another open port, or one whose verification failed in the last day. An
+    account that may not place orders gets a 403.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
 

@@ -20,9 +20,9 @@ T = TypeVar("T", bound="ErrorErrorAllowance")
 
 @_attrs_define
 class ErrorErrorAllowance:
-    """ On a `rate_limited` error from `POST /numbers/lookup`, the account's daily number lookup allowance: how many it
-    allows, how many were used today, and how many the refused batch asked for. It resets at midnight Brisbane time;
-    `Retry-After` gives the seconds until then. Absent on every other error.
+    """ On a `rate_limited` error from `POST /numbers/lookup`, the account's daily number lookup allowance. It says how many
+    lookups the account is allowed, how many it used today, and how many the refused batch asked for. It resets at
+    midnight Brisbane time. `Retry-After` gives the seconds until then. Absent on every other error.
 
         Attributes:
             used (int):  Example: 990.

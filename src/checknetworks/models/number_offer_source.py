@@ -1,8 +1,8 @@
 from typing import Literal
 
-NumberOfferSource = Literal['stock', 'supplier']
+NumberOfferSource = Literal['offer', 'stock']
 
-NUMBER_OFFER_SOURCE_VALUES: set[NumberOfferSource] = { 'stock', 'supplier',  }
+NUMBER_OFFER_SOURCE_VALUES: set[NumberOfferSource] = { 'offer', 'stock',  }
 
 def check_number_offer_source(value: str) -> NumberOfferSource:
     if value in NUMBER_OFFER_SOURCE_VALUES:

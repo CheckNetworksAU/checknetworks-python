@@ -23,8 +23,8 @@ T = TypeVar("T", bound="AuditLogEntryChanges")
 
 @_attrs_define
 class AuditLogEntryChanges:
-    """ What changed, by field: each value has the `from` and `to` as text, `—` where a value was not set. Empty when the
-    entry records no change.
+    """ What changed, by field. Each value has a `from` and a `to`, as text. Either is `—` where a value was not set. Empty
+    when the entry records no change.
 
      """
 

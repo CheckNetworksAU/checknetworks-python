@@ -29,7 +29,7 @@ Build against the **sandbox** first: a separate copy of the platform where
 nothing reaches a carrier. Its base URL is `https://api.checknetworks.dev/v2`.
 Ask your Account Manager for one, then create an API key in the sandbox portal
 under **Company Settings → Integrations → API Keys**. A sandbox secret starts
-`cn_test_`. See [The API sandbox](https://help.checknetworks.tools/api/sandbox/).
+`cn_test_`. See [The API sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
 
 ## Token, ping and a first read
 
@@ -72,6 +72,16 @@ too. A call answered with a status the document does not list raises
 `raise_on_unexpected_status=False` to get `None` instead. A refused token
 request raises `checknetworks.AuthError`.
 
+A call that answers with a file (an invoice, credit note or receipt PDF, a
+portal logo) returns a `File`; its bytes are in `.payload`:
+
+```python
+from checknetworks.api.account import get_invoice_pdf
+
+pdf = get_invoice_pdf.sync(client=cn, invoice_id="INV-10042")
+open("INV-10042.pdf", "wb").write(pdf.payload.read())
+```
+
 ## Options
 
 `create_client(client_id, client_secret, scope, *, base_url, max_retries=2,
@@ -81,8 +91,8 @@ response comes back to you.
 
 ## More
 
-- [API reference](https://api.checknetworks.tools/docs): every endpoint, its scope and fields
-- [Getting started, errors and limits](https://help.checknetworks.tools/api/overview/)
+- [API reference](https://api.checknetworks.tools/docs/reference/): every endpoint, its scope and fields
+- [Getting started, errors and limits](https://api.checknetworks.tools/docs/start/overview/)
 - Support: support@checknetworks.com.au. Quote the `CN-Message-Id` header of the call.
 
 ## Licence

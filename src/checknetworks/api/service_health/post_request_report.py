@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.post_request_report_response_201 import PostRequestReportResponse201
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -17,11 +18,12 @@ from typing import cast
 def _get_kwargs(
     service_ref: str,
     *,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -123,20 +125,20 @@ def sync_detailed(
     service_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostRequestReportResponse201]:
     """ Request a new Service Health Report for a TC4 Service (AVC #)
 
      Limit: 30 per minute for the account (carrier write).
 
-    Requests a fresh Service Health Report from the carrier. The report completes asynchronously:
-    subscribe a webhook to `serviceHealth.reportReady`, sent once when the report is stored, then read
-    it with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
+    Requests a fresh Service Health Report from the carrier. The report completes in the background.
+    Subscribe a webhook to `serviceHealth.reportReady`, which we send once when the report is stored.
+    Then read the report with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
 
     Args:
         service_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,20 +165,20 @@ def sync(
     service_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostRequestReportResponse201 | None:
     """ Request a new Service Health Report for a TC4 Service (AVC #)
 
      Limit: 30 per minute for the account (carrier write).
 
-    Requests a fresh Service Health Report from the carrier. The report completes asynchronously:
-    subscribe a webhook to `serviceHealth.reportReady`, sent once when the report is stored, then read
-    it with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
+    Requests a fresh Service Health Report from the carrier. The report completes in the background.
+    Subscribe a webhook to `serviceHealth.reportReady`, which we send once when the report is stored.
+    Then read the report with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
 
     Args:
         service_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,20 +200,20 @@ async def asyncio_detailed(
     service_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostRequestReportResponse201]:
     """ Request a new Service Health Report for a TC4 Service (AVC #)
 
      Limit: 30 per minute for the account (carrier write).
 
-    Requests a fresh Service Health Report from the carrier. The report completes asynchronously:
-    subscribe a webhook to `serviceHealth.reportReady`, sent once when the report is stored, then read
-    it with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
+    Requests a fresh Service Health Report from the carrier. The report completes in the background.
+    Subscribe a webhook to `serviceHealth.reportReady`, which we send once when the report is stored.
+    Then read the report with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
 
     Args:
         service_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -238,20 +240,20 @@ async def asyncio(
     service_ref: str,
     *,
     client: AuthenticatedClient,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostRequestReportResponse201 | None:
     """ Request a new Service Health Report for a TC4 Service (AVC #)
 
      Limit: 30 per minute for the account (carrier write).
 
-    Requests a fresh Service Health Report from the carrier. The report completes asynchronously:
-    subscribe a webhook to `serviceHealth.reportReady`, sent once when the report is stored, then read
-    it with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
+    Requests a fresh Service Health Report from the carrier. The report completes in the background.
+    Subscribe a webhook to `serviceHealth.reportReady`, which we send once when the report is stored.
+    Then read the report with `GET /nbn/service_health/report/{hrId}`. Or poll that endpoint.
 
     Args:
         service_ref (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

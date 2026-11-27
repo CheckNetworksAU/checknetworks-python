@@ -131,20 +131,20 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Add a recurring or once-off charge to the end user's next bill. Send an
-    `Idempotency-Key` so a retry does not add it twice.
+    Adds a recurring or once-off charge to the end user's next bill. Send an
+    `Idempotency-Key`, so a retry does not add it twice.
 
-    `amount` is an **ex-GST** dollar amount, as the portal's form takes it,
-    from 0.01 to 999,999.99. GST is added on the invoice.
+    `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
+    portal's form takes it the same way. We add GST on the invoice.
 
     A recurring charge that starts in an earlier month must say what to do
-    with the months since then, so nothing back-bills by default: `billing`
-    `start` bills every month since `startsOn`; `later` bills from
-    `billFrom` (months you billed elsewhere are not billed again). Leaving
-    `billing` out for such a charge is refused (422). A charge that starts
-    this month or later bills from its start.
+    with the months since then. Nothing back-bills by default. `billing`
+    `start` bills every month since `startsOn`. `billing` `later` bills from
+    `billFrom`, and it does not bill again the months you billed elsewhere.
+    Leaving `billing` out for such a charge answers 422. A charge that
+    starts this month or later bills from its start.
 
-    An archived end user is refused (422).
+    An archived end user answers 422.
 
     Args:
         end_user (str):
@@ -185,20 +185,20 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Add a recurring or once-off charge to the end user's next bill. Send an
-    `Idempotency-Key` so a retry does not add it twice.
+    Adds a recurring or once-off charge to the end user's next bill. Send an
+    `Idempotency-Key`, so a retry does not add it twice.
 
-    `amount` is an **ex-GST** dollar amount, as the portal's form takes it,
-    from 0.01 to 999,999.99. GST is added on the invoice.
+    `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
+    portal's form takes it the same way. We add GST on the invoice.
 
     A recurring charge that starts in an earlier month must say what to do
-    with the months since then, so nothing back-bills by default: `billing`
-    `start` bills every month since `startsOn`; `later` bills from
-    `billFrom` (months you billed elsewhere are not billed again). Leaving
-    `billing` out for such a charge is refused (422). A charge that starts
-    this month or later bills from its start.
+    with the months since then. Nothing back-bills by default. `billing`
+    `start` bills every month since `startsOn`. `billing` `later` bills from
+    `billFrom`, and it does not bill again the months you billed elsewhere.
+    Leaving `billing` out for such a charge answers 422. A charge that
+    starts this month or later bills from its start.
 
-    An archived end user is refused (422).
+    An archived end user answers 422.
 
     Args:
         end_user (str):
@@ -234,20 +234,20 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Add a recurring or once-off charge to the end user's next bill. Send an
-    `Idempotency-Key` so a retry does not add it twice.
+    Adds a recurring or once-off charge to the end user's next bill. Send an
+    `Idempotency-Key`, so a retry does not add it twice.
 
-    `amount` is an **ex-GST** dollar amount, as the portal's form takes it,
-    from 0.01 to 999,999.99. GST is added on the invoice.
+    `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
+    portal's form takes it the same way. We add GST on the invoice.
 
     A recurring charge that starts in an earlier month must say what to do
-    with the months since then, so nothing back-bills by default: `billing`
-    `start` bills every month since `startsOn`; `later` bills from
-    `billFrom` (months you billed elsewhere are not billed again). Leaving
-    `billing` out for such a charge is refused (422). A charge that starts
-    this month or later bills from its start.
+    with the months since then. Nothing back-bills by default. `billing`
+    `start` bills every month since `startsOn`. `billing` `later` bills from
+    `billFrom`, and it does not bill again the months you billed elsewhere.
+    Leaving `billing` out for such a charge answers 422. A charge that
+    starts this month or later bills from its start.
 
-    An archived end user is refused (422).
+    An archived end user answers 422.
 
     Args:
         end_user (str):
@@ -288,20 +288,20 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Add a recurring or once-off charge to the end user's next bill. Send an
-    `Idempotency-Key` so a retry does not add it twice.
+    Adds a recurring or once-off charge to the end user's next bill. Send an
+    `Idempotency-Key`, so a retry does not add it twice.
 
-    `amount` is an **ex-GST** dollar amount, as the portal's form takes it,
-    from 0.01 to 999,999.99. GST is added on the invoice.
+    `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
+    portal's form takes it the same way. We add GST on the invoice.
 
     A recurring charge that starts in an earlier month must say what to do
-    with the months since then, so nothing back-bills by default: `billing`
-    `start` bills every month since `startsOn`; `later` bills from
-    `billFrom` (months you billed elsewhere are not billed again). Leaving
-    `billing` out for such a charge is refused (422). A charge that starts
-    this month or later bills from its start.
+    with the months since then. Nothing back-bills by default. `billing`
+    `start` bills every month since `startsOn`. `billing` `later` bills from
+    `billFrom`, and it does not bill again the months you billed elsewhere.
+    Leaving `billing` out for such a charge answers 422. A charge that
+    starts this month or later bills from its start.
 
-    An archived end user is refused (422).
+    An archived end user answers 422.
 
     Args:
         end_user (str):

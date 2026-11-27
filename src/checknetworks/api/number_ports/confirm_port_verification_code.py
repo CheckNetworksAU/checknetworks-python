@@ -131,16 +131,16 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    The six-digit code the mobile number's holder was sent, for a port in
-    state `ppv_sent`. A correct code moves the port to `ppv_validated` and we
-    lodge it with the carrier.
+    Confirms the six-digit code we sent the mobile number's holder, for a port
+    in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
+    we lodge it with the carrier.
 
-    A refusal is a 422 on `code` whose message says what to do: the code is
-    wrong (with the attempts left), it has lapsed (send a fresh one with
-    `POST /ports/{reference}/verification-code`), or the port is not waiting
-    for a code. Five wrong codes per port, counted across every code sent,
-    reject the port. A 503 means the code could not be checked just then and
-    the attempt was not counted.
+    A refusal is a 422 on `code`. Its message says what to do. The code is
+    wrong, and the message gives the attempts left. Or it has lapsed, and you
+    send a fresh one with `POST /ports/{reference}/verification-code`. Or the
+    port is not waiting for a code. Five wrong codes per port, counted across
+    every code sent, reject the port. A 503 means we could not check the code
+    just then, and the attempt was not counted.
 
     Args:
         reference (str):
@@ -181,16 +181,16 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    The six-digit code the mobile number's holder was sent, for a port in
-    state `ppv_sent`. A correct code moves the port to `ppv_validated` and we
-    lodge it with the carrier.
+    Confirms the six-digit code we sent the mobile number's holder, for a port
+    in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
+    we lodge it with the carrier.
 
-    A refusal is a 422 on `code` whose message says what to do: the code is
-    wrong (with the attempts left), it has lapsed (send a fresh one with
-    `POST /ports/{reference}/verification-code`), or the port is not waiting
-    for a code. Five wrong codes per port, counted across every code sent,
-    reject the port. A 503 means the code could not be checked just then and
-    the attempt was not counted.
+    A refusal is a 422 on `code`. Its message says what to do. The code is
+    wrong, and the message gives the attempts left. Or it has lapsed, and you
+    send a fresh one with `POST /ports/{reference}/verification-code`. Or the
+    port is not waiting for a code. Five wrong codes per port, counted across
+    every code sent, reject the port. A 503 means we could not check the code
+    just then, and the attempt was not counted.
 
     Args:
         reference (str):
@@ -226,16 +226,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    The six-digit code the mobile number's holder was sent, for a port in
-    state `ppv_sent`. A correct code moves the port to `ppv_validated` and we
-    lodge it with the carrier.
+    Confirms the six-digit code we sent the mobile number's holder, for a port
+    in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
+    we lodge it with the carrier.
 
-    A refusal is a 422 on `code` whose message says what to do: the code is
-    wrong (with the attempts left), it has lapsed (send a fresh one with
-    `POST /ports/{reference}/verification-code`), or the port is not waiting
-    for a code. Five wrong codes per port, counted across every code sent,
-    reject the port. A 503 means the code could not be checked just then and
-    the attempt was not counted.
+    A refusal is a 422 on `code`. Its message says what to do. The code is
+    wrong, and the message gives the attempts left. Or it has lapsed, and you
+    send a fresh one with `POST /ports/{reference}/verification-code`. Or the
+    port is not waiting for a code. Five wrong codes per port, counted across
+    every code sent, reject the port. A 503 means we could not check the code
+    just then, and the attempt was not counted.
 
     Args:
         reference (str):
@@ -276,16 +276,16 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    The six-digit code the mobile number's holder was sent, for a port in
-    state `ppv_sent`. A correct code moves the port to `ppv_validated` and we
-    lodge it with the carrier.
+    Confirms the six-digit code we sent the mobile number's holder, for a port
+    in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
+    we lodge it with the carrier.
 
-    A refusal is a 422 on `code` whose message says what to do: the code is
-    wrong (with the attempts left), it has lapsed (send a fresh one with
-    `POST /ports/{reference}/verification-code`), or the port is not waiting
-    for a code. Five wrong codes per port, counted across every code sent,
-    reject the port. A 503 means the code could not be checked just then and
-    the attempt was not counted.
+    A refusal is a 422 on `code`. Its message says what to do. The code is
+    wrong, and the message gives the attempts left. Or it has lapsed, and you
+    send a fresh one with `POST /ports/{reference}/verification-code`. Or the
+    port is not waiting for a code. Five wrong codes per port, counted across
+    every code sent, reject the port. A 503 means we could not check the code
+    just then, and the attempt was not counted.
 
     Args:
         reference (str):

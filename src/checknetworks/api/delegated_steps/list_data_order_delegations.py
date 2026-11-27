@@ -117,8 +117,9 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Every time a step of this order was handed to a person by a link, newest
-    first, with whether the link was used, cancelled or has expired.
+    Lists every time a step of this order was handed to a person by a link,
+    newest first. Each shows whether the link was used, cancelled or has
+    expired.
 
     Args:
         order_id (str):
@@ -159,8 +160,9 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Every time a step of this order was handed to a person by a link, newest
-    first, with whether the link was used, cancelled or has expired.
+    Lists every time a step of this order was handed to a person by a link,
+    newest first. Each shows whether the link was used, cancelled or has
+    expired.
 
     Args:
         order_id (str):
@@ -196,8 +198,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Every time a step of this order was handed to a person by a link, newest
-    first, with whether the link was used, cancelled or has expired.
+    Lists every time a step of this order was handed to a person by a link,
+    newest first. Each shows whether the link was used, cancelled or has
+    expired.
 
     Args:
         order_id (str):
@@ -238,8 +241,9 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Every time a step of this order was handed to a person by a link, newest
-    first, with whether the link was used, cancelled or has expired.
+    Lists every time a step of this order was handed to a person by a link,
+    newest first. Each shows whether the link was used, cancelled or has
+    expired.
 
     Args:
         order_id (str):

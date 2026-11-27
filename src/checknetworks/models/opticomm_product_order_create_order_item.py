@@ -31,8 +31,8 @@ class OpticommProductOrderCreateOrderItem:
 
         Attributes:
             action (OpticommProductOrderCreateOrderItemAction | Unset):
-            product (OpticommOrderProduct | Unset): A product / resource / service record inside an Opticomm order — the
-                carrier's own record shape, minus Check Networks' upstream account and interconnect identifiers.
+            product (OpticommOrderProduct | Unset): A product, resource or service record inside an Opticomm order. It has
+                the carrier's own record shape, without our account and interconnect identifiers at Opticomm.
      """
 
     action: OpticommProductOrderCreateOrderItemAction | Unset = UNSET

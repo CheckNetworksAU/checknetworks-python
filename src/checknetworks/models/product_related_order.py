@@ -27,11 +27,10 @@ T = TypeVar("T", bound="ProductRelatedOrder")
 class ProductRelatedOrder:
     """ 
         Attributes:
-            id (str | Unset): The nbn reference of the Related Order, or a Check Networks PND while the status is
-                PendingReview.
-            status (ProductRelatedOrderStatus | Unset): The status of the Related Order. PendingReview: nbn could not accept
-                the order as Check Networks sent it, and Check Networks will correct and resubmit it, as on the Product Order.
-                Example: Acknowledged.
+            id (str | Unset): The nbn reference of the Related Order. While the status is PendingReview, it is one of our
+                PNDs.
+            status (ProductRelatedOrderStatus | Unset): The status of the Related Order. `PendingReview` means nbn could not
+                accept the order as we sent it. We correct and resubmit it, as on the Product Order. Example: Acknowledged.
             sub_status (str | Unset): The substatus of the Related Order
             request_date_time (datetime.datetime | Unset): When the Related Order was created
      """

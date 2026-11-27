@@ -23,9 +23,9 @@ T = TypeVar("T", bound="OpticommGeographicAddress")
 
 @_attrs_define
 class OpticommGeographicAddress:
-    """ An Opticomm property, in the carrier's own npis-address `geographicAddress` shape — an integration built against
-    Opticomm reads it unchanged. Served from Check Networks' daily-imported property dataset. Fields the feed does not
-    carry for a property are omitted, never null; `href` points at this API's own resource.
+    """ An Opticomm property, in the carrier's own npis-address `geographicAddress` shape. An integration built against
+    Opticomm reads it unchanged. We serve it from a property dataset we import daily. Fields the feed does not carry for
+    a property are omitted, never null. `href` points at this API's own resource.
 
         Attributes:
             id (str | Unset): The Opticomm Property ID (OPC #). Example: OPC000000018908.
@@ -53,8 +53,8 @@ class OpticommGeographicAddress:
             olc_date (datetime.date | Unset):
             transition_start (datetime.date | Unset):
             transition_end (datetime.date | Unset):
-            gnaf (str | Unset): The property's G-NAF address PID, when the carrier has matched one — a public identifier,
-                kept as upstream sends it. Example: GAVIC421715561.
+            gnaf (str | Unset): The property's G-NAF address PID, when the carrier has matched one. It is a public
+                identifier, kept as upstream sends it. Example: GAVIC421715561.
             latitude (str | Unset):  Example: -37.90280666.
             longitude (str | Unset):  Example: 144.74954667.
      """

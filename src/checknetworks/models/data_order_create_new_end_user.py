@@ -20,10 +20,10 @@ T = TypeVar("T", bound="DataOrderCreateNewEndUser")
 
 @_attrs_define
 class DataOrderCreateNewEndUser:
-    """ (Optional) A new end user to make and order for in this one call, instead of `endUser`; never both. It takes the
-    same fields and rules as creating an end user. Both parts are checked before anything is made; if the order is
-    refused, the end user is not kept and the answer is the order's 422. The end user's welcome email goes only once the
-    order is accepted. A retry with the same Idempotency-Key returns the same end user and order. The response's
+    """ Optional. A new end user to make and order for in this one call. Send it instead of `endUser`, never both. It takes
+    the same fields and rules as creating an end user. We check both parts before we make anything. If we refuse the
+    order, we do not keep the end user, and the answer is the order's 422. The end user's welcome email goes only once
+    we accept the order. A retry with the same Idempotency-Key returns the same end user and order. The response's
     `endUser` is the new end user's number.
 
      """

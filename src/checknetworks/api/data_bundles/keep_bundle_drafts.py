@@ -119,18 +119,20 @@ def sync_detailed(
 
      >**Required Scope(s):** data:update
 
-    A draft data order that has not been checked out is removed on its
+    We remove a draft data order that has not been checked out on its
     `draftRemoval.removesAt`, 30 days after it was made. Keep gives every
     draft in the bundle that can still be kept another 30 days, but never
-    more than 90 days from when it was made. Each draft's
-    `draftRemoval.keepLimit` is the latest Keep can take it to, and
-    `canKeep` says whether Keep would move it. Nothing goes to the carrier.
+    more than 90 days from when it was made.
 
-    A delayed order, an order the carrier already has, and a draft that has
-    been checked out are never removed, so they show no `draftRemoval`.
+    Each draft's `draftRemoval.keepLimit` is the latest date Keep can take it
+    to. `canKeep` says whether Keep would move it. Nothing goes to the
+    carrier.
+
+    We never remove a delayed order, an order the carrier already has, or a
+    draft that has been checked out. They show no `draftRemoval`.
 
     A bundle none of whose drafts can be kept any longer, or one that has
-    finished, is a `409`.
+    finished, answers `409`.
 
     Args:
         id (UUID):
@@ -168,18 +170,20 @@ def sync(
 
      >**Required Scope(s):** data:update
 
-    A draft data order that has not been checked out is removed on its
+    We remove a draft data order that has not been checked out on its
     `draftRemoval.removesAt`, 30 days after it was made. Keep gives every
     draft in the bundle that can still be kept another 30 days, but never
-    more than 90 days from when it was made. Each draft's
-    `draftRemoval.keepLimit` is the latest Keep can take it to, and
-    `canKeep` says whether Keep would move it. Nothing goes to the carrier.
+    more than 90 days from when it was made.
 
-    A delayed order, an order the carrier already has, and a draft that has
-    been checked out are never removed, so they show no `draftRemoval`.
+    Each draft's `draftRemoval.keepLimit` is the latest date Keep can take it
+    to. `canKeep` says whether Keep would move it. Nothing goes to the
+    carrier.
+
+    We never remove a delayed order, an order the carrier already has, or a
+    draft that has been checked out. They show no `draftRemoval`.
 
     A bundle none of whose drafts can be kept any longer, or one that has
-    finished, is a `409`.
+    finished, answers `409`.
 
     Args:
         id (UUID):
@@ -212,18 +216,20 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:update
 
-    A draft data order that has not been checked out is removed on its
+    We remove a draft data order that has not been checked out on its
     `draftRemoval.removesAt`, 30 days after it was made. Keep gives every
     draft in the bundle that can still be kept another 30 days, but never
-    more than 90 days from when it was made. Each draft's
-    `draftRemoval.keepLimit` is the latest Keep can take it to, and
-    `canKeep` says whether Keep would move it. Nothing goes to the carrier.
+    more than 90 days from when it was made.
 
-    A delayed order, an order the carrier already has, and a draft that has
-    been checked out are never removed, so they show no `draftRemoval`.
+    Each draft's `draftRemoval.keepLimit` is the latest date Keep can take it
+    to. `canKeep` says whether Keep would move it. Nothing goes to the
+    carrier.
+
+    We never remove a delayed order, an order the carrier already has, or a
+    draft that has been checked out. They show no `draftRemoval`.
 
     A bundle none of whose drafts can be kept any longer, or one that has
-    finished, is a `409`.
+    finished, answers `409`.
 
     Args:
         id (UUID):
@@ -261,18 +267,20 @@ async def asyncio(
 
      >**Required Scope(s):** data:update
 
-    A draft data order that has not been checked out is removed on its
+    We remove a draft data order that has not been checked out on its
     `draftRemoval.removesAt`, 30 days after it was made. Keep gives every
     draft in the bundle that can still be kept another 30 days, but never
-    more than 90 days from when it was made. Each draft's
-    `draftRemoval.keepLimit` is the latest Keep can take it to, and
-    `canKeep` says whether Keep would move it. Nothing goes to the carrier.
+    more than 90 days from when it was made.
 
-    A delayed order, an order the carrier already has, and a draft that has
-    been checked out are never removed, so they show no `draftRemoval`.
+    Each draft's `draftRemoval.keepLimit` is the latest date Keep can take it
+    to. `canKeep` says whether Keep would move it. Nothing goes to the
+    carrier.
+
+    We never remove a delayed order, an order the carrier already has, or a
+    draft that has been checked out. They show no `draftRemoval`.
 
     A bundle none of whose drafts can be kept any longer, or one that has
-    finished, is a `409`.
+    finished, answers `409`.
 
     Args:
         id (UUID):

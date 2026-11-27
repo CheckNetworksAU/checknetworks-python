@@ -21,7 +21,7 @@ T = TypeVar("T", bound="RetailNoticeDetailDefault")
 
 @_attrs_define
 class RetailNoticeDetailDefault:
-    """ The Check Networks default wording, which a reset goes back to.
+    """ Our default wording, which a reset goes back to.
 
         Attributes:
             subject (str | Unset):  Example: Invoice {{ invoice_number }} from {{ brand }}.

@@ -25,8 +25,8 @@ T = TypeVar("T", bound="DataRadiusNotOnOurRadius")
 
 @_attrs_define
 class DataRadiusNotOnOurRadius:
-    """ The service is handed to you at layer 2 on your interconnect and never logs on to our RADIUS, so there is no session
-    here to read: neither online nor offline.
+    """ The service is handed to you at layer 2 on your interconnect and never logs on to our RADIUS. There is no session
+    here to read, so it is neither online nor offline.
 
         Attributes:
             id (str):  Example: USR123456789011.

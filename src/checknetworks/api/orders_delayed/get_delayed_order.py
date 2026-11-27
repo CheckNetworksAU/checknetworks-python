@@ -123,8 +123,8 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returns a held Delayed Order — the fields it was scheduled with and its
-    submit time — by its Check Networks Delayed Order Reference.
+    Returns a held Delayed Order by its Check Networks Delayed Order
+    Reference. You get the fields it was scheduled with and its submit time.
 
     Args:
         delayed_order_ref (str):
@@ -159,8 +159,8 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Returns a held Delayed Order — the fields it was scheduled with and its
-    submit time — by its Check Networks Delayed Order Reference.
+    Returns a held Delayed Order by its Check Networks Delayed Order
+    Reference. You get the fields it was scheduled with and its submit time.
 
     Args:
         delayed_order_ref (str):
@@ -190,8 +190,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Returns a held Delayed Order — the fields it was scheduled with and its
-    submit time — by its Check Networks Delayed Order Reference.
+    Returns a held Delayed Order by its Check Networks Delayed Order
+    Reference. You get the fields it was scheduled with and its submit time.
 
     Args:
         delayed_order_ref (str):
@@ -226,8 +226,8 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Returns a held Delayed Order — the fields it was scheduled with and its
-    submit time — by its Check Networks Delayed Order Reference.
+    Returns a held Delayed Order by its Check Networks Delayed Order
+    Reference. You get the fields it was scheduled with and its submit time.
 
     Args:
         delayed_order_ref (str):

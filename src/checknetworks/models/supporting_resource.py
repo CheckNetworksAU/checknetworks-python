@@ -27,7 +27,7 @@ T = TypeVar("T", bound="SupportingResource")
 
 @_attrs_define
 class SupportingResource:
-    """ A network resource at the location: an NTD (FTTP, HFC, Fixed Wireless) or a copper line (`CopperLineResource`,
+    """ A network resource at the location. It is an NTD (FTTP, HFC, Fixed Wireless) or a copper line (`CopperLineResource`,
     FTTN/FTTB/FTTC).
 
         Attributes:

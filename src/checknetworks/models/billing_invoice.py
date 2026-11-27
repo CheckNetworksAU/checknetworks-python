@@ -28,18 +28,18 @@ T = TypeVar("T", bound="BillingInvoice")
 @_attrs_define
 class BillingInvoice:
     """ One of our invoices to your account, as List Invoices returns it. Money is a decimal dollar string in `currency`. A
-    priced figure carries three fields: without GST, the GST, and with GST.
+    priced figure comes as three fields: without GST, the GST, and with GST.
 
         Attributes:
-            id (str | Unset): The invoice's id, as `GET /account/invoices/{invoiceId}` takes it. Opaque: compare it, never
-                parse it. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
+            id (str | Unset): The invoice's id, as `GET /account/invoices/{invoiceId}` takes it. It is opaque. Compare it,
+                never parse it. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
             created_at (datetime.datetime | None | Unset): When the invoice was created, in UTC.
             updated_at (datetime.datetime | None | Unset): When the invoice last changed, in UTC.
-            type_ (BillingInvoiceType | Unset): Always `invoice`. An explicit discriminator matching the `type` field on
-                /account/credit-notes rows.
+            type_ (BillingInvoiceType | Unset): Always `invoice`. It matches the `type` field on `/account/credit-notes`
+                rows, so you can tell the two apart.
             invoice_number (str | Unset):  Example: INV-000123.
             status (BillingInvoiceStatus | Unset):
-            total (str | Unset): This invoice's new charges with GST. Deprecated: read `totalIncGst`. Example: 110.00.
+            total (str | Unset): This invoice's new charges with GST. Deprecated. Read `totalIncGst`. Example: 110.00.
             total_ex_gst (str | Unset): This invoice's new charges without GST. Example: 100.00.
             total_gst (str | Unset): The GST on this invoice's new charges. Example: 10.00.
             total_inc_gst (str | Unset): This invoice's new charges with GST. Example: 110.00.
@@ -57,8 +57,8 @@ class BillingInvoice:
             due_date (datetime.date | None | Unset):
             issued_at (datetime.datetime | None | Unset):
             paid_at (datetime.datetime | None | Unset): The date the invoice settled. `null` while any amount is still
-                outstanding, and cleared again if a payment is later dishonoured and the invoice reopens. This is the settlement
-                date of the payment that closed the invoice, not the time it was recorded.
+                outstanding. It is cleared again if a payment is later dishonoured and the invoice reopens. It is the settlement
+                date of the payment that closed the invoice, not the time we recorded it.
      """
 
     id: str | Unset = UNSET

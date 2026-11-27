@@ -149,15 +149,17 @@ def sync_detailed(
     """ List Events
 
      Every webhook event of the last 30 days on your account that one of your
-    endpoints subscribed to when it happened, oldest first, in the body a
-    delivery carries. An event no endpoint subscribed to, of any type, is not
-    kept and never appears here; an endpoint that is turned off still
-    counts. Use it to catch up after your receiver was down.
+    endpoints subscribed to when it happened. Events come oldest first, in
+    the body a delivery carries. Use it to catch up after your receiver was
+    down.
+
+    We do not keep an event that no endpoint subscribed to, of any type, so
+    it never appears here. An endpoint that is turned off still counts.
 
     To catch up, pass the `eventId` of the last event you handled as
-    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
-    `null`. Events then arrive in the order they happened. Each carries the
-    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `after`. Follow `nextCursor` until it is `null`, passing it back as
+    `cursor`. Events then arrive in the order they happened. Each carries
+    the same `eventId` as its deliveries, so a handler that de-duplicates on
     `eventId` treats an event read here and one delivered as one. An event
     older than 30 days is gone.
 
@@ -214,15 +216,17 @@ def sync(
     """ List Events
 
      Every webhook event of the last 30 days on your account that one of your
-    endpoints subscribed to when it happened, oldest first, in the body a
-    delivery carries. An event no endpoint subscribed to, of any type, is not
-    kept and never appears here; an endpoint that is turned off still
-    counts. Use it to catch up after your receiver was down.
+    endpoints subscribed to when it happened. Events come oldest first, in
+    the body a delivery carries. Use it to catch up after your receiver was
+    down.
+
+    We do not keep an event that no endpoint subscribed to, of any type, so
+    it never appears here. An endpoint that is turned off still counts.
 
     To catch up, pass the `eventId` of the last event you handled as
-    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
-    `null`. Events then arrive in the order they happened. Each carries the
-    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `after`. Follow `nextCursor` until it is `null`, passing it back as
+    `cursor`. Events then arrive in the order they happened. Each carries
+    the same `eventId` as its deliveries, so a handler that de-duplicates on
     `eventId` treats an event read here and one delivered as one. An event
     older than 30 days is gone.
 
@@ -274,15 +278,17 @@ async def asyncio_detailed(
     """ List Events
 
      Every webhook event of the last 30 days on your account that one of your
-    endpoints subscribed to when it happened, oldest first, in the body a
-    delivery carries. An event no endpoint subscribed to, of any type, is not
-    kept and never appears here; an endpoint that is turned off still
-    counts. Use it to catch up after your receiver was down.
+    endpoints subscribed to when it happened. Events come oldest first, in
+    the body a delivery carries. Use it to catch up after your receiver was
+    down.
+
+    We do not keep an event that no endpoint subscribed to, of any type, so
+    it never appears here. An endpoint that is turned off still counts.
 
     To catch up, pass the `eventId` of the last event you handled as
-    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
-    `null`. Events then arrive in the order they happened. Each carries the
-    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `after`. Follow `nextCursor` until it is `null`, passing it back as
+    `cursor`. Events then arrive in the order they happened. Each carries
+    the same `eventId` as its deliveries, so a handler that de-duplicates on
     `eventId` treats an event read here and one delivered as one. An event
     older than 30 days is gone.
 
@@ -339,15 +345,17 @@ async def asyncio(
     """ List Events
 
      Every webhook event of the last 30 days on your account that one of your
-    endpoints subscribed to when it happened, oldest first, in the body a
-    delivery carries. An event no endpoint subscribed to, of any type, is not
-    kept and never appears here; an endpoint that is turned off still
-    counts. Use it to catch up after your receiver was down.
+    endpoints subscribed to when it happened. Events come oldest first, in
+    the body a delivery carries. Use it to catch up after your receiver was
+    down.
+
+    We do not keep an event that no endpoint subscribed to, of any type, so
+    it never appears here. An endpoint that is turned off still counts.
 
     To catch up, pass the `eventId` of the last event you handled as
-    `after`, and follow `nextCursor` (pass it back as `cursor`) until it is
-    `null`. Events then arrive in the order they happened. Each carries the
-    same `eventId` as its deliveries, so a handler that de-duplicates on
+    `after`. Follow `nextCursor` until it is `null`, passing it back as
+    `cursor`. Events then arrive in the order they happened. Each carries
+    the same `eventId` as its deliveries, so a handler that de-duplicates on
     `eventId` treats an event read here and one delivered as one. An event
     older than 30 days is gone.
 

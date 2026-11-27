@@ -28,8 +28,8 @@ class GetDataRadiusRealmResponse200Result:
         Attributes:
             realm (str | Unset):  Example: example.net.au.
             status (GetDataRadiusRealmResponse200ResultStatus | Unset): `Active` once the realm is on your account. A
-                request you have made is `Pending` until Check Networks decides it, then `Approved` (and `Active` from the next
-                read) or `Rejected`.
+                request you have made is `Pending` until we decide it. It is then `Approved` (and `Active` from the next read)
+                or `Rejected`.
             reason (None | str | Unset): Why a request was rejected; null otherwise.
             users (int | Unset): Active RADIUS users in this realm (0 for a request).
      """

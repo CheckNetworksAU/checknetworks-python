@@ -27,24 +27,25 @@ T = TypeVar("T", bound="DataDelayedOrder")
 
 @_attrs_define
 class DataDelayedOrder:
-    """ A held (Delayed) order in full — the create-time fields plus the scheduled submission time. The hold is Check
-    Networks' own: nothing has been sent to any carrier, which is why the reference is a Check Networks pending
-    reference rather than a carrier order id.
+    """ A held (Delayed) order in full. It has the fields you sent when you created it, plus the scheduled submission time.
+    We hold the order ourselves. Nothing has gone to any carrier. That is why the reference is a Check Networks pending
+    reference and not a carrier order id.
 
         Attributes:
-            id (str | Unset): The Check Networks Delayed Order Reference # Example: PND000000000000.
+            id (str | Unset): The Check Networks Delayed Order Reference #. Example: PND000000000000.
             carrier (str | Unset): The network the order will be placed on when it submits. Example: opticomm.
             order_type (DataDelayedOrderOrderType | Unset):
             state (DataDelayedOrderState | Unset): Always Delayed while the order is held.
-            order_reference (str | Unset): Your reference supplied when the order was created. Example: PO-2026-04821.
+            order_reference (str | Unset): The reference you sent when you created the order. Example: PO-2026-04821.
             sales_reference (None | str | Unset): The same value as `orderReference`, the order's sales reference. Example:
                 PO-2026-04821.
-            property_id (str | Unset): The network's property reference the order is for — an Opticomm Property ID (OPC #)
-                or an nbn Location ID (LOC #). Example: OPC000000016441.
+            property_id (str | Unset): The network's reference for the property the order is for. It is an Opticomm Property
+                ID (OPC #) or an nbn Location ID (LOC #). Example: OPC000000016441.
             bandwidth_product_sku (None | str | Unset): The Bandwidth Product SKU ordered. Example: Opt-WSL3-500-50.
             order_date (datetime.datetime | Unset): When the order was created.
-            submit_date_time (datetime.datetime | None | Unset): When the order is scheduled to submit; null while it is
-                held for you: it was not sent at its time and needs you. Submit it now, give it a new time, or cancel it.
+            submit_date_time (datetime.datetime | None | Unset): When the order is scheduled to submit. Null while it is
+                held for you. That means it was not sent at its time and needs you. Submit it now, give it a new time, or cancel
+                it.
      """
 
     id: str | Unset = UNSET

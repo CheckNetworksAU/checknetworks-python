@@ -116,7 +116,7 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -124,8 +124,8 @@ def sync_detailed(
 
      - Recent Outages (last 7 days only)
 
-    Includes outages declared against the service itself and outages on
-    the POI the service is delivered through.
+    It covers outages declared against the service itself, and outages on the
+    POI the service is delivered through.
 
     Args:
         service_ref (str):
@@ -160,7 +160,7 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -168,8 +168,8 @@ def sync(
 
      - Recent Outages (last 7 days only)
 
-    Includes outages declared against the service itself and outages on
-    the POI the service is delivered through.
+    It covers outages declared against the service itself, and outages on the
+    POI the service is delivered through.
 
     Args:
         service_ref (str):
@@ -199,7 +199,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -207,8 +207,8 @@ async def asyncio_detailed(
 
      - Recent Outages (last 7 days only)
 
-    Includes outages declared against the service itself and outages on
-    the POI the service is delivered through.
+    It covers outages declared against the service itself, and outages on the
+    POI the service is delivered through.
 
     Args:
         service_ref (str):
@@ -243,7 +243,7 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    List will include:
+    The list includes:
 
      - Current Outages
 
@@ -251,8 +251,8 @@ async def asyncio(
 
      - Recent Outages (last 7 days only)
 
-    Includes outages declared against the service itself and outages on
-    the POI the service is delivered through.
+    It covers outages declared against the service itself, and outages on the
+    POI the service is delivered through.
 
     Args:
         service_ref (str):

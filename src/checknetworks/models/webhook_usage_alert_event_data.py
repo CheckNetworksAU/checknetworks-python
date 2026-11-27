@@ -28,13 +28,13 @@ class WebhookUsageAlertEventData:
     """ 
         Attributes:
             alert_id (UUID): The alert's id, as `GET /account/usage-alerts` lists it.
-            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday`: call charges today, without GST.
-                `callSpendMonth`: call charges this month, without GST. `minutesMonth`: minutes of answered calls this month.
-                `smsMonth`: messages sent this month. Days and months run on the Brisbane calendar our bill runs on. Only the
-                call metrics can be limited to one trunk.
-            trunk (None | str): The trunk's `sipUsername` when the alert is on one trunk; null for the whole account.
-            threshold (str): The alert's figure: dollars without GST for a spend metric ("50.00"), otherwise a whole number
-                of minutes or messages ("500"). Example: 50.00.
+            metric (UsageAlertMetric): What a usage alert watches. `callSpendToday` is call charges today, without GST.
+                `callSpendMonth` is call charges this month, without GST. `minutesMonth` is minutes of answered calls this
+                month. `smsMonth` is messages sent this month. Days and months run on the Brisbane calendar our bill runs on.
+                Only the call metrics can be limited to one trunk.
+            trunk (None | str): The trunk's `sipUsername` when the alert is on one trunk. Null for the whole account.
+            threshold (str): The alert's figure. For a spend metric it is dollars without GST ("50.00"). Otherwise it is a
+                whole number of minutes or messages ("500"). Example: 50.00.
             value (str): The period's usage when the alert fired, in the same unit as `threshold`. Example: 52.40.
             period (str): The day (`YYYY-MM-DD`) or month (`YYYY-MM`) it fired for. Example: 2026-11-21.
             currency (None | str | Unset): `AUD` for a spend metric, null otherwise.

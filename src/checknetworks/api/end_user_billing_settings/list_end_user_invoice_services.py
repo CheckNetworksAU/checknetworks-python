@@ -88,8 +88,9 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    This end user's live services, each with its group and its own billing
-    label, PO number and cost centre on the invoices you send it.
+    Lists this end user's live services. Each one comes with its group and
+    its own billing label, PO number and cost centre on the invoices you
+    send.
 
     Args:
         end_user (str):
@@ -124,8 +125,9 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    This end user's live services, each with its group and its own billing
-    label, PO number and cost centre on the invoices you send it.
+    Lists this end user's live services. Each one comes with its group and
+    its own billing label, PO number and cost centre on the invoices you
+    send.
 
     Args:
         end_user (str):
@@ -155,8 +157,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    This end user's live services, each with its group and its own billing
-    label, PO number and cost centre on the invoices you send it.
+    Lists this end user's live services. Each one comes with its group and
+    its own billing label, PO number and cost centre on the invoices you
+    send.
 
     Args:
         end_user (str):
@@ -191,8 +194,9 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    This end user's live services, each with its group and its own billing
-    label, PO number and cost centre on the invoices you send it.
+    Lists this end user's live services. Each one comes with its group and
+    its own billing label, PO number and cost centre on the invoices you
+    send.
 
     Args:
         end_user (str):

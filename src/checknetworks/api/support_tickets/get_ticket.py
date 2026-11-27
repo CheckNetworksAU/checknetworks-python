@@ -114,8 +114,8 @@ def sync_detailed(
 ) -> Response[Error | GetTicketResponse200]:
     """ Get a Support Ticket
 
-     Returns the ticket with its public conversation thread, oldest
-    message first. Internal Check Networks notes are never included.
+     Returns the ticket with its public conversation thread, oldest message
+    first. Internal Check Networks notes are never included.
 
     Args:
         ticket_ref (str):
@@ -148,8 +148,8 @@ def sync(
 ) -> Error | GetTicketResponse200 | None:
     """ Get a Support Ticket
 
-     Returns the ticket with its public conversation thread, oldest
-    message first. Internal Check Networks notes are never included.
+     Returns the ticket with its public conversation thread, oldest message
+    first. Internal Check Networks notes are never included.
 
     Args:
         ticket_ref (str):
@@ -177,8 +177,8 @@ async def asyncio_detailed(
 ) -> Response[Error | GetTicketResponse200]:
     """ Get a Support Ticket
 
-     Returns the ticket with its public conversation thread, oldest
-    message first. Internal Check Networks notes are never included.
+     Returns the ticket with its public conversation thread, oldest message
+    first. Internal Check Networks notes are never included.
 
     Args:
         ticket_ref (str):
@@ -211,8 +211,8 @@ async def asyncio(
 ) -> Error | GetTicketResponse200 | None:
     """ Get a Support Ticket
 
-     Returns the ticket with its public conversation thread, oldest
-    message first. Internal Check Networks notes are never included.
+     Returns the ticket with its public conversation thread, oldest message
+    first. Internal Check Networks notes are never included.
 
     Args:
         ticket_ref (str):

@@ -140,42 +140,42 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Cancel (release) a phone number by specifying it in the path.
+    Cancels (releases) the phone number in the path.
 
     The release runs shortly after the call. Until then `GET` shows the
-    number as `releasing`; once it is done, `GET` answers `404` and the
-    `number.released` webhook is sent.
+    number as `releasing`. Once it is done, `GET` answers `404` and we send
+    the `number.released` webhook.
 
     **What a release does.** When it runs, the number stops working and its
-    billing stops, and an IPND disconnect record is sent for a number that
-    is listed in the IPND. The number
-    then cools off for 30 days, during which no one can order it, you
-    included; after that it can be issued to anyone. **There is no undo in
-    the API**: a number released by mistake is a request to Support, and
-    once it has cooled off it may already be someone else's. If your end
-    user is moving to another provider, have them port the number out
-    instead.
+    billing stops. If the number is listed in the IPND, we send an IPND
+    disconnect record. The number
+    then cools off for 30 days. During that time no one can order it, you
+    included. After that it can be issued to anyone. **There is no undo in
+    the API.** To get back a number released by mistake, ask Support. Once it
+    has cooled off it may already be someone else's. If your end user is
+    moving to another provider, have them port the number out instead.
 
-    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`,
-    and the number stays yours, unchanged:
-      - a number Check Networks has suspended: only Check Networks can lift
-        the suspension, so contact Support;
-      - a number a trunk presents as its default caller ID: change that
-        trunk's default caller ID first (`PATCH /trunks/{username}`), then
-        release the number.
+    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
+    The number stays yours, unchanged.
+
+    - Check Networks has suspended the number. Only Check Networks can lift
+      the suspension, so contact Support.
+    - A trunk presents the number as its default caller ID. Change that
+      trunk's default caller ID first with `PATCH /trunks/{username}`, then
+      release the number.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
-    answers `409` with `code` `res_line_needs_number`, and `error.resLines`
-    names the line. Send the request again with a `resLineResolutions` body
-    holding a choice for it: give it a new number, move another of your
-    numbers to it, suspend it or cancel it. The release and the choice are
-    made together when the release runs; a line given a choice has its
+    answers `409` with `code` `res_line_needs_number`. `error.resLines` names
+    the line. Send the request again with a `resLineResolutions` body that
+    holds a choice for it. You can give the line a new number, move another
+    of your numbers to it, suspend it or cancel it. We make the release and
+    the choice together when the release runs. A line given a choice has its
     default caller ID moved off the number.
 
-    The same checks run again when the release runs. If the number was
-    suspended, or made a trunk's default caller ID, after the `202`, or the
-    choice can no longer be made, the release is dropped: `GET` no longer
-    shows it as `releasing`, and no `number.released` webhook is sent.
+    The same checks run again when the release runs. The release is dropped if
+    the number was suspended after the `202`, or made a trunk's default caller
+    ID, or the choice can no longer be made. Then `GET` no longer shows it as
+    `releasing`, and we send no `number.released` webhook.
 
     Args:
         number (str):
@@ -216,42 +216,42 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    Cancel (release) a phone number by specifying it in the path.
+    Cancels (releases) the phone number in the path.
 
     The release runs shortly after the call. Until then `GET` shows the
-    number as `releasing`; once it is done, `GET` answers `404` and the
-    `number.released` webhook is sent.
+    number as `releasing`. Once it is done, `GET` answers `404` and we send
+    the `number.released` webhook.
 
     **What a release does.** When it runs, the number stops working and its
-    billing stops, and an IPND disconnect record is sent for a number that
-    is listed in the IPND. The number
-    then cools off for 30 days, during which no one can order it, you
-    included; after that it can be issued to anyone. **There is no undo in
-    the API**: a number released by mistake is a request to Support, and
-    once it has cooled off it may already be someone else's. If your end
-    user is moving to another provider, have them port the number out
-    instead.
+    billing stops. If the number is listed in the IPND, we send an IPND
+    disconnect record. The number
+    then cools off for 30 days. During that time no one can order it, you
+    included. After that it can be issued to anyone. **There is no undo in
+    the API.** To get back a number released by mistake, ask Support. Once it
+    has cooled off it may already be someone else's. If your end user is
+    moving to another provider, have them port the number out instead.
 
-    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`,
-    and the number stays yours, unchanged:
-      - a number Check Networks has suspended: only Check Networks can lift
-        the suspension, so contact Support;
-      - a number a trunk presents as its default caller ID: change that
-        trunk's default caller ID first (`PATCH /trunks/{username}`), then
-        release the number.
+    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
+    The number stays yours, unchanged.
+
+    - Check Networks has suspended the number. Only Check Networks can lift
+      the suspension, so contact Support.
+    - A trunk presents the number as its default caller ID. Change that
+      trunk's default caller ID first with `PATCH /trunks/{username}`, then
+      release the number.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
-    answers `409` with `code` `res_line_needs_number`, and `error.resLines`
-    names the line. Send the request again with a `resLineResolutions` body
-    holding a choice for it: give it a new number, move another of your
-    numbers to it, suspend it or cancel it. The release and the choice are
-    made together when the release runs; a line given a choice has its
+    answers `409` with `code` `res_line_needs_number`. `error.resLines` names
+    the line. Send the request again with a `resLineResolutions` body that
+    holds a choice for it. You can give the line a new number, move another
+    of your numbers to it, suspend it or cancel it. We make the release and
+    the choice together when the release runs. A line given a choice has its
     default caller ID moved off the number.
 
-    The same checks run again when the release runs. If the number was
-    suspended, or made a trunk's default caller ID, after the `202`, or the
-    choice can no longer be made, the release is dropped: `GET` no longer
-    shows it as `releasing`, and no `number.released` webhook is sent.
+    The same checks run again when the release runs. The release is dropped if
+    the number was suspended after the `202`, or made a trunk's default caller
+    ID, or the choice can no longer be made. Then `GET` no longer shows it as
+    `releasing`, and we send no `number.released` webhook.
 
     Args:
         number (str):
@@ -287,42 +287,42 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Cancel (release) a phone number by specifying it in the path.
+    Cancels (releases) the phone number in the path.
 
     The release runs shortly after the call. Until then `GET` shows the
-    number as `releasing`; once it is done, `GET` answers `404` and the
-    `number.released` webhook is sent.
+    number as `releasing`. Once it is done, `GET` answers `404` and we send
+    the `number.released` webhook.
 
     **What a release does.** When it runs, the number stops working and its
-    billing stops, and an IPND disconnect record is sent for a number that
-    is listed in the IPND. The number
-    then cools off for 30 days, during which no one can order it, you
-    included; after that it can be issued to anyone. **There is no undo in
-    the API**: a number released by mistake is a request to Support, and
-    once it has cooled off it may already be someone else's. If your end
-    user is moving to another provider, have them port the number out
-    instead.
+    billing stops. If the number is listed in the IPND, we send an IPND
+    disconnect record. The number
+    then cools off for 30 days. During that time no one can order it, you
+    included. After that it can be issued to anyone. **There is no undo in
+    the API.** To get back a number released by mistake, ask Support. Once it
+    has cooled off it may already be someone else's. If your end user is
+    moving to another provider, have them port the number out instead.
 
-    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`,
-    and the number stays yours, unchanged:
-      - a number Check Networks has suspended: only Check Networks can lift
-        the suspension, so contact Support;
-      - a number a trunk presents as its default caller ID: change that
-        trunk's default caller ID first (`PATCH /trunks/{username}`), then
-        release the number.
+    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
+    The number stays yours, unchanged.
+
+    - Check Networks has suspended the number. Only Check Networks can lift
+      the suspension, so contact Support.
+    - A trunk presents the number as its default caller ID. Change that
+      trunk's default caller ID first with `PATCH /trunks/{username}`, then
+      release the number.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
-    answers `409` with `code` `res_line_needs_number`, and `error.resLines`
-    names the line. Send the request again with a `resLineResolutions` body
-    holding a choice for it: give it a new number, move another of your
-    numbers to it, suspend it or cancel it. The release and the choice are
-    made together when the release runs; a line given a choice has its
+    answers `409` with `code` `res_line_needs_number`. `error.resLines` names
+    the line. Send the request again with a `resLineResolutions` body that
+    holds a choice for it. You can give the line a new number, move another
+    of your numbers to it, suspend it or cancel it. We make the release and
+    the choice together when the release runs. A line given a choice has its
     default caller ID moved off the number.
 
-    The same checks run again when the release runs. If the number was
-    suspended, or made a trunk's default caller ID, after the `202`, or the
-    choice can no longer be made, the release is dropped: `GET` no longer
-    shows it as `releasing`, and no `number.released` webhook is sent.
+    The same checks run again when the release runs. The release is dropped if
+    the number was suspended after the `202`, or made a trunk's default caller
+    ID, or the choice can no longer be made. Then `GET` no longer shows it as
+    `releasing`, and we send no `number.released` webhook.
 
     Args:
         number (str):
@@ -363,42 +363,42 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    Cancel (release) a phone number by specifying it in the path.
+    Cancels (releases) the phone number in the path.
 
     The release runs shortly after the call. Until then `GET` shows the
-    number as `releasing`; once it is done, `GET` answers `404` and the
-    `number.released` webhook is sent.
+    number as `releasing`. Once it is done, `GET` answers `404` and we send
+    the `number.released` webhook.
 
     **What a release does.** When it runs, the number stops working and its
-    billing stops, and an IPND disconnect record is sent for a number that
-    is listed in the IPND. The number
-    then cools off for 30 days, during which no one can order it, you
-    included; after that it can be issued to anyone. **There is no undo in
-    the API**: a number released by mistake is a request to Support, and
-    once it has cooled off it may already be someone else's. If your end
-    user is moving to another provider, have them port the number out
-    instead.
+    billing stops. If the number is listed in the IPND, we send an IPND
+    disconnect record. The number
+    then cools off for 30 days. During that time no one can order it, you
+    included. After that it can be issued to anyone. **There is no undo in
+    the API.** To get back a number released by mistake, ask Support. Once it
+    has cooled off it may already be someone else's. If your end user is
+    moving to another provider, have them port the number out instead.
 
-    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`,
-    and the number stays yours, unchanged:
-      - a number Check Networks has suspended: only Check Networks can lift
-        the suspension, so contact Support;
-      - a number a trunk presents as its default caller ID: change that
-        trunk's default caller ID first (`PATCH /trunks/{username}`), then
-        release the number.
+    **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
+    The number stays yours, unchanged.
+
+    - Check Networks has suspended the number. Only Check Networks can lift
+      the suspension, so contact Support.
+    - A trunk presents the number as its default caller ID. Change that
+      trunk's default caller ID first with `PATCH /trunks/{username}`, then
+      release the number.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
-    answers `409` with `code` `res_line_needs_number`, and `error.resLines`
-    names the line. Send the request again with a `resLineResolutions` body
-    holding a choice for it: give it a new number, move another of your
-    numbers to it, suspend it or cancel it. The release and the choice are
-    made together when the release runs; a line given a choice has its
+    answers `409` with `code` `res_line_needs_number`. `error.resLines` names
+    the line. Send the request again with a `resLineResolutions` body that
+    holds a choice for it. You can give the line a new number, move another
+    of your numbers to it, suspend it or cancel it. We make the release and
+    the choice together when the release runs. A line given a choice has its
     default caller ID moved off the number.
 
-    The same checks run again when the release runs. If the number was
-    suspended, or made a trunk's default caller ID, after the `202`, or the
-    choice can no longer be made, the release is dropped: `GET` no longer
-    shows it as `releasing`, and no `number.released` webhook is sent.
+    The same checks run again when the release runs. The release is dropped if
+    the number was suspended after the `202`, or made a trunk's default caller
+    ID, or the choice can no longer be made. Then `GET` no longer shows it as
+    `releasing`, and we send no `number.released` webhook.
 
     Args:
         number (str):

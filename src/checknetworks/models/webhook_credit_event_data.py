@@ -25,11 +25,11 @@ class WebhookCreditEventData:
         Attributes:
             credit_used (str): What you owe plus unbilled usage, without GST, as a dollar string. Example: 4500.00.
             credit_limit (str): Your credit limit, without GST. Example: 5000.00.
-            available_credit (str): `creditLimit` less `creditUsed`, without GST. Zero or less blocks new calls; it goes
+            available_credit (str): `creditLimit` less `creditUsed`, without GST. Zero or less blocks new calls. It goes
                 below zero when you are over. Example: 500.00.
             currency (str):  Example: AUD.
-            threshold (int | Unset): `credit.thresholdReached` only: the percentage of your credit limit now used, one of
-                the warning levels you set, or 100 when calls are about to be blocked. Example: 90.
+            threshold (int | Unset): The percentage of your credit limit now used. It is one of the warning levels you set,
+                or 100 when calls are about to be blocked. On `credit.thresholdReached` only. Example: 90.
      """
 
     credit_used: str

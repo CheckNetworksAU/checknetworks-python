@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.post_vpn_users_body import PostVpnUsersBody
 from ...models.post_vpn_users_response_202 import PostVpnUsersResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostVpnUsersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -127,26 +129,29 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostVpnUsersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostVpnUsersResponse202]:
     """ Order VPN Users
 
-     Order up to 50 users in one of your groups, optionally for one of your
-    end users, as the portal's order form. Each is billed monthly from
-    issue at your seat price, shown in the answer. An account that may not
-    order is `403` with the reason: one your account manager has not
-    enabled for VPN, or one at its credit limit. A staff hold on the end
-    user is `409`. While you bill your end users, seats for an end user you
-    bill need a retail price for VPN users (a price, or a markup): until
-    then it is `422` on `endUser`, saying what to set.
+     Orders up to 50 users in one of your groups, optionally for one of your
+    end users, as the portal's order form does. Each is billed monthly from
+    issue at your seat price, which the answer shows.
 
-    The users are issued in the background, so the answer is `202`: they
-    are on GET /vpn/users as `provisioning` shortly after, and each
+    An account that may not order answers `403` with the reason. That is an
+    account your account manager has not enabled for VPN, or one at its
+    credit limit. A staff hold on the end user answers `409`.
+
+    While you bill your end users, seats for an end user you bill need a
+    retail price for VPN users, either a price or a markup. Until you set
+    one, the call answers `422` on `endUser`, saying what to set.
+
+    We issue the users in the background, so the answer is `202`. They
+    appear on `GET /vpn/users` as `provisioning` shortly after, and each
     profile is ready to download a minute or so later (`profileReady`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostVpnUsersBody):
 
     Raises:
@@ -174,26 +179,29 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostVpnUsersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostVpnUsersResponse202 | None:
     """ Order VPN Users
 
-     Order up to 50 users in one of your groups, optionally for one of your
-    end users, as the portal's order form. Each is billed monthly from
-    issue at your seat price, shown in the answer. An account that may not
-    order is `403` with the reason: one your account manager has not
-    enabled for VPN, or one at its credit limit. A staff hold on the end
-    user is `409`. While you bill your end users, seats for an end user you
-    bill need a retail price for VPN users (a price, or a markup): until
-    then it is `422` on `endUser`, saying what to set.
+     Orders up to 50 users in one of your groups, optionally for one of your
+    end users, as the portal's order form does. Each is billed monthly from
+    issue at your seat price, which the answer shows.
 
-    The users are issued in the background, so the answer is `202`: they
-    are on GET /vpn/users as `provisioning` shortly after, and each
+    An account that may not order answers `403` with the reason. That is an
+    account your account manager has not enabled for VPN, or one at its
+    credit limit. A staff hold on the end user answers `409`.
+
+    While you bill your end users, seats for an end user you bill need a
+    retail price for VPN users, either a price or a markup. Until you set
+    one, the call answers `422` on `endUser`, saying what to set.
+
+    We issue the users in the background, so the answer is `202`. They
+    appear on `GET /vpn/users` as `provisioning` shortly after, and each
     profile is ready to download a minute or so later (`profileReady`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostVpnUsersBody):
 
     Raises:
@@ -216,26 +224,29 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostVpnUsersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostVpnUsersResponse202]:
     """ Order VPN Users
 
-     Order up to 50 users in one of your groups, optionally for one of your
-    end users, as the portal's order form. Each is billed monthly from
-    issue at your seat price, shown in the answer. An account that may not
-    order is `403` with the reason: one your account manager has not
-    enabled for VPN, or one at its credit limit. A staff hold on the end
-    user is `409`. While you bill your end users, seats for an end user you
-    bill need a retail price for VPN users (a price, or a markup): until
-    then it is `422` on `endUser`, saying what to set.
+     Orders up to 50 users in one of your groups, optionally for one of your
+    end users, as the portal's order form does. Each is billed monthly from
+    issue at your seat price, which the answer shows.
 
-    The users are issued in the background, so the answer is `202`: they
-    are on GET /vpn/users as `provisioning` shortly after, and each
+    An account that may not order answers `403` with the reason. That is an
+    account your account manager has not enabled for VPN, or one at its
+    credit limit. A staff hold on the end user answers `409`.
+
+    While you bill your end users, seats for an end user you bill need a
+    retail price for VPN users, either a price or a markup. Until you set
+    one, the call answers `422` on `endUser`, saying what to set.
+
+    We issue the users in the background, so the answer is `202`. They
+    appear on `GET /vpn/users` as `provisioning` shortly after, and each
     profile is ready to download a minute or so later (`profileReady`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostVpnUsersBody):
 
     Raises:
@@ -263,26 +274,29 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostVpnUsersBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostVpnUsersResponse202 | None:
     """ Order VPN Users
 
-     Order up to 50 users in one of your groups, optionally for one of your
-    end users, as the portal's order form. Each is billed monthly from
-    issue at your seat price, shown in the answer. An account that may not
-    order is `403` with the reason: one your account manager has not
-    enabled for VPN, or one at its credit limit. A staff hold on the end
-    user is `409`. While you bill your end users, seats for an end user you
-    bill need a retail price for VPN users (a price, or a markup): until
-    then it is `422` on `endUser`, saying what to set.
+     Orders up to 50 users in one of your groups, optionally for one of your
+    end users, as the portal's order form does. Each is billed monthly from
+    issue at your seat price, which the answer shows.
 
-    The users are issued in the background, so the answer is `202`: they
-    are on GET /vpn/users as `provisioning` shortly after, and each
+    An account that may not order answers `403` with the reason. That is an
+    account your account manager has not enabled for VPN, or one at its
+    credit limit. A staff hold on the end user answers `409`.
+
+    While you bill your end users, seats for an end user you bill need a
+    retail price for VPN users, either a price or a markup. Until you set
+    one, the call answers `422` on `endUser`, saying what to set.
+
+    We issue the users in the background, so the answer is `202`. They
+    appear on `GET /vpn/users` as `provisioning` shortly after, and each
     profile is ready to download a minute or so later (`profileReady`).
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PostVpnUsersBody):
 
     Raises:

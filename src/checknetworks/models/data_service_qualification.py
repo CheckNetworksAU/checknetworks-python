@@ -37,36 +37,37 @@ class DataServiceQualification:
             serviceable (bool): Whether the premises can be served on the network.
             status (str): The carrier's own serviceability status for the premises. Example: Serviceable.
             resources (list[DataServiceQualificationResourcesItem]): The in-ground access resources a service can be
-                provisioned on — NTD/OTD ports and copper pairs. Empty when the technology needs no resource pick (e.g. a new-
-                install fibre premises).
-            available_plans (list[DataServiceQualificationAvailablePlansItem]): The carrier-sellable bandwidth products at
-                the premises — the SKUs the order endpoints accept. Empty when the lookup is unavailable.
-            loc_id (None | str | Unset): The premises' NBN Location ID — equal to `id` for NBN queries; resolved via the
-                address crosswalk for Opticomm queries, null when the premises has no resolvable NBN footprint.
+                provisioned on. These are NTD and OTD ports and copper pairs. Empty when the technology needs no resource pick,
+                such as a new-install fibre premises.
+            available_plans (list[DataServiceQualificationAvailablePlansItem]): The bandwidth products the carrier sells at
+                the premises. These are the SKUs the order endpoints accept. Empty when the lookup is unavailable.
+            loc_id (None | str | Unset): The premises' NBN Location ID. For NBN queries it equals `id`. For Opticomm queries
+                we resolve it from the address. It is null when the premises has no NBN footprint we can resolve.
             service_class (int | None | Unset): The carrier's serviceability class, where reported.
-            primary_access_tech (None | str | Unset): Primary access technology (e.g. FTTP, HFC, FTTC). Example: FTTP.
-            alternative_tech (None | str | Unset): (NBN) The alternative technology the carrier plans for the premises,
-                where reported (e.g. Fibre at an upgrade-programme FTTN/FTTC premises).
-            uplift_available (bool | Unset): True when the premises is FTTN/FTTC with Fibre as the alternative technology
-                AND the carrier confirms Fibre Uplift eligibility. The full uplift document is served by
-                /nbn/service_qualification/fibre_uplift.
+            primary_access_tech (None | str | Unset): The primary access technology, such as FTTP, HFC or FTTC. Example:
+                FTTP.
+            alternative_tech (None | str | Unset): NBN only. The alternative technology the carrier plans for the premises,
+                where reported. An example is Fibre at an upgrade-programme FTTN or FTTC premises.
+            uplift_available (bool | Unset): True when the premises is FTTN or FTTC with Fibre as the alternative
+                technology, and the carrier confirms Fibre Uplift eligibility. The full uplift document is at
+                `/nbn/service_qualification/fibre_uplift`.
             additional_install_available (bool | Unset): True when every port or copper pair at the premises is in use and
-                the carrier will install another device or pair for a further service. NBN: order a connect with `ntdId` (or
-                `copperPairId`) set to `NEW` and a Standard Install appointment. Opticomm: order a connect naming no OTD, with
-                an Additional Install appointment. The subsequent installation charge applies.
-            new_development_charge_applies (bool | None | Unset): (NBN) True when the carrier's New Development Charge
+                the carrier will install another device or pair for a further service. On NBN, order a connect with `ntdId` (or
+                `copperPairId`) set to `NEW` and a Standard Install appointment. On Opticomm, order a connect that names no OTD,
+                with an Additional Install appointment. The subsequent installation charge applies.
+            new_development_charge_applies (bool | None | Unset): NBN only. True when the carrier's New Development Charge
                 applies at the premises. Null where the network does not report it.
-            region (None | str | Unset): (NBN) The carrier region, where reported.
-            poi (None | str | Unset): (NBN) The Point of Interconnect serving the premises.
-            site_restriction_error (DataServiceQualificationSiteRestrictionErrorType0 | None | Unset): (NBN Service
-                Transfer) The carrier's rejection of the supplied serviceRef (RJ002003…), null when the transfer validated or no
-                serviceRef was supplied.
+            region (None | str | Unset): NBN only. The carrier region, where reported.
+            poi (None | str | Unset): NBN only. The Point of Interconnect serving the premises.
+            site_restriction_error (DataServiceQualificationSiteRestrictionErrorType0 | None | Unset): NBN Service Transfer
+                only. The carrier's rejection of the `serviceRef` you supplied, with a code such as RJ002003. Null when the
+                transfer validated or you supplied no `serviceRef`.
             enterprise_ethernet (DataServiceQualificationEnterpriseEthernetType0 | None | Unset): The NBN Enterprise
-                Ethernet check at the premises — null when no NBN footprint is resolvable or the check was unavailable.
+                Ethernet check at the premises. Null when we cannot resolve an NBN footprint or the check was unavailable.
             other_network (DataServiceQualification | None | Unset): The same premises on the other network, where both NBN
-                and Opticomm serve it: that network's qualification exactly as `/data/sq/{locId}` answers for its own ID
-                (without an `otherNetwork` of its own). Null when the premises is on one network only, when that network does
-                not answer, or on a transfer check (`serviceRef`), which is about the asked network only. Order on whichever
+                and Opticomm serve it. It is that network's qualification exactly as `/data/sq/{locId}` answers for its own ID,
+                without an `otherNetwork` of its own. Null when the premises is on one network only, when that network does not
+                answer, or on a transfer check (`serviceRef`), which covers the network you asked about only. Order on whichever
                 network is serviceable with the plan you want.
      """
 

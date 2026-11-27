@@ -108,8 +108,8 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Remove a support channel. 404 when your statement has no such channel,
-    or while the end-user portal is off on your account.
+    Removes a support channel. Answers `404` when your statement has no such
+    channel, or while the end-user portal is off on your account.
 
     Args:
         id (UUID):
@@ -147,8 +147,8 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Remove a support channel. 404 when your statement has no such channel,
-    or while the end-user portal is off on your account.
+    Removes a support channel. Answers `404` when your statement has no such
+    channel, or while the end-user portal is off on your account.
 
     Args:
         id (UUID):
@@ -181,8 +181,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Remove a support channel. 404 when your statement has no such channel,
-    or while the end-user portal is off on your account.
+    Removes a support channel. Answers `404` when your statement has no such
+    channel, or while the end-user portal is off on your account.
 
     Args:
         id (UUID):
@@ -220,8 +220,8 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Remove a support channel. 404 when your statement has no such channel,
-    or while the end-user portal is off on your account.
+    Removes a support channel. Answers `404` when your statement has no such
+    channel, or while the end-user portal is off on your account.
 
     Args:
         id (UUID):

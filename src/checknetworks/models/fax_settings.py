@@ -26,8 +26,8 @@ class FaxSettings:
     """ Your fax domain and cover page, as Fax Settings in the portal.
 
         Attributes:
-            domain (None | str): Your own fax domain: end users email faxes to `<number>@` it, and received faxes and send
-                results are emailed from it. Null for the platform's domain. Example: fax.example.com.au.
+            domain (None | str): Your own fax domain. End users email faxes to `<number>@` the domain. We email received
+                faxes and send results from it. Null for the platform's domain. Example: fax.example.com.au.
             cover_page (FaxSettingsCoverPage):
      """
 

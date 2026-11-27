@@ -24,8 +24,8 @@ T = TypeVar("T", bound="AddonsType0Item")
 class AddonsType0Item:
     """ 
         Attributes:
-            product_id (UUID): The add-on product's public id, as an order's `addons` show it (GET /data/orders/{orderId}).
-                Example: 6f1c2a9e-4b7d-4e2a-9c1f-2d8b5e7a3c10.
+            product_id (UUID): The add-on product's public id, as an order's `addons` show it in `GET
+                /data/orders/{orderId}`. Example: 6f1c2a9e-4b7d-4e2a-9c1f-2d8b5e7a3c10.
             quantity (int | Unset):  Default: 1.
      """
 

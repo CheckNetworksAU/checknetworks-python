@@ -121,9 +121,9 @@ def sync_detailed(
     """ Download a Ticket Attachment
 
      Streams the attachment's content. The response's `Content-Type` is the
-    file's stored MIME type; images are served inline, other files as a
-    download (`Content-Disposition`). Only attachments on the ticket's
-    public messages are available.
+    file's stored MIME type. Images are served inline. Other files are served
+    as a download, with a `Content-Disposition` header. Only attachments on
+    the ticket's public messages are available.
 
     Args:
         ticket_ref (str):
@@ -160,9 +160,9 @@ def sync(
     """ Download a Ticket Attachment
 
      Streams the attachment's content. The response's `Content-Type` is the
-    file's stored MIME type; images are served inline, other files as a
-    download (`Content-Disposition`). Only attachments on the ticket's
-    public messages are available.
+    file's stored MIME type. Images are served inline. Other files are served
+    as a download, with a `Content-Disposition` header. Only attachments on
+    the ticket's public messages are available.
 
     Args:
         ticket_ref (str):
@@ -194,9 +194,9 @@ async def asyncio_detailed(
     """ Download a Ticket Attachment
 
      Streams the attachment's content. The response's `Content-Type` is the
-    file's stored MIME type; images are served inline, other files as a
-    download (`Content-Disposition`). Only attachments on the ticket's
-    public messages are available.
+    file's stored MIME type. Images are served inline. Other files are served
+    as a download, with a `Content-Disposition` header. Only attachments on
+    the ticket's public messages are available.
 
     Args:
         ticket_ref (str):
@@ -233,9 +233,9 @@ async def asyncio(
     """ Download a Ticket Attachment
 
      Streams the attachment's content. The response's `Content-Type` is the
-    file's stored MIME type; images are served inline, other files as a
-    download (`Content-Disposition`). Only attachments on the ticket's
-    public messages are available.
+    file's stored MIME type. Images are served inline. Other files are served
+    as a download, with a `Content-Disposition` header. Only attachments on
+    the ticket's public messages are available.
 
     Args:
         ticket_ref (str):

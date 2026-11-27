@@ -22,7 +22,7 @@ T = TypeVar("T", bound="DataServiceEndUserDetailType0")
 
 @_attrs_define
 class DataServiceEndUserDetailType0:
-    """ Present only with `expand=endUser`: the end user in full, or null when the service has none.
+    """ Present only with `expand=endUser`. It is the end user in full, or null when the service has none.
 
         Attributes:
             end_user (str): The end user's public number, as `endUser`. Example: 100042.

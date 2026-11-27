@@ -36,15 +36,15 @@ class DataSqBatchRow:
             reference (None | str): Your reference for the row, as you sent it.
             input_ (str): The location id or address you sent.
             input_type (DataSqBatchRowInputType):
-            status (DataSqBatchRowStatus): `unresolved` is an address that did not resolve to one location; `failed` is a
-                qualification the carrier could not answer after retries, not a verdict on the premises.
+            status (DataSqBatchRowStatus): `unresolved` is an address that did not resolve to one location. `failed` is a
+                qualification the carrier could not answer after retries. It is not a verdict on the premises.
             resolved_address (None | str): The address the row resolved to.
             detail (None | str): The result in words, as the portal shows it, such as `FTTP · class 3 · port available`.
                 Example: FTTP · class 3 · port available.
             qualified_at (datetime.datetime | None):
-            qualification (DataSqBatchRowQualificationType0 | None): Once the row resolved to a location, its qualification
-                summary in the field names of `GET /data/sq/{locId}`. Follow `href` for the full qualification. Null until then,
-                and for an unresolved row.
+            qualification (DataSqBatchRowQualificationType0 | None): The row's qualification summary, once it resolves to a
+                location. It uses the field names of `GET /data/sq/{locId}`. Follow `href` for the full qualification. Null
+                until then, and for an unresolved row.
      """
 
     row_number: int

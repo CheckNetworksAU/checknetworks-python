@@ -27,18 +27,18 @@ T = TypeVar("T", bound="WebhookPriceRiseEvent")
 
 @_attrs_define
 class WebhookPriceRiseEvent:
-    """ The delivery envelope for `priceRise.noticed`: notice that the price of a product you hold goes up, sent with the
-    email once per notice. `changes` lists each rise, with the date it takes effect and the services it reaches, so you
-    can reprice your own end users or pass the notice on.
+    """ The delivery envelope for `priceRise.noticed`. It tells you that the price of a product you hold goes up. We send it
+    with the email, once per notice. `changes` lists each rise, with the date it takes effect and the services it
+    reaches. Use it to reprice your own end users or pass the notice on.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookPriceRiseEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookPriceRiseEventData):
      """

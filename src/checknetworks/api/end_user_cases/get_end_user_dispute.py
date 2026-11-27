@@ -102,7 +102,8 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    One dispute, with what the end user said and where your decision is.
+    Returns one dispute, with what the end user said and where your decision
+    stands.
 
     **Your obligations.** A dispute handled through the API carries the
     same obligations as one handled in the portal, and you are responsible
@@ -141,7 +142,8 @@ def sync(
 
      >**Required Scope(s):** retail-cases:read
 
-    One dispute, with what the end user said and where your decision is.
+    Returns one dispute, with what the end user said and where your decision
+    stands.
 
     **Your obligations.** A dispute handled through the API carries the
     same obligations as one handled in the portal, and you are responsible
@@ -175,7 +177,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    One dispute, with what the end user said and where your decision is.
+    Returns one dispute, with what the end user said and where your decision
+    stands.
 
     **Your obligations.** A dispute handled through the API carries the
     same obligations as one handled in the portal, and you are responsible
@@ -214,7 +217,8 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:read
 
-    One dispute, with what the end user said and where your decision is.
+    Returns one dispute, with what the end user said and where your decision
+    stands.
 
     **Your obligations.** A dispute handled through the API carries the
     same obligations as one handled in the portal, and you are responsible

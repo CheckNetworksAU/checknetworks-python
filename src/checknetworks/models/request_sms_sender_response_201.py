@@ -25,8 +25,8 @@ T = TypeVar("T", bound="RequestSmsSenderResponse201")
 class RequestSmsSenderResponse201:
     """ 
         Attributes:
-            result (SmsSender): A sender your account has asked for or holds: a number you control, or a sender ID (3 to 11
-                letters and digits). Numbers you hold with us are approved automatically; anything else is checked by our team
+            result (SmsSender): A sender your account has asked for or holds. It is a number you control, or a sender ID of
+                3 to 11 letters and digits. We approve numbers you hold with us automatically. Our team checks anything else
                 first.
      """
 

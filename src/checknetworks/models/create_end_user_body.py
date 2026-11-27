@@ -48,7 +48,7 @@ class CreateEndUserBody:
         Attributes:
             name (str):  Example: Jane Citizen.
             type_ (CreateEndUserBodyType):
-            business_name (None | str | Unset): The legal business name. Required for a business end user; ignored for a
+            business_name (None | str | Unset): The legal business name. Required for a business end user. Ignored for a
                 residential one.
             trading_name (None | str | Unset): Kept for a business end user only.
             abn (None | str | Unset): An ABN, checked with the ATO check digit. Spaces are allowed. Kept for a business end
@@ -69,10 +69,10 @@ class CreateEndUserBody:
             payment_terms_days (int | None | Unset): Days to pay their bills. Null uses your default.
             invoice_format (EndUserDetailsInvoiceFormatType1 | EndUserDetailsInvoiceFormatType2Type1 |
                 EndUserDetailsInvoiceFormatType3Type1 | None | Unset): Null uses your default.
-            credit_limit (float | None | str | Unset): Dollars including GST, for your own records; nothing reads it. Null
+            credit_limit (float | None | str | Unset): Dollars including GST, for your own records. Nothing reads it. Null
                 is none. Example: 500.00.
             spend_limit (float | None | str | Unset): A monthly spend limit, in dollars including GST. The end user is
-                emailed at 50, 85 and 100 per cent of it; nothing is stopped. Null is
+                emailed at 50, 85 and 100 per cent of it. Nothing is stopped. Null is
                 none.
                  Example: 150.00.
             notes (None | str | Unset):

@@ -23,14 +23,15 @@ T = TypeVar("T", bound="TicketCreateRequestRelatedServiceType0")
 
 @_attrs_define
 class TicketCreateRequestRelatedServiceType0:
-    """ Optionally link the ticket to one of your services, or to one of your invoices for a billing question. The reference
-    is validated against your account.
+    """ Optionally link the ticket to one of your services, or to one of your invoices for a billing question. We check the
+    reference against your account.
 
         Attributes:
             type_ (TicketCreateRequestRelatedServiceType0Type):
-            ref (str): The record's public identifier: an NBN service reference (AVC/PRI) for `data`, the trunk digest
-                username for `trunk`, the phone number for `number`, or the invoice number for `invoice`. An invoice must be one
-                of yours that has been issued (issued, paid or void); a draft is a 422. Example: AVC000012345678.
+            ref (str): The record's public identifier. For `data` it is an NBN service reference (AVC/PRI). For `trunk` it
+                is the trunk digest username. For `number` it is the phone number. For `invoice` it is the invoice number. An
+                invoice must be one of yours that has been issued, which means issued, paid or void. A draft is a 422. Example:
+                AVC000012345678.
      """
 
     type_: TicketCreateRequestRelatedServiceType0Type

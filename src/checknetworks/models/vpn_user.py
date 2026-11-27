@@ -33,11 +33,11 @@ class VpnUser:
             id (UUID): The user's id.
             display_name (None | str):  Example: Jane Citizen.
             cn (str): The certificate's name. It never changes, through a rename or a move. Example: 551234-jane-citizen.
-            state (VpnUserState): `provisioning` until its profile is ready, then `active`. `suspended` while we hold it
-                (for an unpaid account): its profile is not released.
+            state (VpnUserState): `provisioning` until its profile is ready, then `active`. `suspended` while we hold it for
+                an unpaid account. We do not release its profile.
             group (None | VpnUserGroupType0):
-            end_user (None | str): The number of the end user the seat is for, when you resell VPN; null when none.
-            end_user_name (None | str): That end user's name; null when none.
+            end_user (None | str): The number of the end user the seat is for, when you resell VPN. Null when none.
+            end_user_name (None | str): That end user's name. Null when none.
             vpn_ip (None | str): The user's address inside the tunnel, once issued.
             profile_ready (bool): Whether GET /vpn/users/{id}/profile will give a link now.
             created_at (datetime.datetime | None):

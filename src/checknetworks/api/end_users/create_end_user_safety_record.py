@@ -135,9 +135,9 @@ def sync_detailed(
     help page before you use it.
 
     Raises a safety record when the end user discloses domestic or family
-    violence. With `suppressContactDisclosure` (the default), their contacts
-    are masked on every end-user read from then on, here and in the portal.
-    Audited, naming this key.
+    violence. `suppressContactDisclosure` is on by default. While it is on,
+    we mask their contacts on every end-user read from then on, here and in
+    the portal. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -182,9 +182,9 @@ def sync(
     help page before you use it.
 
     Raises a safety record when the end user discloses domestic or family
-    violence. With `suppressContactDisclosure` (the default), their contacts
-    are masked on every end-user read from then on, here and in the portal.
-    Audited, naming this key.
+    violence. `suppressContactDisclosure` is on by default. While it is on,
+    we mask their contacts on every end-user read from then on, here and in
+    the portal. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -224,9 +224,9 @@ async def asyncio_detailed(
     help page before you use it.
 
     Raises a safety record when the end user discloses domestic or family
-    violence. With `suppressContactDisclosure` (the default), their contacts
-    are masked on every end-user read from then on, here and in the portal.
-    Audited, naming this key.
+    violence. `suppressContactDisclosure` is on by default. While it is on,
+    we mask their contacts on every end-user read from then on, here and in
+    the portal. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -271,9 +271,9 @@ async def asyncio(
     help page before you use it.
 
     Raises a safety record when the end user discloses domestic or family
-    violence. With `suppressContactDisclosure` (the default), their contacts
-    are masked on every end-user read from then on, here and in the portal.
-    Audited, naming this key.
+    violence. `suppressContactDisclosure` is on by default. While it is on,
+    we mask their contacts on every end-user read from then on, here and in
+    the portal. We audit the call, naming this key.
 
     Args:
         end_user (str):

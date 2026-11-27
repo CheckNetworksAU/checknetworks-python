@@ -27,12 +27,14 @@ class UpdateEndUserSettingsBody:
             allow_nz_inbound (bool | Unset):
             billing_sms (bool | Unset):
             is_billed (bool | Unset):
+            allow_api_keys (bool | Unset):
      """
 
     block_international_inbound: bool | Unset = UNSET
     allow_nz_inbound: bool | Unset = UNSET
     billing_sms: bool | Unset = UNSET
     is_billed: bool | Unset = UNSET
+    allow_api_keys: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -48,6 +50,8 @@ class UpdateEndUserSettingsBody:
 
         is_billed = self.is_billed
 
+        allow_api_keys = self.allow_api_keys
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -61,6 +65,8 @@ class UpdateEndUserSettingsBody:
             field_dict["billingSms"] = billing_sms
         if is_billed is not UNSET:
             field_dict["isBilled"] = is_billed
+        if allow_api_keys is not UNSET:
+            field_dict["allowApiKeys"] = allow_api_keys
 
         return field_dict
 
@@ -77,11 +83,14 @@ class UpdateEndUserSettingsBody:
 
         is_billed = d.pop("isBilled", UNSET)
 
+        allow_api_keys = d.pop("allowApiKeys", UNSET)
+
         update_end_user_settings_body = cls(
             block_international_inbound=block_international_inbound,
             allow_nz_inbound=allow_nz_inbound,
             billing_sms=billing_sms,
             is_billed=is_billed,
+            allow_api_keys=allow_api_keys,
         )
 
 

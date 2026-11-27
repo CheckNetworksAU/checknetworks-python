@@ -22,9 +22,9 @@ T = TypeVar("T", bound="OpticommTroubleTicket")
 
 @_attrs_define
 class OpticommTroubleTicket:
-    """ An unplanned outage — the carrier's own npis-networkoutage `TroubleTicket` document, verbatim; with `?extended=true`
-    the fuller record (condition, reason, estimated restoration, comments) as upstream answers it. `oacIds` names ONLY
-    your own affected services, and comment authors are omitted.
+    """ An unplanned outage. It is the carrier's own npis-networkoutage `TroubleTicket` document, verbatim. With
+    `?extended=true` you get the fuller record, as upstream answers it. That adds the condition, reason, estimated
+    restoration and comments. `oacIds` names only your own affected services. Comment authors are left out.
 
         Attributes:
             id (str | Unset):  Example: OTT000000005678.
@@ -37,9 +37,9 @@ class OpticommTroubleTicket:
             outage_raised (str | Unset):
             estimated_restoration_date (str | Unset): Extended only.
             outage_resolved (bool | Unset):
-            comments (list[Any] | Unset): As upstream sends them — strings on the extended record, objects (dateCreated,
-                text) otherwise; authors are omitted either way.
-            oac_ids (list[str] | Unset): Your affected services (OAC ids) — only yours.
+            comments (list[Any] | Unset): As upstream sends them. They are strings on the extended record and objects
+                (dateCreated, text) otherwise. Authors are left out either way.
+            oac_ids (list[str] | Unset): Your affected services (OAC ids). Only yours are listed.
      """
 
     id: str | Unset = UNSET

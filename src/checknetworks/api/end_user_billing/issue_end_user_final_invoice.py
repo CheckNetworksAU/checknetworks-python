@@ -133,21 +133,24 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Bills the end user for everything since their last invoice up to the
-    end of their last service or charge, issues the invoice and emails it
-    now; the monthly bill run skips them from then on. It cannot be undone:
-    correct it with a credit note. Answers 201 with the invoice, whose
-    `status` is `held` when part of it had no price (release or rerun it
-    under /end-users/invoice-approvals). Refused with a 422 whose error
-    carries `reasons` (as the check above) and `earliestIssueDate`. 503
-    means billing could not be reached: retry. The API key's own decision;
-    the audit log names the key.
+    Bills the end user for everything since their last invoice, up to the
+    end of their last service or charge. It issues the invoice and emails
+    it now. The monthly bill run skips them from then on. You cannot undo
+    it. Correct it with a credit note.
+
+    It answers 201 with the invoice. The invoice `status` is `held` when
+    part of it had no price. Release or rerun a held invoice under
+    `/end-users/invoice-approvals`.
+
+    The call answers 422 when the invoice cannot be issued yet. The error
+    carries `reasons`, as the check above does, and `earliestIssueDate`. 503
+    means billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     When the last invoice already billed everything through the last end
-    date, no invoice is made: the end user is marked finally invoiced
-    through that date, usage after it is refused from then on, and the
-    answer is a 200 with `code` `already_billed_through_end` and a
-    `message` saying so.
+    date, we make no invoice. We mark the end user finally invoiced through
+    that date, and we refuse usage after it from then on. The answer is a
+    200 with `code` `already_billed_through_end` and a `message` saying so.
 
     Args:
         end_user (str):
@@ -185,21 +188,24 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Bills the end user for everything since their last invoice up to the
-    end of their last service or charge, issues the invoice and emails it
-    now; the monthly bill run skips them from then on. It cannot be undone:
-    correct it with a credit note. Answers 201 with the invoice, whose
-    `status` is `held` when part of it had no price (release or rerun it
-    under /end-users/invoice-approvals). Refused with a 422 whose error
-    carries `reasons` (as the check above) and `earliestIssueDate`. 503
-    means billing could not be reached: retry. The API key's own decision;
-    the audit log names the key.
+    Bills the end user for everything since their last invoice, up to the
+    end of their last service or charge. It issues the invoice and emails
+    it now. The monthly bill run skips them from then on. You cannot undo
+    it. Correct it with a credit note.
+
+    It answers 201 with the invoice. The invoice `status` is `held` when
+    part of it had no price. Release or rerun a held invoice under
+    `/end-users/invoice-approvals`.
+
+    The call answers 422 when the invoice cannot be issued yet. The error
+    carries `reasons`, as the check above does, and `earliestIssueDate`. 503
+    means billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     When the last invoice already billed everything through the last end
-    date, no invoice is made: the end user is marked finally invoiced
-    through that date, usage after it is refused from then on, and the
-    answer is a 200 with `code` `already_billed_through_end` and a
-    `message` saying so.
+    date, we make no invoice. We mark the end user finally invoiced through
+    that date, and we refuse usage after it from then on. The answer is a
+    200 with `code` `already_billed_through_end` and a `message` saying so.
 
     Args:
         end_user (str):
@@ -232,21 +238,24 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Bills the end user for everything since their last invoice up to the
-    end of their last service or charge, issues the invoice and emails it
-    now; the monthly bill run skips them from then on. It cannot be undone:
-    correct it with a credit note. Answers 201 with the invoice, whose
-    `status` is `held` when part of it had no price (release or rerun it
-    under /end-users/invoice-approvals). Refused with a 422 whose error
-    carries `reasons` (as the check above) and `earliestIssueDate`. 503
-    means billing could not be reached: retry. The API key's own decision;
-    the audit log names the key.
+    Bills the end user for everything since their last invoice, up to the
+    end of their last service or charge. It issues the invoice and emails
+    it now. The monthly bill run skips them from then on. You cannot undo
+    it. Correct it with a credit note.
+
+    It answers 201 with the invoice. The invoice `status` is `held` when
+    part of it had no price. Release or rerun a held invoice under
+    `/end-users/invoice-approvals`.
+
+    The call answers 422 when the invoice cannot be issued yet. The error
+    carries `reasons`, as the check above does, and `earliestIssueDate`. 503
+    means billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     When the last invoice already billed everything through the last end
-    date, no invoice is made: the end user is marked finally invoiced
-    through that date, usage after it is refused from then on, and the
-    answer is a 200 with `code` `already_billed_through_end` and a
-    `message` saying so.
+    date, we make no invoice. We mark the end user finally invoiced through
+    that date, and we refuse usage after it from then on. The answer is a
+    200 with `code` `already_billed_through_end` and a `message` saying so.
 
     Args:
         end_user (str):
@@ -284,21 +293,24 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Bills the end user for everything since their last invoice up to the
-    end of their last service or charge, issues the invoice and emails it
-    now; the monthly bill run skips them from then on. It cannot be undone:
-    correct it with a credit note. Answers 201 with the invoice, whose
-    `status` is `held` when part of it had no price (release or rerun it
-    under /end-users/invoice-approvals). Refused with a 422 whose error
-    carries `reasons` (as the check above) and `earliestIssueDate`. 503
-    means billing could not be reached: retry. The API key's own decision;
-    the audit log names the key.
+    Bills the end user for everything since their last invoice, up to the
+    end of their last service or charge. It issues the invoice and emails
+    it now. The monthly bill run skips them from then on. You cannot undo
+    it. Correct it with a credit note.
+
+    It answers 201 with the invoice. The invoice `status` is `held` when
+    part of it had no price. Release or rerun a held invoice under
+    `/end-users/invoice-approvals`.
+
+    The call answers 422 when the invoice cannot be issued yet. The error
+    carries `reasons`, as the check above does, and `earliestIssueDate`. 503
+    means billing could not be reached, so retry. It is the API key's own
+    decision, and the audit log names the key.
 
     When the last invoice already billed everything through the last end
-    date, no invoice is made: the end user is marked finally invoiced
-    through that date, usage after it is refused from then on, and the
-    answer is a 200 with `code` `already_billed_through_end` and a
-    `message` saying so.
+    date, we make no invoice. We mark the end user finally invoiced through
+    that date, and we refuse usage after it from then on. The answer is a
+    200 with `code` `already_billed_through_end` and a `message` saying so.
 
     Args:
         end_user (str):

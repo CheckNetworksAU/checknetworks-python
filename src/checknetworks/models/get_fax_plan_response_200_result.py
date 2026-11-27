@@ -33,8 +33,9 @@ class GetFaxPlanResponse200Result:
     """ 
         Attributes:
             id (UUID | Unset): The plan's ID. Example: 9b2f6c1e-3a47-4d0b-8a55-2f0d6f6f2c11.
-            kind (FaxPlanKind | Unset): `bundle` is the Fax Bundle: one number, pages included in the monthly fee. `service`
-                is the fax service: any number of numbers, a monthly fee for each, and a charge for each page sent.
+            kind (FaxPlanKind | Unset): `bundle` is the Fax Bundle. It has one number, with pages included in the monthly
+                fee. `service` is the fax service. It has any number of numbers, a monthly fee for each, and a charge for each
+                page sent.
             status (FaxPlanStatus | Unset):
             end_user (None | str | Unset): The number of the end user the plan is for, or null when it is your own. Example:
                 100245.

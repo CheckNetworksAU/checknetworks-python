@@ -118,17 +118,19 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Sends an issued or paid invoice again, the same email the bill run sent,
-    to the end user's billing email address (or their email address if they
-    have no billing one). The call takes no address: a body naming one (`to`,
-    `email`, `cc`, `bcc` or `recipient`) is a 422, so an invoice never goes
-    anywhere else. An invoice can be resent three times an hour; a fourth is
-    a 422 that says when to try again.
+    Sends an issued or paid invoice again. It is the same email the bill run
+    sent. It goes to the end user's billing email address, or to their email
+    address if they have no billing one.
 
-    For an end user with a family violence safety record it goes to the
-    safe email on that record. Where the method agreed with them does not
-    allow email, nothing is sent and the call is a 422 saying so; our team
-    is told to deliver it the agreed way.
+    The call takes no address. A body that names one (`to`, `email`, `cc`,
+    `bcc` or `recipient`) answers 422, so an invoice never goes anywhere
+    else. You can resend an invoice three times an hour. A fourth resend
+    answers 422 and says when to try again.
+
+    For an end user with a family violence safety record, the email goes to
+    the safe email on that record. Where the method agreed with them does
+    not allow email, we send nothing and the call answers 422 saying so. We
+    tell our team to deliver the invoice the agreed way.
 
     Args:
         invoice_id (str):
@@ -166,17 +168,19 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Sends an issued or paid invoice again, the same email the bill run sent,
-    to the end user's billing email address (or their email address if they
-    have no billing one). The call takes no address: a body naming one (`to`,
-    `email`, `cc`, `bcc` or `recipient`) is a 422, so an invoice never goes
-    anywhere else. An invoice can be resent three times an hour; a fourth is
-    a 422 that says when to try again.
+    Sends an issued or paid invoice again. It is the same email the bill run
+    sent. It goes to the end user's billing email address, or to their email
+    address if they have no billing one.
 
-    For an end user with a family violence safety record it goes to the
-    safe email on that record. Where the method agreed with them does not
-    allow email, nothing is sent and the call is a 422 saying so; our team
-    is told to deliver it the agreed way.
+    The call takes no address. A body that names one (`to`, `email`, `cc`,
+    `bcc` or `recipient`) answers 422, so an invoice never goes anywhere
+    else. You can resend an invoice three times an hour. A fourth resend
+    answers 422 and says when to try again.
+
+    For an end user with a family violence safety record, the email goes to
+    the safe email on that record. Where the method agreed with them does
+    not allow email, we send nothing and the call answers 422 saying so. We
+    tell our team to deliver the invoice the agreed way.
 
     Args:
         invoice_id (str):
@@ -209,17 +213,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Sends an issued or paid invoice again, the same email the bill run sent,
-    to the end user's billing email address (or their email address if they
-    have no billing one). The call takes no address: a body naming one (`to`,
-    `email`, `cc`, `bcc` or `recipient`) is a 422, so an invoice never goes
-    anywhere else. An invoice can be resent three times an hour; a fourth is
-    a 422 that says when to try again.
+    Sends an issued or paid invoice again. It is the same email the bill run
+    sent. It goes to the end user's billing email address, or to their email
+    address if they have no billing one.
 
-    For an end user with a family violence safety record it goes to the
-    safe email on that record. Where the method agreed with them does not
-    allow email, nothing is sent and the call is a 422 saying so; our team
-    is told to deliver it the agreed way.
+    The call takes no address. A body that names one (`to`, `email`, `cc`,
+    `bcc` or `recipient`) answers 422, so an invoice never goes anywhere
+    else. You can resend an invoice three times an hour. A fourth resend
+    answers 422 and says when to try again.
+
+    For an end user with a family violence safety record, the email goes to
+    the safe email on that record. Where the method agreed with them does
+    not allow email, we send nothing and the call answers 422 saying so. We
+    tell our team to deliver the invoice the agreed way.
 
     Args:
         invoice_id (str):
@@ -257,17 +263,19 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Sends an issued or paid invoice again, the same email the bill run sent,
-    to the end user's billing email address (or their email address if they
-    have no billing one). The call takes no address: a body naming one (`to`,
-    `email`, `cc`, `bcc` or `recipient`) is a 422, so an invoice never goes
-    anywhere else. An invoice can be resent three times an hour; a fourth is
-    a 422 that says when to try again.
+    Sends an issued or paid invoice again. It is the same email the bill run
+    sent. It goes to the end user's billing email address, or to their email
+    address if they have no billing one.
 
-    For an end user with a family violence safety record it goes to the
-    safe email on that record. Where the method agreed with them does not
-    allow email, nothing is sent and the call is a 422 saying so; our team
-    is told to deliver it the agreed way.
+    The call takes no address. A body that names one (`to`, `email`, `cc`,
+    `bcc` or `recipient`) answers 422, so an invoice never goes anywhere
+    else. You can resend an invoice three times an hour. A fourth resend
+    answers 422 and says when to try again.
+
+    For an end user with a family violence safety record, the email goes to
+    the safe email on that record. Where the method agreed with them does
+    not allow email, we send nothing and the call answers 422 saying so. We
+    tell our team to deliver the invoice the agreed way.
 
     Args:
         invoice_id (str):

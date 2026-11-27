@@ -162,10 +162,10 @@ def sync_detailed(
 
      >**Required Scope(s):** recordings:read
 
-    The recordings of calls on your trunks, newest first, as the Call
+    Returns the recordings of calls on your trunks, newest first, as the Call
     Recordings page of the portal lists them. Follow `nextCursor` for the next
-    page until it is `null`. Answers `403` while call recording is not
-    available on your account.
+    page until it is `null`. The call answers `403` while call recording is
+    not available on your account.
 
     Args:
         from_ (datetime.date | datetime.datetime | Unset):
@@ -221,10 +221,10 @@ def sync(
 
      >**Required Scope(s):** recordings:read
 
-    The recordings of calls on your trunks, newest first, as the Call
+    Returns the recordings of calls on your trunks, newest first, as the Call
     Recordings page of the portal lists them. Follow `nextCursor` for the next
-    page until it is `null`. Answers `403` while call recording is not
-    available on your account.
+    page until it is `null`. The call answers `403` while call recording is
+    not available on your account.
 
     Args:
         from_ (datetime.date | datetime.datetime | Unset):
@@ -275,10 +275,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** recordings:read
 
-    The recordings of calls on your trunks, newest first, as the Call
+    Returns the recordings of calls on your trunks, newest first, as the Call
     Recordings page of the portal lists them. Follow `nextCursor` for the next
-    page until it is `null`. Answers `403` while call recording is not
-    available on your account.
+    page until it is `null`. The call answers `403` while call recording is
+    not available on your account.
 
     Args:
         from_ (datetime.date | datetime.datetime | Unset):
@@ -334,10 +334,10 @@ async def asyncio(
 
      >**Required Scope(s):** recordings:read
 
-    The recordings of calls on your trunks, newest first, as the Call
+    Returns the recordings of calls on your trunks, newest first, as the Call
     Recordings page of the portal lists them. Follow `nextCursor` for the next
-    page until it is `null`. Answers `403` while call recording is not
-    available on your account.
+    page until it is `null`. The call answers `403` while call recording is
+    not available on your account.
 
     Args:
         from_ (datetime.date | datetime.datetime | Unset):

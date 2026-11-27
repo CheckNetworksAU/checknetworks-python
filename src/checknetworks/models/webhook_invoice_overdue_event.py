@@ -27,18 +27,19 @@ T = TypeVar("T", bound="WebhookInvoiceOverdueEvent")
 
 @_attrs_define
 class WebhookInvoiceOverdueEvent:
-    """ The delivery envelope for `invoice.overdue`: one of your invoices past its due date, at the payment reminder we have
-    just sent. One event per overdue invoice the reminder covers, at each of the two reminders (`reminder`, then
-    `warning`), once each per overdue spell. Sent whether or not you receive the overdue emails.
+    """ The delivery envelope for `invoice.overdue`. It covers one of your invoices past its due date, at the payment
+    reminder we have just sent. We send one event per overdue invoice the reminder covers. There are two reminders,
+    `reminder` and then `warning`, and each sends once per overdue spell. We send it whether or not you receive the
+    overdue emails.
 
         Attributes:
-            event_id (UUID): Unique per emitted event — one emit shares one id across all your endpoints, so use it to
+            event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to
                 deduplicate.
             event_type (WebhookInvoiceOverdueEventEventType):
             occurred_at (datetime.datetime):
-            sequence (int): A counter for the deliveries to this endpoint: each delivery queued for it takes the next
+            sequence (int): A counter for the deliveries to this endpoint. Each delivery queued for it takes the next
                 number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
-                again sorts after newer ones. Do not order events by it: order them by `occurredAt`, which a redelivery keeps,
+                again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookInvoiceOverdueEventData):
      """

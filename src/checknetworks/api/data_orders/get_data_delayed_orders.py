@@ -155,13 +155,13 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Lists your Delayed Orders — orders scheduled for a future submission
-    time, whichever network they are for. The hold is Check Networks'
-    own: nothing is sent to any carrier until a Delayed Order submits.
-    An order the carrier asked us to try again is not listed: it is in
-    progress, and we resend it ourselves.
+    Lists your Delayed Orders. These are orders scheduled for a future
+    submission time, on either network. We hold them, so nothing is sent to
+    any carrier until a Delayed Order submits. An order the carrier asked us
+    to try again is not listed. It is in progress, and we resend it
+    ourselves.
 
-    Paged like every list. `q` searches the pending reference, your order
+    The list is paged like every list. `q` searches the pending reference, your order
     reference and the location id.
 
     Args:
@@ -215,13 +215,13 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Lists your Delayed Orders — orders scheduled for a future submission
-    time, whichever network they are for. The hold is Check Networks'
-    own: nothing is sent to any carrier until a Delayed Order submits.
-    An order the carrier asked us to try again is not listed: it is in
-    progress, and we resend it ourselves.
+    Lists your Delayed Orders. These are orders scheduled for a future
+    submission time, on either network. We hold them, so nothing is sent to
+    any carrier until a Delayed Order submits. An order the carrier asked us
+    to try again is not listed. It is in progress, and we resend it
+    ourselves.
 
-    Paged like every list. `q` searches the pending reference, your order
+    The list is paged like every list. `q` searches the pending reference, your order
     reference and the location id.
 
     Args:
@@ -270,13 +270,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Lists your Delayed Orders — orders scheduled for a future submission
-    time, whichever network they are for. The hold is Check Networks'
-    own: nothing is sent to any carrier until a Delayed Order submits.
-    An order the carrier asked us to try again is not listed: it is in
-    progress, and we resend it ourselves.
+    Lists your Delayed Orders. These are orders scheduled for a future
+    submission time, on either network. We hold them, so nothing is sent to
+    any carrier until a Delayed Order submits. An order the carrier asked us
+    to try again is not listed. It is in progress, and we resend it
+    ourselves.
 
-    Paged like every list. `q` searches the pending reference, your order
+    The list is paged like every list. `q` searches the pending reference, your order
     reference and the location id.
 
     Args:
@@ -330,13 +330,13 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Lists your Delayed Orders — orders scheduled for a future submission
-    time, whichever network they are for. The hold is Check Networks'
-    own: nothing is sent to any carrier until a Delayed Order submits.
-    An order the carrier asked us to try again is not listed: it is in
-    progress, and we resend it ourselves.
+    Lists your Delayed Orders. These are orders scheduled for a future
+    submission time, on either network. We hold them, so nothing is sent to
+    any carrier until a Delayed Order submits. An order the carrier asked us
+    to try again is not listed. It is in progress, and we resend it
+    ourselves.
 
-    Paged like every list. `q` searches the pending reference, your order
+    The list is paged like every list. `q` searches the pending reference, your order
     reference and the location id.
 
     Args:

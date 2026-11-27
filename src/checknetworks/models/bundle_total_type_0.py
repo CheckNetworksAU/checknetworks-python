@@ -20,8 +20,8 @@ T = TypeVar("T", bound="BundleTotalType0")
 
 @_attrs_define
 class BundleTotalType0:
-    """ The running total of the bundle's draft data orders at today's prices, as the portal's bundle page shows it: each
-    draft's `price` added up. A draft with no plan yet, or one your prices do not cover, is counted in `unpricedDrafts`
+    """ The running total of the bundle's draft data orders at today's prices, as the portal's bundle page shows it. It adds
+    up each draft's `price`. A draft with no plan yet, or one your prices do not cover, is counted in `unpricedDrafts`
     and left out of the sum. Number orders and the trunk are not in it. Null for a key without `billing:read`.
 
         Attributes:

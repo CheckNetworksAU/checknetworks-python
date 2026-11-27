@@ -27,24 +27,24 @@ T = TypeVar("T", bound="FaxDocument")
 
 @_attrs_define
 class FaxDocument:
-    """ One fax sent or received on your numbers, as Fax History in the portal shows it. Metadata only: never the document
-    or a link to it.
+    """ One fax sent or received on your numbers, as Fax History in the portal shows it. It holds metadata only, never the
+    document or a link to it.
 
         Attributes:
             id (UUID): The fax's id, as the `fax.*` webhook events carry it in `faxId`.
             direction (FaxDocumentDirection):
             number (None | str): Your number the fax was received on or sent from. Example: 61299999999.
-            remote_number (None | str): The other party's number; null when it was withheld. Example: 61288887777.
+            remote_number (None | str): The other party's number. Null when it was withheld. Example: 61288887777.
             pages (int): Pages received or sent. 0 until a sent fax has gone through.
-            status (FaxDocumentStatus): Received: `received`, then `emailed` (sent on by email), `delivered` (kept for the
-                portal) or `failed`. Sent: `pending` (queued), `rendering`, `dialing` and `sending`, then `sent` or `failed`. A
-                busy line or no answer is retried, so a fax can go back to `pending` before it fails for good.
-            failure_reason (None | str): Why it failed; null unless `status` is `failed`. Example: The destination fax
+            status (FaxDocumentStatus): A received fax is `received`, then `emailed` (sent on by email), `delivered` (kept
+                for the portal) or `failed`. A sent fax is `pending` (queued), `rendering`, `dialing` and `sending`, then `sent`
+                or `failed`. We retry a busy line or no answer, so a fax can go back to `pending` before it fails for good.
+            failure_reason (None | str): Why it failed. Null unless `status` is `failed`. Example: The destination fax
                 number is busy..
-            end_user (None | str): The end user's account number when the fax is theirs; null when it is yours. Example:
+            end_user (None | str): The end user's account number when the fax is theirs. Null when it is yours. Example:
                 100245.
             created_at (datetime.datetime | None): When the fax was received, or queued to send.
-            completed_at (datetime.datetime | None): When it finished arriving, or finished sending; null until then.
+            completed_at (datetime.datetime | None): When it finished arriving or finished sending. Null until then.
      """
 
     id: UUID

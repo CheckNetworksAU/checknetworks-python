@@ -102,10 +102,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The payments applied to this invoice, oldest first. Payments settle an
-    end user's invoices oldest first, so one payment can be part-applied
-    here and part to another invoice: `appliedToInvoice` is this invoice's
-    part. A payment later reversed is left off.
+    Lists the payments applied to this invoice, oldest first. Payments
+    settle an end user's invoices oldest first. One payment can therefore
+    be part-applied here and part to another invoice. `appliedToInvoice` is
+    this invoice's part. A payment that was later reversed is left off.
 
     Args:
         invoice_id (str):
@@ -140,10 +140,10 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    The payments applied to this invoice, oldest first. Payments settle an
-    end user's invoices oldest first, so one payment can be part-applied
-    here and part to another invoice: `appliedToInvoice` is this invoice's
-    part. A payment later reversed is left off.
+    Lists the payments applied to this invoice, oldest first. Payments
+    settle an end user's invoices oldest first. One payment can therefore
+    be part-applied here and part to another invoice. `appliedToInvoice` is
+    this invoice's part. A payment that was later reversed is left off.
 
     Args:
         invoice_id (str):
@@ -173,10 +173,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    The payments applied to this invoice, oldest first. Payments settle an
-    end user's invoices oldest first, so one payment can be part-applied
-    here and part to another invoice: `appliedToInvoice` is this invoice's
-    part. A payment later reversed is left off.
+    Lists the payments applied to this invoice, oldest first. Payments
+    settle an end user's invoices oldest first. One payment can therefore
+    be part-applied here and part to another invoice. `appliedToInvoice` is
+    this invoice's part. A payment that was later reversed is left off.
 
     Args:
         invoice_id (str):
@@ -211,10 +211,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    The payments applied to this invoice, oldest first. Payments settle an
-    end user's invoices oldest first, so one payment can be part-applied
-    here and part to another invoice: `appliedToInvoice` is this invoice's
-    part. A payment later reversed is left off.
+    Lists the payments applied to this invoice, oldest first. Payments
+    settle an end user's invoices oldest first. One payment can therefore
+    be part-applied here and part to another invoice. `appliedToInvoice` is
+    this invoice's part. A payment that was later reversed is left off.
 
     Args:
         invoice_id (str):

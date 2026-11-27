@@ -12,6 +12,7 @@ from ...models.error import Error
 from ...models.opticomm_carrier_error import OpticommCarrierError
 from ...models.opticomm_product_order import OpticommProductOrder
 from ...models.patch_opticomm_product_order_body import PatchOpticommProductOrderBody
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -20,11 +21,12 @@ def _get_kwargs(
     order_id: str,
     *,
     body: PatchOpticommProductOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -154,7 +156,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommProductOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
     """ Update Product Order
@@ -163,16 +165,16 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Amend an in-flight order, with the carrier's own PATCH semantics:
-    attach a reserved `appointment`, add a `note`, answer a carrier
-    action with a `reasonCode` (resume-info / action-completed), or move
-    the `plannedCompletionDate`. `externalId` renames YOUR reference on
-    the Check Networks side only — the carrier-side reference is Check
-    Networks' own and never changes.
+    Amends an in-flight order, with the carrier's own PATCH semantics. You
+    can attach a reserved `appointment`, add a `note`, answer a carrier
+    action with a `reasonCode` (resume-info or action-completed), or move
+    the `plannedCompletionDate`. `externalId` renames your own reference on
+    our side only. The reference the carrier holds is our own and never
+    changes.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommProductOrderBody): At least one amendment key is required.
 
     Raises:
@@ -202,7 +204,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommProductOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
     """ Update Product Order
@@ -211,16 +213,16 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Amend an in-flight order, with the carrier's own PATCH semantics:
-    attach a reserved `appointment`, add a `note`, answer a carrier
-    action with a `reasonCode` (resume-info / action-completed), or move
-    the `plannedCompletionDate`. `externalId` renames YOUR reference on
-    the Check Networks side only — the carrier-side reference is Check
-    Networks' own and never changes.
+    Amends an in-flight order, with the carrier's own PATCH semantics. You
+    can attach a reserved `appointment`, add a `note`, answer a carrier
+    action with a `reasonCode` (resume-info or action-completed), or move
+    the `plannedCompletionDate`. `externalId` renames your own reference on
+    our side only. The reference the carrier holds is our own and never
+    changes.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommProductOrderBody): At least one amendment key is required.
 
     Raises:
@@ -245,7 +247,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommProductOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
     """ Update Product Order
@@ -254,16 +256,16 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Amend an in-flight order, with the carrier's own PATCH semantics:
-    attach a reserved `appointment`, add a `note`, answer a carrier
-    action with a `reasonCode` (resume-info / action-completed), or move
-    the `plannedCompletionDate`. `externalId` renames YOUR reference on
-    the Check Networks side only — the carrier-side reference is Check
-    Networks' own and never changes.
+    Amends an in-flight order, with the carrier's own PATCH semantics. You
+    can attach a reserved `appointment`, add a `note`, answer a carrier
+    action with a `reasonCode` (resume-info or action-completed), or move
+    the `plannedCompletionDate`. `externalId` renames your own reference on
+    our side only. The reference the carrier holds is our own and never
+    changes.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommProductOrderBody): At least one amendment key is required.
 
     Raises:
@@ -293,7 +295,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PatchOpticommProductOrderBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
     """ Update Product Order
@@ -302,16 +304,16 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Amend an in-flight order, with the carrier's own PATCH semantics:
-    attach a reserved `appointment`, add a `note`, answer a carrier
-    action with a `reasonCode` (resume-info / action-completed), or move
-    the `plannedCompletionDate`. `externalId` renames YOUR reference on
-    the Check Networks side only — the carrier-side reference is Check
-    Networks' own and never changes.
+    Amends an in-flight order, with the carrier's own PATCH semantics. You
+    can attach a reserved `appointment`, add a `note`, answer a carrier
+    action with a `reasonCode` (resume-info or action-completed), or move
+    the `plannedCompletionDate`. `externalId` renames your own reference on
+    our side only. The reference the carrier holds is our own and never
+    changes.
 
     Args:
         order_id (str):
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (PatchOpticommProductOrderBody): At least one amendment key is required.
 
     Raises:

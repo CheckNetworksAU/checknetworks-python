@@ -22,14 +22,14 @@ T = TypeVar("T", bound="WebhookFilters")
 
 @_attrs_define
 class WebhookFilters:
-    """ Limits an endpoint to some services or end users. An event about a service is sent when its service is in
-    `serviceIds` or its end user is in `endUserIds`. An event about no service or end user (an invoice, a ticket) is
-    sent only when the endpoint names its type in `events`, not through `*`. Empty lists, or no filters, mean every
-    event the endpoint takes.
+    """ Limits an endpoint to some services or end users. We send an event about a service when its service is in
+    `serviceIds` or its end user is in `endUserIds`. We send an event about no service or end user, such as an invoice
+    or a ticket, only when the endpoint names its type in `events`. `*` does not cover it. Empty lists, or no filters,
+    mean every event the endpoint takes.
 
         Attributes:
-            service_ids (list[str] | Unset): Services by the id their events carry in `data.serviceId`: a data service's id,
-                a trunk's `sipUsername`, a transit or colocation uuid. Example: ['AVC000123456789'].
+            service_ids (list[str] | Unset): Services by the id their events carry in `data.serviceId`. That is a data
+                service's id, a trunk's `sipUsername`, or a transit or colocation uuid. Example: ['AVC000123456789'].
             end_user_ids (list[str] | Unset): End users by number. Example: ['500001'].
      """
 

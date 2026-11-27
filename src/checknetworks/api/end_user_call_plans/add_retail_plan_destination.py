@@ -132,9 +132,10 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Adds a destination to the plan's draft. When the plan has no draft, one
-    is opened first as a copy of its latest version: a published version
-    never changes. A prefix already on the draft is refused with `422`.
+    Adds a destination to the plan's draft. When the plan has no draft, we
+    open one first as a copy of its latest version, because a published
+    version never changes. A prefix already on the draft is refused with
+    `422`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
 
@@ -177,9 +178,10 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Adds a destination to the plan's draft. When the plan has no draft, one
-    is opened first as a copy of its latest version: a published version
-    never changes. A prefix already on the draft is refused with `422`.
+    Adds a destination to the plan's draft. When the plan has no draft, we
+    open one first as a copy of its latest version, because a published
+    version never changes. A prefix already on the draft is refused with
+    `422`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
 
@@ -217,9 +219,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Adds a destination to the plan's draft. When the plan has no draft, one
-    is opened first as a copy of its latest version: a published version
-    never changes. A prefix already on the draft is refused with `422`.
+    Adds a destination to the plan's draft. When the plan has no draft, we
+    open one first as a copy of its latest version, because a published
+    version never changes. A prefix already on the draft is refused with
+    `422`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
 
@@ -262,9 +265,10 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Adds a destination to the plan's draft. When the plan has no draft, one
-    is opened first as a copy of its latest version: a published version
-    never changes. A prefix already on the draft is refused with `422`.
+    Adds a destination to the plan's draft. When the plan has no draft, we
+    open one first as a copy of its latest version, because a published
+    version never changes. A prefix already on the draft is refused with
+    `422`.
 
     Rates are dollar amounts, **ex-GST**, to at most 5 decimal places.
 

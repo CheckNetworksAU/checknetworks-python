@@ -134,13 +134,14 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change any of the fields sent; the rest stay. `amount` is **ex-GST**.
+    Changes the fields you send. The rest stay. `amount` is **ex-GST**.
 
-    Once an invoice carries the charge:
-      - a **once-off** charge can no longer change (422);
-      - a **recurring** charge can change only its `description`, `amount`
-        (for months not yet charged) and `endsOn`. Sending `startsOn`,
-        `billing` or `billFrom` is refused (422).
+    Once an invoice carries the charge, these limits apply.
+
+    - A **once-off** charge can no longer change. The call answers 422.
+    - A **recurring** charge can change only its `description`, `amount`
+      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      `billing` or `billFrom` answers 422.
 
     Args:
         end_user (str):
@@ -184,13 +185,14 @@ def sync(
 
      >**Required Scope(s):** retail:update
 
-    Change any of the fields sent; the rest stay. `amount` is **ex-GST**.
+    Changes the fields you send. The rest stay. `amount` is **ex-GST**.
 
-    Once an invoice carries the charge:
-      - a **once-off** charge can no longer change (422);
-      - a **recurring** charge can change only its `description`, `amount`
-        (for months not yet charged) and `endsOn`. Sending `startsOn`,
-        `billing` or `billFrom` is refused (422).
+    Once an invoice carries the charge, these limits apply.
+
+    - A **once-off** charge can no longer change. The call answers 422.
+    - A **recurring** charge can change only its `description`, `amount`
+      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      `billing` or `billFrom` answers 422.
 
     Args:
         end_user (str):
@@ -229,13 +231,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:update
 
-    Change any of the fields sent; the rest stay. `amount` is **ex-GST**.
+    Changes the fields you send. The rest stay. `amount` is **ex-GST**.
 
-    Once an invoice carries the charge:
-      - a **once-off** charge can no longer change (422);
-      - a **recurring** charge can change only its `description`, `amount`
-        (for months not yet charged) and `endsOn`. Sending `startsOn`,
-        `billing` or `billFrom` is refused (422).
+    Once an invoice carries the charge, these limits apply.
+
+    - A **once-off** charge can no longer change. The call answers 422.
+    - A **recurring** charge can change only its `description`, `amount`
+      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      `billing` or `billFrom` answers 422.
 
     Args:
         end_user (str):
@@ -279,13 +282,14 @@ async def asyncio(
 
      >**Required Scope(s):** retail:update
 
-    Change any of the fields sent; the rest stay. `amount` is **ex-GST**.
+    Changes the fields you send. The rest stay. `amount` is **ex-GST**.
 
-    Once an invoice carries the charge:
-      - a **once-off** charge can no longer change (422);
-      - a **recurring** charge can change only its `description`, `amount`
-        (for months not yet charged) and `endsOn`. Sending `startsOn`,
-        `billing` or `billFrom` is refused (422).
+    Once an invoice carries the charge, these limits apply.
+
+    - A **once-off** charge can no longer change. The call answers 422.
+    - A **recurring** charge can change only its `description`, `amount`
+      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      `billing` or `billFrom` answers 422.
 
     Args:
         end_user (str):

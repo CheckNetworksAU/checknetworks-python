@@ -100,11 +100,11 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    The financial hardship assistance you offer your end users.
+    Returns the financial hardship assistance you offer your end users.
 
     **Your obligations.** The Telecommunications (Financial Hardship)
-    Industry Standard 2024 applies to these options set through the API as
-    in the portal, and you are responsible for meeting it.
+    Industry Standard 2024 applies to options set through the API as it does
+    in the portal. You are responsible for meeting it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,11 +134,11 @@ def sync(
 
      >**Required Scope(s):** retail-cases:read
 
-    The financial hardship assistance you offer your end users.
+    Returns the financial hardship assistance you offer your end users.
 
     **Your obligations.** The Telecommunications (Financial Hardship)
-    Industry Standard 2024 applies to these options set through the API as
-    in the portal, and you are responsible for meeting it.
+    Industry Standard 2024 applies to options set through the API as it does
+    in the portal. You are responsible for meeting it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,11 +163,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:read
 
-    The financial hardship assistance you offer your end users.
+    Returns the financial hardship assistance you offer your end users.
 
     **Your obligations.** The Telecommunications (Financial Hardship)
-    Industry Standard 2024 applies to these options set through the API as
-    in the portal, and you are responsible for meeting it.
+    Industry Standard 2024 applies to options set through the API as it does
+    in the portal. You are responsible for meeting it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,11 +197,11 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:read
 
-    The financial hardship assistance you offer your end users.
+    Returns the financial hardship assistance you offer your end users.
 
     **Your obligations.** The Telecommunications (Financial Hardship)
-    Industry Standard 2024 applies to these options set through the API as
-    in the portal, and you are responsible for meeting it.
+    Industry Standard 2024 applies to options set through the API as it does
+    in the portal. You are responsible for meeting it.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

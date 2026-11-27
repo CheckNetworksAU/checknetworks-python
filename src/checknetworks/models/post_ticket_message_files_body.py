@@ -28,9 +28,10 @@ T = TypeVar("T", bound="PostTicketMessageFilesBody")
 class PostTicketMessageFilesBody:
     """ 
         Attributes:
-            body (str | Unset): The reply, as Markdown. Required unless `attachments[]` is sent; a reply may be files alone.
-            attachments (list[File] | Unset): Files to attach to the reply. Allowed types are common image, document and
-                archive formats; the per-file size limit is 10 MB.
+            body (str | Unset): The reply, as Markdown. Required unless you send `attachments[]`. A reply can be files
+                alone.
+            attachments (list[File] | Unset): Files to attach to the reply. Each file can be up to 10 MB. Allowed types are
+                common image, document and archive formats.
      """
 
     body: str | Unset = UNSET

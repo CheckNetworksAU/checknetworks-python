@@ -143,29 +143,30 @@ def sync_detailed(
 
      >**Required Scope(s):** data:create
 
-    Provisions a Connect Order as a service on the Check Networks network —
-    its authentication identity, addressing, VLAN tags and edge configuration.
+    Provisions a Connect Order as a service on our network. That sets up its
+    authentication identity, addressing, VLAN tags and edge configuration.
 
     This is a separate step from ordering the tail. The Product Order API
     (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm; this builds the service on our side and links it
-    to that order.
+    service from Opticomm. This call builds the service on our side and
+    links it to that order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if this is never called for an order,
-    the service never goes live. You may call it at any point after the order
-    is placed: ask before the carrier has finished and the service is built as
-    soon as it delivers; ask afterwards and it is built immediately.
+    not provision anything by itself. If you never call this for an order,
+    the service never goes live. You can call it at any point after you
+    place the order. If you ask before the carrier has finished, we build
+    the service as soon as it delivers. If you ask afterwards, we build it
+    immediately.
 
-    The same endpoint serves both delivery modes — supply `destination` for a
+    The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
-    `protocol`) for a Layer 3 service. Do not mix the two.
+    `protocol`) for a Layer 3 service. Don't mix the two.
 
-    Your settings can be changed by calling this again, up until the service
-    is built. After that, changes require a Modify Order.
+    You can change your settings by calling this again, up until the
+    service is built. After that, a change needs a Modify Order.
 
-    If the order is later rejected or cancelled by the carrier, the
-    provisioning request is cancelled with it.
+    If the carrier later rejects or cancels the order, we cancel the
+    provisioning request with it.
 
     Args:
         idempotency_key (str | Unset):
@@ -203,29 +204,30 @@ def sync(
 
      >**Required Scope(s):** data:create
 
-    Provisions a Connect Order as a service on the Check Networks network —
-    its authentication identity, addressing, VLAN tags and edge configuration.
+    Provisions a Connect Order as a service on our network. That sets up its
+    authentication identity, addressing, VLAN tags and edge configuration.
 
     This is a separate step from ordering the tail. The Product Order API
     (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm; this builds the service on our side and links it
-    to that order.
+    service from Opticomm. This call builds the service on our side and
+    links it to that order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if this is never called for an order,
-    the service never goes live. You may call it at any point after the order
-    is placed: ask before the carrier has finished and the service is built as
-    soon as it delivers; ask afterwards and it is built immediately.
+    not provision anything by itself. If you never call this for an order,
+    the service never goes live. You can call it at any point after you
+    place the order. If you ask before the carrier has finished, we build
+    the service as soon as it delivers. If you ask afterwards, we build it
+    immediately.
 
-    The same endpoint serves both delivery modes — supply `destination` for a
+    The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
-    `protocol`) for a Layer 3 service. Do not mix the two.
+    `protocol`) for a Layer 3 service. Don't mix the two.
 
-    Your settings can be changed by calling this again, up until the service
-    is built. After that, changes require a Modify Order.
+    You can change your settings by calling this again, up until the
+    service is built. After that, a change needs a Modify Order.
 
-    If the order is later rejected or cancelled by the carrier, the
-    provisioning request is cancelled with it.
+    If the carrier later rejects or cancels the order, we cancel the
+    provisioning request with it.
 
     Args:
         idempotency_key (str | Unset):
@@ -258,29 +260,30 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:create
 
-    Provisions a Connect Order as a service on the Check Networks network —
-    its authentication identity, addressing, VLAN tags and edge configuration.
+    Provisions a Connect Order as a service on our network. That sets up its
+    authentication identity, addressing, VLAN tags and edge configuration.
 
     This is a separate step from ordering the tail. The Product Order API
     (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm; this builds the service on our side and links it
-    to that order.
+    service from Opticomm. This call builds the service on our side and
+    links it to that order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if this is never called for an order,
-    the service never goes live. You may call it at any point after the order
-    is placed: ask before the carrier has finished and the service is built as
-    soon as it delivers; ask afterwards and it is built immediately.
+    not provision anything by itself. If you never call this for an order,
+    the service never goes live. You can call it at any point after you
+    place the order. If you ask before the carrier has finished, we build
+    the service as soon as it delivers. If you ask afterwards, we build it
+    immediately.
 
-    The same endpoint serves both delivery modes — supply `destination` for a
+    The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
-    `protocol`) for a Layer 3 service. Do not mix the two.
+    `protocol`) for a Layer 3 service. Don't mix the two.
 
-    Your settings can be changed by calling this again, up until the service
-    is built. After that, changes require a Modify Order.
+    You can change your settings by calling this again, up until the
+    service is built. After that, a change needs a Modify Order.
 
-    If the order is later rejected or cancelled by the carrier, the
-    provisioning request is cancelled with it.
+    If the carrier later rejects or cancels the order, we cancel the
+    provisioning request with it.
 
     Args:
         idempotency_key (str | Unset):
@@ -318,29 +321,30 @@ async def asyncio(
 
      >**Required Scope(s):** data:create
 
-    Provisions a Connect Order as a service on the Check Networks network —
-    its authentication identity, addressing, VLAN tags and edge configuration.
+    Provisions a Connect Order as a service on our network. That sets up its
+    authentication identity, addressing, VLAN tags and edge configuration.
 
     This is a separate step from ordering the tail. The Product Order API
     (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm; this builds the service on our side and links it
-    to that order.
+    service from Opticomm. This call builds the service on our side and
+    links it to that order.
 
     **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself — if this is never called for an order,
-    the service never goes live. You may call it at any point after the order
-    is placed: ask before the carrier has finished and the service is built as
-    soon as it delivers; ask afterwards and it is built immediately.
+    not provision anything by itself. If you never call this for an order,
+    the service never goes live. You can call it at any point after you
+    place the order. If you ask before the carrier has finished, we build
+    the service as soon as it delivers. If you ask afterwards, we build it
+    immediately.
 
-    The same endpoint serves both delivery modes — supply `destination` for a
+    The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
-    `protocol`) for a Layer 3 service. Do not mix the two.
+    `protocol`) for a Layer 3 service. Don't mix the two.
 
-    Your settings can be changed by calling this again, up until the service
-    is built. After that, changes require a Modify Order.
+    You can change your settings by calling this again, up until the
+    service is built. After that, a change needs a Modify Order.
 
-    If the order is later rejected or cancelled by the carrier, the
-    provisioning request is cancelled with it.
+    If the carrier later rejects or cancels the order, we cancel the
+    provisioning request with it.
 
     Args:
         idempotency_key (str | Unset):

@@ -32,20 +32,20 @@ class XeroStatus:
         Attributes:
             configured (bool): Xero can be connected here. `false` means connecting is not available at the moment.
             connected (bool): An organisation is connected and Xero still accepts the connection.
-            needs_reconnect (bool): Xero no longer accepts the connection (it expired, or was removed in Xero). Nothing is
-                sent until you connect again in the portal.
-            problems (list[str]): What still stops a push, in words: a mapping not chosen yet, or an account or tax rate
-                archived in Xero since. Empty when ready. Fix these with Set Xero Mapping. Example: ['Choose the default sales
-                account.'].
+            needs_reconnect (bool): Xero no longer accepts the connection. It expired, or you removed it in Xero. We send
+                nothing until you connect again in the portal.
+            problems (list[str]): What still stops a push, in words. It may be a mapping not chosen yet, or an account or
+                tax rate archived in Xero since. Empty when ready. Fix these with Set Xero Mapping. Example: ['Choose the
+                default sales account.'].
             counts (XeroStatusCounts): How many end-user ledger entries are in each state.
             organisation (None | str | Unset): The connected Xero organisation's name. Example: Demo Company (AU).
-            push_from (datetime.date | None | Unset): Only documents from this date on are sent: the day you connected.
-                Earlier ones are taken to be in your books already. Example: 2026-11-01.
+            push_from (datetime.date | None | Unset): We send only documents from this date on. It is the day you connected.
+                We take earlier ones to be in your books already. Example: 2026-11-01.
             push_payments (bool | Unset): Whether payments you record are sent too, as well as invoices and credit notes.
             chart_error (None | str | Unset): Why your chart of accounts could not be read from Xero just now, when it could
                 not. `problems` is then empty.
-            last_push_at (datetime.datetime | None | Unset): When an entry was last sent or tried, by any push (nightly, the
-                portal's Send Now or this API).
+            last_push_at (datetime.datetime | None | Unset): When an entry was last sent or tried, by any push. That
+                includes the nightly push, the portal's Send Now and this API.
             last_error (None | Unset | XeroStatusLastErrorType0): The newest reason Xero gave for refusing an entry still
                 failed or sent in part.
      """

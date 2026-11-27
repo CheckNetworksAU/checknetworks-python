@@ -115,10 +115,10 @@ def sync_detailed(
 
      >**Required Scope(s):** none; each type needs its own read scope
 
-    Find the number, trunk, data service, order, end user, port, emergency
+    Finds the number, trunk, data service, order, end user, port, emergency
     address, ticket or invoice for a phone number, email, name or
-    reference in one call, as the portal's header search does, with the
-    same matches. Up to 5 hits of each type, in this order of types.
+    reference, in one call. It is the portal's header search, with the same
+    matches. You get up to 5 hits of each type, in the order of types below.
 
     | Type | Matches | Needs |
     |---|---|---|
@@ -132,17 +132,17 @@ def sync_detailed(
     | `ticket` | its reference or subject | tickets:read |
     | `invoice` | its number (issued, paid or void) | billing:read |
 
-    Without `types`, every type the key holds the scope for is searched, and
-    the rest are left out. A type named in `types` without its scope is
-    refused with `403`, as is a key that holds none of these scopes.
+    Without `types`, we search every type the key holds the scope for and
+    leave out the rest. A type named in `types` without its scope answers
+    `403`, as does a key that holds none of these scopes.
 
-    An end user whose contact details a family violence safety record
-    withholds is found by name or number only, never by email or phone, and
-    a hit never shows a contact.
+    A family violence safety record can withhold an end user's contact
+    details. You find that end user by name or number only, never by email
+    or phone, and a hit never shows a contact.
 
-    `href` is the API call that reads the hit, or null where there is none:
-    a port, a residential line, and an order not yet placed with the
-    carrier.
+    `href` is the API call that reads the hit. It is null where there is
+    none, which is the case for a port, a residential line, and an order not
+    yet placed with the carrier.
 
     Args:
         q (str):
@@ -180,10 +180,10 @@ def sync(
 
      >**Required Scope(s):** none; each type needs its own read scope
 
-    Find the number, trunk, data service, order, end user, port, emergency
+    Finds the number, trunk, data service, order, end user, port, emergency
     address, ticket or invoice for a phone number, email, name or
-    reference in one call, as the portal's header search does, with the
-    same matches. Up to 5 hits of each type, in this order of types.
+    reference, in one call. It is the portal's header search, with the same
+    matches. You get up to 5 hits of each type, in the order of types below.
 
     | Type | Matches | Needs |
     |---|---|---|
@@ -197,17 +197,17 @@ def sync(
     | `ticket` | its reference or subject | tickets:read |
     | `invoice` | its number (issued, paid or void) | billing:read |
 
-    Without `types`, every type the key holds the scope for is searched, and
-    the rest are left out. A type named in `types` without its scope is
-    refused with `403`, as is a key that holds none of these scopes.
+    Without `types`, we search every type the key holds the scope for and
+    leave out the rest. A type named in `types` without its scope answers
+    `403`, as does a key that holds none of these scopes.
 
-    An end user whose contact details a family violence safety record
-    withholds is found by name or number only, never by email or phone, and
-    a hit never shows a contact.
+    A family violence safety record can withhold an end user's contact
+    details. You find that end user by name or number only, never by email
+    or phone, and a hit never shows a contact.
 
-    `href` is the API call that reads the hit, or null where there is none:
-    a port, a residential line, and an order not yet placed with the
-    carrier.
+    `href` is the API call that reads the hit. It is null where there is
+    none, which is the case for a port, a residential line, and an order not
+    yet placed with the carrier.
 
     Args:
         q (str):
@@ -240,10 +240,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** none; each type needs its own read scope
 
-    Find the number, trunk, data service, order, end user, port, emergency
+    Finds the number, trunk, data service, order, end user, port, emergency
     address, ticket or invoice for a phone number, email, name or
-    reference in one call, as the portal's header search does, with the
-    same matches. Up to 5 hits of each type, in this order of types.
+    reference, in one call. It is the portal's header search, with the same
+    matches. You get up to 5 hits of each type, in the order of types below.
 
     | Type | Matches | Needs |
     |---|---|---|
@@ -257,17 +257,17 @@ async def asyncio_detailed(
     | `ticket` | its reference or subject | tickets:read |
     | `invoice` | its number (issued, paid or void) | billing:read |
 
-    Without `types`, every type the key holds the scope for is searched, and
-    the rest are left out. A type named in `types` without its scope is
-    refused with `403`, as is a key that holds none of these scopes.
+    Without `types`, we search every type the key holds the scope for and
+    leave out the rest. A type named in `types` without its scope answers
+    `403`, as does a key that holds none of these scopes.
 
-    An end user whose contact details a family violence safety record
-    withholds is found by name or number only, never by email or phone, and
-    a hit never shows a contact.
+    A family violence safety record can withhold an end user's contact
+    details. You find that end user by name or number only, never by email
+    or phone, and a hit never shows a contact.
 
-    `href` is the API call that reads the hit, or null where there is none:
-    a port, a residential line, and an order not yet placed with the
-    carrier.
+    `href` is the API call that reads the hit. It is null where there is
+    none, which is the case for a port, a residential line, and an order not
+    yet placed with the carrier.
 
     Args:
         q (str):
@@ -305,10 +305,10 @@ async def asyncio(
 
      >**Required Scope(s):** none; each type needs its own read scope
 
-    Find the number, trunk, data service, order, end user, port, emergency
+    Finds the number, trunk, data service, order, end user, port, emergency
     address, ticket or invoice for a phone number, email, name or
-    reference in one call, as the portal's header search does, with the
-    same matches. Up to 5 hits of each type, in this order of types.
+    reference, in one call. It is the portal's header search, with the same
+    matches. You get up to 5 hits of each type, in the order of types below.
 
     | Type | Matches | Needs |
     |---|---|---|
@@ -322,17 +322,17 @@ async def asyncio(
     | `ticket` | its reference or subject | tickets:read |
     | `invoice` | its number (issued, paid or void) | billing:read |
 
-    Without `types`, every type the key holds the scope for is searched, and
-    the rest are left out. A type named in `types` without its scope is
-    refused with `403`, as is a key that holds none of these scopes.
+    Without `types`, we search every type the key holds the scope for and
+    leave out the rest. A type named in `types` without its scope answers
+    `403`, as does a key that holds none of these scopes.
 
-    An end user whose contact details a family violence safety record
-    withholds is found by name or number only, never by email or phone, and
-    a hit never shows a contact.
+    A family violence safety record can withhold an end user's contact
+    details. You find that end user by name or number only, never by email
+    or phone, and a hit never shows a contact.
 
-    `href` is the API call that reads the hit, or null where there is none:
-    a port, a residential line, and an order not yet placed with the
-    carrier.
+    `href` is the API call that reads the hit. It is null where there is
+    none, which is the case for a port, a residential line, and an order not
+    yet placed with the carrier.
 
     Args:
         q (str):

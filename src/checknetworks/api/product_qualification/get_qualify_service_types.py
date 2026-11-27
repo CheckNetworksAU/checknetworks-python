@@ -136,10 +136,10 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Service Types your account can order from Check Networks
-    at a Location, in Kinetix's Qualify Service Types document and without
-    a `result` wrapper. TC4 only — Enterprise Ethernet is never ordered via
-    this endpoint.
+    Returns the Service Types your account can order from Check Networks at a
+    Location, in the Qualify Service Types document and without a
+    `result` wrapper. It covers TC4 only. You never order Enterprise Ethernet
+    through this endpoint.
 
     `Layer 3 - IPoE` is available at every serviceable location.
     `Layer 2 - TC4` is listed when your interconnect covers the location's
@@ -181,10 +181,10 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Service Types your account can order from Check Networks
-    at a Location, in Kinetix's Qualify Service Types document and without
-    a `result` wrapper. TC4 only — Enterprise Ethernet is never ordered via
-    this endpoint.
+    Returns the Service Types your account can order from Check Networks at a
+    Location, in the Qualify Service Types document and without a
+    `result` wrapper. It covers TC4 only. You never order Enterprise Ethernet
+    through this endpoint.
 
     `Layer 3 - IPoE` is available at every serviceable location.
     `Layer 2 - TC4` is listed when your interconnect covers the location's
@@ -221,10 +221,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Service Types your account can order from Check Networks
-    at a Location, in Kinetix's Qualify Service Types document and without
-    a `result` wrapper. TC4 only — Enterprise Ethernet is never ordered via
-    this endpoint.
+    Returns the Service Types your account can order from Check Networks at a
+    Location, in the Qualify Service Types document and without a
+    `result` wrapper. It covers TC4 only. You never order Enterprise Ethernet
+    through this endpoint.
 
     `Layer 3 - IPoE` is available at every serviceable location.
     `Layer 2 - TC4` is listed when your interconnect covers the location's
@@ -266,10 +266,10 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Retrieve the Service Types your account can order from Check Networks
-    at a Location, in Kinetix's Qualify Service Types document and without
-    a `result` wrapper. TC4 only — Enterprise Ethernet is never ordered via
-    this endpoint.
+    Returns the Service Types your account can order from Check Networks at a
+    Location, in the Qualify Service Types document and without a
+    `result` wrapper. It covers TC4 only. You never order Enterprise Ethernet
+    through this endpoint.
 
     `Layer 3 - IPoE` is available at every serviceable location.
     `Layer 2 - TC4` is listed when your interconnect covers the location's

@@ -109,9 +109,10 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    For each notice a staff user can receive, the channels it can use and
-    the one they chose (`none` when they turned it off). Read only: each
-    user sets their own under Notifications in the portal.
+    Returns, for each notice a staff user can receive, the channels it can use
+    and the one they chose. The choice is `none` when they turned it off. You
+    can only read them here. Each user sets their own under Notifications in
+    the portal.
 
     Args:
         user_id (str):
@@ -146,9 +147,10 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    For each notice a staff user can receive, the channels it can use and
-    the one they chose (`none` when they turned it off). Read only: each
-    user sets their own under Notifications in the portal.
+    Returns, for each notice a staff user can receive, the channels it can use
+    and the one they chose. The choice is `none` when they turned it off. You
+    can only read them here. Each user sets their own under Notifications in
+    the portal.
 
     Args:
         user_id (str):
@@ -178,9 +180,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    For each notice a staff user can receive, the channels it can use and
-    the one they chose (`none` when they turned it off). Read only: each
-    user sets their own under Notifications in the portal.
+    Returns, for each notice a staff user can receive, the channels it can use
+    and the one they chose. The choice is `none` when they turned it off. You
+    can only read them here. Each user sets their own under Notifications in
+    the portal.
 
     Args:
         user_id (str):
@@ -215,9 +218,10 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    For each notice a staff user can receive, the channels it can use and
-    the one they chose (`none` when they turned it off). Read only: each
-    user sets their own under Notifications in the portal.
+    Returns, for each notice a staff user can receive, the channels it can use
+    and the one they chose. The choice is `none` when they turned it off. You
+    can only read them here. Each user sets their own under Notifications in
+    the portal.
 
     Args:
         user_id (str):

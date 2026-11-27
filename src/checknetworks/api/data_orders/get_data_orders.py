@@ -226,26 +226,28 @@ def sync_detailed(
 ) -> Response[Error | GetDataOrdersResponse200]:
     """ List Your Orders
 
-     Your orders, whichever network delivers them, newest first, one summary
-    row each: enough to act on without reading every order. The whole order
-    is its `href` (GET /data/orders/{orderId}).
+     Lists your orders on every network, newest first. Each is a summary row
+    with enough to act on. Its `href` (GET /data/orders/{orderId}) returns the
+    whole order.
 
-    An order still open is always listed, however long since it last
-    changed: a parked or waiting order stays until it ends. Without `status`
-    or `updatedSince`, completed and failed orders are listed for the
-    **last 30 days**; ask for `status=completed`, `status=failed` or an
-    `updatedSince` to reach older ones. Paged like every list.
+    An open order is always listed, however long ago it last changed. A
+    parked or waiting order stays until it ends. Without `status` or
+    `updatedSince`, completed and failed orders are listed for the **last 30
+    days**. Send `status=completed`, `status=failed` or an `updatedSince` to
+    reach older ones. The list is paged like every list.
 
-    Filter by `status` (`open` is every order not finished), `type`,
-    `network`, `locationId`, `orderReference`, `endUser`, `tag` and
-    `updatedSince`. Each narrows the list, and a value outside its set or
-    its form is `422`, never a quietly wider list. `q` searches the order
-    id, PND, your order reference and the location id.
+    Narrow the list with `status` (`open` is every order not finished),
+    `type`, `network`, `locationId`, `orderReference`, `endUser`, `tag` and
+    `updatedSince`. A value outside its set or its form is `422`. It never
+    gives you a wider list instead. `q` searches the order id, PND, your
+    order reference and the location id.
 
-    `expand=service` gives each order's service in full, in the same call.
+    Send `expand=service` to get each order's service in full in the same
+    call.
 
-    An order appears here once it has been placed with the carrier, or once
-    it is waiting for your appointment or port, under its PND.
+    An order appears here once it is placed with the carrier, or once it is
+    waiting for your appointment or port. A waiting order is listed under
+    its PND.
 
     Args:
         type_ (list[GetDataOrdersTypeItem] | Unset):
@@ -323,26 +325,28 @@ def sync(
 ) -> Error | GetDataOrdersResponse200 | None:
     """ List Your Orders
 
-     Your orders, whichever network delivers them, newest first, one summary
-    row each: enough to act on without reading every order. The whole order
-    is its `href` (GET /data/orders/{orderId}).
+     Lists your orders on every network, newest first. Each is a summary row
+    with enough to act on. Its `href` (GET /data/orders/{orderId}) returns the
+    whole order.
 
-    An order still open is always listed, however long since it last
-    changed: a parked or waiting order stays until it ends. Without `status`
-    or `updatedSince`, completed and failed orders are listed for the
-    **last 30 days**; ask for `status=completed`, `status=failed` or an
-    `updatedSince` to reach older ones. Paged like every list.
+    An open order is always listed, however long ago it last changed. A
+    parked or waiting order stays until it ends. Without `status` or
+    `updatedSince`, completed and failed orders are listed for the **last 30
+    days**. Send `status=completed`, `status=failed` or an `updatedSince` to
+    reach older ones. The list is paged like every list.
 
-    Filter by `status` (`open` is every order not finished), `type`,
-    `network`, `locationId`, `orderReference`, `endUser`, `tag` and
-    `updatedSince`. Each narrows the list, and a value outside its set or
-    its form is `422`, never a quietly wider list. `q` searches the order
-    id, PND, your order reference and the location id.
+    Narrow the list with `status` (`open` is every order not finished),
+    `type`, `network`, `locationId`, `orderReference`, `endUser`, `tag` and
+    `updatedSince`. A value outside its set or its form is `422`. It never
+    gives you a wider list instead. `q` searches the order id, PND, your
+    order reference and the location id.
 
-    `expand=service` gives each order's service in full, in the same call.
+    Send `expand=service` to get each order's service in full in the same
+    call.
 
-    An order appears here once it has been placed with the carrier, or once
-    it is waiting for your appointment or port, under its PND.
+    An order appears here once it is placed with the carrier, or once it is
+    waiting for your appointment or port. A waiting order is listed under
+    its PND.
 
     Args:
         type_ (list[GetDataOrdersTypeItem] | Unset):
@@ -415,26 +419,28 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataOrdersResponse200]:
     """ List Your Orders
 
-     Your orders, whichever network delivers them, newest first, one summary
-    row each: enough to act on without reading every order. The whole order
-    is its `href` (GET /data/orders/{orderId}).
+     Lists your orders on every network, newest first. Each is a summary row
+    with enough to act on. Its `href` (GET /data/orders/{orderId}) returns the
+    whole order.
 
-    An order still open is always listed, however long since it last
-    changed: a parked or waiting order stays until it ends. Without `status`
-    or `updatedSince`, completed and failed orders are listed for the
-    **last 30 days**; ask for `status=completed`, `status=failed` or an
-    `updatedSince` to reach older ones. Paged like every list.
+    An open order is always listed, however long ago it last changed. A
+    parked or waiting order stays until it ends. Without `status` or
+    `updatedSince`, completed and failed orders are listed for the **last 30
+    days**. Send `status=completed`, `status=failed` or an `updatedSince` to
+    reach older ones. The list is paged like every list.
 
-    Filter by `status` (`open` is every order not finished), `type`,
-    `network`, `locationId`, `orderReference`, `endUser`, `tag` and
-    `updatedSince`. Each narrows the list, and a value outside its set or
-    its form is `422`, never a quietly wider list. `q` searches the order
-    id, PND, your order reference and the location id.
+    Narrow the list with `status` (`open` is every order not finished),
+    `type`, `network`, `locationId`, `orderReference`, `endUser`, `tag` and
+    `updatedSince`. A value outside its set or its form is `422`. It never
+    gives you a wider list instead. `q` searches the order id, PND, your
+    order reference and the location id.
 
-    `expand=service` gives each order's service in full, in the same call.
+    Send `expand=service` to get each order's service in full in the same
+    call.
 
-    An order appears here once it has been placed with the carrier, or once
-    it is waiting for your appointment or port, under its PND.
+    An order appears here once it is placed with the carrier, or once it is
+    waiting for your appointment or port. A waiting order is listed under
+    its PND.
 
     Args:
         type_ (list[GetDataOrdersTypeItem] | Unset):
@@ -512,26 +518,28 @@ async def asyncio(
 ) -> Error | GetDataOrdersResponse200 | None:
     """ List Your Orders
 
-     Your orders, whichever network delivers them, newest first, one summary
-    row each: enough to act on without reading every order. The whole order
-    is its `href` (GET /data/orders/{orderId}).
+     Lists your orders on every network, newest first. Each is a summary row
+    with enough to act on. Its `href` (GET /data/orders/{orderId}) returns the
+    whole order.
 
-    An order still open is always listed, however long since it last
-    changed: a parked or waiting order stays until it ends. Without `status`
-    or `updatedSince`, completed and failed orders are listed for the
-    **last 30 days**; ask for `status=completed`, `status=failed` or an
-    `updatedSince` to reach older ones. Paged like every list.
+    An open order is always listed, however long ago it last changed. A
+    parked or waiting order stays until it ends. Without `status` or
+    `updatedSince`, completed and failed orders are listed for the **last 30
+    days**. Send `status=completed`, `status=failed` or an `updatedSince` to
+    reach older ones. The list is paged like every list.
 
-    Filter by `status` (`open` is every order not finished), `type`,
-    `network`, `locationId`, `orderReference`, `endUser`, `tag` and
-    `updatedSince`. Each narrows the list, and a value outside its set or
-    its form is `422`, never a quietly wider list. `q` searches the order
-    id, PND, your order reference and the location id.
+    Narrow the list with `status` (`open` is every order not finished),
+    `type`, `network`, `locationId`, `orderReference`, `endUser`, `tag` and
+    `updatedSince`. A value outside its set or its form is `422`. It never
+    gives you a wider list instead. `q` searches the order id, PND, your
+    order reference and the location id.
 
-    `expand=service` gives each order's service in full, in the same call.
+    Send `expand=service` to get each order's service in full in the same
+    call.
 
-    An order appears here once it has been placed with the carrier, or once
-    it is waiting for your appointment or port, under its PND.
+    An order appears here once it is placed with the carrier, or once it is
+    waiting for your appointment or port. A waiting order is listed under
+    its PND.
 
     Args:
         type_ (list[GetDataOrdersTypeItem] | Unset):

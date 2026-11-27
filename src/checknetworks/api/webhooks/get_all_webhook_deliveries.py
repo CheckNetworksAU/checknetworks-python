@@ -195,12 +195,18 @@ def sync_detailed(
 ) -> Response[Error | GetAllWebhookDeliveriesResponse200]:
     """ List All Webhook Deliveries
 
-     Every delivery to every one of your endpoints, removed ones included, most
-    recent first. Each delivery's `webhookId` says which endpoint it went to.
-    Filter to one with `endpoint`, and by the same fields as an endpoint's own
-    list. Paged like it too: by `page`, or by following `nextCursor` (pass it
-    back as `cursor` until it is `null`); a cursor page carries `perPage`,
-    `nextCursor` and `results` only. `q` searches the event type and event id.
+     Every delivery to every one of your endpoints, removed ones included,
+    most recent first. Each delivery's `webhookId` says which endpoint it
+    went to. Filter to one endpoint with `endpoint`. The other filters are
+    the same as an endpoint's own list.
+
+    It pages like that list too. Page with `page`, or follow `nextCursor` and
+    pass it back as `cursor` until it is `null`. A cursor page carries
+    `perPage`, `nextCursor` and `results` only. `q` searches the event type
+    and event id.
+
+    A key limited to one end user sees only the deliveries to that end
+    user's endpoints. Any other key sees only those to your own endpoints.
 
     Args:
         endpoint (str | Unset):
@@ -272,12 +278,18 @@ def sync(
 ) -> Error | GetAllWebhookDeliveriesResponse200 | None:
     """ List All Webhook Deliveries
 
-     Every delivery to every one of your endpoints, removed ones included, most
-    recent first. Each delivery's `webhookId` says which endpoint it went to.
-    Filter to one with `endpoint`, and by the same fields as an endpoint's own
-    list. Paged like it too: by `page`, or by following `nextCursor` (pass it
-    back as `cursor` until it is `null`); a cursor page carries `perPage`,
-    `nextCursor` and `results` only. `q` searches the event type and event id.
+     Every delivery to every one of your endpoints, removed ones included,
+    most recent first. Each delivery's `webhookId` says which endpoint it
+    went to. Filter to one endpoint with `endpoint`. The other filters are
+    the same as an endpoint's own list.
+
+    It pages like that list too. Page with `page`, or follow `nextCursor` and
+    pass it back as `cursor` until it is `null`. A cursor page carries
+    `perPage`, `nextCursor` and `results` only. `q` searches the event type
+    and event id.
+
+    A key limited to one end user sees only the deliveries to that end
+    user's endpoints. Any other key sees only those to your own endpoints.
 
     Args:
         endpoint (str | Unset):
@@ -344,12 +356,18 @@ async def asyncio_detailed(
 ) -> Response[Error | GetAllWebhookDeliveriesResponse200]:
     """ List All Webhook Deliveries
 
-     Every delivery to every one of your endpoints, removed ones included, most
-    recent first. Each delivery's `webhookId` says which endpoint it went to.
-    Filter to one with `endpoint`, and by the same fields as an endpoint's own
-    list. Paged like it too: by `page`, or by following `nextCursor` (pass it
-    back as `cursor` until it is `null`); a cursor page carries `perPage`,
-    `nextCursor` and `results` only. `q` searches the event type and event id.
+     Every delivery to every one of your endpoints, removed ones included,
+    most recent first. Each delivery's `webhookId` says which endpoint it
+    went to. Filter to one endpoint with `endpoint`. The other filters are
+    the same as an endpoint's own list.
+
+    It pages like that list too. Page with `page`, or follow `nextCursor` and
+    pass it back as `cursor` until it is `null`. A cursor page carries
+    `perPage`, `nextCursor` and `results` only. `q` searches the event type
+    and event id.
+
+    A key limited to one end user sees only the deliveries to that end
+    user's endpoints. Any other key sees only those to your own endpoints.
 
     Args:
         endpoint (str | Unset):
@@ -421,12 +439,18 @@ async def asyncio(
 ) -> Error | GetAllWebhookDeliveriesResponse200 | None:
     """ List All Webhook Deliveries
 
-     Every delivery to every one of your endpoints, removed ones included, most
-    recent first. Each delivery's `webhookId` says which endpoint it went to.
-    Filter to one with `endpoint`, and by the same fields as an endpoint's own
-    list. Paged like it too: by `page`, or by following `nextCursor` (pass it
-    back as `cursor` until it is `null`); a cursor page carries `perPage`,
-    `nextCursor` and `results` only. `q` searches the event type and event id.
+     Every delivery to every one of your endpoints, removed ones included,
+    most recent first. Each delivery's `webhookId` says which endpoint it
+    went to. Filter to one endpoint with `endpoint`. The other filters are
+    the same as an endpoint's own list.
+
+    It pages like that list too. Page with `page`, or follow `nextCursor` and
+    pass it back as `cursor` until it is `null`. A cursor page carries
+    `perPage`, `nextCursor` and `results` only. `q` searches the event type
+    and event id.
+
+    A key limited to one end user sees only the deliveries to that end
+    user's endpoints. Any other key sees only those to your own endpoints.
 
     Args:
         endpoint (str | Unset):

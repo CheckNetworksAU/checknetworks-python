@@ -29,7 +29,7 @@ class WebhookRealmEventData:
         Attributes:
             realm (str | Unset):  Example: example.net.au.
             status (WebhookRealmEventDataStatus | Unset):
-            reason (str | Unset): `data.realm.rejected` only — why the realm was not granted.
+            reason (str | Unset): Why the realm was not granted. On `data.realm.rejected` only.
             decided_at (datetime.datetime | Unset):
      """
 

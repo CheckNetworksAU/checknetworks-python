@@ -141,19 +141,20 @@ def sync_detailed(
     event re-send.
 
     Sends one event of the last 30 days to one of your webhook endpoints, as
-    a new delivery. Use it for an event your receiver missed. Only an event
-    one of your endpoints subscribed to when it happened is kept, so only
-    such an event can be sent; it may go to any of your endpoints, including
-    one registered since.
+    a new delivery. Use it for an event your receiver missed.
+
+    We keep only an event that one of your endpoints subscribed to when it
+    happened, so only such an event can be sent. It can go to any of your
+    endpoints, including one registered since.
 
     The delivery carries the event's **own `eventId`** and its original
     `occurredAt`, so a handler that de-duplicates on `eventId` sees the same
-    event, and the endpoint's next `sequence`. It is sent whether or not the
-    endpoint subscribes to the event's type, and while the endpoint is
-    disabled, as a redelivery is.
+    event. It carries the endpoint's next `sequence`. We send it whether or
+    not the endpoint subscribes to the event's type, and while the endpoint
+    is disabled, as a redelivery is.
 
-    An endpoint that is not your account's is `404`. It is refused with `409`
-    while the endpoint holds 100 queued deliveries.
+    An endpoint that is not your account's answers `404`. The call answers
+    `409` while the endpoint holds 100 queued deliveries.
 
     Args:
         event_id (UUID):
@@ -196,19 +197,20 @@ def sync(
     event re-send.
 
     Sends one event of the last 30 days to one of your webhook endpoints, as
-    a new delivery. Use it for an event your receiver missed. Only an event
-    one of your endpoints subscribed to when it happened is kept, so only
-    such an event can be sent; it may go to any of your endpoints, including
-    one registered since.
+    a new delivery. Use it for an event your receiver missed.
+
+    We keep only an event that one of your endpoints subscribed to when it
+    happened, so only such an event can be sent. It can go to any of your
+    endpoints, including one registered since.
 
     The delivery carries the event's **own `eventId`** and its original
     `occurredAt`, so a handler that de-duplicates on `eventId` sees the same
-    event, and the endpoint's next `sequence`. It is sent whether or not the
-    endpoint subscribes to the event's type, and while the endpoint is
-    disabled, as a redelivery is.
+    event. It carries the endpoint's next `sequence`. We send it whether or
+    not the endpoint subscribes to the event's type, and while the endpoint
+    is disabled, as a redelivery is.
 
-    An endpoint that is not your account's is `404`. It is refused with `409`
-    while the endpoint holds 100 queued deliveries.
+    An endpoint that is not your account's answers `404`. The call answers
+    `409` while the endpoint holds 100 queued deliveries.
 
     Args:
         event_id (UUID):
@@ -246,19 +248,20 @@ async def asyncio_detailed(
     event re-send.
 
     Sends one event of the last 30 days to one of your webhook endpoints, as
-    a new delivery. Use it for an event your receiver missed. Only an event
-    one of your endpoints subscribed to when it happened is kept, so only
-    such an event can be sent; it may go to any of your endpoints, including
-    one registered since.
+    a new delivery. Use it for an event your receiver missed.
+
+    We keep only an event that one of your endpoints subscribed to when it
+    happened, so only such an event can be sent. It can go to any of your
+    endpoints, including one registered since.
 
     The delivery carries the event's **own `eventId`** and its original
     `occurredAt`, so a handler that de-duplicates on `eventId` sees the same
-    event, and the endpoint's next `sequence`. It is sent whether or not the
-    endpoint subscribes to the event's type, and while the endpoint is
-    disabled, as a redelivery is.
+    event. It carries the endpoint's next `sequence`. We send it whether or
+    not the endpoint subscribes to the event's type, and while the endpoint
+    is disabled, as a redelivery is.
 
-    An endpoint that is not your account's is `404`. It is refused with `409`
-    while the endpoint holds 100 queued deliveries.
+    An endpoint that is not your account's answers `404`. The call answers
+    `409` while the endpoint holds 100 queued deliveries.
 
     Args:
         event_id (UUID):
@@ -301,19 +304,20 @@ async def asyncio(
     event re-send.
 
     Sends one event of the last 30 days to one of your webhook endpoints, as
-    a new delivery. Use it for an event your receiver missed. Only an event
-    one of your endpoints subscribed to when it happened is kept, so only
-    such an event can be sent; it may go to any of your endpoints, including
-    one registered since.
+    a new delivery. Use it for an event your receiver missed.
+
+    We keep only an event that one of your endpoints subscribed to when it
+    happened, so only such an event can be sent. It can go to any of your
+    endpoints, including one registered since.
 
     The delivery carries the event's **own `eventId`** and its original
     `occurredAt`, so a handler that de-duplicates on `eventId` sees the same
-    event, and the endpoint's next `sequence`. It is sent whether or not the
-    endpoint subscribes to the event's type, and while the endpoint is
-    disabled, as a redelivery is.
+    event. It carries the endpoint's next `sequence`. We send it whether or
+    not the endpoint subscribes to the event's type, and while the endpoint
+    is disabled, as a redelivery is.
 
-    An endpoint that is not your account's is `404`. It is refused with `409`
-    while the endpoint holds 100 queued deliveries.
+    An endpoint that is not your account's answers `404`. The call answers
+    `409` while the endpoint holds 100 queued deliveries.
 
     Args:
         event_id (UUID):

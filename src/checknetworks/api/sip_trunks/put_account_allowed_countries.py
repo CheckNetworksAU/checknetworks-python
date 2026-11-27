@@ -115,11 +115,12 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Replace your account's list. Every trunk that follows it uses the new
-    list from its next call; a trunk with its own `allowedCountries` keeps
-    its own. At least one country: to stop every international call, take
-    `International` out of the trunk's calling permissions instead. A list
-    naming `NZ` is a `422`: New Zealand follows `NZMobile` and `NZNational`.
+    Replaces your account's list. Every trunk that follows it uses the new
+    list from its next call. A trunk with its own `allowedCountries` keeps
+    its own. The list needs at least one country. To stop every international
+    call, take `International` out of the trunk's calling permissions instead.
+    A list naming `NZ` is a `422`, because New Zealand follows `NZMobile` and
+    `NZNational`.
 
     Args:
         idempotency_key (str | Unset):
@@ -157,11 +158,12 @@ def sync(
 
      >**Required Scope(s):** voice:update
 
-    Replace your account's list. Every trunk that follows it uses the new
-    list from its next call; a trunk with its own `allowedCountries` keeps
-    its own. At least one country: to stop every international call, take
-    `International` out of the trunk's calling permissions instead. A list
-    naming `NZ` is a `422`: New Zealand follows `NZMobile` and `NZNational`.
+    Replaces your account's list. Every trunk that follows it uses the new
+    list from its next call. A trunk with its own `allowedCountries` keeps
+    its own. The list needs at least one country. To stop every international
+    call, take `International` out of the trunk's calling permissions instead.
+    A list naming `NZ` is a `422`, because New Zealand follows `NZMobile` and
+    `NZNational`.
 
     Args:
         idempotency_key (str | Unset):
@@ -194,11 +196,12 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:update
 
-    Replace your account's list. Every trunk that follows it uses the new
-    list from its next call; a trunk with its own `allowedCountries` keeps
-    its own. At least one country: to stop every international call, take
-    `International` out of the trunk's calling permissions instead. A list
-    naming `NZ` is a `422`: New Zealand follows `NZMobile` and `NZNational`.
+    Replaces your account's list. Every trunk that follows it uses the new
+    list from its next call. A trunk with its own `allowedCountries` keeps
+    its own. The list needs at least one country. To stop every international
+    call, take `International` out of the trunk's calling permissions instead.
+    A list naming `NZ` is a `422`, because New Zealand follows `NZMobile` and
+    `NZNational`.
 
     Args:
         idempotency_key (str | Unset):
@@ -236,11 +239,12 @@ async def asyncio(
 
      >**Required Scope(s):** voice:update
 
-    Replace your account's list. Every trunk that follows it uses the new
-    list from its next call; a trunk with its own `allowedCountries` keeps
-    its own. At least one country: to stop every international call, take
-    `International` out of the trunk's calling permissions instead. A list
-    naming `NZ` is a `422`: New Zealand follows `NZMobile` and `NZNational`.
+    Replaces your account's list. Every trunk that follows it uses the new
+    list from its next call. A trunk with its own `allowedCountries` keeps
+    its own. The list needs at least one country. To stop every international
+    call, take `International` out of the trunk's calling permissions instead.
+    A list naming `NZ` is a `422`, because New Zealand follows `NZMobile` and
+    `NZNational`.
 
     Args:
         idempotency_key (str | Unset):

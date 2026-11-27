@@ -102,11 +102,11 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    One outage or planned maintenance window that touches your account,
-    open or resolved (within the register's retention period), in the same
-    shape as each item of `GET /outages`. One that does not touch your
-    account is a 404, as an unknown reference is; the public status site
-    shows every outage on the register.
+    One outage or planned maintenance window that touches your account, in
+    the same shape as each item of `GET /outages`. It can be open, or
+    resolved within the register's retention period. One that does not touch
+    your account answers `404`, as an unknown reference does. The public
+    status site shows every outage on the register.
 
     Args:
         reference (str):  Example: OUT-4K7P2M.
@@ -141,11 +141,11 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    One outage or planned maintenance window that touches your account,
-    open or resolved (within the register's retention period), in the same
-    shape as each item of `GET /outages`. One that does not touch your
-    account is a 404, as an unknown reference is; the public status site
-    shows every outage on the register.
+    One outage or planned maintenance window that touches your account, in
+    the same shape as each item of `GET /outages`. It can be open, or
+    resolved within the register's retention period. One that does not touch
+    your account answers `404`, as an unknown reference does. The public
+    status site shows every outage on the register.
 
     Args:
         reference (str):  Example: OUT-4K7P2M.
@@ -175,11 +175,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    One outage or planned maintenance window that touches your account,
-    open or resolved (within the register's retention period), in the same
-    shape as each item of `GET /outages`. One that does not touch your
-    account is a 404, as an unknown reference is; the public status site
-    shows every outage on the register.
+    One outage or planned maintenance window that touches your account, in
+    the same shape as each item of `GET /outages`. It can be open, or
+    resolved within the register's retention period. One that does not touch
+    your account answers `404`, as an unknown reference does. The public
+    status site shows every outage on the register.
 
     Args:
         reference (str):  Example: OUT-4K7P2M.
@@ -214,11 +214,11 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    One outage or planned maintenance window that touches your account,
-    open or resolved (within the register's retention period), in the same
-    shape as each item of `GET /outages`. One that does not touch your
-    account is a 404, as an unknown reference is; the public status site
-    shows every outage on the register.
+    One outage or planned maintenance window that touches your account, in
+    the same shape as each item of `GET /outages`. It can be open, or
+    resolved within the register's retention period. One that does not touch
+    your account answers `404`, as an unknown reference does. The public
+    status site shows every outage on the register.
 
     Args:
         reference (str):  Example: OUT-4K7P2M.

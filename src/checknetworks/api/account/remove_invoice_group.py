@@ -101,8 +101,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Remove a group with no services in it. A group that still has services
-    answers `422`: move them to another group, or out of groups, first.
+    Removes a group with no services in it. A group that still has services
+    answers `422`. Move them to another group, or out of groups, first.
 
     Args:
         group_id (UUID):
@@ -140,8 +140,8 @@ def sync(
 
      >**Required Scope(s):** billing:update
 
-    Remove a group with no services in it. A group that still has services
-    answers `422`: move them to another group, or out of groups, first.
+    Removes a group with no services in it. A group that still has services
+    answers `422`. Move them to another group, or out of groups, first.
 
     Args:
         group_id (UUID):
@@ -174,8 +174,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:update
 
-    Remove a group with no services in it. A group that still has services
-    answers `422`: move them to another group, or out of groups, first.
+    Removes a group with no services in it. A group that still has services
+    answers `422`. Move them to another group, or out of groups, first.
 
     Args:
         group_id (UUID):
@@ -213,8 +213,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:update
 
-    Remove a group with no services in it. A group that still has services
-    answers `422`: move them to another group, or out of groups, first.
+    Removes a group with no services in it. A group that still has services
+    answers `422`. Move them to another group, or out of groups, first.
 
     Args:
         group_id (UUID):

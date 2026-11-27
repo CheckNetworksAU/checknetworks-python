@@ -130,10 +130,10 @@ def sync_detailed(
 ) -> Response[Error | PostTicketComplaintAcknowledgeResponse200]:
     """ Acknowledge a Complaint
 
-     Records that the complaint was acknowledged to the consumer, for one
-    acknowledged another way (by phone, say), and sends the acknowledgement
-    again. The first acknowledgement's time stays as `acknowledgedAt`. A
-    ticket that is not a complaint is `409`.
+     Records that the complaint was acknowledged to the consumer. Use it for a
+    complaint acknowledged another way, such as by phone. We send the
+    acknowledgement again. The first acknowledgement's time stays as
+    `acknowledgedAt`. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -169,10 +169,10 @@ def sync(
 ) -> Error | PostTicketComplaintAcknowledgeResponse200 | None:
     """ Acknowledge a Complaint
 
-     Records that the complaint was acknowledged to the consumer, for one
-    acknowledged another way (by phone, say), and sends the acknowledgement
-    again. The first acknowledgement's time stays as `acknowledgedAt`. A
-    ticket that is not a complaint is `409`.
+     Records that the complaint was acknowledged to the consumer. Use it for a
+    complaint acknowledged another way, such as by phone. We send the
+    acknowledgement again. The first acknowledgement's time stays as
+    `acknowledgedAt`. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -203,10 +203,10 @@ async def asyncio_detailed(
 ) -> Response[Error | PostTicketComplaintAcknowledgeResponse200]:
     """ Acknowledge a Complaint
 
-     Records that the complaint was acknowledged to the consumer, for one
-    acknowledged another way (by phone, say), and sends the acknowledgement
-    again. The first acknowledgement's time stays as `acknowledgedAt`. A
-    ticket that is not a complaint is `409`.
+     Records that the complaint was acknowledged to the consumer. Use it for a
+    complaint acknowledged another way, such as by phone. We send the
+    acknowledgement again. The first acknowledgement's time stays as
+    `acknowledgedAt`. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -242,10 +242,10 @@ async def asyncio(
 ) -> Error | PostTicketComplaintAcknowledgeResponse200 | None:
     """ Acknowledge a Complaint
 
-     Records that the complaint was acknowledged to the consumer, for one
-    acknowledged another way (by phone, say), and sends the acknowledgement
-    again. The first acknowledgement's time stays as `acknowledgedAt`. A
-    ticket that is not a complaint is `409`.
+     Records that the complaint was acknowledged to the consumer. Use it for a
+    complaint acknowledged another way, such as by phone. We send the
+    acknowledgement again. The first acknowledgement's time stays as
+    `acknowledgedAt`. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):

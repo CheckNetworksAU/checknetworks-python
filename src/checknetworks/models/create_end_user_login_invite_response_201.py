@@ -26,8 +26,8 @@ T = TypeVar("T", bound="CreateEndUserLoginInviteResponse201")
 class CreateEndUserLoginInviteResponse201:
     """ 
         Attributes:
-            result (EndUserLoginInvite | Unset): An invite to the end user's portal not yet accepted or revoked. One that
-                ran out is listed with `expired` true, so you can resend it.
+            result (EndUserLoginInvite | Unset): An invite to the end user's portal that has not been accepted or revoked.
+                An invite that ran out is listed with `expired` true. You can resend it.
      """
 
     result: EndUserLoginInvite | Unset = UNSET

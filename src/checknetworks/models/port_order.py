@@ -52,10 +52,10 @@ class PortOrder:
 
         Attributes:
             reference (str): The port's reference, as `GET /ports/{reference}` takes it. Example: LNP-7K2M9Q.
-            direction (PortOrderDirection): `in` brings the numbers onto your account; `out` is a number leaving you for
-                another carrier, which our team works with the gaining carrier.
-            numbers (list[str]): The numbers on the port in E.164 digits. A CAT C range keeps its wildcard tail: `#` is 10
-                numbers, `##` is 100. Example: ['61299990001'].
+            direction (PortOrderDirection): `in` brings the numbers onto your account. `out` is a number leaving you for
+                another carrier. Our team works that with the gaining carrier.
+            numbers (list[str]): The numbers on the port, as E.164 digits. A CAT C range keeps its wildcard tail. `#` is 10
+                numbers and `##` is 100. Example: ['61299990001'].
             state (PortState): A number port's real state: the step it is at, not a summary. The same id
                 is a port's `state` on `GET /ports` and its `step.id` on the port webhooks.
                 Each state waits on one party (`waitingOn`):
@@ -81,36 +81,36 @@ class PortOrder:
                 | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
                  Example: ppv_sent.
             state_name (str): The state's name, as the portal shows it. Example: PPV Sent.
-            group (PortOrderGroup): The portal's tab for the port: `active` (in flight), `completed` (`activated` or
-                `ported_away`) or `rejected` (`rejected` or `cancelled`).
+            group (PortOrderGroup): The portal's tab for the port. `active` is in flight. `completed` is `activated` or
+                `ported_away`. `rejected` is `rejected` or `cancelled`.
             waiting_on (None | PortWaitingOnType1 | PortWaitingOnType2Type1 | PortWaitingOnType3Type1): Who the port is
-                waiting on now, so you can tell whether to act or wait: `wholesaler` (you: a verification code to enter), `us`
-                (Check Networks works the next step), `losingCarrier` (the carrier the numbers are leaving, on a port-in) or
-                `gainingCarrier` (the carrier taking the number, on a port-out). Null once the port has finished. See
+                waiting on now, so you can tell whether to act or wait. `wholesaler` is you, for example with a verification
+                code to enter. `us` means we work the next step. `losingCarrier` is the carrier the numbers are leaving, on a
+                port-in. `gainingCarrier` is the carrier taking the number, on a port-out. Null once the port has finished. See
                 `PortState` for the party each state waits on. Example: wholesaler.
             history (list[PortOrderHistoryItem]): What has happened to the port, oldest first, as the portal's port page
                 lists it.
             port_type (None | PortOrderPortTypeType1 | PortOrderPortTypeType2Type1 | PortOrderPortTypeType3Type1 | Unset):
-                The kind of port-in: `CatA` one fixed-line number, `CatC` a list or range of fixed-line numbers, `Mob` a mobile
-                number, `Inbound` a 13, 1300 or 1800 number. Null on a port-out.
+                The kind of port-in. `CatA` is one fixed-line number. `CatC` is a list or range of fixed-line numbers. `Mob` is
+                a mobile number. `Inbound` is a 13, 1300 or 1800 number. Null on a port-out.
             next_step (None | str | Unset): The next step in plain words. Null once the port has finished. Example: Enter
                 the verification code the number's holder was sent..
-            attention (None | str | Unset): Why the port needs a person to look at it, or null: a cutover date passed
-                without the number moving, a verification code that lapsed, or a step that has taken longer than it should.
-                Example: PPV code expired without validation.
+            attention (None | str | Unset): Why the port needs a person to look at it, or null. The reasons are a cutover
+                date that passed without the number moving, a verification code that lapsed, or a step that has taken longer
+                than it should. Example: PPV code expired without validation.
             state_entered_at (datetime.datetime | None | Unset): When the port entered its current state; null once
                 finished.
             requested_at (datetime.datetime | None | Unset):
             preferred_cutover_on (datetime.date | None | Unset): The cutover date you asked for, if any. The carriers set
                 the real one.
-            scheduled_for (datetime.datetime | None | Unset): The booked cutover, once the carriers have set it; on a port-
-                out, the agreed date.
+            scheduled_for (datetime.datetime | None | Unset): The booked cutover, once the carriers have set it. On a port-
+                out, it is the agreed date.
             completed_at (datetime.datetime | None | Unset): When the number went live on our network, or left it on a port-
                 out.
-            status_reason (None | str | Unset): Why the port was rejected, withdrawn or cancelled, in plain words. Null
-                otherwise. Example: The account number does not match the losing carrier's records..
+            status_reason (None | str | Unset): Why the port was rejected, withdrawn or cancelled. Null otherwise. Example:
+                The account number does not match the losing carrier's records..
             port_out_response_code (None | str | Unset): On a port-out, the industry response code we gave the gaining
-                carrier: `000` approved, otherwise the reason it was refused. Null on a port-in. Example: 000.
+                carrier. `000` means approved. Any other code is the reason it was refused. Null on a port-in. Example: 000.
             losing_provider (None | str | Unset): The provider the numbers are leaving, on a port-in. Example: Telstra.
             carrier_reference (None | str | Unset): The losing carrier's reference for the port, once it has one.
             end_user_name (None | str | Unset): The legal holder of the numbers, as given on the request.
@@ -120,8 +120,8 @@ class PortOrder:
             emergency_address_id (None | Unset | UUID): The emergency address the numbers are listed at once live.
             contact (None | PortOrderContactType0 | Unset): Who we email about a port-in. Null on a port-out.
             verification_code (None | PortOrderVerificationCodeType0 | Unset): A mobile port's verification code. Null on
-                every other port. A code lasts 30 minutes; a fresh one can be sent with `POST /ports/{reference}/verification-
-                code`. Five wrong codes per port, counted across every code sent, reject the port.
+                every other port. A code lasts 30 minutes. Send a fresh one with `POST /ports/{reference}/verification-code`.
+                Five wrong codes per port reject the port. We count them across every code sent.
      """
 
     reference: str

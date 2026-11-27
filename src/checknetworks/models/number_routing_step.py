@@ -43,39 +43,39 @@ T = TypeVar("T", bound="NumberRoutingStep")
 
 @_attrs_define
 class NumberRoutingStep:
-    """ One route in a number's routing chain. The first step takes the call; each step with a `failover` hands it to the
-    next step when it fails. A chain has at most 4 steps. A `time_of_day` step picks a destination by the time, and a
-    `geographic` step by where the caller is (13, 1300 and 1800 numbers only); each falls back to `fallback`. Their
-    destinations are plain routes, not another time-of-day or geographic step. A step read back always carries
-    `routeType`, `routeTarget`, `disconnectResponse`, `redirectCallerId`, `label` and `failover`; a step sent needs only
-    `routeType`, and a field left out is read as null (`disconnectResponse` as `hangup`).
+    """ One route in a number's routing chain. The first step takes the call. Each step with a `failover` hands the call to
+    the next step when it fails. A chain has at most 4 steps. A `time_of_day` step picks a destination by the time. A
+    `geographic` step picks one by where the caller is, on 13, 1300 and 1800 numbers only. Each falls back to
+    `fallback`. Their destinations are plain routes, not another time-of-day or geographic step. A step you read back
+    always carries `routeType`, `routeTarget`, `disconnectResponse`, `redirectCallerId`, `label` and `failover`. A step
+    you send needs only `routeType`. A field you leave out is read as null, and `disconnectResponse` as `hangup`.
 
         Attributes:
-            route_type (NumberRoutingStepRouteType): Where this step sends the call. `route_to_server` is set by Check
-                Networks only: a chain that has one is read here but cannot be sent back. `fax2email` needs the number on a fax
-                plan.
-            route_target (None | str | Unset): Per `routeType`: a trunk's `sipUsername` or its `id` (sent as either; read
-                back as the `sipUsername`, or the `id` for a trunk with none, such as an IP-authenticated trunk), a phone
-                number, a SIP URI (`sip:` or `sips:`, not a private or reserved address) or an email address. Null for
-                `disconnected`, `time_of_day` and `geographic`. A phone number is never 000, 112 or 106, in any form (`+61000`,
-                `0061112`, `1831000`): that is a `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
+            route_type (NumberRoutingStepRouteType): Where this step sends the call. Only we set `route_to_server`. You can
+                read a chain that has one, but you cannot send it back. `fax2email` needs the number on a fax plan.
+            route_target (None | str | Unset): What it holds depends on `routeType`. It is a trunk's `sipUsername` or its
+                `id`, a phone number, a SIP URI, or an email address. You can send either the `sipUsername` or the `id` of a
+                trunk. It reads back as the `sipUsername`, or the `id` for a trunk with none, such as an IP-authenticated trunk.
+                A SIP URI starts `sip:` or `sips:` and is not a private or reserved address. Null for `disconnected`,
+                `time_of_day` and `geographic`. A phone number is never 000, 112 or 106, in any form (`+61000`, `0061112`,
+                `1831000`). That is a `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
             disconnect_response (None | NumberRoutingStepDisconnectResponseType1 |
                 NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1 | Unset): For
-                `disconnected`: what the caller hears. `hangup` when you send none. Null for every other route type.
+                `disconnected`, what the caller hears. It is `hangup` when you send none. Null for every other route type.
             redirect_caller_id (None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1
-                | NumberRoutingStepRedirectCallerIdType3Type1 | Unset): For `redirect`: the caller ID the forwarded call shows,
-                the original caller's (the default) or this number. Null for every other route type.
+                | NumberRoutingStepRedirectCallerIdType3Type1 | Unset): For `redirect`, the caller ID the forwarded call shows.
+                It is the original caller's (the default) or this number. Null for every other route type.
             label (None | str | Unset): Your name for this step; null for none.
             failover (None | NumberRoutingStepFailoverType0 | Unset): When the call moves on to the next step. Null on the
                 last step, and on a step that never fails over.
-            timezone (NumberRoutingStepTimezone | Unset): For `time_of_day`, required there and only there; the time zone
-                its windows are in.
-            windows (list[NumberRoutingStepWindowsItem] | Unset): For `time_of_day`, required there and only there; checked
-                in order, the first match takes the call.
-            rules (list[NumberRoutingStepRulesItem] | Unset): For `geographic`, required there and only there; checked in
-                order, the first match takes the call.
-            fallback (NumberRoutingStepFallback | Unset): For `time_of_day` and `geographic`, required there; where the call
-                goes when no window or rule matches.
+            timezone (NumberRoutingStepTimezone | Unset): The time zone its windows are in. Required for `time_of_day`, and
+                only there.
+            windows (list[NumberRoutingStepWindowsItem] | Unset): Required for `time_of_day`, and only there. We check them
+                in order, and the first match takes the call.
+            rules (list[NumberRoutingStepRulesItem] | Unset): Required for `geographic`, and only there. We check them in
+                order, and the first match takes the call.
+            fallback (NumberRoutingStepFallback | Unset): Where the call goes when no window or rule matches. Required for
+                `time_of_day` and `geographic`.
      """
 
     route_type: NumberRoutingStepRouteType

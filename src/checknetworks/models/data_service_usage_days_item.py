@@ -24,7 +24,7 @@ T = TypeVar("T", bound="DataServiceUsageDaysItem")
 class DataServiceUsageDaysItem:
     """ 
         Attributes:
-            date (datetime.date): The day, on the same zone as `from`. Example: 2026-10-01.
+            date (datetime.date): The day, in the same zone as `from`. Example: 2026-10-01.
             download_bytes (int):
             upload_bytes (int):
      """

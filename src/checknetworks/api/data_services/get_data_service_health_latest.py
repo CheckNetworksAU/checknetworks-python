@@ -100,8 +100,9 @@ def sync_detailed(
 ) -> Response[Error | GetDataServiceHealthLatestResponse200]:
     """ Get a Service's Latest Health Report
 
-     The service's newest health report, pending or complete, in the same
-    shape on every network. `404` when none has been asked for.
+     Returns the service's newest health report, pending or complete, in the
+    same shape on every network. It is `404` when no report has been asked
+    for.
 
     Args:
         ref (str):
@@ -134,8 +135,9 @@ def sync(
 ) -> Error | GetDataServiceHealthLatestResponse200 | None:
     """ Get a Service's Latest Health Report
 
-     The service's newest health report, pending or complete, in the same
-    shape on every network. `404` when none has been asked for.
+     Returns the service's newest health report, pending or complete, in the
+    same shape on every network. It is `404` when no report has been asked
+    for.
 
     Args:
         ref (str):
@@ -163,8 +165,9 @@ async def asyncio_detailed(
 ) -> Response[Error | GetDataServiceHealthLatestResponse200]:
     """ Get a Service's Latest Health Report
 
-     The service's newest health report, pending or complete, in the same
-    shape on every network. `404` when none has been asked for.
+     Returns the service's newest health report, pending or complete, in the
+    same shape on every network. It is `404` when no report has been asked
+    for.
 
     Args:
         ref (str):
@@ -197,8 +200,9 @@ async def asyncio(
 ) -> Error | GetDataServiceHealthLatestResponse200 | None:
     """ Get a Service's Latest Health Report
 
-     The service's newest health report, pending or complete, in the same
-    shape on every network. `404` when none has been asked for.
+     Returns the service's newest health report, pending or complete, in the
+    same shape on every network. It is `404` when no report has been asked
+    for.
 
     Args:
         ref (str):

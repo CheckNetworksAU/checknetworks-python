@@ -248,13 +248,19 @@ def sync_detailed(
 
      >**Required Scope(s):** data:read
 
-    Also returns the official address details. Kinetix's own answer: a bare
-    array of addresses, without a `results` wrapper.
+    Finds the nbn Location ID (LOC #) for an address. It also returns the
+    official address details. The answer is a bare array of addresses, without
+    a `results` wrapper, in nbn's own shape.
 
-    Supply at least one of: a `gnaf` ID, a `fullText` address string,
-    `latitude`+`longitude` coordinates, or physical address fields (where
-    `postcode` or `stateTerritoryCode` is mandatory). Unsupported parameter
-    combinations return `400 Bad Request` with the reason.
+    Send at least one of these:
+
+    - A `gnaf` ID.
+    - A `fullText` address string.
+    - `latitude` and `longitude` coordinates.
+    - Physical address fields, with `postcode` or `stateTerritoryCode`.
+
+    A parameter combination we do not support returns `400 Bad Request` with
+    the reason.
 
     Args:
         secondary_complex_name (str | Unset):
@@ -373,13 +379,19 @@ def sync(
 
      >**Required Scope(s):** data:read
 
-    Also returns the official address details. Kinetix's own answer: a bare
-    array of addresses, without a `results` wrapper.
+    Finds the nbn Location ID (LOC #) for an address. It also returns the
+    official address details. The answer is a bare array of addresses, without
+    a `results` wrapper, in nbn's own shape.
 
-    Supply at least one of: a `gnaf` ID, a `fullText` address string,
-    `latitude`+`longitude` coordinates, or physical address fields (where
-    `postcode` or `stateTerritoryCode` is mandatory). Unsupported parameter
-    combinations return `400 Bad Request` with the reason.
+    Send at least one of these:
+
+    - A `gnaf` ID.
+    - A `fullText` address string.
+    - `latitude` and `longitude` coordinates.
+    - Physical address fields, with `postcode` or `stateTerritoryCode`.
+
+    A parameter combination we do not support returns `400 Bad Request` with
+    the reason.
 
     Args:
         secondary_complex_name (str | Unset):
@@ -493,13 +505,19 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** data:read
 
-    Also returns the official address details. Kinetix's own answer: a bare
-    array of addresses, without a `results` wrapper.
+    Finds the nbn Location ID (LOC #) for an address. It also returns the
+    official address details. The answer is a bare array of addresses, without
+    a `results` wrapper, in nbn's own shape.
 
-    Supply at least one of: a `gnaf` ID, a `fullText` address string,
-    `latitude`+`longitude` coordinates, or physical address fields (where
-    `postcode` or `stateTerritoryCode` is mandatory). Unsupported parameter
-    combinations return `400 Bad Request` with the reason.
+    Send at least one of these:
+
+    - A `gnaf` ID.
+    - A `fullText` address string.
+    - `latitude` and `longitude` coordinates.
+    - Physical address fields, with `postcode` or `stateTerritoryCode`.
+
+    A parameter combination we do not support returns `400 Bad Request` with
+    the reason.
 
     Args:
         secondary_complex_name (str | Unset):
@@ -618,13 +636,19 @@ async def asyncio(
 
      >**Required Scope(s):** data:read
 
-    Also returns the official address details. Kinetix's own answer: a bare
-    array of addresses, without a `results` wrapper.
+    Finds the nbn Location ID (LOC #) for an address. It also returns the
+    official address details. The answer is a bare array of addresses, without
+    a `results` wrapper, in nbn's own shape.
 
-    Supply at least one of: a `gnaf` ID, a `fullText` address string,
-    `latitude`+`longitude` coordinates, or physical address fields (where
-    `postcode` or `stateTerritoryCode` is mandatory). Unsupported parameter
-    combinations return `400 Bad Request` with the reason.
+    Send at least one of these:
+
+    - A `gnaf` ID.
+    - A `fullText` address string.
+    - `latitude` and `longitude` coordinates.
+    - Physical address fields, with `postcode` or `stateTerritoryCode`.
+
+    A parameter combination we do not support returns `400 Bad Request` with
+    the reason.
 
     Args:
         secondary_complex_name (str | Unset):

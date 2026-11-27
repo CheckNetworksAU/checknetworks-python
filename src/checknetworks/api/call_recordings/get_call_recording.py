@@ -103,9 +103,9 @@ def sync_detailed(
 
      >**Required Scope(s):** recordings:read
 
-    One recording, with `downloadUrl`: a link to the audio that works for
-    **5 minutes**. Fetch the recording again for a fresh link. Every fetch is
-    audited with the API key that made it.
+    Returns one recording, with `downloadUrl`. That is a link to the audio that
+    works for **5 minutes**. Fetch the recording again for a fresh link. We
+    audit every fetch with the API key that made it.
 
     Another account's recording, an unknown id and a recording whose audio is
     no longer stored all answer `404`.
@@ -143,9 +143,9 @@ def sync(
 
      >**Required Scope(s):** recordings:read
 
-    One recording, with `downloadUrl`: a link to the audio that works for
-    **5 minutes**. Fetch the recording again for a fresh link. Every fetch is
-    audited with the API key that made it.
+    Returns one recording, with `downloadUrl`. That is a link to the audio that
+    works for **5 minutes**. Fetch the recording again for a fresh link. We
+    audit every fetch with the API key that made it.
 
     Another account's recording, an unknown id and a recording whose audio is
     no longer stored all answer `404`.
@@ -178,9 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** recordings:read
 
-    One recording, with `downloadUrl`: a link to the audio that works for
-    **5 minutes**. Fetch the recording again for a fresh link. Every fetch is
-    audited with the API key that made it.
+    Returns one recording, with `downloadUrl`. That is a link to the audio that
+    works for **5 minutes**. Fetch the recording again for a fresh link. We
+    audit every fetch with the API key that made it.
 
     Another account's recording, an unknown id and a recording whose audio is
     no longer stored all answer `404`.
@@ -218,9 +218,9 @@ async def asyncio(
 
      >**Required Scope(s):** recordings:read
 
-    One recording, with `downloadUrl`: a link to the audio that works for
-    **5 minutes**. Fetch the recording again for a fresh link. Every fetch is
-    audited with the API key that made it.
+    Returns one recording, with `downloadUrl`. That is a link to the audio that
+    works for **5 minutes**. Fetch the recording again for a fresh link. We
+    audit every fetch with the API key that made it.
 
     Another account's recording, an unknown id and a recording whose audio is
     no longer stored all answer `404`.

@@ -20,7 +20,7 @@ T = TypeVar("T", bound="TrunkCredential")
 
 @_attrs_define
 class TrunkCredential:
-    """ A trunk's SIP digest credential, with its password in plain text. Store the password securely: the answers that
+    """ A trunk's SIP digest credential, with its password in plain text. Store the password securely. The answers that
     carry it are not cached.
 
         Attributes:

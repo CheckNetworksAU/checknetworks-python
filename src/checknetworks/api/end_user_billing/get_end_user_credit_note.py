@@ -102,7 +102,7 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One credit note you issued to an end user, with its lines.
+    Returns one credit note you issued to an end user, with its lines.
 
     Args:
         credit_note_id (str):
@@ -137,7 +137,7 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    One credit note you issued to an end user, with its lines.
+    Returns one credit note you issued to an end user, with its lines.
 
     Args:
         credit_note_id (str):
@@ -167,7 +167,7 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    One credit note you issued to an end user, with its lines.
+    Returns one credit note you issued to an end user, with its lines.
 
     Args:
         credit_note_id (str):
@@ -202,7 +202,7 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    One credit note you issued to an end user, with its lines.
+    Returns one credit note you issued to an end user, with its lines.
 
     Args:
         credit_note_id (str):

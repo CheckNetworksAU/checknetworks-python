@@ -37,8 +37,8 @@ class WebhookDegradationData:
             url (str): The degradation on the public status page.
             your_affected_service_count (int): Your live data services at the affected POIs.
             impact (None | str | Unset): What customers may notice until the capacity is added.
-            expected_resolution_at (datetime.datetime | None | Unset): When we expect the extra capacity to be in place;
-                null until we have a date.
+            expected_resolution_at (datetime.datetime | None | Unset): When we expect the extra capacity to be in place.
+                Null until we have a date.
             resolved_at (datetime.datetime | None | Unset):
      """
 

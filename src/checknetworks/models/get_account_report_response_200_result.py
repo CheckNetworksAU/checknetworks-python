@@ -31,9 +31,9 @@ class GetAccountReportResponse200Result:
             label (str):  Example: Usage Summary.
             title (str):
             subtitle (str): The period or as-at date the report covers.
-            from_ (datetime.date | None): The window's first day; `null` for a report that is as at now.
+            from_ (datetime.date | None): The window's first day. `null` for a report that is as at now.
             to (datetime.date | None):
-            as_at (datetime.date | None): The day `aged_receivables` is as at; `null` for every other report.
+            as_at (datetime.date | None): The day `aged_receivables` is as at. `null` for every other report.
             currency (str):  Example: AUD.
             kpis (list[GetAccountReportResponse200ResultKpisItem]):
             sections (list[GetAccountReportResponse200ResultSectionsItem]):

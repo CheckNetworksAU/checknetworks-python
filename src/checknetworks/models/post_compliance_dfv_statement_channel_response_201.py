@@ -26,7 +26,7 @@ class PostComplianceDfvStatementChannelResponse201:
     """ 
         Attributes:
             result (DfvSupportChannel): A way for an affected person to reach you (s18). The statement needs at
-                least two different types, and one that reaches a person.
+                least two different types. At least one must reach a person.
      """
 
     result: DfvSupportChannel

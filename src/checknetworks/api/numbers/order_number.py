@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.order_number_body import OrderNumberBody
 from ...models.order_number_response_202 import OrderNumberResponse202
+from ...types import UNSET, Unset
 from typing import cast
 
 
@@ -18,11 +19,12 @@ from typing import cast
 def _get_kwargs(
     *,
     body: OrderNumberBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
-    headers["Idempotency-Key"] = idempotency_key
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
 
 
@@ -127,7 +129,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OrderNumberResponse202]:
     """ Order a Number
@@ -136,32 +138,38 @@ def sync_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Order a number, or a block of 10 or 100, as the portal's Order Numbers page
-    does. Say the type and, for a geographic number, the area (`szu`, from
-    `GET /numbers/areas`), and where it goes: a trunk and the emergency
-    address it is listed at, or `spare: true` to keep it on no service, routed
-    to Disconnected until you route it.
+    Orders a number, or a block of 10 or 100, as the portal's Order Numbers
+    page does. Send the type. For a geographic number, send the area too. That
+    is the `szu`, from `GET /numbers/areas`. Then say where the number goes.
+    Send a trunk and the emergency address it is listed at. Or send
+    `spare: true` to keep it on no service, routed to Disconnected until you
+    route it.
 
-    Which number: a `holdId` from `POST /numbers/holds` orders the number you
-    held; an `offerId` from `GET /numbers/available` orders a number our
-    supplier offered, which is bought now; neither takes the next number (or
-    the first complete block) we hold. If an order buys a supplier number and
-    then cannot be placed (say, the trunk's account is on credit hold), the
-    `422` carries `error.holdId` and `error.heldUntil`: fix the cause and order
-    again with that `holdId`, and the number you bought is used, not bought
-    again.
+    To pick the number:
 
-    With `bundle`, the order is recorded as a `draft` in that bundle and
-    nothing is allocated until the bundle is released. A bundle that has been
-    submitted takes nothing more, and a bundle's numbers are always ones we
-    hold, on a trunk.
+    - A `holdId` from `POST /numbers/holds` orders the number you held.
+    - An `offerId` from `GET /numbers/available` orders a number offered
+      where we hold none. It is ordered for you now.
+    - With neither, you get the next number we hold, or the first complete
+      block.
 
-    The order is set up in the background: the answer is `202` with the order
-    and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders twice.
+    If an order takes an offered number and then cannot be placed, the `422`
+    carries `error.holdId` and `error.heldUntil`. This happens, for example,
+    when the trunk's account is on credit hold. Fix the cause and order again
+    with that `holdId`. That order takes the same number.
+
+    With `bundle`, the order is recorded as a `draft` in that bundle. Nothing
+    is allocated until the bundle is released. A bundle that has been
+    submitted takes nothing more. A bundle's numbers are always ones we hold,
+    on a trunk.
+
+    We set the order up in the background. The call answers `202` with the
+    order and a `Location` to read it from. Poll it until it is `completed` or
+    `failed`. The `Idempotency-Key` is required, so a retry never orders
+    twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OrderNumberBody):
 
     Raises:
@@ -189,7 +197,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OrderNumberResponse202 | None:
     """ Order a Number
@@ -198,32 +206,38 @@ def sync(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Order a number, or a block of 10 or 100, as the portal's Order Numbers page
-    does. Say the type and, for a geographic number, the area (`szu`, from
-    `GET /numbers/areas`), and where it goes: a trunk and the emergency
-    address it is listed at, or `spare: true` to keep it on no service, routed
-    to Disconnected until you route it.
+    Orders a number, or a block of 10 or 100, as the portal's Order Numbers
+    page does. Send the type. For a geographic number, send the area too. That
+    is the `szu`, from `GET /numbers/areas`. Then say where the number goes.
+    Send a trunk and the emergency address it is listed at. Or send
+    `spare: true` to keep it on no service, routed to Disconnected until you
+    route it.
 
-    Which number: a `holdId` from `POST /numbers/holds` orders the number you
-    held; an `offerId` from `GET /numbers/available` orders a number our
-    supplier offered, which is bought now; neither takes the next number (or
-    the first complete block) we hold. If an order buys a supplier number and
-    then cannot be placed (say, the trunk's account is on credit hold), the
-    `422` carries `error.holdId` and `error.heldUntil`: fix the cause and order
-    again with that `holdId`, and the number you bought is used, not bought
-    again.
+    To pick the number:
 
-    With `bundle`, the order is recorded as a `draft` in that bundle and
-    nothing is allocated until the bundle is released. A bundle that has been
-    submitted takes nothing more, and a bundle's numbers are always ones we
-    hold, on a trunk.
+    - A `holdId` from `POST /numbers/holds` orders the number you held.
+    - An `offerId` from `GET /numbers/available` orders a number offered
+      where we hold none. It is ordered for you now.
+    - With neither, you get the next number we hold, or the first complete
+      block.
 
-    The order is set up in the background: the answer is `202` with the order
-    and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders twice.
+    If an order takes an offered number and then cannot be placed, the `422`
+    carries `error.holdId` and `error.heldUntil`. This happens, for example,
+    when the trunk's account is on credit hold. Fix the cause and order again
+    with that `holdId`. That order takes the same number.
+
+    With `bundle`, the order is recorded as a `draft` in that bundle. Nothing
+    is allocated until the bundle is released. A bundle that has been
+    submitted takes nothing more. A bundle's numbers are always ones we hold,
+    on a trunk.
+
+    We set the order up in the background. The call answers `202` with the
+    order and a `Location` to read it from. Poll it until it is `completed` or
+    `failed`. The `Idempotency-Key` is required, so a retry never orders
+    twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OrderNumberBody):
 
     Raises:
@@ -246,7 +260,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OrderNumberResponse202]:
     """ Order a Number
@@ -255,32 +269,38 @@ async def asyncio_detailed(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Order a number, or a block of 10 or 100, as the portal's Order Numbers page
-    does. Say the type and, for a geographic number, the area (`szu`, from
-    `GET /numbers/areas`), and where it goes: a trunk and the emergency
-    address it is listed at, or `spare: true` to keep it on no service, routed
-    to Disconnected until you route it.
+    Orders a number, or a block of 10 or 100, as the portal's Order Numbers
+    page does. Send the type. For a geographic number, send the area too. That
+    is the `szu`, from `GET /numbers/areas`. Then say where the number goes.
+    Send a trunk and the emergency address it is listed at. Or send
+    `spare: true` to keep it on no service, routed to Disconnected until you
+    route it.
 
-    Which number: a `holdId` from `POST /numbers/holds` orders the number you
-    held; an `offerId` from `GET /numbers/available` orders a number our
-    supplier offered, which is bought now; neither takes the next number (or
-    the first complete block) we hold. If an order buys a supplier number and
-    then cannot be placed (say, the trunk's account is on credit hold), the
-    `422` carries `error.holdId` and `error.heldUntil`: fix the cause and order
-    again with that `holdId`, and the number you bought is used, not bought
-    again.
+    To pick the number:
 
-    With `bundle`, the order is recorded as a `draft` in that bundle and
-    nothing is allocated until the bundle is released. A bundle that has been
-    submitted takes nothing more, and a bundle's numbers are always ones we
-    hold, on a trunk.
+    - A `holdId` from `POST /numbers/holds` orders the number you held.
+    - An `offerId` from `GET /numbers/available` orders a number offered
+      where we hold none. It is ordered for you now.
+    - With neither, you get the next number we hold, or the first complete
+      block.
 
-    The order is set up in the background: the answer is `202` with the order
-    and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders twice.
+    If an order takes an offered number and then cannot be placed, the `422`
+    carries `error.holdId` and `error.heldUntil`. This happens, for example,
+    when the trunk's account is on credit hold. Fix the cause and order again
+    with that `holdId`. That order takes the same number.
+
+    With `bundle`, the order is recorded as a `draft` in that bundle. Nothing
+    is allocated until the bundle is released. A bundle that has been
+    submitted takes nothing more. A bundle's numbers are always ones we hold,
+    on a trunk.
+
+    We set the order up in the background. The call answers `202` with the
+    order and a `Location` to read it from. Poll it until it is `completed` or
+    `failed`. The `Idempotency-Key` is required, so a retry never orders
+    twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OrderNumberBody):
 
     Raises:
@@ -308,7 +328,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
-    idempotency_key: str,
+    idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OrderNumberResponse202 | None:
     """ Order a Number
@@ -317,32 +337,38 @@ async def asyncio(
 
     Limit: 30 per minute for the account (carrier write).
 
-    Order a number, or a block of 10 or 100, as the portal's Order Numbers page
-    does. Say the type and, for a geographic number, the area (`szu`, from
-    `GET /numbers/areas`), and where it goes: a trunk and the emergency
-    address it is listed at, or `spare: true` to keep it on no service, routed
-    to Disconnected until you route it.
+    Orders a number, or a block of 10 or 100, as the portal's Order Numbers
+    page does. Send the type. For a geographic number, send the area too. That
+    is the `szu`, from `GET /numbers/areas`. Then say where the number goes.
+    Send a trunk and the emergency address it is listed at. Or send
+    `spare: true` to keep it on no service, routed to Disconnected until you
+    route it.
 
-    Which number: a `holdId` from `POST /numbers/holds` orders the number you
-    held; an `offerId` from `GET /numbers/available` orders a number our
-    supplier offered, which is bought now; neither takes the next number (or
-    the first complete block) we hold. If an order buys a supplier number and
-    then cannot be placed (say, the trunk's account is on credit hold), the
-    `422` carries `error.holdId` and `error.heldUntil`: fix the cause and order
-    again with that `holdId`, and the number you bought is used, not bought
-    again.
+    To pick the number:
 
-    With `bundle`, the order is recorded as a `draft` in that bundle and
-    nothing is allocated until the bundle is released. A bundle that has been
-    submitted takes nothing more, and a bundle's numbers are always ones we
-    hold, on a trunk.
+    - A `holdId` from `POST /numbers/holds` orders the number you held.
+    - An `offerId` from `GET /numbers/available` orders a number offered
+      where we hold none. It is ordered for you now.
+    - With neither, you get the next number we hold, or the first complete
+      block.
 
-    The order is set up in the background: the answer is `202` with the order
-    and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders twice.
+    If an order takes an offered number and then cannot be placed, the `422`
+    carries `error.holdId` and `error.heldUntil`. This happens, for example,
+    when the trunk's account is on credit hold. Fix the cause and order again
+    with that `holdId`. That order takes the same number.
+
+    With `bundle`, the order is recorded as a `draft` in that bundle. Nothing
+    is allocated until the bundle is released. A bundle that has been
+    submitted takes nothing more. A bundle's numbers are always ones we hold,
+    on a trunk.
+
+    We set the order up in the background. The call answers `202` with the
+    order and a `Location` to read it from. Poll it until it is `completed` or
+    `failed`. The `Idempotency-Key` is required, so a retry never orders
+    twice.
 
     Args:
-        idempotency_key (str):
+        idempotency_key (str | Unset):
         body (OrderNumberBody):
 
     Raises:

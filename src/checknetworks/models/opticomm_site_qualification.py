@@ -24,18 +24,19 @@ T = TypeVar("T", bound="OpticommSiteQualification")
 
 @_attrs_define
 class OpticommSiteQualification:
-    """ The carrier's own npis-service-qualification `SiteQualification` document — an integration built against Opticomm
-    reads it unchanged. Served from Check Networks' qualification cache (fresh until 01:00 Sydney the next day); a
+    """ The carrier's own npis-service-qualification `SiteQualification` document. An integration built against Opticomm
+    reads it unchanged. We serve it from our qualification cache, which is fresh until 01:00 Sydney the next day. A
     request carrying `customerAuthorityDate` is always answered live. `href` points at this API's own resources.
 
         Attributes:
             id (str | Unset): The qualified Opticomm Property ID (OPC #). Example: OPC000000016441.
             href (str | Unset): This qualification on this API. Example:
                 https://api.checknetworks.com/opticomm/singleSiteQualification/OPC000000016441.
-            site_restriction (OpticommSiteRestriction | Unset): The qualification body — the property's serviceability,
-                features, charges, boundaries, NTD/port inventory and technology, exactly as the carrier answers them. Upstream
-                resource links that do not resolve here (`supportingProduct[].href`, `supportingResource[].href`, product
-                catalog hrefs) are omitted; `siteRestriction.href` points at this API's own address resource.
+            site_restriction (OpticommSiteRestriction | Unset): The qualification body. It holds the property's
+                serviceability, features, charges, boundaries, NTD/port inventory and technology, exactly as the carrier answers
+                them. We omit upstream resource links that do not resolve here. They are `supportingProduct[].href`,
+                `supportingResource[].href` and product catalog hrefs. `siteRestriction.href` points at this API's own address
+                resource.
             base_type (str | Unset):
             schema_location (str | Unset):
      """

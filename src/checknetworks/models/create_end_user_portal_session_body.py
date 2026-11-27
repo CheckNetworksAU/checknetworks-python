@@ -30,10 +30,10 @@ class CreateEndUserPortalSessionBody:
             portal_user (UUID): The login to sign in as, by its `id` (a uuid) from List End-User Logins.
             landing (CreateEndUserPortalSessionBodyLanding | Unset): The page the link opens. Default: 'dashboard'.
             invoice_id (str | Unset): The bill to open, by its `id` (a ULID) on the end-user invoice calls. Required for
-                `bill`, and only taken with it. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
+                `bill`, and we take it only with `bill`. Example: 01jd3z6r9k2m4n8p0q5s7t1v3w.
             assignment_id (UUID | Unset): The service to open, by its `assignmentId` (a uuid) from List an End User's
-                Services. Required for `service`, and only taken with it.
-            return_url (None | str | Unset): (Optional) Where to send the end user once signed in, instead of `landing`. An
+                Services. Required for `service`, and we take it only with `service`.
+            return_url (None | str | Unset): Optional. Where to send the end user once signed in, instead of `landing`. An
                 `https` URL on your own website's host or your end-user portal's domain. Example:
                 https://www.example.com.au/account/paid.
      """

@@ -124,14 +124,14 @@ def sync_detailed(
 
     Ask to present a number your account does not hold as a trunk's caller
     ID. Send `multipart/form-data` with the number, why you need it, and
-    proof that you may use it (a PDF, PNG or JPEG up to 8 MB, such as a
-    recent bill for the number). We review it and email the account's
-    technical contact, or its notification address, with the outcome; the
-    decision also sends `callerId.statusChanged`.
+    proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
+    such as a recent bill for the number. We review it and email the
+    account's technical contact, or its notification address, with the
+    outcome. The decision also sends `callerId.statusChanged`.
 
-    A 422 on `number` means a 13, 1300, 1800 or 1900 number (never
-    presentable), a number your account can already present, or one with a
-    request already pending.
+    A 422 on `number` means one of three things. The number is a 13, 1300,
+    1800 or 1900 number, which can never be presented. Or your account can
+    already present it. Or a request for it is already pending.
 
     Args:
         idempotency_key (str | Unset):
@@ -171,14 +171,14 @@ def sync(
 
     Ask to present a number your account does not hold as a trunk's caller
     ID. Send `multipart/form-data` with the number, why you need it, and
-    proof that you may use it (a PDF, PNG or JPEG up to 8 MB, such as a
-    recent bill for the number). We review it and email the account's
-    technical contact, or its notification address, with the outcome; the
-    decision also sends `callerId.statusChanged`.
+    proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
+    such as a recent bill for the number. We review it and email the
+    account's technical contact, or its notification address, with the
+    outcome. The decision also sends `callerId.statusChanged`.
 
-    A 422 on `number` means a 13, 1300, 1800 or 1900 number (never
-    presentable), a number your account can already present, or one with a
-    request already pending.
+    A 422 on `number` means one of three things. The number is a 13, 1300,
+    1800 or 1900 number, which can never be presented. Or your account can
+    already present it. Or a request for it is already pending.
 
     Args:
         idempotency_key (str | Unset):
@@ -213,14 +213,14 @@ async def asyncio_detailed(
 
     Ask to present a number your account does not hold as a trunk's caller
     ID. Send `multipart/form-data` with the number, why you need it, and
-    proof that you may use it (a PDF, PNG or JPEG up to 8 MB, such as a
-    recent bill for the number). We review it and email the account's
-    technical contact, or its notification address, with the outcome; the
-    decision also sends `callerId.statusChanged`.
+    proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
+    such as a recent bill for the number. We review it and email the
+    account's technical contact, or its notification address, with the
+    outcome. The decision also sends `callerId.statusChanged`.
 
-    A 422 on `number` means a 13, 1300, 1800 or 1900 number (never
-    presentable), a number your account can already present, or one with a
-    request already pending.
+    A 422 on `number` means one of three things. The number is a 13, 1300,
+    1800 or 1900 number, which can never be presented. Or your account can
+    already present it. Or a request for it is already pending.
 
     Args:
         idempotency_key (str | Unset):
@@ -260,14 +260,14 @@ async def asyncio(
 
     Ask to present a number your account does not hold as a trunk's caller
     ID. Send `multipart/form-data` with the number, why you need it, and
-    proof that you may use it (a PDF, PNG or JPEG up to 8 MB, such as a
-    recent bill for the number). We review it and email the account's
-    technical contact, or its notification address, with the outcome; the
-    decision also sends `callerId.statusChanged`.
+    proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
+    such as a recent bill for the number. We review it and email the
+    account's technical contact, or its notification address, with the
+    outcome. The decision also sends `callerId.statusChanged`.
 
-    A 422 on `number` means a 13, 1300, 1800 or 1900 number (never
-    presentable), a number your account can already present, or one with a
-    request already pending.
+    A 422 on `number` means one of three things. The number is a 13, 1300,
+    1800 or 1900 number, which can never be presented. Or your account can
+    already present it. Or a request for it is already pending.
 
     Args:
         idempotency_key (str | Unset):

@@ -21,8 +21,8 @@ T = TypeVar("T", bound="ListRetailUnpricedResponse200ResultsItemProposedPriceTyp
 
 @_attrs_define
 class ListRetailUnpricedResponse200ResultsItemProposedPriceType0:
-    """ The default markup's price, ex-GST with its GST under the product's GST treatment (none on a GST-free product), as
-    the price it becomes when accepted. Null when nothing prices it.
+    """ The default markup's price, which becomes the product's price when you accept it. It gives the price ex-GST and its
+    GST under the product's GST treatment. A GST-free product has no GST. It is null when nothing prices the product.
 
         Attributes:
             price_ex_gst (str | Unset):  Example: 63.70.

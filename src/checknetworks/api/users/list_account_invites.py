@@ -122,9 +122,10 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    The staff invitations not yet accepted, newest first, expired ones
-    included (`status: expired`) so you can resend them. `POST /account/users`
-    sends one, and its `inviteId` is the `id` here. Partner invitations are under `/partners/invites`.
+    Returns the staff invitations not yet accepted, newest first. Expired ones
+    are included, with `status: expired`, so you can resend them.
+    `POST /account/users` sends one, and its `inviteId` is the `id` here.
+    Partner invitations are under `/partners/invites`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -162,9 +163,10 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    The staff invitations not yet accepted, newest first, expired ones
-    included (`status: expired`) so you can resend them. `POST /account/users`
-    sends one, and its `inviteId` is the `id` here. Partner invitations are under `/partners/invites`.
+    Returns the staff invitations not yet accepted, newest first. Expired ones
+    are included, with `status: expired`, so you can resend them.
+    `POST /account/users` sends one, and its `inviteId` is the `id` here.
+    Partner invitations are under `/partners/invites`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -197,9 +199,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    The staff invitations not yet accepted, newest first, expired ones
-    included (`status: expired`) so you can resend them. `POST /account/users`
-    sends one, and its `inviteId` is the `id` here. Partner invitations are under `/partners/invites`.
+    Returns the staff invitations not yet accepted, newest first. Expired ones
+    are included, with `status: expired`, so you can resend them.
+    `POST /account/users` sends one, and its `inviteId` is the `id` here.
+    Partner invitations are under `/partners/invites`.
 
     Args:
         page (int | Unset):  Default: 1.
@@ -237,9 +240,10 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    The staff invitations not yet accepted, newest first, expired ones
-    included (`status: expired`) so you can resend them. `POST /account/users`
-    sends one, and its `inviteId` is the `id` here. Partner invitations are under `/partners/invites`.
+    Returns the staff invitations not yet accepted, newest first. Expired ones
+    are included, with `status: expired`, so you can resend them.
+    `POST /account/users` sends one, and its `inviteId` is the `id` here.
+    Partner invitations are under `/partners/invites`.
 
     Args:
         page (int | Unset):  Default: 1.

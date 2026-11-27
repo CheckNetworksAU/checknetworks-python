@@ -28,10 +28,10 @@ class InvoiceDispute:
 
         Attributes:
             id (UUID | Unset): The dispute's public id.
-            invoice_id (str | Unset): The invoice's `id` (a ULID), as `GET /account/invoices` gives it.
+            invoice_id (str | Unset): The invoice's `id`, which is a ULID, as `GET /account/invoices` gives it.
             invoice_number (None | str | Unset):
-            line_id (None | Unset | UUID): The line disputed, by its public id as the invoice's `lineItems[].id`, or null
-                for the invoice as a whole.
+            line_id (None | Unset | UUID): The line disputed, by its public id, which is the invoice's `lineItems[].id`.
+                Null for the invoice as a whole.
             line_description (None | str | Unset):
             status (str | Unset): Where the dispute is up to, as the portal shows it.
             amount (str | Unset): The amount disputed, with GST. Example: 45.00.

@@ -135,21 +135,30 @@ def sync_detailed(
     """ Register a Webhook Endpoint
 
      Registers an HTTPS endpoint to receive event notifications. The
-    response includes the endpoint's `secret` **once** — store it; it is
-    not readable afterwards (it can be rotated via PATCH). The secret is
-    the HMAC key for the `X-CN-Signature` body signature on every
-    delivery. It is never sent itself: check the signature, not a header.
+    response includes the endpoint's `secret` **once**. Store it, because
+    you cannot read it afterwards. You can rotate it with `PATCH`. The secret
+    is the HMAC key for the `X-CN-Signature` body signature on every
+    delivery. We never send the secret itself, so check the signature, not a
+    header.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
-    when you register it (a private, loopback or link-local address, or a
-    name that does not resolve, is refused with `422`). An account can
+    when you register it. We refuse a private, loopback or link-local
+    address, or a name that does not resolve, with `422`. An account can
     register at most 25 endpoints.
 
-    A URL the account already has is a `409` whose `error.existingWebhookId`
-    names the endpoint: change its events with `PATCH /webhooks/{webhookId}`,
-    or get a new secret with `rotateSecret`. This is checked before the
+    A URL the account already has answers `409`, and `error.existingWebhookId`
+    names the endpoint. Change its events with `PATCH /webhooks/{webhookId}`,
+    or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
+
+    A key limited to one end user registers an endpoint for that end user.
+    It gets only that end user's SMS and fax events. Its `events` may list
+    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
+    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    cannot set `filters`. One end user can register at most 5 endpoints. They
+    do not count towards your account's 25, and a URL you already use is free
+    for them.
 
     Args:
         idempotency_key (str | Unset):
@@ -186,21 +195,30 @@ def sync(
     """ Register a Webhook Endpoint
 
      Registers an HTTPS endpoint to receive event notifications. The
-    response includes the endpoint's `secret` **once** — store it; it is
-    not readable afterwards (it can be rotated via PATCH). The secret is
-    the HMAC key for the `X-CN-Signature` body signature on every
-    delivery. It is never sent itself: check the signature, not a header.
+    response includes the endpoint's `secret` **once**. Store it, because
+    you cannot read it afterwards. You can rotate it with `PATCH`. The secret
+    is the HMAC key for the `X-CN-Signature` body signature on every
+    delivery. We never send the secret itself, so check the signature, not a
+    header.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
-    when you register it (a private, loopback or link-local address, or a
-    name that does not resolve, is refused with `422`). An account can
+    when you register it. We refuse a private, loopback or link-local
+    address, or a name that does not resolve, with `422`. An account can
     register at most 25 endpoints.
 
-    A URL the account already has is a `409` whose `error.existingWebhookId`
-    names the endpoint: change its events with `PATCH /webhooks/{webhookId}`,
-    or get a new secret with `rotateSecret`. This is checked before the
+    A URL the account already has answers `409`, and `error.existingWebhookId`
+    names the endpoint. Change its events with `PATCH /webhooks/{webhookId}`,
+    or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
+
+    A key limited to one end user registers an endpoint for that end user.
+    It gets only that end user's SMS and fax events. Its `events` may list
+    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
+    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    cannot set `filters`. One end user can register at most 5 endpoints. They
+    do not count towards your account's 25, and a URL you already use is free
+    for them.
 
     Args:
         idempotency_key (str | Unset):
@@ -232,21 +250,30 @@ async def asyncio_detailed(
     """ Register a Webhook Endpoint
 
      Registers an HTTPS endpoint to receive event notifications. The
-    response includes the endpoint's `secret` **once** — store it; it is
-    not readable afterwards (it can be rotated via PATCH). The secret is
-    the HMAC key for the `X-CN-Signature` body signature on every
-    delivery. It is never sent itself: check the signature, not a header.
+    response includes the endpoint's `secret` **once**. Store it, because
+    you cannot read it afterwards. You can rotate it with `PATCH`. The secret
+    is the HMAC key for the `X-CN-Signature` body signature on every
+    delivery. We never send the secret itself, so check the signature, not a
+    header.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
-    when you register it (a private, loopback or link-local address, or a
-    name that does not resolve, is refused with `422`). An account can
+    when you register it. We refuse a private, loopback or link-local
+    address, or a name that does not resolve, with `422`. An account can
     register at most 25 endpoints.
 
-    A URL the account already has is a `409` whose `error.existingWebhookId`
-    names the endpoint: change its events with `PATCH /webhooks/{webhookId}`,
-    or get a new secret with `rotateSecret`. This is checked before the
+    A URL the account already has answers `409`, and `error.existingWebhookId`
+    names the endpoint. Change its events with `PATCH /webhooks/{webhookId}`,
+    or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
+
+    A key limited to one end user registers an endpoint for that end user.
+    It gets only that end user's SMS and fax events. Its `events` may list
+    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
+    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    cannot set `filters`. One end user can register at most 5 endpoints. They
+    do not count towards your account's 25, and a URL you already use is free
+    for them.
 
     Args:
         idempotency_key (str | Unset):
@@ -283,21 +310,30 @@ async def asyncio(
     """ Register a Webhook Endpoint
 
      Registers an HTTPS endpoint to receive event notifications. The
-    response includes the endpoint's `secret` **once** — store it; it is
-    not readable afterwards (it can be rotated via PATCH). The secret is
-    the HMAC key for the `X-CN-Signature` body signature on every
-    delivery. It is never sent itself: check the signature, not a header.
+    response includes the endpoint's `secret` **once**. Store it, because
+    you cannot read it afterwards. You can rotate it with `PATCH`. The secret
+    is the HMAC key for the `X-CN-Signature` body signature on every
+    delivery. We never send the secret itself, so check the signature, not a
+    header.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
-    when you register it (a private, loopback or link-local address, or a
-    name that does not resolve, is refused with `422`). An account can
+    when you register it. We refuse a private, loopback or link-local
+    address, or a name that does not resolve, with `422`. An account can
     register at most 25 endpoints.
 
-    A URL the account already has is a `409` whose `error.existingWebhookId`
-    names the endpoint: change its events with `PATCH /webhooks/{webhookId}`,
-    or get a new secret with `rotateSecret`. This is checked before the
+    A URL the account already has answers `409`, and `error.existingWebhookId`
+    names the endpoint. Change its events with `PATCH /webhooks/{webhookId}`,
+    or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
+
+    A key limited to one end user registers an endpoint for that end user.
+    It gets only that end user's SMS and fax events. Its `events` may list
+    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
+    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    cannot set `filters`. One end user can register at most 5 endpoints. They
+    do not count towards your account's 25, and a URL you already use is free
+    for them.
 
     Args:
         idempotency_key (str | Unset):
