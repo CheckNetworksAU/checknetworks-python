@@ -1,13 +1,14 @@
 """The official Python client for the Check Networks API.
 
     import checknetworks
-    from checknetworks.generated.api.authentication import ping
+    from checknetworks.api.authentication import ping
 
     cn = checknetworks.create_client(client_id, client_secret, scope=["account:read"])
     print(ping.sync(client=cn).result.account_id)
 
-This file, ``_auth.py`` and ``_transport.py`` are hand-written; everything
-under ``generated/`` is generated from the OpenAPI document.
+This file, ``_auth.py`` and ``_transport.py`` are hand-written; ``api/``,
+``models/``, ``client.py``, ``errors.py`` and ``types.py`` are generated from
+the OpenAPI document.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ import httpx
 from ._auth import AuthError, TokenProvider
 from ._transport import AsyncTransport, Transport, retry_after_seconds
 from ._version import __version__
-from .generated.client import Client
+from .client import Client
 
 PRODUCTION_BASE_URL = "https://api.checknetworks.tools/v2"
 SANDBOX_BASE_URL = "https://api.checknetworks.dev/v2"
@@ -70,7 +71,7 @@ def create_client(
     ``base_url`` defaults from the secret: ``cn_test_`` is the sandbox and
     ``cn_live_`` production. ``scope`` is what the token needs; it carries no
     others. Pass the result as ``client=`` to any function under
-    ``checknetworks.generated.api``. ``tokens`` on it is the TokenProvider.
+    ``checknetworks.api``. ``tokens`` on it is the TokenProvider.
     """
     url = (base_url or _base_url_for(client_secret)).rstrip("/")
     tokens = TokenProvider(

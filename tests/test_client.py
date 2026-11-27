@@ -11,8 +11,8 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import checknetworks
-from checknetworks.generated.api.authentication import ping
-from checknetworks.generated.models import PingResponse200
+from checknetworks.api.authentication import ping
+from checknetworks.models import PingResponse200
 
 
 class FakeApi(BaseHTTPRequestHandler):

@@ -1,5 +1,7 @@
 # openapi-python-client's config, read by ops/release/build-clients.sh (#4916).
-# It writes the package only (--meta none) into src/checknetworks/generated.
+# It writes the package only (--meta none); the build puts its api/, models/,
+# client.py, errors.py and types.py beside the hand-written files in
+# src/checknetworks, so a caller imports checknetworks.api.
 package_name_override: generated
 # Plain string literals, not Enum classes: some enums in the spec repeat a
 # value under two spellings, which an Enum cannot hold, and a Literal also

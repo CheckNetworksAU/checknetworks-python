@@ -37,8 +37,8 @@ under **Company Settings → Integrations → API Keys**. A sandbox secret start
 import os
 
 import checknetworks
-from checknetworks.generated.api.account import get_account
-from checknetworks.generated.api.authentication import ping
+from checknetworks.api.account import get_account
+from checknetworks.api.authentication import ping
 
 cn = checknetworks.create_client(
     os.environ["CN_CLIENT_ID"],
@@ -64,11 +64,11 @@ Leave out `base_url` and the client picks it from the secret: `cn_test_` is
 the sandbox and `cn_live_` production. In production every call runs against
 your real account, and a carrier write places a real order.
 
-Every endpoint is a module under `checknetworks.generated.api`, named by its
+Every endpoint is a module under `checknetworks.api`, named by its
 tag and operation, with `sync`, `sync_detailed`, `asyncio` and
 `asyncio_detailed`. The `_detailed` forms return the status code and headers
 too. A call answered with a status the document does not list raises
-`checknetworks.generated.errors.UnexpectedStatus`; pass
+`checknetworks.errors.UnexpectedStatus`; pass
 `raise_on_unexpected_status=False` to get `None` instead. A refused token
 request raises `checknetworks.AuthError`.
 
