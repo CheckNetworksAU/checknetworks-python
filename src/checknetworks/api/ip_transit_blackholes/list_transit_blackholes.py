@@ -134,12 +134,9 @@ def sync_detailed(
     per_page: int | Unset = 50,
 
 ) -> Response[Error | ListTransitBlackholesResponse200]:
-    """ List Blackholes (Not Available Yet)
+    """ List Blackholes
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:read` cannot be granted until it is.
-
-    >**Required Scope(s):** transit:read
+     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
@@ -181,12 +178,9 @@ def sync(
     per_page: int | Unset = 50,
 
 ) -> Error | ListTransitBlackholesResponse200 | None:
-    """ List Blackholes (Not Available Yet)
+    """ List Blackholes
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:read` cannot be granted until it is.
-
-    >**Required Scope(s):** transit:read
+     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
@@ -223,12 +217,9 @@ async def asyncio_detailed(
     per_page: int | Unset = 50,
 
 ) -> Response[Error | ListTransitBlackholesResponse200]:
-    """ List Blackholes (Not Available Yet)
+    """ List Blackholes
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:read` cannot be granted until it is.
-
-    >**Required Scope(s):** transit:read
+     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the
@@ -270,12 +261,9 @@ async def asyncio(
     per_page: int | Unset = 50,
 
 ) -> Error | ListTransitBlackholesResponse200 | None:
-    """ List Blackholes (Not Available Yet)
+    """ List Blackholes
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:read` cannot be granted until it is.
-
-    >**Required Scope(s):** transit:read
+     >**Required Scope(s):** transit:read
 
     Returns the blackholes in force on an IP transit service, oldest first,
     paged like every list. It includes any that Check Networks placed on the

@@ -42,6 +42,9 @@ class PortalBranding:
             email_logo_position (PortalBrandingEmailLogoPosition): Where the logo sits in emails to end users.
             logos (PortalBrandingLogos): Where to download each logo (with your token), or null when none is
                 set.
+            icon (None | str): Where to download the icon your end users see in their browser tab and
+                on a phone's home screen (with your token), or null when none is set
+                and the portal shows a plain neutral icon.
      """
 
     display_name: str
@@ -54,6 +57,7 @@ class PortalBranding:
     tickets_enabled: bool
     email_logo_position: PortalBrandingEmailLogoPosition
     logos: PortalBrandingLogos
+    icon: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -88,6 +92,9 @@ class PortalBranding:
 
         logos = self.logos.to_dict()
 
+        icon: None | str
+        icon = self.icon
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -102,6 +109,7 @@ class PortalBranding:
             "ticketsEnabled": tickets_enabled,
             "emailLogoPosition": email_logo_position,
             "logos": logos,
+            "icon": icon,
         })
 
         return field_dict
@@ -174,6 +182,14 @@ class PortalBranding:
 
 
 
+        def _parse_icon(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        icon = _parse_icon(d.pop("icon"))
+
+
         portal_branding = cls(
             display_name=display_name,
             brand_color=brand_color,
@@ -185,6 +201,7 @@ class PortalBranding:
             tickets_enabled=tickets_enabled,
             email_logo_position=email_logo_position,
             logos=logos,
+            icon=icon,
         )
 
 

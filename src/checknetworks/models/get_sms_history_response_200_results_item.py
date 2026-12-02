@@ -41,6 +41,16 @@ class GetSmsHistoryResponse200ResultsItem:
             sent_at (datetime.datetime | Unset):
             created_at (datetime.datetime | None | Unset): When the message was recorded, in UTC.
             updated_at (datetime.datetime | None | Unset): When the message last changed (its status), in UTC.
+            charge_ex_gst (None | str | Unset): Our charge to you for this message, in dollars without GST: its rated price
+                for all its segments. `0.00` for a message you received, and for one that failed and was never sent, as neither
+                is billed. Null while a message you sent is still on its way or has no price yet, and always null to a key
+                limited to one end user, which is never shown what we charge you. SMS is billed as one line per account on your
+                invoice; `GET /usage/summary` adds these charges up by the number they were sent from. Example: 0.16.
+            charge_provisional (bool | None | Unset): Whether `chargeExGst` can still change. SMS to Australian mobiles is
+                priced by the month's volume: each message carries the band the month had reached when it was sent, and a
+                message that takes the month into the next band reprices that month's messages not yet invoiced. So a sent
+                message's charge is `true` until the invoice that bills it is issued, then `false`. `false` for a message that
+                is never billed. Null to a key limited to one end user. Example: True.
      """
 
     id: str | Unset = UNSET
@@ -53,6 +63,8 @@ class GetSmsHistoryResponse200ResultsItem:
     sent_at: datetime.datetime | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    charge_ex_gst: None | str | Unset = UNSET
+    charge_provisional: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -100,6 +112,18 @@ class GetSmsHistoryResponse200ResultsItem:
         else:
             updated_at = self.updated_at
 
+        charge_ex_gst: None | str | Unset
+        if isinstance(self.charge_ex_gst, Unset):
+            charge_ex_gst = UNSET
+        else:
+            charge_ex_gst = self.charge_ex_gst
+
+        charge_provisional: bool | None | Unset
+        if isinstance(self.charge_provisional, Unset):
+            charge_provisional = UNSET
+        else:
+            charge_provisional = self.charge_provisional
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -125,6 +149,10 @@ class GetSmsHistoryResponse200ResultsItem:
             field_dict["createdAt"] = created_at
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if charge_ex_gst is not UNSET:
+            field_dict["chargeExGst"] = charge_ex_gst
+        if charge_provisional is not UNSET:
+            field_dict["chargeProvisional"] = charge_provisional
 
         return field_dict
 
@@ -213,6 +241,26 @@ class GetSmsHistoryResponse200ResultsItem:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        def _parse_charge_ex_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        charge_ex_gst = _parse_charge_ex_gst(d.pop("chargeExGst", UNSET))
+
+
+        def _parse_charge_provisional(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        charge_provisional = _parse_charge_provisional(d.pop("chargeProvisional", UNSET))
+
+
         get_sms_history_response_200_results_item = cls(
             id=id,
             direction=direction,
@@ -224,6 +272,8 @@ class GetSmsHistoryResponse200ResultsItem:
             sent_at=sent_at,
             created_at=created_at,
             updated_at=updated_at,
+            charge_ex_gst=charge_ex_gst,
+            charge_provisional=charge_provisional,
         )
 
 

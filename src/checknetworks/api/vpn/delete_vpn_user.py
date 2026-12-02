@@ -108,7 +108,7 @@ def sync_detailed(
 
      Revokes the user's certificate and stops its monthly charge, as the
     portal's Remove does. This cannot be undone. Order a new user to replace
-    it.
+    it. Its `externalRef` is let go, so a new user can take it at once.
 
     Args:
         id (UUID):
@@ -146,7 +146,7 @@ def sync(
 
      Revokes the user's certificate and stops its monthly charge, as the
     portal's Remove does. This cannot be undone. Order a new user to replace
-    it.
+    it. Its `externalRef` is let go, so a new user can take it at once.
 
     Args:
         id (UUID):
@@ -179,7 +179,7 @@ async def asyncio_detailed(
 
      Revokes the user's certificate and stops its monthly charge, as the
     portal's Remove does. This cannot be undone. Order a new user to replace
-    it.
+    it. Its `externalRef` is let go, so a new user can take it at once.
 
     Args:
         id (UUID):
@@ -217,7 +217,7 @@ async def asyncio(
 
      Revokes the user's certificate and stops its monthly charge, as the
     portal's Remove does. This cannot be undone. Order a new user to replace
-    it.
+    it. Its `externalRef` is let go, so a new user can take it at once.
 
     Args:
         id (UUID):

@@ -17,6 +17,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
+    external_ref: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -27,6 +28,8 @@ def _get_kwargs(
     
 
     params: dict[str, Any] = {}
+
+    params["externalRef"] = external_ref
 
     params["endUser"] = end_user
 
@@ -117,6 +120,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -128,9 +132,11 @@ def sync_detailed(
 
     Returns a paginated list of your residential lines, oldest first. A line
     with `awaitingNumber: true` is billing but has no number yet, so it can
-    make and receive no calls. Filter by `endUser` for one end user's lines.
+    make and receive no calls. Filter by `endUser` for one end user's lines,
+    or by `externalRef` for the line holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -145,7 +151,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        end_user=end_user,
+        external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 
@@ -160,6 +167,7 @@ per_page=per_page,
 def sync(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -171,9 +179,11 @@ def sync(
 
     Returns a paginated list of your residential lines, oldest first. A line
     with `awaitingNumber: true` is billing but has no number yet, so it can
-    make and receive no calls. Filter by `endUser` for one end user's lines.
+    make and receive no calls. Filter by `endUser` for one end user's lines,
+    or by `externalRef` for the line holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -189,6 +199,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+external_ref=external_ref,
 end_user=end_user,
 page=page,
 per_page=per_page,
@@ -198,6 +209,7 @@ per_page=per_page,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -209,9 +221,11 @@ async def asyncio_detailed(
 
     Returns a paginated list of your residential lines, oldest first. A line
     with `awaitingNumber: true` is billing but has no number yet, so it can
-    make and receive no calls. Filter by `endUser` for one end user's lines.
+    make and receive no calls. Filter by `endUser` for one end user's lines,
+    or by `externalRef` for the line holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -226,7 +240,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        end_user=end_user,
+        external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 
@@ -241,6 +256,7 @@ per_page=per_page,
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -252,9 +268,11 @@ async def asyncio(
 
     Returns a paginated list of your residential lines, oldest first. A line
     with `awaitingNumber: true` is billing but has no number yet, so it can
-    make and receive no calls. Filter by `endUser` for one end user's lines.
+    make and receive no calls. Filter by `endUser` for one end user's lines,
+    or by `externalRef` for the line holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -270,6 +288,7 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+external_ref=external_ref,
 end_user=end_user,
 page=page,
 per_page=per_page,

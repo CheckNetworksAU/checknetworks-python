@@ -1,8 +1,8 @@
 from typing import Literal
 
-GetInvoiceServiceServiceType = Literal['data_service', 'fax_plan', 'transit_service', 'trunk', 'vpn_user']
+GetInvoiceServiceServiceType = Literal['colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'transit_service', 'trunk', 'vpn_group', 'vpn_user']
 
-GET_INVOICE_SERVICE_SERVICE_TYPE_VALUES: set[GetInvoiceServiceServiceType] = { 'data_service', 'fax_plan', 'transit_service', 'trunk', 'vpn_user',  }
+GET_INVOICE_SERVICE_SERVICE_TYPE_VALUES: set[GetInvoiceServiceServiceType] = { 'colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'transit_service', 'trunk', 'vpn_group', 'vpn_user',  }
 
 def check_get_invoice_service_service_type(value: str) -> GetInvoiceServiceServiceType:
     if value in GET_INVOICE_SERVICE_SERVICE_TYPE_VALUES:

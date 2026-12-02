@@ -20,6 +20,8 @@ from typing import cast
 def _get_kwargs(
     *,
     q: str | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     sort: ListColocationServicesSort | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
@@ -35,6 +37,10 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["q"] = q
+
+    params["externalRef"] = external_ref
+
+    params["endUser"] = end_user
 
     json_sort: str | Unset = UNSET
     if not isinstance(sort, Unset):
@@ -129,6 +135,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     q: str | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     sort: ListColocationServicesSort | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
@@ -142,10 +150,14 @@ def sync_detailed(
      >**Required Scope(s):** colocation:read
 
     Your colocation services, newest first, as the portal's My Colocation
-    page lists them. `q` searches the service number.
+    page lists them. `q` searches the service number. `externalRef` and
+    `endUser` narrow it to the service holding your reference, or to one
+    end user's services.
 
     Args:
         q (str | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         sort (ListColocationServicesSort | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
@@ -164,6 +176,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         q=q,
+external_ref=external_ref,
+end_user=end_user,
 sort=sort,
 created_from=created_from,
 created_to=created_to,
@@ -183,6 +197,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     q: str | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     sort: ListColocationServicesSort | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
@@ -196,10 +212,14 @@ def sync(
      >**Required Scope(s):** colocation:read
 
     Your colocation services, newest first, as the portal's My Colocation
-    page lists them. `q` searches the service number.
+    page lists them. `q` searches the service number. `externalRef` and
+    `endUser` narrow it to the service holding your reference, or to one
+    end user's services.
 
     Args:
         q (str | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         sort (ListColocationServicesSort | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
@@ -219,6 +239,8 @@ def sync(
     return sync_detailed(
         client=client,
 q=q,
+external_ref=external_ref,
+end_user=end_user,
 sort=sort,
 created_from=created_from,
 created_to=created_to,
@@ -232,6 +254,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     q: str | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     sort: ListColocationServicesSort | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
@@ -245,10 +269,14 @@ async def asyncio_detailed(
      >**Required Scope(s):** colocation:read
 
     Your colocation services, newest first, as the portal's My Colocation
-    page lists them. `q` searches the service number.
+    page lists them. `q` searches the service number. `externalRef` and
+    `endUser` narrow it to the service holding your reference, or to one
+    end user's services.
 
     Args:
         q (str | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         sort (ListColocationServicesSort | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
@@ -267,6 +295,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         q=q,
+external_ref=external_ref,
+end_user=end_user,
 sort=sort,
 created_from=created_from,
 created_to=created_to,
@@ -286,6 +316,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     q: str | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     sort: ListColocationServicesSort | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
@@ -299,10 +331,14 @@ async def asyncio(
      >**Required Scope(s):** colocation:read
 
     Your colocation services, newest first, as the portal's My Colocation
-    page lists them. `q` searches the service number.
+    page lists them. `q` searches the service number. `externalRef` and
+    `endUser` narrow it to the service holding your reference, or to one
+    end user's services.
 
     Args:
         q (str | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         sort (ListColocationServicesSort | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
@@ -322,6 +358,8 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 q=q,
+external_ref=external_ref,
+end_user=end_user,
 sort=sort,
 created_from=created_from,
 created_to=created_to,

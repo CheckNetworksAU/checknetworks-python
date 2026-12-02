@@ -134,13 +134,9 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
-    """ Blackhole an Address (Not Available Yet)
+    """ Blackhole an Address
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:create` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit:create
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -196,13 +192,9 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
-    """ Blackhole an Address (Not Available Yet)
+    """ Blackhole an Address
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:create` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit:create
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -253,13 +245,9 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
-    """ Blackhole an Address (Not Available Yet)
+    """ Blackhole an Address
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:create` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit:create
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -315,13 +303,9 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
-    """ Blackhole an Address (Not Available Yet)
+    """ Blackhole an Address
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:create` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit:create
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a

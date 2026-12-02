@@ -20,6 +20,8 @@ from typing import cast
 def _get_kwargs(
     *,
     status: ListNumberOrdersStatus | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 
@@ -35,6 +37,10 @@ def _get_kwargs(
         json_status = status
 
     params["status"] = json_status
+
+    params["externalRef"] = external_ref
+
+    params["endUser"] = end_user
 
     params["page"] = page
 
@@ -117,6 +123,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     status: ListNumberOrdersStatus | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 
@@ -126,10 +134,13 @@ def sync_detailed(
      >**Required Scope(s):** voice:read
 
     Returns your number orders, newest first. Each comes with its status, its
-    numbers once allocated, and its error if it failed.
+    numbers once allocated, and its error if it failed. Filter by the
+    `externalRef` an order was placed with, or by `endUser`.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -144,6 +155,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         status=status,
+external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 
@@ -159,6 +172,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     status: ListNumberOrdersStatus | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 
@@ -168,10 +183,13 @@ def sync(
      >**Required Scope(s):** voice:read
 
     Returns your number orders, newest first. Each comes with its status, its
-    numbers once allocated, and its error if it failed.
+    numbers once allocated, and its error if it failed. Filter by the
+    `externalRef` an order was placed with, or by `endUser`.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -187,6 +205,8 @@ def sync(
     return sync_detailed(
         client=client,
 status=status,
+external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 
@@ -196,6 +216,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     status: ListNumberOrdersStatus | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 
@@ -205,10 +227,13 @@ async def asyncio_detailed(
      >**Required Scope(s):** voice:read
 
     Returns your number orders, newest first. Each comes with its status, its
-    numbers once allocated, and its error if it failed.
+    numbers once allocated, and its error if it failed. Filter by the
+    `externalRef` an order was placed with, or by `endUser`.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -223,6 +248,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         status=status,
+external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 
@@ -238,6 +265,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     status: ListNumberOrdersStatus | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 
@@ -247,10 +276,13 @@ async def asyncio(
      >**Required Scope(s):** voice:read
 
     Returns your number orders, newest first. Each comes with its status, its
-    numbers once allocated, and its error if it failed.
+    numbers once allocated, and its error if it failed. Filter by the
+    `externalRef` an order was placed with, or by `endUser`.
 
     Args:
         status (ListNumberOrdersStatus | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -266,6 +298,8 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 status=status,
+external_ref=external_ref,
+end_user=end_user,
 page=page,
 per_page=per_page,
 

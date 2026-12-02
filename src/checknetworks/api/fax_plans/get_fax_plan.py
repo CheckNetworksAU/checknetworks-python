@@ -110,7 +110,8 @@ def sync_detailed(
 
      >**Required Scope(s):** fax:read
 
-    Returns one fax plan, with the pages it has sent this month.
+    Returns one fax plan, with the pages it has sent this month and the email
+    addresses it sends and receives faxes through.
 
     A key for one end user gets only that end user's plans. Any other plan is
     `404`.
@@ -148,7 +149,8 @@ def sync(
 
      >**Required Scope(s):** fax:read
 
-    Returns one fax plan, with the pages it has sent this month.
+    Returns one fax plan, with the pages it has sent this month and the email
+    addresses it sends and receives faxes through.
 
     A key for one end user gets only that end user's plans. Any other plan is
     `404`.
@@ -181,7 +183,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** fax:read
 
-    Returns one fax plan, with the pages it has sent this month.
+    Returns one fax plan, with the pages it has sent this month and the email
+    addresses it sends and receives faxes through.
 
     A key for one end user gets only that end user's plans. Any other plan is
     `404`.
@@ -219,7 +222,8 @@ async def asyncio(
 
      >**Required Scope(s):** fax:read
 
-    Returns one fax plan, with the pages it has sent this month.
+    Returns one fax plan, with the pages it has sent this month and the email
+    addresses it sends and receives faxes through.
 
     A key for one end user gets only that end user's plans. Any other plan is
     `404`.

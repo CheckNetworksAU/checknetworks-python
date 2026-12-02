@@ -1,0 +1,430 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+from ..models.transit_service_burst_policy import check_transit_service_burst_policy
+from ..models.transit_service_burst_policy import TransitServiceBurstPolicy
+from ..models.transit_service_handoff_type_1 import check_transit_service_handoff_type_1
+from ..models.transit_service_handoff_type_1 import TransitServiceHandoffType1
+from ..models.transit_service_handoff_type_2_type_1 import check_transit_service_handoff_type_2_type_1
+from ..models.transit_service_handoff_type_2_type_1 import TransitServiceHandoffType2Type1
+from ..models.transit_service_handoff_type_3_type_1 import check_transit_service_handoff_type_3_type_1
+from ..models.transit_service_handoff_type_3_type_1 import TransitServiceHandoffType3Type1
+from ..models.transit_service_mode import check_transit_service_mode
+from ..models.transit_service_mode import TransitServiceMode
+from ..models.transit_service_state import check_transit_service_state
+from ..models.transit_service_state import TransitServiceState
+from typing import cast
+from uuid import UUID
+import datetime
+
+if TYPE_CHECKING:
+  from ..models.metadata import Metadata
+  from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0
+  from ..models.transit_service_prefixes_item import TransitServicePrefixesItem
+
+
+
+
+
+T = TypeVar("T", bound="TransitService")
+
+
+
+@_attrs_define
+class TransitService:
+    """ An IP transit service, as the portal's service page shows it.
+
+        Attributes:
+            id (UUID):
+            service_number (str): The service's number. The `/transit/services/{serviceNumber}` routes take it. Example:
+                IPT612021859279.
+            state (TransitServiceState):
+            mode (TransitServiceMode):
+            handoff (None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1):
+            offering (None | TransitServiceOfferingType0): The delivery option it was ordered on.
+            service_address (None | str): Where the service is handed over.
+            commit_mbps (int):
+            port_speed_mbps (int | None):
+            burst_policy (TransitServiceBurstPolicy):
+            burst_limit_mbps (int | None): The most a burstable service may carry, in Mbps. Traffic above it is held to it.
+            vlan (int | None): The VLAN the service is handed over on, once set up.
+            prefixes (list[TransitServicePrefixesItem]): The service's prefixes. `assigned` are our addresses routed to you;
+                `announced` are yours, announced over BGP.
+            external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
+                keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
+                account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
+                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
+                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
+                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
+                to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
+                40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
+                back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
+                clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            live_at (datetime.datetime | None):
+            cancelled_at (datetime.datetime | None):
+            created_at (datetime.datetime):
+            updated_at (datetime.datetime):
+     """
+
+    id: UUID
+    service_number: str
+    state: TransitServiceState
+    mode: TransitServiceMode
+    handoff: None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1
+    offering: None | TransitServiceOfferingType0
+    service_address: None | str
+    commit_mbps: int
+    port_speed_mbps: int | None
+    burst_policy: TransitServiceBurstPolicy
+    burst_limit_mbps: int | None
+    vlan: int | None
+    prefixes: list[TransitServicePrefixesItem]
+    external_ref: None | str
+    metadata: Metadata
+    live_at: datetime.datetime | None
+    cancelled_at: datetime.datetime | None
+    created_at: datetime.datetime
+    updated_at: datetime.datetime
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0 # noqa: PLC0415
+        from ..models.transit_service_prefixes_item import TransitServicePrefixesItem # noqa: PLC0415
+        id = str(self.id)
+
+        service_number = self.service_number
+
+        state: str = self.state
+
+        mode: str = self.mode
+
+        handoff: None | str
+        if isinstance(self.handoff, str):
+            handoff = self.handoff
+        elif isinstance(self.handoff, str):
+            handoff = self.handoff
+        elif isinstance(self.handoff, str):
+            handoff = self.handoff
+        else:
+            handoff = self.handoff
+
+        offering: dict[str, Any] | None
+        if isinstance(self.offering, TransitServiceOfferingType0):
+            offering = self.offering.to_dict()
+        else:
+            offering = self.offering
+
+        service_address: None | str
+        service_address = self.service_address
+
+        commit_mbps = self.commit_mbps
+
+        port_speed_mbps: int | None
+        port_speed_mbps = self.port_speed_mbps
+
+        burst_policy: str = self.burst_policy
+
+        burst_limit_mbps: int | None
+        burst_limit_mbps = self.burst_limit_mbps
+
+        vlan: int | None
+        vlan = self.vlan
+
+        prefixes = []
+        for prefixes_item_data in self.prefixes:
+            prefixes_item = prefixes_item_data.to_dict()
+            prefixes.append(prefixes_item)
+
+
+
+        external_ref: None | str
+        external_ref = self.external_ref
+
+        metadata = self.metadata.to_dict()
+
+        live_at: None | str
+        if isinstance(self.live_at, datetime.datetime):
+            live_at = self.live_at.isoformat()
+        else:
+            live_at = self.live_at
+
+        cancelled_at: None | str
+        if isinstance(self.cancelled_at, datetime.datetime):
+            cancelled_at = self.cancelled_at.isoformat()
+        else:
+            cancelled_at = self.cancelled_at
+
+        created_at = self.created_at.isoformat()
+
+        updated_at = self.updated_at.isoformat()
+
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({
+            "id": id,
+            "serviceNumber": service_number,
+            "state": state,
+            "mode": mode,
+            "handoff": handoff,
+            "offering": offering,
+            "serviceAddress": service_address,
+            "commitMbps": commit_mbps,
+            "portSpeedMbps": port_speed_mbps,
+            "burstPolicy": burst_policy,
+            "burstLimitMbps": burst_limit_mbps,
+            "vlan": vlan,
+            "prefixes": prefixes,
+            "externalRef": external_ref,
+            "metadata": metadata,
+            "liveAt": live_at,
+            "cancelledAt": cancelled_at,
+            "createdAt": created_at,
+            "updatedAt": updated_at,
+        })
+
+        return field_dict
+
+
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0 # noqa: PLC0415
+        from ..models.transit_service_prefixes_item import TransitServicePrefixesItem # noqa: PLC0415
+        d = dict(src_dict)
+        id = UUID(d.pop("id"))
+
+
+
+
+        service_number = d.pop("serviceNumber")
+
+        state = check_transit_service_state(d.pop("state"))
+
+
+
+
+        mode = check_transit_service_mode(d.pop("mode"))
+
+
+
+
+        def _parse_handoff(data: object) -> None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                handoff_type_1 = check_transit_service_handoff_type_1(data)
+
+
+
+                return handoff_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                handoff_type_2_type_1 = check_transit_service_handoff_type_2_type_1(data)
+
+
+
+                return handoff_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                handoff_type_3_type_1 = check_transit_service_handoff_type_3_type_1(data)
+
+
+
+                return handoff_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1, data)
+
+        handoff = _parse_handoff(d.pop("handoff"))
+
+
+        def _parse_offering(data: object) -> None | TransitServiceOfferingType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                offering_type_0 = TransitServiceOfferingType0.from_dict(data)
+
+
+
+                return offering_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransitServiceOfferingType0, data)
+
+        offering = _parse_offering(d.pop("offering"))
+
+
+        def _parse_service_address(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        service_address = _parse_service_address(d.pop("serviceAddress"))
+
+
+        commit_mbps = d.pop("commitMbps")
+
+        def _parse_port_speed_mbps(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        port_speed_mbps = _parse_port_speed_mbps(d.pop("portSpeedMbps"))
+
+
+        burst_policy = check_transit_service_burst_policy(d.pop("burstPolicy"))
+
+
+
+
+        def _parse_burst_limit_mbps(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        burst_limit_mbps = _parse_burst_limit_mbps(d.pop("burstLimitMbps"))
+
+
+        def _parse_vlan(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        vlan = _parse_vlan(d.pop("vlan"))
+
+
+        prefixes = []
+        _prefixes = d.pop("prefixes")
+        for prefixes_item_data in (_prefixes):
+            prefixes_item = TransitServicePrefixesItem.from_dict(prefixes_item_data)
+
+
+
+            prefixes.append(prefixes_item)
+
+
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
+        metadata = Metadata.from_dict(d.pop("metadata"))
+
+
+
+
+        def _parse_live_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                live_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return live_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        live_at = _parse_live_at(d.pop("liveAt"))
+
+
+        def _parse_cancelled_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                cancelled_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return cancelled_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        cancelled_at = _parse_cancelled_at(d.pop("cancelledAt"))
+
+
+        created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
+
+
+
+
+        updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
+
+
+
+
+        transit_service = cls(
+            id=id,
+            service_number=service_number,
+            state=state,
+            mode=mode,
+            handoff=handoff,
+            offering=offering,
+            service_address=service_address,
+            commit_mbps=commit_mbps,
+            port_speed_mbps=port_speed_mbps,
+            burst_policy=burst_policy,
+            burst_limit_mbps=burst_limit_mbps,
+            vlan=vlan,
+            prefixes=prefixes,
+            external_ref=external_ref,
+            metadata=metadata,
+            live_at=live_at,
+            cancelled_at=cancelled_at,
+            created_at=created_at,
+            updated_at=updated_at,
+        )
+
+
+        transit_service.additional_properties = d
+        return transit_service
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

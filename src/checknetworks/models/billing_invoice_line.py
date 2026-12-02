@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.billing_invoice_line_charge_type_type_1 import BillingInvoiceLineChargeTypeType1
+from ..models.billing_invoice_line_charge_type_type_1 import check_billing_invoice_line_charge_type_type_1
+from ..models.billing_invoice_line_charge_type_type_2_type_1 import BillingInvoiceLineChargeTypeType2Type1
+from ..models.billing_invoice_line_charge_type_type_2_type_1 import check_billing_invoice_line_charge_type_type_2_type_1
+from ..models.billing_invoice_line_charge_type_type_3_type_1 import BillingInvoiceLineChargeTypeType3Type1
+from ..models.billing_invoice_line_charge_type_type_3_type_1 import check_billing_invoice_line_charge_type_type_3_type_1
 from ..models.billing_invoice_line_service_type_type_1 import BillingInvoiceLineServiceTypeType1
 from ..models.billing_invoice_line_service_type_type_1 import check_billing_invoice_line_service_type_type_1
 from ..models.billing_invoice_line_service_type_type_2_type_1 import BillingInvoiceLineServiceTypeType2Type1
@@ -53,10 +59,11 @@ class BillingInvoiceLine:
             currency (str | Unset):  Example: AUD.
             service_type (BillingInvoiceLineServiceTypeType1 | BillingInvoiceLineServiceTypeType2Type1 |
                 BillingInvoiceLineServiceTypeType3Type1 | None | Unset): The kind of service the line bills. Null for an
-                account-level line or a service the API does not read.
+                account-level line or a service the API does not read. New values may be added.
             service_ref (None | str | Unset): The service, named as its own routes name it. For a data service that is the
-                `{ref}` in `GET /data/services/{ref}`. For a trunk it is the SIP username. For a fax plan or VPN user it is the
-                id. For a transit service it is the number. Null for an account-level line. Example: AVC000123456789.
+                `{ref}` in `GET /data/services/{ref}`. For a trunk or a residential line it is the SIP username. For a fax plan,
+                VPN user, VPN group or colocation service it is the id. For a transit service it is the number. For a number it
+                is the number, and for a port the port's reference. Null for an account-level line. Example: AVC000123456789.
             service_category (None | str | Unset): The broad category the line bills under.
             end_user (None | str | Unset): The end user's number when the service belongs to one of your end users. Example:
                 E-100045.
@@ -79,6 +86,12 @@ class BillingInvoiceLine:
             detail_total (int | Unset): How many rows are behind the line in all.
             detail_href (None | str | Unset): Where to page every row when there are more than `detail` carries. Null
                 otherwise.
+            charge_type (BillingInvoiceLineChargeTypeType1 | BillingInvoiceLineChargeTypeType2Type1 |
+                BillingInvoiceLineChargeTypeType3Type1 | None | Unset): For a line that bills a one-off charge, the charge's
+                `type`, as `GET /account/charges` gives it. Null for a line that bills a period, usage or a promotion's saving.
+            charge_id (None | Unset | UUID): For a line that bills a one-off charge, the charge's `id`, the same as `GET
+                /account/charges` and `charge.raised` gave before it was invoiced.
+            external_ref (None | str | Unset): The reference you set on the line's service, if any.
      """
 
     id: UUID | Unset = UNSET
@@ -110,6 +123,9 @@ class BillingInvoiceLine:
     detail: list[BillingLineDetailRow] | Unset = UNSET
     detail_total: int | Unset = UNSET
     detail_href: None | str | Unset = UNSET
+    charge_type: BillingInvoiceLineChargeTypeType1 | BillingInvoiceLineChargeTypeType2Type1 | BillingInvoiceLineChargeTypeType3Type1 | None | Unset = UNSET
+    charge_id: None | Unset | UUID = UNSET
+    external_ref: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -253,6 +269,32 @@ class BillingInvoiceLine:
         else:
             detail_href = self.detail_href
 
+        charge_type: None | str | Unset
+        if isinstance(self.charge_type, Unset):
+            charge_type = UNSET
+        elif isinstance(self.charge_type, str):
+            charge_type = self.charge_type
+        elif isinstance(self.charge_type, str):
+            charge_type = self.charge_type
+        elif isinstance(self.charge_type, str):
+            charge_type = self.charge_type
+        else:
+            charge_type = self.charge_type
+
+        charge_id: None | str | Unset
+        if isinstance(self.charge_id, Unset):
+            charge_id = UNSET
+        elif isinstance(self.charge_id, UUID):
+            charge_id = str(self.charge_id)
+        else:
+            charge_id = self.charge_id
+
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -316,6 +358,12 @@ class BillingInvoiceLine:
             field_dict["detailTotal"] = detail_total
         if detail_href is not UNSET:
             field_dict["detailHref"] = detail_href
+        if charge_type is not UNSET:
+            field_dict["chargeType"] = charge_type
+        if charge_id is not UNSET:
+            field_dict["chargeId"] = charge_id
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
 
         return field_dict
 
@@ -573,6 +621,76 @@ class BillingInvoiceLine:
         detail_href = _parse_detail_href(d.pop("detailHref", UNSET))
 
 
+        def _parse_charge_type(data: object) -> BillingInvoiceLineChargeTypeType1 | BillingInvoiceLineChargeTypeType2Type1 | BillingInvoiceLineChargeTypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                charge_type_type_1 = check_billing_invoice_line_charge_type_type_1(data)
+
+
+
+                return charge_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                charge_type_type_2_type_1 = check_billing_invoice_line_charge_type_type_2_type_1(data)
+
+
+
+                return charge_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                charge_type_type_3_type_1 = check_billing_invoice_line_charge_type_type_3_type_1(data)
+
+
+
+                return charge_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BillingInvoiceLineChargeTypeType1 | BillingInvoiceLineChargeTypeType2Type1 | BillingInvoiceLineChargeTypeType3Type1 | None | Unset, data)
+
+        charge_type = _parse_charge_type(d.pop("chargeType", UNSET))
+
+
+        def _parse_charge_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                charge_id_type_0 = UUID(data)
+
+
+
+                return charge_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        charge_id = _parse_charge_id(d.pop("chargeId", UNSET))
+
+
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
         billing_invoice_line = cls(
             id=id,
             description=description,
@@ -603,6 +721,9 @@ class BillingInvoiceLine:
             detail=detail,
             detail_total=detail_total,
             detail_href=detail_href,
+            charge_type=charge_type,
+            charge_id=charge_id,
+            external_ref=external_ref,
         )
 
 

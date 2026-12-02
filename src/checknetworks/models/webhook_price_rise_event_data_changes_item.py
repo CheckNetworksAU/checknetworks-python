@@ -14,6 +14,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.webhook_price_rise_event_data_changes_item_band_type_0 import WebhookPriceRiseEventDataChangesItemBandType0
   from ..models.webhook_price_rise_event_data_changes_item_services_item import WebhookPriceRiseEventDataChangesItemServicesItem
 
 
@@ -47,6 +48,8 @@ class WebhookPriceRiseEventDataChangesItem:
             new_unit_price_ex_gst (None | str | Unset):
             new_unit_price_gst (None | str | Unset):
             new_unit_price_inc_gst (None | str | Unset):
+            band (None | Unset | WebhookPriceRiseEventDataChangesItemBandType0): The volume band the unit price rises in,
+                when the product is priced in bands by quantity. Null for a price that does not depend on quantity.
      """
 
     product_id: UUID
@@ -66,6 +69,7 @@ class WebhookPriceRiseEventDataChangesItem:
     new_unit_price_ex_gst: None | str | Unset = UNSET
     new_unit_price_gst: None | str | Unset = UNSET
     new_unit_price_inc_gst: None | str | Unset = UNSET
+    band: None | Unset | WebhookPriceRiseEventDataChangesItemBandType0 = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -73,6 +77,7 @@ class WebhookPriceRiseEventDataChangesItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.webhook_price_rise_event_data_changes_item_band_type_0 import WebhookPriceRiseEventDataChangesItemBandType0 # noqa: PLC0415
         from ..models.webhook_price_rise_event_data_changes_item_services_item import WebhookPriceRiseEventDataChangesItemServicesItem # noqa: PLC0415
         product_id = str(self.product_id)
 
@@ -165,6 +170,14 @@ class WebhookPriceRiseEventDataChangesItem:
         else:
             new_unit_price_inc_gst = self.new_unit_price_inc_gst
 
+        band: dict[str, Any] | None | Unset
+        if isinstance(self.band, Unset):
+            band = UNSET
+        elif isinstance(self.band, WebhookPriceRiseEventDataChangesItemBandType0):
+            band = self.band.to_dict()
+        else:
+            band = self.band
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -200,6 +213,8 @@ class WebhookPriceRiseEventDataChangesItem:
             field_dict["newUnitPriceGst"] = new_unit_price_gst
         if new_unit_price_inc_gst is not UNSET:
             field_dict["newUnitPriceIncGst"] = new_unit_price_inc_gst
+        if band is not UNSET:
+            field_dict["band"] = band
 
         return field_dict
 
@@ -207,6 +222,7 @@ class WebhookPriceRiseEventDataChangesItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.webhook_price_rise_event_data_changes_item_band_type_0 import WebhookPriceRiseEventDataChangesItemBandType0 # noqa: PLC0415
         from ..models.webhook_price_rise_event_data_changes_item_services_item import WebhookPriceRiseEventDataChangesItemServicesItem # noqa: PLC0415
         d = dict(src_dict)
         product_id = UUID(d.pop("productId"))
@@ -361,6 +377,26 @@ class WebhookPriceRiseEventDataChangesItem:
         new_unit_price_inc_gst = _parse_new_unit_price_inc_gst(d.pop("newUnitPriceIncGst", UNSET))
 
 
+        def _parse_band(data: object) -> None | Unset | WebhookPriceRiseEventDataChangesItemBandType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                band_type_0 = WebhookPriceRiseEventDataChangesItemBandType0.from_dict(data)
+
+
+
+                return band_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WebhookPriceRiseEventDataChangesItemBandType0, data)
+
+        band = _parse_band(d.pop("band", UNSET))
+
+
         webhook_price_rise_event_data_changes_item = cls(
             product_id=product_id,
             product_name=product_name,
@@ -379,6 +415,7 @@ class WebhookPriceRiseEventDataChangesItem:
             new_unit_price_ex_gst=new_unit_price_ex_gst,
             new_unit_price_gst=new_unit_price_gst,
             new_unit_price_inc_gst=new_unit_price_inc_gst,
+            band=band,
         )
 
 

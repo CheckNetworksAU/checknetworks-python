@@ -43,6 +43,12 @@ class WebhookAppointmentEventData:
             order_id (None | str | Unset): The order the appointment belongs to, in the same reference `/data/orders`
                 publishes. Null for an appointment not yet attached to an order.
             location_id (None | str | Unset): The carrier's location identifier for the premises.
+            order_reference (None | str | Unset): Your own reference for the order the appointment belongs to, as you gave
+                it when you placed the order. Null for an appointment not yet attached to an order. Example: YOUR-REF-1.
+            external_ref (None | str | Unset): Your own reference for the order's service, as you gave it in `externalRef`
+                when you placed the order, or as the service holds it now. Null when there is none. Example: CRM-SVC-1042.
+            service_id (None | str | Unset): The service the order produced, as `/data/services` names it. Null until there
+                is one. A connect's appointment usually comes before its service.
      """
 
     appointment_id: str | Unset = UNSET
@@ -55,6 +61,9 @@ class WebhookAppointmentEventData:
     previous_slot_end: None | str | Unset = UNSET
     order_id: None | str | Unset = UNSET
     location_id: None | str | Unset = UNSET
+    order_reference: None | str | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    service_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -116,6 +125,24 @@ class WebhookAppointmentEventData:
         else:
             location_id = self.location_id
 
+        order_reference: None | str | Unset
+        if isinstance(self.order_reference, Unset):
+            order_reference = UNSET
+        else:
+            order_reference = self.order_reference
+
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        service_id: None | str | Unset
+        if isinstance(self.service_id, Unset):
+            service_id = UNSET
+        else:
+            service_id = self.service_id
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -141,6 +168,12 @@ class WebhookAppointmentEventData:
             field_dict["orderId"] = order_id
         if location_id is not UNSET:
             field_dict["locationId"] = location_id
+        if order_reference is not UNSET:
+            field_dict["orderReference"] = order_reference
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if service_id is not UNSET:
+            field_dict["serviceId"] = service_id
 
         return field_dict
 
@@ -241,6 +274,36 @@ class WebhookAppointmentEventData:
         location_id = _parse_location_id(d.pop("locationId", UNSET))
 
 
+        def _parse_order_reference(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        order_reference = _parse_order_reference(d.pop("orderReference", UNSET))
+
+
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        def _parse_service_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        service_id = _parse_service_id(d.pop("serviceId", UNSET))
+
+
         webhook_appointment_event_data = cls(
             appointment_id=appointment_id,
             network=network,
@@ -252,6 +315,9 @@ class WebhookAppointmentEventData:
             previous_slot_end=previous_slot_end,
             order_id=order_id,
             location_id=location_id,
+            order_reference=order_reference,
+            external_ref=external_ref,
+            service_id=service_id,
         )
 
 

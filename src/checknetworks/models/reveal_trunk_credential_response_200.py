@@ -26,8 +26,8 @@ T = TypeVar("T", bound="RevealTrunkCredentialResponse200")
 class RevealTrunkCredentialResponse200:
     """ 
         Attributes:
-            result (TrunkCredential | Unset): A trunk's SIP digest credential, with its password in plain text. Store the
-                password securely. The answers that carry it are not cached.
+            result (TrunkCredential | Unset): A trunk's or Residential Line's SIP digest credential, with its password in
+                plain text. Store the password securely. The answers that carry it are not cached.
      """
 
     result: TrunkCredential | Unset = UNSET

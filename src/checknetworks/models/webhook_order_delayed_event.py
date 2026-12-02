@@ -28,12 +28,18 @@ T = TypeVar("T", bound="WebhookOrderDelayedEvent")
 
 @_attrs_define
 class WebhookOrderDelayedEvent:
-    """ The delivery envelope for `order.delayed`. It covers an order held for a later submit time. We send it when the hold
-    starts and when its time changes. We also send it when we hold the order for you at its time because it could not be
-    sent (`heldForAction`). We have not sent the order to the carrier. Once it is sent, `order.statusChanged` follows as
-    for any order. A cancelled held order is announced there under its PND. A booked disconnection never sends this
-    event. Nor does an order you sent that the carrier asked us to try again. That order is in progress, and we resend
-    it ourselves.
+    """ The delivery envelope for `order.delayed`. `data.delayedBy` says whose delay it is.
+
+    `wholesaler`: an order held for a later submit time. We send it when the hold starts and when its time changes. We
+    also send it when we hold the order for you at its time because it could not be sent (`heldForAction`). We have not
+    sent the order to the carrier, so it is named by its PND in `delayedOrderId`. Once it is sent, `order.statusChanged`
+    follows as for any order. A cancelled held order is announced there under its PND. A booked disconnection never
+    sends this event. Nor does an order you sent that the carrier asked us to try again. That order is in progress, and
+    we resend it ourselves.
+
+    `carrier`: the carrier has pushed back the completion of an order we sent, on NBN or Opticomm. The order is named by
+    its carrier id in `orderId`, as `/data/orders` names it, and `plannedCompletionDate` has the carrier's new date when
+    it gives one. The order stays in progress, and `order.statusChanged` follows when it completes or ends.
 
         Attributes:
             event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to

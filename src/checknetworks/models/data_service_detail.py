@@ -30,6 +30,7 @@ if TYPE_CHECKING:
   from ..models.data_service_plan_type_0 import DataServicePlanType0
   from ..models.data_service_poi_type_0 import DataServicePoiType0
   from ..models.data_service_speed import DataServiceSpeed
+  from ..models.data_service_suspension import DataServiceSuspension
   from ..models.metadata import Metadata
 
 
@@ -52,6 +53,9 @@ class DataServiceDetail:
             network (DataServiceNetwork): The network that delivers the service.
             status (DataServiceStatus): Where the service is up to. A connect still in flight is an order, not a service.
             speed (DataServiceSpeed): The speed of the service's plan, in Mbps.
+            suspension (DataServiceSuspension): Whether you can suspend or resume the service, and the suspension on it now.
+                You can suspend a service only where Check Networks runs its sign-in. On any other service `offered` is false
+                and `notOfferedReason` says why.
             contract (DataServiceDetailContractType0 | None): The service's contract term, as the portal's Contract Term
                 card shows it. It says when the term ends, and what disconnecting today would charge, with the plan's and every
                 add-on's charge together. Null for a service with no term. For another cease date, use `GET
@@ -73,12 +77,17 @@ class DataServiceDetail:
                 hold it.
             plan (DataServicePlanType0 | None | Unset): The plan you are billed for, by our SKU and name. Before the service
                 has a plan, this is the SKU it was ordered on, with `name` null.
+            product_sku (None | str | Unset): The product you are billed for, the `sku` of `plan` once the service has one.
+                Your price for it is the row with this `productSku` on `GET /account/pricing`. Null before the service has a
+                plan. Example: NBN_ONNET_TC4_BUNDLE_100_40.
             customer_reference (None | str | Unset): Your own reference for the service. Example: CUST-0042.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -107,6 +116,7 @@ class DataServiceDetail:
     network: DataServiceNetwork
     status: DataServiceStatus
     speed: DataServiceSpeed
+    suspension: DataServiceSuspension
     contract: DataServiceDetailContractType0 | None
     session: DataServiceDetailSessionType0 | None
     service_id: None | str | Unset = UNSET
@@ -116,6 +126,7 @@ class DataServiceDetail:
     location_id: None | str | Unset = UNSET
     poi: DataServicePoiType0 | None | Unset = UNSET
     plan: DataServicePlanType0 | None | Unset = UNSET
+    product_sku: None | str | Unset = UNSET
     customer_reference: None | str | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
@@ -143,6 +154,7 @@ class DataServiceDetail:
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
+        from ..models.data_service_suspension import DataServiceSuspension # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         id = self.id
 
@@ -153,6 +165,8 @@ class DataServiceDetail:
         status: str = self.status
 
         speed = self.speed.to_dict()
+
+        suspension = self.suspension.to_dict()
 
         contract: dict[str, Any] | None
         if isinstance(self.contract, DataServiceDetailContractType0):
@@ -217,6 +231,12 @@ class DataServiceDetail:
             plan = self.plan.to_dict()
         else:
             plan = self.plan
+
+        product_sku: None | str | Unset
+        if isinstance(self.product_sku, Unset):
+            product_sku = UNSET
+        else:
+            product_sku = self.product_sku
 
         customer_reference: None | str | Unset
         if isinstance(self.customer_reference, Unset):
@@ -315,6 +335,7 @@ class DataServiceDetail:
             "network": network,
             "status": status,
             "speed": speed,
+            "suspension": suspension,
             "contract": contract,
             "session": session,
         })
@@ -332,6 +353,8 @@ class DataServiceDetail:
             field_dict["poi"] = poi
         if plan is not UNSET:
             field_dict["plan"] = plan
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
         if customer_reference is not UNSET:
             field_dict["customerReference"] = customer_reference
         if external_ref is not UNSET:
@@ -372,6 +395,7 @@ class DataServiceDetail:
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
+        from ..models.data_service_suspension import DataServiceSuspension # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
@@ -389,6 +413,11 @@ class DataServiceDetail:
 
 
         speed = DataServiceSpeed.from_dict(d.pop("speed"))
+
+
+
+
+        suspension = DataServiceSuspension.from_dict(d.pop("suspension"))
 
 
 
@@ -547,6 +576,16 @@ class DataServiceDetail:
             return cast(DataServicePlanType0 | None | Unset, data)
 
         plan = _parse_plan(d.pop("plan", UNSET))
+
+
+        def _parse_product_sku(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        product_sku = _parse_product_sku(d.pop("productSku", UNSET))
 
 
         def _parse_customer_reference(data: object) -> None | str | Unset:
@@ -738,6 +777,7 @@ class DataServiceDetail:
             network=network,
             status=status,
             speed=speed,
+            suspension=suspension,
             contract=contract,
             session=session,
             service_id=service_id,
@@ -747,6 +787,7 @@ class DataServiceDetail:
             location_id=location_id,
             poi=poi,
             plan=plan,
+            product_sku=product_sku,
             customer_reference=customer_reference,
             external_ref=external_ref,
             metadata=metadata,

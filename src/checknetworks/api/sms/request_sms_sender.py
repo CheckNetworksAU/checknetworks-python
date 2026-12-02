@@ -131,9 +131,18 @@ def sync_detailed(
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
 
+    Name one of your end users in `endUser` to ask for the sender for them.
     A key limited to one end user asks for the sender as that end user, as
-    their portal does. Our team approves it as any other request. Once
-    approved, that end user's keys may send from it.
+    their portal does, and may name only itself. Our team approves it as any
+    other request. Once approved, that end user's keys may send from it.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your sender requests holds is a 422, and nothing is requested. Asking
+    again for the same sender replaces them with what you send, and a field
+    you leave out is kept. Withdrawing a request frees its reference.
+
+    When our team decides the request, `sms.senderApproved` or
+    `sms.senderDeclined` is sent, the decline with the reason.
 
     Args:
         idempotency_key (str | Unset):
@@ -180,9 +189,18 @@ def sync(
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
 
+    Name one of your end users in `endUser` to ask for the sender for them.
     A key limited to one end user asks for the sender as that end user, as
-    their portal does. Our team approves it as any other request. Once
-    approved, that end user's keys may send from it.
+    their portal does, and may name only itself. Our team approves it as any
+    other request. Once approved, that end user's keys may send from it.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your sender requests holds is a 422, and nothing is requested. Asking
+    again for the same sender replaces them with what you send, and a field
+    you leave out is kept. Withdrawing a request frees its reference.
+
+    When our team decides the request, `sms.senderApproved` or
+    `sms.senderDeclined` is sent, the decline with the reason.
 
     Args:
         idempotency_key (str | Unset):
@@ -224,9 +242,18 @@ async def asyncio_detailed(
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
 
+    Name one of your end users in `endUser` to ask for the sender for them.
     A key limited to one end user asks for the sender as that end user, as
-    their portal does. Our team approves it as any other request. Once
-    approved, that end user's keys may send from it.
+    their portal does, and may name only itself. Our team approves it as any
+    other request. Once approved, that end user's keys may send from it.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your sender requests holds is a 422, and nothing is requested. Asking
+    again for the same sender replaces them with what you send, and a field
+    you leave out is kept. Withdrawing a request frees its reference.
+
+    When our team decides the request, `sms.senderApproved` or
+    `sms.senderDeclined` is sent, the decline with the reason.
 
     Args:
         idempotency_key (str | Unset):
@@ -273,9 +300,18 @@ async def asyncio(
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
 
+    Name one of your end users in `endUser` to ask for the sender for them.
     A key limited to one end user asks for the sender as that end user, as
-    their portal does. Our team approves it as any other request. Once
-    approved, that end user's keys may send from it.
+    their portal does, and may name only itself. Our team approves it as any
+    other request. Once approved, that end user's keys may send from it.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your sender requests holds is a 422, and nothing is requested. Asking
+    again for the same sender replaces them with what you send, and a field
+    you leave out is kept. Withdrawing a request frees its reference.
+
+    When our team decides the request, `sms.senderApproved` or
+    `sms.senderDeclined` is sent, the decline with the reason.
 
     Args:
         idempotency_key (str | Unset):

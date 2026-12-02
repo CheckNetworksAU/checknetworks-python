@@ -18,6 +18,7 @@ from uuid import UUID
 
 def _get_kwargs(
     *,
+    external_ref: str | Unset = UNSET,
     group: UUID | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
@@ -29,6 +30,8 @@ def _get_kwargs(
     
 
     params: dict[str, Any] = {}
+
+    params["externalRef"] = external_ref
 
     json_group: str | Unset = UNSET
     if not isinstance(group, Unset):
@@ -117,6 +120,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     group: UUID | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
@@ -125,9 +129,11 @@ def sync_detailed(
 ) -> Response[Error | GetVpnUsersResponse200]:
     """ List VPN Users
 
-     Your VPN users, by name. Removed users are not listed.
+     Your VPN users, by name. Removed users are not listed. Filter by
+    `externalRef` for the user holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         group (UUID | Unset):
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
@@ -143,7 +149,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        group=group,
+        external_ref=external_ref,
+group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
@@ -159,6 +166,7 @@ per_page=per_page,
 def sync(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     group: UUID | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
@@ -167,9 +175,11 @@ def sync(
 ) -> Error | GetVpnUsersResponse200 | None:
     """ List VPN Users
 
-     Your VPN users, by name. Removed users are not listed.
+     Your VPN users, by name. Removed users are not listed. Filter by
+    `externalRef` for the user holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         group (UUID | Unset):
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
@@ -186,6 +196,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+external_ref=external_ref,
 group=group,
 end_user=end_user,
 page=page,
@@ -196,6 +207,7 @@ per_page=per_page,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     group: UUID | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
@@ -204,9 +216,11 @@ async def asyncio_detailed(
 ) -> Response[Error | GetVpnUsersResponse200]:
     """ List VPN Users
 
-     Your VPN users, by name. Removed users are not listed.
+     Your VPN users, by name. Removed users are not listed. Filter by
+    `externalRef` for the user holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         group (UUID | Unset):
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
@@ -222,7 +236,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        group=group,
+        external_ref=external_ref,
+group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
@@ -238,6 +253,7 @@ per_page=per_page,
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
     group: UUID | Unset = UNSET,
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
@@ -246,9 +262,11 @@ async def asyncio(
 ) -> Error | GetVpnUsersResponse200 | None:
     """ List VPN Users
 
-     Your VPN users, by name. Removed users are not listed.
+     Your VPN users, by name. Removed users are not listed. Filter by
+    `externalRef` for the user holding your own reference.
 
     Args:
+        external_ref (str | Unset):
         group (UUID | Unset):
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
@@ -265,6 +283,7 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+external_ref=external_ref,
 group=group,
 end_user=end_user,
 page=page,

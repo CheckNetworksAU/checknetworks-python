@@ -43,15 +43,21 @@ class WebhookServiceEventData:
                 `transit` and `colocation`, the service's uuid, which is what the portal shows. Example: AVC000123456789.
             trunk_id (UUID | Unset): On a `voice` event only: the trunk's `id`, which every trunk has. Absent for other
                 service types.
+            service_number (str | Unset): On a `transit` event only: the service's number, as `GET
+                /transit/services/{serviceNumber}` takes it. Absent for other service types. Example: IPT612021859279.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
                 null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            end_user (None | str | Unset): On a `colocation` event only: the end user the service is for, by number, or null
+                when it names none. Absent for other service types. Example: 100042.
             status (WebhookServiceEventDataStatus | Unset): Where the service ended up. `data` and `transit` services report
                 `Live`. `voice` trunks and `colocation` services report `Active`. All four use `Suspended` and `Cancelled`.
             previous_status (None | str | Unset): Where it was before. Null when the service had no prior state, such as a
@@ -72,8 +78,10 @@ class WebhookServiceEventData:
     service_type: WebhookServiceEventDataServiceType | Unset = UNSET
     service_id: str | Unset = UNSET
     trunk_id: UUID | Unset = UNSET
+    service_number: str | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
+    end_user: None | str | Unset = UNSET
     status: WebhookServiceEventDataStatus | Unset = UNSET
     previous_status: None | str | Unset = UNSET
     reason: WebhookServiceEventDataReason | Unset = UNSET
@@ -98,6 +106,8 @@ class WebhookServiceEventData:
         if not isinstance(self.trunk_id, Unset):
             trunk_id = str(self.trunk_id)
 
+        service_number = self.service_number
+
         external_ref: None | str | Unset
         if isinstance(self.external_ref, Unset):
             external_ref = UNSET
@@ -107,6 +117,12 @@ class WebhookServiceEventData:
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
+
+        end_user: None | str | Unset
+        if isinstance(self.end_user, Unset):
+            end_user = UNSET
+        else:
+            end_user = self.end_user
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -144,10 +160,14 @@ class WebhookServiceEventData:
             field_dict["serviceId"] = service_id
         if trunk_id is not UNSET:
             field_dict["trunkId"] = trunk_id
+        if service_number is not UNSET:
+            field_dict["serviceNumber"] = service_number
         if external_ref is not UNSET:
             field_dict["externalRef"] = external_ref
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
         if status is not UNSET:
             field_dict["status"] = status
         if previous_status is not UNSET:
@@ -189,6 +209,8 @@ class WebhookServiceEventData:
 
 
 
+        service_number = d.pop("serviceNumber", UNSET)
+
         def _parse_external_ref(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -207,6 +229,16 @@ class WebhookServiceEventData:
             metadata = Metadata.from_dict(_metadata)
 
 
+
+
+        def _parse_end_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user = _parse_end_user(d.pop("endUser", UNSET))
 
 
         _status = d.pop("status", UNSET)
@@ -263,8 +295,10 @@ class WebhookServiceEventData:
             service_type=service_type,
             service_id=service_id,
             trunk_id=trunk_id,
+            service_number=service_number,
             external_ref=external_ref,
             metadata=metadata,
+            end_user=end_user,
             status=status,
             previous_status=previous_status,
             reason=reason,

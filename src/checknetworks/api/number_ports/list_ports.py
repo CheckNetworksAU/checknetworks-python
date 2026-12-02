@@ -32,6 +32,8 @@ def _get_kwargs(
     state: PortState | Unset = UNSET,
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -68,6 +70,10 @@ def _get_kwargs(
         json_needs_attention = needs_attention
 
     params["needsAttention"] = json_needs_attention
+
+    params["externalRef"] = external_ref
+
+    params["endUser"] = end_user
 
     json_format_: str | Unset = UNSET
     if not isinstance(format_, Unset):
@@ -167,6 +173,8 @@ def sync_detailed(
     state: PortState | Unset = UNSET,
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -193,6 +201,9 @@ def sync_detailed(
     - `needsAttention=true`, which is ports stalled past their step's usual
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
+    - `externalRef`, which is the reference you gave the port.
+    - `endUser`, which is the end user the port is for, or the end user of
+      its trunk or Residential Line.
 
     For a download, set `format=csv` or `format=ndjson`. The response streams
     every matching port instead of paged JSON, and `page` and `perPage` are
@@ -237,6 +248,8 @@ def sync_detailed(
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -256,6 +269,8 @@ group=group,
 state=state,
 number=number,
 needs_attention=needs_attention,
+external_ref=external_ref,
+end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
@@ -276,6 +291,8 @@ def sync(
     state: PortState | Unset = UNSET,
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -302,6 +319,9 @@ def sync(
     - `needsAttention=true`, which is ports stalled past their step's usual
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
+    - `externalRef`, which is the reference you gave the port.
+    - `endUser`, which is the end user the port is for, or the end user of
+      its trunk or Residential Line.
 
     For a download, set `format=csv` or `format=ndjson`. The response streams
     every matching port instead of paged JSON, and `page` and `perPage` are
@@ -346,6 +366,8 @@ def sync(
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -366,6 +388,8 @@ group=group,
 state=state,
 number=number,
 needs_attention=needs_attention,
+external_ref=external_ref,
+end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
@@ -380,6 +404,8 @@ async def asyncio_detailed(
     state: PortState | Unset = UNSET,
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -406,6 +432,9 @@ async def asyncio_detailed(
     - `needsAttention=true`, which is ports stalled past their step's usual
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
+    - `externalRef`, which is the reference you gave the port.
+    - `endUser`, which is the end user the port is for, or the end user of
+      its trunk or Residential Line.
 
     For a download, set `format=csv` or `format=ndjson`. The response streams
     every matching port instead of paged JSON, and `page` and `perPage` are
@@ -450,6 +479,8 @@ async def asyncio_detailed(
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -469,6 +500,8 @@ group=group,
 state=state,
 number=number,
 needs_attention=needs_attention,
+external_ref=external_ref,
+end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
@@ -489,6 +522,8 @@ async def asyncio(
     state: PortState | Unset = UNSET,
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -515,6 +550,9 @@ async def asyncio(
     - `needsAttention=true`, which is ports stalled past their step's usual
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
+    - `externalRef`, which is the reference you gave the port.
+    - `endUser`, which is the end user the port is for, or the end user of
+      its trunk or Residential Line.
 
     For a download, set `format=csv` or `format=ndjson`. The response streams
     every matching port instead of paged JSON, and `page` and `perPage` are
@@ -559,6 +597,8 @@ async def asyncio(
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -579,6 +619,8 @@ group=group,
 state=state,
 number=number,
 needs_attention=needs_attention,
+external_ref=external_ref,
+end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,

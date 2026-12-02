@@ -138,6 +138,12 @@ def sync_detailed(
     number is ordered. It reads `awaitingNumber: true` until then. The answer
     carries the line's SIP password once. You cannot read it again.
 
+    `externalRef` and `metadata` are yours to set, as on a trunk. A reference
+    another of your trunks or lines holds is a 422, and no line is ordered.
+    So is one an open bundle holds for a trunk it will set up. A retry after
+    a lost answer can find the line with `GET
+    /residential-lines?externalRef=`.
+
     Args:
         idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
@@ -183,6 +189,12 @@ def sync(
     number is ordered. It reads `awaitingNumber: true` until then. The answer
     carries the line's SIP password once. You cannot read it again.
 
+    `externalRef` and `metadata` are yours to set, as on a trunk. A reference
+    another of your trunks or lines holds is a 422, and no line is ordered.
+    So is one an open bundle holds for a trunk it will set up. A retry after
+    a lost answer can find the line with `GET
+    /residential-lines?externalRef=`.
+
     Args:
         idempotency_key (str | Unset):
         body (CreateResidentialLineBody):
@@ -222,6 +234,12 @@ async def asyncio_detailed(
     **The line bills from now.** It cannot make or receive calls until its
     number is ordered. It reads `awaitingNumber: true` until then. The answer
     carries the line's SIP password once. You cannot read it again.
+
+    `externalRef` and `metadata` are yours to set, as on a trunk. A reference
+    another of your trunks or lines holds is a 422, and no line is ordered.
+    So is one an open bundle holds for a trunk it will set up. A retry after
+    a lost answer can find the line with `GET
+    /residential-lines?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
@@ -267,6 +285,12 @@ async def asyncio(
     **The line bills from now.** It cannot make or receive calls until its
     number is ordered. It reads `awaitingNumber: true` until then. The answer
     carries the line's SIP password once. You cannot read it again.
+
+    `externalRef` and `metadata` are yours to set, as on a trunk. A reference
+    another of your trunks or lines holds is a 422, and no line is ordered.
+    So is one an open bundle holds for a trunk it will set up. A retry after
+    a lost answer can find the line with `GET
+    /residential-lines?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):

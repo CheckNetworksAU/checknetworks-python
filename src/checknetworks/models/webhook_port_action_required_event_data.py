@@ -12,6 +12,12 @@ from ..models.webhook_port_action_required_event_data_action import check_webhoo
 from ..models.webhook_port_action_required_event_data_action import WebhookPortActionRequiredEventDataAction
 from ..models.webhook_port_action_required_event_data_direction import check_webhook_port_action_required_event_data_direction
 from ..models.webhook_port_action_required_event_data_direction import WebhookPortActionRequiredEventDataDirection
+from ..models.webhook_port_action_required_event_data_trunk_type_type_1 import check_webhook_port_action_required_event_data_trunk_type_type_1
+from ..models.webhook_port_action_required_event_data_trunk_type_type_1 import WebhookPortActionRequiredEventDataTrunkTypeType1
+from ..models.webhook_port_action_required_event_data_trunk_type_type_2_type_1 import check_webhook_port_action_required_event_data_trunk_type_type_2_type_1
+from ..models.webhook_port_action_required_event_data_trunk_type_type_2_type_1 import WebhookPortActionRequiredEventDataTrunkTypeType2Type1
+from ..models.webhook_port_action_required_event_data_trunk_type_type_3_type_1 import check_webhook_port_action_required_event_data_trunk_type_type_3_type_1
+from ..models.webhook_port_action_required_event_data_trunk_type_type_3_type_1 import WebhookPortActionRequiredEventDataTrunkTypeType3Type1
 from ..models.webhook_port_action_required_event_data_waiting_on import check_webhook_port_action_required_event_data_waiting_on
 from ..models.webhook_port_action_required_event_data_waiting_on import WebhookPortActionRequiredEventDataWaitingOn
 from ..types import UNSET, Unset
@@ -19,6 +25,7 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.metadata import Metadata
   from ..models.port_step import PortStep
 
 
@@ -45,6 +52,24 @@ class WebhookPortActionRequiredEventData:
             expires_at (datetime.datetime | None | Unset): When the verification code lapses. That is 30 minutes after it
                 was sent. Send a fresh one with `POST /ports/{reference}/verification-code`.
             numbers (list[str] | Unset):
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
+            end_user (None | str | Unset): The end user's number: the one the port named in `endUser`, else the end user of
+                its trunk or Residential Line. Null when there is none. Example: 100042.
+            trunk (None | str | Unset): The `sipUsername` of the trunk or Residential Line the numbers land on. Example:
+                trunk123456.
+            trunk_type (None | Unset | WebhookPortActionRequiredEventDataTrunkTypeType1 |
+                WebhookPortActionRequiredEventDataTrunkTypeType2Type1 | WebhookPortActionRequiredEventDataTrunkTypeType3Type1):
+                Whether `trunk` is a trunk or a Residential Line.
      """
 
     port_reference: str | Unset = UNSET
@@ -56,6 +81,11 @@ class WebhookPortActionRequiredEventData:
     action_description: None | str | Unset = UNSET
     expires_at: datetime.datetime | None | Unset = UNSET
     numbers: list[str] | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | Unset = UNSET
+    end_user: None | str | Unset = UNSET
+    trunk: None | str | Unset = UNSET
+    trunk_type: None | Unset | WebhookPortActionRequiredEventDataTrunkTypeType1 | WebhookPortActionRequiredEventDataTrunkTypeType2Type1 | WebhookPortActionRequiredEventDataTrunkTypeType3Type1 = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -63,6 +93,7 @@ class WebhookPortActionRequiredEventData:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_step import PortStep # noqa: PLC0415
         port_reference = self.port_reference
 
@@ -107,6 +138,40 @@ class WebhookPortActionRequiredEventData:
 
 
 
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.metadata, Unset):
+            metadata = self.metadata.to_dict()
+
+        end_user: None | str | Unset
+        if isinstance(self.end_user, Unset):
+            end_user = UNSET
+        else:
+            end_user = self.end_user
+
+        trunk: None | str | Unset
+        if isinstance(self.trunk, Unset):
+            trunk = UNSET
+        else:
+            trunk = self.trunk
+
+        trunk_type: None | str | Unset
+        if isinstance(self.trunk_type, Unset):
+            trunk_type = UNSET
+        elif isinstance(self.trunk_type, str):
+            trunk_type = self.trunk_type
+        elif isinstance(self.trunk_type, str):
+            trunk_type = self.trunk_type
+        elif isinstance(self.trunk_type, str):
+            trunk_type = self.trunk_type
+        else:
+            trunk_type = self.trunk_type
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -130,6 +195,16 @@ class WebhookPortActionRequiredEventData:
             field_dict["expiresAt"] = expires_at
         if numbers is not UNSET:
             field_dict["numbers"] = numbers
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
+        if trunk is not UNSET:
+            field_dict["trunk"] = trunk
+        if trunk_type is not UNSET:
+            field_dict["trunkType"] = trunk_type
 
         return field_dict
 
@@ -137,6 +212,7 @@ class WebhookPortActionRequiredEventData:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_step import PortStep # noqa: PLC0415
         d = dict(src_dict)
         port_reference = d.pop("portReference", UNSET)
@@ -216,6 +292,86 @@ class WebhookPortActionRequiredEventData:
         numbers = cast(list[str], d.pop("numbers", UNSET))
 
 
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        _metadata = d.pop("metadata", UNSET)
+        metadata: Metadata | Unset
+        if isinstance(_metadata,  Unset):
+            metadata = UNSET
+        else:
+            metadata = Metadata.from_dict(_metadata)
+
+
+
+
+        def _parse_end_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user = _parse_end_user(d.pop("endUser", UNSET))
+
+
+        def _parse_trunk(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        trunk = _parse_trunk(d.pop("trunk", UNSET))
+
+
+        def _parse_trunk_type(data: object) -> None | Unset | WebhookPortActionRequiredEventDataTrunkTypeType1 | WebhookPortActionRequiredEventDataTrunkTypeType2Type1 | WebhookPortActionRequiredEventDataTrunkTypeType3Type1:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                trunk_type_type_1 = check_webhook_port_action_required_event_data_trunk_type_type_1(data)
+
+
+
+                return trunk_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                trunk_type_type_2_type_1 = check_webhook_port_action_required_event_data_trunk_type_type_2_type_1(data)
+
+
+
+                return trunk_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                trunk_type_type_3_type_1 = check_webhook_port_action_required_event_data_trunk_type_type_3_type_1(data)
+
+
+
+                return trunk_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WebhookPortActionRequiredEventDataTrunkTypeType1 | WebhookPortActionRequiredEventDataTrunkTypeType2Type1 | WebhookPortActionRequiredEventDataTrunkTypeType3Type1, data)
+
+        trunk_type = _parse_trunk_type(d.pop("trunkType", UNSET))
+
+
         webhook_port_action_required_event_data = cls(
             port_reference=port_reference,
             order_id=order_id,
@@ -226,6 +382,11 @@ class WebhookPortActionRequiredEventData:
             action_description=action_description,
             expires_at=expires_at,
             numbers=numbers,
+            external_ref=external_ref,
+            metadata=metadata,
+            end_user=end_user,
+            trunk=trunk,
+            trunk_type=trunk_type,
         )
 
 

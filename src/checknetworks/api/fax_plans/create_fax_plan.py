@@ -136,6 +136,11 @@ def sync_detailed(
     The call answers `422` when the account cannot take new orders. That is
     when it is over its credit limit or overdue.
 
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your fax plans holds, open or closed, is a 422, and no plan is opened. A
+    retry after a lost answer can find the plan with
+    `GET /fax/plans?externalRef=`.
+
     Args:
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
@@ -179,6 +184,11 @@ def sync(
     The call answers `422` when the account cannot take new orders. That is
     when it is over its credit limit or overdue.
 
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your fax plans holds, open or closed, is a 422, and no plan is opened. A
+    retry after a lost answer can find the plan with
+    `GET /fax/plans?externalRef=`.
+
     Args:
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
@@ -216,6 +226,11 @@ async def asyncio_detailed(
 
     The call answers `422` when the account cannot take new orders. That is
     when it is over its credit limit or overdue.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your fax plans holds, open or closed, is a 422, and no plan is opened. A
+    retry after a lost answer can find the plan with
+    `GET /fax/plans?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
@@ -259,6 +274,11 @@ async def asyncio(
 
     The call answers `422` when the account cannot take new orders. That is
     when it is over its credit limit or overdue.
+
+    `externalRef` and `metadata` are yours to set. A reference another of
+    your fax plans holds, open or closed, is a 422, and no plan is opened. A
+    retry after a lost answer can find the plan with
+    `GET /fax/plans?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):

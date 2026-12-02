@@ -31,6 +31,7 @@ class PutComplianceComplaintsProcessBody:
             contact_url (None | str | Unset):
             contact_postal_address (None | str | Unset):
             hours (None | str | Unset):
+            outage_procedures_url (None | str | Unset):
      """
 
     process_summary: None | str | Unset = UNSET
@@ -40,6 +41,7 @@ class PutComplianceComplaintsProcessBody:
     contact_url: None | str | Unset = UNSET
     contact_postal_address: None | str | Unset = UNSET
     hours: None | str | Unset = UNSET
+    outage_procedures_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -89,6 +91,12 @@ class PutComplianceComplaintsProcessBody:
         else:
             hours = self.hours
 
+        outage_procedures_url: None | str | Unset
+        if isinstance(self.outage_procedures_url, Unset):
+            outage_procedures_url = UNSET
+        else:
+            outage_procedures_url = self.outage_procedures_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -108,6 +116,8 @@ class PutComplianceComplaintsProcessBody:
             field_dict["contactPostalAddress"] = contact_postal_address
         if hours is not UNSET:
             field_dict["hours"] = hours
+        if outage_procedures_url is not UNSET:
+            field_dict["outageProceduresUrl"] = outage_procedures_url
 
         return field_dict
 
@@ -186,6 +196,16 @@ class PutComplianceComplaintsProcessBody:
         hours = _parse_hours(d.pop("hours", UNSET))
 
 
+        def _parse_outage_procedures_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_procedures_url = _parse_outage_procedures_url(d.pop("outageProceduresUrl", UNSET))
+
+
         put_compliance_complaints_process_body = cls(
             process_summary=process_summary,
             outage_process_summary=outage_process_summary,
@@ -194,6 +214,7 @@ class PutComplianceComplaintsProcessBody:
             contact_url=contact_url,
             contact_postal_address=contact_postal_address,
             hours=hours,
+            outage_procedures_url=outage_procedures_url,
         )
 
 

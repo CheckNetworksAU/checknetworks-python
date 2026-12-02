@@ -124,7 +124,20 @@ def sync_detailed(
 
     Orders rack space at a site, as the portal's Order Colocation page does.
     We record the order at once and assign the rack and rack units. The
-    service then appears on `GET /colocation/services`.
+    service then appears on `GET /colocation/services`, and the order's
+    `service` names it. Follow the order with `GET /colocation/orders/{id}`,
+    or by the `colocation.orderStatusChanged` event.
+
+    Give `externalRef` and `metadata` to keep your own reference on it. We
+    hold them on the order and set them on the service when we fulfil it.
+    A reference another of your colocation services holds, or another open
+    colocation order holds for its service, is a 422 before anything is
+    recorded.
+
+    Give `endUser` to note which of your end users the rack is for. It is a
+    label for your own records only. We do not bill the end user for it,
+    it is not shown in the end user's portal, and suspending or cutting off
+    the end user does not touch it.
 
     An account that may not place orders is refused with `403 - forbidden`
     and the reason, as a data order is. That covers its credit, an
@@ -169,7 +182,20 @@ def sync(
 
     Orders rack space at a site, as the portal's Order Colocation page does.
     We record the order at once and assign the rack and rack units. The
-    service then appears on `GET /colocation/services`.
+    service then appears on `GET /colocation/services`, and the order's
+    `service` names it. Follow the order with `GET /colocation/orders/{id}`,
+    or by the `colocation.orderStatusChanged` event.
+
+    Give `externalRef` and `metadata` to keep your own reference on it. We
+    hold them on the order and set them on the service when we fulfil it.
+    A reference another of your colocation services holds, or another open
+    colocation order holds for its service, is a 422 before anything is
+    recorded.
+
+    Give `endUser` to note which of your end users the rack is for. It is a
+    label for your own records only. We do not bill the end user for it,
+    it is not shown in the end user's portal, and suspending or cutting off
+    the end user does not touch it.
 
     An account that may not place orders is refused with `403 - forbidden`
     and the reason, as a data order is. That covers its credit, an
@@ -209,7 +235,20 @@ async def asyncio_detailed(
 
     Orders rack space at a site, as the portal's Order Colocation page does.
     We record the order at once and assign the rack and rack units. The
-    service then appears on `GET /colocation/services`.
+    service then appears on `GET /colocation/services`, and the order's
+    `service` names it. Follow the order with `GET /colocation/orders/{id}`,
+    or by the `colocation.orderStatusChanged` event.
+
+    Give `externalRef` and `metadata` to keep your own reference on it. We
+    hold them on the order and set them on the service when we fulfil it.
+    A reference another of your colocation services holds, or another open
+    colocation order holds for its service, is a 422 before anything is
+    recorded.
+
+    Give `endUser` to note which of your end users the rack is for. It is a
+    label for your own records only. We do not bill the end user for it,
+    it is not shown in the end user's portal, and suspending or cutting off
+    the end user does not touch it.
 
     An account that may not place orders is refused with `403 - forbidden`
     and the reason, as a data order is. That covers its credit, an
@@ -254,7 +293,20 @@ async def asyncio(
 
     Orders rack space at a site, as the portal's Order Colocation page does.
     We record the order at once and assign the rack and rack units. The
-    service then appears on `GET /colocation/services`.
+    service then appears on `GET /colocation/services`, and the order's
+    `service` names it. Follow the order with `GET /colocation/orders/{id}`,
+    or by the `colocation.orderStatusChanged` event.
+
+    Give `externalRef` and `metadata` to keep your own reference on it. We
+    hold them on the order and set them on the service when we fulfil it.
+    A reference another of your colocation services holds, or another open
+    colocation order holds for its service, is a 422 before anything is
+    recorded.
+
+    Give `endUser` to note which of your end users the rack is for. It is a
+    label for your own records only. We do not bill the end user for it,
+    it is not shown in the end user's portal, and suspending or cutting off
+    the end user does not touch it.
 
     An account that may not place orders is refused with `403 - forbidden`
     and the reason, as a data order is. That covers its credit, an

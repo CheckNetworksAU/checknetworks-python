@@ -20,12 +20,12 @@ T = TypeVar("T", bound="TrunkCredential")
 
 @_attrs_define
 class TrunkCredential:
-    """ A trunk's SIP digest credential, with its password in plain text. Store the password securely. The answers that
-    carry it are not cached.
+    """ A trunk's or Residential Line's SIP digest credential, with its password in plain text. Store the password securely.
+    The answers that carry it are not cached.
 
         Attributes:
-            username (str): The SIP digest username, which also addresses the trunk on `/trunks/{username}`. Example:
-                784512.
+            username (str): The SIP digest username, which also addresses the trunk on `/trunks/{username}`, or the line on
+                `/residential-lines/{username}`. Example: 784512.
             password (str): The SIP password. Example: Xk3pQ9vLm2Rt8YwB4nZc7HsD.
      """
 

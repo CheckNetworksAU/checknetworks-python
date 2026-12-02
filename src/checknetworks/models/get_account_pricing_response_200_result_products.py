@@ -23,7 +23,8 @@ T = TypeVar("T", bound="GetAccountPricingResponse200ResultProducts")
 
 @_attrs_define
 class GetAccountPricingResponse200ResultProducts:
-    """ One array for each product type your account has access to.
+    """ One array for each product range your account has access to, by the range's name. To group by what a product is, use
+    each row's `family`.
 
      """
 

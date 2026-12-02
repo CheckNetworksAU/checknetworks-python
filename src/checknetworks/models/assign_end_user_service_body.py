@@ -26,8 +26,8 @@ class AssignEndUserServiceBody:
     """ 
         Attributes:
             kind (AssignEndUserServiceBodyKind):
-            reference (str): A data service's service reference, a trunk's SIP username, or a number. Example:
-                AVC000123456789.
+            reference (str): A data service's service reference, a trunk's or Residential Line's SIP username, or a number.
+                Example: AVC000123456789.
      """
 
     kind: AssignEndUserServiceBodyKind

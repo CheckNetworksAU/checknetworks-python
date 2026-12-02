@@ -8,8 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.sip_trunk_connection_dtmf_mode import check_sip_trunk_connection_dtmf_mode
-from ..models.sip_trunk_connection_dtmf_mode import SipTrunkConnectionDtmfMode
+from ..models.connection_details_dtmf_mode import check_connection_details_dtmf_mode
+from ..models.connection_details_dtmf_mode import ConnectionDetailsDtmfMode
 from ..models.trunk_number_format import check_trunk_number_format
 from ..models.trunk_number_format import TrunkNumberFormat
 from ..types import UNSET, Unset
@@ -20,31 +20,32 @@ from typing import cast
 
 
 
-T = TypeVar("T", bound="SipTrunkConnection")
+T = TypeVar("T", bound="ConnectionDetails")
 
 
 
 @_attrs_define
-class SipTrunkConnection:
-    """ What a PBX needs to connect to the trunk, as the portal's Trunk Configuration panel shows it.
+class ConnectionDetails:
+    """ What a PBX, ATA or phone needs to connect to a trunk or Residential Line, as the portal's Trunk Configuration panel
+    shows it.
 
         Attributes:
-            registrar (None | str): The host name the PBX registers to and sends calls to. Example:
+            registrar (None | str): The host name the device registers to and sends calls to. Example:
                 sip.checknetworks.com.au.
             udp_tcp_port (int): The SIP port for UDP and TCP. Example: 5060.
             tls_port (int): The SIP port for TLS. Example: 5061.
-            srtp_required (bool): Whether the trunk requires SRTP. When it does, the PBX must use TLS on `tlsPort`.
+            srtp_required (bool): Whether SRTP is required. When it is, the device must use TLS on `tlsPort`.
             codecs (list[str]): The codecs offered, in preference order. Example: ['PCMA', 'PCMU', 'G722'].
-            dtmf_mode (SipTrunkConnectionDtmfMode): How DTMF digits travel between the network and the PBX.
+            dtmf_mode (ConnectionDetailsDtmfMode): How DTMF digits travel between the network and the device.
             dtmf_warning (None | str): A warning when `dtmfMode` is `inband`, which loses digits on some calls. Null
                 otherwise.
             number_format (TrunkNumberFormat): How an Australian number is written on calls delivered to a trunk. `national`
                 is `0` plus the national number (`0755501234`). `international` is the international number with a plus
                 (`+61755501234`). `internationalDigits` is the international digits only, with no plus (`61755501234`). Example:
                 international.
-            allow_list (list[str] | Unset): The addresses to allow through your firewall for this trunk, read from DNS.
-                Returned by `GET /trunks/{username}` only, not on the list. Empty when DNS could not be read. Example:
-                ['203.0.113.20', '203.0.113.21'].
+            allow_list (list[str] | Unset): The addresses to allow through your firewall, read from DNS. Returned by the
+                single read only (`GET /trunks/{username}` or `GET /residential-lines/{username}`), not on a list. Empty when
+                DNS could not be read. Example: ['203.0.113.20', '203.0.113.21'].
      """
 
     registrar: None | str
@@ -52,7 +53,7 @@ class SipTrunkConnection:
     tls_port: int
     srtp_required: bool
     codecs: list[str]
-    dtmf_mode: SipTrunkConnectionDtmfMode
+    dtmf_mode: ConnectionDetailsDtmfMode
     dtmf_warning: None | str
     number_format: TrunkNumberFormat
     allow_list: list[str] | Unset = UNSET
@@ -129,7 +130,7 @@ class SipTrunkConnection:
         codecs = cast(list[str], d.pop("codecs"))
 
 
-        dtmf_mode = check_sip_trunk_connection_dtmf_mode(d.pop("dtmfMode"))
+        dtmf_mode = check_connection_details_dtmf_mode(d.pop("dtmfMode"))
 
 
 
@@ -150,7 +151,7 @@ class SipTrunkConnection:
         allow_list = cast(list[str], d.pop("allowList", UNSET))
 
 
-        sip_trunk_connection = cls(
+        connection_details = cls(
             registrar=registrar,
             udp_tcp_port=udp_tcp_port,
             tls_port=tls_port,
@@ -163,8 +164,8 @@ class SipTrunkConnection:
         )
 
 
-        sip_trunk_connection.additional_properties = d
-        return sip_trunk_connection
+        connection_details.additional_properties = d
+        return connection_details
 
     @property
     def additional_keys(self) -> list[str]:

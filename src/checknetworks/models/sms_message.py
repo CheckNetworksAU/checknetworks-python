@@ -39,6 +39,16 @@ class SmsMessage:
             status (SmsMessageStatus): `delivered` and `failed` are final. `pending` means the message may still move:
                 queued, awaiting a delivery receipt, or held for review; `statusReason` says which.
             sent_at (datetime.datetime):
+            charge_ex_gst (None | str): Our charge to you for this message, in dollars without GST: its rated price for all
+                its segments. `0.00` for a message you received, and for one that failed and was never sent, as neither is
+                billed. Null while a message you sent is still on its way or has no price yet, and always null to a key limited
+                to one end user, which is never shown what we charge you. SMS is billed as one line per account on your invoice;
+                `GET /usage/summary` adds these charges up by the number they were sent from. Example: 0.16.
+            charge_provisional (bool | None): Whether `chargeExGst` can still change. SMS to Australian mobiles is priced by
+                the month's volume: each message carries the band the month had reached when it was sent, and a message that
+                takes the month into the next band reprices that month's messages not yet invoiced. So a sent message's charge
+                is `true` until the invoice that bills it is issued, then `false`. `false` for a message that is never billed.
+                Null to a key limited to one end user. Example: True.
             status_reason (str | Unset): Present only where the status alone is ambiguous. Example: Held for review before
                 sending..
      """
@@ -50,6 +60,8 @@ class SmsMessage:
     message: str
     status: SmsMessageStatus
     sent_at: datetime.datetime
+    charge_ex_gst: None | str
+    charge_provisional: bool | None
     status_reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -72,6 +84,12 @@ class SmsMessage:
 
         sent_at = self.sent_at.isoformat()
 
+        charge_ex_gst: None | str
+        charge_ex_gst = self.charge_ex_gst
+
+        charge_provisional: bool | None
+        charge_provisional = self.charge_provisional
+
         status_reason = self.status_reason
 
 
@@ -85,6 +103,8 @@ class SmsMessage:
             "message": message,
             "status": status,
             "sentAt": sent_at,
+            "chargeExGst": charge_ex_gst,
+            "chargeProvisional": charge_provisional,
         })
         if status_reason is not UNSET:
             field_dict["statusReason"] = status_reason
@@ -122,6 +142,22 @@ class SmsMessage:
 
 
 
+        def _parse_charge_ex_gst(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        charge_ex_gst = _parse_charge_ex_gst(d.pop("chargeExGst"))
+
+
+        def _parse_charge_provisional(data: object) -> bool | None:
+            if data is None:
+                return data
+            return cast(bool | None, data)
+
+        charge_provisional = _parse_charge_provisional(d.pop("chargeProvisional"))
+
+
         status_reason = d.pop("statusReason", UNSET)
 
         sms_message = cls(
@@ -132,6 +168,8 @@ class SmsMessage:
             message=message,
             status=status,
             sent_at=sent_at,
+            charge_ex_gst=charge_ex_gst,
+            charge_provisional=charge_provisional,
             status_reason=status_reason,
         )
 

@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.residential_line import ResidentialLine
+  from ..models.voice_plan_change_preview import VoicePlanChangePreview
 
 
 
@@ -27,9 +28,14 @@ class UpdateResidentialLineResponse200:
     """ 
         Attributes:
             result (ResidentialLine | Unset):
+            plan_change (VoicePlanChangePreview | Unset): What a SIP trunk or residential line plan change bills, and when
+                it takes effect. A change that takes effect today is billed pro rata on your next invoice: a charge for the new
+                plan's days left in the month, and a credit for the unused days of a plan already charged for the month. A trunk
+                downgrade takes effect on the 1st and bills nothing before then. Amounts are in dollars. A credit is negative.
      """
 
     result: ResidentialLine | Unset = UNSET
+    plan_change: VoicePlanChangePreview | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -38,9 +44,14 @@ class UpdateResidentialLineResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.residential_line import ResidentialLine # noqa: PLC0415
+        from ..models.voice_plan_change_preview import VoicePlanChangePreview # noqa: PLC0415
         result: dict[str, Any] | Unset = UNSET
         if not isinstance(self.result, Unset):
             result = self.result.to_dict()
+
+        plan_change: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.plan_change, Unset):
+            plan_change = self.plan_change.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -49,6 +60,8 @@ class UpdateResidentialLineResponse200:
         })
         if result is not UNSET:
             field_dict["result"] = result
+        if plan_change is not UNSET:
+            field_dict["planChange"] = plan_change
 
         return field_dict
 
@@ -57,6 +70,7 @@ class UpdateResidentialLineResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.residential_line import ResidentialLine # noqa: PLC0415
+        from ..models.voice_plan_change_preview import VoicePlanChangePreview # noqa: PLC0415
         d = dict(src_dict)
         _result = d.pop("result", UNSET)
         result: ResidentialLine | Unset
@@ -68,8 +82,19 @@ class UpdateResidentialLineResponse200:
 
 
 
+        _plan_change = d.pop("planChange", UNSET)
+        plan_change: VoicePlanChangePreview | Unset
+        if isinstance(_plan_change,  Unset):
+            plan_change = UNSET
+        else:
+            plan_change = VoicePlanChangePreview.from_dict(_plan_change)
+
+
+
+
         update_residential_line_response_200 = cls(
             result=result,
+            plan_change=plan_change,
         )
 
 

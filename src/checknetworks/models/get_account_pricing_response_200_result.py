@@ -26,8 +26,8 @@ T = TypeVar("T", bound="GetAccountPricingResponse200Result")
 class GetAccountPricingResponse200Result:
     """ 
         Attributes:
-            products (GetAccountPricingResponse200ResultProducts | Unset): One array for each product type your account has
-                access to.
+            products (GetAccountPricingResponse200ResultProducts | Unset): One array for each product range your account has
+                access to, by the range's name. To group by what a product is, use each row's `family`.
      """
 
     products: GetAccountPricingResponse200ResultProducts | Unset = UNSET

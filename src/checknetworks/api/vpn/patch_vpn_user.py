@@ -139,6 +139,11 @@ def sync_detailed(
     while nothing prices a VPN user for them, such as a retail price or a
     markup.
 
+    It also sets your own `externalRef` and `metadata` on the user. A
+    suspended user can take them too, when the request changes nothing
+    else. A reference another of your VPN users holds is a `422`, and
+    nothing changes.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
@@ -185,6 +190,11 @@ def sync(
     while nothing prices a VPN user for them, such as a retail price or a
     markup.
 
+    It also sets your own `externalRef` and `metadata` on the user. A
+    suspended user can take them too, when the request changes nothing
+    else. A reference another of your VPN users holds is a `422`, and
+    nothing changes.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
@@ -225,6 +235,11 @@ async def asyncio_detailed(
     A suspended user answers `409`. So does a move to an end user you bill
     while nothing prices a VPN user for them, such as a retail price or a
     markup.
+
+    It also sets your own `externalRef` and `metadata` on the user. A
+    suspended user can take them too, when the request changes nothing
+    else. A reference another of your VPN users holds is a `422`, and
+    nothing changes.
 
     Args:
         id (UUID):
@@ -271,6 +286,11 @@ async def asyncio(
     A suspended user answers `409`. So does a move to an end user you bill
     while nothing prices a VPN user for them, such as a retail price or a
     markup.
+
+    It also sets your own `externalRef` and `metadata` on the user. A
+    suspended user can take them too, when the request changes nothing
+    else. A reference another of your VPN users holds is a `422`, and
+    nothing changes.
 
     Args:
         id (UUID):

@@ -126,12 +126,13 @@ def sync_detailed(
     empty string to clear one.
 
     Approval belongs to the summaries that were approved. Changing either
-    summary revokes it and takes the process off your portal until it is
-    approved and published again. `approvalRevoked` says when that happened.
+    summary revokes it and takes the process off your portal, which closes
+    the portal to your end users until it is approved and published again.
+    `approvalRevoked` says when that happened.
     The contact details do not touch approval.
 
-    `contactUrl` must be an `http` or `https` address, because we publish it
-    as a link.
+    `contactUrl` and `outageProceduresUrl` must be `http` or `https`
+    addresses, because we publish them as links.
 
     Args:
         idempotency_key (str | Unset):
@@ -173,12 +174,13 @@ def sync(
     empty string to clear one.
 
     Approval belongs to the summaries that were approved. Changing either
-    summary revokes it and takes the process off your portal until it is
-    approved and published again. `approvalRevoked` says when that happened.
+    summary revokes it and takes the process off your portal, which closes
+    the portal to your end users until it is approved and published again.
+    `approvalRevoked` says when that happened.
     The contact details do not touch approval.
 
-    `contactUrl` must be an `http` or `https` address, because we publish it
-    as a link.
+    `contactUrl` and `outageProceduresUrl` must be `http` or `https`
+    addresses, because we publish them as links.
 
     Args:
         idempotency_key (str | Unset):
@@ -215,12 +217,13 @@ async def asyncio_detailed(
     empty string to clear one.
 
     Approval belongs to the summaries that were approved. Changing either
-    summary revokes it and takes the process off your portal until it is
-    approved and published again. `approvalRevoked` says when that happened.
+    summary revokes it and takes the process off your portal, which closes
+    the portal to your end users until it is approved and published again.
+    `approvalRevoked` says when that happened.
     The contact details do not touch approval.
 
-    `contactUrl` must be an `http` or `https` address, because we publish it
-    as a link.
+    `contactUrl` and `outageProceduresUrl` must be `http` or `https`
+    addresses, because we publish them as links.
 
     Args:
         idempotency_key (str | Unset):
@@ -262,12 +265,13 @@ async def asyncio(
     empty string to clear one.
 
     Approval belongs to the summaries that were approved. Changing either
-    summary revokes it and takes the process off your portal until it is
-    approved and published again. `approvalRevoked` says when that happened.
+    summary revokes it and takes the process off your portal, which closes
+    the portal to your end users until it is approved and published again.
+    `approvalRevoked` says when that happened.
     The contact details do not touch approval.
 
-    `contactUrl` must be an `http` or `https` address, because we publish it
-    as a link.
+    `contactUrl` and `outageProceduresUrl` must be `http` or `https`
+    addresses, because we publish them as links.
 
     Args:
         idempotency_key (str | Unset):

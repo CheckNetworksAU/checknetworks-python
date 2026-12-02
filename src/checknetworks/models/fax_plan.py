@@ -17,6 +17,9 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.fax_plan_addresses import FaxPlanAddresses
+  from ..models.metadata import Metadata
 
 
 
@@ -35,10 +38,29 @@ class FaxPlan:
             kind (FaxPlanKind | Unset): `bundle` is the Fax Bundle. It has one number, with pages included in the monthly
                 fee. `service` is the fax service. It has any number of numbers, a monthly fee for each, and a charge for each
                 page sent.
+            product_sku (str | Unset): The product the plan's monthly fee bills against. Your price for it is the row with
+                this `productSku` on `GET /account/pricing`. Example: BUND_FAX_BUNDLE.
+            pages_product_sku (str | Unset): The product pages sent are charged under, its row on `GET /account/pricing`. On
+                a Fax Bundle the pages are included. Example: BUND_EMAIL2FAX.
             status (FaxPlanStatus | Unset):
             end_user (None | str | Unset): The number of the end user the plan is for, or null when it is your own. Example:
                 100245.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             numbers (list[str] | Unset): The numbers on the plan now, as E.164 digits. Example: ['61299990001'].
+            addresses (FaxPlanAddresses | Unset): The email addresses the plan works through. To send a fax, an authorised
+                sender emails the document to the destination fax number at `sendToDomain`. A fax received on one of the plan's
+                numbers is emailed to that number's `emails`. Nothing here is set on the plan itself: it comes from your fax
+                domain, the plan's sender addresses and each number's routing.
             opened_on (datetime.date | Unset):
             closed_on (datetime.date | None | Unset):
             created_at (datetime.datetime | None | Unset): When the plan was opened, in UTC.
@@ -47,9 +69,14 @@ class FaxPlan:
 
     id: UUID | Unset = UNSET
     kind: FaxPlanKind | Unset = UNSET
+    product_sku: str | Unset = UNSET
+    pages_product_sku: str | Unset = UNSET
     status: FaxPlanStatus | Unset = UNSET
     end_user: None | str | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | Unset = UNSET
     numbers: list[str] | Unset = UNSET
+    addresses: FaxPlanAddresses | Unset = UNSET
     opened_on: datetime.date | Unset = UNSET
     closed_on: datetime.date | None | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
@@ -61,6 +88,8 @@ class FaxPlan:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.fax_plan_addresses import FaxPlanAddresses # noqa: PLC0415
+        from ..models.metadata import Metadata # noqa: PLC0415
         id: str | Unset = UNSET
         if not isinstance(self.id, Unset):
             id = str(self.id)
@@ -69,6 +98,10 @@ class FaxPlan:
         if not isinstance(self.kind, Unset):
             kind = self.kind
 
+
+        product_sku = self.product_sku
+
+        pages_product_sku = self.pages_product_sku
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -81,11 +114,25 @@ class FaxPlan:
         else:
             end_user = self.end_user
 
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.metadata, Unset):
+            metadata = self.metadata.to_dict()
+
         numbers: list[str] | Unset = UNSET
         if not isinstance(self.numbers, Unset):
             numbers = self.numbers
 
 
+
+        addresses: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.addresses, Unset):
+            addresses = self.addresses.to_dict()
 
         opened_on: str | Unset = UNSET
         if not isinstance(self.opened_on, Unset):
@@ -124,12 +171,22 @@ class FaxPlan:
             field_dict["id"] = id
         if kind is not UNSET:
             field_dict["kind"] = kind
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
+        if pages_product_sku is not UNSET:
+            field_dict["pagesProductSku"] = pages_product_sku
         if status is not UNSET:
             field_dict["status"] = status
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if numbers is not UNSET:
             field_dict["numbers"] = numbers
+        if addresses is not UNSET:
+            field_dict["addresses"] = addresses
         if opened_on is not UNSET:
             field_dict["openedOn"] = opened_on
         if closed_on is not UNSET:
@@ -145,6 +202,8 @@ class FaxPlan:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.fax_plan_addresses import FaxPlanAddresses # noqa: PLC0415
+        from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -166,6 +225,10 @@ class FaxPlan:
 
 
 
+        product_sku = d.pop("productSku", UNSET)
+
+        pages_product_sku = d.pop("pagesProductSku", UNSET)
+
         _status = d.pop("status", UNSET)
         status: FaxPlanStatus | Unset
         if isinstance(_status,  Unset):
@@ -186,7 +249,37 @@ class FaxPlan:
         end_user = _parse_end_user(d.pop("endUser", UNSET))
 
 
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        _metadata = d.pop("metadata", UNSET)
+        metadata: Metadata | Unset
+        if isinstance(_metadata,  Unset):
+            metadata = UNSET
+        else:
+            metadata = Metadata.from_dict(_metadata)
+
+
+
+
         numbers = cast(list[str], d.pop("numbers", UNSET))
+
+
+        _addresses = d.pop("addresses", UNSET)
+        addresses: FaxPlanAddresses | Unset
+        if isinstance(_addresses,  Unset):
+            addresses = UNSET
+        else:
+            addresses = FaxPlanAddresses.from_dict(_addresses)
+
+
 
 
         _opened_on = d.pop("openedOn", UNSET)
@@ -262,9 +355,14 @@ class FaxPlan:
         fax_plan = cls(
             id=id,
             kind=kind,
+            product_sku=product_sku,
+            pages_product_sku=pages_product_sku,
             status=status,
             end_user=end_user,
+            external_ref=external_ref,
+            metadata=metadata,
             numbers=numbers,
+            addresses=addresses,
             opened_on=opened_on,
             closed_on=closed_on,
             created_at=created_at,

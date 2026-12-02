@@ -24,6 +24,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.metadata import Metadata
   from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder
   from ..models.port_in_request_consents import PortInRequestConsents
 
@@ -52,9 +53,29 @@ class CreatePortFilesBody:
             losing_provider (str):  Example: Telstra.
             consents (PortInRequestConsents):
             end_user_abn (None | str | Unset):
+            end_user (None | str | Unset): One of your end users, by its public number, that the port is for. It is not the
+                legal holder, whom `endUserName` names. Each number the port brings in is tagged to them when it completes. A
+                trunk or Residential Line that belongs to another end user is a 422 on `endUser`. So is a number that is not one
+                of your end users, or an archived one. Example: 100042.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
+                replaces the one we hold. `{}` or null clears it.
             contact_number (None | str | Unset):
-            preferred_cutover_on (datetime.date | None | Unset): The cutover date you would like. It must be after today, in
-                your account's time zone or the one you sent in `CN-Time-Zone`. The carriers set the real date.
+            preferred_cutover_on (datetime.date | None | Unset): The cutover date you would like, on a CAT A or inbound
+                port. It is a business day (not a weekend or national public holiday) at least 5 business days from today for
+                CAT A, or 2 for inbound, and within 90 days, in your account's time zone or the one you sent in `CN-Time-Zone`.
+                The carriers set the real date. A CAT C port's date is chosen once the losing carrier approves it, so it is
+                refused here. Send this or `cutoverAsap`; a port with neither is asked for one when the losing carrier confirms
+                it.
+            cutover_asap (bool | Unset): `true` to ask for the port to cut over as soon as possible, instead of on a
+                `preferredCutoverOn` date. `false`, on a CAT C port only, to choose a date once the losing carrier approves the
+                port, at least 7 business days out.
             account_type (PortInRequestAccountType | Unset): Mobile only, and required there.
             account_number (str | Unset): Mobile postpaid only, and required there.
             date_of_birth (datetime.date | Unset): Mobile prepaid only, and required there.
@@ -76,8 +97,12 @@ class CreatePortFilesBody:
     losing_provider: str
     consents: PortInRequestConsents
     end_user_abn: None | str | Unset = UNSET
+    end_user: None | str | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | None | Unset = UNSET
     contact_number: None | str | Unset = UNSET
     preferred_cutover_on: datetime.date | None | Unset = UNSET
+    cutover_asap: bool | Unset = UNSET
     account_type: PortInRequestAccountType | Unset = UNSET
     account_number: str | Unset = UNSET
     date_of_birth: datetime.date | Unset = UNSET
@@ -90,6 +115,7 @@ class CreatePortFilesBody:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder # noqa: PLC0415
         from ..models.port_in_request_consents import PortInRequestConsents # noqa: PLC0415
         port_type: str = self.port_type
@@ -122,6 +148,26 @@ class CreatePortFilesBody:
         else:
             end_user_abn = self.end_user_abn
 
+        end_user: None | str | Unset
+        if isinstance(self.end_user, Unset):
+            end_user = UNSET
+        else:
+            end_user = self.end_user
+
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        elif isinstance(self.metadata, Metadata):
+            metadata = self.metadata.to_dict()
+        else:
+            metadata = self.metadata
+
         contact_number: None | str | Unset
         if isinstance(self.contact_number, Unset):
             contact_number = UNSET
@@ -135,6 +181,8 @@ class CreatePortFilesBody:
             preferred_cutover_on = self.preferred_cutover_on.isoformat()
         else:
             preferred_cutover_on = self.preferred_cutover_on
+
+        cutover_asap = self.cutover_asap
 
         account_type: str | Unset = UNSET
         if not isinstance(self.account_type, Unset):
@@ -174,10 +222,18 @@ class CreatePortFilesBody:
         })
         if end_user_abn is not UNSET:
             field_dict["endUserAbn"] = end_user_abn
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if contact_number is not UNSET:
             field_dict["contactNumber"] = contact_number
         if preferred_cutover_on is not UNSET:
             field_dict["preferredCutoverOn"] = preferred_cutover_on
+        if cutover_asap is not UNSET:
+            field_dict["cutoverAsap"] = cutover_asap
         if account_type is not UNSET:
             field_dict["accountType"] = account_type
         if account_number is not UNSET:
@@ -193,6 +249,7 @@ class CreatePortFilesBody:
 
 
     def to_multipart(self) -> types.RequestFiles:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder # noqa: PLC0415
         from ..models.port_in_request_consents import PortInRequestConsents # noqa: PLC0415
         files: types.RequestFiles = []
@@ -251,6 +308,30 @@ class CreatePortFilesBody:
                 files.append(("endUserAbn", (None, str(self.end_user_abn).encode(), "text/plain")))
 
 
+        if not isinstance(self.end_user, Unset):
+            if isinstance(self.end_user, str):
+
+                files.append(("endUser", (None, str(self.end_user).encode(), "text/plain")))
+            else:
+                files.append(("endUser", (None, str(self.end_user).encode(), "text/plain")))
+
+
+        if not isinstance(self.external_ref, Unset):
+            if isinstance(self.external_ref, str):
+
+                files.append(("externalRef", (None, str(self.external_ref).encode(), "text/plain")))
+            else:
+                files.append(("externalRef", (None, str(self.external_ref).encode(), "text/plain")))
+
+
+        if not isinstance(self.metadata, Unset):
+            if isinstance(self.metadata, Metadata):
+
+                files.append(("metadata", (None, json.dumps( self.metadata.to_dict()).encode(), "application/json")))
+            else:
+                files.append(("metadata", (None, str(self.metadata).encode(), "text/plain")))
+
+
         if not isinstance(self.contact_number, Unset):
             if isinstance(self.contact_number, str):
 
@@ -265,6 +346,11 @@ class CreatePortFilesBody:
                 files.append(("preferredCutoverOn", (None, self.preferred_cutover_on.isoformat().encode(), "text/plain")))
             else:
                 files.append(("preferredCutoverOn", (None, str(self.preferred_cutover_on).encode(), "text/plain")))
+
+
+        if not isinstance(self.cutover_asap, Unset):
+            files.append(("cutoverAsap", (None, str(self.cutover_asap).encode(), "text/plain")))
+
 
 
         if not isinstance(self.account_type, Unset):
@@ -303,6 +389,7 @@ class CreatePortFilesBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_in_request_authority_holder import PortInRequestAuthorityHolder # noqa: PLC0415
         from ..models.port_in_request_consents import PortInRequestConsents # noqa: PLC0415
         d = dict(src_dict)
@@ -351,6 +438,46 @@ class CreatePortFilesBody:
         end_user_abn = _parse_end_user_abn(d.pop("endUserAbn", UNSET))
 
 
+        def _parse_end_user(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        end_user = _parse_end_user(d.pop("endUser", UNSET))
+
+
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        def _parse_metadata(data: object) -> Metadata | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_metadata_input_type_0 = Metadata.from_dict(data)
+
+
+
+                return componentsschemas_metadata_input_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Metadata | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
+
+
         def _parse_contact_number(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -380,6 +507,8 @@ class CreatePortFilesBody:
 
         preferred_cutover_on = _parse_preferred_cutover_on(d.pop("preferredCutoverOn", UNSET))
 
+
+        cutover_asap = d.pop("cutoverAsap", UNSET)
 
         _account_type = d.pop("accountType", UNSET)
         account_type: PortInRequestAccountType | Unset
@@ -438,8 +567,12 @@ class CreatePortFilesBody:
             losing_provider=losing_provider,
             consents=consents,
             end_user_abn=end_user_abn,
+            end_user=end_user,
+            external_ref=external_ref,
+            metadata=metadata,
             contact_number=contact_number,
             preferred_cutover_on=preferred_cutover_on,
+            cutover_asap=cutover_asap,
             account_type=account_type,
             account_number=account_number,
             date_of_birth=date_of_birth,

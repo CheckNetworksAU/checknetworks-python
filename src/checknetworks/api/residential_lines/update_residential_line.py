@@ -127,19 +127,38 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateResidentialLineResponse200]:
-    """ Change a Residential Line's Plan
+    """ Change a Residential Line
 
      >**Required Scope(s):** voice:update
 
-    Moves an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period. The new one starts
-    today. A line that is not active is a 422. So is a change onto the plan
-    it is already on.
+    Moves an active line to the other plan, from today. The old plan is
+    billed up to today: when this month was already charged, your next
+    invoice credits its unused days. The new plan is charged pro rata for the
+    rest of the month. The answer's `planChange` gives each charge and credit,
+    as `GET /residential-lines/{username}/plan-change-preview` gives them
+    before you send it. A line that is not active is a 422. So is a change
+    onto the plan it is already on.
+
+    It also sets your own `externalRef` and `metadata` on the line, with or
+    without a plan. A reference another of your trunks or lines holds is a
+    422.
+
+    `endUser` gives the line to one of your end users, by its number, as
+    Assign End User on the portal's line page does. The line then shows in
+    that end user's portal, and its calls go on their bills. `null` takes the
+    line back, so it is your own again. Leave `endUser` out to keep it as it
+    is. An unknown or archived end user is a 422, and so is one whose retail
+    plan has no price for the line. This is a link on our side only: nothing
+    changes on the line itself.
+
+    A request that sends none of the four is a 422. When one part is
+    refused, nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody):
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends
+            `externalRef`, `metadata` or `endUser`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,19 +190,38 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateResidentialLineResponse200 | None:
-    """ Change a Residential Line's Plan
+    """ Change a Residential Line
 
      >**Required Scope(s):** voice:update
 
-    Moves an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period. The new one starts
-    today. A line that is not active is a 422. So is a change onto the plan
-    it is already on.
+    Moves an active line to the other plan, from today. The old plan is
+    billed up to today: when this month was already charged, your next
+    invoice credits its unused days. The new plan is charged pro rata for the
+    rest of the month. The answer's `planChange` gives each charge and credit,
+    as `GET /residential-lines/{username}/plan-change-preview` gives them
+    before you send it. A line that is not active is a 422. So is a change
+    onto the plan it is already on.
+
+    It also sets your own `externalRef` and `metadata` on the line, with or
+    without a plan. A reference another of your trunks or lines holds is a
+    422.
+
+    `endUser` gives the line to one of your end users, by its number, as
+    Assign End User on the portal's line page does. The line then shows in
+    that end user's portal, and its calls go on their bills. `null` takes the
+    line back, so it is your own again. Leave `endUser` out to keep it as it
+    is. An unknown or archived end user is a 422, and so is one whose retail
+    plan has no price for the line. This is a link on our side only: nothing
+    changes on the line itself.
+
+    A request that sends none of the four is a 422. When one part is
+    refused, nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody):
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends
+            `externalRef`, `metadata` or `endUser`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -210,19 +248,38 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateResidentialLineResponse200]:
-    """ Change a Residential Line's Plan
+    """ Change a Residential Line
 
      >**Required Scope(s):** voice:update
 
-    Moves an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period. The new one starts
-    today. A line that is not active is a 422. So is a change onto the plan
-    it is already on.
+    Moves an active line to the other plan, from today. The old plan is
+    billed up to today: when this month was already charged, your next
+    invoice credits its unused days. The new plan is charged pro rata for the
+    rest of the month. The answer's `planChange` gives each charge and credit,
+    as `GET /residential-lines/{username}/plan-change-preview` gives them
+    before you send it. A line that is not active is a 422. So is a change
+    onto the plan it is already on.
+
+    It also sets your own `externalRef` and `metadata` on the line, with or
+    without a plan. A reference another of your trunks or lines holds is a
+    422.
+
+    `endUser` gives the line to one of your end users, by its number, as
+    Assign End User on the portal's line page does. The line then shows in
+    that end user's portal, and its calls go on their bills. `null` takes the
+    line back, so it is your own again. Leave `endUser` out to keep it as it
+    is. An unknown or archived end user is a 422, and so is one whose retail
+    plan has no price for the line. This is a link on our side only: nothing
+    changes on the line itself.
+
+    A request that sends none of the four is a 422. When one part is
+    refused, nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody):
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends
+            `externalRef`, `metadata` or `endUser`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -254,19 +311,38 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateResidentialLineResponse200 | None:
-    """ Change a Residential Line's Plan
+    """ Change a Residential Line
 
      >**Required Scope(s):** voice:update
 
-    Moves an active line to the other plan, from today. The old plan's
-    monthly charge still applies to this billing period. The new one starts
-    today. A line that is not active is a 422. So is a change onto the plan
-    it is already on.
+    Moves an active line to the other plan, from today. The old plan is
+    billed up to today: when this month was already charged, your next
+    invoice credits its unused days. The new plan is charged pro rata for the
+    rest of the month. The answer's `planChange` gives each charge and credit,
+    as `GET /residential-lines/{username}/plan-change-preview` gives them
+    before you send it. A line that is not active is a 422. So is a change
+    onto the plan it is already on.
+
+    It also sets your own `externalRef` and `metadata` on the line, with or
+    without a plan. A reference another of your trunks or lines holds is a
+    422.
+
+    `endUser` gives the line to one of your end users, by its number, as
+    Assign End User on the portal's line page does. The line then shows in
+    that end user's portal, and its calls go on their bills. `null` takes the
+    line back, so it is your own again. Leave `endUser` out to keep it as it
+    is. An unknown or archived end user is a 422, and so is one whose retail
+    plan has no price for the line. This is a link on our side only: nothing
+    changes on the line itself.
+
+    A request that sends none of the four is a 422. When one part is
+    refused, nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody):
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends
+            `externalRef`, `metadata` or `endUser`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

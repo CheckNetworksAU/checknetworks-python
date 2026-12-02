@@ -1,8 +1,8 @@
 from typing import Literal
 
-EndUserServiceKind = Literal['dataService', 'faxPlan', 'hostedPbx', 'number', 'other', 'transitService', 'trunk', 'vpnUser']
+EndUserServiceKind = Literal['dataService', 'faxPlan', 'hostedPbx', 'number', 'other', 'residentialLine', 'transitService', 'trunk', 'vpnUser']
 
-END_USER_SERVICE_KIND_VALUES: set[EndUserServiceKind] = { 'dataService', 'faxPlan', 'hostedPbx', 'number', 'other', 'transitService', 'trunk', 'vpnUser',  }
+END_USER_SERVICE_KIND_VALUES: set[EndUserServiceKind] = { 'dataService', 'faxPlan', 'hostedPbx', 'number', 'other', 'residentialLine', 'transitService', 'trunk', 'vpnUser',  }
 
 def check_end_user_service_kind(value: str) -> EndUserServiceKind:
     if value in END_USER_SERVICE_KIND_VALUES:

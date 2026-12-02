@@ -21,6 +21,8 @@ from typing import cast
 
 def _get_kwargs(
     *,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     status: list[ListFaxPlansStatusItem] | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -36,6 +38,10 @@ def _get_kwargs(
     
 
     params: dict[str, Any] = {}
+
+    params["externalRef"] = external_ref
+
+    params["endUser"] = end_user
 
     json_status: list[str] | Unset = UNSET
     if not isinstance(status, Unset):
@@ -148,6 +154,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     status: list[ListFaxPlansStatusItem] | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -165,11 +173,15 @@ def sync_detailed(
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference.
+    reference. Filter by `endUser` for one end user's plans, or by
+    `externalRef` for the plan holding your own reference. Each plan carries
+    its `addresses`.
 
     A key for one end user gets only that end user's plans.
 
     Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100245.
         status (list[ListFaxPlansStatusItem] | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -189,7 +201,9 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        status=status,
+        external_ref=external_ref,
+end_user=end_user,
+status=status,
 page=page,
 per_page=per_page,
 sort=sort,
@@ -209,6 +223,8 @@ created_to=created_to,
 def sync(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     status: list[ListFaxPlansStatusItem] | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -226,11 +242,15 @@ def sync(
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference.
+    reference. Filter by `endUser` for one end user's plans, or by
+    `externalRef` for the plan holding your own reference. Each plan carries
+    its `addresses`.
 
     A key for one end user gets only that end user's plans.
 
     Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100245.
         status (list[ListFaxPlansStatusItem] | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -251,6 +271,8 @@ def sync(
 
     return sync_detailed(
         client=client,
+external_ref=external_ref,
+end_user=end_user,
 status=status,
 page=page,
 per_page=per_page,
@@ -265,6 +287,8 @@ created_to=created_to,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     status: list[ListFaxPlansStatusItem] | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -282,11 +306,15 @@ async def asyncio_detailed(
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference.
+    reference. Filter by `endUser` for one end user's plans, or by
+    `externalRef` for the plan holding your own reference. Each plan carries
+    its `addresses`.
 
     A key for one end user gets only that end user's plans.
 
     Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100245.
         status (list[ListFaxPlansStatusItem] | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -306,7 +334,9 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        status=status,
+        external_ref=external_ref,
+end_user=end_user,
+status=status,
 page=page,
 per_page=per_page,
 sort=sort,
@@ -326,6 +356,8 @@ created_to=created_to,
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
     status: list[ListFaxPlansStatusItem] | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -343,11 +375,15 @@ async def asyncio(
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
     `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference.
+    reference. Filter by `endUser` for one end user's plans, or by
+    `externalRef` for the plan holding your own reference. Each plan carries
+    its `addresses`.
 
     A key for one end user gets only that end user's plans.
 
     Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100245.
         status (list[ListFaxPlansStatusItem] | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -368,6 +404,8 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+external_ref=external_ref,
+end_user=end_user,
 status=status,
 page=page,
 per_page=per_page,

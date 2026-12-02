@@ -12,11 +12,20 @@ from ..models.residential_line_plan import check_residential_line_plan
 from ..models.residential_line_plan import ResidentialLinePlan
 from ..models.residential_line_status import check_residential_line_status
 from ..models.residential_line_status import ResidentialLineStatus
+from ..models.residential_line_suspended_by_type_1 import check_residential_line_suspended_by_type_1
+from ..models.residential_line_suspended_by_type_1 import ResidentialLineSuspendedByType1
+from ..models.residential_line_suspended_by_type_2_type_1 import check_residential_line_suspended_by_type_2_type_1
+from ..models.residential_line_suspended_by_type_2_type_1 import ResidentialLineSuspendedByType2Type1
+from ..models.residential_line_suspended_by_type_3_type_1 import check_residential_line_suspended_by_type_3_type_1
+from ..models.residential_line_suspended_by_type_3_type_1 import ResidentialLineSuspendedByType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.connection_details import ConnectionDetails
+  from ..models.metadata import Metadata
 
 
 
@@ -34,15 +43,36 @@ class CreateResidentialLineResponse201Result:
             username (str): The line's SIP username, which its phone registers with. It is the line's identifier. Every
                 `/residential-lines/{username}` endpoint addresses the line by this value. Call records and numbers name it in
                 their `trunk` field with `trunkType: residentialLine`. Example: r800321-3fa9c1.
+            connection (ConnectionDetails): What a PBX, ATA or phone needs to connect to a trunk or Residential Line, as the
+                portal's Trunk Configuration panel shows it.
             plan (ResidentialLinePlan): The line's plan. `payg` meters calls. `ultimate` includes Australian calls to
                 landlines and mobiles, for a higher monthly price.
             status (ResidentialLineStatus): The line's status. A suspended line makes and receives no calls, except 000 and
-                an emergency callback within the hour.
+                an emergency callback within the hour. It keeps billing. See `suspendedBy`.
             numbers (list[str]): The line's live numbers, E.164 digits without the `+`.
             awaiting_number (bool): True while the line has no live number. It bills from the day it is ordered, but it
                 cannot make or receive calls until its number is ordered. The portal's Residential Lines list shows this as
                 Awaiting Number.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             sip_domain (None | str | Unset): The SIP domain the line's phone registers to. Example: res.checknetworks.tel.
+            product_sku (None | str | Unset): The product the line's plan bills against. Your price for it is the row with
+                this `productSku` on `GET /account/pricing`. Null only while we have no product set up for the plan. Example:
+                BUND_RES_PAYG.
+            suspended_by (None | ResidentialLineSuspendedByType1 | ResidentialLineSuspendedByType2Type1 |
+                ResidentialLineSuspendedByType3Type1 | Unset): Who suspended the line, while `status` is `suspended`. `account`
+                means you did, in the portal or with `POST /residential-lines/{username}/suspend`. You can resume it.
+                `checkNetworks` means we placed a hold, for example for non-payment, or we suspended its end user. Only we lift
+                it, and `POST /residential-lines/{username}/resume` answers 409. Null when the line is not suspended.
             end_user (None | str | Unset): The end user this line is for, by its public number. Null for a line that is your
                 own. Example: 100042.
             numbers_routed_here (list[str] | Unset): The numbers in `numbers` whose route sends calls to this line. A number
@@ -57,11 +87,16 @@ class CreateResidentialLineResponse201Result:
 
     name: str
     username: str
+    connection: ConnectionDetails
     plan: ResidentialLinePlan
     status: ResidentialLineStatus
     numbers: list[str]
     awaiting_number: bool
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | Unset = UNSET
     sip_domain: None | str | Unset = UNSET
+    product_sku: None | str | Unset = UNSET
+    suspended_by: None | ResidentialLineSuspendedByType1 | ResidentialLineSuspendedByType2Type1 | ResidentialLineSuspendedByType3Type1 | Unset = UNSET
     end_user: None | str | Unset = UNSET
     numbers_routed_here: list[str] | Unset = UNSET
     default_caller_id: None | str | Unset = UNSET
@@ -75,9 +110,13 @@ class CreateResidentialLineResponse201Result:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.connection_details import ConnectionDetails # noqa: PLC0415
+        from ..models.metadata import Metadata # noqa: PLC0415
         name = self.name
 
         username = self.username
+
+        connection = self.connection.to_dict()
 
         plan: str = self.plan
 
@@ -89,11 +128,39 @@ class CreateResidentialLineResponse201Result:
 
         awaiting_number = self.awaiting_number
 
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.metadata, Unset):
+            metadata = self.metadata.to_dict()
+
         sip_domain: None | str | Unset
         if isinstance(self.sip_domain, Unset):
             sip_domain = UNSET
         else:
             sip_domain = self.sip_domain
+
+        product_sku: None | str | Unset
+        if isinstance(self.product_sku, Unset):
+            product_sku = UNSET
+        else:
+            product_sku = self.product_sku
+
+        suspended_by: None | str | Unset
+        if isinstance(self.suspended_by, Unset):
+            suspended_by = UNSET
+        elif isinstance(self.suspended_by, str):
+            suspended_by = self.suspended_by
+        elif isinstance(self.suspended_by, str):
+            suspended_by = self.suspended_by
+        elif isinstance(self.suspended_by, str):
+            suspended_by = self.suspended_by
+        else:
+            suspended_by = self.suspended_by
 
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
@@ -133,13 +200,22 @@ class CreateResidentialLineResponse201Result:
         field_dict.update({
             "name": name,
             "username": username,
+            "connection": connection,
             "plan": plan,
             "status": status,
             "numbers": numbers,
             "awaitingNumber": awaiting_number,
         })
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if sip_domain is not UNSET:
             field_dict["sipDomain"] = sip_domain
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
+        if suspended_by is not UNSET:
+            field_dict["suspendedBy"] = suspended_by
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if numbers_routed_here is not UNSET:
@@ -159,10 +235,17 @@ class CreateResidentialLineResponse201Result:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.connection_details import ConnectionDetails # noqa: PLC0415
+        from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name")
 
         username = d.pop("username")
+
+        connection = ConnectionDetails.from_dict(d.pop("connection"))
+
+
+
 
         plan = check_residential_line_plan(d.pop("plan"))
 
@@ -179,6 +262,26 @@ class CreateResidentialLineResponse201Result:
 
         awaiting_number = d.pop("awaitingNumber")
 
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        _metadata = d.pop("metadata", UNSET)
+        metadata: Metadata | Unset
+        if isinstance(_metadata,  Unset):
+            metadata = UNSET
+        else:
+            metadata = Metadata.from_dict(_metadata)
+
+
+
+
         def _parse_sip_domain(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -187,6 +290,56 @@ class CreateResidentialLineResponse201Result:
             return cast(None | str | Unset, data)
 
         sip_domain = _parse_sip_domain(d.pop("sipDomain", UNSET))
+
+
+        def _parse_product_sku(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        product_sku = _parse_product_sku(d.pop("productSku", UNSET))
+
+
+        def _parse_suspended_by(data: object) -> None | ResidentialLineSuspendedByType1 | ResidentialLineSuspendedByType2Type1 | ResidentialLineSuspendedByType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                suspended_by_type_1 = check_residential_line_suspended_by_type_1(data)
+
+
+
+                return suspended_by_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                suspended_by_type_2_type_1 = check_residential_line_suspended_by_type_2_type_1(data)
+
+
+
+                return suspended_by_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                suspended_by_type_3_type_1 = check_residential_line_suspended_by_type_3_type_1(data)
+
+
+
+                return suspended_by_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ResidentialLineSuspendedByType1 | ResidentialLineSuspendedByType2Type1 | ResidentialLineSuspendedByType3Type1 | Unset, data)
+
+        suspended_by = _parse_suspended_by(d.pop("suspendedBy", UNSET))
 
 
         def _parse_end_user(data: object) -> None | str | Unset:
@@ -247,11 +400,16 @@ class CreateResidentialLineResponse201Result:
         create_residential_line_response_201_result = cls(
             name=name,
             username=username,
+            connection=connection,
             plan=plan,
             status=status,
             numbers=numbers,
             awaiting_number=awaiting_number,
+            external_ref=external_ref,
+            metadata=metadata,
             sip_domain=sip_domain,
+            product_sku=product_sku,
+            suspended_by=suspended_by,
             end_user=end_user,
             numbers_routed_here=numbers_routed_here,
             default_caller_id=default_caller_id,

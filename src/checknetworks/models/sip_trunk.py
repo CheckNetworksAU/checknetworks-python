@@ -41,8 +41,8 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.booked_change_ref_type_0 import BookedChangeRefType0
+  from ..models.connection_details import ConnectionDetails
   from ..models.metadata import Metadata
-  from ..models.sip_trunk_connection import SipTrunkConnection
   from ..models.sip_trunk_international_hold_type_0 import SipTrunkInternationalHoldType0
   from ..models.sip_trunk_pending_plan_change_type_0 import SipTrunkPendingPlanChangeType0
   from ..models.trunk_ip_entry import TrunkIpEntry
@@ -66,9 +66,11 @@ class SipTrunk:
             description (None | str | Unset): An optional description for this trunk.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -82,6 +84,9 @@ class SipTrunk:
             sip_domain (str | Unset): The SIP domain for this trunk. Example: sip.checknetworks.com.au.
             type_ (SipTrunkType | Unset): The trunk's plan. It decides the price. On `ultimate` each channel is a recurring
                 billed assignment. On `payg` the channels are a ceiling and outbound calls are metered per use.
+            product_sku (str | Unset): The product the trunk's plan bills: the channel product on `ultimate`, the calls
+                product on `payg`. Your price for it is the row with this `productSku` on `GET /account/pricing`. Example:
+                BUND_ULTIMATE_SIP_CHANNEL.
             channels (int | Unset): Maximum concurrent calls allowed on this trunk. On `ultimate` this is also the number of
                 channels billed.
             max_international (int | None | Unset): Maximum concurrent international calls. **Null means no trunk-level
@@ -134,8 +139,8 @@ class SipTrunk:
             booked_change (BookedChangeRefType0 | None | Unset): The change booked on this service or trunk for a later
                 date, or null when there is none. `GET /account/booked-changes` lists it in full. `DELETE /account/booked-
                 changes/{id}` cancels it.
-            connection (SipTrunkConnection | Unset): What a PBX needs to connect to the trunk, as the portal's Trunk
-                Configuration panel shows it.
+            connection (ConnectionDetails | Unset): What a PBX, ATA or phone needs to connect to a trunk or Residential
+                Line, as the portal's Trunk Configuration panel shows it.
             end_user (None | str | Unset): The end user this trunk belongs to, by its public number. Its calls are billed to
                 that end user. Null when the trunk is your own. Example: 100042.
             allowed_countries (list[str] | None | Unset): This trunk's own list of countries it may call (ISO 3166 alpha-2),
@@ -174,6 +179,7 @@ class SipTrunk:
     sip_username: None | str | Unset = UNSET
     sip_domain: str | Unset = UNSET
     type_: SipTrunkType | Unset = UNSET
+    product_sku: str | Unset = UNSET
     channels: int | Unset = UNSET
     max_international: int | None | Unset = UNSET
     cps_limit: int | Unset = UNSET
@@ -194,7 +200,7 @@ class SipTrunk:
     international_hold: None | SipTrunkInternationalHoldType0 | Unset = UNSET
     pending_plan_change: None | SipTrunkPendingPlanChangeType0 | Unset = UNSET
     booked_change: BookedChangeRefType0 | None | Unset = UNSET
-    connection: SipTrunkConnection | Unset = UNSET
+    connection: ConnectionDetails | Unset = UNSET
     end_user: None | str | Unset = UNSET
     allowed_countries: list[str] | None | Unset = UNSET
     effective_allowed_countries: list[str] | Unset = UNSET
@@ -219,8 +225,8 @@ class SipTrunk:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.booked_change_ref_type_0 import BookedChangeRefType0 # noqa: PLC0415
+        from ..models.connection_details import ConnectionDetails # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
-        from ..models.sip_trunk_connection import SipTrunkConnection # noqa: PLC0415
         from ..models.sip_trunk_international_hold_type_0 import SipTrunkInternationalHoldType0 # noqa: PLC0415
         from ..models.sip_trunk_pending_plan_change_type_0 import SipTrunkPendingPlanChangeType0 # noqa: PLC0415
         from ..models.trunk_ip_entry import TrunkIpEntry # noqa: PLC0415
@@ -263,6 +269,8 @@ class SipTrunk:
         if not isinstance(self.type_, Unset):
             type_ = self.type_
 
+
+        product_sku = self.product_sku
 
         channels = self.channels
 
@@ -490,6 +498,8 @@ class SipTrunk:
             field_dict["sipDomain"] = sip_domain
         if type_ is not UNSET:
             field_dict["type"] = type_
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
         if channels is not UNSET:
             field_dict["channels"] = channels
         if max_international is not UNSET:
@@ -572,8 +582,8 @@ class SipTrunk:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.booked_change_ref_type_0 import BookedChangeRefType0 # noqa: PLC0415
+        from ..models.connection_details import ConnectionDetails # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
-        from ..models.sip_trunk_connection import SipTrunkConnection # noqa: PLC0415
         from ..models.sip_trunk_international_hold_type_0 import SipTrunkInternationalHoldType0 # noqa: PLC0415
         from ..models.sip_trunk_pending_plan_change_type_0 import SipTrunkPendingPlanChangeType0 # noqa: PLC0415
         from ..models.trunk_ip_entry import TrunkIpEntry # noqa: PLC0415
@@ -651,6 +661,8 @@ class SipTrunk:
 
 
 
+
+        product_sku = d.pop("productSku", UNSET)
 
         channels = d.pop("channels", UNSET)
 
@@ -899,11 +911,11 @@ class SipTrunk:
 
 
         _connection = d.pop("connection", UNSET)
-        connection: SipTrunkConnection | Unset
+        connection: ConnectionDetails | Unset
         if isinstance(_connection,  Unset):
             connection = UNSET
         else:
-            connection = SipTrunkConnection.from_dict(_connection)
+            connection = ConnectionDetails.from_dict(_connection)
 
 
 
@@ -1071,6 +1083,7 @@ class SipTrunk:
             sip_username=sip_username,
             sip_domain=sip_domain,
             type_=type_,
+            product_sku=product_sku,
             channels=channels,
             max_international=max_international,
             cps_limit=cps_limit,

@@ -118,6 +118,7 @@ def sync_detailed(
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
     cleared. The plan stops billing today. A fax already queued still sends.
+    The plan keeps your `externalRef` and `metadata`.
 
     Closing a plan that is already closed changes nothing and returns `204`.
 
@@ -160,6 +161,7 @@ def sync(
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
     cleared. The plan stops billing today. A fax already queued still sends.
+    The plan keeps your `externalRef` and `metadata`.
 
     Closing a plan that is already closed changes nothing and returns `204`.
 
@@ -197,6 +199,7 @@ async def asyncio_detailed(
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
     cleared. The plan stops billing today. A fax already queued still sends.
+    The plan keeps your `externalRef` and `metadata`.
 
     Closing a plan that is already closed changes nothing and returns `204`.
 
@@ -239,6 +242,7 @@ async def asyncio(
     Closes the plan. Every number comes off it and stops sending and receiving
     faxes: its sender addresses are removed and its Fax to Email route is
     cleared. The plan stops billing today. A fax already queued still sends.
+    The plan keeps your `externalRef` and `metadata`.
 
     Closing a plan that is already closed changes nothing and returns `204`.
 

@@ -59,11 +59,16 @@ class OrderNumberBody:
             bundle (UUID | Unset): The bundle to add the order to.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
+            end_user (str | Unset): The end user the numbers are for, by its public number. Each number the order allocates
+                is tagged to them. A spare order takes one too. A trunk or Residential Line that belongs to another end user is
+                a 422 on `endUser`. So is a number that is not one of your end users, or an archived one. Example: 100042.
      """
 
     type_: OrderNumberBodyType
@@ -79,6 +84,7 @@ class OrderNumberBody:
     bundle: UUID | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | None | Unset = UNSET
+    end_user: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -133,6 +139,8 @@ class OrderNumberBody:
         else:
             metadata = self.metadata
 
+        end_user = self.end_user
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -163,6 +171,8 @@ class OrderNumberBody:
             field_dict["externalRef"] = external_ref
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
+        if end_user is not UNSET:
+            field_dict["endUser"] = end_user
 
         return field_dict
 
@@ -259,6 +269,8 @@ class OrderNumberBody:
         metadata = _parse_metadata(d.pop("metadata", UNSET))
 
 
+        end_user = d.pop("endUser", UNSET)
+
         order_number_body = cls(
             type_=type_,
             szu=szu,
@@ -273,6 +285,7 @@ class OrderNumberBody:
             bundle=bundle,
             external_ref=external_ref,
             metadata=metadata,
+            end_user=end_user,
         )
 
 

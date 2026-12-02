@@ -14,6 +14,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0
   from ..models.dfv_support_channel import DfvSupportChannel
+  from ..models.end_user_portal_access import EndUserPortalAccess
 
 
 
@@ -33,7 +34,9 @@ class PutComplianceDfvStatementResponse200Result:
             contact_instructions (None | str): s17(2)(d), how to contact you for assistance.
             support_organisations (None | str): Your own wording, shown beside the six statutory support services.
             accessibility_note (None | str):
-            interim_notice (None | str): Shown until `supportAvailableFrom`. Changing it keeps approval.
+            interim_notice (None | str): A holding notice, kept with the statement. Your end users do not see
+                it: your portal opens only once the statement is published. Changing
+                it keeps approval.
             support_available_from (datetime.date | None):
             channels (list[DfvSupportChannel]):
             approval (DfvStatementApprovalType0 | None): Null until approved, and again after a wording change.
@@ -41,6 +44,10 @@ class PutComplianceDfvStatementResponse200Result:
             ready_to_publish (bool): Approved, with nothing outstanding.
             outstanding (list[str]): What stands between the statement and publishing.
             portal_url (str): The portal page where the statement is approved and published.
+            end_user_access (EndUserPortalAccess): Whether your end-user portal is open to your end users. It opens once you
+                have published both your complaints process and your DFV statement. Until
+                then your end users cannot sign in, and every page of the portal shows
+                that it is not available yet, with your name and support details.
             approval_revoked (bool): This change revoked an approval and unpublished the statement.
      """
 
@@ -58,6 +65,7 @@ class PutComplianceDfvStatementResponse200Result:
     ready_to_publish: bool
     outstanding: list[str]
     portal_url: str
+    end_user_access: EndUserPortalAccess
     approval_revoked: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -68,6 +76,7 @@ class PutComplianceDfvStatementResponse200Result:
     def to_dict(self) -> dict[str, Any]:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         safety_commitment: None | str
         safety_commitment = self.safety_commitment
 
@@ -122,6 +131,8 @@ class PutComplianceDfvStatementResponse200Result:
 
         portal_url = self.portal_url
 
+        end_user_access = self.end_user_access.to_dict()
+
         approval_revoked = self.approval_revoked
 
 
@@ -142,6 +153,7 @@ class PutComplianceDfvStatementResponse200Result:
             "readyToPublish": ready_to_publish,
             "outstanding": outstanding,
             "portalUrl": portal_url,
+            "endUserAccess": end_user_access,
             "approvalRevoked": approval_revoked,
         })
 
@@ -153,6 +165,7 @@ class PutComplianceDfvStatementResponse200Result:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         d = dict(src_dict)
         def _parse_safety_commitment(data: object) -> None | str:
             if data is None:
@@ -281,6 +294,11 @@ class PutComplianceDfvStatementResponse200Result:
 
         portal_url = d.pop("portalUrl")
 
+        end_user_access = EndUserPortalAccess.from_dict(d.pop("endUserAccess"))
+
+
+
+
         approval_revoked = d.pop("approvalRevoked")
 
         put_compliance_dfv_statement_response_200_result = cls(
@@ -298,6 +316,7 @@ class PutComplianceDfvStatementResponse200Result:
             ready_to_publish=ready_to_publish,
             outstanding=outstanding,
             portal_url=portal_url,
+            end_user_access=end_user_access,
             approval_revoked=approval_revoked,
         )
 

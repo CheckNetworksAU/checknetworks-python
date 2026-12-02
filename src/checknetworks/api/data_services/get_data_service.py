@@ -141,6 +141,9 @@ def sync_detailed(
     `contract` is the term end and what disconnecting today would charge. It
     is null when there is no term.
 
+    `suspension` says whether you can suspend or resume the service, why
+    not when you cannot, and the suspension on it now.
+
     If a carrier reference was reused, the live service answers first. A
     suspended one comes next, then the newest.
 
@@ -191,6 +194,9 @@ def sync(
     `contract` is the term end and what disconnecting today would charge. It
     is null when there is no term.
 
+    `suspension` says whether you can suspend or resume the service, why
+    not when you cannot, and the suspension on it now.
+
     If a carrier reference was reused, the live service answers first. A
     suspended one comes next, then the newest.
 
@@ -235,6 +241,9 @@ async def asyncio_detailed(
 
     `contract` is the term end and what disconnecting today would charge. It
     is null when there is no term.
+
+    `suspension` says whether you can suspend or resume the service, why
+    not when you cannot, and the suspension on it now.
 
     If a carrier reference was reused, the live service answers first. A
     suspended one comes next, then the newest.
@@ -285,6 +294,9 @@ async def asyncio(
 
     `contract` is the term end and what disconnecting today would charge. It
     is null when there is no term.
+
+    `suspension` says whether you can suspend or resume the service, why
+    not when you cannot, and the suspension on it now.
 
     If a carrier reference was reused, the live service answers first. A
     suspended one comes next, then the newest.

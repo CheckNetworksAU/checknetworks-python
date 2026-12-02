@@ -14,6 +14,8 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.metadata import Metadata
 
 
 
@@ -33,11 +35,26 @@ class SmsSender:
                 3e6a9d2f-7b14-4c58-9f03-b2d8e1a6c47f.
             sender (str):  Example: HarbourCafe.
             status (SmsSenderStatus): `pending` until our team decides it. Only an `approved` sender can be used with `POST
-                /sms`. `revoked` is a sender that left your account. `withdrawn` is a request you took back.
+                /sms`. `rejected` is a request our team declined, with the reason in `declineReason`. `revoked` is a sender that
+                left your account. `withdrawn` is a request you took back. `blocked` is a sender our team has stopped on your
+                account.
             end_user (None | str): The end user the sender belongs to, by its public number. Null when it is your own.
             requested_at (datetime.datetime | None):
             approved_at (datetime.datetime | None):
             revoked_at (datetime.datetime | None):
+            decline_reason (None | str): Why our team declined the request, written for you. `sms.senderDeclined` carries
+                the same reason. Null unless `status` is `rejected`.
+            external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
+                keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
+                account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
+                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
+                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
+                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
+                to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
+                40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
+                back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
+                clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
      """
 
     id: UUID
@@ -47,6 +64,9 @@ class SmsSender:
     requested_at: datetime.datetime | None
     approved_at: datetime.datetime | None
     revoked_at: datetime.datetime | None
+    decline_reason: None | str
+    external_ref: None | str
+    metadata: Metadata
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -54,6 +74,7 @@ class SmsSender:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         id = str(self.id)
 
         sender = self.sender
@@ -81,6 +102,14 @@ class SmsSender:
         else:
             revoked_at = self.revoked_at
 
+        decline_reason: None | str
+        decline_reason = self.decline_reason
+
+        external_ref: None | str
+        external_ref = self.external_ref
+
+        metadata = self.metadata.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -92,6 +121,9 @@ class SmsSender:
             "requestedAt": requested_at,
             "approvedAt": approved_at,
             "revokedAt": revoked_at,
+            "declineReason": decline_reason,
+            "externalRef": external_ref,
+            "metadata": metadata,
         })
 
         return field_dict
@@ -100,6 +132,7 @@ class SmsSender:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -175,6 +208,27 @@ class SmsSender:
         revoked_at = _parse_revoked_at(d.pop("revokedAt"))
 
 
+        def _parse_decline_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        decline_reason = _parse_decline_reason(d.pop("declineReason"))
+
+
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
+        metadata = Metadata.from_dict(d.pop("metadata"))
+
+
+
+
         sms_sender = cls(
             id=id,
             sender=sender,
@@ -183,6 +237,9 @@ class SmsSender:
             requested_at=requested_at,
             approved_at=approved_at,
             revoked_at=revoked_at,
+            decline_reason=decline_reason,
+            external_ref=external_ref,
+            metadata=metadata,
         )
 
 

@@ -165,8 +165,9 @@ def sync_detailed(
 
     We set the order up in the background. The call answers `202` with the
     order and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders
-    twice.
+    `failed`, or subscribe to `number.orderCompleted` and `number.orderFailed`,
+    which carry the order's `externalRef` and `endUser`. The `Idempotency-Key`
+    is required, so a retry never orders twice.
 
     Args:
         idempotency_key (str | Unset):
@@ -233,8 +234,9 @@ def sync(
 
     We set the order up in the background. The call answers `202` with the
     order and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders
-    twice.
+    `failed`, or subscribe to `number.orderCompleted` and `number.orderFailed`,
+    which carry the order's `externalRef` and `endUser`. The `Idempotency-Key`
+    is required, so a retry never orders twice.
 
     Args:
         idempotency_key (str | Unset):
@@ -296,8 +298,9 @@ async def asyncio_detailed(
 
     We set the order up in the background. The call answers `202` with the
     order and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders
-    twice.
+    `failed`, or subscribe to `number.orderCompleted` and `number.orderFailed`,
+    which carry the order's `externalRef` and `endUser`. The `Idempotency-Key`
+    is required, so a retry never orders twice.
 
     Args:
         idempotency_key (str | Unset):
@@ -364,8 +367,9 @@ async def asyncio(
 
     We set the order up in the background. The call answers `202` with the
     order and a `Location` to read it from. Poll it until it is `completed` or
-    `failed`. The `Idempotency-Key` is required, so a retry never orders
-    twice.
+    `failed`, or subscribe to `number.orderCompleted` and `number.orderFailed`,
+    which carry the order's `externalRef` and `endUser`. The `Idempotency-Key`
+    is required, so a retry never orders twice.
 
     Args:
         idempotency_key (str | Unset):

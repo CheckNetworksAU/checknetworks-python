@@ -127,13 +127,9 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
-    """ Release a Blackhole (Not Available Yet)
+    """ Release a Blackhole
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:delete` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:delete
+     >**Required Scope(s):** transit:delete
 
     Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
@@ -177,13 +173,9 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
-    """ Release a Blackhole (Not Available Yet)
+    """ Release a Blackhole
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:delete` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:delete
+     >**Required Scope(s):** transit:delete
 
     Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
@@ -222,13 +214,9 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
-    """ Release a Blackhole (Not Available Yet)
+    """ Release a Blackhole
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:delete` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:delete
+     >**Required Scope(s):** transit:delete
 
     Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been
@@ -272,13 +260,9 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
-    """ Release a Blackhole (Not Available Yet)
+    """ Release a Blackhole
 
-     **Not available yet.** IP transit is not offered by API yet. This
-    endpoint answers `404`, and `transit:delete` cannot be granted until it
-    is.
-
-    >**Required Scope(s):** transit:delete
+     >**Required Scope(s):** transit:delete
 
     Releases a blackhole now, before it expires. Traffic to the address
     resumes within a minute or two. A blackhole that has already been

@@ -42,6 +42,10 @@ class ProvisioningResponse:
             related_product (RelatedItem | Unset):
             related_place (RelatedItem | Unset):
             reason_code (ReasonCode | Unset):
+            warnings (list[str] | Unset): On `POST /nbn/provisioning/order` and `POST /opticomm/provisioning/order` with a
+                `destination` (Layer 2) only. One sentence for each of your other pending orders that has chosen the same `cTag`
+                on this destination, naming the order. The tag is still accepted: the service built first keeps it, and the
+                other is refused when it is built. Empty otherwise, as `warnings` on `POST /data/provisioning/layer2`.
      """
 
     id: str
@@ -55,6 +59,7 @@ class ProvisioningResponse:
     related_product: RelatedItem | Unset = UNSET
     related_place: RelatedItem | Unset = UNSET
     reason_code: ReasonCode | Unset = UNSET
+    warnings: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -105,6 +110,12 @@ class ProvisioningResponse:
         if not isinstance(self.reason_code, Unset):
             reason_code = self.reason_code.to_dict()
 
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -127,6 +138,8 @@ class ProvisioningResponse:
             field_dict["relatedPlace"] = related_place
         if reason_code is not UNSET:
             field_dict["reasonCode"] = reason_code
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
 
         return field_dict
 
@@ -226,6 +239,9 @@ class ProvisioningResponse:
 
 
 
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
+
         provisioning_response = cls(
             id=id,
             href=href,
@@ -238,6 +254,7 @@ class ProvisioningResponse:
             related_product=related_product,
             related_place=related_place,
             reason_code=reason_code,
+            warnings=warnings,
         )
 
 

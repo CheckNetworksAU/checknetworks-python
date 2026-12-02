@@ -110,13 +110,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -159,6 +152,11 @@ def sync_detailed(
     fax plans. Any other number is refused as a number on no plan. We record
     each fax against that end user and bill it to you as usual.
 
+    A fax your own key sends from a number on an end user's fax plan is
+    recorded against that end user too. It shows in their fax history and
+    their webhook endpoints get its events. One from your own fax plan is
+    recorded against no end user.
+
     Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
     them, each at most 10 MB. If the cover page is on in your fax settings, it
     goes first and shows the subject, note and `replyEmail`.
@@ -177,6 +175,9 @@ def sync_detailed(
     - A document is the wrong type or too large.
     - There are too many documents.
     - A document fails the virus scan.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#fax), fax only the numbers set
+    aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
         idempotency_key (str | Unset):
@@ -223,6 +224,11 @@ def sync(
     fax plans. Any other number is refused as a number on no plan. We record
     each fax against that end user and bill it to you as usual.
 
+    A fax your own key sends from a number on an end user's fax plan is
+    recorded against that end user too. It shows in their fax history and
+    their webhook endpoints get its events. One from your own fax plan is
+    recorded against no end user.
+
     Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
     them, each at most 10 MB. If the cover page is on in your fax settings, it
     goes first and shows the subject, note and `replyEmail`.
@@ -241,6 +247,9 @@ def sync(
     - A document is the wrong type or too large.
     - There are too many documents.
     - A document fails the virus scan.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#fax), fax only the numbers set
+    aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
         idempotency_key (str | Unset):
@@ -282,6 +291,11 @@ async def asyncio_detailed(
     fax plans. Any other number is refused as a number on no plan. We record
     each fax against that end user and bill it to you as usual.
 
+    A fax your own key sends from a number on an end user's fax plan is
+    recorded against that end user too. It shows in their fax history and
+    their webhook endpoints get its events. One from your own fax plan is
+    recorded against no end user.
+
     Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
     them, each at most 10 MB. If the cover page is on in your fax settings, it
     goes first and shows the subject, note and `replyEmail`.
@@ -300,6 +314,9 @@ async def asyncio_detailed(
     - A document is the wrong type or too large.
     - There are too many documents.
     - A document fails the virus scan.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#fax), fax only the numbers set
+    aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
         idempotency_key (str | Unset):
@@ -346,6 +363,11 @@ async def asyncio(
     fax plans. Any other number is refused as a number on no plan. We record
     each fax against that end user and bill it to you as usual.
 
+    A fax your own key sends from a number on an end user's fax plan is
+    recorded against that end user too. It shows in their fax history and
+    their webhook endpoints get its events. One from your own fax plan is
+    recorded against no end user.
+
     Send `multipart/form-data`. Documents are PDF or TIFF only, at most 5 of
     them, each at most 10 MB. If the cover page is on in your fax settings, it
     goes first and shows the subject, note and `replyEmail`.
@@ -364,6 +386,9 @@ async def asyncio(
     - A document is the wrong type or too large.
     - There are too many documents.
     - A document fails the virus scan.
+
+    In the [sandbox](https://api.checknetworks.tools/docs/start/sandbox/#fax), fax only the numbers set
+    aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
         idempotency_key (str | Unset):

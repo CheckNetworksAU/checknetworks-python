@@ -105,6 +105,9 @@ def sync_detailed(
     it. Approve and publish it in the portal, at `portalUrl`. Answers `404`
     while the end-user portal is off on your account.
 
+    `endUserAccess` says whether your end users can use the portal yet: it
+    opens once this process and your DFV statement are both published.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -138,6 +141,9 @@ def sync(
     it. Approve and publish it in the portal, at `portalUrl`. Answers `404`
     while the end-user portal is off on your account.
 
+    `endUserAccess` says whether your end users can use the portal yet: it
+    opens once this process and your DFV statement are both published.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -165,6 +171,9 @@ async def asyncio_detailed(
     whether it is ready to publish, as the portal's Retail Settings shows
     it. Approve and publish it in the portal, at `portalUrl`. Answers `404`
     while the end-user portal is off on your account.
+
+    `endUserAccess` says whether your end users can use the portal yet: it
+    opens once this process and your DFV statement are both published.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,6 +207,9 @@ async def asyncio(
     whether it is ready to publish, as the portal's Retail Settings shows
     it. Approve and publish it in the portal, at `portalUrl`. Answers `404`
     while the end-user portal is off on your account.
+
+    `endUserAccess` says whether your end users can use the portal yet: it
+    opens once this process and your DFV statement are both published.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

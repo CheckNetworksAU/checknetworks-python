@@ -119,8 +119,9 @@ def sync_detailed(
     change, and the portal's rules apply to the result. The display name is
     required, so set it with your first change. We refuse a brand colour
     that has less than 4.5:1 contrast against white, and the error gives
-    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
-    change is in your audit log under this key's name.
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}` and the
+    icon with `PUT /end-user-portal/icon`. Each change is in your audit log
+    under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -162,8 +163,9 @@ def sync(
     change, and the portal's rules apply to the result. The display name is
     required, so set it with your first change. We refuse a brand colour
     that has less than 4.5:1 contrast against white, and the error gives
-    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
-    change is in your audit log under this key's name.
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}` and the
+    icon with `PUT /end-user-portal/icon`. Each change is in your audit log
+    under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -200,8 +202,9 @@ async def asyncio_detailed(
     change, and the portal's rules apply to the result. The display name is
     required, so set it with your first change. We refuse a brand colour
     that has less than 4.5:1 contrast against white, and the error gives
-    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
-    change is in your audit log under this key's name.
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}` and the
+    icon with `PUT /end-user-portal/icon`. Each change is in your audit log
+    under this key's name.
 
     Args:
         idempotency_key (str | Unset):
@@ -243,8 +246,9 @@ async def asyncio(
     change, and the portal's rules apply to the result. The display name is
     required, so set it with your first change. We refuse a brand colour
     that has less than 4.5:1 contrast against white, and the error gives
-    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}`. Each
-    change is in your audit log under this key's name.
+    its ratio. Set logos with `PUT /end-user-portal/logos/{variant}` and the
+    icon with `PUT /end-user-portal/icon`. Each change is in your audit log
+    under this key's name.
 
     Args:
         idempotency_key (str | Unset):

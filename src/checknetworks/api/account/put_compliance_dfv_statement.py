@@ -126,8 +126,9 @@ def sync_detailed(
     null or an empty string to clear one.
 
     Approval belongs to the wording that was approved. Changing any of the
-    six wording fields revokes it and takes the statement off your portal
-    until it is approved and published again. `approvalRevoked` says when
+    six wording fields revokes it and takes the statement off your portal,
+    which closes the portal to your end users until it is approved and
+    published again. `approvalRevoked` says when
     that happened. `interimNotice` and `supportAvailableFrom` do not touch
     approval.
 
@@ -171,8 +172,9 @@ def sync(
     null or an empty string to clear one.
 
     Approval belongs to the wording that was approved. Changing any of the
-    six wording fields revokes it and takes the statement off your portal
-    until it is approved and published again. `approvalRevoked` says when
+    six wording fields revokes it and takes the statement off your portal,
+    which closes the portal to your end users until it is approved and
+    published again. `approvalRevoked` says when
     that happened. `interimNotice` and `supportAvailableFrom` do not touch
     approval.
 
@@ -211,8 +213,9 @@ async def asyncio_detailed(
     null or an empty string to clear one.
 
     Approval belongs to the wording that was approved. Changing any of the
-    six wording fields revokes it and takes the statement off your portal
-    until it is approved and published again. `approvalRevoked` says when
+    six wording fields revokes it and takes the statement off your portal,
+    which closes the portal to your end users until it is approved and
+    published again. `approvalRevoked` says when
     that happened. `interimNotice` and `supportAvailableFrom` do not touch
     approval.
 
@@ -256,8 +259,9 @@ async def asyncio(
     null or an empty string to clear one.
 
     Approval belongs to the wording that was approved. Changing any of the
-    six wording fields revokes it and takes the statement off your portal
-    until it is approved and published again. `approvalRevoked` says when
+    six wording fields revokes it and takes the statement off your portal,
+    which closes the portal to your end users until it is approved and
+    published again. `approvalRevoked` says when
     that happened. `interimNotice` and `supportAvailableFrom` do not touch
     approval.
 

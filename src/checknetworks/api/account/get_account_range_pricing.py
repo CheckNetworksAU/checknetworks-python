@@ -116,7 +116,8 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing for one product range.
+    Returns your current wholesale pricing for one product range, each row as
+    `GET /account/pricing` lists it, with its `family` and `order`.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -153,7 +154,8 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing for one product range.
+    Returns your current wholesale pricing for one product range, each row as
+    `GET /account/pricing` lists it, with its `family` and `order`.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -185,7 +187,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing for one product range.
+    Returns your current wholesale pricing for one product range, each row as
+    `GET /account/pricing` lists it, with its `family` and `order`.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -222,7 +225,8 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing for one product range.
+    Returns your current wholesale pricing for one product range, each row as
+    `GET /account/pricing` lists it, with its `family` and `order`.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 

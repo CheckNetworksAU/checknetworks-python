@@ -85,9 +85,11 @@ class DidNumber:
             currency (str): The currency for `monthlyCost`. Example: AUD.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -95,6 +97,9 @@ class DidNumber:
             trunk_type (DidNumberTrunkTypeType1 | DidNumberTrunkTypeType2Type1 | DidNumberTrunkTypeType3Type1 | None |
                 Unset): On a `trunk` route, where to find `routeTarget`. `trunk` is at `GET /trunks/{username}`.
                 `residentialLine` is at `GET /residential-lines/{username}`. Null on every other route.
+            product_sku (None | str | Unset): The hosting product the number's type bills against. Your price for it is the
+                row with this `productSku` on `GET /account/pricing`. Null when we have no hosting product for the type.
+                Example: HOST_AU_GEOGRAPHIC.
             monthly_cost_ex_gst (None | str | Unset): The monthly cost without GST, as a decimal dollar amount. Null, with
                 the other two, when nothing prices this number. Example: 4.95.
             monthly_cost_gst (None | str | Unset): The GST on the monthly cost. `0.00` on a GST-free account. Example: 0.50.
@@ -124,6 +129,7 @@ class DidNumber:
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
     trunk_type: DidNumberTrunkTypeType1 | DidNumberTrunkTypeType2Type1 | DidNumberTrunkTypeType3Type1 | None | Unset = UNSET
+    product_sku: None | str | Unset = UNSET
     monthly_cost_ex_gst: None | str | Unset = UNSET
     monthly_cost_gst: None | str | Unset = UNSET
     monthly_cost_inc_gst: None | str | Unset = UNSET
@@ -232,6 +238,12 @@ class DidNumber:
         else:
             trunk_type = self.trunk_type
 
+        product_sku: None | str | Unset
+        if isinstance(self.product_sku, Unset):
+            product_sku = UNSET
+        else:
+            product_sku = self.product_sku
+
         monthly_cost_ex_gst: None | str | Unset
         if isinstance(self.monthly_cost_ex_gst, Unset):
             monthly_cost_ex_gst = UNSET
@@ -295,6 +307,8 @@ class DidNumber:
             field_dict["metadata"] = metadata
         if trunk_type is not UNSET:
             field_dict["trunkType"] = trunk_type
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
         if monthly_cost_ex_gst is not UNSET:
             field_dict["monthlyCostExGst"] = monthly_cost_ex_gst
         if monthly_cost_gst is not UNSET:
@@ -554,6 +568,16 @@ class DidNumber:
         trunk_type = _parse_trunk_type(d.pop("trunkType", UNSET))
 
 
+        def _parse_product_sku(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        product_sku = _parse_product_sku(d.pop("productSku", UNSET))
+
+
         def _parse_monthly_cost_ex_gst(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -646,6 +670,7 @@ class DidNumber:
             external_ref=external_ref,
             metadata=metadata,
             trunk_type=trunk_type,
+            product_sku=product_sku,
             monthly_cost_ex_gst=monthly_cost_ex_gst,
             monthly_cost_gst=monthly_cost_gst,
             monthly_cost_inc_gst=monthly_cost_inc_gst,

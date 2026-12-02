@@ -66,8 +66,8 @@ class EndUser:
             trading_name (None | str | Unset):
             abn (None | str | Unset): The ABN, as 11 digits. Example: 51824753556.
             acn (None | str | Unset):
-            external_ref (None | str | Unset): Your own reference for the end user, such as its id in your CRM. Find an end
-                user by it with `GET /end-users?externalRef=`. Example: CRM-10442.
+            external_ref (None | str | Unset): Your own reference for the end user, such as its id in your CRM. No two of
+                your end users hold the same one, so `GET /end-users?externalRef=` finds at most one. Example: CRM-10442.
             suspend_reason (None | str | Unset): The reason given when it was suspended. Null unless `status` is
                 `suspended`.
             last_verified_at (datetime.datetime | None | Unset): When a one-time code we sent to the end user last proved

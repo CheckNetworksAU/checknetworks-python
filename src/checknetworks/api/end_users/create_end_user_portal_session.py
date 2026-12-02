@@ -150,8 +150,12 @@ def sync_detailed(
 
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
-    or has no domain, the end user is archived, or they have no active
-    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    or has no domain, the portal is not open to end users yet (you have not
+    published both your complaints process and your DFV statement, see
+    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    archived, or they have no active login. A link made before you
+    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    theirs
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -222,8 +226,12 @@ def sync(
 
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
-    or has no domain, the end user is archived, or they have no active
-    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    or has no domain, the portal is not open to end users yet (you have not
+    published both your complaints process and your DFV statement, see
+    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    archived, or they have no active login. A link made before you
+    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    theirs
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -289,8 +297,12 @@ async def asyncio_detailed(
 
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
-    or has no domain, the end user is archived, or they have no active
-    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    or has no domain, the portal is not open to end users yet (you have not
+    published both your complaints process and your DFV statement, see
+    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    archived, or they have no active login. A link made before you
+    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    theirs
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -361,8 +373,12 @@ async def asyncio(
 
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
-    or has no domain, the end user is archived, or they have no active
-    login. A `portalUser`, `invoiceId` or `assignmentId` that is not theirs
+    or has no domain, the portal is not open to end users yet (you have not
+    published both your complaints process and your DFV statement, see
+    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    archived, or they have no active login. A link made before you
+    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    theirs
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and

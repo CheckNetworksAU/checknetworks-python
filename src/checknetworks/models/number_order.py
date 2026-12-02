@@ -21,6 +21,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.metadata import Metadata
   from ..models.number_order_numbers_item import NumberOrderNumbersItem
 
 
@@ -54,6 +55,14 @@ class NumberOrder:
                 to `routeTarget`. `sip_address` sends to a SIP URI. A spare order is `disconnected`.
             route_target (None | str): The trunk's `sipUsername`, the forward number or the SIP URI; null when spare.
             bundle (None | UUID): The bundle the order is in, when it was placed in one.
+            end_user (None | str): The end user the numbers are for, by its public number: the one the order named in
+                `endUser`, else the trunk's. Null when they are your own. Example: 100042.
+            external_ref (None | str): The `externalRef` you placed the order with. The number takes it once it is
+                allocated. Null when the order had none. Example: CRM-NUM-1042.
+            metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
+                40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
+                back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
+                clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             error (None | str): Why a `failed` order failed, or why a `cancelled` one was cancelled. Null otherwise.
                 Example: No complete block of 10 numbers (e.g. X0–X9) is available..
             numbers (list[NumberOrderNumbersItem]): The numbers allocated, once `completed`, each with the route it has now.
@@ -73,6 +82,9 @@ class NumberOrder:
     route_type: NumberOrderRouteType
     route_target: None | str
     bundle: None | UUID
+    end_user: None | str
+    external_ref: None | str
+    metadata: Metadata
     error: None | str
     numbers: list[NumberOrderNumbersItem]
     created_at: datetime.datetime | None
@@ -84,6 +96,7 @@ class NumberOrder:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.number_order_numbers_item import NumberOrderNumbersItem # noqa: PLC0415
         id = str(self.id)
 
@@ -117,6 +130,14 @@ class NumberOrder:
             bundle = str(self.bundle)
         else:
             bundle = self.bundle
+
+        end_user: None | str
+        end_user = self.end_user
+
+        external_ref: None | str
+        external_ref = self.external_ref
+
+        metadata = self.metadata.to_dict()
 
         error: None | str
         error = self.error
@@ -155,6 +176,9 @@ class NumberOrder:
             "routeType": route_type,
             "routeTarget": route_target,
             "bundle": bundle,
+            "endUser": end_user,
+            "externalRef": external_ref,
+            "metadata": metadata,
             "error": error,
             "numbers": numbers,
             "createdAt": created_at,
@@ -167,6 +191,7 @@ class NumberOrder:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.number_order_numbers_item import NumberOrderNumbersItem # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -256,6 +281,27 @@ class NumberOrder:
         bundle = _parse_bundle(d.pop("bundle"))
 
 
+        def _parse_end_user(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        end_user = _parse_end_user(d.pop("endUser"))
+
+
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
+        metadata = Metadata.from_dict(d.pop("metadata"))
+
+
+
+
         def _parse_error(data: object) -> None | str:
             if data is None:
                 return data
@@ -322,6 +368,9 @@ class NumberOrder:
             route_type=route_type,
             route_target=route_target,
             bundle=bundle,
+            end_user=end_user,
+            external_ref=external_ref,
+            metadata=metadata,
             error=error,
             numbers=numbers,
             created_at=created_at,

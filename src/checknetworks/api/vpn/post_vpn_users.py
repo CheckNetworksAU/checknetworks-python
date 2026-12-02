@@ -146,13 +146,28 @@ def sync_detailed(
     retail price for VPN users, either a price or a markup. Until you set
     one, the call answers `422` on `endUser`, saying what to set.
 
-    We issue the users in the background, so the answer is `202`. They
-    appear on `GET /vpn/users` as `provisioning` shortly after, and each
-    profile is ready to download a minute or so later (`profileReady`).
+    We issue the users in the background, so the answer is `202`. It gives
+    each user's `id` at once. The user appears under that id on `GET
+    /vpn/users/{id}` as `provisioning` shortly after, and its profile is
+    ready to download a minute or so later (`profileReady`). The
+    `vpn.userReady` event tells you when. Until the user is made, its id
+    reads as `404`.
+
+    If our staff suspend your account or the end user before the users are
+    made, the order is dropped. The users are never made and their ids stay
+    `404`. The `vpn.userOrderDropped` event names them, with your
+    `externalRef` and `metadata` and the reason. Their `externalRef`s are
+    free, so you can order again with them once the hold is lifted.
+
+    Send the users as `names`, or as `users` when each needs your own
+    `externalRef` and `metadata`. Send one or the other, not both. A
+    reference another of your VPN users holds is a `422`, and so is one
+    given to two users in the order. Nothing is ordered then. A retry after
+    a lost answer can find the users with `GET /vpn/users?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
-        body (PostVpnUsersBody):
+        body (PostVpnUsersBody): Send exactly one of `names` and `users`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,13 +211,28 @@ def sync(
     retail price for VPN users, either a price or a markup. Until you set
     one, the call answers `422` on `endUser`, saying what to set.
 
-    We issue the users in the background, so the answer is `202`. They
-    appear on `GET /vpn/users` as `provisioning` shortly after, and each
-    profile is ready to download a minute or so later (`profileReady`).
+    We issue the users in the background, so the answer is `202`. It gives
+    each user's `id` at once. The user appears under that id on `GET
+    /vpn/users/{id}` as `provisioning` shortly after, and its profile is
+    ready to download a minute or so later (`profileReady`). The
+    `vpn.userReady` event tells you when. Until the user is made, its id
+    reads as `404`.
+
+    If our staff suspend your account or the end user before the users are
+    made, the order is dropped. The users are never made and their ids stay
+    `404`. The `vpn.userOrderDropped` event names them, with your
+    `externalRef` and `metadata` and the reason. Their `externalRef`s are
+    free, so you can order again with them once the hold is lifted.
+
+    Send the users as `names`, or as `users` when each needs your own
+    `externalRef` and `metadata`. Send one or the other, not both. A
+    reference another of your VPN users holds is a `422`, and so is one
+    given to two users in the order. Nothing is ordered then. A retry after
+    a lost answer can find the users with `GET /vpn/users?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
-        body (PostVpnUsersBody):
+        body (PostVpnUsersBody): Send exactly one of `names` and `users`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -241,13 +271,28 @@ async def asyncio_detailed(
     retail price for VPN users, either a price or a markup. Until you set
     one, the call answers `422` on `endUser`, saying what to set.
 
-    We issue the users in the background, so the answer is `202`. They
-    appear on `GET /vpn/users` as `provisioning` shortly after, and each
-    profile is ready to download a minute or so later (`profileReady`).
+    We issue the users in the background, so the answer is `202`. It gives
+    each user's `id` at once. The user appears under that id on `GET
+    /vpn/users/{id}` as `provisioning` shortly after, and its profile is
+    ready to download a minute or so later (`profileReady`). The
+    `vpn.userReady` event tells you when. Until the user is made, its id
+    reads as `404`.
+
+    If our staff suspend your account or the end user before the users are
+    made, the order is dropped. The users are never made and their ids stay
+    `404`. The `vpn.userOrderDropped` event names them, with your
+    `externalRef` and `metadata` and the reason. Their `externalRef`s are
+    free, so you can order again with them once the hold is lifted.
+
+    Send the users as `names`, or as `users` when each needs your own
+    `externalRef` and `metadata`. Send one or the other, not both. A
+    reference another of your VPN users holds is a `422`, and so is one
+    given to two users in the order. Nothing is ordered then. A retry after
+    a lost answer can find the users with `GET /vpn/users?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
-        body (PostVpnUsersBody):
+        body (PostVpnUsersBody): Send exactly one of `names` and `users`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -291,13 +336,28 @@ async def asyncio(
     retail price for VPN users, either a price or a markup. Until you set
     one, the call answers `422` on `endUser`, saying what to set.
 
-    We issue the users in the background, so the answer is `202`. They
-    appear on `GET /vpn/users` as `provisioning` shortly after, and each
-    profile is ready to download a minute or so later (`profileReady`).
+    We issue the users in the background, so the answer is `202`. It gives
+    each user's `id` at once. The user appears under that id on `GET
+    /vpn/users/{id}` as `provisioning` shortly after, and its profile is
+    ready to download a minute or so later (`profileReady`). The
+    `vpn.userReady` event tells you when. Until the user is made, its id
+    reads as `404`.
+
+    If our staff suspend your account or the end user before the users are
+    made, the order is dropped. The users are never made and their ids stay
+    `404`. The `vpn.userOrderDropped` event names them, with your
+    `externalRef` and `metadata` and the reason. Their `externalRef`s are
+    free, so you can order again with them once the hold is lifted.
+
+    Send the users as `names`, or as `users` when each needs your own
+    `externalRef` and `metadata`. Send one or the other, not both. A
+    reference another of your VPN users holds is a `422`, and so is one
+    given to two users in the order. Nothing is ordered then. A retry after
+    a lost answer can find the users with `GET /vpn/users?externalRef=`.
 
     Args:
         idempotency_key (str | Unset):
-        body (PostVpnUsersBody):
+        body (PostVpnUsersBody): Send exactly one of `names` and `users`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

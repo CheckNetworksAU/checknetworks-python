@@ -13,6 +13,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0
+  from ..models.end_user_portal_access import EndUserPortalAccess
 
 
 
@@ -33,11 +34,18 @@ class PutComplianceComplaintsProcessResponse200Result:
             contact_url (None | str):
             contact_postal_address (None | str):
             hours (None | str):
+            outage_procedures_url (None | str): Where you publish your network outage communications procedures
+                (s10B(1)(n)). Your end users' network outage complaints page links it
+                when set.
             approval (ComplaintsProcessApprovalType0 | None): Null until approved, and again after a summary change.
             published_at (datetime.datetime | None):
             ready_to_publish (bool): Approved, with nothing outstanding.
             outstanding (list[str]): What stands between the process and publishing.
             portal_url (str): The portal page where the process is approved and published.
+            end_user_access (EndUserPortalAccess): Whether your end-user portal is open to your end users. It opens once you
+                have published both your complaints process and your DFV statement. Until
+                then your end users cannot sign in, and every page of the portal shows
+                that it is not available yet, with your name and support details.
             approval_revoked (bool): This change revoked an approval and unpublished the process.
      """
 
@@ -48,11 +56,13 @@ class PutComplianceComplaintsProcessResponse200Result:
     contact_url: None | str
     contact_postal_address: None | str
     hours: None | str
+    outage_procedures_url: None | str
     approval: ComplaintsProcessApprovalType0 | None
     published_at: datetime.datetime | None
     ready_to_publish: bool
     outstanding: list[str]
     portal_url: str
+    end_user_access: EndUserPortalAccess
     approval_revoked: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -62,6 +72,7 @@ class PutComplianceComplaintsProcessResponse200Result:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0 # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         process_summary: None | str
         process_summary = self.process_summary
 
@@ -83,6 +94,9 @@ class PutComplianceComplaintsProcessResponse200Result:
         hours: None | str
         hours = self.hours
 
+        outage_procedures_url: None | str
+        outage_procedures_url = self.outage_procedures_url
+
         approval: dict[str, Any] | None
         if isinstance(self.approval, ComplaintsProcessApprovalType0):
             approval = self.approval.to_dict()
@@ -103,6 +117,8 @@ class PutComplianceComplaintsProcessResponse200Result:
 
         portal_url = self.portal_url
 
+        end_user_access = self.end_user_access.to_dict()
+
         approval_revoked = self.approval_revoked
 
 
@@ -116,11 +132,13 @@ class PutComplianceComplaintsProcessResponse200Result:
             "contactUrl": contact_url,
             "contactPostalAddress": contact_postal_address,
             "hours": hours,
+            "outageProceduresUrl": outage_procedures_url,
             "approval": approval,
             "publishedAt": published_at,
             "readyToPublish": ready_to_publish,
             "outstanding": outstanding,
             "portalUrl": portal_url,
+            "endUserAccess": end_user_access,
             "approvalRevoked": approval_revoked,
         })
 
@@ -131,6 +149,7 @@ class PutComplianceComplaintsProcessResponse200Result:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0 # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         d = dict(src_dict)
         def _parse_process_summary(data: object) -> None | str:
             if data is None:
@@ -188,6 +207,14 @@ class PutComplianceComplaintsProcessResponse200Result:
         hours = _parse_hours(d.pop("hours"))
 
 
+        def _parse_outage_procedures_url(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        outage_procedures_url = _parse_outage_procedures_url(d.pop("outageProceduresUrl"))
+
+
         def _parse_approval(data: object) -> ComplaintsProcessApprovalType0 | None:
             if data is None:
                 return data
@@ -231,6 +258,11 @@ class PutComplianceComplaintsProcessResponse200Result:
 
         portal_url = d.pop("portalUrl")
 
+        end_user_access = EndUserPortalAccess.from_dict(d.pop("endUserAccess"))
+
+
+
+
         approval_revoked = d.pop("approvalRevoked")
 
         put_compliance_complaints_process_response_200_result = cls(
@@ -241,11 +273,13 @@ class PutComplianceComplaintsProcessResponse200Result:
             contact_url=contact_url,
             contact_postal_address=contact_postal_address,
             hours=hours,
+            outage_procedures_url=outage_procedures_url,
             approval=approval,
             published_at=published_at,
             ready_to_publish=ready_to_publish,
             outstanding=outstanding,
             portal_url=portal_url,
+            end_user_access=end_user_access,
             approval_revoked=approval_revoked,
         )
 

@@ -148,6 +148,10 @@ def sync_detailed(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    A message your own key sends from one of an end user's senders is recorded against that end user
+    too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
+    One from your own sender is recorded against no end user.
+
     **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
     message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
     Idempotency guide above describes. A retry with the same key returns the original send's result
@@ -206,6 +210,10 @@ def sync(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    A message your own key sends from one of an end user's senders is recorded against that end user
+    too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
+    One from your own sender is recorded against no end user.
+
     **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
     message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
     Idempotency guide above describes. A retry with the same key returns the original send's result
@@ -258,6 +266,10 @@ async def asyncio_detailed(
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
+
+    A message your own key sends from one of an end user's senders is recorded against that end user
+    too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
+    One from your own sender is recorded against no end user.
 
     **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
     message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the
@@ -316,6 +328,10 @@ async def asyncio(
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
+
+    A message your own key sends from one of an end user's senders is recorded against that end user
+    too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
+    One from your own sender is recorded against no end user.
 
     **A send is always idempotent.** A stuck retry loop in your client can bill and deliver the same
     message hundreds of times if the send is not de-duplicated. Send an `Idempotency-Key`, as the

@@ -35,8 +35,9 @@ class VpnGroup:
             destinations (list[str]): For a `split` group, the networks its users reach through the tunnel, as CIDRs. A bare
                 address is a /32. Empty for a `full` group.
             notes (None | str):
-            dedicated_egress_ip (None | str): The group's own public address on the internet, when we have given it one
-                (billed monthly). Ask support for one.
+            dedicated_egress_ip (None | str): The group's own public address on the internet, when it has one (billed
+                monthly). Add one with `POST /vpn/groups/{id}/dedicated-ip`, and release it with `DELETE` on the same path. Null
+                when it has none.
             user_count (int): The group's users, not counting removed ones.
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):

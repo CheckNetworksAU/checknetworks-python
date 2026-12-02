@@ -107,7 +107,16 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing.
+    Returns your current wholesale pricing: every product you can sell, with
+    what you pay for it.
+
+    Each row says what the product is (`family`), how it is charged
+    (`billingInterval`, `chargedPer`, `termMonths`) and how to order it
+    (`order`), so you can list, group and order your products from it
+    alone. A price-on-application product we have not priced for you yet is
+    a row with `priceOnApplication` true and no money fields. The PAYG SIP
+    trunk is a row with no money fields too: its calls are priced by
+    destination, and `GET /account/pricing/call-rates` lists those rates.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -139,7 +148,16 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing.
+    Returns your current wholesale pricing: every product you can sell, with
+    what you pay for it.
+
+    Each row says what the product is (`family`), how it is charged
+    (`billingInterval`, `chargedPer`, `termMonths`) and how to order it
+    (`order`), so you can list, group and order your products from it
+    alone. A price-on-application product we have not priced for you yet is
+    a row with `priceOnApplication` true and no money fields. The PAYG SIP
+    trunk is a row with no money fields too: its calls are priced by
+    destination, and `GET /account/pricing/call-rates` lists those rates.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -166,7 +184,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing.
+    Returns your current wholesale pricing: every product you can sell, with
+    what you pay for it.
+
+    Each row says what the product is (`family`), how it is charged
+    (`billingInterval`, `chargedPer`, `termMonths`) and how to order it
+    (`order`), so you can list, group and order your products from it
+    alone. A price-on-application product we have not priced for you yet is
+    a row with `priceOnApplication` true and no money fields. The PAYG SIP
+    trunk is a row with no money fields too: its calls are priced by
+    destination, and `GET /account/pricing/call-rates` lists those rates.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 
@@ -198,7 +225,16 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Returns your current wholesale pricing.
+    Returns your current wholesale pricing: every product you can sell, with
+    what you pay for it.
+
+    Each row says what the product is (`family`), how it is charged
+    (`billingInterval`, `chargedPer`, `termMonths`) and how to order it
+    (`order`), so you can list, group and order your products from it
+    alone. A price-on-application product we have not priced for you yet is
+    a row with `priceOnApplication` true and no money fields. The PAYG SIP
+    trunk is a row with no money fields too: its calls are priced by
+    destination, and `GET /account/pricing/call-rates` lists those rates.
 
     This is the price you pay. Do not disclose it to your customers or publicly.
 

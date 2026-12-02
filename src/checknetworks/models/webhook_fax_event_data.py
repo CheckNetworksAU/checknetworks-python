@@ -34,6 +34,8 @@ class WebhookFaxEventData:
             pages (int):
             fax_plan_id (None | UUID): The fax plan a sent fax went out under, or the plan the receiving number is on. Null
                 when there is none.
+            external_ref (None | str): Your own `externalRef` on the plan in `faxPlanId`. Null when there is no plan, or the
+                plan has none. Example: FAX-1042.
             status (str): `sent` or `failed` for a sent fax. For a received fax it is `delivered`, `emailed` or `failed`.
                 `delivered` means we kept it for the portal. `failed` means we could not pass it on, and `failureReason` says
                 why. Example: sent.
@@ -47,6 +49,7 @@ class WebhookFaxEventData:
     remote_number: None | str
     pages: int
     fax_plan_id: None | UUID
+    external_ref: None | str
     status: str
     failure_reason: None | str
     at: datetime.datetime
@@ -75,6 +78,9 @@ class WebhookFaxEventData:
         else:
             fax_plan_id = self.fax_plan_id
 
+        external_ref: None | str
+        external_ref = self.external_ref
+
         status = self.status
 
         failure_reason: None | str
@@ -92,6 +98,7 @@ class WebhookFaxEventData:
             "remoteNumber": remote_number,
             "pages": pages,
             "faxPlanId": fax_plan_id,
+            "externalRef": external_ref,
             "status": status,
             "failureReason": failure_reason,
             "at": at,
@@ -150,6 +157,14 @@ class WebhookFaxEventData:
         fax_plan_id = _parse_fax_plan_id(d.pop("faxPlanId"))
 
 
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
         status = d.pop("status")
 
         def _parse_failure_reason(data: object) -> None | str:
@@ -172,6 +187,7 @@ class WebhookFaxEventData:
             remote_number=remote_number,
             pages=pages,
             fax_plan_id=fax_plan_id,
+            external_ref=external_ref,
             status=status,
             failure_reason=failure_reason,
             at=at,

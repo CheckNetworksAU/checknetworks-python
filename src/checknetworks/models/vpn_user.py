@@ -10,11 +10,13 @@ from ..types import UNSET, Unset
 
 from ..models.vpn_user_state import check_vpn_user_state
 from ..models.vpn_user_state import VpnUserState
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.metadata import Metadata
   from ..models.vpn_user_group_type_0 import VpnUserGroupType0
 
 
@@ -40,8 +42,21 @@ class VpnUser:
             end_user_name (None | str): That end user's name. Null when none.
             vpn_ip (None | str): The user's address inside the tunnel, once issued.
             profile_ready (bool): Whether GET /vpn/users/{id}/profile will give a link now.
+            external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
+                keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
+                account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
+                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
+                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
+                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
+                to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
+                40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
+                back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
+                clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             created_at (datetime.datetime | None):
             activated_at (datetime.datetime | None):
+            product_sku (str | Unset): The product the seat bills against. Your price for it is the row with this
+                `productSku` on `GET /account/pricing`. Example: VPN_USER.
      """
 
     id: UUID
@@ -53,8 +68,11 @@ class VpnUser:
     end_user_name: None | str
     vpn_ip: None | str
     profile_ready: bool
+    external_ref: None | str
+    metadata: Metadata
     created_at: datetime.datetime | None
     activated_at: datetime.datetime | None
+    product_sku: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -62,6 +80,7 @@ class VpnUser:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.vpn_user_group_type_0 import VpnUserGroupType0 # noqa: PLC0415
         id = str(self.id)
 
@@ -89,6 +108,11 @@ class VpnUser:
 
         profile_ready = self.profile_ready
 
+        external_ref: None | str
+        external_ref = self.external_ref
+
+        metadata = self.metadata.to_dict()
+
         created_at: None | str
         if isinstance(self.created_at, datetime.datetime):
             created_at = self.created_at.isoformat()
@@ -100,6 +124,8 @@ class VpnUser:
             activated_at = self.activated_at.isoformat()
         else:
             activated_at = self.activated_at
+
+        product_sku = self.product_sku
 
 
         field_dict: dict[str, Any] = {}
@@ -114,9 +140,13 @@ class VpnUser:
             "endUserName": end_user_name,
             "vpnIp": vpn_ip,
             "profileReady": profile_ready,
+            "externalRef": external_ref,
+            "metadata": metadata,
             "createdAt": created_at,
             "activatedAt": activated_at,
         })
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
 
         return field_dict
 
@@ -124,6 +154,7 @@ class VpnUser:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.vpn_user_group_type_0 import VpnUserGroupType0 # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -190,6 +221,19 @@ class VpnUser:
 
         profile_ready = d.pop("profileReady")
 
+        def _parse_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef"))
+
+
+        metadata = Metadata.from_dict(d.pop("metadata"))
+
+
+
+
         def _parse_created_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
@@ -226,6 +270,8 @@ class VpnUser:
         activated_at = _parse_activated_at(d.pop("activatedAt"))
 
 
+        product_sku = d.pop("productSku", UNSET)
+
         vpn_user = cls(
             id=id,
             display_name=display_name,
@@ -236,8 +282,11 @@ class VpnUser:
             end_user_name=end_user_name,
             vpn_ip=vpn_ip,
             profile_ready=profile_ready,
+            external_ref=external_ref,
+            metadata=metadata,
             created_at=created_at,
             activated_at=activated_at,
+            product_sku=product_sku,
         )
 
 

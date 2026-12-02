@@ -26,7 +26,7 @@ class CreateColocationOrderResponse201:
     """ 
         Attributes:
             result (ColocationOrder): A colocation order. We assign the rack and rack units, and the service then appears on
-                `GET /colocation/services`.
+                `GET /colocation/services`. `service` names it once the order is fulfilled.
      """
 
     result: ColocationOrder

@@ -14,6 +14,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0
   from ..models.dfv_support_channel import DfvSupportChannel
+  from ..models.end_user_portal_access import EndUserPortalAccess
 
 
 
@@ -26,9 +27,10 @@ T = TypeVar("T", bound="DfvStatement")
 @_attrs_define
 class DfvStatement:
     """ Your own domestic and family violence statement, under F2025L00664
-    (ss16-18). Your end-user portal shows yours once it is published, and ours
-    until then. Approval by your most senior executive and publishing both
-    happen in the portal, at `portalUrl`.
+    (ss16-18). Your end-user portal shows yours once it is published, and is
+    not open to your end users until it and your complaints process are both
+    published (`endUserAccess`). Approval by your most senior executive and
+    publishing both happen in the portal, at `portalUrl`.
 
         Attributes:
             safety_commitment (None | str): s17(2)(a), your safety policies and procedures.
@@ -37,7 +39,9 @@ class DfvStatement:
             contact_instructions (None | str): s17(2)(d), how to contact you for assistance.
             support_organisations (None | str): Your own wording, shown beside the six statutory support services.
             accessibility_note (None | str):
-            interim_notice (None | str): Shown until `supportAvailableFrom`. Changing it keeps approval.
+            interim_notice (None | str): A holding notice, kept with the statement. Your end users do not see
+                it: your portal opens only once the statement is published. Changing
+                it keeps approval.
             support_available_from (datetime.date | None):
             channels (list[DfvSupportChannel]):
             approval (DfvStatementApprovalType0 | None): Null until approved, and again after a wording change.
@@ -45,6 +49,10 @@ class DfvStatement:
             ready_to_publish (bool): Approved, with nothing outstanding.
             outstanding (list[str]): What stands between the statement and publishing.
             portal_url (str): The portal page where the statement is approved and published.
+            end_user_access (EndUserPortalAccess): Whether your end-user portal is open to your end users. It opens once you
+                have published both your complaints process and your DFV statement. Until
+                then your end users cannot sign in, and every page of the portal shows
+                that it is not available yet, with your name and support details.
      """
 
     safety_commitment: None | str
@@ -61,6 +69,7 @@ class DfvStatement:
     ready_to_publish: bool
     outstanding: list[str]
     portal_url: str
+    end_user_access: EndUserPortalAccess
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -70,6 +79,7 @@ class DfvStatement:
     def to_dict(self) -> dict[str, Any]:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         safety_commitment: None | str
         safety_commitment = self.safety_commitment
 
@@ -124,6 +134,8 @@ class DfvStatement:
 
         portal_url = self.portal_url
 
+        end_user_access = self.end_user_access.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -142,6 +154,7 @@ class DfvStatement:
             "readyToPublish": ready_to_publish,
             "outstanding": outstanding,
             "portalUrl": portal_url,
+            "endUserAccess": end_user_access,
         })
 
         return field_dict
@@ -152,6 +165,7 @@ class DfvStatement:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
+        from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         d = dict(src_dict)
         def _parse_safety_commitment(data: object) -> None | str:
             if data is None:
@@ -280,6 +294,11 @@ class DfvStatement:
 
         portal_url = d.pop("portalUrl")
 
+        end_user_access = EndUserPortalAccess.from_dict(d.pop("endUserAccess"))
+
+
+
+
         dfv_statement = cls(
             safety_commitment=safety_commitment,
             continuity_commitment=continuity_commitment,
@@ -295,6 +314,7 @@ class DfvStatement:
             ready_to_publish=ready_to_publish,
             outstanding=outstanding,
             portal_url=portal_url,
+            end_user_access=end_user_access,
         )
 
 

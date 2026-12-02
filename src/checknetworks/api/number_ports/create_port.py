@@ -167,6 +167,13 @@ def sync_detailed(
       remind them after 7 days. We cancel the port after 14 days without a
       confirmation. An account with no end-user portal gets a `403` with
       `no_end_user_portal_access`.
+    - `externalRef` and `metadata` are your own reference and key-value pairs
+      for the port. Every port event carries them, and `GET /ports` filters by
+      `externalRef`. `endUser` is the end user the port is for. Each number
+      the port brings in is tagged to them, and takes the metadata, when it
+      completes. A port that brings in one number also gives it the
+      `externalRef`. Neither is the number's legal holder, whom `endUserName`
+      names.
 
     A mobile port sends a verification code to the number straight away.
     Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
@@ -247,6 +254,13 @@ def sync(
       remind them after 7 days. We cancel the port after 14 days without a
       confirmation. An account with no end-user portal gets a `403` with
       `no_end_user_portal_access`.
+    - `externalRef` and `metadata` are your own reference and key-value pairs
+      for the port. Every port event carries them, and `GET /ports` filters by
+      `externalRef`. `endUser` is the end user the port is for. Each number
+      the port brings in is tagged to them, and takes the metadata, when it
+      completes. A port that brings in one number also gives it the
+      `externalRef`. Neither is the number's legal holder, whom `endUserName`
+      names.
 
     A mobile port sends a verification code to the number straight away.
     Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
@@ -322,6 +336,13 @@ async def asyncio_detailed(
       remind them after 7 days. We cancel the port after 14 days without a
       confirmation. An account with no end-user portal gets a `403` with
       `no_end_user_portal_access`.
+    - `externalRef` and `metadata` are your own reference and key-value pairs
+      for the port. Every port event carries them, and `GET /ports` filters by
+      `externalRef`. `endUser` is the end user the port is for. Each number
+      the port brings in is tagged to them, and takes the metadata, when it
+      completes. A port that brings in one number also gives it the
+      `externalRef`. Neither is the number's legal holder, whom `endUserName`
+      names.
 
     A mobile port sends a verification code to the number straight away.
     Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.
@@ -402,6 +423,13 @@ async def asyncio(
       remind them after 7 days. We cancel the port after 14 days without a
       confirmation. An account with no end-user portal gets a `403` with
       `no_end_user_portal_access`.
+    - `externalRef` and `metadata` are your own reference and key-value pairs
+      for the port. Every port event carries them, and `GET /ports` filters by
+      `externalRef`. `endUser` is the end user the port is for. Each number
+      the port brings in is tagged to them, and takes the metadata, when it
+      completes. A port that brings in one number also gives it the
+      `externalRef`. Neither is the number's legal holder, whom `endUserName`
+      names.
 
     A mobile port sends a verification code to the number straight away.
     Confirm it with `POST /ports/{reference}/confirm` within 30 minutes.

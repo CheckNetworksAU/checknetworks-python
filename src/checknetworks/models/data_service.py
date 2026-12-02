@@ -65,12 +65,17 @@ class DataService:
                 hold it.
             plan (DataServicePlanType0 | None | Unset): The plan you are billed for, by our SKU and name. Before the service
                 has a plan, this is the SKU it was ordered on, with `name` null.
+            product_sku (None | str | Unset): The product you are billed for, the `sku` of `plan` once the service has one.
+                Your price for it is the row with this `productSku` on `GET /account/pricing`. Null before the service has a
+                plan. Example: NBN_ONNET_TC4_BUNDLE_100_40.
             customer_reference (None | str | Unset): Your own reference for the service. Example: CUST-0042.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
-                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can. The list's
-                `externalRef` filter matches it exactly. Set it on create or with PATCH. Send null to clear it. Null when none
-                is set. Example: CUST-1042.
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -106,6 +111,7 @@ class DataService:
     location_id: None | str | Unset = UNSET
     poi: DataServicePoiType0 | None | Unset = UNSET
     plan: DataServicePlanType0 | None | Unset = UNSET
+    product_sku: None | str | Unset = UNSET
     customer_reference: None | str | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
@@ -193,6 +199,12 @@ class DataService:
             plan = self.plan.to_dict()
         else:
             plan = self.plan
+
+        product_sku: None | str | Unset
+        if isinstance(self.product_sku, Unset):
+            product_sku = UNSET
+        else:
+            product_sku = self.product_sku
 
         customer_reference: None | str | Unset
         if isinstance(self.customer_reference, Unset):
@@ -306,6 +318,8 @@ class DataService:
             field_dict["poi"] = poi
         if plan is not UNSET:
             field_dict["plan"] = plan
+        if product_sku is not UNSET:
+            field_dict["productSku"] = product_sku
         if customer_reference is not UNSET:
             field_dict["customerReference"] = customer_reference
         if external_ref is not UNSET:
@@ -483,6 +497,16 @@ class DataService:
             return cast(DataServicePlanType0 | None | Unset, data)
 
         plan = _parse_plan(d.pop("plan", UNSET))
+
+
+        def _parse_product_sku(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        product_sku = _parse_product_sku(d.pop("productSku", UNSET))
 
 
         def _parse_customer_reference(data: object) -> None | str | Unset:
@@ -681,6 +705,7 @@ class DataService:
             location_id=location_id,
             poi=poi,
             plan=plan,
+            product_sku=product_sku,
             customer_reference=customer_reference,
             external_ref=external_ref,
             metadata=metadata,

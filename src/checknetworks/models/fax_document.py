@@ -45,6 +45,14 @@ class FaxDocument:
                 100245.
             created_at (datetime.datetime | None): When the fax was received, or queued to send.
             completed_at (datetime.datetime | None): When it finished arriving or finished sending. Null until then.
+            charge_ex_gst (None | str): Our charge to you for this fax, in dollars without GST, when it is charged nothing:
+                `0.00` for a fax received, one that failed, and one whose pages a Fax Bundle includes. Null for a fax whose
+                pages are charged. A fax service plan's pages are charged by the period, not by the document: the period's pages
+                are priced together at the price for that many pages, so one fax's share depends on the others. Read the charge
+                for the period on the plan's row in `GET /usage/summary`. Always null to a key limited to one end user, which is
+                never shown what we charge you. Example: 0.00.
+            charge_provisional (bool | None): `false` when `chargeExGst` is `0.00`, which never changes. Null when
+                `chargeExGst` is null. Example: False.
      """
 
     id: UUID
@@ -57,6 +65,8 @@ class FaxDocument:
     end_user: None | str
     created_at: datetime.datetime | None
     completed_at: datetime.datetime | None
+    charge_ex_gst: None | str
+    charge_provisional: bool | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -96,6 +106,12 @@ class FaxDocument:
         else:
             completed_at = self.completed_at
 
+        charge_ex_gst: None | str
+        charge_ex_gst = self.charge_ex_gst
+
+        charge_provisional: bool | None
+        charge_provisional = self.charge_provisional
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -110,6 +126,8 @@ class FaxDocument:
             "endUser": end_user,
             "createdAt": created_at,
             "completedAt": completed_at,
+            "chargeExGst": charge_ex_gst,
+            "chargeProvisional": charge_provisional,
         })
 
         return field_dict
@@ -204,6 +222,22 @@ class FaxDocument:
         completed_at = _parse_completed_at(d.pop("completedAt"))
 
 
+        def _parse_charge_ex_gst(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        charge_ex_gst = _parse_charge_ex_gst(d.pop("chargeExGst"))
+
+
+        def _parse_charge_provisional(data: object) -> bool | None:
+            if data is None:
+                return data
+            return cast(bool | None, data)
+
+        charge_provisional = _parse_charge_provisional(d.pop("chargeProvisional"))
+
+
         fax_document = cls(
             id=id,
             direction=direction,
@@ -215,6 +249,8 @@ class FaxDocument:
             end_user=end_user,
             created_at=created_at,
             completed_at=completed_at,
+            charge_ex_gst=charge_ex_gst,
+            charge_provisional=charge_provisional,
         )
 
 

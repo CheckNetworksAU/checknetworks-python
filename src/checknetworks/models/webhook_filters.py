@@ -29,7 +29,8 @@ class WebhookFilters:
 
         Attributes:
             service_ids (list[str] | Unset): Services by the id their events carry in `data.serviceId`. That is a data
-                service's id, a trunk's `sipUsername`, or a transit or colocation uuid. Example: ['AVC000123456789'].
+                service's id, a trunk's `sipUsername`, a transit or colocation uuid, or a fax plan's id (`data.faxPlanId` on a
+                plan opened or closed). Example: ['AVC000123456789'].
             end_user_ids (list[str] | Unset): End users by number. Example: ['500001'].
      """
 

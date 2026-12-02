@@ -123,6 +123,9 @@ def sync_detailed(
     A mobile port also carries its `verificationCode` dates and the number of
     wrong codes it can still take.
 
+    A scheduled fixed-line or inbound port carries `testFrom`, when its
+    numbers start routing on our network to test your PBX.
+
     Args:
         reference (str):
 
@@ -170,6 +173,9 @@ def sync(
     A mobile port also carries its `verificationCode` dates and the number of
     wrong codes it can still take.
 
+    A scheduled fixed-line or inbound port carries `testFrom`, when its
+    numbers start routing on our network to test your PBX.
+
     Args:
         reference (str):
 
@@ -211,6 +217,9 @@ async def asyncio_detailed(
 
     A mobile port also carries its `verificationCode` dates and the number of
     wrong codes it can still take.
+
+    A scheduled fixed-line or inbound port carries `testFrom`, when its
+    numbers start routing on our network to test your PBX.
 
     Args:
         reference (str):
@@ -258,6 +267,9 @@ async def asyncio(
 
     A mobile port also carries its `verificationCode` dates and the number of
     wrong codes it can still take.
+
+    A scheduled fixed-line or inbound port carries `testFrom`, when its
+    numbers start routing on our network to test your PBX.
 
     Args:
         reference (str):

@@ -94,7 +94,7 @@ def sync_detailed(
      >**Required Scope(s):** account:read
 
     Returns the end-user portal's name, colour, support details, ticket
-    switch, email logo position and logos. These are the same details
+    switch, email logo position, logos and icon. These are the same details
     Portal Branding shows in the portal.
 
     Raises:
@@ -126,7 +126,7 @@ def sync(
      >**Required Scope(s):** account:read
 
     Returns the end-user portal's name, colour, support details, ticket
-    switch, email logo position and logos. These are the same details
+    switch, email logo position, logos and icon. These are the same details
     Portal Branding shows in the portal.
 
     Raises:
@@ -153,7 +153,7 @@ async def asyncio_detailed(
      >**Required Scope(s):** account:read
 
     Returns the end-user portal's name, colour, support details, ticket
-    switch, email logo position and logos. These are the same details
+    switch, email logo position, logos and icon. These are the same details
     Portal Branding shows in the portal.
 
     Raises:
@@ -185,7 +185,7 @@ async def asyncio(
      >**Required Scope(s):** account:read
 
     Returns the end-user portal's name, colour, support details, ticket
-    switch, email logo position and logos. These are the same details
+    switch, email logo position, logos and icon. These are the same details
     Portal Branding shows in the portal.
 
     Raises:

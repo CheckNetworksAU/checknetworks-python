@@ -28,8 +28,9 @@ class GetComplianceComplaintsProcessResponse200:
             result (ComplaintsProcess): Your own complaints-handling process and network outage
                 complaints-handling process, under the Consumer Complaints Handling
                 Industry Standard 2018 (s8(1)(f), s10A, s10B). Your end-user portal shows
-                yours once it is published, and ours until then. Approval by a named person
-                and publishing both happen in the portal, at `portalUrl`.
+                yours once it is published, and is not open to your end users until it and
+                your DFV statement are both published (`endUserAccess`). Approval by a
+                named person and publishing both happen in the portal, at `portalUrl`.
      """
 
     result: ComplaintsProcess

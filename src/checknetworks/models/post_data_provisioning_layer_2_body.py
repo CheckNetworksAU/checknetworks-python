@@ -29,15 +29,21 @@ class PostDataProvisioningLayer2Body:
                 it out to use your default destination for the order's POI. We choose the outer VLAN (S-Tag) on it from that
                 POI.
             c_tag (int | Unset): The inner VLAN (C-Tag) to use for this service, if you want
-                to pick it. It only has to be unused on the handoff it lands
-                on.
+                to pick it. It is refused when it is reserved or in use on the
+                handoff it lands on, as
+                `GET /data/interconnects/{interconnectId}/tags/{tag}` answers.
+                If another of your pending orders has already chosen it, it
+                is accepted with a warning in `warnings`: the service built
+                first keeps the tag, and the other is refused when it is
+                built.
 
                 If you leave it out, we allocate the next free one and return
                 it to you.
 
                 Either way, we allocate the tags as soon as you ask, not when
                 the carrier finishes. You can configure your own side
-                immediately, and no other order can take the tag meanwhile.
+                immediately, and a tag we allocate is never given to another
+                order meanwhile.
      """
 
     order_number: str

@@ -31,7 +31,8 @@ class WebhookOrderEvent:
     """ The delivery envelope for `order.statusChanged`. `data.from` and `data.to` carry the transition, in the same status
     words `/data/orders` publishes. An order moving between internal steps that share one published status does not
     emit. You get one event per status change. A number port (`orderType: numberPort`) is the exception. It emits on
-    every step and on a moved cutover, with the step in `step`.
+    every step and on a moved cutover, with the step in `step`. An Enterprise Ethernet order (`orderType:
+    enterpriseEthernet`) emits on every step too, ours and the carrier's, with the step in `enterpriseEthernetStep`.
 
         Attributes:
             event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to

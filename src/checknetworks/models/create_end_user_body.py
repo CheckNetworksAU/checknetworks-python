@@ -54,7 +54,9 @@ class CreateEndUserBody:
             abn (None | str | Unset): An ABN, checked with the ATO check digit. Spaces are allowed. Kept for a business end
                 user only. Example: 51 824 753 556.
             acn (None | str | Unset): Kept for a business end user only.
-            external_ref (None | str | Unset): Your own reference for the end user, such as its id in your CRM.
+            external_ref (None | str | Unset): Your own reference for the end user, such as its id in your CRM. It is unique
+                on your account: one another of your end users holds, archived or not, is a 422. Matched exactly. Null or an
+                empty string clears it.
             email (None | str | Unset):
             phone (None | str | Unset):
             alt_contact_name (None | str | Unset):

@@ -36,8 +36,8 @@ class WebhookInvoiceEvent:
     from your receivables rather than carrying it as an open debt. Voiding is idempotent, so we send the event once
     however many times a void is attempted.
 
-    These events cover platform (wholesale) invoices only. Your own retail billing is your ledger and never sends an
-    event here.
+    These events cover platform (wholesale) invoices only. One of your own bills to an end user sends
+    `endUser.invoice.issued` when it is issued, and nothing here.
 
         Attributes:
             event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to

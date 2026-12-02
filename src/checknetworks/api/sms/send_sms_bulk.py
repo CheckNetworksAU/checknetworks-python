@@ -154,6 +154,8 @@ def sync_detailed(
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
     message is recorded against the end user, so it counts on their bill.
+    Your own key sending from one of an end user's senders records each
+    message against that end user too, as on `POST /sms`.
 
     The call counts once against your rate limit, however many numbers it
     names.
@@ -227,6 +229,8 @@ def sync(
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
     message is recorded against the end user, so it counts on their bill.
+    Your own key sending from one of an end user's senders records each
+    message against that end user too, as on `POST /sms`.
 
     The call counts once against your rate limit, however many numbers it
     names.
@@ -295,6 +299,8 @@ async def asyncio_detailed(
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
     message is recorded against the end user, so it counts on their bill.
+    Your own key sending from one of an end user's senders records each
+    message against that end user too, as on `POST /sms`.
 
     The call counts once against your rate limit, however many numbers it
     names.
@@ -368,6 +374,8 @@ async def asyncio(
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
     message is recorded against the end user, so it counts on their bill.
+    Your own key sending from one of an end user's senders records each
+    message against that end user too, as on `POST /sms`.
 
     The call counts once against your rate limit, however many numbers it
     names.

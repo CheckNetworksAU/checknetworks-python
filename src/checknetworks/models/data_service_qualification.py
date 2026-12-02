@@ -48,7 +48,7 @@ class DataServiceQualification:
                 FTTP.
             alternative_tech (None | str | Unset): NBN only. The alternative technology the carrier plans for the premises,
                 where reported. An example is Fibre at an upgrade-programme FTTN or FTTC premises.
-            uplift_available (bool | Unset): True when the premises is FTTN or FTTC with Fibre as the alternative
+            uplift_available (bool | Unset): True when the premises is FTTN, FTTB or FTTC with Fibre as the alternative
                 technology, and the carrier confirms Fibre Uplift eligibility. The full uplift document is at
                 `/nbn/service_qualification/fibre_uplift`.
             additional_install_available (bool | Unset): True when every port or copper pair at the premises is in use and

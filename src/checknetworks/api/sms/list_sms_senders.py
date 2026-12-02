@@ -10,22 +10,35 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.list_sms_senders_response_200 import ListSmsSendersResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
-    
+    *,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["externalRef"] = external_ref
+
+    params["endUser"] = end_user
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/sms/senders",
+        "params": params,
     }
 
 
@@ -54,6 +67,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
         return response_403
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
@@ -94,6 +114,8 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
 
 ) -> Response[Error | ListSmsSendersResponse200]:
     """ List SMS Senders
@@ -107,6 +129,14 @@ def sync_detailed(
     A key limited to one end user lists only that end user's senders. Those
     are the senders they asked for and the mobile numbers they hold.
 
+    Filter by `endUser` for the same list for one of your end users, or by
+    `externalRef` for the request holding your own reference. A declined
+    request carries our team's reason in `declineReason`.
+
+    Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -117,7 +147,9 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        external_ref=external_ref,
+end_user=end_user,
+
     )
 
     response = client.get_httpx_client().request(
@@ -129,6 +161,8 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
 
 ) -> Error | ListSmsSendersResponse200 | None:
     """ List SMS Senders
@@ -141,6 +175,14 @@ def sync(
 
     A key limited to one end user lists only that end user's senders. Those
     are the senders they asked for and the mobile numbers they hold.
+
+    Filter by `endUser` for the same list for one of your end users, or by
+    `externalRef` for the request holding your own reference. A declined
+    request carries our team's reason in `declineReason`.
+
+    Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,12 +195,16 @@ def sync(
 
     return sync_detailed(
         client=client,
+external_ref=external_ref,
+end_user=end_user,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
 
 ) -> Response[Error | ListSmsSendersResponse200]:
     """ List SMS Senders
@@ -172,6 +218,14 @@ async def asyncio_detailed(
     A key limited to one end user lists only that end user's senders. Those
     are the senders they asked for and the mobile numbers they hold.
 
+    Filter by `endUser` for the same list for one of your end users, or by
+    `externalRef` for the request holding your own reference. A declined
+    request carries our team's reason in `declineReason`.
+
+    Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -182,7 +236,9 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        external_ref=external_ref,
+end_user=end_user,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -194,6 +250,8 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    external_ref: str | Unset = UNSET,
+    end_user: str | Unset = UNSET,
 
 ) -> Error | ListSmsSendersResponse200 | None:
     """ List SMS Senders
@@ -207,6 +265,14 @@ async def asyncio(
     A key limited to one end user lists only that end user's senders. Those
     are the senders they asked for and the mobile numbers they hold.
 
+    Filter by `endUser` for the same list for one of your end users, or by
+    `externalRef` for the request holding your own reference. A declined
+    request carries our team's reason in `declineReason`.
+
+    Args:
+        external_ref (str | Unset):
+        end_user (str | Unset):  Example: 100042.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -218,5 +284,7 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+external_ref=external_ref,
+end_user=end_user,
 
     )).parsed

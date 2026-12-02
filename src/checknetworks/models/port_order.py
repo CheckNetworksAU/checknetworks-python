@@ -32,6 +32,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.metadata import Metadata
   from ..models.port_order_contact_type_0 import PortOrderContactType0
   from ..models.port_order_history_item import PortOrderHistoryItem
   from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0
@@ -103,8 +104,17 @@ class PortOrder:
             requested_at (datetime.datetime | None | Unset):
             preferred_cutover_on (datetime.date | None | Unset): The cutover date you asked for, if any. The carriers set
                 the real one.
+            cutover_asap (bool | None | Unset): `true` when you asked for the port to cut over as soon as possible. `false`
+                on a CAT C port that will choose its date once the losing carrier approves it. Null with no `preferredCutoverOn`
+                means no cutover was asked for yet: set one with `PATCH /ports/{reference}`.
             scheduled_for (datetime.datetime | None | Unset): The booked cutover, once the carriers have set it. On a port-
                 out, it is the agreed date.
+            test_from (datetime.datetime | None | Unset): When the numbers start routing to your trunk on our network, ahead
+                of the cutover, so you can test your PBX. Calls from our network reach you from then, and calls from other
+                networks once the numbers move at the cutover. It is 24 hours before the cutover unless you set another time
+                with `PATCH /ports/{reference}`. Null until the cutover is booked, and on a mobile port or a port-out.
+            test_routing_started_at (datetime.datetime | None | Unset): When the numbers started routing on our network
+                ahead of the cutover. Null until then.
             completed_at (datetime.datetime | None | Unset): When the number went live on our network, or left it on a port-
                 out.
             status_reason (None | str | Unset): Why the port was rejected, withdrawn or cancelled. Null otherwise. Example:
@@ -114,9 +124,20 @@ class PortOrder:
             losing_provider (None | str | Unset): The provider the numbers are leaving, on a port-in. Example: Telstra.
             carrier_reference (None | str | Unset): The losing carrier's reference for the port, once it has one.
             end_user_name (None | str | Unset): The legal holder of the numbers, as given on the request.
-            end_user (None | str | Unset): The end user of the trunk the numbers land on, by its number; null for your own
-                trunk. Example: 100042.
+            end_user (None | str | Unset): The end user the port is for, by its number: the one the port named in `endUser`,
+                else the end user of the trunk the numbers land on. Null for your own. Example: 100042.
             trunk (None | str | Unset): The `sipUsername` of the trunk the numbers land on.
+            external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
+                you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
+                your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
+                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
+                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
+                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
+                Send null to clear it. Null when none is set. Example: CUST-1042.
+            metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
+                be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
+                them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
+                null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             emergency_address_id (None | Unset | UUID): The emergency address the numbers are listed at once live.
             contact (None | PortOrderContactType0 | Unset): Who we email about a port-in. Null on a port-out.
             verification_code (None | PortOrderVerificationCodeType0 | Unset): A mobile port's verification code. Null on
@@ -138,7 +159,10 @@ class PortOrder:
     state_entered_at: datetime.datetime | None | Unset = UNSET
     requested_at: datetime.datetime | None | Unset = UNSET
     preferred_cutover_on: datetime.date | None | Unset = UNSET
+    cutover_asap: bool | None | Unset = UNSET
     scheduled_for: datetime.datetime | None | Unset = UNSET
+    test_from: datetime.datetime | None | Unset = UNSET
+    test_routing_started_at: datetime.datetime | None | Unset = UNSET
     completed_at: datetime.datetime | None | Unset = UNSET
     status_reason: None | str | Unset = UNSET
     port_out_response_code: None | str | Unset = UNSET
@@ -147,6 +171,8 @@ class PortOrder:
     end_user_name: None | str | Unset = UNSET
     end_user: None | str | Unset = UNSET
     trunk: None | str | Unset = UNSET
+    external_ref: None | str | Unset = UNSET
+    metadata: Metadata | Unset = UNSET
     emergency_address_id: None | Unset | UUID = UNSET
     contact: None | PortOrderContactType0 | Unset = UNSET
     verification_code: None | PortOrderVerificationCodeType0 | Unset = UNSET
@@ -157,6 +183,7 @@ class PortOrder:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
         from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
         from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
@@ -239,6 +266,12 @@ class PortOrder:
         else:
             preferred_cutover_on = self.preferred_cutover_on
 
+        cutover_asap: bool | None | Unset
+        if isinstance(self.cutover_asap, Unset):
+            cutover_asap = UNSET
+        else:
+            cutover_asap = self.cutover_asap
+
         scheduled_for: None | str | Unset
         if isinstance(self.scheduled_for, Unset):
             scheduled_for = UNSET
@@ -246,6 +279,22 @@ class PortOrder:
             scheduled_for = self.scheduled_for.isoformat()
         else:
             scheduled_for = self.scheduled_for
+
+        test_from: None | str | Unset
+        if isinstance(self.test_from, Unset):
+            test_from = UNSET
+        elif isinstance(self.test_from, datetime.datetime):
+            test_from = self.test_from.isoformat()
+        else:
+            test_from = self.test_from
+
+        test_routing_started_at: None | str | Unset
+        if isinstance(self.test_routing_started_at, Unset):
+            test_routing_started_at = UNSET
+        elif isinstance(self.test_routing_started_at, datetime.datetime):
+            test_routing_started_at = self.test_routing_started_at.isoformat()
+        else:
+            test_routing_started_at = self.test_routing_started_at
 
         completed_at: None | str | Unset
         if isinstance(self.completed_at, Unset):
@@ -297,6 +346,16 @@ class PortOrder:
         else:
             trunk = self.trunk
 
+        external_ref: None | str | Unset
+        if isinstance(self.external_ref, Unset):
+            external_ref = UNSET
+        else:
+            external_ref = self.external_ref
+
+        metadata: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.metadata, Unset):
+            metadata = self.metadata.to_dict()
+
         emergency_address_id: None | str | Unset
         if isinstance(self.emergency_address_id, Unset):
             emergency_address_id = UNSET
@@ -346,8 +405,14 @@ class PortOrder:
             field_dict["requestedAt"] = requested_at
         if preferred_cutover_on is not UNSET:
             field_dict["preferredCutoverOn"] = preferred_cutover_on
+        if cutover_asap is not UNSET:
+            field_dict["cutoverAsap"] = cutover_asap
         if scheduled_for is not UNSET:
             field_dict["scheduledFor"] = scheduled_for
+        if test_from is not UNSET:
+            field_dict["testFrom"] = test_from
+        if test_routing_started_at is not UNSET:
+            field_dict["testRoutingStartedAt"] = test_routing_started_at
         if completed_at is not UNSET:
             field_dict["completedAt"] = completed_at
         if status_reason is not UNSET:
@@ -364,6 +429,10 @@ class PortOrder:
             field_dict["endUser"] = end_user
         if trunk is not UNSET:
             field_dict["trunk"] = trunk
+        if external_ref is not UNSET:
+            field_dict["externalRef"] = external_ref
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if emergency_address_id is not UNSET:
             field_dict["emergencyAddressId"] = emergency_address_id
         if contact is not UNSET:
@@ -377,6 +446,7 @@ class PortOrder:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
         from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
         from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
@@ -571,6 +641,16 @@ class PortOrder:
         preferred_cutover_on = _parse_preferred_cutover_on(d.pop("preferredCutoverOn", UNSET))
 
 
+        def _parse_cutover_asap(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        cutover_asap = _parse_cutover_asap(d.pop("cutoverAsap", UNSET))
+
+
         def _parse_scheduled_for(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -589,6 +669,46 @@ class PortOrder:
             return cast(datetime.datetime | None | Unset, data)
 
         scheduled_for = _parse_scheduled_for(d.pop("scheduledFor", UNSET))
+
+
+        def _parse_test_from(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                test_from_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return test_from_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        test_from = _parse_test_from(d.pop("testFrom", UNSET))
+
+
+        def _parse_test_routing_started_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                test_routing_started_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return test_routing_started_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        test_routing_started_at = _parse_test_routing_started_at(d.pop("testRoutingStartedAt", UNSET))
 
 
         def _parse_completed_at(data: object) -> datetime.datetime | None | Unset:
@@ -681,6 +801,26 @@ class PortOrder:
         trunk = _parse_trunk(d.pop("trunk", UNSET))
 
 
+        def _parse_external_ref(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_ref = _parse_external_ref(d.pop("externalRef", UNSET))
+
+
+        _metadata = d.pop("metadata", UNSET)
+        metadata: Metadata | Unset
+        if isinstance(_metadata,  Unset):
+            metadata = UNSET
+        else:
+            metadata = Metadata.from_dict(_metadata)
+
+
+
+
         def _parse_emergency_address_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -756,7 +896,10 @@ class PortOrder:
             state_entered_at=state_entered_at,
             requested_at=requested_at,
             preferred_cutover_on=preferred_cutover_on,
+            cutover_asap=cutover_asap,
             scheduled_for=scheduled_for,
+            test_from=test_from,
+            test_routing_started_at=test_routing_started_at,
             completed_at=completed_at,
             status_reason=status_reason,
             port_out_response_code=port_out_response_code,
@@ -765,6 +908,8 @@ class PortOrder:
             end_user_name=end_user_name,
             end_user=end_user,
             trunk=trunk,
+            external_ref=external_ref,
+            metadata=metadata,
             emergency_address_id=emergency_address_id,
             contact=contact,
             verification_code=verification_code,

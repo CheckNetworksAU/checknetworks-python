@@ -109,7 +109,9 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns one of your residential lines, with its live numbers.
+    Returns one of your residential lines, with its live numbers and the
+    `connection` details its ATA or phone needs, including the
+    `connection.allowList` that a list of lines leaves out.
 
     Args:
         username (str):
@@ -144,7 +146,9 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Returns one of your residential lines, with its live numbers.
+    Returns one of your residential lines, with its live numbers and the
+    `connection` details its ATA or phone needs, including the
+    `connection.allowList` that a list of lines leaves out.
 
     Args:
         username (str):
@@ -174,7 +178,9 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Returns one of your residential lines, with its live numbers.
+    Returns one of your residential lines, with its live numbers and the
+    `connection` details its ATA or phone needs, including the
+    `connection.allowList` that a list of lines leaves out.
 
     Args:
         username (str):
@@ -209,7 +215,9 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Returns one of your residential lines, with its live numbers.
+    Returns one of your residential lines, with its live numbers and the
+    `connection` details its ATA or phone needs, including the
+    `connection.allowList` that a list of lines leaves out.
 
     Args:
         username (str):

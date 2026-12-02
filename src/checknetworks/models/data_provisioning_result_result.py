@@ -46,6 +46,10 @@ class DataProvisioningResultResult:
                 still working the order. Complete once it is done and the tags are final.
             handoff (None | str | Unset): Layer 2 only. The interconnect in use, or the string `accountDefault` when we used
                 your default destination for the POI.
+            warnings (list[str] | Unset): Layer 2 only. One sentence for each of your other pending orders that has chosen
+                the same `cTag` on this interconnect, naming the order. The tag is still accepted: the service built first keeps
+                it, and the other is refused when it is built. Empty otherwise. The same warning comes from `GET
+                /data/interconnects/{interconnectId}/tags/{tag}` before you provision.
      """
 
     id: None | str | Unset = UNSET
@@ -60,6 +64,7 @@ class DataProvisioningResultResult:
     c_tag: int | None | Unset = UNSET
     status: DataProvisioningResultResultStatus | Unset = UNSET
     handoff: None | str | Unset = UNSET
+    warnings: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -132,6 +137,12 @@ class DataProvisioningResultResult:
         else:
             handoff = self.handoff
 
+        warnings: list[str] | Unset = UNSET
+        if not isinstance(self.warnings, Unset):
+            warnings = self.warnings
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -161,6 +172,8 @@ class DataProvisioningResultResult:
             field_dict["status"] = status
         if handoff is not UNSET:
             field_dict["handoff"] = handoff
+        if warnings is not UNSET:
+            field_dict["warnings"] = warnings
 
         return field_dict
 
@@ -281,6 +294,9 @@ class DataProvisioningResultResult:
         handoff = _parse_handoff(d.pop("handoff", UNSET))
 
 
+        warnings = cast(list[str], d.pop("warnings", UNSET))
+
+
         data_provisioning_result_result = cls(
             id=id,
             order_number=order_number,
@@ -294,6 +310,7 @@ class DataProvisioningResultResult:
             c_tag=c_tag,
             status=status,
             handoff=handoff,
+            warnings=warnings,
         )
 
 
