@@ -158,7 +158,9 @@ def sync_detailed(
     Runs one business report for your account. It is the same document the
     Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
-    `404`.
+    `404`. While your PSA bills your end users, `gst_summary` returns `404`
+    with the reason "Your PSA bills your end users, so it holds your GST
+    records. We don't provide the GST summary while it does."
 
     In JSON the report is a table. `columns` are its headings. Each of
     `rows` is one row of cells, formatted as the download shows them, with
@@ -230,7 +232,9 @@ def sync(
     Runs one business report for your account. It is the same document the
     Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
-    `404`.
+    `404`. While your PSA bills your end users, `gst_summary` returns `404`
+    with the reason "Your PSA bills your end users, so it holds your GST
+    records. We don't provide the GST summary while it does."
 
     In JSON the report is a table. `columns` are its headings. Each of
     `rows` is one row of cells, formatted as the download shows them, with
@@ -297,7 +301,9 @@ async def asyncio_detailed(
     Runs one business report for your account. It is the same document the
     Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
-    `404`.
+    `404`. While your PSA bills your end users, `gst_summary` returns `404`
+    with the reason "Your PSA bills your end users, so it holds your GST
+    records. We don't provide the GST summary while it does."
 
     In JSON the report is a table. `columns` are its headings. Each of
     `rows` is one row of cells, formatted as the download shows them, with
@@ -369,7 +375,9 @@ async def asyncio(
     Runs one business report for your account. It is the same document the
     Reports page downloads, as JSON, CSV or PDF. A key that is not on
     [List Reports](#tag/Account/operation/list_account_reports) returns
-    `404`.
+    `404`. While your PSA bills your end users, `gst_summary` returns `404`
+    with the reason "Your PSA bills your end users, so it holds your GST
+    records. We don't provide the GST summary while it does."
 
     In JSON the report is a table. `columns` are its headings. Each of
     `rows` is one row of cells, formatted as the download shows them, with

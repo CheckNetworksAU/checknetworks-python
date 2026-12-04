@@ -13,6 +13,8 @@ from ..models.transit_offering_handoff import TransitOfferingHandoff
 from typing import cast
 from uuid import UUID
 
+if TYPE_CHECKING:
+  from ..models.transit_offering_ports_item import TransitOfferingPortsItem
 
 
 
@@ -34,8 +36,8 @@ class TransitOffering:
             handoff (TransitOfferingHandoff): How the service is handed to you. `local` is a port in our rack, `xc` a cross
                 connect, `vll` a virtual leased line.
             facility (None | str): The data centre the service is handed over in. Example: Equinix SY1.
-            capacity_mbps (int | None): The most this offering can commit to, in Mbps, or null for no limit below the 10
-                Gbps port.
+            capacity_mbps (int | None): The most this offering can commit to, in Mbps, or null for no limit below the port's
+                speed.
             bursts (bool): Whether a service on this offering may burst above its commit. False means commit only.
             term_months (int | None): The minimum term in months, or null for none.
             currency (str):  Example: AUD.
@@ -48,6 +50,9 @@ class TransitOffering:
                 in dollars ex GST. Null on a commit-only offering. Example: 0.60.
             burst_rate_per_mbps_gst (None | str):  Example: 0.06.
             burst_rate_per_mbps_inc_gst (None | str):  Example: 0.66.
+            ports (list[TransitOfferingPortsItem]): The ports you may order on, as `portSpeedMbps` on `POST /transit/orders`
+                takes them. 10G is included. A faster port is billed monthly; while it has no price for your account, an order
+                on it waits for us to approve it (`awaiting_approval`).
      """
 
     id: UUID
@@ -65,6 +70,7 @@ class TransitOffering:
     burst_rate_per_mbps_ex_gst: None | str
     burst_rate_per_mbps_gst: None | str
     burst_rate_per_mbps_inc_gst: None | str
+    ports: list[TransitOfferingPortsItem]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -72,6 +78,7 @@ class TransitOffering:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.transit_offering_ports_item import TransitOfferingPortsItem # noqa: PLC0415
         id = str(self.id)
 
         name = self.name
@@ -111,6 +118,13 @@ class TransitOffering:
         burst_rate_per_mbps_inc_gst: None | str
         burst_rate_per_mbps_inc_gst = self.burst_rate_per_mbps_inc_gst
 
+        ports = []
+        for ports_item_data in self.ports:
+            ports_item = ports_item_data.to_dict()
+            ports.append(ports_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -130,6 +144,7 @@ class TransitOffering:
             "burstRatePerMbpsExGst": burst_rate_per_mbps_ex_gst,
             "burstRatePerMbpsGst": burst_rate_per_mbps_gst,
             "burstRatePerMbpsIncGst": burst_rate_per_mbps_inc_gst,
+            "ports": ports,
         })
 
         return field_dict
@@ -138,6 +153,7 @@ class TransitOffering:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.transit_offering_ports_item import TransitOfferingPortsItem # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -229,6 +245,16 @@ class TransitOffering:
         burst_rate_per_mbps_inc_gst = _parse_burst_rate_per_mbps_inc_gst(d.pop("burstRatePerMbpsIncGst"))
 
 
+        ports = []
+        _ports = d.pop("ports")
+        for ports_item_data in (_ports):
+            ports_item = TransitOfferingPortsItem.from_dict(ports_item_data)
+
+
+
+            ports.append(ports_item)
+
+
         transit_offering = cls(
             id=id,
             name=name,
@@ -245,6 +271,7 @@ class TransitOffering:
             burst_rate_per_mbps_ex_gst=burst_rate_per_mbps_ex_gst,
             burst_rate_per_mbps_gst=burst_rate_per_mbps_gst,
             burst_rate_per_mbps_inc_gst=burst_rate_per_mbps_inc_gst,
+            ports=ports,
         )
 
 

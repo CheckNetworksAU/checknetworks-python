@@ -1,8 +1,8 @@
 from typing import Literal
 
-TicketCategory = Literal['billing', 'general', 'provisioning', 'remote_hands', 'scam_report', 'scam_traceback', 'security_incident', 'technical']
+TicketCategory = Literal['billing', 'feedback', 'general', 'provisioning', 'remote_hands', 'scam_report', 'scam_traceback', 'security_incident', 'technical']
 
-TICKET_CATEGORY_VALUES: set[TicketCategory] = { 'billing', 'general', 'provisioning', 'remote_hands', 'scam_report', 'scam_traceback', 'security_incident', 'technical',  }
+TICKET_CATEGORY_VALUES: set[TicketCategory] = { 'billing', 'feedback', 'general', 'provisioning', 'remote_hands', 'scam_report', 'scam_traceback', 'security_incident', 'technical',  }
 
 def check_ticket_category(value: str) -> TicketCategory:
     if value in TICKET_CATEGORY_VALUES:

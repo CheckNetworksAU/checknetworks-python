@@ -16,6 +16,12 @@ from ..models.data_order_create_end_user_type_type_3_type_1 import check_data_or
 from ..models.data_order_create_end_user_type_type_3_type_1 import DataOrderCreateEndUserTypeType3Type1
 from ..models.data_order_create_install import check_data_order_create_install
 from ..models.data_order_create_install import DataOrderCreateInstall
+from ..models.data_order_create_ntd_type_type_1 import check_data_order_create_ntd_type_type_1
+from ..models.data_order_create_ntd_type_type_1 import DataOrderCreateNtdTypeType1
+from ..models.data_order_create_ntd_type_type_2_type_1 import check_data_order_create_ntd_type_type_2_type_1
+from ..models.data_order_create_ntd_type_type_2_type_1 import DataOrderCreateNtdTypeType2Type1
+from ..models.data_order_create_ntd_type_type_3_type_1 import check_data_order_create_ntd_type_type_3_type_1
+from ..models.data_order_create_ntd_type_type_3_type_1 import DataOrderCreateNtdTypeType3Type1
 from ..models.data_order_create_transfer_type_type_1 import check_data_order_create_transfer_type_type_1
 from ..models.data_order_create_transfer_type_type_1 import DataOrderCreateTransferTypeType1
 from ..models.data_order_create_transfer_type_type_2_type_1 import check_data_order_create_transfer_type_type_2_type_1
@@ -144,6 +150,11 @@ class DataOrderCreate:
                 one with `alternativeTechnology` `Fibre` on
                 `POST /nbn/appointments/reserve`.
                  Default: 'existing'.
+            ntd_type (DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 |
+                None | Unset): Optional. NBN fibre only. The type of the new NTD nbn installs, with `install` `new`,
+                `additional` or `fibreUplift`. Leave it out for nbn's default. Anywhere else it is a 422. A 4-port NTD adds a
+                once-off charge when the order completes, unless the premises' existing NTDs already carry two or more services.
+                Example: 4_PORT.
             transfer_type (DataOrderCreateTransferTypeType1 | DataOrderCreateTransferTypeType2Type1 |
                 DataOrderCreateTransferTypeType3Type1 | None | Unset): Optional. Takes over a service another provider has at
                 the premises, in this one call. On NBN, send it as the NBN order routes take it, with `serviceRef` and
@@ -178,6 +189,7 @@ class DataOrderCreate:
     static_ip: bool | Unset = False
     ipv6: bool | Unset = True
     install: DataOrderCreateInstall | Unset = 'existing'
+    ntd_type: DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 | None | Unset = UNSET
     transfer_type: DataOrderCreateTransferTypeType1 | DataOrderCreateTransferTypeType2Type1 | DataOrderCreateTransferTypeType3Type1 | None | Unset = UNSET
     service_ref: None | str | Unset = UNSET
     customer_authority_date: datetime.date | None | Unset = UNSET
@@ -289,6 +301,18 @@ class DataOrderCreate:
             install = self.install
 
 
+        ntd_type: None | str | Unset
+        if isinstance(self.ntd_type, Unset):
+            ntd_type = UNSET
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        else:
+            ntd_type = self.ntd_type
+
         transfer_type: None | str | Unset
         if isinstance(self.transfer_type, Unset):
             transfer_type = UNSET
@@ -360,6 +384,8 @@ class DataOrderCreate:
             field_dict["ipv6"] = ipv6
         if install is not UNSET:
             field_dict["install"] = install
+        if ntd_type is not UNSET:
+            field_dict["ntdType"] = ntd_type
         if transfer_type is not UNSET:
             field_dict["transferType"] = transfer_type
         if service_ref is not UNSET:
@@ -565,6 +591,46 @@ class DataOrderCreate:
 
 
 
+        def _parse_ntd_type(data: object) -> DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_1 = check_data_order_create_ntd_type_type_1(data)
+
+
+
+                return ntd_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_2_type_1 = check_data_order_create_ntd_type_type_2_type_1(data)
+
+
+
+                return ntd_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_3_type_1 = check_data_order_create_ntd_type_type_3_type_1(data)
+
+
+
+                return ntd_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 | None | Unset, data)
+
+        ntd_type = _parse_ntd_type(d.pop("ntdType", UNSET))
+
+
         def _parse_transfer_type(data: object) -> DataOrderCreateTransferTypeType1 | DataOrderCreateTransferTypeType2Type1 | DataOrderCreateTransferTypeType3Type1 | None | Unset:
             if data is None:
                 return data
@@ -658,6 +724,7 @@ class DataOrderCreate:
             static_ip=static_ip,
             ipv6=ipv6,
             install=install,
+            ntd_type=ntd_type,
             transfer_type=transfer_type,
             service_ref=service_ref,
             customer_authority_date=customer_authority_date,

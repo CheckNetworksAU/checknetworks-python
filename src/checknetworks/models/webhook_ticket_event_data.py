@@ -61,7 +61,9 @@ class WebhookTicketEventData:
                 continue tracing their own end customer. We raise both of these, and they
                 appear on your tickets. An integration that filters the list must expect
                 them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
-                spoofed number, reported by you or your customer.
+                spoofed number, reported by you or your customer. `feedback` is feedback
+                or a complaint about us. The category does not by itself make the ticket a
+                complaint: we flag one that is.
             created_at (datetime.datetime):
             last_activity_at (datetime.datetime | None): The ticket's last message or change.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you

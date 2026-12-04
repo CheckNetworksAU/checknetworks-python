@@ -179,7 +179,7 @@ def sync_detailed(
       `Fibre`.
 
     Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
-    NTD. We place it as an NFAS order at once, where the location's
+    NTD, of the `ntdType` you send, if any. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
     read again then, still offers it. Otherwise it is a 422. Any other plan on
     an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
@@ -294,7 +294,7 @@ def sync(
       `Fibre`.
 
     Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
-    NTD. We place it as an NFAS order at once, where the location's
+    NTD, of the `ntdType` you send, if any. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
     read again then, still offers it. Otherwise it is a 422. Any other plan on
     an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
@@ -404,7 +404,7 @@ async def asyncio_detailed(
       `Fibre`.
 
     Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
-    NTD. We place it as an NFAS order at once, where the location's
+    NTD, of the `ntdType` you send, if any. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
     read again then, still offers it. Otherwise it is a 422. Any other plan on
     an uplift, or an uplift plan on any other order, is a 422 too. A 12-month
@@ -519,7 +519,7 @@ async def asyncio(
       `Fibre`.
 
     Do not send `ntdId`, `unidPortId` or `copperPairId`. nbn installs a new
-    NTD. We place it as an NFAS order at once, where the location's
+    NTD, of the `ntdType` you send, if any. We place it as an NFAS order at once, where the location's
     qualification says `upliftAvailable` and nbn's own uplift qualification,
     read again then, still offers it. Otherwise it is a 422. Any other plan on
     an uplift, or an uplift plan on any other order, is a 422 too. A 12-month

@@ -26,7 +26,7 @@ T = TypeVar("T", bound="WebhookDegradationData")
 @_attrs_define
 class WebhookDegradationData:
     """ A potential service degradation, as the public status page shows it, plus how many of your data services are at its
-    POIs.
+    POIs and where to read it over the API.
 
         Attributes:
             reference (str):
@@ -34,7 +34,9 @@ class WebhookDegradationData:
             status (WebhookDegradationDataStatus):
             area (str): The affected points of interconnect, e.g. `Sandbox (0SND)`.
             opened_at (datetime.datetime):
-            url (str): The degradation on the public status page.
+            url (str): Where to read the degradation over the API, `GET /degradations/{reference}`. It answers its current
+                state, so you can catch up after a missed event. Example:
+                https://api.checknetworks.tools/v2/degradations/SD-3KQ7ZP.
             your_affected_service_count (int): Your live data services at the affected POIs.
             impact (None | str | Unset): What customers may notice until the capacity is added.
             expected_resolution_at (datetime.datetime | None | Unset): When we expect the extra capacity to be in place.

@@ -37,13 +37,16 @@ class WebhookTransitOrderEventData:
         Attributes:
             order_id (UUID): The order's id, as `GET /transit/orders/{orderId}` takes it.
             order_reference (str):  Example: TRO-7K2M9Q.
-            status (TransitOrderStatus): Where an IP transit order is. `placed`, then `validating` while we check it,
-                `staging` while we set up our side, `awaiting_connection` until you connect, `connected` once we see your side,
-                and `completed` once the service is live. `exception` means our staff are looking at it, and `cancelled` that it
+            status (TransitOrderStatus): Where an IP transit order is. `awaiting_approval` is an order for a port faster
+                than 10G that has no price for your account yet: nothing is built until we approve it, which places it, or
+                decline it, which cancels it with `declinedReason`. `placed`, then `validating` while we check it, `staging`
+                while we set up our side, `awaiting_connection` until you connect, `connected` once we see your side, and
+                `completed` once the service is live. `exception` means our staff are looking at it, and `cancelled` that it
                 will not go ahead.
             previous_status (None | WebhookTransitOrderEventDataPreviousStatusType1 |
                 WebhookTransitOrderEventDataPreviousStatusType2Type1 | WebhookTransitOrderEventDataPreviousStatusType3Type1):
                 Where it was before, as `status` reads. Null when the order was just placed.
+            declined_reason (None | str): Why we declined an order held for approval, when we did. Null otherwise.
             service_number (None | str): The service the order became, once we have set it up, as `GET
                 /transit/services/{serviceNumber}` takes it. Example: IPT612021859279.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
@@ -64,6 +67,7 @@ class WebhookTransitOrderEventData:
     order_reference: str
     status: TransitOrderStatus
     previous_status: None | WebhookTransitOrderEventDataPreviousStatusType1 | WebhookTransitOrderEventDataPreviousStatusType2Type1 | WebhookTransitOrderEventDataPreviousStatusType3Type1
+    declined_reason: None | str
     service_number: None | str
     external_ref: None | str
     metadata: Metadata
@@ -92,6 +96,9 @@ class WebhookTransitOrderEventData:
         else:
             previous_status = self.previous_status
 
+        declined_reason: None | str
+        declined_reason = self.declined_reason
+
         service_number: None | str
         service_number = self.service_number
 
@@ -110,6 +117,7 @@ class WebhookTransitOrderEventData:
             "orderReference": order_reference,
             "status": status,
             "previousStatus": previous_status,
+            "declinedReason": declined_reason,
             "serviceNumber": service_number,
             "externalRef": external_ref,
             "metadata": metadata,
@@ -174,6 +182,14 @@ class WebhookTransitOrderEventData:
         previous_status = _parse_previous_status(d.pop("previousStatus"))
 
 
+        def _parse_declined_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        declined_reason = _parse_declined_reason(d.pop("declinedReason"))
+
+
         def _parse_service_number(data: object) -> None | str:
             if data is None:
                 return data
@@ -205,6 +221,7 @@ class WebhookTransitOrderEventData:
             order_reference=order_reference,
             status=status,
             previous_status=previous_status,
+            declined_reason=declined_reason,
             service_number=service_number,
             external_ref=external_ref,
             metadata=metadata,

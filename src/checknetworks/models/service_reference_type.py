@@ -1,8 +1,8 @@
 from typing import Literal
 
-ServiceReferenceType = Literal['AVC', 'NNL']
+ServiceReferenceType = Literal['AVC', 'NNL', 'OVC']
 
-SERVICE_REFERENCE_TYPE_VALUES: set[ServiceReferenceType] = { 'AVC', 'NNL',  }
+SERVICE_REFERENCE_TYPE_VALUES: set[ServiceReferenceType] = { 'AVC', 'NNL', 'OVC',  }
 
 def check_service_reference_type(value: str) -> ServiceReferenceType:
     if value in SERVICE_REFERENCE_TYPE_VALUES:

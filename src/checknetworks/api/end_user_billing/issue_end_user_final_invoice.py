@@ -152,6 +152,11 @@ def sync_detailed(
     that date, and we refuse usage after it from then on. The answer is a
     200 with `code` `already_billed_through_end` and a `message` saying so.
 
+    When your PSA bills the end user, we make no invoice either. The final
+    charges go to your PSA for it to invoice. The answer is a 200 with
+    `code` `sent_to_psa` and a `message` naming the reference they were sent
+    under.
+
     Args:
         end_user (str):
         idempotency_key (str | Unset):
@@ -207,6 +212,11 @@ def sync(
     that date, and we refuse usage after it from then on. The answer is a
     200 with `code` `already_billed_through_end` and a `message` saying so.
 
+    When your PSA bills the end user, we make no invoice either. The final
+    charges go to your PSA for it to invoice. The answer is a 200 with
+    `code` `sent_to_psa` and a `message` naming the reference they were sent
+    under.
+
     Args:
         end_user (str):
         idempotency_key (str | Unset):
@@ -256,6 +266,11 @@ async def asyncio_detailed(
     date, we make no invoice. We mark the end user finally invoiced through
     that date, and we refuse usage after it from then on. The answer is a
     200 with `code` `already_billed_through_end` and a `message` saying so.
+
+    When your PSA bills the end user, we make no invoice either. The final
+    charges go to your PSA for it to invoice. The answer is a 200 with
+    `code` `sent_to_psa` and a `message` naming the reference they were sent
+    under.
 
     Args:
         end_user (str):
@@ -311,6 +326,11 @@ async def asyncio(
     date, we make no invoice. We mark the end user finally invoiced through
     that date, and we refuse usage after it from then on. The answer is a
     200 with `code` `already_billed_through_end` and a `message` saying so.
+
+    When your PSA bills the end user, we make no invoice either. The final
+    charges go to your PSA for it to invoice. The answer is a 200 with
+    `code` `sent_to_psa` and a `message` naming the reference they were sent
+    under.
 
     Args:
         end_user (str):

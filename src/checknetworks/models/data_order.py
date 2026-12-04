@@ -10,6 +10,12 @@ from ..types import UNSET, Unset
 
 from ..models.data_order_network import check_data_order_network
 from ..models.data_order_network import DataOrderNetwork
+from ..models.data_order_ntd_type_type_1 import check_data_order_ntd_type_type_1
+from ..models.data_order_ntd_type_type_1 import DataOrderNtdTypeType1
+from ..models.data_order_ntd_type_type_2_type_1 import check_data_order_ntd_type_type_2_type_1
+from ..models.data_order_ntd_type_type_2_type_1 import DataOrderNtdTypeType2Type1
+from ..models.data_order_ntd_type_type_3_type_1 import check_data_order_ntd_type_type_3_type_1
+from ..models.data_order_ntd_type_type_3_type_1 import DataOrderNtdTypeType3Type1
 from ..models.data_order_status import check_data_order_status
 from ..models.data_order_status import DataOrderStatus
 from ..models.data_order_type import check_data_order_type
@@ -71,6 +77,9 @@ class DataOrder:
             end_user (None | str | Unset): The end user the order is for, by its public number, or null. Example: 100042.
             end_user_name (None | str | Unset): That end user's name, or null. Example: Acme Pty Ltd.
             end_user_type (None | str | Unset): What the carrier was told the premises is. Example: Residential.
+            ntd_type (DataOrderNtdTypeType1 | DataOrderNtdTypeType2Type1 | DataOrderNtdTypeType3Type1 | None | Unset): The
+                type of the new NTD the order asks nbn to install, or null for nbn's default or an order that installs none.
+                Example: 4_PORT.
             address (None | str | Unset): The premises as qualified, or null where we hold no address for the location.
                 Example: 1 Example Street, Brisbane City QLD 4000.
             poi (None | str | Unset): The Point of Interconnect the service is delivered through. Example: 4BRS.
@@ -114,6 +123,7 @@ class DataOrder:
     end_user: None | str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
     end_user_type: None | str | Unset = UNSET
+    ntd_type: DataOrderNtdTypeType1 | DataOrderNtdTypeType2Type1 | DataOrderNtdTypeType3Type1 | None | Unset = UNSET
     address: None | str | Unset = UNSET
     poi: None | str | Unset = UNSET
     plan: DataOrderPlanType0 | None | Unset = UNSET
@@ -249,6 +259,18 @@ class DataOrder:
             end_user_type = UNSET
         else:
             end_user_type = self.end_user_type
+
+        ntd_type: None | str | Unset
+        if isinstance(self.ntd_type, Unset):
+            ntd_type = UNSET
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        elif isinstance(self.ntd_type, str):
+            ntd_type = self.ntd_type
+        else:
+            ntd_type = self.ntd_type
 
         address: None | str | Unset
         if isinstance(self.address, Unset):
@@ -390,6 +412,8 @@ class DataOrder:
             field_dict["endUserName"] = end_user_name
         if end_user_type is not UNSET:
             field_dict["endUserType"] = end_user_type
+        if ntd_type is not UNSET:
+            field_dict["ntdType"] = ntd_type
         if address is not UNSET:
             field_dict["address"] = address
         if poi is not UNSET:
@@ -630,6 +654,46 @@ class DataOrder:
         end_user_type = _parse_end_user_type(d.pop("endUserType", UNSET))
 
 
+        def _parse_ntd_type(data: object) -> DataOrderNtdTypeType1 | DataOrderNtdTypeType2Type1 | DataOrderNtdTypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_1 = check_data_order_ntd_type_type_1(data)
+
+
+
+                return ntd_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_2_type_1 = check_data_order_ntd_type_type_2_type_1(data)
+
+
+
+                return ntd_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ntd_type_type_3_type_1 = check_data_order_ntd_type_type_3_type_1(data)
+
+
+
+                return ntd_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataOrderNtdTypeType1 | DataOrderNtdTypeType2Type1 | DataOrderNtdTypeType3Type1 | None | Unset, data)
+
+        ntd_type = _parse_ntd_type(d.pop("ntdType", UNSET))
+
+
         def _parse_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -832,6 +896,7 @@ class DataOrder:
             end_user=end_user,
             end_user_name=end_user_name,
             end_user_type=end_user_type,
+            ntd_type=ntd_type,
             address=address,
             poi=poi,
             plan=plan,

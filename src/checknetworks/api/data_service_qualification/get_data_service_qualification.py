@@ -148,6 +148,9 @@ def sync_detailed(
     against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
+    A key that also holds `billing:read` gets your price on each of the `availablePlans`, so you can
+    show what a site can have and what it costs from this one call.
+
     The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
     Property ID is rejected with a 422 naming the field.
 
@@ -197,6 +200,9 @@ def sync(
     against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
 
+    A key that also holds `billing:read` gets your price on each of the `availablePlans`, so you can
+    show what a site can have and what it costs from this one call.
+
     The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
     Property ID is rejected with a 422 naming the field.
 
@@ -240,6 +246,9 @@ async def asyncio_detailed(
     qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
     against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
+
+    A key that also holds `billing:read` gets your price on each of the `availablePlans`, so you can
+    show what a site can have and what it costs from this one call.
 
     The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
     Property ID is rejected with a 422 naming the field.
@@ -289,6 +298,9 @@ async def asyncio(
     qualification. Where the premises also has an NBN footprint, it runs the Enterprise Ethernet check
     against that footprint too. The carrier-shape endpoints under /nbn/service_qualification and
     /opticomm/service_qualification stay available for the fuller per-carrier documents.
+
+    A key that also holds `billing:read` gets your price on each of the `availablePlans`, so you can
+    show what a site can have and what it costs from this one call.
 
     The Service Transfer parameters apply to NBN locations only. Sending either with an Opticomm
     Property ID is rejected with a 422 naming the field.

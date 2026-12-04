@@ -41,6 +41,11 @@ class DataServiceQualification:
                 such as a new-install fibre premises.
             available_plans (list[DataServiceQualificationAvailablePlansItem]): The bandwidth products the carrier sells at
                 the premises. These are the SKUs the order endpoints accept. Empty when the lookup is unavailable.
+
+                A key that also holds `billing:read` gets each plan's price: `currency`, `monthly*`, `setup*`, `termMonths` and
+                `discount`. They are your prices, from your own price books as we bill them, the same as the plan's row on `GET
+                /account/pricing`. A key without `billing:read` gets the plans with none of those fields, as the portal hides
+                prices from users without billing access.
             loc_id (None | str | Unset): The premises' NBN Location ID. For NBN queries it equals `id`. For Opticomm queries
                 we resolve it from the address. It is null when the premises has no NBN footprint we can resolve.
             service_class (int | None | Unset): The carrier's serviceability class, where reported.

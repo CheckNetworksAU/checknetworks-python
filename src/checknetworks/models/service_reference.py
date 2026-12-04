@@ -28,8 +28,8 @@ class ServiceReference:
         Attributes:
             type_ (ServiceReferenceType): Type of the resource to perform the test on. Refer to 'NPIS Test Specification
                 Documentation' for values. Example: AVC.
-            id (str | Unset): The network service ID (e.g. AVC ID) on which to perform the diagnostic test. Example:
-                AVC000000000000.
+            id (str | Unset): The network service ID (e.g. AVC ID) on which to perform the diagnostic test. For an
+                Enterprise Ethernet service it is the OVC ID. Example: AVC000000000000.
      """
 
     type_: ServiceReferenceType

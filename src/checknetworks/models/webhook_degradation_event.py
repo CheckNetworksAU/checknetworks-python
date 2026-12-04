@@ -46,7 +46,7 @@ class WebhookDegradationEvent:
                 again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
                 and use `eventId` to drop repeats. Example: 1042.
             data (WebhookDegradationData): A potential service degradation, as the public status page shows it, plus how
-                many of your data services are at its POIs.
+                many of your data services are at its POIs and where to read it over the API.
             api_version (str | Unset): The API version the event's `data` follows. It is `2`, as in the `/v2` paths. Within
                 a version we only ever add fields to an event. Ignore fields you do not know. Example: 2.
             livemode (bool | Unset): `false` when the event comes from the sandbox. You can send both to one endpoint and

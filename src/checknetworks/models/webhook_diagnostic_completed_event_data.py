@@ -46,7 +46,8 @@ class WebhookDiagnosticCompletedEventData:
             result (None | WebhookDiagnosticCompletedEventDataResultType1 |
                 WebhookDiagnosticCompletedEventDataResultType2Type1 | WebhookDiagnosticCompletedEventDataResultType3Type1):
                 Whether the test passed. Null when there is no pass or fail, which means a cancelled or rejected test, an
-                inconclusive one, or a result the carrier has not yet given us. Read the test for its measurements.
+                inconclusive one, or one whose result never arrived. When we cannot read the carrier's result at once, the event
+                waits for it, for up to 7 days. Read the test for its measurements.
             reason (None | str): The carrier's note on the outcome, when it gave one. Example: Success.
             completed_at (datetime.datetime): When the test finished.
      """

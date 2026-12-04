@@ -105,6 +105,9 @@ def sync_detailed(
     [Get Report](#tag/Account/operation/get_account_report). A report that
     `takesPeriod` is worked out over a date window. The others are as at now.
 
+    `gst_summary` is not listed while your PSA bills your end users (see Set
+    Who Bills): your PSA holds your GST records then.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -138,6 +141,9 @@ def sync(
     [Get Report](#tag/Account/operation/get_account_report). A report that
     `takesPeriod` is worked out over a date window. The others are as at now.
 
+    `gst_summary` is not listed while your PSA bills your end users (see Set
+    Who Bills): your PSA holds your GST records then.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -165,6 +171,9 @@ async def asyncio_detailed(
     page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
     `takesPeriod` is worked out over a date window. The others are as at now.
+
+    `gst_summary` is not listed while your PSA bills your end users (see Set
+    Who Bills): your PSA holds your GST records then.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,6 +207,9 @@ async def asyncio(
     page of the Wholesale Portal. Run one with
     [Get Report](#tag/Account/operation/get_account_report). A report that
     `takesPeriod` is worked out over a date window. The others are as at now.
+
+    `gst_summary` is not listed while your PSA bills your end users (see Set
+    Who Bills): your PSA holds your GST records then.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

@@ -26,6 +26,8 @@ from ..models.transit_order_mode import check_transit_order_mode
 from ..models.transit_order_mode import TransitOrderMode
 from ..models.transit_order_placed_via import check_transit_order_placed_via
 from ..models.transit_order_placed_via import TransitOrderPlacedVia
+from ..models.transit_order_port_speed_mbps import check_transit_order_port_speed_mbps
+from ..models.transit_order_port_speed_mbps import TransitOrderPortSpeedMbps
 from ..models.transit_order_status import check_transit_order_status
 from ..models.transit_order_status import TransitOrderStatus
 from typing import cast
@@ -53,14 +55,18 @@ class TransitOrder:
         Attributes:
             id (UUID):
             order_reference (str):  Example: TRO-7K2M9Q.
-            status (TransitOrderStatus): Where an IP transit order is. `placed`, then `validating` while we check it,
-                `staging` while we set up our side, `awaiting_connection` until you connect, `connected` once we see your side,
-                and `completed` once the service is live. `exception` means our staff are looking at it, and `cancelled` that it
+            status (TransitOrderStatus): Where an IP transit order is. `awaiting_approval` is an order for a port faster
+                than 10G that has no price for your account yet: nothing is built until we approve it, which places it, or
+                decline it, which cancels it with `declinedReason`. `placed`, then `validating` while we check it, `staging`
+                while we set up our side, `awaiting_connection` until you connect, `connected` once we see your side, and
+                `completed` once the service is live. `exception` means our staff are looking at it, and `cancelled` that it
                 will not go ahead.
             mode (TransitOrderMode): `static` routes an assignment of our addresses to you. `bgp` peers with your network.
             handoff (None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1):
             offering (None | TransitOrderOfferingType0): The delivery option it was ordered on.
             commit_mbps (int):
+            port_speed_mbps (TransitOrderPortSpeedMbps): The port the service is handed over on. 10G is included; a faster
+                port is billed monthly.
             burst_policy (TransitOrderBurstPolicy): `none` is commit only. `burst_95th` may burst above the commit, and the
                 month's 95th percentile above it is billed.
             requested_prefix_v4 (None | str): For a static order, the size of the IPv4 assignment asked for, such as `/29`.
@@ -86,6 +92,8 @@ class TransitOrder:
             placed_at (datetime.datetime | None):
             completed_at (datetime.datetime | None):
             cancelled_at (datetime.datetime | None):
+            declined_reason (None | str): Why we declined an order held for approval. Null on any other order. Example: We
+                cannot hand off 100G at that facility..
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
      """
@@ -97,6 +105,7 @@ class TransitOrder:
     handoff: None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1
     offering: None | TransitOrderOfferingType0
     commit_mbps: int
+    port_speed_mbps: TransitOrderPortSpeedMbps
     burst_policy: TransitOrderBurstPolicy
     requested_prefix_v4: None | str
     peer_asn: int | None
@@ -109,6 +118,7 @@ class TransitOrder:
     placed_at: datetime.datetime | None
     completed_at: datetime.datetime | None
     cancelled_at: datetime.datetime | None
+    declined_reason: None | str
     created_at: datetime.datetime
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -146,6 +156,8 @@ class TransitOrder:
             offering = self.offering
 
         commit_mbps = self.commit_mbps
+
+        port_speed_mbps: int = self.port_speed_mbps
 
         burst_policy: str = self.burst_policy
 
@@ -199,6 +211,9 @@ class TransitOrder:
         else:
             cancelled_at = self.cancelled_at
 
+        declined_reason: None | str
+        declined_reason = self.declined_reason
+
         created_at = self.created_at.isoformat()
 
         updated_at = self.updated_at.isoformat()
@@ -214,6 +229,7 @@ class TransitOrder:
             "handoff": handoff,
             "offering": offering,
             "commitMbps": commit_mbps,
+            "portSpeedMbps": port_speed_mbps,
             "burstPolicy": burst_policy,
             "requestedPrefixV4": requested_prefix_v4,
             "peerAsn": peer_asn,
@@ -226,6 +242,7 @@ class TransitOrder:
             "placedAt": placed_at,
             "completedAt": completed_at,
             "cancelledAt": cancelled_at,
+            "declinedReason": declined_reason,
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
@@ -314,6 +331,11 @@ class TransitOrder:
 
 
         commit_mbps = d.pop("commitMbps")
+
+        port_speed_mbps = check_transit_order_port_speed_mbps(d.pop("portSpeedMbps"))
+
+
+
 
         burst_policy = check_transit_order_burst_policy(d.pop("burstPolicy"))
 
@@ -472,6 +494,14 @@ class TransitOrder:
         cancelled_at = _parse_cancelled_at(d.pop("cancelledAt"))
 
 
+        def _parse_declined_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        declined_reason = _parse_declined_reason(d.pop("declinedReason"))
+
+
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
 
@@ -490,6 +520,7 @@ class TransitOrder:
             handoff=handoff,
             offering=offering,
             commit_mbps=commit_mbps,
+            port_speed_mbps=port_speed_mbps,
             burst_policy=burst_policy,
             requested_prefix_v4=requested_prefix_v4,
             peer_asn=peer_asn,
@@ -502,6 +533,7 @@ class TransitOrder:
             placed_at=placed_at,
             completed_at=completed_at,
             cancelled_at=cancelled_at,
+            declined_reason=declined_reason,
             created_at=created_at,
             updated_at=updated_at,
         )

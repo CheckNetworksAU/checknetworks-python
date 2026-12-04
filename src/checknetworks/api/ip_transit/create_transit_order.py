@@ -142,9 +142,14 @@ def sync_detailed(
     /transit/orders/{orderId}` or the `transit.orderStatusChanged` event.
     The service it becomes goes live on `service.provisioned`.
 
-    Choose a delivery option from `GET /transit/offerings` and a commit in
-    Mbps. The commit is at most the offering's capacity and 10,000 Mbps; for
-    more, contact us. `burstPolicy: burst_95th` lets the service burst above
+    Choose a delivery option from `GET /transit/offerings`, a port speed
+    and a commit in Mbps. The port is 10G unless you name a faster one in
+    `portSpeedMbps`; the offering's `ports` gives each port's monthly price.
+    An order for a faster port with no price for your account is recorded
+    `awaiting_approval` and nothing is built until we approve it (it is then
+    `placed`) or decline it (`cancelled`, with `declinedReason`). The commit
+    is at most the offering's capacity and the port's speed. `burstPolicy: burst_95th` lets the service
+    burst above
     its commit, on an offering that may burst.
 
     `mode: static` routes an assignment of our IPv4 addresses to you, of
@@ -210,9 +215,14 @@ def sync(
     /transit/orders/{orderId}` or the `transit.orderStatusChanged` event.
     The service it becomes goes live on `service.provisioned`.
 
-    Choose a delivery option from `GET /transit/offerings` and a commit in
-    Mbps. The commit is at most the offering's capacity and 10,000 Mbps; for
-    more, contact us. `burstPolicy: burst_95th` lets the service burst above
+    Choose a delivery option from `GET /transit/offerings`, a port speed
+    and a commit in Mbps. The port is 10G unless you name a faster one in
+    `portSpeedMbps`; the offering's `ports` gives each port's monthly price.
+    An order for a faster port with no price for your account is recorded
+    `awaiting_approval` and nothing is built until we approve it (it is then
+    `placed`) or decline it (`cancelled`, with `declinedReason`). The commit
+    is at most the offering's capacity and the port's speed. `burstPolicy: burst_95th` lets the service
+    burst above
     its commit, on an offering that may burst.
 
     `mode: static` routes an assignment of our IPv4 addresses to you, of
@@ -273,9 +283,14 @@ async def asyncio_detailed(
     /transit/orders/{orderId}` or the `transit.orderStatusChanged` event.
     The service it becomes goes live on `service.provisioned`.
 
-    Choose a delivery option from `GET /transit/offerings` and a commit in
-    Mbps. The commit is at most the offering's capacity and 10,000 Mbps; for
-    more, contact us. `burstPolicy: burst_95th` lets the service burst above
+    Choose a delivery option from `GET /transit/offerings`, a port speed
+    and a commit in Mbps. The port is 10G unless you name a faster one in
+    `portSpeedMbps`; the offering's `ports` gives each port's monthly price.
+    An order for a faster port with no price for your account is recorded
+    `awaiting_approval` and nothing is built until we approve it (it is then
+    `placed`) or decline it (`cancelled`, with `declinedReason`). The commit
+    is at most the offering's capacity and the port's speed. `burstPolicy: burst_95th` lets the service
+    burst above
     its commit, on an offering that may burst.
 
     `mode: static` routes an assignment of our IPv4 addresses to you, of
@@ -341,9 +356,14 @@ async def asyncio(
     /transit/orders/{orderId}` or the `transit.orderStatusChanged` event.
     The service it becomes goes live on `service.provisioned`.
 
-    Choose a delivery option from `GET /transit/offerings` and a commit in
-    Mbps. The commit is at most the offering's capacity and 10,000 Mbps; for
-    more, contact us. `burstPolicy: burst_95th` lets the service burst above
+    Choose a delivery option from `GET /transit/offerings`, a port speed
+    and a commit in Mbps. The port is 10G unless you name a faster one in
+    `portSpeedMbps`; the offering's `ports` gives each port's monthly price.
+    An order for a faster port with no price for your account is recorded
+    `awaiting_approval` and nothing is built until we approve it (it is then
+    `placed`) or decline it (`cancelled`, with `declinedReason`). The commit
+    is at most the offering's capacity and the port's speed. `burstPolicy: burst_95th` lets the service
+    burst above
     its commit, on an offering that may burst.
 
     `mode: static` routes an assignment of our IPv4 addresses to you, of

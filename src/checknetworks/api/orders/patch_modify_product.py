@@ -104,12 +104,12 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
 
 
 
-        return response_501
+        return response_502
 
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
@@ -141,9 +141,29 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchModifyProductResponse200]:
-    """ Submit a Modify Order to change an active NBN Product
+    """ Submit a Modify Order to change the speed of an active NBN Product
 
-     **🚧 Coming Soon — not yet available.**
+     Submits a Modify order that changes the speed of one of your active NBN
+    services. It is the same change as POST /data/services/{ref}/speed-change,
+    under the same rules, answered as the carrier's ProductOrder.
+
+    Limit: 30 per minute for the account (carrier write).
+
+    Send as `productSku` one of the `bandwidthProductSku` values
+    GET /data/services/{ref}/speed-change lists for the service. Any other
+    value is `422`, and so is a service that offers no speed change, with the
+    reason.
+
+    The speed is the only attribute a Modify order changes today. The other
+    Modify attributes are listed below as the carrier has them, each marked
+    **Coming Soon**. One sent with a value is `422`, and nothing is changed.
+    An empty, null or false one is ignored.
+
+    We accept the order at once and it completes in the background. The
+    service stays live meanwhile, and the `order.statusChanged` webhook says
+    when it completes. Billing moves to the new price from the day it
+    completes, pro-rated. A lower plan inside the contract term has an early
+    termination charge when the change completes.
 
     Args:
         product_instance_ref (str):
@@ -180,9 +200,29 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchModifyProductResponse200 | None:
-    """ Submit a Modify Order to change an active NBN Product
+    """ Submit a Modify Order to change the speed of an active NBN Product
 
-     **🚧 Coming Soon — not yet available.**
+     Submits a Modify order that changes the speed of one of your active NBN
+    services. It is the same change as POST /data/services/{ref}/speed-change,
+    under the same rules, answered as the carrier's ProductOrder.
+
+    Limit: 30 per minute for the account (carrier write).
+
+    Send as `productSku` one of the `bandwidthProductSku` values
+    GET /data/services/{ref}/speed-change lists for the service. Any other
+    value is `422`, and so is a service that offers no speed change, with the
+    reason.
+
+    The speed is the only attribute a Modify order changes today. The other
+    Modify attributes are listed below as the carrier has them, each marked
+    **Coming Soon**. One sent with a value is `422`, and nothing is changed.
+    An empty, null or false one is ignored.
+
+    We accept the order at once and it completes in the background. The
+    service stays live meanwhile, and the `order.statusChanged` webhook says
+    when it completes. Billing moves to the new price from the day it
+    completes, pro-rated. A lower plan inside the contract term has an early
+    termination charge when the change completes.
 
     Args:
         product_instance_ref (str):
@@ -214,9 +254,29 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchModifyProductResponse200]:
-    """ Submit a Modify Order to change an active NBN Product
+    """ Submit a Modify Order to change the speed of an active NBN Product
 
-     **🚧 Coming Soon — not yet available.**
+     Submits a Modify order that changes the speed of one of your active NBN
+    services. It is the same change as POST /data/services/{ref}/speed-change,
+    under the same rules, answered as the carrier's ProductOrder.
+
+    Limit: 30 per minute for the account (carrier write).
+
+    Send as `productSku` one of the `bandwidthProductSku` values
+    GET /data/services/{ref}/speed-change lists for the service. Any other
+    value is `422`, and so is a service that offers no speed change, with the
+    reason.
+
+    The speed is the only attribute a Modify order changes today. The other
+    Modify attributes are listed below as the carrier has them, each marked
+    **Coming Soon**. One sent with a value is `422`, and nothing is changed.
+    An empty, null or false one is ignored.
+
+    We accept the order at once and it completes in the background. The
+    service stays live meanwhile, and the `order.statusChanged` webhook says
+    when it completes. Billing moves to the new price from the day it
+    completes, pro-rated. A lower plan inside the contract term has an early
+    termination charge when the change completes.
 
     Args:
         product_instance_ref (str):
@@ -253,9 +313,29 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchModifyProductResponse200 | None:
-    """ Submit a Modify Order to change an active NBN Product
+    """ Submit a Modify Order to change the speed of an active NBN Product
 
-     **🚧 Coming Soon — not yet available.**
+     Submits a Modify order that changes the speed of one of your active NBN
+    services. It is the same change as POST /data/services/{ref}/speed-change,
+    under the same rules, answered as the carrier's ProductOrder.
+
+    Limit: 30 per minute for the account (carrier write).
+
+    Send as `productSku` one of the `bandwidthProductSku` values
+    GET /data/services/{ref}/speed-change lists for the service. Any other
+    value is `422`, and so is a service that offers no speed change, with the
+    reason.
+
+    The speed is the only attribute a Modify order changes today. The other
+    Modify attributes are listed below as the carrier has them, each marked
+    **Coming Soon**. One sent with a value is `422`, and nothing is changed.
+    An empty, null or false one is ignored.
+
+    We accept the order at once and it completes in the background. The
+    service stays live meanwhile, and the `order.statusChanged` webhook says
+    when it completes. Billing moves to the new price from the day it
+    completes, pro-rated. A lower plan inside the contract term has an early
+    termination charge when the change completes.
 
     Args:
         product_instance_ref (str):

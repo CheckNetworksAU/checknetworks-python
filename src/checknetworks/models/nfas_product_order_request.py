@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.nfas_product_order_request_from_port_id import check_nfas_product_order_request_from_port_id
 from ..models.nfas_product_order_request_from_port_id import NfasProductOrderRequestFromPortId
+from ..models.nfas_product_order_request_ntd_type import check_nfas_product_order_request_ntd_type
+from ..models.nfas_product_order_request_ntd_type import NfasProductOrderRequestNtdType
 from ..models.nfas_product_order_request_overlap_period import check_nfas_product_order_request_overlap_period
 from ..models.nfas_product_order_request_overlap_period import NfasProductOrderRequestOverlapPeriod
 from ..models.nfas_product_order_request_transfer_type import check_nfas_product_order_request_transfer_type
@@ -80,6 +82,12 @@ class NfasProductOrderRequest:
                 of the end user the order is for, as `POST /data/orders` takes it. The order and its service belong to that end
                 user. With `priorityAssist` true, that end user's registration is the one that counts. An end user that is not
                 on this account is refused with a 422 on `priorityAssist`, or on `endUser` when the flag is not set.
+            ntd_type (NfasProductOrderRequestNtdType | Unset): Optional, with `ntdId` "NEW" only. The type of the new NTD: a
+                1-port (V3) or a 4-port (V4) one. Leave it out for nbn's default. With any other `ntdId` it is a 422
+                (`ntd_type_needs_new_ntd`).
+                A 4-port NTD adds a once-off charge when the order completes, unless the premises' existing NTDs already carry
+                two or more services.
+                 Example: 4_PORT.
             appointment_id (str | Unset): The NBN Appointment ID to attach to this order. Required when `ntdId`
                 is "NEW", because a technician attends to install the NTD. It must be
                 an Appointment with Demand Type "Standard Install". Taking a port on
@@ -138,6 +146,7 @@ class NfasProductOrderRequest:
     end_user_ref: str | Unset = UNSET
     priority_assist: bool | Unset = False
     end_user: str | Unset = UNSET
+    ntd_type: NfasProductOrderRequestNtdType | Unset = UNSET
     appointment_id: str | Unset = UNSET
     unid_port_id: NfasProductOrderRequestUnidPortIdType1 | NfasProductOrderRequestUnidPortIdType2Type1 | NfasProductOrderRequestUnidPortIdType3Type1 | None | Unset = UNSET
     transfer_type: NfasProductOrderRequestTransferType | Unset = UNSET
@@ -172,6 +181,11 @@ class NfasProductOrderRequest:
         priority_assist = self.priority_assist
 
         end_user = self.end_user
+
+        ntd_type: str | Unset = UNSET
+        if not isinstance(self.ntd_type, Unset):
+            ntd_type = self.ntd_type
+
 
         appointment_id = self.appointment_id
 
@@ -242,6 +256,8 @@ class NfasProductOrderRequest:
             field_dict["priorityAssist"] = priority_assist
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
+        if ntd_type is not UNSET:
+            field_dict["ntdType"] = ntd_type
         if appointment_id is not UNSET:
             field_dict["appointmentId"] = appointment_id
         if unid_port_id is not UNSET:
@@ -287,6 +303,16 @@ class NfasProductOrderRequest:
         priority_assist = d.pop("priorityAssist", UNSET)
 
         end_user = d.pop("endUser", UNSET)
+
+        _ntd_type = d.pop("ntdType", UNSET)
+        ntd_type: NfasProductOrderRequestNtdType | Unset
+        if isinstance(_ntd_type,  Unset):
+            ntd_type = UNSET
+        else:
+            ntd_type = check_nfas_product_order_request_ntd_type(_ntd_type)
+
+
+
 
         appointment_id = d.pop("appointmentId", UNSET)
 
@@ -418,6 +444,7 @@ class NfasProductOrderRequest:
             end_user_ref=end_user_ref,
             priority_assist=priority_assist,
             end_user=end_user,
+            ntd_type=ntd_type,
             appointment_id=appointment_id,
             unid_port_id=unid_port_id,
             transfer_type=transfer_type,

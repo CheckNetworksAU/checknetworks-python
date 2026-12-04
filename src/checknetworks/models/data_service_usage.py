@@ -13,6 +13,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.data_service_usage_days_item import DataServiceUsageDaysItem
+  from ..models.data_service_usage_notices_item import DataServiceUsageNoticesItem
 
 
 
@@ -38,6 +39,15 @@ class DataServiceUsage:
             upload_bytes (int): Bytes sent from the service.
             total_bytes (int):
             allowance_bytes (int | None): The plan's included data, if it has a figure. Null for unlimited.
+            percent_used (int | None): The total as a percentage of the allowance, as a whole number rounded
+                down. This is how your portal's usage card and our usage notices
+                measure it, so 84.9% is 84 and has not reached the 85% notice. Null
+                with no allowance.
+                 Example: 86.
+            notices (list[DataServiceUsageNoticesItem]): The usage notices we sent your end user for the month, at 50, 85
+                and
+                100% of the allowance, lowest first. Empty with no allowance, or when
+                none was reached.
             days (list[DataServiceUsageDaysItem]): One entry per day with usage, oldest first.
      """
 
@@ -50,6 +60,8 @@ class DataServiceUsage:
     upload_bytes: int
     total_bytes: int
     allowance_bytes: int | None
+    percent_used: int | None
+    notices: list[DataServiceUsageNoticesItem]
     days: list[DataServiceUsageDaysItem]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -59,6 +71,7 @@ class DataServiceUsage:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.data_service_usage_days_item import DataServiceUsageDaysItem # noqa: PLC0415
+        from ..models.data_service_usage_notices_item import DataServiceUsageNoticesItem # noqa: PLC0415
         id = self.id
 
         period = self.period
@@ -77,6 +90,16 @@ class DataServiceUsage:
 
         allowance_bytes: int | None
         allowance_bytes = self.allowance_bytes
+
+        percent_used: int | None
+        percent_used = self.percent_used
+
+        notices = []
+        for notices_item_data in self.notices:
+            notices_item = notices_item_data.to_dict()
+            notices.append(notices_item)
+
+
 
         days = []
         for days_item_data in self.days:
@@ -98,6 +121,8 @@ class DataServiceUsage:
             "uploadBytes": upload_bytes,
             "totalBytes": total_bytes,
             "allowanceBytes": allowance_bytes,
+            "percentUsed": percent_used,
+            "notices": notices,
             "days": days,
         })
 
@@ -108,6 +133,7 @@ class DataServiceUsage:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.data_service_usage_days_item import DataServiceUsageDaysItem # noqa: PLC0415
+        from ..models.data_service_usage_notices_item import DataServiceUsageNoticesItem # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -139,6 +165,24 @@ class DataServiceUsage:
         allowance_bytes = _parse_allowance_bytes(d.pop("allowanceBytes"))
 
 
+        def _parse_percent_used(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        percent_used = _parse_percent_used(d.pop("percentUsed"))
+
+
+        notices = []
+        _notices = d.pop("notices")
+        for notices_item_data in (_notices):
+            notices_item = DataServiceUsageNoticesItem.from_dict(notices_item_data)
+
+
+
+            notices.append(notices_item)
+
+
         days = []
         _days = d.pop("days")
         for days_item_data in (_days):
@@ -159,6 +203,8 @@ class DataServiceUsage:
             upload_bytes=upload_bytes,
             total_bytes=total_bytes,
             allowance_bytes=allowance_bytes,
+            percent_used=percent_used,
+            notices=notices,
             days=days,
         )
 

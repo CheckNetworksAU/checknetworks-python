@@ -32,8 +32,10 @@ class DataUsageRow:
             upload_bytes (int): Bytes the end user sent in the month.
             total_bytes (int):
             allowance_bytes (int | None): The plan's monthly allowance, or null for an unlimited plan.
-            percent_used (float | None): The total as a percentage of the allowance, to one decimal place. Null with no
-                allowance. Example: 42.5.
+            percent_used (int | None): The total as a percentage of the allowance, as a whole number rounded
+                down, as your portal and our usage notices measure it. Null with no
+                allowance.
+                 Example: 42.
             complete (bool): False for the current month, which is counted up to now.
      """
 
@@ -44,7 +46,7 @@ class DataUsageRow:
     upload_bytes: int
     total_bytes: int
     allowance_bytes: int | None
-    percent_used: float | None
+    percent_used: int | None
     complete: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -69,7 +71,7 @@ class DataUsageRow:
         allowance_bytes: int | None
         allowance_bytes = self.allowance_bytes
 
-        percent_used: float | None
+        percent_used: int | None
         percent_used = self.percent_used
 
         complete = self.complete
@@ -125,10 +127,10 @@ class DataUsageRow:
         allowance_bytes = _parse_allowance_bytes(d.pop("allowanceBytes"))
 
 
-        def _parse_percent_used(data: object) -> float | None:
+        def _parse_percent_used(data: object) -> int | None:
             if data is None:
                 return data
-            return cast(float | None, data)
+            return cast(int | None, data)
 
         percent_used = _parse_percent_used(d.pop("percentUsed"))
 

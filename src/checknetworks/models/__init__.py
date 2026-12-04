@@ -9,6 +9,11 @@ from .account_invite_role import AccountInviteRole
 from .account_invite_status import AccountInviteStatus
 from .account_security import AccountSecurity
 from .account_security_sign_in_ip_allowlist_item import AccountSecuritySignInIpAllowlistItem
+from .account_service_degradation import AccountServiceDegradation
+from .account_service_degradation_pois_item import AccountServiceDegradationPoisItem
+from .account_service_degradation_updates_item import AccountServiceDegradationUpdatesItem
+from .account_service_degradation_updates_item_kind import AccountServiceDegradationUpdatesItemKind
+from .account_service_degradation_updates_item_pois_item import AccountServiceDegradationUpdatesItemPoisItem
 from .account_user import AccountUser
 from .action import Action
 from .add_credit_alert_recipient_body import AddCreditAlertRecipientBody
@@ -249,6 +254,9 @@ from .create_end_user_verification_code_body_channel import CreateEndUserVerific
 from .create_end_user_verification_code_response_202 import CreateEndUserVerificationCodeResponse202
 from .create_end_user_verification_code_response_202_result import CreateEndUserVerificationCodeResponse202Result
 from .create_end_user_verification_code_response_202_result_channel import CreateEndUserVerificationCodeResponse202ResultChannel
+from .create_end_users_from_psa_companies_body import CreateEndUsersFromPsaCompaniesBody
+from .create_end_users_from_psa_companies_response_201 import CreateEndUsersFromPsaCompaniesResponse201
+from .create_end_users_from_psa_companies_response_201_result import CreateEndUsersFromPsaCompaniesResponse201Result
 from .create_end_users_from_xero_contacts_body import CreateEndUsersFromXeroContactsBody
 from .create_end_users_from_xero_contacts_response_201 import CreateEndUsersFromXeroContactsResponse201
 from .create_end_users_from_xero_contacts_response_201_result import CreateEndUsersFromXeroContactsResponse201Result
@@ -299,6 +307,7 @@ from .create_transit_order_body import CreateTransitOrderBody
 from .create_transit_order_body_burst_policy import CreateTransitOrderBodyBurstPolicy
 from .create_transit_order_body_export_policy import CreateTransitOrderBodyExportPolicy
 from .create_transit_order_body_mode import CreateTransitOrderBodyMode
+from .create_transit_order_body_port_speed_mbps import CreateTransitOrderBodyPortSpeedMbps
 from .create_transit_order_body_requested_prefix_v4_type_1 import CreateTransitOrderBodyRequestedPrefixV4Type1
 from .create_transit_order_body_requested_prefix_v4_type_2_type_1 import CreateTransitOrderBodyRequestedPrefixV4Type2Type1
 from .create_transit_order_body_requested_prefix_v4_type_3_type_1 import CreateTransitOrderBodyRequestedPrefixV4Type3Type1
@@ -348,12 +357,18 @@ from .data_order_create_end_user_type_type_2_type_1 import DataOrderCreateEndUse
 from .data_order_create_end_user_type_type_3_type_1 import DataOrderCreateEndUserTypeType3Type1
 from .data_order_create_install import DataOrderCreateInstall
 from .data_order_create_new_end_user import DataOrderCreateNewEndUser
+from .data_order_create_ntd_type_type_1 import DataOrderCreateNtdTypeType1
+from .data_order_create_ntd_type_type_2_type_1 import DataOrderCreateNtdTypeType2Type1
+from .data_order_create_ntd_type_type_3_type_1 import DataOrderCreateNtdTypeType3Type1
 from .data_order_create_transfer_type_type_1 import DataOrderCreateTransferTypeType1
 from .data_order_create_transfer_type_type_2_type_1 import DataOrderCreateTransferTypeType2Type1
 from .data_order_create_transfer_type_type_3_type_1 import DataOrderCreateTransferTypeType3Type1
 from .data_order_events_item import DataOrderEventsItem
 from .data_order_events_item_kind import DataOrderEventsItemKind
 from .data_order_network import DataOrderNetwork
+from .data_order_ntd_type_type_1 import DataOrderNtdTypeType1
+from .data_order_ntd_type_type_2_type_1 import DataOrderNtdTypeType2Type1
+from .data_order_ntd_type_type_3_type_1 import DataOrderNtdTypeType3Type1
 from .data_order_plan_type_0 import DataOrderPlanType0
 from .data_order_price_type_0 import DataOrderPriceType0
 from .data_order_status import DataOrderStatus
@@ -409,6 +424,7 @@ from .data_service_plan_type_0 import DataServicePlanType0
 from .data_service_poi_type_0 import DataServicePoiType0
 from .data_service_qualification import DataServiceQualification
 from .data_service_qualification_available_plans_item import DataServiceQualificationAvailablePlansItem
+from .data_service_qualification_available_plans_item_discount_type_1 import DataServiceQualificationAvailablePlansItemDiscountType1
 from .data_service_qualification_enterprise_ethernet_type_0 import DataServiceQualificationEnterpriseEthernetType0
 from .data_service_qualification_network import DataServiceQualificationNetwork
 from .data_service_qualification_resources_item import DataServiceQualificationResourcesItem
@@ -425,6 +441,9 @@ from .data_service_suspension_suspended_by_type_2_type_1 import DataServiceSuspe
 from .data_service_suspension_suspended_by_type_3_type_1 import DataServiceSuspensionSuspendedByType3Type1
 from .data_service_usage import DataServiceUsage
 from .data_service_usage_days_item import DataServiceUsageDaysItem
+from .data_service_usage_notices_item import DataServiceUsageNoticesItem
+from .data_service_usage_notices_item_method import DataServiceUsageNoticesItemMethod
+from .data_service_usage_notices_item_tier import DataServiceUsageNoticesItemTier
 from .data_sq_batch import DataSqBatch
 from .data_sq_batch_counts import DataSqBatchCounts
 from .data_sq_batch_row import DataSqBatchRow
@@ -526,6 +545,7 @@ from .end_user_dispute import EndUserDispute
 from .end_user_dispute_resolution import EndUserDisputeResolution
 from .end_user_dispute_status import EndUserDisputeStatus
 from .end_user_dispute_type import EndUserDisputeType
+from .end_user_from_psa_company import EndUserFromPsaCompany
 from .end_user_import import EndUserImport
 from .end_user_import_detail import EndUserImportDetail
 from .end_user_import_detail_rows_item import EndUserImportDetailRowsItem
@@ -550,6 +570,7 @@ from .end_user_note import EndUserNote
 from .end_user_note_author_type import EndUserNoteAuthorType
 from .end_user_portal_access import EndUserPortalAccess
 from .end_user_portal_access_waiting_on_item import EndUserPortalAccessWaitingOnItem
+from .end_user_psa_company import EndUserPsaCompany
 from .end_user_representative import EndUserRepresentative
 from .end_user_representative_authorities_item import EndUserRepresentativeAuthoritiesItem
 from .end_user_representative_kind import EndUserRepresentativeKind
@@ -842,6 +863,7 @@ from .get_data_tags_response_200 import GetDataTagsResponse200
 from .get_data_tags_response_200_results_item import GetDataTagsResponse200ResultsItem
 from .get_data_usage_network_item import GetDataUsageNetworkItem
 from .get_data_usage_response_200 import GetDataUsageResponse200
+from .get_degradation_response_200 import GetDegradationResponse200
 from .get_delayed_order_response_200 import GetDelayedOrderResponse200
 from .get_delayed_order_response_200_result import GetDelayedOrderResponse200Result
 from .get_delayed_order_response_200_result_status import GetDelayedOrderResponse200ResultStatus
@@ -957,6 +979,17 @@ from .get_products_product_type import GetProductsProductType
 from .get_products_status import GetProductsStatus
 from .get_products_tech_type import GetProductsTechType
 from .get_provisioning_response_200 import GetProvisioningResponse200
+from .get_psa_mapping_response_200 import GetPsaMappingResponse200
+from .get_psa_status_response_200 import GetPsaStatusResponse200
+from .get_psa_status_response_200_result import GetPsaStatusResponse200Result
+from .get_psa_status_response_200_result_counts import GetPsaStatusResponse200ResultCounts
+from .get_psa_status_response_200_result_providers_item import GetPsaStatusResponse200ResultProvidersItem
+from .get_psa_status_response_200_result_status_type_1 import GetPsaStatusResponse200ResultStatusType1
+from .get_psa_status_response_200_result_status_type_2_type_1 import GetPsaStatusResponse200ResultStatusType2Type1
+from .get_psa_status_response_200_result_status_type_3_type_1 import GetPsaStatusResponse200ResultStatusType3Type1
+from .get_psa_status_response_200_result_who_bills_type_1 import GetPsaStatusResponse200ResultWhoBillsType1
+from .get_psa_status_response_200_result_who_bills_type_2_type_1 import GetPsaStatusResponse200ResultWhoBillsType2Type1
+from .get_psa_status_response_200_result_who_bills_type_3_type_1 import GetPsaStatusResponse200ResultWhoBillsType3Type1
 from .get_qualify_restoration_sla_response_200 import GetQualifyRestorationSlaResponse200
 from .get_quote_response_200 import GetQuoteResponse200
 from .get_recently_disconnected_products_product_type import GetRecentlyDisconnectedProductsProductType
@@ -1110,6 +1143,8 @@ from .keep_bundle_drafts_response_200_result import KeepBundleDraftsResponse200R
 from .layer_2_destination import Layer2Destination
 from .layer_2_destination_carriers_item import Layer2DestinationCarriersItem
 from .layer_2_destination_port_state import Layer2DestinationPortState
+from .link_psa_company_body import LinkPsaCompanyBody
+from .link_psa_company_response_200 import LinkPsaCompanyResponse200
 from .link_xero_contact_body import LinkXeroContactBody
 from .link_xero_contact_response_200 import LinkXeroContactResponse200
 from .list_account_call_rates_format import ListAccountCallRatesFormat
@@ -1161,6 +1196,9 @@ from .list_credit_notes_sort import ListCreditNotesSort
 from .list_data_order_delegations_response_200 import ListDataOrderDelegationsResponse200
 from .list_data_sq_batches_response_200 import ListDataSqBatchesResponse200
 from .list_data_sq_batches_sort import ListDataSqBatchesSort
+from .list_degradations_response_200 import ListDegradationsResponse200
+from .list_degradations_sort import ListDegradationsSort
+from .list_degradations_status_item import ListDegradationsStatusItem
 from .list_emergency_addresses_response_200 import ListEmergencyAddressesResponse200
 from .list_emergency_addresses_sort import ListEmergencyAddressesSort
 from .list_end_user_charges_response_200 import ListEndUserChargesResponse200
@@ -1246,6 +1284,8 @@ from .list_ports_response_200 import ListPortsResponse200
 from .list_products import ListProducts
 from .list_products_filter import ListProductsFilter
 from .list_products_filter_product_type import ListProductsFilterProductType
+from .list_psa_pushes_response_200 import ListPsaPushesResponse200
+from .list_psa_pushes_state import ListPsaPushesState
 from .list_quotes_direction import ListQuotesDirection
 from .list_quotes_response_200 import ListQuotesResponse200
 from .list_quotes_sort import ListQuotesSort
@@ -1325,6 +1365,7 @@ from .network_outage_your_affected_services_type_0_item_category import NetworkO
 from .network_outages import NetworkOutages
 from .nfas_product_order_request import NfasProductOrderRequest
 from .nfas_product_order_request_from_port_id import NfasProductOrderRequestFromPortId
+from .nfas_product_order_request_ntd_type import NfasProductOrderRequestNtdType
 from .nfas_product_order_request_overlap_period import NfasProductOrderRequestOverlapPeriod
 from .nfas_product_order_request_transfer_type import NfasProductOrderRequestTransferType
 from .nfas_product_order_request_unid_port_id_type_1 import NfasProductOrderRequestUnidPortIdType1
@@ -1343,6 +1384,7 @@ from .notification_preferences import NotificationPreferences
 from .notification_preferences_preferences_item import NotificationPreferencesPreferencesItem
 from .notification_settings import NotificationSettings
 from .notification_settings_usage_notifications import NotificationSettingsUsageNotifications
+from .ntd_type import NtdType
 from .number_bulk_job import NumberBulkJob
 from .number_bulk_job_action import NumberBulkJobAction
 from .number_bulk_job_results_item import NumberBulkJobResultsItem
@@ -1625,6 +1667,7 @@ from .ping_response_200_result_environment import PingResponse200ResultEnvironme
 from .place_reference import PlaceReference
 from .place_transit_blackhole_body import PlaceTransitBlackholeBody
 from .place_transit_blackhole_response_201 import PlaceTransitBlackholeResponse201
+from .plan_promotion import PlanPromotion
 from .port_in_request import PortInRequest
 from .port_in_request_account_type import PortInRequestAccountType
 from .port_in_request_authority_holder import PortInRequestAuthorityHolder
@@ -1780,6 +1823,7 @@ from .post_reserve_appointment_body_end_user_type import PostReserveAppointmentB
 from .post_reserve_appointment_body_service_restoration_sla import PostReserveAppointmentBodyServiceRestorationSLA
 from .post_reserve_appointment_body_site_access_building_type import PostReserveAppointmentBodySiteAccessBuildingType
 from .post_reserve_appointment_response_201 import PostReserveAppointmentResponse201
+from .post_residential_line_spend_cap_release_response_200 import PostResidentialLineSpendCapReleaseResponse200
 from .post_service_test_avc_body import PostServiceTestAvcBody
 from .post_service_test_avc_body_resync_type import PostServiceTestAvcBodyResyncType
 from .post_service_test_avc_body_technology import PostServiceTestAvcBodyTechnology
@@ -1879,6 +1923,14 @@ from .provisioning_layer_2_link_source import ProvisioningLayer2LinkSource
 from .provisioning_layer_2_tagging import ProvisioningLayer2Tagging
 from .provisioning_layer_2_tags import ProvisioningLayer2Tags
 from .provisioning_response import ProvisioningResponse
+from .psa_mapping import PsaMapping
+from .psa_mapping_charges import PsaMappingCharges
+from .psa_mapping_items_item import PsaMappingItemsItem
+from .psa_mapping_products import PsaMappingProducts
+from .psa_push import PsaPush
+from .psa_push_document_type import PsaPushDocumentType
+from .psa_push_state import PsaPushState
+from .psa_push_who_bills import PsaPushWhoBills
 from .publish_retail_plan_body import PublishRetailPlanBody
 from .publish_retail_plan_response_200 import PublishRetailPlanResponse200
 from .publish_retail_plan_response_200_result import PublishRetailPlanResponse200Result
@@ -1970,7 +2022,9 @@ from .reset_sandbox_response_200_result import ResetSandboxResponse200Result
 from .residential_line import ResidentialLine
 from .residential_line_plan import ResidentialLinePlan
 from .residential_line_settings import ResidentialLineSettings
+from .residential_line_settings_currency import ResidentialLineSettingsCurrency
 from .residential_line_settings_forwarding import ResidentialLineSettingsForwarding
+from .residential_line_settings_international_hold_type_0 import ResidentialLineSettingsInternationalHoldType0
 from .residential_line_status import ResidentialLineStatus
 from .residential_line_suspended_by_type_1 import ResidentialLineSuspendedByType1
 from .residential_line_suspended_by_type_2_type_1 import ResidentialLineSuspendedByType2Type1
@@ -2027,6 +2081,7 @@ from .retail_price_sourced import RetailPriceSourced
 from .retail_price_sourced_source import RetailPriceSourcedSource
 from .retail_reminder_schedule import RetailReminderSchedule
 from .retry_end_user_dispute_response_202 import RetryEndUserDisputeResponse202
+from .retry_psa_push_response_202 import RetryPsaPushResponse202
 from .reveal_end_user_contacts_response_200 import RevealEndUserContactsResponse200
 from .reveal_end_user_contacts_response_200_result import RevealEndUserContactsResponse200Result
 from .reveal_end_user_safety_record_safe_contacts_response_200 import RevealEndUserSafetyRecordSafeContactsResponse200
@@ -2051,9 +2106,15 @@ from .sandbox_receive_sms_body import SandboxReceiveSmsBody
 from .sandbox_receive_sms_response_202 import SandboxReceiveSmsResponse202
 from .sandbox_receive_sms_response_202_result import SandboxReceiveSmsResponse202Result
 from .sandbox_receive_sms_response_202_result_status import SandboxReceiveSmsResponse202ResultStatus
+from .save_psa_mapping_body import SavePsaMappingBody
+from .save_psa_mapping_body_charges import SavePsaMappingBodyCharges
+from .save_psa_mapping_body_products import SavePsaMappingBodyProducts
+from .save_psa_mapping_response_200 import SavePsaMappingResponse200
 from .search_available_numbers_block_size import SearchAvailableNumbersBlockSize
 from .search_available_numbers_response_200 import SearchAvailableNumbersResponse200
 from .search_available_numbers_type import SearchAvailableNumbersType
+from .search_psa_companies_response_200 import SearchPsaCompaniesResponse200
+from .search_psa_companies_response_200_results_item import SearchPsaCompaniesResponse200ResultsItem
 from .search_response_200 import SearchResponse200
 from .search_response_200_result_item import SearchResponse200ResultItem
 from .search_response_200_result_item_type import SearchResponse200ResultItemType
@@ -2137,6 +2198,11 @@ from .set_invoice_service_body import SetInvoiceServiceBody
 from .set_invoice_service_response_200 import SetInvoiceServiceResponse200
 from .set_invoice_service_service_type import SetInvoiceServiceServiceType
 from .set_number_sms_delivery_response_200 import SetNumberSmsDeliveryResponse200
+from .set_psa_who_bills_body import SetPsaWhoBillsBody
+from .set_psa_who_bills_body_who_bills import SetPsaWhoBillsBodyWhoBills
+from .set_psa_who_bills_response_200 import SetPsaWhoBillsResponse200
+from .set_psa_who_bills_response_200_result import SetPsaWhoBillsResponse200Result
+from .set_psa_who_bills_response_200_result_who_bills import SetPsaWhoBillsResponse200ResultWhoBills
 from .set_retail_default_markup_body import SetRetailDefaultMarkupBody
 from .set_retail_default_markup_body_markups_by_type import SetRetailDefaultMarkupBodyMarkupsByType
 from .set_retail_default_markup_response_200 import SetRetailDefaultMarkupResponse200
@@ -2243,6 +2309,9 @@ from .telemetry_related_service_referred_type import TelemetryRelatedServiceRefe
 from .telemetry_specification import TelemetrySpecification
 from .telemetry_specification_specification_type import TelemetrySpecificationSpecificationType
 from .telemetry_specification_type import TelemetrySpecificationType
+from .test_psa_connection_response_200 import TestPsaConnectionResponse200
+from .test_psa_connection_response_200_result import TestPsaConnectionResponse200Result
+from .test_psa_connection_response_200_result_status import TestPsaConnectionResponse200ResultStatus
 from .test_types_for_service import TestTypesForService
 from .tests_for_service import TestsForService
 from .ticket import Ticket
@@ -2299,6 +2368,8 @@ from .transit_cease_quote import TransitCeaseQuote
 from .transit_cease_quote_lines_item import TransitCeaseQuoteLinesItem
 from .transit_offering import TransitOffering
 from .transit_offering_handoff import TransitOfferingHandoff
+from .transit_offering_ports_item import TransitOfferingPortsItem
+from .transit_offering_ports_item_port_speed_mbps import TransitOfferingPortsItemPortSpeedMbps
 from .transit_order import TransitOrder
 from .transit_order_burst_policy import TransitOrderBurstPolicy
 from .transit_order_export_policy_type_1 import TransitOrderExportPolicyType1
@@ -2310,6 +2381,7 @@ from .transit_order_handoff_type_3_type_1 import TransitOrderHandoffType3Type1
 from .transit_order_mode import TransitOrderMode
 from .transit_order_offering_type_0 import TransitOrderOfferingType0
 from .transit_order_placed_via import TransitOrderPlacedVia
+from .transit_order_port_speed_mbps import TransitOrderPortSpeedMbps
 from .transit_order_service_type_0 import TransitOrderServiceType0
 from .transit_order_status import TransitOrderStatus
 from .transit_service import TransitService
@@ -2332,6 +2404,7 @@ from .trunk_ip_entry import TrunkIpEntry
 from .trunk_ip_entry_type import TrunkIpEntryType
 from .trunk_number_format import TrunkNumberFormat
 from .trunk_source_restrictions import TrunkSourceRestrictions
+from .unlink_psa_company_response_200 import UnlinkPsaCompanyResponse200
 from .unlink_xero_contact_response_200 import UnlinkXeroContactResponse200
 from .update_account_user_body import UpdateAccountUserBody
 from .update_account_user_body_role import UpdateAccountUserBodyRole
@@ -2399,6 +2472,7 @@ from .update_residential_line_response_200 import UpdateResidentialLineResponse2
 from .update_residential_line_settings_body import UpdateResidentialLineSettingsBody
 from .update_residential_line_settings_body_forwarding import UpdateResidentialLineSettingsBodyForwarding
 from .update_residential_line_settings_response_200 import UpdateResidentialLineSettingsResponse200
+from .update_residential_line_settings_response_200_calling_permissions_kept_item import UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem
 from .update_residential_line_voicemail_response_200 import UpdateResidentialLineVoicemailResponse200
 from .update_retail_invoice_settings_body import UpdateRetailInvoiceSettingsBody
 from .update_retail_invoice_settings_body_default_invoice_delivery import UpdateRetailInvoiceSettingsBodyDefaultInvoiceDelivery
@@ -2785,6 +2859,11 @@ __all__ = (
     "AccountInviteStatus",
     "AccountSecurity",
     "AccountSecuritySignInIpAllowlistItem",
+    "AccountServiceDegradation",
+    "AccountServiceDegradationPoisItem",
+    "AccountServiceDegradationUpdatesItem",
+    "AccountServiceDegradationUpdatesItemKind",
+    "AccountServiceDegradationUpdatesItemPoisItem",
     "AccountUser",
     "Action",
     "AddCreditAlertRecipientBody",
@@ -3020,6 +3099,9 @@ __all__ = (
     "CreateEndUserSafetyRecordBody",
     "CreateEndUserSafetyRecordBodyIdentifiedReason",
     "CreateEndUserSafetyRecordResponse201",
+    "CreateEndUsersFromPsaCompaniesBody",
+    "CreateEndUsersFromPsaCompaniesResponse201",
+    "CreateEndUsersFromPsaCompaniesResponse201Result",
     "CreateEndUsersFromXeroContactsBody",
     "CreateEndUsersFromXeroContactsResponse201",
     "CreateEndUsersFromXeroContactsResponse201Result",
@@ -3075,6 +3157,7 @@ __all__ = (
     "CreateTransitOrderBodyBurstPolicy",
     "CreateTransitOrderBodyExportPolicy",
     "CreateTransitOrderBodyMode",
+    "CreateTransitOrderBodyPortSpeedMbps",
     "CreateTransitOrderBodyRequestedPrefixV4Type1",
     "CreateTransitOrderBodyRequestedPrefixV4Type2Type1",
     "CreateTransitOrderBodyRequestedPrefixV4Type3Type1",
@@ -3124,12 +3207,18 @@ __all__ = (
     "DataOrderCreateEndUserTypeType3Type1",
     "DataOrderCreateInstall",
     "DataOrderCreateNewEndUser",
+    "DataOrderCreateNtdTypeType1",
+    "DataOrderCreateNtdTypeType2Type1",
+    "DataOrderCreateNtdTypeType3Type1",
     "DataOrderCreateTransferTypeType1",
     "DataOrderCreateTransferTypeType2Type1",
     "DataOrderCreateTransferTypeType3Type1",
     "DataOrderEventsItem",
     "DataOrderEventsItemKind",
     "DataOrderNetwork",
+    "DataOrderNtdTypeType1",
+    "DataOrderNtdTypeType2Type1",
+    "DataOrderNtdTypeType3Type1",
     "DataOrderPlanType0",
     "DataOrderPriceType0",
     "DataOrderStatus",
@@ -3185,6 +3274,7 @@ __all__ = (
     "DataServicePoiType0",
     "DataServiceQualification",
     "DataServiceQualificationAvailablePlansItem",
+    "DataServiceQualificationAvailablePlansItemDiscountType1",
     "DataServiceQualificationEnterpriseEthernetType0",
     "DataServiceQualificationNetwork",
     "DataServiceQualificationResourcesItem",
@@ -3201,6 +3291,9 @@ __all__ = (
     "DataServiceSuspensionSuspendedByType3Type1",
     "DataServiceUsage",
     "DataServiceUsageDaysItem",
+    "DataServiceUsageNoticesItem",
+    "DataServiceUsageNoticesItemMethod",
+    "DataServiceUsageNoticesItemTier",
     "DataSqBatch",
     "DataSqBatchCounts",
     "DataSqBatchRow",
@@ -3302,6 +3395,7 @@ __all__ = (
     "EndUserDisputeResolution",
     "EndUserDisputeStatus",
     "EndUserDisputeType",
+    "EndUserFromPsaCompany",
     "EndUserImport",
     "EndUserImportDetail",
     "EndUserImportDetailRowsItem",
@@ -3326,6 +3420,7 @@ __all__ = (
     "EndUserNoteAuthorType",
     "EndUserPortalAccess",
     "EndUserPortalAccessWaitingOnItem",
+    "EndUserPsaCompany",
     "EndUserRepresentative",
     "EndUserRepresentativeAuthoritiesItem",
     "EndUserRepresentativeKind",
@@ -3618,6 +3713,7 @@ __all__ = (
     "GetDataTagsResponse200ResultsItem",
     "GetDataUsageNetworkItem",
     "GetDataUsageResponse200",
+    "GetDegradationResponse200",
     "GetDelayedOrderResponse200",
     "GetDelayedOrderResponse200Result",
     "GetDelayedOrderResponse200ResultStatus",
@@ -3733,6 +3829,17 @@ __all__ = (
     "GetProductsTechType",
     "GetProductViaServiceResponse200",
     "GetProvisioningResponse200",
+    "GetPsaMappingResponse200",
+    "GetPsaStatusResponse200",
+    "GetPsaStatusResponse200Result",
+    "GetPsaStatusResponse200ResultCounts",
+    "GetPsaStatusResponse200ResultProvidersItem",
+    "GetPsaStatusResponse200ResultStatusType1",
+    "GetPsaStatusResponse200ResultStatusType2Type1",
+    "GetPsaStatusResponse200ResultStatusType3Type1",
+    "GetPsaStatusResponse200ResultWhoBillsType1",
+    "GetPsaStatusResponse200ResultWhoBillsType2Type1",
+    "GetPsaStatusResponse200ResultWhoBillsType3Type1",
     "GetQualifyRestorationSlaResponse200",
     "GetQuoteResponse200",
     "GetRecentlyDisconnectedProductsProductType",
@@ -3886,6 +3993,8 @@ __all__ = (
     "Layer2Destination",
     "Layer2DestinationCarriersItem",
     "Layer2DestinationPortState",
+    "LinkPsaCompanyBody",
+    "LinkPsaCompanyResponse200",
     "LinkXeroContactBody",
     "LinkXeroContactResponse200",
     "ListAccountCallRatesFormat",
@@ -3937,6 +4046,9 @@ __all__ = (
     "ListDataOrderDelegationsResponse200",
     "ListDataSqBatchesResponse200",
     "ListDataSqBatchesSort",
+    "ListDegradationsResponse200",
+    "ListDegradationsSort",
+    "ListDegradationsStatusItem",
     "ListEmergencyAddressesResponse200",
     "ListEmergencyAddressesSort",
     "ListEndUserChargesResponse200",
@@ -4022,6 +4134,8 @@ __all__ = (
     "ListProducts",
     "ListProductsFilter",
     "ListProductsFilterProductType",
+    "ListPsaPushesResponse200",
+    "ListPsaPushesState",
     "ListQuotesDirection",
     "ListQuotesResponse200",
     "ListQuotesSort",
@@ -4101,6 +4215,7 @@ __all__ = (
     "NetworkOutageYourAffectedServicesType0ItemCategory",
     "NfasProductOrderRequest",
     "NfasProductOrderRequestFromPortId",
+    "NfasProductOrderRequestNtdType",
     "NfasProductOrderRequestOverlapPeriod",
     "NfasProductOrderRequestTransferType",
     "NfasProductOrderRequestUnidPortIdType1",
@@ -4119,6 +4234,7 @@ __all__ = (
     "NotificationPreferencesPreferencesItem",
     "NotificationSettings",
     "NotificationSettingsUsageNotifications",
+    "NtdType",
     "NumberBulkJob",
     "NumberBulkJobAction",
     "NumberBulkJobResultsItem",
@@ -4401,6 +4517,7 @@ __all__ = (
     "PlaceReference",
     "PlaceTransitBlackholeBody",
     "PlaceTransitBlackholeResponse201",
+    "PlanPromotion",
     "PortalBranding",
     "PortalBrandingEmailLogoPosition",
     "PortalBrandingLogos",
@@ -4556,6 +4673,7 @@ __all__ = (
     "PostReserveAppointmentBodyServiceRestorationSLA",
     "PostReserveAppointmentBodySiteAccessBuildingType",
     "PostReserveAppointmentResponse201",
+    "PostResidentialLineSpendCapReleaseResponse200",
     "PostServiceTestAvcBody",
     "PostServiceTestAvcBodyResyncType",
     "PostServiceTestAvcBodyTechnology",
@@ -4655,6 +4773,14 @@ __all__ = (
     "ProvisioningLayer2Tagging",
     "ProvisioningLayer2Tags",
     "ProvisioningResponse",
+    "PsaMapping",
+    "PsaMappingCharges",
+    "PsaMappingItemsItem",
+    "PsaMappingProducts",
+    "PsaPush",
+    "PsaPushDocumentType",
+    "PsaPushState",
+    "PsaPushWhoBills",
     "PublishRetailPlanBody",
     "PublishRetailPlanResponse200",
     "PublishRetailPlanResponse200Result",
@@ -4744,7 +4870,9 @@ __all__ = (
     "ResidentialLine",
     "ResidentialLinePlan",
     "ResidentialLineSettings",
+    "ResidentialLineSettingsCurrency",
     "ResidentialLineSettingsForwarding",
+    "ResidentialLineSettingsInternationalHoldType0",
     "ResidentialLineStatus",
     "ResidentialLineSuspendedByType1",
     "ResidentialLineSuspendedByType2Type1",
@@ -4803,6 +4931,7 @@ __all__ = (
     "RetailPriceSourcedSource",
     "RetailReminderSchedule",
     "RetryEndUserDisputeResponse202",
+    "RetryPsaPushResponse202",
     "RevealEndUserContactsResponse200",
     "RevealEndUserContactsResponse200Result",
     "RevealEndUserSafetyRecordSafeContactsResponse200",
@@ -4827,9 +4956,15 @@ __all__ = (
     "SandboxReceiveSmsResponse202",
     "SandboxReceiveSmsResponse202Result",
     "SandboxReceiveSmsResponse202ResultStatus",
+    "SavePsaMappingBody",
+    "SavePsaMappingBodyCharges",
+    "SavePsaMappingBodyProducts",
+    "SavePsaMappingResponse200",
     "SearchAvailableNumbersBlockSize",
     "SearchAvailableNumbersResponse200",
     "SearchAvailableNumbersType",
+    "SearchPsaCompaniesResponse200",
+    "SearchPsaCompaniesResponse200ResultsItem",
     "SearchResponse200",
     "SearchResponse200ResultItem",
     "SearchResponse200ResultItemType",
@@ -4913,6 +5048,11 @@ __all__ = (
     "SetInvoiceServiceResponse200",
     "SetInvoiceServiceServiceType",
     "SetNumberSmsDeliveryResponse200",
+    "SetPsaWhoBillsBody",
+    "SetPsaWhoBillsBodyWhoBills",
+    "SetPsaWhoBillsResponse200",
+    "SetPsaWhoBillsResponse200Result",
+    "SetPsaWhoBillsResponse200ResultWhoBills",
     "SetRetailDefaultMarkupBody",
     "SetRetailDefaultMarkupBodyMarkupsByType",
     "SetRetailDefaultMarkupResponse200",
@@ -5019,6 +5159,9 @@ __all__ = (
     "TelemetrySpecification",
     "TelemetrySpecificationSpecificationType",
     "TelemetrySpecificationType",
+    "TestPsaConnectionResponse200",
+    "TestPsaConnectionResponse200Result",
+    "TestPsaConnectionResponse200ResultStatus",
     "TestsForService",
     "TestTypesForService",
     "Ticket",
@@ -5075,6 +5218,8 @@ __all__ = (
     "TransitCeaseQuoteLinesItem",
     "TransitOffering",
     "TransitOfferingHandoff",
+    "TransitOfferingPortsItem",
+    "TransitOfferingPortsItemPortSpeedMbps",
     "TransitOrder",
     "TransitOrderBurstPolicy",
     "TransitOrderExportPolicyType1",
@@ -5086,6 +5231,7 @@ __all__ = (
     "TransitOrderMode",
     "TransitOrderOfferingType0",
     "TransitOrderPlacedVia",
+    "TransitOrderPortSpeedMbps",
     "TransitOrderServiceType0",
     "TransitOrderStatus",
     "TransitService",
@@ -5108,6 +5254,7 @@ __all__ = (
     "TrunkIpEntryType",
     "TrunkNumberFormat",
     "TrunkSourceRestrictions",
+    "UnlinkPsaCompanyResponse200",
     "UnlinkXeroContactResponse200",
     "UpdateAccountUserBody",
     "UpdateAccountUserBodyRole",
@@ -5175,6 +5322,7 @@ __all__ = (
     "UpdateResidentialLineSettingsBody",
     "UpdateResidentialLineSettingsBodyForwarding",
     "UpdateResidentialLineSettingsResponse200",
+    "UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem",
     "UpdateResidentialLineVoicemailResponse200",
     "UpdateRetailInvoiceSettingsBody",
     "UpdateRetailInvoiceSettingsBodyDefaultInvoiceDelivery",

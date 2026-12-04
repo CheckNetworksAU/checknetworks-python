@@ -110,7 +110,10 @@ def sync_detailed(
      >**Required Scope(s):** voice:read
 
     Returns the line's call forwarding, Do Not Disturb, anonymous call
-    reject and call waiting, and the kinds of number it may call.
+    reject and call waiting, and the kinds of number it may call. It also
+    returns the line's calling limits and any hold on its calls: its
+    international call limit and hold, the countries it may call, and its
+    daily spend cap with today's spend.
 
     Args:
         username (str):
@@ -146,7 +149,10 @@ def sync(
      >**Required Scope(s):** voice:read
 
     Returns the line's call forwarding, Do Not Disturb, anonymous call
-    reject and call waiting, and the kinds of number it may call.
+    reject and call waiting, and the kinds of number it may call. It also
+    returns the line's calling limits and any hold on its calls: its
+    international call limit and hold, the countries it may call, and its
+    daily spend cap with today's spend.
 
     Args:
         username (str):
@@ -177,7 +183,10 @@ async def asyncio_detailed(
      >**Required Scope(s):** voice:read
 
     Returns the line's call forwarding, Do Not Disturb, anonymous call
-    reject and call waiting, and the kinds of number it may call.
+    reject and call waiting, and the kinds of number it may call. It also
+    returns the line's calling limits and any hold on its calls: its
+    international call limit and hold, the countries it may call, and its
+    daily spend cap with today's spend.
 
     Args:
         username (str):
@@ -213,7 +222,10 @@ async def asyncio(
      >**Required Scope(s):** voice:read
 
     Returns the line's call forwarding, Do Not Disturb, anonymous call
-    reject and call waiting, and the kinds of number it may call.
+    reject and call waiting, and the kinds of number it may call. It also
+    returns the line's calling limits and any hold on its calls: its
+    international call limit and hold, the countries it may call, and its
+    daily spend cap with today's spend.
 
     Args:
         username (str):

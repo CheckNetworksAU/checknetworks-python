@@ -48,7 +48,9 @@ class TicketCreateRequest:
                 continue tracing their own end customer. We raise both of these, and they
                 appear on your tickets. An integration that filters the list must expect
                 them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
-                spoofed number, reported by you or your customer.
+                spoofed number, reported by you or your customer. `feedback` is feedback
+                or a complaint about us. The category does not by itself make the ticket a
+                complaint: we flag one that is.
             body (str): The opening message, as Markdown.
             priority (TicketCreateRequestPriority | Unset):  Default: 'normal'.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves

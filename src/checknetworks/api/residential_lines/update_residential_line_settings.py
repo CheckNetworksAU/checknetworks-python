@@ -134,8 +134,19 @@ def sync_detailed(
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
     The change reaches the line within a minute. The portal and the end
-    user's star codes see the same settings. You cannot change
-    `callingPermissions` here.
+    user's star codes see the same settings.
+
+    `callingPermissions` is the line's call barring. Send it to replace the
+    line's list, with any class, as on a trunk. Leave it out to keep the
+    barring as it is.
+
+    The line's calling limits are set here too, as on a trunk:
+    `maxInternational`, `allowedCountries` and `dailySpendCapExGst`. Send
+    `maxInternational` in the same request that adds `International`. A
+    request with only these and `callingPermissions` changes nothing else.
+
+    Everything is checked before anything is saved, so a `422` changes
+    nothing.
 
     Args:
         username (str):
@@ -179,8 +190,19 @@ def sync(
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
     The change reaches the line within a minute. The portal and the end
-    user's star codes see the same settings. You cannot change
-    `callingPermissions` here.
+    user's star codes see the same settings.
+
+    `callingPermissions` is the line's call barring. Send it to replace the
+    line's list, with any class, as on a trunk. Leave it out to keep the
+    barring as it is.
+
+    The line's calling limits are set here too, as on a trunk:
+    `maxInternational`, `allowedCountries` and `dailySpendCapExGst`. Send
+    `maxInternational` in the same request that adds `International`. A
+    request with only these and `callingPermissions` changes nothing else.
+
+    Everything is checked before anything is saved, so a `422` changes
+    nothing.
 
     Args:
         username (str):
@@ -219,8 +241,19 @@ async def asyncio_detailed(
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
     The change reaches the line within a minute. The portal and the end
-    user's star codes see the same settings. You cannot change
-    `callingPermissions` here.
+    user's star codes see the same settings.
+
+    `callingPermissions` is the line's call barring. Send it to replace the
+    line's list, with any class, as on a trunk. Leave it out to keep the
+    barring as it is.
+
+    The line's calling limits are set here too, as on a trunk:
+    `maxInternational`, `allowedCountries` and `dailySpendCapExGst`. Send
+    `maxInternational` in the same request that adds `International`. A
+    request with only these and `callingPermissions` changes nothing else.
+
+    Everything is checked before anything is saved, so a `422` changes
+    nothing.
 
     Args:
         username (str):
@@ -264,8 +297,19 @@ async def asyncio(
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
     The change reaches the line within a minute. The portal and the end
-    user's star codes see the same settings. You cannot change
-    `callingPermissions` here.
+    user's star codes see the same settings.
+
+    `callingPermissions` is the line's call barring. Send it to replace the
+    line's list, with any class, as on a trunk. Leave it out to keep the
+    barring as it is.
+
+    The line's calling limits are set here too, as on a trunk:
+    `maxInternational`, `allowedCountries` and `dailySpendCapExGst`. Send
+    `maxInternational` in the same request that adds `International`. A
+    request with only these and `callingPermissions` changes nothing else.
+
+    Everything is checked before anything is saved, so a `422` changes
+    nothing.
 
     Args:
         username (str):

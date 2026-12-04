@@ -103,12 +103,12 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
 
 
 
-        return response_501
+        return response_502
 
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
@@ -141,13 +141,20 @@ def sync_detailed(
 ) -> Response[Error | PostServiceTestOvcResponse200]:
     """ Request nbn™ run a test for an Enterprise Ethernet (OVC #)
 
-     **🚧 Coming Soon — not yet available.**
+     >**Required Scope(s):** data:update
 
-    >**Required Scope(s):** data:update
+    Limit: 30 per minute for the account (carrier write).
 
-    You can build your systems against this API before the official release.
-    To try a call without reaching the carrier, use the
-    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
+    Asks nbn™ to run a diagnostic test against an Enterprise Ethernet
+    service, by its OVC. The OVC must be one of your own Enterprise Ethernet
+    services: any other reference answers 404. Get the results from the
+    /diagnostics/{testRef} endpoint. You do not need to poll. A webhook
+    subscribed to `diagnostic.completed` gets the result when the test
+    finishes.
+
+    Every request here reaches nbn™. An EE UNI-E Port Reset drops the end
+    user's service while it runs, and an EE Loopback or an EE NPT Statistical
+    puts test traffic on it.
 
     Args:
         idempotency_key (str | Unset):
@@ -183,13 +190,20 @@ def sync(
 ) -> Error | PostServiceTestOvcResponse200 | None:
     """ Request nbn™ run a test for an Enterprise Ethernet (OVC #)
 
-     **🚧 Coming Soon — not yet available.**
+     >**Required Scope(s):** data:update
 
-    >**Required Scope(s):** data:update
+    Limit: 30 per minute for the account (carrier write).
 
-    You can build your systems against this API before the official release.
-    To try a call without reaching the carrier, use the
-    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
+    Asks nbn™ to run a diagnostic test against an Enterprise Ethernet
+    service, by its OVC. The OVC must be one of your own Enterprise Ethernet
+    services: any other reference answers 404. Get the results from the
+    /diagnostics/{testRef} endpoint. You do not need to poll. A webhook
+    subscribed to `diagnostic.completed` gets the result when the test
+    finishes.
+
+    Every request here reaches nbn™. An EE UNI-E Port Reset drops the end
+    user's service while it runs, and an EE Loopback or an EE NPT Statistical
+    puts test traffic on it.
 
     Args:
         idempotency_key (str | Unset):
@@ -220,13 +234,20 @@ async def asyncio_detailed(
 ) -> Response[Error | PostServiceTestOvcResponse200]:
     """ Request nbn™ run a test for an Enterprise Ethernet (OVC #)
 
-     **🚧 Coming Soon — not yet available.**
+     >**Required Scope(s):** data:update
 
-    >**Required Scope(s):** data:update
+    Limit: 30 per minute for the account (carrier write).
 
-    You can build your systems against this API before the official release.
-    To try a call without reaching the carrier, use the
-    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
+    Asks nbn™ to run a diagnostic test against an Enterprise Ethernet
+    service, by its OVC. The OVC must be one of your own Enterprise Ethernet
+    services: any other reference answers 404. Get the results from the
+    /diagnostics/{testRef} endpoint. You do not need to poll. A webhook
+    subscribed to `diagnostic.completed` gets the result when the test
+    finishes.
+
+    Every request here reaches nbn™. An EE UNI-E Port Reset drops the end
+    user's service while it runs, and an EE Loopback or an EE NPT Statistical
+    puts test traffic on it.
 
     Args:
         idempotency_key (str | Unset):
@@ -262,13 +283,20 @@ async def asyncio(
 ) -> Error | PostServiceTestOvcResponse200 | None:
     """ Request nbn™ run a test for an Enterprise Ethernet (OVC #)
 
-     **🚧 Coming Soon — not yet available.**
+     >**Required Scope(s):** data:update
 
-    >**Required Scope(s):** data:update
+    Limit: 30 per minute for the account (carrier write).
 
-    You can build your systems against this API before the official release.
-    To try a call without reaching the carrier, use the
-    [sandbox](https://api.checknetworks.tools/docs/start/sandbox/).
+    Asks nbn™ to run a diagnostic test against an Enterprise Ethernet
+    service, by its OVC. The OVC must be one of your own Enterprise Ethernet
+    services: any other reference answers 404. Get the results from the
+    /diagnostics/{testRef} endpoint. You do not need to poll. A webhook
+    subscribed to `diagnostic.completed` gets the result when the test
+    finishes.
+
+    Every request here reaches nbn™. An EE UNI-E Port Reset drops the end
+    user's service while it runs, and an EE Loopback or an EE NPT Statistical
+    puts test traffic on it.
 
     Args:
         idempotency_key (str | Unset):

@@ -63,7 +63,9 @@ class Ticket:
                 continue tracing their own end customer. We raise both of these, and they
                 appear on your tickets. An integration that filters the list must expect
                 them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
-                spoofed number, reported by you or your customer.
+                spoofed number, reported by you or your customer. `feedback` is feedback
+                or a complaint about us. The category does not by itself make the ticket a
+                complaint: we flag one that is.
             related_service (None | TicketSummaryRelatedServiceType0): What the ticket is linked to, by the same public
                 reference `POST /tickets` takes. That is a data service's PRI (its AVC when it has none), a trunk's SIP username
                 (its id when it has none), a number in E.164 without the `+`, or an invoice number. Null when the ticket is

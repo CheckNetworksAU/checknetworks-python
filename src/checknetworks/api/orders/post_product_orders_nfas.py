@@ -186,6 +186,7 @@ def sync_detailed(
      - `port_not_free` the Port carries a service — transfer it, or choose a free Port
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
+     - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
      - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
     accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
@@ -292,6 +293,7 @@ def sync(
      - `port_not_free` the Port carries a service — transfer it, or choose a free Port
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
+     - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
      - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
     accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
@@ -393,6 +395,7 @@ async def asyncio_detailed(
      - `port_not_free` the Port carries a service — transfer it, or choose a free Port
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
+     - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
      - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
     accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
@@ -499,6 +502,7 @@ async def asyncio(
      - `port_not_free` the Port carries a service — transfer it, or choose a free Port
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
+     - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
      - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
     accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port

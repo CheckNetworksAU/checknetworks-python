@@ -35,64 +35,80 @@ T = TypeVar("T", bound="PatchModifyProductBody")
 class PatchModifyProductBody:
     """ 
         Attributes:
-            product_sku (str | Unset): (Optional) The SKU of the Bandwidth Product to change to. We
-                ignore it if empty.
-                For Example: "NBN-BW-TC4-100_20-FTN"
-            service_restoration_sla (str | Unset): (Optional) The SKU of the Service Restoration SLA to change to. We ignore
-                it if empty.
+            product_sku (str): The SKU of the Bandwidth Product to change to, from
+                GET /data/services/{ref}/speed-change.
+                For Example: "NBN-BW-TC4-L2-100_40-FTP"
+            service_restoration_sla (str | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+                (Optional) The SKU of the Service Restoration SLA to change to. We ignore it if empty.
                 A Premium or Enhanced SLA costs extra.
                 You cannot set an Enhanced SLA for a (NWAS) Fixed Wireless service, or for a residential-grade bandwidth.
                 For Example: "NBN-SLA-TC4-STD"
-            stability_profile (PatchModifyProductBodyStabilityProfile | Unset): (Optional, NCAS (FTTN/FTTB) only) The
-                stability profile to use. We ignore it if empty.
+            stability_profile (PatchModifyProductBodyStabilityProfile | Unset): **🚧 Coming Soon — not yet available.** A
+                value is `422`.
+                (Optional, NCAS (FTTN/FTTB) only) The stability profile to use. We ignore it if empty.
                 For Example: "Stable"
-            vlan_id (int | Unset): (Optional) Changes the VLAN ID the CPE must supply to the UNI
+            vlan_id (int | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+
+                (Optional) Changes the VLAN ID the CPE must supply to the UNI
                 Port. It applies to Tagged services only. We ignore it if
                 empty.
                 For Example: "100"
-            wiring_isolation (bool | Unset): (Optional, NCAS (FTTC) only) Requests Wiring Isolation.
+            wiring_isolation (bool | Unset): **🚧 Coming Soon — not yet available.** `true` is `422`.
+                (Optional, NCAS (FTTC) only) Requests Wiring Isolation.
                 You cannot modify any other attribute in this order. You must send a Standard Install `appointmentRef`. Default:
                 False.
-            appointment_ref (str | Unset): (Optional) The nbn Appointment Ref # of an appointment this modification needs.
+            appointment_ref (str | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+                (Optional) The nbn Appointment Ref # of an appointment this modification needs.
                 You must send it for the following:
                  -  FTTC where `wiringIsolation` is true
                  -  FTTP for Hyperfast NTD replacement via NBN Co Install
                  -  HFC for Hyperfast NTD replacement via NBN Co Install
                  -  FW for FW HST NTD replacement via NBN Co Install
-            end_user_ref (str | Unset): (Optional, NFAS/NCAS only) Changes the End User for this service.
+            end_user_ref (str | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+
+                (Optional, NFAS/NCAS only) Changes the End User for this service.
                 For example, "EUP000000000001"
-            customer_required_date (datetime.date | Unset): (Optional) Changes the Customer Required Date for this order.
+            customer_required_date (datetime.date | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+
+                (Optional) Changes the Customer Required Date for this order.
                 Date format: "YYYY-MM-DD"
                 It applies to NTD replacement orders with delivery details only.
-            remove_battery_backup (bool | Unset): (Optional, NFAS only) Send "true" to disable the Battery Backup for this
-                Product Instance. We ignore "false".
+            remove_battery_backup (bool | Unset): **🚧 Coming Soon — not yet available.** `true` is `422`.
+                (Optional, NFAS only) Send "true" to disable the Battery Backup for this Product Instance. We ignore "false".
                 You need Informed Consent from the End User first.
                  Default: False.
-            installation_workforce (PatchModifyProductBodyInstallationWorkforce | Unset): (Conditional, NHAS only) The
-                Installation Workforce for the network shortfall and missing devices.
+            installation_workforce (PatchModifyProductBodyInstallationWorkforce | Unset): **🚧 Coming Soon — not yet
+                available.** A value is `422`.
+                (Conditional, NHAS only) The Installation Workforce for the network shortfall and missing devices.
                 Do not send it for HFC SC24 orders against an existing NTD.
                 If a device needs installing, we prefer "NBN Co Install".
-            ntd_mac_address (str | Unset): (Conditional, NHAS only) The MAC Address of the existing NTD.
+            ntd_mac_address (str | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+                (Conditional, NHAS only) The MAC Address of the existing NTD.
                 Send it if `installationWorkforce` is "RSP Install" or "RSP Install End User". Do not send it if
                 `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
-            ntd_serial_number (str | Unset): (Conditional, NHAS only) The Serial Number of the existing NTD.
+            ntd_serial_number (str | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+                (Conditional, NHAS only) The Serial Number of the existing NTD.
                 Send it if `installationWorkforce` is "RSP Install" or "RSP Install End User". Do not send it if
                 `installationWorkforce` is "NBN Co Install" or "NBN Co Install End User".
-            ntd_type (PatchModifyProductBodyNtdType | Unset): (Optional, NFAS Residential Hyperfast Uplift only) The type of
-                new Hyperfast NTD to upgrade to.
+            ntd_type (PatchModifyProductBodyNtdType | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+                (Optional, NFAS Residential Hyperfast Uplift only) The type of new Hyperfast NTD to upgrade to.
                  - "1_PORT" - default option
                  - "4_PORT" - additional upgrade fee may apply
-            port_id (PatchModifyProductBodyPortId | Unset): (Optional, NFAS only) Moves the service to a different UNI
+            port_id (PatchModifyProductBodyPortId | Unset): **🚧 Coming Soon — not yet available.** A value is `422`.
+
+                (Optional, NFAS only) Moves the service to a different UNI
                 Port on the NTD. It does not apply to a V3 (1_PORT) NTD.
                 The new Port cannot be zero (0), "Used" or reserved.
-            speed_and_duplex (PatchModifyProductBodySpeedAndDuplex | Unset): (Optional, older NFAS only) It does not apply
-                to services with V13, V14 or newer Product Templates.
-            after_hours (bool | Unset): For EEAS (Enterprise Ethernet) products only. Asks for this Modify Order to be
-                processed after standard business hours.
+            speed_and_duplex (PatchModifyProductBodySpeedAndDuplex | Unset): **🚧 Coming Soon — not yet available.** A value
+                is `422`.
+                (Optional, older NFAS only) It does not apply to services with V13, V14 or newer Product Templates.
+            after_hours (bool | Unset): **🚧 Coming Soon — not yet available.** `true` is `422`.
+                For EEAS (Enterprise Ethernet) products only. Asks for this Modify Order to be processed after standard business
+                hours.
                  Default: False.
      """
 
-    product_sku: str | Unset = UNSET
+    product_sku: str
     service_restoration_sla: str | Unset = UNSET
     stability_profile: PatchModifyProductBodyStabilityProfile | Unset = UNSET
     vlan_id: int | Unset = UNSET
@@ -168,9 +184,8 @@ class PatchModifyProductBody:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "productSku": product_sku,
         })
-        if product_sku is not UNSET:
-            field_dict["productSku"] = product_sku
         if service_restoration_sla is not UNSET:
             field_dict["serviceRestorationSla"] = service_restoration_sla
         if stability_profile is not UNSET:
@@ -209,7 +224,7 @@ class PatchModifyProductBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        product_sku = d.pop("productSku", UNSET)
+        product_sku = d.pop("productSku")
 
         service_restoration_sla = d.pop("serviceRestorationSla", UNSET)
 

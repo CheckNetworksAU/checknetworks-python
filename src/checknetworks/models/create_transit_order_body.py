@@ -14,6 +14,8 @@ from ..models.create_transit_order_body_export_policy import check_create_transi
 from ..models.create_transit_order_body_export_policy import CreateTransitOrderBodyExportPolicy
 from ..models.create_transit_order_body_mode import check_create_transit_order_body_mode
 from ..models.create_transit_order_body_mode import CreateTransitOrderBodyMode
+from ..models.create_transit_order_body_port_speed_mbps import check_create_transit_order_body_port_speed_mbps
+from ..models.create_transit_order_body_port_speed_mbps import CreateTransitOrderBodyPortSpeedMbps
 from ..models.create_transit_order_body_requested_prefix_v4_type_1 import check_create_transit_order_body_requested_prefix_v4_type_1
 from ..models.create_transit_order_body_requested_prefix_v4_type_1 import CreateTransitOrderBodyRequestedPrefixV4Type1
 from ..models.create_transit_order_body_requested_prefix_v4_type_2_type_1 import check_create_transit_order_body_requested_prefix_v4_type_2_type_1
@@ -42,6 +44,8 @@ class CreateTransitOrderBody:
             offering_id (UUID): The delivery option's `id`, from `GET /transit/offerings`.
             mode (CreateTransitOrderBodyMode):
             commit_mbps (int):  Example: 500.
+            port_speed_mbps (CreateTransitOrderBodyPortSpeedMbps | Unset): The port to hand the service over on. 10G is
+                included; a faster one is billed monthly. Default: 10000.
             burst_policy (CreateTransitOrderBodyBurstPolicy | Unset):  Default: 'none'.
             requested_prefix_v4 (CreateTransitOrderBodyRequestedPrefixV4Type1 |
                 CreateTransitOrderBodyRequestedPrefixV4Type2Type1 | CreateTransitOrderBodyRequestedPrefixV4Type3Type1 | None |
@@ -70,6 +74,7 @@ class CreateTransitOrderBody:
     offering_id: UUID
     mode: CreateTransitOrderBodyMode
     commit_mbps: int
+    port_speed_mbps: CreateTransitOrderBodyPortSpeedMbps | Unset = 10000
     burst_policy: CreateTransitOrderBodyBurstPolicy | Unset = 'none'
     requested_prefix_v4: CreateTransitOrderBodyRequestedPrefixV4Type1 | CreateTransitOrderBodyRequestedPrefixV4Type2Type1 | CreateTransitOrderBodyRequestedPrefixV4Type3Type1 | None | Unset = UNSET
     peer_asn: int | None | Unset = UNSET
@@ -92,6 +97,11 @@ class CreateTransitOrderBody:
         mode: str = self.mode
 
         commit_mbps = self.commit_mbps
+
+        port_speed_mbps: int | Unset = UNSET
+        if not isinstance(self.port_speed_mbps, Unset):
+            port_speed_mbps = self.port_speed_mbps
+
 
         burst_policy: str | Unset = UNSET
         if not isinstance(self.burst_policy, Unset):
@@ -165,6 +175,8 @@ class CreateTransitOrderBody:
             "mode": mode,
             "commitMbps": commit_mbps,
         })
+        if port_speed_mbps is not UNSET:
+            field_dict["portSpeedMbps"] = port_speed_mbps
         if burst_policy is not UNSET:
             field_dict["burstPolicy"] = burst_policy
         if requested_prefix_v4 is not UNSET:
@@ -203,6 +215,16 @@ class CreateTransitOrderBody:
 
 
         commit_mbps = d.pop("commitMbps")
+
+        _port_speed_mbps = d.pop("portSpeedMbps", UNSET)
+        port_speed_mbps: CreateTransitOrderBodyPortSpeedMbps | Unset
+        if isinstance(_port_speed_mbps,  Unset):
+            port_speed_mbps = UNSET
+        else:
+            port_speed_mbps = check_create_transit_order_body_port_speed_mbps(_port_speed_mbps)
+
+
+
 
         _burst_policy = d.pop("burstPolicy", UNSET)
         burst_policy: CreateTransitOrderBodyBurstPolicy | Unset
@@ -346,6 +368,7 @@ class CreateTransitOrderBody:
             offering_id=offering_id,
             mode=mode,
             commit_mbps=commit_mbps,
+            port_speed_mbps=port_speed_mbps,
             burst_policy=burst_policy,
             requested_prefix_v4=requested_prefix_v4,
             peer_asn=peer_asn,

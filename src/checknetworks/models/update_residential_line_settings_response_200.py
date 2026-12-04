@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.update_residential_line_settings_response_200_calling_permissions_kept_item import check_update_residential_line_settings_response_200_calling_permissions_kept_item
+from ..models.update_residential_line_settings_response_200_calling_permissions_kept_item import UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -29,9 +31,13 @@ class UpdateResidentialLineSettingsResponse200:
             result (ResidentialLineSettings | Unset): A residential line's call settings. Its end user can change the same
                 settings from the phone with star codes. They are *72 and *73 for forwarding, and *78 and *79 for Do Not
                 Disturb.
+            calling_permissions_kept (list[UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem] | Unset):
+                Present only when `callingPermissions` left out a class that is always on. The line keeps it, because 000 and
+                freecall are never barred.
      """
 
     result: ResidentialLineSettings | Unset = UNSET
+    calling_permissions_kept: list[UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,6 +50,15 @@ class UpdateResidentialLineSettingsResponse200:
         if not isinstance(self.result, Unset):
             result = self.result.to_dict()
 
+        calling_permissions_kept: list[str] | Unset = UNSET
+        if not isinstance(self.calling_permissions_kept, Unset):
+            calling_permissions_kept = []
+            for calling_permissions_kept_item_data in self.calling_permissions_kept:
+                calling_permissions_kept_item: str = calling_permissions_kept_item_data
+                calling_permissions_kept.append(calling_permissions_kept_item)
+
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -51,6 +66,8 @@ class UpdateResidentialLineSettingsResponse200:
         })
         if result is not UNSET:
             field_dict["result"] = result
+        if calling_permissions_kept is not UNSET:
+            field_dict["callingPermissionsKept"] = calling_permissions_kept
 
         return field_dict
 
@@ -70,8 +87,21 @@ class UpdateResidentialLineSettingsResponse200:
 
 
 
+        _calling_permissions_kept = d.pop("callingPermissionsKept", UNSET)
+        calling_permissions_kept: list[UpdateResidentialLineSettingsResponse200CallingPermissionsKeptItem] | Unset = UNSET
+        if _calling_permissions_kept is not UNSET:
+            calling_permissions_kept = []
+            for calling_permissions_kept_item_data in _calling_permissions_kept:
+                calling_permissions_kept_item = check_update_residential_line_settings_response_200_calling_permissions_kept_item(calling_permissions_kept_item_data)
+
+
+
+                calling_permissions_kept.append(calling_permissions_kept_item)
+
+
         update_residential_line_settings_response_200 = cls(
             result=result,
+            calling_permissions_kept=calling_permissions_kept,
         )
 
 
