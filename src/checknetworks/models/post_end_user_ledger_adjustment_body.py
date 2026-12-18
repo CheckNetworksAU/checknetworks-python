@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
 
 
 
@@ -24,10 +26,13 @@ class PostEndUserLedgerAdjustmentBody:
         Attributes:
             amount (str): Signed, inc. GST, as a dollar string. Not zero. Example: -12.50.
             reason (str):
+            invoice (None | str | Unset): For a credit only: the id of the end user's invoice to credit. Without it, the
+                credit goes against their oldest invoice with an amount still uncredited.
      """
 
     amount: str
     reason: str
+    invoice: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -39,6 +44,12 @@ class PostEndUserLedgerAdjustmentBody:
 
         reason = self.reason
 
+        invoice: None | str | Unset
+        if isinstance(self.invoice, Unset):
+            invoice = UNSET
+        else:
+            invoice = self.invoice
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,6 +57,8 @@ class PostEndUserLedgerAdjustmentBody:
             "amount": amount,
             "reason": reason,
         })
+        if invoice is not UNSET:
+            field_dict["invoice"] = invoice
 
         return field_dict
 
@@ -58,9 +71,20 @@ class PostEndUserLedgerAdjustmentBody:
 
         reason = d.pop("reason")
 
+        def _parse_invoice(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        invoice = _parse_invoice(d.pop("invoice", UNSET))
+
+
         post_end_user_ledger_adjustment_body = cls(
             amount=amount,
             reason=reason,
+            invoice=invoice,
         )
 
 

@@ -41,8 +41,9 @@ class TicketSummary:
                 endpoints. Example: INC-7K3F9Q.
             subject (str):  Example: Service down at Head Office.
             status (TicketSummaryStatus): `open` and `pending` are active states. `resolved` and `closed` are closed out.
-                `pending` means we are waiting for your reply, and the response time clock is stopped until you reply. Replying
-                to a resolved or closed ticket re-opens it.
+                `pending` means we are waiting for your reply (the portal and our emails show it as Awaiting Your Reply), and
+                the response time clock is stopped until you reply. Replying to a resolved ticket re-opens it. Replying to a
+                closed ticket opens a new ticket linked to it.
             priority (TicketSummaryPriority):
             category (TicketCategory): The ticket's category. It says what kind of work the ticket is. We use it
                 for routing, and you can filter the list by it.
@@ -61,7 +62,9 @@ class TicketSummary:
                 them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
                 spoofed number, reported by you or your customer. `feedback` is feedback
                 or a complaint about us. The category does not by itself make the ticket a
-                complaint: we flag one that is.
+                complaint: we flag one that is. `site_visit` is a colocation site visit you
+                asked for with `POST /colocation/services/{id}/visits`; we approve or
+                decline it on the ticket.
             related_service (None | TicketSummaryRelatedServiceType0): What the ticket is linked to, by the same public
                 reference `POST /tickets` takes. That is a data service's PRI (its AVC when it has none), a trunk's SIP username
                 (its id when it has none), a number in E.164 without the `+`, or an invoice number. Null when the ticket is
@@ -81,10 +84,10 @@ class TicketSummary:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SendTransitAsnProofResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SendTransitAsnProofResponse201 | None:
     if response.status_code == 201:
         response_201 = SendTransitAsnProofResponse201.from_dict(response.json())
 
@@ -96,13 +96,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -116,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SendTransitAsnProofResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SendTransitAsnProofResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -141,9 +134,12 @@ def sync_detailed(
     /transit/asn-proofs/{proofId}/check`. Once it passes, give the proof's
     `id` as `asnProofId` on `POST /transit/orders`.
 
-    Sending again sends a new code, and the last one no longer works. Too
-    many codes for one AS number in a short time answer `422` with the
-    reason on `contactId`.
+    Sending again sends a new code, and the last one no longer works. A
+    contact that is not one listed for the AS number answers `422` with the
+    reason on `contactId`. Too many codes for one AS number in an hour, or
+    for your account in a day, answer `429` with `Retry-After`. A code we
+    could not send, or registries we cannot read just now, answer `503`
+    with `Retry-After`.
 
     Args:
         idempotency_key (str | Unset):
@@ -151,7 +147,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendTransitAsnProofResponse201]
@@ -186,9 +182,12 @@ def sync(
     /transit/asn-proofs/{proofId}/check`. Once it passes, give the proof's
     `id` as `asnProofId` on `POST /transit/orders`.
 
-    Sending again sends a new code, and the last one no longer works. Too
-    many codes for one AS number in a short time answer `422` with the
-    reason on `contactId`.
+    Sending again sends a new code, and the last one no longer works. A
+    contact that is not one listed for the AS number answers `422` with the
+    reason on `contactId`. Too many codes for one AS number in an hour, or
+    for your account in a day, answer `429` with `Retry-After`. A code we
+    could not send, or registries we cannot read just now, answer `503`
+    with `Retry-After`.
 
     Args:
         idempotency_key (str | Unset):
@@ -196,7 +195,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendTransitAsnProofResponse201
@@ -226,9 +225,12 @@ async def asyncio_detailed(
     /transit/asn-proofs/{proofId}/check`. Once it passes, give the proof's
     `id` as `asnProofId` on `POST /transit/orders`.
 
-    Sending again sends a new code, and the last one no longer works. Too
-    many codes for one AS number in a short time answer `422` with the
-    reason on `contactId`.
+    Sending again sends a new code, and the last one no longer works. A
+    contact that is not one listed for the AS number answers `422` with the
+    reason on `contactId`. Too many codes for one AS number in an hour, or
+    for your account in a day, answer `429` with `Retry-After`. A code we
+    could not send, or registries we cannot read just now, answer `503`
+    with `Retry-After`.
 
     Args:
         idempotency_key (str | Unset):
@@ -236,7 +238,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendTransitAsnProofResponse201]
@@ -271,9 +273,12 @@ async def asyncio(
     /transit/asn-proofs/{proofId}/check`. Once it passes, give the proof's
     `id` as `asnProofId` on `POST /transit/orders`.
 
-    Sending again sends a new code, and the last one no longer works. Too
-    many codes for one AS number in a short time answer `422` with the
-    reason on `contactId`.
+    Sending again sends a new code, and the last one no longer works. A
+    contact that is not one listed for the AS number answers `422` with the
+    reason on `contactId`. Too many codes for one AS number in an hour, or
+    for your account in a day, answer `429` with `Retry-After`. A code we
+    could not send, or registries we cannot read just now, answer `503`
+    with `Retry-After`.
 
     Args:
         idempotency_key (str | Unset):
@@ -281,7 +286,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendTransitAsnProofResponse201

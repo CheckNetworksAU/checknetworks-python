@@ -13,6 +13,7 @@ from typing import cast
 
 if TYPE_CHECKING:
   from ..models.get_sms_history_response_200_results_item import GetSmsHistoryResponse200ResultsItem
+  from ..models.get_sms_history_response_200_window import GetSmsHistoryResponse200Window
 
 
 
@@ -30,7 +31,11 @@ class GetSmsHistoryResponse200:
             next_cursor (None | str): Pass back as `cursor` for the next page. It is `null` on the last page, on a page that
                 was not full, and on a sorted list.
             results (list[GetSmsHistoryResponse200ResultsItem]):
-            total (int | Unset): Messages matching the query. Absent on a cursor page.
+            total (int | Unset): Messages matching the query, counted no further than 10,000. Absent on a cursor page.
+            total_is_bounded (bool | Unset): True when more than 10,000 messages match, so `total` reads 10,000. Absent on a
+                cursor page.
+            window (GetSmsHistoryResponse200Window | Unset): The window on when the message was sent that the page was read
+                over.
             page (int | Unset): The page returned. Absent on a cursor page.
      """
 
@@ -38,6 +43,8 @@ class GetSmsHistoryResponse200:
     next_cursor: None | str
     results: list[GetSmsHistoryResponse200ResultsItem]
     total: int | Unset = UNSET
+    total_is_bounded: bool | Unset = UNSET
+    window: GetSmsHistoryResponse200Window | Unset = UNSET
     page: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,6 +54,7 @@ class GetSmsHistoryResponse200:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_sms_history_response_200_results_item import GetSmsHistoryResponse200ResultsItem # noqa: PLC0415
+        from ..models.get_sms_history_response_200_window import GetSmsHistoryResponse200Window # noqa: PLC0415
         per_page = self.per_page
 
         next_cursor: None | str
@@ -61,6 +69,12 @@ class GetSmsHistoryResponse200:
 
         total = self.total
 
+        total_is_bounded = self.total_is_bounded
+
+        window: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.window, Unset):
+            window = self.window.to_dict()
+
         page = self.page
 
 
@@ -73,6 +87,10 @@ class GetSmsHistoryResponse200:
         })
         if total is not UNSET:
             field_dict["total"] = total
+        if total_is_bounded is not UNSET:
+            field_dict["totalIsBounded"] = total_is_bounded
+        if window is not UNSET:
+            field_dict["window"] = window
         if page is not UNSET:
             field_dict["page"] = page
 
@@ -83,6 +101,7 @@ class GetSmsHistoryResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_sms_history_response_200_results_item import GetSmsHistoryResponse200ResultsItem # noqa: PLC0415
+        from ..models.get_sms_history_response_200_window import GetSmsHistoryResponse200Window # noqa: PLC0415
         d = dict(src_dict)
         per_page = d.pop("perPage")
 
@@ -106,6 +125,18 @@ class GetSmsHistoryResponse200:
 
         total = d.pop("total", UNSET)
 
+        total_is_bounded = d.pop("totalIsBounded", UNSET)
+
+        _window = d.pop("window", UNSET)
+        window: GetSmsHistoryResponse200Window | Unset
+        if isinstance(_window,  Unset):
+            window = UNSET
+        else:
+            window = GetSmsHistoryResponse200Window.from_dict(_window)
+
+
+
+
         page = d.pop("page", UNSET)
 
         get_sms_history_response_200 = cls(
@@ -113,6 +144,8 @@ class GetSmsHistoryResponse200:
             next_cursor=next_cursor,
             results=results,
             total=total,
+            total_is_bounded=total_is_bounded,
+            window=window,
             page=page,
         )
 

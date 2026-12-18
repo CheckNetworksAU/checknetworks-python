@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -52,7 +52,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetAccountUsageByEndUserResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetAccountUsageByEndUserResponse200 | None:
     if response.status_code == 200:
         response_200 = GetAccountUsageByEndUserResponse200.from_dict(response.json())
 
@@ -108,7 +108,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetAccountUsageByEndUserResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetAccountUsageByEndUserResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -135,6 +135,9 @@ def sync_detailed(
     `endUser: null`, when they have any usage. These are the Usage page's
     "Usage by End User" figures.
 
+    The call figures are refreshed every 15 minutes, so a call can take up to
+    15 minutes to count here. `asAt` is when they were last worked out.
+
     Set `format=csv` for the Usage page's CSV of the same table. It has units
     only.
 
@@ -144,7 +147,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountUsageByEndUserResponse200]
@@ -181,6 +184,9 @@ def sync(
     `endUser: null`, when they have any usage. These are the Usage page's
     "Usage by End User" figures.
 
+    The call figures are refreshed every 15 minutes, so a call can take up to
+    15 minutes to count here. `asAt` is when they were last worked out.
+
     Set `format=csv` for the Usage page's CSV of the same table. It has units
     only.
 
@@ -190,7 +196,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountUsageByEndUserResponse200
@@ -222,6 +228,9 @@ async def asyncio_detailed(
     `endUser: null`, when they have any usage. These are the Usage page's
     "Usage by End User" figures.
 
+    The call figures are refreshed every 15 minutes, so a call can take up to
+    15 minutes to count here. `asAt` is when they were last worked out.
+
     Set `format=csv` for the Usage page's CSV of the same table. It has units
     only.
 
@@ -231,7 +240,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountUsageByEndUserResponse200]
@@ -268,6 +277,9 @@ async def asyncio(
     `endUser: null`, when they have any usage. These are the Usage page's
     "Usage by End User" figures.
 
+    The call figures are refreshed every 15 minutes, so a call can take up to
+    15 minutes to count here. `asAt` is when they were last worked out.
+
     Set `format=csv` for the Usage page's CSV of the same table. It has units
     only.
 
@@ -277,7 +289,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountUsageByEndUserResponse200

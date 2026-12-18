@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -48,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreateColocationRemoteHandsResponse201 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateColocationRemoteHandsResponse201 | Error | None:
     if response.status_code == 201:
         response_201 = CreateColocationRemoteHandsResponse201.from_dict(response.json())
 
@@ -111,7 +111,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreateColocationRemoteHandsResponse201 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateColocationRemoteHandsResponse201 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -133,11 +133,21 @@ def sync_detailed(
      >**Required Scope(s):** colocation:create
 
     Asks our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident.
+    request does. Remote hands is charged per incident, at a price you agree
+    before we start.
 
     The request is a support ticket with the service linked. The call
     answers with the new ticket, which you follow and reply to on
     `/tickets`. It also shows on the portal's Support page.
+
+    When your price books set a rate for remote hands, the answer's
+    `priceExGst` is that rate. Send `acceptCharge: true` to accept it for
+    this request: the ticket then carries an accepted quote at that rate
+    (`GET /tickets/{ticketRef}/quotes`) and we go ahead. Without it, or with
+    no rate set, we quote the charge on the ticket first; the
+    `ticket.quote.offered` webhook tells you, and you accept or decline it
+    there. We never bill more than the amount accepted. `acceptCharge: true`
+    with no rate set answers `422`.
 
     Another account's service answers `404`. A decommissioned service
     answers `409`.
@@ -149,7 +159,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateColocationRemoteHandsResponse201 | Error]
@@ -182,11 +192,21 @@ def sync(
      >**Required Scope(s):** colocation:create
 
     Asks our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident.
+    request does. Remote hands is charged per incident, at a price you agree
+    before we start.
 
     The request is a support ticket with the service linked. The call
     answers with the new ticket, which you follow and reply to on
     `/tickets`. It also shows on the portal's Support page.
+
+    When your price books set a rate for remote hands, the answer's
+    `priceExGst` is that rate. Send `acceptCharge: true` to accept it for
+    this request: the ticket then carries an accepted quote at that rate
+    (`GET /tickets/{ticketRef}/quotes`) and we go ahead. Without it, or with
+    no rate set, we quote the charge on the ticket first; the
+    `ticket.quote.offered` webhook tells you, and you accept or decline it
+    there. We never bill more than the amount accepted. `acceptCharge: true`
+    with no rate set answers `422`.
 
     Another account's service answers `404`. A decommissioned service
     answers `409`.
@@ -198,7 +218,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateColocationRemoteHandsResponse201 | Error
@@ -226,11 +246,21 @@ async def asyncio_detailed(
      >**Required Scope(s):** colocation:create
 
     Asks our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident.
+    request does. Remote hands is charged per incident, at a price you agree
+    before we start.
 
     The request is a support ticket with the service linked. The call
     answers with the new ticket, which you follow and reply to on
     `/tickets`. It also shows on the portal's Support page.
+
+    When your price books set a rate for remote hands, the answer's
+    `priceExGst` is that rate. Send `acceptCharge: true` to accept it for
+    this request: the ticket then carries an accepted quote at that rate
+    (`GET /tickets/{ticketRef}/quotes`) and we go ahead. Without it, or with
+    no rate set, we quote the charge on the ticket first; the
+    `ticket.quote.offered` webhook tells you, and you accept or decline it
+    there. We never bill more than the amount accepted. `acceptCharge: true`
+    with no rate set answers `422`.
 
     Another account's service answers `404`. A decommissioned service
     answers `409`.
@@ -242,7 +272,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateColocationRemoteHandsResponse201 | Error]
@@ -275,11 +305,21 @@ async def asyncio(
      >**Required Scope(s):** colocation:create
 
     Asks our technicians for work at your rack, as the portal's Remote Hands
-    request does. Remote hands is billed per incident.
+    request does. Remote hands is charged per incident, at a price you agree
+    before we start.
 
     The request is a support ticket with the service linked. The call
     answers with the new ticket, which you follow and reply to on
     `/tickets`. It also shows on the portal's Support page.
+
+    When your price books set a rate for remote hands, the answer's
+    `priceExGst` is that rate. Send `acceptCharge: true` to accept it for
+    this request: the ticket then carries an accepted quote at that rate
+    (`GET /tickets/{ticketRef}/quotes`) and we go ahead. Without it, or with
+    no rate set, we quote the charge on the ticket first; the
+    `ticket.quote.offered` webhook tells you, and you accept or decline it
+    there. We never bill more than the amount accepted. `acceptCharge: true`
+    with no rate set answers `422`.
 
     Another account's service answers `404`. A decommissioned service
     answers `409`.
@@ -291,7 +331,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateColocationRemoteHandsResponse201 | Error

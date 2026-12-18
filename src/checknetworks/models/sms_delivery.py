@@ -14,6 +14,12 @@ from ..models.sms_delivery_method_type_2_type_1 import check_sms_delivery_method
 from ..models.sms_delivery_method_type_2_type_1 import SmsDeliveryMethodType2Type1
 from ..models.sms_delivery_method_type_3_type_1 import check_sms_delivery_method_type_3_type_1
 from ..models.sms_delivery_method_type_3_type_1 import SmsDeliveryMethodType3Type1
+from ..models.sms_delivery_teams_mode_type_1 import check_sms_delivery_teams_mode_type_1
+from ..models.sms_delivery_teams_mode_type_1 import SmsDeliveryTeamsModeType1
+from ..models.sms_delivery_teams_mode_type_2_type_1 import check_sms_delivery_teams_mode_type_2_type_1
+from ..models.sms_delivery_teams_mode_type_2_type_1 import SmsDeliveryTeamsModeType2Type1
+from ..models.sms_delivery_teams_mode_type_3_type_1 import check_sms_delivery_teams_mode_type_3_type_1
+from ..models.sms_delivery_teams_mode_type_3_type_1 import SmsDeliveryTeamsModeType3Type1
 from ..models.sms_delivery_vendor_type_1 import check_sms_delivery_vendor_type_1
 from ..models.sms_delivery_vendor_type_1 import SmsDeliveryVendorType1
 from ..models.sms_delivery_vendor_type_2_type_1 import check_sms_delivery_vendor_type_2_type_1
@@ -42,12 +48,17 @@ class SmsDelivery:
 
         Attributes:
             method (None | SmsDeliveryMethodType1 | SmsDeliveryMethodType2Type1 | SmsDeliveryMethodType3Type1): How messages
-                are forwarded. Null when they are not.
+                are forwarded. `teams` sends each one to the number's Microsoft Teams links (`GET /numbers/{number}/teams-
+                links`). Null when they are not forwarded.
             vendor (None | SmsDeliveryVendorType1 | SmsDeliveryVendorType2Type1 | SmsDeliveryVendorType3Type1): The payload
                 shape of a webhook. It is `generic`, which is our own, or `3cx` or `yeastar`. Null unless `method` is `webhook`.
             destination (None | str): The webhook URL, which is a public HTTPS address, or the email address. Null when
-                `method` is null. Example: https://pbx.example.com/sms.
+                `method` is `teams` or null. Example: https://pbx.example.com/sms.
             secret_set (bool): Whether a signing secret is stored. We never return the secret itself on a read.
+            teams_mode (None | SmsDeliveryTeamsModeType1 | SmsDeliveryTeamsModeType2Type1 | SmsDeliveryTeamsModeType3Type1):
+                For `teams`, who the number serves. `single` is one Teams user. A second user is refused until the first is
+                unlinked. `shared` is any number of users, and each gets every SMS. Team channels can be linked in both. Null
+                unless `method` is `teams`.
             secret (str | Unset): The new signing secret. It appears only in the answer to the `PATCH` or `PUT` that
                 generated it. Store it now. We do not return it again. Example:
                 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.
@@ -57,6 +68,7 @@ class SmsDelivery:
     vendor: None | SmsDeliveryVendorType1 | SmsDeliveryVendorType2Type1 | SmsDeliveryVendorType3Type1
     destination: None | str
     secret_set: bool
+    teams_mode: None | SmsDeliveryTeamsModeType1 | SmsDeliveryTeamsModeType2Type1 | SmsDeliveryTeamsModeType3Type1
     secret: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -90,6 +102,16 @@ class SmsDelivery:
 
         secret_set = self.secret_set
 
+        teams_mode: None | str
+        if isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        else:
+            teams_mode = self.teams_mode
+
         secret = self.secret
 
 
@@ -100,6 +122,7 @@ class SmsDelivery:
             "vendor": vendor,
             "destination": destination,
             "secretSet": secret_set,
+            "teamsMode": teams_mode,
         })
         if secret is not UNSET:
             field_dict["secret"] = secret
@@ -197,6 +220,44 @@ class SmsDelivery:
 
         secret_set = d.pop("secretSet")
 
+        def _parse_teams_mode(data: object) -> None | SmsDeliveryTeamsModeType1 | SmsDeliveryTeamsModeType2Type1 | SmsDeliveryTeamsModeType3Type1:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_1 = check_sms_delivery_teams_mode_type_1(data)
+
+
+
+                return teams_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_2_type_1 = check_sms_delivery_teams_mode_type_2_type_1(data)
+
+
+
+                return teams_mode_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_3_type_1 = check_sms_delivery_teams_mode_type_3_type_1(data)
+
+
+
+                return teams_mode_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsDeliveryTeamsModeType1 | SmsDeliveryTeamsModeType2Type1 | SmsDeliveryTeamsModeType3Type1, data)
+
+        teams_mode = _parse_teams_mode(d.pop("teamsMode"))
+
+
         secret = d.pop("secret", UNSET)
 
         sms_delivery = cls(
@@ -204,6 +265,7 @@ class SmsDelivery:
             vendor=vendor,
             destination=destination,
             secret_set=secret_set,
+            teams_mode=teams_mode,
             secret=secret,
         )
 

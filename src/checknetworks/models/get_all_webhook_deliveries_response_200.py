@@ -30,7 +30,11 @@ class GetAllWebhookDeliveriesResponse200:
             next_cursor (None | str): Pass back as `cursor` for the next page; `null` on the last page, a page that was not
                 full, or a sorted list.
             results (list[WebhookDelivery]):
-            total (int | Unset): Deliveries matching the query. Absent on a cursor page.
+            total (int | Unset): Deliveries matching the query, counted no further than 10,000. Absent on a cursor page.
+                Page numbers reach at most 10,000 deliveries (`page × perPage`); a deeper page is `422` on `page`, so walk
+                further with `cursor`.
+            total_is_bounded (bool | Unset): True when more than 10,000 deliveries match, so `total` reads 10,000. Absent on
+                a cursor page.
             page (int | Unset): The page returned. Absent on a cursor page.
      """
 
@@ -38,6 +42,7 @@ class GetAllWebhookDeliveriesResponse200:
     next_cursor: None | str
     results: list[WebhookDelivery]
     total: int | Unset = UNSET
+    total_is_bounded: bool | Unset = UNSET
     page: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -61,6 +66,8 @@ class GetAllWebhookDeliveriesResponse200:
 
         total = self.total
 
+        total_is_bounded = self.total_is_bounded
+
         page = self.page
 
 
@@ -73,6 +80,8 @@ class GetAllWebhookDeliveriesResponse200:
         })
         if total is not UNSET:
             field_dict["total"] = total
+        if total_is_bounded is not UNSET:
+            field_dict["totalIsBounded"] = total_is_bounded
         if page is not UNSET:
             field_dict["page"] = page
 
@@ -106,6 +115,8 @@ class GetAllWebhookDeliveriesResponse200:
 
         total = d.pop("total", UNSET)
 
+        total_is_bounded = d.pop("totalIsBounded", UNSET)
+
         page = d.pop("page", UNSET)
 
         get_all_webhook_deliveries_response_200 = cls(
@@ -113,6 +124,7 @@ class GetAllWebhookDeliveriesResponse200:
             next_cursor=next_cursor,
             results=results,
             total=total,
+            total_is_bounded=total_is_bounded,
             page=page,
         )
 

@@ -22,12 +22,6 @@ from ..models.end_user_details_invoice_format_type_2_type_1 import check_end_use
 from ..models.end_user_details_invoice_format_type_2_type_1 import EndUserDetailsInvoiceFormatType2Type1
 from ..models.end_user_details_invoice_format_type_3_type_1 import check_end_user_details_invoice_format_type_3_type_1
 from ..models.end_user_details_invoice_format_type_3_type_1 import EndUserDetailsInvoiceFormatType3Type1
-from ..models.end_user_details_usage_notification_method_type_1 import check_end_user_details_usage_notification_method_type_1
-from ..models.end_user_details_usage_notification_method_type_1 import EndUserDetailsUsageNotificationMethodType1
-from ..models.end_user_details_usage_notification_method_type_2_type_1 import check_end_user_details_usage_notification_method_type_2_type_1
-from ..models.end_user_details_usage_notification_method_type_2_type_1 import EndUserDetailsUsageNotificationMethodType2Type1
-from ..models.end_user_details_usage_notification_method_type_3_type_1 import check_end_user_details_usage_notification_method_type_3_type_1
-from ..models.end_user_details_usage_notification_method_type_3_type_1 import EndUserDetailsUsageNotificationMethodType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -65,9 +59,6 @@ class CreateEndUserBody:
             invoice_delivery (EndUserDetailsInvoiceDeliveryType1 | EndUserDetailsInvoiceDeliveryType2Type1 |
                 EndUserDetailsInvoiceDeliveryType3Type1 | None | Unset): How their bills are sent. On a create, left out or null
                 takes your default.
-            usage_notification_method (EndUserDetailsUsageNotificationMethodType1 |
-                EndUserDetailsUsageNotificationMethodType2Type1 | EndUserDetailsUsageNotificationMethodType3Type1 | None |
-                Unset): How they are told about their data usage. On a create, left out or null is email.
             payment_terms_days (int | None | Unset): Days to pay their bills. Null uses your default.
             invoice_format (EndUserDetailsInvoiceFormatType1 | EndUserDetailsInvoiceFormatType2Type1 |
                 EndUserDetailsInvoiceFormatType3Type1 | None | Unset): Null uses your default.
@@ -95,7 +86,6 @@ class CreateEndUserBody:
     alt_contact_phone: None | str | Unset = UNSET
     billing_email: None | str | Unset = UNSET
     invoice_delivery: EndUserDetailsInvoiceDeliveryType1 | EndUserDetailsInvoiceDeliveryType2Type1 | EndUserDetailsInvoiceDeliveryType3Type1 | None | Unset = UNSET
-    usage_notification_method: EndUserDetailsUsageNotificationMethodType1 | EndUserDetailsUsageNotificationMethodType2Type1 | EndUserDetailsUsageNotificationMethodType3Type1 | None | Unset = UNSET
     payment_terms_days: int | None | Unset = UNSET
     invoice_format: EndUserDetailsInvoiceFormatType1 | EndUserDetailsInvoiceFormatType2Type1 | EndUserDetailsInvoiceFormatType3Type1 | None | Unset = UNSET
     credit_limit: float | None | str | Unset = UNSET
@@ -187,18 +177,6 @@ class CreateEndUserBody:
         else:
             invoice_delivery = self.invoice_delivery
 
-        usage_notification_method: None | str | Unset
-        if isinstance(self.usage_notification_method, Unset):
-            usage_notification_method = UNSET
-        elif isinstance(self.usage_notification_method, str):
-            usage_notification_method = self.usage_notification_method
-        elif isinstance(self.usage_notification_method, str):
-            usage_notification_method = self.usage_notification_method
-        elif isinstance(self.usage_notification_method, str):
-            usage_notification_method = self.usage_notification_method
-        else:
-            usage_notification_method = self.usage_notification_method
-
         payment_terms_days: int | None | Unset
         if isinstance(self.payment_terms_days, Unset):
             payment_terms_days = UNSET
@@ -280,8 +258,6 @@ class CreateEndUserBody:
             field_dict["billingEmail"] = billing_email
         if invoice_delivery is not UNSET:
             field_dict["invoiceDelivery"] = invoice_delivery
-        if usage_notification_method is not UNSET:
-            field_dict["usageNotificationMethod"] = usage_notification_method
         if payment_terms_days is not UNSET:
             field_dict["paymentTermsDays"] = payment_terms_days
         if invoice_format is not UNSET:
@@ -452,46 +428,6 @@ class CreateEndUserBody:
         invoice_delivery = _parse_invoice_delivery(d.pop("invoiceDelivery", UNSET))
 
 
-        def _parse_usage_notification_method(data: object) -> EndUserDetailsUsageNotificationMethodType1 | EndUserDetailsUsageNotificationMethodType2Type1 | EndUserDetailsUsageNotificationMethodType3Type1 | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                usage_notification_method_type_1 = check_end_user_details_usage_notification_method_type_1(data)
-
-
-
-                return usage_notification_method_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                usage_notification_method_type_2_type_1 = check_end_user_details_usage_notification_method_type_2_type_1(data)
-
-
-
-                return usage_notification_method_type_2_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                usage_notification_method_type_3_type_1 = check_end_user_details_usage_notification_method_type_3_type_1(data)
-
-
-
-                return usage_notification_method_type_3_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(EndUserDetailsUsageNotificationMethodType1 | EndUserDetailsUsageNotificationMethodType2Type1 | EndUserDetailsUsageNotificationMethodType3Type1 | None | Unset, data)
-
-        usage_notification_method = _parse_usage_notification_method(d.pop("usageNotificationMethod", UNSET))
-
-
         def _parse_payment_terms_days(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -626,7 +562,6 @@ class CreateEndUserBody:
             alt_contact_phone=alt_contact_phone,
             billing_email=billing_email,
             invoice_delivery=invoice_delivery,
-            usage_notification_method=usage_notification_method,
             payment_terms_days=payment_terms_days,
             invoice_format=invoice_format,
             credit_limit=credit_limit,

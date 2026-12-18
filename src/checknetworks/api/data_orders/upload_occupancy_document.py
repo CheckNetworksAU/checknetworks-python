@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -39,14 +39,13 @@ def _get_kwargs(
 
     _kwargs["files"] = body.to_multipart()
 
-    headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UploadOccupancyDocumentResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | UploadOccupancyDocumentResponse201 | None:
     if response.status_code == 201:
         response_201 = UploadOccupancyDocumentResponse201.from_dict(response.json())
 
@@ -95,7 +94,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UploadOccupancyDocumentResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | UploadOccupancyDocumentResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -128,7 +127,10 @@ def sync_detailed(
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
-    A file of another type or over 10 MB is a `422`.
+    We pass the document on to the carrier, so every upload is
+    virus-scanned. A file of another type or over 10 MB is a `422`, and so
+    is one that fails the scan, or any upload while our scanner can't be
+    reached: send it again in a few minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -136,7 +138,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UploadOccupancyDocumentResponse201]
@@ -179,7 +181,10 @@ def sync(
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
-    A file of another type or over 10 MB is a `422`.
+    We pass the document on to the carrier, so every upload is
+    virus-scanned. A file of another type or over 10 MB is a `422`, and so
+    is one that fails the scan, or any upload while our scanner can't be
+    reached: send it again in a few minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -187,7 +192,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UploadOccupancyDocumentResponse201
@@ -225,7 +230,10 @@ async def asyncio_detailed(
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
-    A file of another type or over 10 MB is a `422`.
+    We pass the document on to the carrier, so every upload is
+    virus-scanned. A file of another type or over 10 MB is a `422`, and so
+    is one that fails the scan, or any upload while our scanner can't be
+    reached: send it again in a few minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -233,7 +241,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UploadOccupancyDocumentResponse201]
@@ -276,7 +284,10 @@ async def asyncio(
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
-    A file of another type or over 10 MB is a `422`.
+    We pass the document on to the carrier, so every upload is
+    virus-scanned. A file of another type or over 10 MB is a `422`, and so
+    is one that fails the scan, or any upload while our scanner can't be
+    reached: send it again in a few minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -284,7 +295,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UploadOccupancyDocumentResponse201

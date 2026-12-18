@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> DataProvisioningResult | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> DataProvisioningResult | Error | None:
     if response.status_code == 200:
         response_200 = DataProvisioningResult.from_dict(response.json())
 
@@ -123,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[DataProvisioningResult | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[DataProvisioningResult | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -144,23 +144,27 @@ def sync_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after you place the order.
 
     Billing does not start when we build the service. It starts once the
     path to your interconnect is applied. It starts on the day the service
     is first seen live, or 10 business days after the path is applied,
     whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations, as
-    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
-    the service off on your default destination for the order's POI.
+    The optional `interconnectId` names one of your interconnects, as
+    `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
+    If you leave it out, we hand the service off on your default destination
+    for the order's POI. `handoff` is the old name for it, kept for
+    compatibility; giving both with different values is refused with `422`.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you call no provisioning step for
-    an order, the service never goes live.
+    **This call sends the order.** A connect goes to the carrier only once
+    its provisioning request stands. Until then we hold it as a draft under
+    its PND, announced as `order.provisioningRequired`. This call places it
+    with the carrier. A draft still without a request after 7 days is
+    cancelled. We build the service when the carrier delivers.
 
-    We accept this call until the service is built. After that, a change
-    needs a Modify Order.
+    You can change these settings by calling again until the service is
+    built. After that, a change needs a Modify Order. Once the order is
+    placed, its provisioning request can't be withdrawn.
 
     Args:
         idempotency_key (str | Unset):
@@ -168,7 +172,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[DataProvisioningResult | Error]
@@ -199,23 +203,27 @@ def sync(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after you place the order.
 
     Billing does not start when we build the service. It starts once the
     path to your interconnect is applied. It starts on the day the service
     is first seen live, or 10 business days after the path is applied,
     whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations, as
-    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
-    the service off on your default destination for the order's POI.
+    The optional `interconnectId` names one of your interconnects, as
+    `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
+    If you leave it out, we hand the service off on your default destination
+    for the order's POI. `handoff` is the old name for it, kept for
+    compatibility; giving both with different values is refused with `422`.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you call no provisioning step for
-    an order, the service never goes live.
+    **This call sends the order.** A connect goes to the carrier only once
+    its provisioning request stands. Until then we hold it as a draft under
+    its PND, announced as `order.provisioningRequired`. This call places it
+    with the carrier. A draft still without a request after 7 days is
+    cancelled. We build the service when the carrier delivers.
 
-    We accept this call until the service is built. After that, a change
-    needs a Modify Order.
+    You can change these settings by calling again until the service is
+    built. After that, a change needs a Modify Order. Once the order is
+    placed, its provisioning request can't be withdrawn.
 
     Args:
         idempotency_key (str | Unset):
@@ -223,7 +231,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         DataProvisioningResult | Error
@@ -249,23 +257,27 @@ async def asyncio_detailed(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after you place the order.
 
     Billing does not start when we build the service. It starts once the
     path to your interconnect is applied. It starts on the day the service
     is first seen live, or 10 business days after the path is applied,
     whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations, as
-    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
-    the service off on your default destination for the order's POI.
+    The optional `interconnectId` names one of your interconnects, as
+    `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
+    If you leave it out, we hand the service off on your default destination
+    for the order's POI. `handoff` is the old name for it, kept for
+    compatibility; giving both with different values is refused with `422`.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you call no provisioning step for
-    an order, the service never goes live.
+    **This call sends the order.** A connect goes to the carrier only once
+    its provisioning request stands. Until then we hold it as a draft under
+    its PND, announced as `order.provisioningRequired`. This call places it
+    with the carrier. A draft still without a request after 7 days is
+    cancelled. We build the service when the carrier delivers.
 
-    We accept this call until the service is built. After that, a change
-    needs a Modify Order.
+    You can change these settings by calling again until the service is
+    built. After that, a change needs a Modify Order. Once the order is
+    placed, its provisioning request can't be withdrawn.
 
     Args:
         idempotency_key (str | Unset):
@@ -273,7 +285,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[DataProvisioningResult | Error]
@@ -304,23 +316,27 @@ async def asyncio(
      >**Required Scope(s):** data:update
 
     The simplified provisioning step for a Layer 2 pass-through service.
-    Call it after you place the order.
 
     Billing does not start when we build the service. It starts once the
     path to your interconnect is applied. It starts on the day the service
     is first seen live, or 10 business days after the path is applied,
     whichever comes first.
 
-    The optional `handoff` names one of your Layer 2 link destinations, as
-    listed by `GET /data/layer2/destinations`. If you leave it out, we hand
-    the service off on your default destination for the order's POI.
+    The optional `interconnectId` names one of your interconnects, as
+    `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
+    If you leave it out, we hand the service off on your default destination
+    for the order's POI. `handoff` is the old name for it, kept for
+    compatibility; giving both with different values is refused with `422`.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you call no provisioning step for
-    an order, the service never goes live.
+    **This call sends the order.** A connect goes to the carrier only once
+    its provisioning request stands. Until then we hold it as a draft under
+    its PND, announced as `order.provisioningRequired`. This call places it
+    with the carrier. A draft still without a request after 7 days is
+    cancelled. We build the service when the carrier delivers.
 
-    We accept this call until the service is built. After that, a change
-    needs a Modify Order.
+    You can change these settings by calling again until the service is
+    built. After that, a change needs a Modify Order. Once the order is
+    placed, its provisioning request can't be withdrawn.
 
     Args:
         idempotency_key (str | Unset):
@@ -328,7 +344,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         DataProvisioningResult | Error

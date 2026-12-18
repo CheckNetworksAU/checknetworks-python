@@ -27,7 +27,9 @@ class PutEndUserPortalLogoResponse200:
         Attributes:
             result (PortalBranding): The end-user portal's branding, as Portal Branding shows it in the
                 portal. The same values theme the end-user portal and the emails your end
-                users are sent.
+                users are sent. The `statusPage` fields brand your own status page, as
+                Branding & Domain shows them beside its switch; each falls back to the
+                portal's.
      """
 
     result: PortalBranding

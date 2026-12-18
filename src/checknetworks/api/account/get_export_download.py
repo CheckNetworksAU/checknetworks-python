@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | str | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | str | None:
     if response.status_code == 200:
         response_200 = response.text
         return response_200
@@ -85,7 +85,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | str]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -107,7 +107,7 @@ def sync_detailed(
      The file of a ready export, through the signed `downloadUrl` that
     `GET /exports/{exportId}` gives you. It needs no token. The signature is
     the authority, and it lasts one hour. An expired or altered link answers
-    `403`, so read the export again for a new one. A file past its 7 days
+    `403`, so read the export again for a new one. A file past its 91 days
     answers `410`.
 
     Args:
@@ -117,7 +117,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | str]
@@ -150,7 +150,7 @@ def sync(
      The file of a ready export, through the signed `downloadUrl` that
     `GET /exports/{exportId}` gives you. It needs no token. The signature is
     the authority, and it lasts one hour. An expired or altered link answers
-    `403`, so read the export again for a new one. A file past its 7 days
+    `403`, so read the export again for a new one. A file past its 91 days
     answers `410`.
 
     Args:
@@ -160,7 +160,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | str
@@ -188,7 +188,7 @@ async def asyncio_detailed(
      The file of a ready export, through the signed `downloadUrl` that
     `GET /exports/{exportId}` gives you. It needs no token. The signature is
     the authority, and it lasts one hour. An expired or altered link answers
-    `403`, so read the export again for a new one. A file past its 7 days
+    `403`, so read the export again for a new one. A file past its 91 days
     answers `410`.
 
     Args:
@@ -198,7 +198,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | str]
@@ -231,7 +231,7 @@ async def asyncio(
      The file of a ready export, through the signed `downloadUrl` that
     `GET /exports/{exportId}` gives you. It needs no token. The signature is
     the authority, and it lasts one hour. An expired or altered link answers
-    `403`, so read the export again for a new one. A file past its 7 days
+    `403`, so read the export again for a new one. A file past its 91 days
     answers `410`.
 
     Args:
@@ -241,7 +241,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | str

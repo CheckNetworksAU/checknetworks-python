@@ -44,7 +44,7 @@ class WebhookOrderAwaitingEventData:
                 Example: 100042.
             status_reason (str | Unset): What the order needs from you.
             demand_type (None | str | Unset): The appointment type a technician visit for this order needs, as the order's
-                timeslots read uses it. Example: Standard Install.
+                timeslots read uses it. Null on `order.provisioningRequired`. Example: Standard Install.
             expires_at (datetime.datetime | Unset): When the order is cancelled if it is still waiting.
      """
 

@@ -1,8 +1,8 @@
 from typing import Literal
 
-DataOrderSummaryActionRequiredType1 = Literal['appointmentRequired', 'ntdFull']
+DataOrderSummaryActionRequiredType1 = Literal['appointmentRequired', 'ntdFull', 'provisioningRequired']
 
-DATA_ORDER_SUMMARY_ACTION_REQUIRED_TYPE_1_VALUES: set[DataOrderSummaryActionRequiredType1] = { 'appointmentRequired', 'ntdFull',  }
+DATA_ORDER_SUMMARY_ACTION_REQUIRED_TYPE_1_VALUES: set[DataOrderSummaryActionRequiredType1] = { 'appointmentRequired', 'ntdFull', 'provisioningRequired',  }
 
 def check_data_order_summary_action_required_type_1(value: str) -> DataOrderSummaryActionRequiredType1:
     if value in DATA_ORDER_SUMMARY_ACTION_REQUIRED_TYPE_1_VALUES:

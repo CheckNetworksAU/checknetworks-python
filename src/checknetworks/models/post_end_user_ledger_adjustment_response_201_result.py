@@ -8,14 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.post_end_user_ledger_adjustment_response_201_result_direction import check_post_end_user_ledger_adjustment_response_201_result_direction
-from ..models.post_end_user_ledger_adjustment_response_201_result_direction import PostEndUserLedgerAdjustmentResponse201ResultDirection
-from ..models.post_end_user_ledger_adjustment_response_201_result_type import check_post_end_user_ledger_adjustment_response_201_result_type
-from ..models.post_end_user_ledger_adjustment_response_201_result_type import PostEndUserLedgerAdjustmentResponse201ResultType
 from ..types import UNSET, Unset
 from typing import cast
-import datetime
 
+if TYPE_CHECKING:
+  from ..models.post_end_user_ledger_adjustment_response_201_result_document import PostEndUserLedgerAdjustmentResponse201ResultDocument
+  from ..models.post_end_user_ledger_adjustment_response_201_result_entry_type_0 import PostEndUserLedgerAdjustmentResponse201ResultEntryType0
 
 
 
@@ -29,27 +27,17 @@ T = TypeVar("T", bound="PostEndUserLedgerAdjustmentResponse201Result")
 class PostEndUserLedgerAdjustmentResponse201Result:
     """ 
         Attributes:
-            id (str | Unset):
-            type_ (PostEndUserLedgerAdjustmentResponse201ResultType | Unset):
-            direction (PostEndUserLedgerAdjustmentResponse201ResultDirection | Unset):
-            amount_ex_gst (str | Unset):
-            amount_gst (str | Unset):
-            amount_inc_gst (str | Unset):
+            document (PostEndUserLedgerAdjustmentResponse201ResultDocument | Unset): The invoice or credit note the
+                adjustment issued.
+            entry (None | PostEndUserLedgerAdjustmentResponse201ResultEntryType0 | Unset): The document's entry on the end
+                user's ledger.
             currency (str | Unset):
-            description (None | str | Unset):
-            date (datetime.date | None | Unset): The day it was posted, on your account's time zone.
             balance (str | Unset): What the end user owes now.
      """
 
-    id: str | Unset = UNSET
-    type_: PostEndUserLedgerAdjustmentResponse201ResultType | Unset = UNSET
-    direction: PostEndUserLedgerAdjustmentResponse201ResultDirection | Unset = UNSET
-    amount_ex_gst: str | Unset = UNSET
-    amount_gst: str | Unset = UNSET
-    amount_inc_gst: str | Unset = UNSET
+    document: PostEndUserLedgerAdjustmentResponse201ResultDocument | Unset = UNSET
+    entry: None | PostEndUserLedgerAdjustmentResponse201ResultEntryType0 | Unset = UNSET
     currency: str | Unset = UNSET
-    description: None | str | Unset = UNSET
-    date: datetime.date | None | Unset = UNSET
     balance: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -58,39 +46,21 @@ class PostEndUserLedgerAdjustmentResponse201Result:
 
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        from ..models.post_end_user_ledger_adjustment_response_201_result_document import PostEndUserLedgerAdjustmentResponse201ResultDocument # noqa: PLC0415
+        from ..models.post_end_user_ledger_adjustment_response_201_result_entry_type_0 import PostEndUserLedgerAdjustmentResponse201ResultEntryType0 # noqa: PLC0415
+        document: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.document, Unset):
+            document = self.document.to_dict()
 
-        type_: str | Unset = UNSET
-        if not isinstance(self.type_, Unset):
-            type_ = self.type_
-
-
-        direction: str | Unset = UNSET
-        if not isinstance(self.direction, Unset):
-            direction = self.direction
-
-
-        amount_ex_gst = self.amount_ex_gst
-
-        amount_gst = self.amount_gst
-
-        amount_inc_gst = self.amount_inc_gst
+        entry: dict[str, Any] | None | Unset
+        if isinstance(self.entry, Unset):
+            entry = UNSET
+        elif isinstance(self.entry, PostEndUserLedgerAdjustmentResponse201ResultEntryType0):
+            entry = self.entry.to_dict()
+        else:
+            entry = self.entry
 
         currency = self.currency
-
-        description: None | str | Unset
-        if isinstance(self.description, Unset):
-            description = UNSET
-        else:
-            description = self.description
-
-        date: None | str | Unset
-        if isinstance(self.date, Unset):
-            date = UNSET
-        elif isinstance(self.date, datetime.date):
-            date = self.date.isoformat()
-        else:
-            date = self.date
 
         balance = self.balance
 
@@ -99,24 +69,12 @@ class PostEndUserLedgerAdjustmentResponse201Result:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
-        if id is not UNSET:
-            field_dict["id"] = id
-        if type_ is not UNSET:
-            field_dict["type"] = type_
-        if direction is not UNSET:
-            field_dict["direction"] = direction
-        if amount_ex_gst is not UNSET:
-            field_dict["amountExGst"] = amount_ex_gst
-        if amount_gst is not UNSET:
-            field_dict["amountGst"] = amount_gst
-        if amount_inc_gst is not UNSET:
-            field_dict["amountIncGst"] = amount_inc_gst
+        if document is not UNSET:
+            field_dict["document"] = document
+        if entry is not UNSET:
+            field_dict["entry"] = entry
         if currency is not UNSET:
             field_dict["currency"] = currency
-        if description is not UNSET:
-            field_dict["description"] = description
-        if date is not UNSET:
-            field_dict["date"] = date
         if balance is not UNSET:
             field_dict["balance"] = balance
 
@@ -126,79 +84,47 @@ class PostEndUserLedgerAdjustmentResponse201Result:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.post_end_user_ledger_adjustment_response_201_result_document import PostEndUserLedgerAdjustmentResponse201ResultDocument # noqa: PLC0415
+        from ..models.post_end_user_ledger_adjustment_response_201_result_entry_type_0 import PostEndUserLedgerAdjustmentResponse201ResultEntryType0 # noqa: PLC0415
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
-
-        _type_ = d.pop("type", UNSET)
-        type_: PostEndUserLedgerAdjustmentResponse201ResultType | Unset
-        if isinstance(_type_,  Unset):
-            type_ = UNSET
+        _document = d.pop("document", UNSET)
+        document: PostEndUserLedgerAdjustmentResponse201ResultDocument | Unset
+        if isinstance(_document,  Unset):
+            document = UNSET
         else:
-            type_ = check_post_end_user_ledger_adjustment_response_201_result_type(_type_)
+            document = PostEndUserLedgerAdjustmentResponse201ResultDocument.from_dict(_document)
 
 
 
 
-        _direction = d.pop("direction", UNSET)
-        direction: PostEndUserLedgerAdjustmentResponse201ResultDirection | Unset
-        if isinstance(_direction,  Unset):
-            direction = UNSET
-        else:
-            direction = check_post_end_user_ledger_adjustment_response_201_result_direction(_direction)
-
-
-
-
-        amount_ex_gst = d.pop("amountExGst", UNSET)
-
-        amount_gst = d.pop("amountGst", UNSET)
-
-        amount_inc_gst = d.pop("amountIncGst", UNSET)
-
-        currency = d.pop("currency", UNSET)
-
-        def _parse_description(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        description = _parse_description(d.pop("description", UNSET))
-
-
-        def _parse_date(data: object) -> datetime.date | None | Unset:
+        def _parse_entry(data: object) -> None | PostEndUserLedgerAdjustmentResponse201ResultEntryType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             try:
-                if not isinstance(data, str):
+                if not isinstance(data, dict):
                     raise TypeError()
-                date_type_0 = datetime.date.fromisoformat(data)
+                entry_type_0 = PostEndUserLedgerAdjustmentResponse201ResultEntryType0.from_dict(data)
 
 
 
-                return date_type_0
+                return entry_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(datetime.date | None | Unset, data)
+            return cast(None | PostEndUserLedgerAdjustmentResponse201ResultEntryType0 | Unset, data)
 
-        date = _parse_date(d.pop("date", UNSET))
+        entry = _parse_entry(d.pop("entry", UNSET))
 
+
+        currency = d.pop("currency", UNSET)
 
         balance = d.pop("balance", UNSET)
 
         post_end_user_ledger_adjustment_response_201_result = cls(
-            id=id,
-            type_=type_,
-            direction=direction,
-            amount_ex_gst=amount_ex_gst,
-            amount_gst=amount_gst,
-            amount_inc_gst=amount_inc_gst,
+            document=document,
+            entry=entry,
             currency=currency,
-            description=description,
-            date=date,
             balance=balance,
         )
 

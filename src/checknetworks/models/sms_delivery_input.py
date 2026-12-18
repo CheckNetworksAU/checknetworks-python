@@ -14,6 +14,12 @@ from ..models.sms_delivery_input_method_type_2_type_1 import check_sms_delivery_
 from ..models.sms_delivery_input_method_type_2_type_1 import SmsDeliveryInputMethodType2Type1
 from ..models.sms_delivery_input_method_type_3_type_1 import check_sms_delivery_input_method_type_3_type_1
 from ..models.sms_delivery_input_method_type_3_type_1 import SmsDeliveryInputMethodType3Type1
+from ..models.sms_delivery_input_teams_mode_type_1 import check_sms_delivery_input_teams_mode_type_1
+from ..models.sms_delivery_input_teams_mode_type_1 import SmsDeliveryInputTeamsModeType1
+from ..models.sms_delivery_input_teams_mode_type_2_type_1 import check_sms_delivery_input_teams_mode_type_2_type_1
+from ..models.sms_delivery_input_teams_mode_type_2_type_1 import SmsDeliveryInputTeamsModeType2Type1
+from ..models.sms_delivery_input_teams_mode_type_3_type_1 import check_sms_delivery_input_teams_mode_type_3_type_1
+from ..models.sms_delivery_input_teams_mode_type_3_type_1 import SmsDeliveryInputTeamsModeType3Type1
 from ..models.sms_delivery_input_vendor_type_1 import check_sms_delivery_input_vendor_type_1
 from ..models.sms_delivery_input_vendor_type_1 import SmsDeliveryInputVendorType1
 from ..models.sms_delivery_input_vendor_type_2_type_1 import check_sms_delivery_input_vendor_type_2_type_1
@@ -39,11 +45,21 @@ class SmsDeliveryInput:
 
         Attributes:
             method (None | SmsDeliveryInputMethodType1 | SmsDeliveryInputMethodType2Type1 | SmsDeliveryInputMethodType3Type1
-                | Unset): How messages are forwarded. Null turns forwarding off.
+                | Unset): How messages are forwarded. `teams` sends them to the number's Microsoft Teams links and needs no
+                `destination`. Null turns forwarding off.
             vendor (None | SmsDeliveryInputVendorType1 | SmsDeliveryInputVendorType2Type1 | SmsDeliveryInputVendorType3Type1
                 | Unset): The webhook payload shape. It is `generic` when you leave it out.
             destination (None | str | Unset): The webhook URL, which must be a public HTTPS address, or the email address.
                 Example: https://pbx.example.com/sms.
+            teams_mode (None | SmsDeliveryInputTeamsModeType1 | SmsDeliveryInputTeamsModeType2Type1 |
+                SmsDeliveryInputTeamsModeType3Type1 | Unset): For `teams`: `single` for one Teams user, `shared` for any number
+                of users. Team channels can be linked in both.
+            teams_confirmed (bool | Unset): For `teams`: send `true` to confirm that you understand the text of messages to
+                and from this number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+                Microsoft may process it outside Australia. Required with `method: teams`. A request that leaves the number on
+                Teams while no confirmation is on record (always, when it turns Teams on) answers `422` on `teamsConfirmed`
+                without it, and changes nothing. A number already confirmed is not asked again. We record who confirmed and
+                when. It is never returned.
             secret (None | str | Unset): The signing secret. Required for `yeastar` while none is stored. For `generic` and
                 `3cx`, we generate one when you leave it out. A blank `secret` keeps the stored one.
      """
@@ -51,6 +67,8 @@ class SmsDeliveryInput:
     method: None | SmsDeliveryInputMethodType1 | SmsDeliveryInputMethodType2Type1 | SmsDeliveryInputMethodType3Type1 | Unset = UNSET
     vendor: None | SmsDeliveryInputVendorType1 | SmsDeliveryInputVendorType2Type1 | SmsDeliveryInputVendorType3Type1 | Unset = UNSET
     destination: None | str | Unset = UNSET
+    teams_mode: None | SmsDeliveryInputTeamsModeType1 | SmsDeliveryInputTeamsModeType2Type1 | SmsDeliveryInputTeamsModeType3Type1 | Unset = UNSET
+    teams_confirmed: bool | Unset = UNSET
     secret: None | str | Unset = UNSET
 
 
@@ -88,6 +106,20 @@ class SmsDeliveryInput:
         else:
             destination = self.destination
 
+        teams_mode: None | str | Unset
+        if isinstance(self.teams_mode, Unset):
+            teams_mode = UNSET
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        else:
+            teams_mode = self.teams_mode
+
+        teams_confirmed = self.teams_confirmed
+
         secret: None | str | Unset
         if isinstance(self.secret, Unset):
             secret = UNSET
@@ -105,6 +137,10 @@ class SmsDeliveryInput:
             field_dict["vendor"] = vendor
         if destination is not UNSET:
             field_dict["destination"] = destination
+        if teams_mode is not UNSET:
+            field_dict["teamsMode"] = teams_mode
+        if teams_confirmed is not UNSET:
+            field_dict["teamsConfirmed"] = teams_confirmed
         if secret is not UNSET:
             field_dict["secret"] = secret
 
@@ -205,6 +241,48 @@ class SmsDeliveryInput:
         destination = _parse_destination(d.pop("destination", UNSET))
 
 
+        def _parse_teams_mode(data: object) -> None | SmsDeliveryInputTeamsModeType1 | SmsDeliveryInputTeamsModeType2Type1 | SmsDeliveryInputTeamsModeType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_1 = check_sms_delivery_input_teams_mode_type_1(data)
+
+
+
+                return teams_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_2_type_1 = check_sms_delivery_input_teams_mode_type_2_type_1(data)
+
+
+
+                return teams_mode_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_3_type_1 = check_sms_delivery_input_teams_mode_type_3_type_1(data)
+
+
+
+                return teams_mode_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsDeliveryInputTeamsModeType1 | SmsDeliveryInputTeamsModeType2Type1 | SmsDeliveryInputTeamsModeType3Type1 | Unset, data)
+
+        teams_mode = _parse_teams_mode(d.pop("teamsMode", UNSET))
+
+
+        teams_confirmed = d.pop("teamsConfirmed", UNSET)
+
         def _parse_secret(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -219,6 +297,8 @@ class SmsDeliveryInput:
             method=method,
             vendor=vendor,
             destination=destination,
+            teams_mode=teams_mode,
+            teams_confirmed=teams_confirmed,
             secret=secret,
         )
 

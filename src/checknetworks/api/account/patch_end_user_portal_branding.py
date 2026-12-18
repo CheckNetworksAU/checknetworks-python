@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PatchEndUserPortalBrandingResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PatchEndUserPortalBrandingResponse200 | None:
     if response.status_code == 200:
         response_200 = PatchEndUserPortalBrandingResponse200.from_dict(response.json())
 
@@ -95,7 +95,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PatchEndUserPortalBrandingResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PatchEndUserPortalBrandingResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -123,13 +123,20 @@ def sync_detailed(
     icon with `PUT /end-user-portal/icon`. Each change is in your audit log
     under this key's name.
 
+    The `statusPage` fields brand your own status page. They don't need the
+    display name. We refuse a `statusPageBrandColor` with less than 4.5:1
+    contrast against white, and a `statusPageHeaderColor` whose text reaches
+    4.5:1 in neither white nor dark ink, and the error gives the ratios. Set
+    the status page's logos with the `status` and `status-dark` variants, and
+    its favicon with `PUT /end-user-portal/status-favicon`.
+
     Args:
         idempotency_key (str | Unset):
         body (PatchEndUserPortalBrandingBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchEndUserPortalBrandingResponse200]
@@ -167,13 +174,20 @@ def sync(
     icon with `PUT /end-user-portal/icon`. Each change is in your audit log
     under this key's name.
 
+    The `statusPage` fields brand your own status page. They don't need the
+    display name. We refuse a `statusPageBrandColor` with less than 4.5:1
+    contrast against white, and a `statusPageHeaderColor` whose text reaches
+    4.5:1 in neither white nor dark ink, and the error gives the ratios. Set
+    the status page's logos with the `status` and `status-dark` variants, and
+    its favicon with `PUT /end-user-portal/status-favicon`.
+
     Args:
         idempotency_key (str | Unset):
         body (PatchEndUserPortalBrandingBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchEndUserPortalBrandingResponse200
@@ -206,13 +220,20 @@ async def asyncio_detailed(
     icon with `PUT /end-user-portal/icon`. Each change is in your audit log
     under this key's name.
 
+    The `statusPage` fields brand your own status page. They don't need the
+    display name. We refuse a `statusPageBrandColor` with less than 4.5:1
+    contrast against white, and a `statusPageHeaderColor` whose text reaches
+    4.5:1 in neither white nor dark ink, and the error gives the ratios. Set
+    the status page's logos with the `status` and `status-dark` variants, and
+    its favicon with `PUT /end-user-portal/status-favicon`.
+
     Args:
         idempotency_key (str | Unset):
         body (PatchEndUserPortalBrandingBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchEndUserPortalBrandingResponse200]
@@ -250,13 +271,20 @@ async def asyncio(
     icon with `PUT /end-user-portal/icon`. Each change is in your audit log
     under this key's name.
 
+    The `statusPage` fields brand your own status page. They don't need the
+    display name. We refuse a `statusPageBrandColor` with less than 4.5:1
+    contrast against white, and a `statusPageHeaderColor` whose text reaches
+    4.5:1 in neither white nor dark ink, and the error gives the ratios. Set
+    the status page's logos with the `status` and `status-dark` variants, and
+    its favicon with `PUT /end-user-portal/status-favicon`.
+
     Args:
         idempotency_key (str | Unset):
         body (PatchEndUserPortalBrandingBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchEndUserPortalBrandingResponse200

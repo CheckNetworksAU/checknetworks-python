@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostDataOrderResponse200 | PostDataOrderResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostDataOrderResponse200 | PostDataOrderResponse201 | None:
     if response.status_code == 200:
         response_200 = PostDataOrderResponse200.from_dict(response.json())
 
@@ -131,7 +131,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -172,13 +172,21 @@ def sync_detailed(
     201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order can need something only you can give. We accept it and hold it
-    on our side, and send nothing to the carrier. It needs a technician
-    appointment (`order.appointmentRequired`). Or, where every port on the
-    NTD is in use, it needs a new NTD or a port to take over
+    An order goes to the carrier only once its provisioning request stands.
+    Send `staticIp` or `ipv6` and this call makes the request (IPoE), and
+    the order is placed at once. Otherwise we hold the order as a draft
+    under its PND, announced as `order.provisioningRequired`, with
+    `actionRequired` "provisioningRequired". Send the request with POST
+    /data/provisioning/ipoe, pppoe or layer2, naming the order. That call
+    places it with the carrier.
+
+    An order can also need something else only you can give. We accept it
+    and hold it on our side, and send nothing to the carrier. It needs a
+    technician appointment (`order.appointmentRequired`). Or, where every
+    port on the NTD is in use, it needs a new NTD or a port to take over
     (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
     a PND. Answer it with PATCH /data/orders/{orderId}. An order still
-    waiting after 7 days is cancelled.
+    waiting for anything after 7 days is cancelled.
 
     Send `bundleId` to add the order to a bundle as a draft instead (see
     `POST /bundles`). We check the order the same way. Nothing is sent until
@@ -193,7 +201,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]
@@ -244,13 +252,21 @@ def sync(
     201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order can need something only you can give. We accept it and hold it
-    on our side, and send nothing to the carrier. It needs a technician
-    appointment (`order.appointmentRequired`). Or, where every port on the
-    NTD is in use, it needs a new NTD or a port to take over
+    An order goes to the carrier only once its provisioning request stands.
+    Send `staticIp` or `ipv6` and this call makes the request (IPoE), and
+    the order is placed at once. Otherwise we hold the order as a draft
+    under its PND, announced as `order.provisioningRequired`, with
+    `actionRequired` "provisioningRequired". Send the request with POST
+    /data/provisioning/ipoe, pppoe or layer2, naming the order. That call
+    places it with the carrier.
+
+    An order can also need something else only you can give. We accept it
+    and hold it on our side, and send nothing to the carrier. It needs a
+    technician appointment (`order.appointmentRequired`). Or, where every
+    port on the NTD is in use, it needs a new NTD or a port to take over
     (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
     a PND. Answer it with PATCH /data/orders/{orderId}. An order still
-    waiting after 7 days is cancelled.
+    waiting for anything after 7 days is cancelled.
 
     Send `bundleId` to add the order to a bundle as a draft instead (see
     `POST /bundles`). We check the order the same way. Nothing is sent until
@@ -265,7 +281,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostDataOrderResponse200 | PostDataOrderResponse201
@@ -311,13 +327,21 @@ async def asyncio_detailed(
     201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order can need something only you can give. We accept it and hold it
-    on our side, and send nothing to the carrier. It needs a technician
-    appointment (`order.appointmentRequired`). Or, where every port on the
-    NTD is in use, it needs a new NTD or a port to take over
+    An order goes to the carrier only once its provisioning request stands.
+    Send `staticIp` or `ipv6` and this call makes the request (IPoE), and
+    the order is placed at once. Otherwise we hold the order as a draft
+    under its PND, announced as `order.provisioningRequired`, with
+    `actionRequired` "provisioningRequired". Send the request with POST
+    /data/provisioning/ipoe, pppoe or layer2, naming the order. That call
+    places it with the carrier.
+
+    An order can also need something else only you can give. We accept it
+    and hold it on our side, and send nothing to the carrier. It needs a
+    technician appointment (`order.appointmentRequired`). Or, where every
+    port on the NTD is in use, it needs a new NTD or a port to take over
     (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
     a PND. Answer it with PATCH /data/orders/{orderId}. An order still
-    waiting after 7 days is cancelled.
+    waiting for anything after 7 days is cancelled.
 
     Send `bundleId` to add the order to a bundle as a draft instead (see
     `POST /bundles`). We check the order the same way. Nothing is sent until
@@ -332,7 +356,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostDataOrderResponse200 | PostDataOrderResponse201]
@@ -383,13 +407,21 @@ async def asyncio(
     201 means we accepted the order. Follow it with GET
     /data/orders/{orderId}.
 
-    An order can need something only you can give. We accept it and hold it
-    on our side, and send nothing to the carrier. It needs a technician
-    appointment (`order.appointmentRequired`). Or, where every port on the
-    NTD is in use, it needs a new NTD or a port to take over
+    An order goes to the carrier only once its provisioning request stands.
+    Send `staticIp` or `ipv6` and this call makes the request (IPoE), and
+    the order is placed at once. Otherwise we hold the order as a draft
+    under its PND, announced as `order.provisioningRequired`, with
+    `actionRequired` "provisioningRequired". Send the request with POST
+    /data/provisioning/ipoe, pppoe or layer2, naming the order. That call
+    places it with the carrier.
+
+    An order can also need something else only you can give. We accept it
+    and hold it on our side, and send nothing to the carrier. It needs a
+    technician appointment (`order.appointmentRequired`). Or, where every
+    port on the NTD is in use, it needs a new NTD or a port to take over
     (`order.ntdFull`). Its `actionRequired` says what it needs, and its ID is
     a PND. Answer it with PATCH /data/orders/{orderId}. An order still
-    waiting after 7 days is cancelled.
+    waiting for anything after 7 days is cancelled.
 
     Send `bundleId` to add the order to a bundle as a draft instead (see
     `POST /bundles`). We check the order the same way. Nothing is sent until
@@ -404,7 +436,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostDataOrderResponse200 | PostDataOrderResponse201

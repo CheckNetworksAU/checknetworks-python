@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostOpticommProvisionOrderResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostOpticommProvisionOrderResponse200 | None:
     if response.status_code == 200:
         response_200 = PostOpticommProvisionOrderResponse200.from_dict(response.json())
 
@@ -123,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostOpticommProvisionOrderResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostOpticommProvisionOrderResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -146,24 +146,24 @@ def sync_detailed(
     Provisions a Connect Order as a service on our network. That sets up its
     authentication identity, addressing, VLAN tags and edge configuration.
 
-    This is a separate step from ordering the tail. The Product Order API
-    (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm. This call builds the service on our side and
-    links it to that order.
+    The Product Order API (`POST /opticomm/productOrders`, orderType
+    Connect) takes the order for the access service from Opticomm. This
+    call builds the service on our side and links it to that order.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you never call this for an order,
-    the service never goes live. You can call it at any point after you
-    place the order. If you ask before the carrier has finished, we build
-    the service as soon as it delivers. If you ask afterwards, we build it
-    immediately.
+    **This call sends the order.** A connect goes to Opticomm only once its
+    provisioning request stands. Until then we hold it under its PND,
+    "Acknowledged" with subState "Pending". This call places it with
+    Opticomm. Send the PND as `orderRef`. An order still without a request
+    after 7 days is cancelled. We build the service as soon as Opticomm
+    delivers.
 
     The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
     `protocol`) for a Layer 3 service. Don't mix the two.
 
     You can change your settings by calling this again, up until the
-    service is built. After that, a change needs a Modify Order.
+    service is built. After that, a change needs a Modify Order. Once the
+    order is placed, its provisioning request can't be withdrawn.
 
     If the carrier later rejects or cancels the order, we cancel the
     provisioning request with it.
@@ -174,7 +174,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostOpticommProvisionOrderResponse200]
@@ -207,24 +207,24 @@ def sync(
     Provisions a Connect Order as a service on our network. That sets up its
     authentication identity, addressing, VLAN tags and edge configuration.
 
-    This is a separate step from ordering the tail. The Product Order API
-    (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm. This call builds the service on our side and
-    links it to that order.
+    The Product Order API (`POST /opticomm/productOrders`, orderType
+    Connect) takes the order for the access service from Opticomm. This
+    call builds the service on our side and links it to that order.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you never call this for an order,
-    the service never goes live. You can call it at any point after you
-    place the order. If you ask before the carrier has finished, we build
-    the service as soon as it delivers. If you ask afterwards, we build it
-    immediately.
+    **This call sends the order.** A connect goes to Opticomm only once its
+    provisioning request stands. Until then we hold it under its PND,
+    "Acknowledged" with subState "Pending". This call places it with
+    Opticomm. Send the PND as `orderRef`. An order still without a request
+    after 7 days is cancelled. We build the service as soon as Opticomm
+    delivers.
 
     The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
     `protocol`) for a Layer 3 service. Don't mix the two.
 
     You can change your settings by calling this again, up until the
-    service is built. After that, a change needs a Modify Order.
+    service is built. After that, a change needs a Modify Order. Once the
+    order is placed, its provisioning request can't be withdrawn.
 
     If the carrier later rejects or cancels the order, we cancel the
     provisioning request with it.
@@ -235,7 +235,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostOpticommProvisionOrderResponse200
@@ -263,24 +263,24 @@ async def asyncio_detailed(
     Provisions a Connect Order as a service on our network. That sets up its
     authentication identity, addressing, VLAN tags and edge configuration.
 
-    This is a separate step from ordering the tail. The Product Order API
-    (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm. This call builds the service on our side and
-    links it to that order.
+    The Product Order API (`POST /opticomm/productOrders`, orderType
+    Connect) takes the order for the access service from Opticomm. This
+    call builds the service on our side and links it to that order.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you never call this for an order,
-    the service never goes live. You can call it at any point after you
-    place the order. If you ask before the carrier has finished, we build
-    the service as soon as it delivers. If you ask afterwards, we build it
-    immediately.
+    **This call sends the order.** A connect goes to Opticomm only once its
+    provisioning request stands. Until then we hold it under its PND,
+    "Acknowledged" with subState "Pending". This call places it with
+    Opticomm. Send the PND as `orderRef`. An order still without a request
+    after 7 days is cancelled. We build the service as soon as Opticomm
+    delivers.
 
     The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
     `protocol`) for a Layer 3 service. Don't mix the two.
 
     You can change your settings by calling this again, up until the
-    service is built. After that, a change needs a Modify Order.
+    service is built. After that, a change needs a Modify Order. Once the
+    order is placed, its provisioning request can't be withdrawn.
 
     If the carrier later rejects or cancels the order, we cancel the
     provisioning request with it.
@@ -291,7 +291,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostOpticommProvisionOrderResponse200]
@@ -324,24 +324,24 @@ async def asyncio(
     Provisions a Connect Order as a service on our network. That sets up its
     authentication identity, addressing, VLAN tags and edge configuration.
 
-    This is a separate step from ordering the tail. The Product Order API
-    (`POST /opticomm/productOrders`, orderType Connect) orders the access
-    service from Opticomm. This call builds the service on our side and
-    links it to that order.
+    The Product Order API (`POST /opticomm/productOrders`, orderType
+    Connect) takes the order for the access service from Opticomm. This
+    call builds the service on our side and links it to that order.
 
-    **A service is not built until you ask.** Completing at the carrier does
-    not provision anything by itself. If you never call this for an order,
-    the service never goes live. You can call it at any point after you
-    place the order. If you ask before the carrier has finished, we build
-    the service as soon as it delivers. If you ask afterwards, we build it
-    immediately.
+    **This call sends the order.** A connect goes to Opticomm only once its
+    provisioning request stands. Until then we hold it under its PND,
+    "Acknowledged" with subState "Pending". This call places it with
+    Opticomm. Send the PND as `orderRef`. An order still without a request
+    after 7 days is cancelled. We build the service as soon as Opticomm
+    delivers.
 
     The same endpoint serves both delivery modes. Send `destination` for a
     Layer 2 handoff, or the Layer 3 fields (`fixedIp`, `ipv6Method`,
     `protocol`) for a Layer 3 service. Don't mix the two.
 
     You can change your settings by calling this again, up until the
-    service is built. After that, a change needs a Modify Order.
+    service is built. After that, a change needs a Modify Order. Once the
+    order is placed, its provisioning request can't be withdrawn.
 
     If the carrier later rejects or cancels the order, we cancel the
     provisioning request with it.
@@ -352,7 +352,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostOpticommProvisionOrderResponse200

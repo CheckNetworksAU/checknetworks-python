@@ -1,8 +1,8 @@
 from typing import Literal
 
-WebhookSmsSenderEventDataStatus = Literal['approved', 'rejected']
+WebhookSmsSenderEventDataStatus = Literal['approved', 'blocked', 'pending', 'rejected', 'revoked']
 
-WEBHOOK_SMS_SENDER_EVENT_DATA_STATUS_VALUES: set[WebhookSmsSenderEventDataStatus] = { 'approved', 'rejected',  }
+WEBHOOK_SMS_SENDER_EVENT_DATA_STATUS_VALUES: set[WebhookSmsSenderEventDataStatus] = { 'approved', 'blocked', 'pending', 'rejected', 'revoked',  }
 
 def check_webhook_sms_sender_event_data_status(value: str) -> WebhookSmsSenderEventDataStatus:
     if value in WEBHOOK_SMS_SENDER_EVENT_DATA_STATUS_VALUES:

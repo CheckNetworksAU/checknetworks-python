@@ -12,7 +12,8 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.patch_account_notification_settings_body_usage_notifications import PatchAccountNotificationSettingsBodyUsageNotifications
+  from ..models.patch_account_notification_settings_body_connection_problem_alerts import PatchAccountNotificationSettingsBodyConnectionProblemAlerts
+  from ..models.patch_account_notification_settings_body_offline_alerts import PatchAccountNotificationSettingsBodyOfflineAlerts
 
 
 
@@ -27,11 +28,13 @@ class PatchAccountNotificationSettingsBody:
     """ 
         Attributes:
             notification_email (None | str | Unset):
-            usage_notifications (PatchAccountNotificationSettingsBodyUsageNotifications | Unset):
+            offline_alerts (PatchAccountNotificationSettingsBodyOfflineAlerts | Unset):
+            connection_problem_alerts (PatchAccountNotificationSettingsBodyConnectionProblemAlerts | Unset):
      """
 
     notification_email: None | str | Unset = UNSET
-    usage_notifications: PatchAccountNotificationSettingsBodyUsageNotifications | Unset = UNSET
+    offline_alerts: PatchAccountNotificationSettingsBodyOfflineAlerts | Unset = UNSET
+    connection_problem_alerts: PatchAccountNotificationSettingsBodyConnectionProblemAlerts | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -39,16 +42,21 @@ class PatchAccountNotificationSettingsBody:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.patch_account_notification_settings_body_usage_notifications import PatchAccountNotificationSettingsBodyUsageNotifications # noqa: PLC0415
+        from ..models.patch_account_notification_settings_body_connection_problem_alerts import PatchAccountNotificationSettingsBodyConnectionProblemAlerts # noqa: PLC0415
+        from ..models.patch_account_notification_settings_body_offline_alerts import PatchAccountNotificationSettingsBodyOfflineAlerts # noqa: PLC0415
         notification_email: None | str | Unset
         if isinstance(self.notification_email, Unset):
             notification_email = UNSET
         else:
             notification_email = self.notification_email
 
-        usage_notifications: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.usage_notifications, Unset):
-            usage_notifications = self.usage_notifications.to_dict()
+        offline_alerts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.offline_alerts, Unset):
+            offline_alerts = self.offline_alerts.to_dict()
+
+        connection_problem_alerts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.connection_problem_alerts, Unset):
+            connection_problem_alerts = self.connection_problem_alerts.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -57,8 +65,10 @@ class PatchAccountNotificationSettingsBody:
         })
         if notification_email is not UNSET:
             field_dict["notificationEmail"] = notification_email
-        if usage_notifications is not UNSET:
-            field_dict["usageNotifications"] = usage_notifications
+        if offline_alerts is not UNSET:
+            field_dict["offlineAlerts"] = offline_alerts
+        if connection_problem_alerts is not UNSET:
+            field_dict["connectionProblemAlerts"] = connection_problem_alerts
 
         return field_dict
 
@@ -66,7 +76,8 @@ class PatchAccountNotificationSettingsBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.patch_account_notification_settings_body_usage_notifications import PatchAccountNotificationSettingsBodyUsageNotifications # noqa: PLC0415
+        from ..models.patch_account_notification_settings_body_connection_problem_alerts import PatchAccountNotificationSettingsBodyConnectionProblemAlerts # noqa: PLC0415
+        from ..models.patch_account_notification_settings_body_offline_alerts import PatchAccountNotificationSettingsBodyOfflineAlerts # noqa: PLC0415
         d = dict(src_dict)
         def _parse_notification_email(data: object) -> None | str | Unset:
             if data is None:
@@ -78,19 +89,30 @@ class PatchAccountNotificationSettingsBody:
         notification_email = _parse_notification_email(d.pop("notificationEmail", UNSET))
 
 
-        _usage_notifications = d.pop("usageNotifications", UNSET)
-        usage_notifications: PatchAccountNotificationSettingsBodyUsageNotifications | Unset
-        if isinstance(_usage_notifications,  Unset):
-            usage_notifications = UNSET
+        _offline_alerts = d.pop("offlineAlerts", UNSET)
+        offline_alerts: PatchAccountNotificationSettingsBodyOfflineAlerts | Unset
+        if isinstance(_offline_alerts,  Unset):
+            offline_alerts = UNSET
         else:
-            usage_notifications = PatchAccountNotificationSettingsBodyUsageNotifications.from_dict(_usage_notifications)
+            offline_alerts = PatchAccountNotificationSettingsBodyOfflineAlerts.from_dict(_offline_alerts)
+
+
+
+
+        _connection_problem_alerts = d.pop("connectionProblemAlerts", UNSET)
+        connection_problem_alerts: PatchAccountNotificationSettingsBodyConnectionProblemAlerts | Unset
+        if isinstance(_connection_problem_alerts,  Unset):
+            connection_problem_alerts = UNSET
+        else:
+            connection_problem_alerts = PatchAccountNotificationSettingsBodyConnectionProblemAlerts.from_dict(_connection_problem_alerts)
 
 
 
 
         patch_account_notification_settings_body = cls(
             notification_email=notification_email,
-            usage_notifications=usage_notifications,
+            offline_alerts=offline_alerts,
+            connection_problem_alerts=connection_problem_alerts,
         )
 
 

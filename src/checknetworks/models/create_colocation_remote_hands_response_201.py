@@ -11,7 +11,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.ticket import Ticket
+  from ..models.create_colocation_remote_hands_response_201_result import CreateColocationRemoteHandsResponse201Result
 
 
 
@@ -25,10 +25,10 @@ T = TypeVar("T", bound="CreateColocationRemoteHandsResponse201")
 class CreateColocationRemoteHandsResponse201:
     """ 
         Attributes:
-            result (Ticket): A support ticket with its public conversation thread.
+            result (CreateColocationRemoteHandsResponse201Result):
      """
 
-    result: Ticket
+    result: CreateColocationRemoteHandsResponse201Result
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -36,7 +36,7 @@ class CreateColocationRemoteHandsResponse201:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.ticket import Ticket # noqa: PLC0415
+        from ..models.create_colocation_remote_hands_response_201_result import CreateColocationRemoteHandsResponse201Result # noqa: PLC0415
         result = self.result.to_dict()
 
 
@@ -52,9 +52,9 @@ class CreateColocationRemoteHandsResponse201:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.ticket import Ticket # noqa: PLC0415
+        from ..models.create_colocation_remote_hands_response_201_result import CreateColocationRemoteHandsResponse201Result # noqa: PLC0415
         d = dict(src_dict)
-        result = Ticket.from_dict(d.pop("result"))
+        result = CreateColocationRemoteHandsResponse201Result.from_dict(d.pop("result"))
 
 
 

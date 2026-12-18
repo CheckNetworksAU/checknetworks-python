@@ -28,9 +28,10 @@ T = TypeVar("T", bound="WebhookOrderAwaitingEvent")
 
 @_attrs_define
 class WebhookOrderAwaitingEvent:
-    """ The delivery envelope for `order.appointmentRequired` and `order.ntdFull`. An order you placed with POST
-    /data/orders is waiting for something only you can give. We have not sent it to the carrier. Answer it with PATCH
-    /data/orders/{orderId}. An order still waiting after 7 days is cancelled, and we send `order.statusChanged`.
+    """ The delivery envelope for `order.appointmentRequired`, `order.ntdFull` and `order.provisioningRequired`. An order
+    you placed is waiting for something only you can give. We have not sent it to the carrier. Answer an appointment or
+    port with PATCH /data/orders/{orderId}, and a provisioning request with the order's provisioning call. An order
+    still waiting after 7 days is cancelled, and we send `order.statusChanged`.
 
         Attributes:
             event_id (UUID): Unique for each event we emit. One emit shares one id across all your endpoints. Use it to

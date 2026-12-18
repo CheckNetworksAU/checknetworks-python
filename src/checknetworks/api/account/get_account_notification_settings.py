@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetAccountNotificationSettingsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetAccountNotificationSettingsResponse200 | None:
     if response.status_code == 200:
         response_200 = GetAccountNotificationSettingsResponse200.from_dict(response.json())
 
@@ -75,7 +75,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetAccountNotificationSettingsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetAccountNotificationSettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,13 +93,15 @@ def sync_detailed(
 
      >**Required Scope(s):** account:read
 
-    Returns where automated mail goes, and whether your residential end users
-    are sent data usage notices. Company Settings shows the same in the
-    portal.
+    Returns where automated mail goes, and whether the account's service
+    offline alerts (`service.offline` and `service.online`) are on, and the
+    threshold for connection problem alerts. Company Settings shows the same
+    in the portal. Services authenticated by the carrier's RADIUS are not
+    covered by offline alerts.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountNotificationSettingsResponse200]
@@ -125,13 +127,15 @@ def sync(
 
      >**Required Scope(s):** account:read
 
-    Returns where automated mail goes, and whether your residential end users
-    are sent data usage notices. Company Settings shows the same in the
-    portal.
+    Returns where automated mail goes, and whether the account's service
+    offline alerts (`service.offline` and `service.online`) are on, and the
+    threshold for connection problem alerts. Company Settings shows the same
+    in the portal. Services authenticated by the carrier's RADIUS are not
+    covered by offline alerts.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountNotificationSettingsResponse200
@@ -152,13 +156,15 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:read
 
-    Returns where automated mail goes, and whether your residential end users
-    are sent data usage notices. Company Settings shows the same in the
-    portal.
+    Returns where automated mail goes, and whether the account's service
+    offline alerts (`service.offline` and `service.online`) are on, and the
+    threshold for connection problem alerts. Company Settings shows the same
+    in the portal. Services authenticated by the carrier's RADIUS are not
+    covered by offline alerts.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountNotificationSettingsResponse200]
@@ -184,13 +190,15 @@ async def asyncio(
 
      >**Required Scope(s):** account:read
 
-    Returns where automated mail goes, and whether your residential end users
-    are sent data usage notices. Company Settings shows the same in the
-    portal.
+    Returns where automated mail goes, and whether the account's service
+    offline alerts (`service.offline` and `service.online`) are on, and the
+    threshold for connection problem alerts. Company Settings shows the same
+    in the portal. Services authenticated by the carrier's RADIUS are not
+    covered by offline alerts.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountNotificationSettingsResponse200

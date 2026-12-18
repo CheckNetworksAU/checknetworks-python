@@ -32,23 +32,25 @@ class WebhookSmsSenderEventData:
             id (UUID): The request's id, as `POST /sms/senders` returned it and `GET /sms/senders` lists it. Example:
                 7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e.
             sender (str): The sender, a number in E.164 format or a sender ID. Example: YourBrand.
-            status (WebhookSmsSenderEventDataStatus): As `GET /sms/senders` reports it.
+            status (WebhookSmsSenderEventDataStatus): As `GET /sms/senders` reports it. `pending` only on
+                `sms.senderUnblocked`, for a sender blocked before it was decided.
             end_user (None | str): The end user the request is for, by its public number. Null when it is your own. Example:
                 100042.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
-                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
-                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
-                to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
+                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
                 clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
-            reason (None | str): Why our team declined it, written for you, as the request's `declineReason`. Null on
-                `sms.senderApproved`.
-            decided_at (datetime.datetime): When the request was decided.
+            reason (None | str): Why, written for you, as the sender's `reason` in `GET /sms/senders`: on
+                `sms.senderDeclined` why our team declined it, on `sms.senderRevoked` "Withdrawn on a notice from the ACMA", and
+                on `sms.senderBlocked` why our team blocked it. Null on `sms.senderApproved` and `sms.senderUnblocked`.
+            decided_at (datetime.datetime): When the request was decided, or the sender revoked, blocked or unblocked.
      """
 
     id: UUID

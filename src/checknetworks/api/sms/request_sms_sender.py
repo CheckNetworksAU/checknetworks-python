@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | RequestSmsSenderResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | RequestSmsSenderResponse201 | None:
     if response.status_code == 201:
         response_201 = RequestSmsSenderResponse201.from_dict(response.json())
 
@@ -102,7 +102,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | RequestSmsSenderResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | RequestSmsSenderResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -142,7 +142,9 @@ def sync_detailed(
     you leave out is kept. Withdrawing a request frees its reference.
 
     When our team decides the request, `sms.senderApproved` or
-    `sms.senderDeclined` is sent, the decline with the reason.
+    `sms.senderDeclined` is sent, the decline with the reason. A sender our
+    team later revokes, blocks or unblocks sends `sms.senderRevoked`,
+    `sms.senderBlocked` or `sms.senderUnblocked`.
 
     Args:
         idempotency_key (str | Unset):
@@ -150,7 +152,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | RequestSmsSenderResponse201]
@@ -200,7 +202,9 @@ def sync(
     you leave out is kept. Withdrawing a request frees its reference.
 
     When our team decides the request, `sms.senderApproved` or
-    `sms.senderDeclined` is sent, the decline with the reason.
+    `sms.senderDeclined` is sent, the decline with the reason. A sender our
+    team later revokes, blocks or unblocks sends `sms.senderRevoked`,
+    `sms.senderBlocked` or `sms.senderUnblocked`.
 
     Args:
         idempotency_key (str | Unset):
@@ -208,7 +212,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | RequestSmsSenderResponse201
@@ -253,7 +257,9 @@ async def asyncio_detailed(
     you leave out is kept. Withdrawing a request frees its reference.
 
     When our team decides the request, `sms.senderApproved` or
-    `sms.senderDeclined` is sent, the decline with the reason.
+    `sms.senderDeclined` is sent, the decline with the reason. A sender our
+    team later revokes, blocks or unblocks sends `sms.senderRevoked`,
+    `sms.senderBlocked` or `sms.senderUnblocked`.
 
     Args:
         idempotency_key (str | Unset):
@@ -261,7 +267,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | RequestSmsSenderResponse201]
@@ -311,7 +317,9 @@ async def asyncio(
     you leave out is kept. Withdrawing a request frees its reference.
 
     When our team decides the request, `sms.senderApproved` or
-    `sms.senderDeclined` is sent, the decline with the reason.
+    `sms.senderDeclined` is sent, the decline with the reason. A sender our
+    team later revokes, blocks or unblocks sends `sms.senderRevoked`,
+    `sms.senderBlocked` or `sms.senderUnblocked`.
 
     Args:
         idempotency_key (str | Unset):
@@ -319,7 +327,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | RequestSmsSenderResponse201

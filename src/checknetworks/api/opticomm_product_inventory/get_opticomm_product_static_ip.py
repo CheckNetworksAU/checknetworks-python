@@ -2,14 +2,14 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.data_service_ipv_4_result import DataServiceIpv4Result
 from ...models.error import Error
-from ...models.opticomm_carrier_error import OpticommCarrierError
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -42,32 +42,18 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | Error | Error | OpticommCarrierError | None:
-    if response.status_code == 200:
-        response_200 = cast(Any, None)
-        return response_200
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> DataServiceIpv4Result | Error | None:
+    if response.status_code == 202:
+        response_202 = DataServiceIpv4Result.from_dict(response.json())
+
+
+
+        return response_202
 
     if response.status_code == 400:
-        def _parse_response_400(data: object) -> Error | OpticommCarrierError:
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                response_400_type_0 = OpticommCarrierError.from_dict(data)
+        response_400 = Error.from_dict(response.json())
 
 
-
-                return response_400_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            if not isinstance(data, dict):
-                raise TypeError()
-            response_400_type_1 = Error.from_dict(data)
-
-
-
-            return response_400_type_1
-
-        response_400 = _parse_response_400(response.json())
 
         return response_400
 
@@ -92,6 +78,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -113,13 +106,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 502:
-        response_502 = Error.from_dict(response.json())
-
-
-
-        return response_502
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -133,7 +119,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | Error | Error | OpticommCarrierError]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[DataServiceIpv4Result | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,21 +134,34 @@ def sync_detailed(
     client: AuthenticatedClient,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[Any | Error | Error | OpticommCarrierError]:
+) -> Response[DataServiceIpv4Result | Error]:
     """ Add or Remove Layer 3 Service Static IP
 
      >**Required Scope(s):** data:update
 
-    Limit: 30 per minute for the account (carrier write).
+    Kept for callers built on Opticomm's own API. Use
+    `POST /data/services/{ref}/ipv4` for new work: this call does the same.
 
-    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
-    is the carrier's own GET, which changes state, and we pass it on. It
-    answers `200` with no body, as the carrier does. Once the carrier
-    confirms, the applied policy shows on the service document at
-    `/opticomm/product/{productId}`.
+    On a Layer 3 service with no static address it asks us to add one; on
+    one with a static address it asks us to remove it. We apply it for you,
+    which can take up to one business day. Nothing changes at once, and the
+    call never toggles the address by itself: asking again while the
+    request waits answers the same request, whichever way it goes, so a
+    retry after a lost answer never undoes it.
 
-    It changes the service, so it is a write. A suspended account is
-    refused with `403` `account_suspended`, as on any other write.
+    The answer is `202` with the request, as `POST /data/services/{ref}/ipv4`
+    answers it. When it is done, `ipv4Request` on `GET /data/services/{ref}`
+    is `approved` and `data.ipv4.approved` is sent; if we can't do it, it is
+    `declined` with our reason and `data.ipv4.declined` is sent. The Static
+    IPv4 charge starts on the day the address is added, and stops from the
+    day you ask to remove it.
+
+    A service that ends on our network answers `422`: change its address
+    with `POST /data/services/{ref}/ipv4`, which applies at once. It changes
+    the service, so it is a write: it needs an `Idempotency-Key`, and a
+    suspended account is refused with `403` `account_suspended`, as on any
+    other write. It never reaches Opticomm, so it does not count toward the
+    carrier-reaching writes' limit.
 
     Args:
         product_id (str):
@@ -170,10 +169,10 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error | Error | OpticommCarrierError]
+        Response[DataServiceIpv4Result | Error]
      """
 
 
@@ -195,21 +194,34 @@ def sync(
     client: AuthenticatedClient,
     idempotency_key: str | Unset = UNSET,
 
-) -> Any | Error | Error | OpticommCarrierError | None:
+) -> DataServiceIpv4Result | Error | None:
     """ Add or Remove Layer 3 Service Static IP
 
      >**Required Scope(s):** data:update
 
-    Limit: 30 per minute for the account (carrier write).
+    Kept for callers built on Opticomm's own API. Use
+    `POST /data/services/{ref}/ipv4` for new work: this call does the same.
 
-    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
-    is the carrier's own GET, which changes state, and we pass it on. It
-    answers `200` with no body, as the carrier does. Once the carrier
-    confirms, the applied policy shows on the service document at
-    `/opticomm/product/{productId}`.
+    On a Layer 3 service with no static address it asks us to add one; on
+    one with a static address it asks us to remove it. We apply it for you,
+    which can take up to one business day. Nothing changes at once, and the
+    call never toggles the address by itself: asking again while the
+    request waits answers the same request, whichever way it goes, so a
+    retry after a lost answer never undoes it.
 
-    It changes the service, so it is a write. A suspended account is
-    refused with `403` `account_suspended`, as on any other write.
+    The answer is `202` with the request, as `POST /data/services/{ref}/ipv4`
+    answers it. When it is done, `ipv4Request` on `GET /data/services/{ref}`
+    is `approved` and `data.ipv4.approved` is sent; if we can't do it, it is
+    `declined` with our reason and `data.ipv4.declined` is sent. The Static
+    IPv4 charge starts on the day the address is added, and stops from the
+    day you ask to remove it.
+
+    A service that ends on our network answers `422`: change its address
+    with `POST /data/services/{ref}/ipv4`, which applies at once. It changes
+    the service, so it is a write: it needs an `Idempotency-Key`, and a
+    suspended account is refused with `403` `account_suspended`, as on any
+    other write. It never reaches Opticomm, so it does not count toward the
+    carrier-reaching writes' limit.
 
     Args:
         product_id (str):
@@ -217,10 +229,10 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error | Error | OpticommCarrierError
+        DataServiceIpv4Result | Error
      """
 
 
@@ -237,21 +249,34 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     idempotency_key: str | Unset = UNSET,
 
-) -> Response[Any | Error | Error | OpticommCarrierError]:
+) -> Response[DataServiceIpv4Result | Error]:
     """ Add or Remove Layer 3 Service Static IP
 
      >**Required Scope(s):** data:update
 
-    Limit: 30 per minute for the account (carrier write).
+    Kept for callers built on Opticomm's own API. Use
+    `POST /data/services/{ref}/ipv4` for new work: this call does the same.
 
-    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
-    is the carrier's own GET, which changes state, and we pass it on. It
-    answers `200` with no body, as the carrier does. Once the carrier
-    confirms, the applied policy shows on the service document at
-    `/opticomm/product/{productId}`.
+    On a Layer 3 service with no static address it asks us to add one; on
+    one with a static address it asks us to remove it. We apply it for you,
+    which can take up to one business day. Nothing changes at once, and the
+    call never toggles the address by itself: asking again while the
+    request waits answers the same request, whichever way it goes, so a
+    retry after a lost answer never undoes it.
 
-    It changes the service, so it is a write. A suspended account is
-    refused with `403` `account_suspended`, as on any other write.
+    The answer is `202` with the request, as `POST /data/services/{ref}/ipv4`
+    answers it. When it is done, `ipv4Request` on `GET /data/services/{ref}`
+    is `approved` and `data.ipv4.approved` is sent; if we can't do it, it is
+    `declined` with our reason and `data.ipv4.declined` is sent. The Static
+    IPv4 charge starts on the day the address is added, and stops from the
+    day you ask to remove it.
+
+    A service that ends on our network answers `422`: change its address
+    with `POST /data/services/{ref}/ipv4`, which applies at once. It changes
+    the service, so it is a write: it needs an `Idempotency-Key`, and a
+    suspended account is refused with `403` `account_suspended`, as on any
+    other write. It never reaches Opticomm, so it does not count toward the
+    carrier-reaching writes' limit.
 
     Args:
         product_id (str):
@@ -259,10 +284,10 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | Error | Error | OpticommCarrierError]
+        Response[DataServiceIpv4Result | Error]
      """
 
 
@@ -284,21 +309,34 @@ async def asyncio(
     client: AuthenticatedClient,
     idempotency_key: str | Unset = UNSET,
 
-) -> Any | Error | Error | OpticommCarrierError | None:
+) -> DataServiceIpv4Result | Error | None:
     """ Add or Remove Layer 3 Service Static IP
 
      >**Required Scope(s):** data:update
 
-    Limit: 30 per minute for the account (carrier write).
+    Kept for callers built on Opticomm's own API. Use
+    `POST /data/services/{ref}/ipv4` for new work: this call does the same.
 
-    Toggles the static-IP add-on on a Layer 3 service at the carrier. This
-    is the carrier's own GET, which changes state, and we pass it on. It
-    answers `200` with no body, as the carrier does. Once the carrier
-    confirms, the applied policy shows on the service document at
-    `/opticomm/product/{productId}`.
+    On a Layer 3 service with no static address it asks us to add one; on
+    one with a static address it asks us to remove it. We apply it for you,
+    which can take up to one business day. Nothing changes at once, and the
+    call never toggles the address by itself: asking again while the
+    request waits answers the same request, whichever way it goes, so a
+    retry after a lost answer never undoes it.
 
-    It changes the service, so it is a write. A suspended account is
-    refused with `403` `account_suspended`, as on any other write.
+    The answer is `202` with the request, as `POST /data/services/{ref}/ipv4`
+    answers it. When it is done, `ipv4Request` on `GET /data/services/{ref}`
+    is `approved` and `data.ipv4.approved` is sent; if we can't do it, it is
+    `declined` with our reason and `data.ipv4.declined` is sent. The Static
+    IPv4 charge starts on the day the address is added, and stops from the
+    day you ask to remove it.
+
+    A service that ends on our network answers `422`: change its address
+    with `POST /data/services/{ref}/ipv4`, which applies at once. It changes
+    the service, so it is a write: it needs an `Idempotency-Key`, and a
+    suspended account is refused with `403` `account_suspended`, as on any
+    other write. It never reaches Opticomm, so it does not count toward the
+    carrier-reaching writes' limit.
 
     Args:
         product_id (str):
@@ -306,10 +344,10 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | Error | Error | OpticommCarrierError
+        DataServiceIpv4Result | Error
      """
 
 

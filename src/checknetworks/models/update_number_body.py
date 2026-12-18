@@ -25,6 +25,7 @@ if TYPE_CHECKING:
   from ..models.number_routing_step import NumberRoutingStep
   from ..models.res_line_resolution import ResLineResolution
   from ..models.update_number_body_sms_delivery import UpdateNumberBodySmsDelivery
+  from ..models.voicemail_box_type_0 import VoicemailBoxType0
 
 
 
@@ -41,10 +42,10 @@ class UpdateNumberBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): A label or description for this number, up to 80 characters. Null or empty
@@ -57,6 +58,11 @@ class UpdateNumberBody:
             disconnect_response (None | Unset | UpdateNumberBodyDisconnectResponseType1 |
                 UpdateNumberBodyDisconnectResponseType2Type1 | UpdateNumberBodyDisconnectResponseType3Type1): For `routeType`
                 `disconnected`, what the caller hears. Defaults to `hangup` when omitted or null.
+            voicemail_box (None | Unset | VoicemailBoxType0): The mailbox a `voicemail` route records to, on your account.
+                Each message is emailed, with its recording, to every address in `emails`, and sends `voice.voicemail.received`
+                with the number as `serviceId`. Null on every other route type. Sent with a route that already records to a
+                mailbox, it changes that mailbox: leave `emails` out to keep the addresses, and `pin` out to keep the PIN. A new
+                mailbox needs `emails`.
             replace_routing (bool | Unset): Send `true` with `routeType` to replace a chain of more than one route with the
                 single route. Without it, such a number answers `409`.
             routing (list[NumberRoutingStep] | Unset): The whole routing chain, first route first. Replaces the number's
@@ -75,6 +81,7 @@ class UpdateNumberBody:
     route_type: UpdateNumberBodyRouteType | Unset = UNSET
     route_target: None | str | Unset = UNSET
     disconnect_response: None | Unset | UpdateNumberBodyDisconnectResponseType1 | UpdateNumberBodyDisconnectResponseType2Type1 | UpdateNumberBodyDisconnectResponseType3Type1 = UNSET
+    voicemail_box: None | Unset | VoicemailBoxType0 = UNSET
     replace_routing: bool | Unset = UNSET
     routing: list[NumberRoutingStep] | Unset = UNSET
     emergency_address_id: UUID | Unset = UNSET
@@ -91,6 +98,7 @@ class UpdateNumberBody:
         from ..models.number_routing_step import NumberRoutingStep # noqa: PLC0415
         from ..models.res_line_resolution import ResLineResolution # noqa: PLC0415
         from ..models.update_number_body_sms_delivery import UpdateNumberBodySmsDelivery # noqa: PLC0415
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         external_ref: None | str | Unset
         if isinstance(self.external_ref, Unset):
             external_ref = UNSET
@@ -133,6 +141,14 @@ class UpdateNumberBody:
             disconnect_response = self.disconnect_response
         else:
             disconnect_response = self.disconnect_response
+
+        voicemail_box: dict[str, Any] | None | Unset
+        if isinstance(self.voicemail_box, Unset):
+            voicemail_box = UNSET
+        elif isinstance(self.voicemail_box, VoicemailBoxType0):
+            voicemail_box = self.voicemail_box.to_dict()
+        else:
+            voicemail_box = self.voicemail_box
 
         replace_routing = self.replace_routing
 
@@ -179,6 +195,8 @@ class UpdateNumberBody:
             field_dict["routeTarget"] = route_target
         if disconnect_response is not UNSET:
             field_dict["disconnectResponse"] = disconnect_response
+        if voicemail_box is not UNSET:
+            field_dict["voicemailBox"] = voicemail_box
         if replace_routing is not UNSET:
             field_dict["replaceRouting"] = replace_routing
         if routing is not UNSET:
@@ -200,6 +218,7 @@ class UpdateNumberBody:
         from ..models.number_routing_step import NumberRoutingStep # noqa: PLC0415
         from ..models.res_line_resolution import ResLineResolution # noqa: PLC0415
         from ..models.update_number_body_sms_delivery import UpdateNumberBodySmsDelivery # noqa: PLC0415
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         d = dict(src_dict)
         def _parse_external_ref(data: object) -> None | str | Unset:
             if data is None:
@@ -301,6 +320,26 @@ class UpdateNumberBody:
         disconnect_response = _parse_disconnect_response(d.pop("disconnectResponse", UNSET))
 
 
+        def _parse_voicemail_box(data: object) -> None | Unset | VoicemailBoxType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_voicemail_box_type_0 = VoicemailBoxType0.from_dict(data)
+
+
+
+                return componentsschemas_voicemail_box_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VoicemailBoxType0, data)
+
+        voicemail_box = _parse_voicemail_box(d.pop("voicemailBox", UNSET))
+
+
         replace_routing = d.pop("replaceRouting", UNSET)
 
         _routing = d.pop("routing", UNSET)
@@ -354,6 +393,7 @@ class UpdateNumberBody:
             route_type=route_type,
             route_target=route_target,
             disconnect_response=disconnect_response,
+            voicemail_box=voicemail_box,
             replace_routing=replace_routing,
             routing=routing,
             emergency_address_id=emergency_address_id,

@@ -40,7 +40,8 @@ class AccountServiceDegradation:
             estimated_restoration_at (datetime.datetime | None): When we expect the extra capacity to be in place. Null
                 until we have a date.
             timezone (str):  Example: Australia/Sydney.
-            area (str): The affected points of interconnect, e.g. `Sandbox (0SND)`.
+            area (str): The affected points of interconnect by name, e.g. `Brisbane, Parramatta`, or `Area to be confirmed`.
+                `GET /degradations/{reference}` lists their codes in `pois`.
             additional_info (None | str): What end users may notice until the capacity is added.
             url (str): Where the status site lists it.
             pois (list[AccountServiceDegradationPoisItem]): Every point of interconnect it covers, by code. Some may be POIs

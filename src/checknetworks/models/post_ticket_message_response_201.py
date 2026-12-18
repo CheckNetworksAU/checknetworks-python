@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
@@ -26,9 +27,12 @@ class PostTicketMessageResponse201:
     """ 
         Attributes:
             result (TicketMessage): One public entry in a ticket's conversation thread.
+            new_ticket (str | Unset): Only when the ticket was closed: the reference of the new ticket your reply opened,
+                which holds `result`. Example: INC-8M2D4R.
      """
 
     result: TicketMessage
+    new_ticket: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -39,12 +43,16 @@ class PostTicketMessageResponse201:
         from ..models.ticket_message import TicketMessage # noqa: PLC0415
         result = self.result.to_dict()
 
+        new_ticket = self.new_ticket
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "result": result,
         })
+        if new_ticket is not UNSET:
+            field_dict["newTicket"] = new_ticket
 
         return field_dict
 
@@ -59,8 +67,11 @@ class PostTicketMessageResponse201:
 
 
 
+        new_ticket = d.pop("newTicket", UNSET)
+
         post_ticket_message_response_201 = cls(
             result=result,
+            new_ticket=new_ticket,
         )
 
 

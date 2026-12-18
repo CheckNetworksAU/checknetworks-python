@@ -20,6 +20,12 @@ from ..models.cdr_disposition_type_2_type_1 import CdrDispositionType2Type1
 from ..models.cdr_disposition_type_2_type_1 import check_cdr_disposition_type_2_type_1
 from ..models.cdr_disposition_type_3_type_1 import CdrDispositionType3Type1
 from ..models.cdr_disposition_type_3_type_1 import check_cdr_disposition_type_3_type_1
+from ..models.cdr_origin_type_1 import CdrOriginType1
+from ..models.cdr_origin_type_1 import check_cdr_origin_type_1
+from ..models.cdr_origin_type_2_type_1 import CdrOriginType2Type1
+from ..models.cdr_origin_type_2_type_1 import check_cdr_origin_type_2_type_1
+from ..models.cdr_origin_type_3_type_1 import CdrOriginType3Type1
+from ..models.cdr_origin_type_3_type_1 import check_cdr_origin_type_3_type_1
 from ..models.cdr_trunk_type_type_1 import CdrTrunkTypeType1
 from ..models.cdr_trunk_type_type_1 import check_cdr_trunk_type_type_1
 from ..models.cdr_trunk_type_type_2_type_1 import CdrTrunkTypeType2Type1
@@ -30,6 +36,8 @@ from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.cdr_quality import CdrQuality
 
 
 
@@ -79,15 +87,26 @@ class Cdr:
             call_class (None | str | Unset): The permission class the dialled destination fell into, such as `AUMobile` or
                 `International`. Example: AUMobile.
             trunk (None | str | Unset): The `sipUsername` of the trunk this call belongs to, as `GET /trunks` returns it.
-                Null for a call with no trunk.
+                For a Teams Direct Routing service it is the service's `label`. Null for a call with no trunk.
             trunk_type (CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset): Where to find
                 `trunk`. `trunk` is at `GET /trunks/{username}`. `residentialLine` is at `GET /residential-lines/{username}`.
-                Null with no trunk.
+                `teamsDirectRouting` is at `GET /teams-direct-routing/{label}`. Null with no trunk.
             end_user (None | str | Unset): The end user of the call's trunk, by its public number. We bill the call to that
                 end user. Null for your own trunk or a call with no trunk.
                  Example: 100042.
+            codec (None | str | Unset): The audio codec the call used, as the media server reported it. Null for a call with
+                no media, such as one that was never answered. Example: PCMA.
+            quality (CdrQuality | Unset): The call's media quality, as each side heard it. It, `codec` and `poorQuality` are
+                in the JSON only: no CSV carries them. `callerHeard` is what the party that made the call heard. `answererHeard`
+                is what the side that answered heard. Each figure is null when the call has none, for example an unanswered
+                call, or a side that sent no RTCP reports.
+            poor_quality (bool | Unset): True when either side heard a MOS below 3.5, where listeners start to notice the
+                call's quality. The portal's Call History flags these calls as Poor. False for a call with no quality figures.
             created_at (datetime.datetime | None | Unset): When the call record was written, in UTC.
             updated_at (datetime.datetime | None | Unset): When the call record last changed, such as by a re-rate, in UTC.
+            origin (CdrOriginType1 | CdrOriginType2Type1 | CdrOriginType3Type1 | None | Unset): `entra_otp` for a call we
+                placed to read out an Entra MFA code, sent with `POST /otp`. Null for every other call. The code is never on the
+                record.
      """
 
     cgrid: str | Unset = UNSET
@@ -114,8 +133,12 @@ class Cdr:
     trunk: None | str | Unset = UNSET
     trunk_type: CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset = UNSET
     end_user: None | str | Unset = UNSET
+    codec: None | str | Unset = UNSET
+    quality: CdrQuality | Unset = UNSET
+    poor_quality: bool | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    origin: CdrOriginType1 | CdrOriginType2Type1 | CdrOriginType3Type1 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -123,6 +146,7 @@ class Cdr:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cdr_quality import CdrQuality # noqa: PLC0415
         cgrid = self.cgrid
 
         source = self.source
@@ -241,6 +265,18 @@ class Cdr:
         else:
             end_user = self.end_user
 
+        codec: None | str | Unset
+        if isinstance(self.codec, Unset):
+            codec = UNSET
+        else:
+            codec = self.codec
+
+        quality: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.quality, Unset):
+            quality = self.quality.to_dict()
+
+        poor_quality = self.poor_quality
+
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
             created_at = UNSET
@@ -256,6 +292,18 @@ class Cdr:
             updated_at = self.updated_at.isoformat()
         else:
             updated_at = self.updated_at
+
+        origin: None | str | Unset
+        if isinstance(self.origin, Unset):
+            origin = UNSET
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        else:
+            origin = self.origin
 
 
         field_dict: dict[str, Any] = {}
@@ -310,10 +358,18 @@ class Cdr:
             field_dict["trunkType"] = trunk_type
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
+        if codec is not UNSET:
+            field_dict["codec"] = codec
+        if quality is not UNSET:
+            field_dict["quality"] = quality
+        if poor_quality is not UNSET:
+            field_dict["poorQuality"] = poor_quality
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if origin is not UNSET:
+            field_dict["origin"] = origin
 
         return field_dict
 
@@ -321,6 +377,7 @@ class Cdr:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cdr_quality import CdrQuality # noqa: PLC0415
         d = dict(src_dict)
         cgrid = d.pop("cgrid", UNSET)
 
@@ -574,6 +631,28 @@ class Cdr:
         end_user = _parse_end_user(d.pop("endUser", UNSET))
 
 
+        def _parse_codec(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        codec = _parse_codec(d.pop("codec", UNSET))
+
+
+        _quality = d.pop("quality", UNSET)
+        quality: CdrQuality | Unset
+        if isinstance(_quality,  Unset):
+            quality = UNSET
+        else:
+            quality = CdrQuality.from_dict(_quality)
+
+
+
+
+        poor_quality = d.pop("poorQuality", UNSET)
+
         def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -614,6 +693,46 @@ class Cdr:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        def _parse_origin(data: object) -> CdrOriginType1 | CdrOriginType2Type1 | CdrOriginType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                origin_type_1 = check_cdr_origin_type_1(data)
+
+
+
+                return origin_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                origin_type_2_type_1 = check_cdr_origin_type_2_type_1(data)
+
+
+
+                return origin_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                origin_type_3_type_1 = check_cdr_origin_type_3_type_1(data)
+
+
+
+                return origin_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CdrOriginType1 | CdrOriginType2Type1 | CdrOriginType3Type1 | None | Unset, data)
+
+        origin = _parse_origin(d.pop("origin", UNSET))
+
+
         cdr = cls(
             cgrid=cgrid,
             source=source,
@@ -639,8 +758,12 @@ class Cdr:
             trunk=trunk,
             trunk_type=trunk_type,
             end_user=end_user,
+            codec=codec,
+            quality=quality,
+            poor_quality=poor_quality,
             created_at=created_at,
             updated_at=updated_at,
+            origin=origin,
         )
 
 

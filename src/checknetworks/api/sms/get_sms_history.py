@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -108,7 +108,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetSmsHistoryResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetSmsHistoryResponse200 | None:
     if response.status_code == 200:
         response_200 = GetSmsHistoryResponse200.from_dict(response.json())
 
@@ -178,7 +178,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetSmsHistoryResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetSmsHistoryResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -212,9 +212,14 @@ def sync_detailed(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results come newest first. To walk every message while new ones arrive,
-    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
-    page carries `perPage`, `nextCursor` and `results` only.
+    Results come newest first. When you leave out `from`, the window is the
+    **31 days** before `to`, and `to` is now when you leave it out; every page
+    gives the window it used in `window`. Page numbers reach at most 10,000
+    messages into the list (`page × perPage`); a deeper page returns `422` on
+    `page`, and `total` is counted no further, with `totalIsBounded`. To walk
+    every message while new ones arrive, follow `nextCursor`. Pass it back as
+    `cursor` until it is `null`. A cursor page carries `perPage`, `window`,
+    `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
@@ -241,7 +246,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetSmsHistoryResponse200]
@@ -297,9 +302,14 @@ def sync(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results come newest first. To walk every message while new ones arrive,
-    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
-    page carries `perPage`, `nextCursor` and `results` only.
+    Results come newest first. When you leave out `from`, the window is the
+    **31 days** before `to`, and `to` is now when you leave it out; every page
+    gives the window it used in `window`. Page numbers reach at most 10,000
+    messages into the list (`page × perPage`); a deeper page returns `422` on
+    `page`, and `total` is counted no further, with `totalIsBounded`. To walk
+    every message while new ones arrive, follow `nextCursor`. Pass it back as
+    `cursor` until it is `null`. A cursor page carries `perPage`, `window`,
+    `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
@@ -326,7 +336,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetSmsHistoryResponse200
@@ -377,9 +387,14 @@ async def asyncio_detailed(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results come newest first. To walk every message while new ones arrive,
-    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
-    page carries `perPage`, `nextCursor` and `results` only.
+    Results come newest first. When you leave out `from`, the window is the
+    **31 days** before `to`, and `to` is now when you leave it out; every page
+    gives the window it used in `window`. Page numbers reach at most 10,000
+    messages into the list (`page × perPage`); a deeper page returns `422` on
+    `page`, and `total` is counted no further, with `totalIsBounded`. To walk
+    every message while new ones arrive, follow `nextCursor`. Pass it back as
+    `cursor` until it is `null`. A cursor page carries `perPage`, `window`,
+    `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
@@ -406,7 +421,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetSmsHistoryResponse200]
@@ -462,9 +477,14 @@ async def asyncio(
 
     Returns the SMS message history (inbound and outbound) for a DID phone number on your account.
 
-    Results come newest first. To walk every message while new ones arrive,
-    follow `nextCursor`. Pass it back as `cursor` until it is `null`. A cursor
-    page carries `perPage`, `nextCursor` and `results` only.
+    Results come newest first. When you leave out `from`, the window is the
+    **31 days** before `to`, and `to` is now when you leave it out; every page
+    gives the window it used in `window`. Page numbers reach at most 10,000
+    messages into the list (`page × perPage`); a deeper page returns `422` on
+    `page`, and `total` is counted no further, with `totalIsBounded`. To walk
+    every message while new ones arrive, follow `nextCursor`. Pass it back as
+    `cursor` until it is `null`. A cursor page carries `perPage`, `window`,
+    `nextCursor` and `results` only.
 
     The filters and the `format` export are those of `GET /sms`, within this
     number's messages.
@@ -491,7 +511,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetSmsHistoryResponse200

@@ -12,6 +12,12 @@ from ..models.list_sms_response_200_results_item_direction import check_list_sms
 from ..models.list_sms_response_200_results_item_direction import ListSmsResponse200ResultsItemDirection
 from ..models.list_sms_response_200_results_item_status import check_list_sms_response_200_results_item_status
 from ..models.list_sms_response_200_results_item_status import ListSmsResponse200ResultsItemStatus
+from ..models.sms_origin_type_1 import check_sms_origin_type_1
+from ..models.sms_origin_type_1 import SmsOriginType1
+from ..models.sms_origin_type_2_type_1 import check_sms_origin_type_2_type_1
+from ..models.sms_origin_type_2_type_1 import SmsOriginType2Type1
+from ..models.sms_origin_type_3_type_1 import check_sms_origin_type_3_type_1
+from ..models.sms_origin_type_3_type_1 import SmsOriginType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -33,7 +39,12 @@ class ListSmsResponse200ResultsItem:
             direction (ListSmsResponse200ResultsItemDirection | Unset):
             from_ (str | Unset):
             to (str | Unset):
-            message (str | Unset):
+            message (str | Unset): The text. In an Entra MFA code, every digit reads `*`.
+            origin (None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset): What sent an outbound
+                message: `api` for `POST /sms` and `POST /sms/bulk`, `portal` for a send from the portal, `entra_otp` for an
+                Entra MFA code sent with `POST /otp`, and `teams` for a message sent from Microsoft Teams. The digits of an
+                `entra_otp` message read `*`. A message received has none: the field is absent, or null in an export. Example:
+                api.
             status (ListSmsResponse200ResultsItemStatus | Unset):
             status_reason (str | Unset): Present only where the status alone is ambiguous. Example: Held for review before
                 sending..
@@ -57,6 +68,7 @@ class ListSmsResponse200ResultsItem:
     from_: str | Unset = UNSET
     to: str | Unset = UNSET
     message: str | Unset = UNSET
+    origin: None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset = UNSET
     status: ListSmsResponse200ResultsItemStatus | Unset = UNSET
     status_reason: str | Unset = UNSET
     sent_at: datetime.datetime | Unset = UNSET
@@ -83,6 +95,18 @@ class ListSmsResponse200ResultsItem:
         to = self.to
 
         message = self.message
+
+        origin: None | str | Unset
+        if isinstance(self.origin, Unset):
+            origin = UNSET
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        else:
+            origin = self.origin
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -138,6 +162,8 @@ class ListSmsResponse200ResultsItem:
             field_dict["to"] = to
         if message is not UNSET:
             field_dict["message"] = message
+        if origin is not UNSET:
+            field_dict["origin"] = origin
         if status is not UNSET:
             field_dict["status"] = status
         if status_reason is not UNSET:
@@ -177,6 +203,46 @@ class ListSmsResponse200ResultsItem:
         to = d.pop("to", UNSET)
 
         message = d.pop("message", UNSET)
+
+        def _parse_origin(data: object) -> None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_1 = check_sms_origin_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_2_type_1 = check_sms_origin_type_2_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_3_type_1 = check_sms_origin_type_3_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset, data)
+
+        origin = _parse_origin(d.pop("origin", UNSET))
+
 
         _status = d.pop("status", UNSET)
         status: ListSmsResponse200ResultsItemStatus | Unset
@@ -266,6 +332,7 @@ class ListSmsResponse200ResultsItem:
             from_=from_,
             to=to,
             message=message,
+            origin=origin,
             status=status,
             status_reason=status_reason,
             sent_at=sent_at,

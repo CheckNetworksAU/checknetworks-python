@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListTransitAsnContactsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListTransitAsnContactsResponse200 | None:
     if response.status_code == 200:
         response_200 = ListTransitAsnContactsResponse200.from_dict(response.json())
 
@@ -92,13 +92,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -112,7 +105,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListTransitAsnContactsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListTransitAsnContactsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -136,15 +129,16 @@ def sync_detailed(
     for it, and you send the code back. This lists those contacts, masked,
     so you can choose one for `POST /transit/asn-proofs`.
 
-    A private AS number, one with no contact, or registries we cannot read
-    just now answer `422` with the reason on `asn`.
+    A private AS number, or one with no contact, answers `422` with the
+    reason on `asn`. Registries we cannot read just now answer `503` with
+    `Retry-After`. Try again then.
 
     Args:
         asn (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListTransitAsnContactsResponse200]
@@ -177,15 +171,16 @@ def sync(
     for it, and you send the code back. This lists those contacts, masked,
     so you can choose one for `POST /transit/asn-proofs`.
 
-    A private AS number, one with no contact, or registries we cannot read
-    just now answer `422` with the reason on `asn`.
+    A private AS number, or one with no contact, answers `422` with the
+    reason on `asn`. Registries we cannot read just now answer `503` with
+    `Retry-After`. Try again then.
 
     Args:
         asn (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListTransitAsnContactsResponse200
@@ -213,15 +208,16 @@ async def asyncio_detailed(
     for it, and you send the code back. This lists those contacts, masked,
     so you can choose one for `POST /transit/asn-proofs`.
 
-    A private AS number, one with no contact, or registries we cannot read
-    just now answer `422` with the reason on `asn`.
+    A private AS number, or one with no contact, answers `422` with the
+    reason on `asn`. Registries we cannot read just now answer `503` with
+    `Retry-After`. Try again then.
 
     Args:
         asn (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListTransitAsnContactsResponse200]
@@ -254,15 +250,16 @@ async def asyncio(
     for it, and you send the code back. This lists those contacts, masked,
     so you can choose one for `POST /transit/asn-proofs`.
 
-    A private AS number, one with no contact, or registries we cannot read
-    just now answer `422` with the reason on `asn`.
+    A private AS number, or one with no contact, answers `422` with the
+    reason on `asn`. Registries we cannot read just now answer `503` with
+    `Retry-After`. Try again then.
 
     Args:
         asn (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListTransitAsnContactsResponse200

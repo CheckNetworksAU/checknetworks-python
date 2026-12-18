@@ -37,8 +37,8 @@ class Interconnect:
     handed to you.
 
         Attributes:
-            id (UUID): The interconnect, as `interconnectRef` on `GET /data/layer2/destinations` and `handoff` on `POST
-                /data/provisioning/layer2` name it.
+            id (UUID): The interconnect. Every call names it `interconnectId`: the layer 2 destinations and provisioning
+                calls too, where the older `interconnectRef` and `handoff` are kept for compatibility.
             status (InterconnectStatus): `commissioning` until we have set the port up, `active` once services can be
                 ordered on it, `disabled` once it is closed.
             mode (InterconnectMode): `single`: one tag per service on the port. `per_poi`: one tag per POI, with the

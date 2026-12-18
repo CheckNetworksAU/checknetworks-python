@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ResumeResidentialLineResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ResumeResidentialLineResponse200 | None:
     if response.status_code == 200:
         response_200 = ResumeResidentialLineResponse200.from_dict(response.json())
 
@@ -78,6 +78,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -105,7 +112,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ResumeResidentialLineResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ResumeResidentialLineResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +141,7 @@ def sync_detailed(
     number to have it ring.
 
     Resuming a line that is already active answers `200` with the line as it
-    stands.
+    stands. A line we have cancelled answers `422`.
 
     Args:
         username (str):
@@ -142,7 +149,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResumeResidentialLineResponse200]
@@ -181,7 +188,7 @@ def sync(
     number to have it ring.
 
     Resuming a line that is already active answers `200` with the line as it
-    stands.
+    stands. A line we have cancelled answers `422`.
 
     Args:
         username (str):
@@ -189,7 +196,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResumeResidentialLineResponse200
@@ -223,7 +230,7 @@ async def asyncio_detailed(
     number to have it ring.
 
     Resuming a line that is already active answers `200` with the line as it
-    stands.
+    stands. A line we have cancelled answers `422`.
 
     Args:
         username (str):
@@ -231,7 +238,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResumeResidentialLineResponse200]
@@ -270,7 +277,7 @@ async def asyncio(
     number to have it ring.
 
     Resuming a line that is already active answers `200` with the line as it
-    stands.
+    stands. A line we have cancelled answers `422`.
 
     Args:
         username (str):
@@ -278,7 +285,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResumeResidentialLineResponse200

@@ -12,6 +12,12 @@ from ..models.data_radius_user_authentication import check_data_radius_user_auth
 from ..models.data_radius_user_authentication import DataRadiusUserAuthentication
 from ..models.data_radius_user_detail_source import check_data_radius_user_detail_source
 from ..models.data_radius_user_detail_source import DataRadiusUserDetailSource
+from ..models.data_radius_user_ipv_4_type_type_1 import check_data_radius_user_ipv_4_type_type_1
+from ..models.data_radius_user_ipv_4_type_type_1 import DataRadiusUserIpv4TypeType1
+from ..models.data_radius_user_ipv_4_type_type_2_type_1 import check_data_radius_user_ipv_4_type_type_2_type_1
+from ..models.data_radius_user_ipv_4_type_type_2_type_1 import DataRadiusUserIpv4TypeType2Type1
+from ..models.data_radius_user_ipv_4_type_type_3_type_1 import check_data_radius_user_ipv_4_type_type_3_type_1
+from ..models.data_radius_user_ipv_4_type_type_3_type_1 import DataRadiusUserIpv4TypeType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -52,6 +58,9 @@ class DataRadiusUser:
             ip_address (None | str | Unset): The IPv4 address assigned to the service. Behind CGNAT this is the inner
                 100.64.0.0/10 address. See `publicAddress`. Example: 100.67.16.96.
             static_ip (bool | None | Unset): Whether the IPv4 address is static.
+            ipv_4_type (DataRadiusUserIpv4TypeType1 | DataRadiusUserIpv4TypeType2Type1 | DataRadiusUserIpv4TypeType3Type1 |
+                None | Unset): The IPv4 address type: `cgnat` (shared, behind carrier-grade NAT), `dynamic` (public, can change
+                on reconnect) or `static`. Null when it is not known. Example: cgnat.
             public_address (None | str | Unset): The shared public IPv4 address, when the service is behind CGNAT. Null for
                 a service with its own public address. Example: 103.133.55.96.
             public_port_range (None | str | Unset): The ports of `publicAddress` this service holds, when behind CGNAT.
@@ -77,6 +86,7 @@ class DataRadiusUser:
     online: bool | None | Unset = UNSET
     ip_address: None | str | Unset = UNSET
     static_ip: bool | None | Unset = UNSET
+    ipv_4_type: DataRadiusUserIpv4TypeType1 | DataRadiusUserIpv4TypeType2Type1 | DataRadiusUserIpv4TypeType3Type1 | None | Unset = UNSET
     public_address: None | str | Unset = UNSET
     public_port_range: None | str | Unset = UNSET
     ipv_6_address: None | str | Unset = UNSET
@@ -139,6 +149,18 @@ class DataRadiusUser:
             static_ip = UNSET
         else:
             static_ip = self.static_ip
+
+        ipv_4_type: None | str | Unset
+        if isinstance(self.ipv_4_type, Unset):
+            ipv_4_type = UNSET
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        else:
+            ipv_4_type = self.ipv_4_type
 
         public_address: None | str | Unset
         if isinstance(self.public_address, Unset):
@@ -207,6 +229,8 @@ class DataRadiusUser:
             field_dict["ipAddress"] = ip_address
         if static_ip is not UNSET:
             field_dict["staticIp"] = static_ip
+        if ipv_4_type is not UNSET:
+            field_dict["ipv4Type"] = ipv_4_type
         if public_address is not UNSET:
             field_dict["publicAddress"] = public_address
         if public_port_range is not UNSET:
@@ -307,6 +331,46 @@ class DataRadiusUser:
         static_ip = _parse_static_ip(d.pop("staticIp", UNSET))
 
 
+        def _parse_ipv_4_type(data: object) -> DataRadiusUserIpv4TypeType1 | DataRadiusUserIpv4TypeType2Type1 | DataRadiusUserIpv4TypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_1 = check_data_radius_user_ipv_4_type_type_1(data)
+
+
+
+                return ipv_4_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_2_type_1 = check_data_radius_user_ipv_4_type_type_2_type_1(data)
+
+
+
+                return ipv_4_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_3_type_1 = check_data_radius_user_ipv_4_type_type_3_type_1(data)
+
+
+
+                return ipv_4_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataRadiusUserIpv4TypeType1 | DataRadiusUserIpv4TypeType2Type1 | DataRadiusUserIpv4TypeType3Type1 | None | Unset, data)
+
+        ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
+
+
         def _parse_public_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -399,6 +463,7 @@ class DataRadiusUser:
             online=online,
             ip_address=ip_address,
             static_ip=static_ip,
+            ipv_4_type=ipv_4_type,
             public_address=public_address,
             public_port_range=public_port_range,
             ipv_6_address=ipv_6_address,

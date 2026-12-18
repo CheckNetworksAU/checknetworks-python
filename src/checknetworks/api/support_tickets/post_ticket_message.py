@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,14 +46,13 @@ def _get_kwargs(
     if isinstance(body, PostTicketMessageFilesBody):
         _kwargs["files"] = body.to_multipart()
 
-        headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostTicketMessageResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostTicketMessageResponse201 | None:
     if response.status_code == 201:
         response_201 = PostTicketMessageResponse201.from_dict(response.json())
 
@@ -123,7 +122,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostTicketMessageResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostTicketMessageResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -143,7 +142,12 @@ def sync_detailed(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket re-opens it. To attach files, send
+    resolved ticket re-opens it. Replying to a closed ticket opens a new
+    ticket instead, with the same end user, category and related record, the
+    subject `Follow-up to {ticketRef}: {subject}` and your reply as its first
+    message, linked to the closed one. The answer is still `201`: `result` is
+    that first message and `newTicket` is the new ticket's reference. The
+    closed ticket stays closed. To attach files, send
     `multipart/form-data` with an `attachments[]` field. `body` is required
     unless you send `attachments[]`. A reply can be just a file, such as a
     screenshot or a log.
@@ -156,7 +160,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostTicketMessageResponse201]
@@ -187,7 +191,12 @@ def sync(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket re-opens it. To attach files, send
+    resolved ticket re-opens it. Replying to a closed ticket opens a new
+    ticket instead, with the same end user, category and related record, the
+    subject `Follow-up to {ticketRef}: {subject}` and your reply as its first
+    message, linked to the closed one. The answer is still `201`: `result` is
+    that first message and `newTicket` is the new ticket's reference. The
+    closed ticket stays closed. To attach files, send
     `multipart/form-data` with an `attachments[]` field. `body` is required
     unless you send `attachments[]`. A reply can be just a file, such as a
     screenshot or a log.
@@ -200,7 +209,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostTicketMessageResponse201
@@ -226,7 +235,12 @@ async def asyncio_detailed(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket re-opens it. To attach files, send
+    resolved ticket re-opens it. Replying to a closed ticket opens a new
+    ticket instead, with the same end user, category and related record, the
+    subject `Follow-up to {ticketRef}: {subject}` and your reply as its first
+    message, linked to the closed one. The answer is still `201`: `result` is
+    that first message and `newTicket` is the new ticket's reference. The
+    closed ticket stays closed. To attach files, send
     `multipart/form-data` with an `attachments[]` field. `body` is required
     unless you send `attachments[]`. A reply can be just a file, such as a
     screenshot or a log.
@@ -239,7 +253,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostTicketMessageResponse201]
@@ -270,7 +284,12 @@ async def asyncio(
     """ Reply to a Support Ticket
 
      Appends a reply to the ticket's conversation thread. Replying to a
-    resolved or closed ticket re-opens it. To attach files, send
+    resolved ticket re-opens it. Replying to a closed ticket opens a new
+    ticket instead, with the same end user, category and related record, the
+    subject `Follow-up to {ticketRef}: {subject}` and your reply as its first
+    message, linked to the closed one. The answer is still `201`: `result` is
+    that first message and `newTicket` is the new ticket's reference. The
+    closed ticket stays closed. To attach files, send
     `multipart/form-data` with an `attachments[]` field. `body` is required
     unless you send `attachments[]`. A reply can be just a file, such as a
     screenshot or a log.
@@ -283,7 +302,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostTicketMessageResponse201

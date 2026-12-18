@@ -17,6 +17,8 @@ from ..models.transit_bgp_session_export_policy_type_3_type_1 import TransitBgpS
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.transit_bgp_session_live_type_0 import TransitBgpSessionLiveType0
 
 
 
@@ -48,6 +50,11 @@ class TransitBgpSession:
             has_password (bool): Whether the session has a password (TCP MD5).
             password_shown_at (datetime.datetime | None): When the password was shown, or null when it has not been yet. It
                 is shown once.
+            live (None | TransitBgpSessionLiveType0): Each session as our border last reported it, or null when the service
+                is not on our border yet or its state cannot be read just now. When `prefixesAccepted` is below
+                `prefixesReceived`, we are refusing some of the routes you send: check each has a route object under your ASN or
+                AS-SET and is not RPKI invalid, then rebuild your filter with `POST /transit/services/{serviceNumber}/filter-
+                rebuild`.
      """
 
     service_number: str
@@ -63,6 +70,7 @@ class TransitBgpSession:
     peer_address_v6: None | str
     has_password: bool
     password_shown_at: datetime.datetime | None
+    live: None | TransitBgpSessionLiveType0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -70,6 +78,7 @@ class TransitBgpSession:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.transit_bgp_session_live_type_0 import TransitBgpSessionLiveType0 # noqa: PLC0415
         service_number = self.service_number
 
         local_asn = self.local_asn
@@ -115,6 +124,12 @@ class TransitBgpSession:
         else:
             password_shown_at = self.password_shown_at
 
+        live: dict[str, Any] | None
+        if isinstance(self.live, TransitBgpSessionLiveType0):
+            live = self.live.to_dict()
+        else:
+            live = self.live
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -132,6 +147,7 @@ class TransitBgpSession:
             "peerAddressV6": peer_address_v6,
             "hasPassword": has_password,
             "passwordShownAt": password_shown_at,
+            "live": live,
         })
 
         return field_dict
@@ -140,6 +156,7 @@ class TransitBgpSession:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.transit_bgp_session_live_type_0 import TransitBgpSessionLiveType0 # noqa: PLC0415
         d = dict(src_dict)
         service_number = d.pop("serviceNumber")
 
@@ -261,6 +278,24 @@ class TransitBgpSession:
         password_shown_at = _parse_password_shown_at(d.pop("passwordShownAt"))
 
 
+        def _parse_live(data: object) -> None | TransitBgpSessionLiveType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                live_type_0 = TransitBgpSessionLiveType0.from_dict(data)
+
+
+
+                return live_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransitBgpSessionLiveType0, data)
+
+        live = _parse_live(d.pop("live"))
+
+
         transit_bgp_session = cls(
             service_number=service_number,
             local_asn=local_asn,
@@ -275,6 +310,7 @@ class TransitBgpSession:
             peer_address_v6=peer_address_v6,
             has_password=has_password,
             password_shown_at=password_shown_at,
+            live=live,
         )
 
 

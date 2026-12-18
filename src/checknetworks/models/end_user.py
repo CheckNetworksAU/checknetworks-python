@@ -22,8 +22,6 @@ from ..models.end_user_status import check_end_user_status
 from ..models.end_user_status import EndUserStatus
 from ..models.end_user_type import check_end_user_type
 from ..models.end_user_type import EndUserType
-from ..models.end_user_usage_notification_method import check_end_user_usage_notification_method
-from ..models.end_user_usage_notification_method import EndUserUsageNotificationMethod
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -60,7 +58,6 @@ class EndUser:
                 it.
             contacts_masked (bool): True while a family violence safety record withholds the contacts and addresses below.
             invoice_delivery (EndUserInvoiceDelivery):
-            usage_notification_method (EndUserUsageNotificationMethod): How the end user is told about their data usage.
             currency (EndUserCurrency):
             business_name (None | str | Unset): The legal business name. Set for a business end user only.
             trading_name (None | str | Unset):
@@ -108,7 +105,6 @@ class EndUser:
     status: EndUserStatus
     contacts_masked: bool
     invoice_delivery: EndUserInvoiceDelivery
-    usage_notification_method: EndUserUsageNotificationMethod
     currency: EndUserCurrency
     business_name: None | str | Unset = UNSET
     trading_name: None | str | Unset = UNSET
@@ -152,8 +148,6 @@ class EndUser:
         contacts_masked = self.contacts_masked
 
         invoice_delivery: str = self.invoice_delivery
-
-        usage_notification_method: str = self.usage_notification_method
 
         currency: str = self.currency
 
@@ -321,7 +315,6 @@ class EndUser:
             "status": status,
             "contactsMasked": contacts_masked,
             "invoiceDelivery": invoice_delivery,
-            "usageNotificationMethod": usage_notification_method,
             "currency": currency,
         })
         if business_name is not UNSET:
@@ -396,11 +389,6 @@ class EndUser:
         contacts_masked = d.pop("contactsMasked")
 
         invoice_delivery = check_end_user_invoice_delivery(d.pop("invoiceDelivery"))
-
-
-
-
-        usage_notification_method = check_end_user_usage_notification_method(d.pop("usageNotificationMethod"))
 
 
 
@@ -727,7 +715,6 @@ class EndUser:
             status=status,
             contacts_masked=contacts_masked,
             invoice_delivery=invoice_delivery,
-            usage_notification_method=usage_notification_method,
             currency=currency,
             business_name=business_name,
             trading_name=trading_name,

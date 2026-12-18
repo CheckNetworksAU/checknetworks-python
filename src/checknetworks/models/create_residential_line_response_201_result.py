@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.residential_line_default_state_type_1 import check_residential_line_default_state_type_1
+from ..models.residential_line_default_state_type_1 import ResidentialLineDefaultStateType1
+from ..models.residential_line_default_state_type_2_type_1 import check_residential_line_default_state_type_2_type_1
+from ..models.residential_line_default_state_type_2_type_1 import ResidentialLineDefaultStateType2Type1
+from ..models.residential_line_default_state_type_3_type_1 import check_residential_line_default_state_type_3_type_1
+from ..models.residential_line_default_state_type_3_type_1 import ResidentialLineDefaultStateType3Type1
 from ..models.residential_line_plan import check_residential_line_plan
 from ..models.residential_line_plan import ResidentialLinePlan
 from ..models.residential_line_status import check_residential_line_status
@@ -48,7 +54,8 @@ class CreateResidentialLineResponse201Result:
             plan (ResidentialLinePlan): The line's plan. `payg` meters calls. `ultimate` includes Australian calls to
                 landlines and mobiles, for a higher monthly price.
             status (ResidentialLineStatus): The line's status. A suspended line makes and receives no calls, except 000 and
-                an emergency callback within the hour. It keeps billing. See `suspendedBy`.
+                an emergency callback within the hour. It keeps billing. See `suspendedBy`. A line you cancel answers 404 from
+                then on. A line we cancel still reads, as `cancelled`, and every change to it answers 422.
             numbers (list[str]): The line's live numbers, E.164 digits without the `+`.
             awaiting_number (bool): True while the line has no live number. It bills from the day it is ordered, but it
                 cannot make or receive calls until its number is ordered. The portal's Residential Lines list shows this as
@@ -56,10 +63,10 @@ class CreateResidentialLineResponse201Result:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -78,8 +85,16 @@ class CreateResidentialLineResponse201Result:
             numbers_routed_here (list[str] | Unset): The numbers in `numbers` whose route sends calls to this line. A number
                 can be on the line, and billed there, while it is routed somewhere else. If this is empty while `numbers` is
                 not, no call reaches the line.
-            default_caller_id (None | str | Unset): The number the line presents on outbound calls. We set it to the line's
-                own number when that number lands on the line. Null until then.
+            default_caller_id (None | str | Unset): The number the line presents on outbound calls. It is always one of the
+                line's own `numbers`. We set it when the line's first number lands on the line, and it is null until then. To
+                present another number, change the line's number with `number` on `PATCH /residential-lines/{username}`. The
+                caller ID follows it.
+            force_private_cli (bool | Unset): Whether every outbound call presents as Private, whatever the phone sends.
+            default_state (None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 |
+                ResidentialLineDefaultStateType3Type1 | Unset): The line's default state, which allows 8-digit local dialling.
+                Null when none is set.
+            recording_enabled (bool | Unset): Whether every call on the line is recorded, a paid add-on. Turn it on or off
+                with `recordingEnabled` on `PATCH /residential-lines/{username}`.
             created_at (datetime.datetime | None | Unset):
             sip_password (str | Unset): The line's SIP password. Shown only in this response.
             emergency_address_id (UUID | Unset): The address sent, to order the line's number against.
@@ -100,6 +115,9 @@ class CreateResidentialLineResponse201Result:
     end_user: None | str | Unset = UNSET
     numbers_routed_here: list[str] | Unset = UNSET
     default_caller_id: None | str | Unset = UNSET
+    force_private_cli: bool | Unset = UNSET
+    default_state: None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 | ResidentialLineDefaultStateType3Type1 | Unset = UNSET
+    recording_enabled: bool | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
     sip_password: str | Unset = UNSET
     emergency_address_id: UUID | Unset = UNSET
@@ -180,6 +198,22 @@ class CreateResidentialLineResponse201Result:
         else:
             default_caller_id = self.default_caller_id
 
+        force_private_cli = self.force_private_cli
+
+        default_state: None | str | Unset
+        if isinstance(self.default_state, Unset):
+            default_state = UNSET
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        else:
+            default_state = self.default_state
+
+        recording_enabled = self.recording_enabled
+
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
             created_at = UNSET
@@ -222,6 +256,12 @@ class CreateResidentialLineResponse201Result:
             field_dict["numbersRoutedHere"] = numbers_routed_here
         if default_caller_id is not UNSET:
             field_dict["defaultCallerId"] = default_caller_id
+        if force_private_cli is not UNSET:
+            field_dict["forcePrivateCli"] = force_private_cli
+        if default_state is not UNSET:
+            field_dict["defaultState"] = default_state
+        if recording_enabled is not UNSET:
+            field_dict["recordingEnabled"] = recording_enabled
         if created_at is not UNSET:
             field_dict["createdAt"] = created_at
         if sip_password is not UNSET:
@@ -365,6 +405,50 @@ class CreateResidentialLineResponse201Result:
         default_caller_id = _parse_default_caller_id(d.pop("defaultCallerId", UNSET))
 
 
+        force_private_cli = d.pop("forcePrivateCli", UNSET)
+
+        def _parse_default_state(data: object) -> None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 | ResidentialLineDefaultStateType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_1 = check_residential_line_default_state_type_1(data)
+
+
+
+                return default_state_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_2_type_1 = check_residential_line_default_state_type_2_type_1(data)
+
+
+
+                return default_state_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_3_type_1 = check_residential_line_default_state_type_3_type_1(data)
+
+
+
+                return default_state_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 | ResidentialLineDefaultStateType3Type1 | Unset, data)
+
+        default_state = _parse_default_state(d.pop("defaultState", UNSET))
+
+
+        recording_enabled = d.pop("recordingEnabled", UNSET)
+
         def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -413,6 +497,9 @@ class CreateResidentialLineResponse201Result:
             end_user=end_user,
             numbers_routed_here=numbers_routed_here,
             default_caller_id=default_caller_id,
+            force_private_cli=force_private_cli,
+            default_state=default_state,
+            recording_enabled=recording_enabled,
             created_at=created_at,
             sip_password=sip_password,
             emergency_address_id=emergency_address_id,

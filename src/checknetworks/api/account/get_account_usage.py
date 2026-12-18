@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -52,7 +52,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetAccountUsageResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetAccountUsageResponse200 | None:
     if response.status_code == 200:
         response_200 = GetAccountUsageResponse200.from_dict(response.json())
 
@@ -108,7 +108,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetAccountUsageResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetAccountUsageResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,6 +148,12 @@ def sync_detailed(
     The units count every answered call, including inbound and free ones.
     The charges leave those out.
 
+    The call figures, in the charges and the units, are refreshed every 15
+    minutes, so a call can take up to 15 minutes to count here. `asAt` is when
+    they were last worked out. Data, SMS and number figures are read as you
+    ask. A month already billed still shows its calls here as the month's
+    usage; its invoice holds what was charged.
+
     Set `format=csv` for the Usage page's charges CSV. It has one row per item,
     then each group's subtotal.
 
@@ -157,7 +163,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountUsageResponse200]
@@ -207,6 +213,12 @@ def sync(
     The units count every answered call, including inbound and free ones.
     The charges leave those out.
 
+    The call figures, in the charges and the units, are refreshed every 15
+    minutes, so a call can take up to 15 minutes to count here. `asAt` is when
+    they were last worked out. Data, SMS and number figures are read as you
+    ask. A month already billed still shows its calls here as the month's
+    usage; its invoice holds what was charged.
+
     Set `format=csv` for the Usage page's charges CSV. It has one row per item,
     then each group's subtotal.
 
@@ -216,7 +228,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountUsageResponse200
@@ -261,6 +273,12 @@ async def asyncio_detailed(
     The units count every answered call, including inbound and free ones.
     The charges leave those out.
 
+    The call figures, in the charges and the units, are refreshed every 15
+    minutes, so a call can take up to 15 minutes to count here. `asAt` is when
+    they were last worked out. Data, SMS and number figures are read as you
+    ask. A month already billed still shows its calls here as the month's
+    usage; its invoice holds what was charged.
+
     Set `format=csv` for the Usage page's charges CSV. It has one row per item,
     then each group's subtotal.
 
@@ -270,7 +288,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountUsageResponse200]
@@ -320,6 +338,12 @@ async def asyncio(
     The units count every answered call, including inbound and free ones.
     The charges leave those out.
 
+    The call figures, in the charges and the units, are refreshed every 15
+    minutes, so a call can take up to 15 minutes to count here. `asAt` is when
+    they were last worked out. Data, SMS and number figures are read as you
+    ask. A month already billed still shows its calls here as the month's
+    usage; its invoice holds what was charged.
+
     Set `format=csv` for the Usage page's charges CSV. It has one row per item,
     then each group's subtotal.
 
@@ -329,7 +353,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountUsageResponse200

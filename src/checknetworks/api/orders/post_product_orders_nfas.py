@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostProductOrdersNfasResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostProductOrdersNfasResponse200 | None:
     if response.status_code == 200:
         response_200 = PostProductOrdersNfasResponse200.from_dict(response.json())
 
@@ -116,7 +116,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostProductOrdersNfasResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostProductOrdersNfasResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -145,6 +145,13 @@ def sync_detailed(
 
     A successful submission answers "Acknowledged". Check the order's status
     on the Order Details.
+
+    The order goes to nbn only once its provisioning request stands. Until
+    then we hold it as a draft, "Acknowledged" with subState "Pending", and
+    its `id` is its PND. Send the request with `POST /nbn/provisioning/order`
+    (or `POST /data/provisioning/ipoe`, `pppoe` or `layer2`), naming the PND.
+    That call places the order with nbn. An order still without a request
+    after 7 days is cancelled.
 
     If nbn cannot accept the order as we sent it, the answer is still a
     success. The `state` is "PendingReview" and the order's PND is its `id`.
@@ -213,7 +220,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostProductOrdersNfasResponse200]
@@ -253,6 +260,13 @@ def sync(
     A successful submission answers "Acknowledged". Check the order's status
     on the Order Details.
 
+    The order goes to nbn only once its provisioning request stands. Until
+    then we hold it as a draft, "Acknowledged" with subState "Pending", and
+    its `id` is its PND. Send the request with `POST /nbn/provisioning/order`
+    (or `POST /data/provisioning/ipoe`, `pppoe` or `layer2`), naming the PND.
+    That call places the order with nbn. An order still without a request
+    after 7 days is cancelled.
+
     If nbn cannot accept the order as we sent it, the answer is still a
     success. The `state` is "PendingReview" and the order's PND is its `id`.
     The fault is ours, and we correct and resubmit the order. Poll the PND on
@@ -320,7 +334,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostProductOrdersNfasResponse200
@@ -355,6 +369,13 @@ async def asyncio_detailed(
     A successful submission answers "Acknowledged". Check the order's status
     on the Order Details.
 
+    The order goes to nbn only once its provisioning request stands. Until
+    then we hold it as a draft, "Acknowledged" with subState "Pending", and
+    its `id` is its PND. Send the request with `POST /nbn/provisioning/order`
+    (or `POST /data/provisioning/ipoe`, `pppoe` or `layer2`), naming the PND.
+    That call places the order with nbn. An order still without a request
+    after 7 days is cancelled.
+
     If nbn cannot accept the order as we sent it, the answer is still a
     success. The `state` is "PendingReview" and the order's PND is its `id`.
     The fault is ours, and we correct and resubmit the order. Poll the PND on
@@ -422,7 +443,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostProductOrdersNfasResponse200]
@@ -462,6 +483,13 @@ async def asyncio(
     A successful submission answers "Acknowledged". Check the order's status
     on the Order Details.
 
+    The order goes to nbn only once its provisioning request stands. Until
+    then we hold it as a draft, "Acknowledged" with subState "Pending", and
+    its `id` is its PND. Send the request with `POST /nbn/provisioning/order`
+    (or `POST /data/provisioning/ipoe`, `pppoe` or `layer2`), naming the PND.
+    That call places the order with nbn. An order still without a request
+    after 7 days is cancelled.
+
     If nbn cannot accept the order as we sent it, the answer is still a
     success. The `state` is "PendingReview" and the order's PND is its `id`.
     The fault is ours, and we correct and resubmit the order. Poll the PND on
@@ -529,7 +557,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostProductOrdersNfasResponse200

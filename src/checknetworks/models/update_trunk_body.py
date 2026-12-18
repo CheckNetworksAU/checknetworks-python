@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.calling_permission import CallingPermission
 from ..models.calling_permission import check_calling_permission
+from ..models.recording_retention import check_recording_retention
+from ..models.recording_retention import RecordingRetention
 from ..models.trunk_number_format import check_trunk_number_format
 from ..models.trunk_number_format import TrunkNumberFormat
 from ..models.update_trunk_body_default_state_type_1 import check_update_trunk_body_default_state_type_1
@@ -43,18 +45,20 @@ class UpdateTrunkBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): Your free-text notes on the trunk, up to 500 characters. Null clears them.
             type_ (UpdateTrunkBodyType | Unset): The trunk's billing plan. Leave it out to keep the plan. Moving onto
                 `ultimate` requires `channels`. Each channel is a recurring charge, so we never assume a count for you.
-            channels (int | Unset): Maximum concurrent calls on this trunk. On `ultimate`, it is the number of billed
+            channels (int | None | Unset): Maximum concurrent calls on this trunk. On `ultimate`, it is the number of billed
                 channels. Changing it is an upgrade or a downgrade, as described above. Leave it out to keep the count. On
-                `payg`, it is a concurrency ceiling only, with no billing effect. An `ultimate` trunk needs at least 1.
+                `payg`, it is a concurrency ceiling only, with no billing effect. On `payg`, null removes the trunk's own
+                ceiling, so only your account-wide limit applies, and `0` allows no calls at all, in or out, until you raise it.
+                000 always connects. An `ultimate` trunk needs at least 1, and never takes null.
             max_international (int | None | Unset): Maximum concurrent international calls. Send null to remove the trunk's
                 own limit. It applies only to a trunk that may call internationally. A limit sent while `International` is not
                 among the calling permissions, after this request's change, is refused with a 422. Removing `International`
@@ -80,6 +84,10 @@ class UpdateTrunkBody:
                 that you accept the monthly recording charge and are responsible for telling your callers. Without it the
                 request answers `422` `charge_acknowledgement_required`, with `error.consent` and `error.charge`. A credit hold
                 answers `422` and nothing is ordered. You do not need it to turn recording off. Default: False.
+            recording_retention (RecordingRetention | Unset): How long the service's call recordings are kept before they
+                are deleted. `standard` keeps them for 90 days, at no charge. `1y`, `2y` and `7y` keep them for 1, 2 or 7 years,
+                each a monthly add-on at your price book's price. A longer period is offered once your price book prices it.
+                Cancelling the service ends the add-on and puts the period back to `standard`. Example: standard.
             allowed_countries (list[str] | None | Unset): This trunk's own list of countries it may call, as ISO 3166
                 alpha-2 codes. The United Kingdom is `GB`. `null` drops the override, so the trunk follows your account's list
                 again, which Get Allowed Countries returns. The list applies when `International` is in `callingPermissions`.
@@ -105,7 +113,7 @@ class UpdateTrunkBody:
     metadata: Metadata | None | Unset = UNSET
     description: None | str | Unset = UNSET
     type_: UpdateTrunkBodyType | Unset = UNSET
-    channels: int | Unset = UNSET
+    channels: int | None | Unset = UNSET
     max_international: int | None | Unset = UNSET
     calling_permissions: list[CallingPermission] | Unset = UNSET
     default_state: None | Unset | UpdateTrunkBodyDefaultStateType1 | UpdateTrunkBodyDefaultStateType2Type1 | UpdateTrunkBodyDefaultStateType3Type1 = UNSET
@@ -114,6 +122,7 @@ class UpdateTrunkBody:
     force_private_cli: bool | Unset = UNSET
     recording_enabled: bool | Unset = UNSET
     acknowledge_recording: bool | Unset = False
+    recording_retention: RecordingRetention | Unset = UNSET
     allowed_countries: list[str] | None | Unset = UNSET
     daily_spend_cap_ex_gst: None | str | Unset = UNSET
     called_number_format: TrunkNumberFormat | Unset = UNSET
@@ -153,7 +162,11 @@ class UpdateTrunkBody:
             type_ = self.type_
 
 
-        channels = self.channels
+        channels: int | None | Unset
+        if isinstance(self.channels, Unset):
+            channels = UNSET
+        else:
+            channels = self.channels
 
         max_international: int | None | Unset
         if isinstance(self.max_international, Unset):
@@ -191,6 +204,11 @@ class UpdateTrunkBody:
         recording_enabled = self.recording_enabled
 
         acknowledge_recording = self.acknowledge_recording
+
+        recording_retention: str | Unset = UNSET
+        if not isinstance(self.recording_retention, Unset):
+            recording_retention = self.recording_retention
+
 
         allowed_countries: list[str] | None | Unset
         if isinstance(self.allowed_countries, Unset):
@@ -251,6 +269,8 @@ class UpdateTrunkBody:
             field_dict["recordingEnabled"] = recording_enabled
         if acknowledge_recording is not UNSET:
             field_dict["acknowledgeRecording"] = acknowledge_recording
+        if recording_retention is not UNSET:
+            field_dict["recordingRetention"] = recording_retention
         if allowed_countries is not UNSET:
             field_dict["allowedCountries"] = allowed_countries
         if daily_spend_cap_ex_gst is not UNSET:
@@ -320,7 +340,15 @@ class UpdateTrunkBody:
 
 
 
-        channels = d.pop("channels", UNSET)
+        def _parse_channels(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        channels = _parse_channels(d.pop("channels", UNSET))
+
 
         def _parse_max_international(data: object) -> int | None | Unset:
             if data is None:
@@ -394,6 +422,16 @@ class UpdateTrunkBody:
 
         acknowledge_recording = d.pop("acknowledgeRecording", UNSET)
 
+        _recording_retention = d.pop("recordingRetention", UNSET)
+        recording_retention: RecordingRetention | Unset
+        if isinstance(_recording_retention,  Unset):
+            recording_retention = UNSET
+        else:
+            recording_retention = check_recording_retention(_recording_retention)
+
+
+
+
         def _parse_allowed_countries(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -457,6 +495,7 @@ class UpdateTrunkBody:
             force_private_cli=force_private_cli,
             recording_enabled=recording_enabled,
             acknowledge_recording=acknowledge_recording,
+            recording_retention=recording_retention,
             allowed_countries=allowed_countries,
             daily_spend_cap_ex_gst=daily_spend_cap_ex_gst,
             called_number_format=called_number_format,

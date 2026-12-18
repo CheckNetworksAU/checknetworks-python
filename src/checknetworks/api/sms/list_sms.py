@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -107,7 +107,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListSmsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListSmsResponse200 | None:
     if response.status_code == 200:
         response_200 = ListSmsResponse200.from_dict(response.json())
 
@@ -170,7 +170,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListSmsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListSmsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -214,9 +214,17 @@ def sync_detailed(
     a large pull, `format=csv` or `format=ndjson` streams every match as one
     download.
 
+    When you leave out `from`, the window is the **31 days** before `to`, and
+    `to` is now when you leave it out. Every page gives the window it used in
+    `window`. To walk further back, send `from`.
+
+    Page numbers reach at most 10,000 messages into the list, which is
+    `page × perPage`. A deeper page returns `422` on `page`. `total` is exact
+    up to 10,000; beyond that it reads 10,000 with `totalIsBounded: true`.
     To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    `window`, `nextCursor` and `results` only. Send `from` and `to` to pin a
+    cursor walk to one window.
 
     We audit reads of message content. An export is audited once, with its
     filters and count. We never record the text.
@@ -241,7 +249,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListSmsResponse200]
@@ -306,9 +314,17 @@ def sync(
     a large pull, `format=csv` or `format=ndjson` streams every match as one
     download.
 
+    When you leave out `from`, the window is the **31 days** before `to`, and
+    `to` is now when you leave it out. Every page gives the window it used in
+    `window`. To walk further back, send `from`.
+
+    Page numbers reach at most 10,000 messages into the list, which is
+    `page × perPage`. A deeper page returns `422` on `page`. `total` is exact
+    up to 10,000; beyond that it reads 10,000 with `totalIsBounded: true`.
     To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    `window`, `nextCursor` and `results` only. Send `from` and `to` to pin a
+    cursor walk to one window.
 
     We audit reads of message content. An export is audited once, with its
     filters and count. We never record the text.
@@ -333,7 +349,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListSmsResponse200
@@ -393,9 +409,17 @@ async def asyncio_detailed(
     a large pull, `format=csv` or `format=ndjson` streams every match as one
     download.
 
+    When you leave out `from`, the window is the **31 days** before `to`, and
+    `to` is now when you leave it out. Every page gives the window it used in
+    `window`. To walk further back, send `from`.
+
+    Page numbers reach at most 10,000 messages into the list, which is
+    `page × perPage`. A deeper page returns `422` on `page`. `total` is exact
+    up to 10,000; beyond that it reads 10,000 with `totalIsBounded: true`.
     To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    `window`, `nextCursor` and `results` only. Send `from` and `to` to pin a
+    cursor walk to one window.
 
     We audit reads of message content. An export is audited once, with its
     filters and count. We never record the text.
@@ -420,7 +444,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListSmsResponse200]
@@ -485,9 +509,17 @@ async def asyncio(
     a large pull, `format=csv` or `format=ndjson` streams every match as one
     download.
 
+    When you leave out `from`, the window is the **31 days** before `to`, and
+    `to` is now when you leave it out. Every page gives the window it used in
+    `window`. To walk further back, send `from`.
+
+    Page numbers reach at most 10,000 messages into the list, which is
+    `page × perPage`. A deeper page returns `422` on `page`. `total` is exact
+    up to 10,000; beyond that it reads 10,000 with `totalIsBounded: true`.
     To walk every message while new ones arrive, follow `nextCursor`. Pass it
     back as `cursor` until it is `null`. A cursor page carries `perPage`,
-    `nextCursor` and `results` only.
+    `window`, `nextCursor` and `results` only. Send `from` and `to` to pin a
+    cursor walk to one window.
 
     We audit reads of message content. An export is audited once, with its
     filters and count. We never record the text.
@@ -512,7 +544,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListSmsResponse200

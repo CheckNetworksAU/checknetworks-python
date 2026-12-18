@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreateExportResponse202 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateExportResponse202 | Error | None:
     if response.status_code == 202:
         response_202 = CreateExportResponse202.from_dict(response.json())
 
@@ -109,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreateExportResponse202 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateExportResponse202 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,13 +134,14 @@ def sync_detailed(
     response. The call answers `202` with the export at once. Follow it with
     `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
     A ready export carries a signed `downloadUrl`, good for an hour. We keep
-    its file for 7 days.
+    its file for 91 days.
 
     The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
-      `disposition`, `q`, `invoice`, `sort`.
+      `disposition`, `q`, `invoice`, `sort`. A `csv` file leaves out the
+      call quality fields, as the streamed CSV does; `ndjson` keeps them.
     - `sms`: `GET /sms`. Filters `direction`, `status`, `q`, `sort`.
     - `invoiceLines`: each invoice issued in the window, one row per line as
       `GET /account/invoices/{invoiceId}?format=csv` has it. No filters.
@@ -162,7 +163,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateExportResponse202 | Error]
@@ -197,13 +198,14 @@ def sync(
     response. The call answers `202` with the export at once. Follow it with
     `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
     A ready export carries a signed `downloadUrl`, good for an hour. We keep
-    its file for 7 days.
+    its file for 91 days.
 
     The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
-      `disposition`, `q`, `invoice`, `sort`.
+      `disposition`, `q`, `invoice`, `sort`. A `csv` file leaves out the
+      call quality fields, as the streamed CSV does; `ndjson` keeps them.
     - `sms`: `GET /sms`. Filters `direction`, `status`, `q`, `sort`.
     - `invoiceLines`: each invoice issued in the window, one row per line as
       `GET /account/invoices/{invoiceId}?format=csv` has it. No filters.
@@ -225,7 +227,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateExportResponse202 | Error
@@ -255,13 +257,14 @@ async def asyncio_detailed(
     response. The call answers `202` with the export at once. Follow it with
     `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
     A ready export carries a signed `downloadUrl`, good for an hour. We keep
-    its file for 7 days.
+    its file for 91 days.
 
     The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
-      `disposition`, `q`, `invoice`, `sort`.
+      `disposition`, `q`, `invoice`, `sort`. A `csv` file leaves out the
+      call quality fields, as the streamed CSV does; `ndjson` keeps them.
     - `sms`: `GET /sms`. Filters `direction`, `status`, `q`, `sort`.
     - `invoiceLines`: each invoice issued in the window, one row per line as
       `GET /account/invoices/{invoiceId}?format=csv` has it. No filters.
@@ -283,7 +286,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateExportResponse202 | Error]
@@ -318,13 +321,14 @@ async def asyncio(
     response. The call answers `202` with the export at once. Follow it with
     `GET /exports/{exportId}`, or wait for `export.ready` or `export.failed`.
     A ready export carries a signed `downloadUrl`, good for an hour. We keep
-    its file for 7 days.
+    its file for 91 days.
 
     The rows are the streamed reads' own. A file holds what `?format=` on
     the list would have streamed for the same window and filters:
 
     - `cdrs`: `GET /voice/cdrs`. Filters `trunk`, `endUser`, `direction`,
-      `disposition`, `q`, `invoice`, `sort`.
+      `disposition`, `q`, `invoice`, `sort`. A `csv` file leaves out the
+      call quality fields, as the streamed CSV does; `ndjson` keeps them.
     - `sms`: `GET /sms`. Filters `direction`, `status`, `q`, `sort`.
     - `invoiceLines`: each invoice issued in the window, one row per line as
       `GET /account/invoices/{invoiceId}?format=csv` has it. No filters.
@@ -346,7 +350,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateExportResponse202 | Error

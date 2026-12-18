@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostDataRadiusRealmResponse202 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostDataRadiusRealmResponse202 | None:
     if response.status_code == 202:
         response_202 = PostDataRadiusRealmResponse202.from_dict(response.json())
 
@@ -95,7 +95,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostDataRadiusRealmResponse202]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostDataRadiusRealmResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -120,13 +120,18 @@ def sync_detailed(
     request instead of granting it at once. You can't provision PPPoE
     services until your realm is in place.
 
+    You can have one request waiting at a time. A second request, while the
+    first is still `Pending`, is refused with `422`. A rejected realm can be
+    asked for again. You can also request a realm in the wholesale portal,
+    under Company Settings, Company Details.
+
     Args:
         idempotency_key (str | Unset):
         body (PostDataRadiusRealmBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostDataRadiusRealmResponse202]
@@ -161,13 +166,18 @@ def sync(
     request instead of granting it at once. You can't provision PPPoE
     services until your realm is in place.
 
+    You can have one request waiting at a time. A second request, while the
+    first is still `Pending`, is refused with `422`. A rejected realm can be
+    asked for again. You can also request a realm in the wholesale portal,
+    under Company Settings, Company Details.
+
     Args:
         idempotency_key (str | Unset):
         body (PostDataRadiusRealmBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostDataRadiusRealmResponse202
@@ -197,13 +207,18 @@ async def asyncio_detailed(
     request instead of granting it at once. You can't provision PPPoE
     services until your realm is in place.
 
+    You can have one request waiting at a time. A second request, while the
+    first is still `Pending`, is refused with `422`. A rejected realm can be
+    asked for again. You can also request a realm in the wholesale portal,
+    under Company Settings, Company Details.
+
     Args:
         idempotency_key (str | Unset):
         body (PostDataRadiusRealmBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostDataRadiusRealmResponse202]
@@ -238,13 +253,18 @@ async def asyncio(
     request instead of granting it at once. You can't provision PPPoE
     services until your realm is in place.
 
+    You can have one request waiting at a time. A second request, while the
+    first is still `Pending`, is refused with `422`. A rejected realm can be
+    asked for again. You can also request a realm in the wholesale portal,
+    under Company Settings, Company Details.
+
     Args:
         idempotency_key (str | Unset):
         body (PostDataRadiusRealmBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostDataRadiusRealmResponse202

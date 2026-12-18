@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateResidentialLineSettingsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | UpdateResidentialLineSettingsResponse200 | None:
     if response.status_code == 200:
         response_200 = UpdateResidentialLineSettingsResponse200.from_dict(response.json())
 
@@ -110,7 +110,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateResidentialLineSettingsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | UpdateResidentialLineSettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -133,6 +133,9 @@ def sync_detailed(
 
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
+    So does turning on `forwardBusy`, `forwardNoAnswer` or
+    `forwardUnreachable`, which forward a call the line can't take instead
+    of sending it to voicemail. `blockedCallers` replaces the line's list.
     The change reaches the line within a minute. The portal and the end
     user's star codes see the same settings.
 
@@ -155,7 +158,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateResidentialLineSettingsResponse200]
@@ -189,6 +192,9 @@ def sync(
 
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
+    So does turning on `forwardBusy`, `forwardNoAnswer` or
+    `forwardUnreachable`, which forward a call the line can't take instead
+    of sending it to voicemail. `blockedCallers` replaces the line's list.
     The change reaches the line within a minute. The portal and the end
     user's star codes see the same settings.
 
@@ -211,7 +217,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateResidentialLineSettingsResponse200
@@ -240,6 +246,9 @@ async def asyncio_detailed(
 
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
+    So does turning on `forwardBusy`, `forwardNoAnswer` or
+    `forwardUnreachable`, which forward a call the line can't take instead
+    of sending it to voicemail. `blockedCallers` replaces the line's list.
     The change reaches the line within a minute. The portal and the end
     user's star codes see the same settings.
 
@@ -262,7 +271,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateResidentialLineSettingsResponse200]
@@ -296,6 +305,9 @@ async def asyncio(
 
     Changes any of the line's call settings. A setting you leave out keeps its
     value. Turning forwarding on needs a `destination` of 6 to 15 digits.
+    So does turning on `forwardBusy`, `forwardNoAnswer` or
+    `forwardUnreachable`, which forward a call the line can't take instead
+    of sending it to voicemail. `blockedCallers` replaces the line's list.
     The change reaches the line within a minute. The portal and the end
     user's star codes see the same settings.
 
@@ -318,7 +330,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateResidentialLineSettingsResponse200

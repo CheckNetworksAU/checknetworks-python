@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | DeleteDelayedOrderResponse202 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | DeleteDelayedOrderResponse202 | Error | None:
     if response.status_code == 202:
         response_202 = DeleteDelayedOrderResponse202.from_dict(response.json())
 
@@ -123,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | DeleteDelayedOrderResponse202 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | DeleteDelayedOrderResponse202 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -146,10 +146,12 @@ def sync_detailed(
     order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
-    call from us. Cancelling it answers 202. The cancellation is asked for,
-    and our team withdraws the order with nbn and lets you know when it is
-    done. Asking again gives the same answer.
+    `POST /nbn/orders/delayed`) is already with nbn. Cancelling it withdraws
+    it with nbn, and answers 204 once nbn takes the cancellation. If nbn
+    refuses it (the order is past its point of no return), or can't be
+    reached, it answers 202:
+    the cancellation is asked for, and our team settles it with nbn and lets
+    you know when it is done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -157,7 +159,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | DeleteDelayedOrderResponse202 | Error]
@@ -190,10 +192,12 @@ def sync(
     order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
-    call from us. Cancelling it answers 202. The cancellation is asked for,
-    and our team withdraws the order with nbn and lets you know when it is
-    done. Asking again gives the same answer.
+    `POST /nbn/orders/delayed`) is already with nbn. Cancelling it withdraws
+    it with nbn, and answers 204 once nbn takes the cancellation. If nbn
+    refuses it (the order is past its point of no return), or can't be
+    reached, it answers 202:
+    the cancellation is asked for, and our team settles it with nbn and lets
+    you know when it is done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -201,7 +205,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | DeleteDelayedOrderResponse202 | Error
@@ -229,10 +233,12 @@ async def asyncio_detailed(
     order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
-    call from us. Cancelling it answers 202. The cancellation is asked for,
-    and our team withdraws the order with nbn and lets you know when it is
-    done. Asking again gives the same answer.
+    `POST /nbn/orders/delayed`) is already with nbn. Cancelling it withdraws
+    it with nbn, and answers 204 once nbn takes the cancellation. If nbn
+    refuses it (the order is past its point of no return), or can't be
+    reached, it answers 202:
+    the cancellation is asked for, and our team settles it with nbn and lets
+    you know when it is done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -240,7 +246,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | DeleteDelayedOrderResponse202 | Error]
@@ -273,10 +279,12 @@ async def asyncio(
     order, it can no longer be cancelled and you get a 409.
 
     An order placed with its appointment when it was scheduled (see
-    `POST /nbn/orders/delayed`) is already with nbn. nbn takes no withdraw
-    call from us. Cancelling it answers 202. The cancellation is asked for,
-    and our team withdraws the order with nbn and lets you know when it is
-    done. Asking again gives the same answer.
+    `POST /nbn/orders/delayed`) is already with nbn. Cancelling it withdraws
+    it with nbn, and answers 204 once nbn takes the cancellation. If nbn
+    refuses it (the order is past its point of no return), or can't be
+    reached, it answers 202:
+    the cancellation is asked for, and our team settles it with nbn and lets
+    you know when it is done. Asking again gives the same answer.
 
     Args:
         delayed_order_ref (str):
@@ -284,7 +292,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | DeleteDelayedOrderResponse202 | Error

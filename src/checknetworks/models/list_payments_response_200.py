@@ -26,7 +26,11 @@ T = TypeVar("T", bound="ListPaymentsResponse200")
 class ListPaymentsResponse200:
     """ 
         Attributes:
-            total (int | Unset): Total number of payments matching the query. Absent on a cursor page.
+            total (int | Unset): Total number of payments matching the query, counted no further than 10,000. Absent on a
+                cursor page. Page numbers reach at most 10,000 payments (`page × perPage`); a deeper page is `422` on `page`, so
+                walk further with `cursor`.
+            total_is_bounded (bool | Unset): True when more than 10,000 payments match, so `total` reads 10,000. Absent on a
+                cursor page.
             page (int | Unset): The page number returned. Absent on a cursor page.
             per_page (int | Unset): The number of payments per page.
             next_cursor (None | str | Unset): Pass it back as `cursor` for the next page. It is `null` on the last page, on
@@ -35,6 +39,7 @@ class ListPaymentsResponse200:
      """
 
     total: int | Unset = UNSET
+    total_is_bounded: bool | Unset = UNSET
     page: int | Unset = UNSET
     per_page: int | Unset = UNSET
     next_cursor: None | str | Unset = UNSET
@@ -48,6 +53,8 @@ class ListPaymentsResponse200:
     def to_dict(self) -> dict[str, Any]:
         from ..models.billing_payment import BillingPayment # noqa: PLC0415
         total = self.total
+
+        total_is_bounded = self.total_is_bounded
 
         page = self.page
 
@@ -75,6 +82,8 @@ class ListPaymentsResponse200:
         })
         if total is not UNSET:
             field_dict["total"] = total
+        if total_is_bounded is not UNSET:
+            field_dict["totalIsBounded"] = total_is_bounded
         if page is not UNSET:
             field_dict["page"] = page
         if per_page is not UNSET:
@@ -93,6 +102,8 @@ class ListPaymentsResponse200:
         from ..models.billing_payment import BillingPayment # noqa: PLC0415
         d = dict(src_dict)
         total = d.pop("total", UNSET)
+
+        total_is_bounded = d.pop("totalIsBounded", UNSET)
 
         page = d.pop("page", UNSET)
 
@@ -122,6 +133,7 @@ class ListPaymentsResponse200:
 
         list_payments_response_200 = cls(
             total=total,
+            total_is_bounded=total_is_bounded,
             page=page,
             per_page=per_page,
             next_cursor=next_cursor,

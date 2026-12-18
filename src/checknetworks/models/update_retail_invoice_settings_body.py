@@ -29,7 +29,8 @@ class UpdateRetailInvoiceSettingsBody:
     """ 
         Attributes:
             display_name (None | str | Unset):  Example: Brandy Telecom.
-            abn (None | str | Unset): 11 digits that pass the ATO check digit. Spaces are allowed. Example: 51 824 753 556.
+            abn (None | str | Unset): 11 digits that pass the ATO check digit, and your account's ABN: any other is a 422 on
+                this field. Spaces are allowed. Example: 51 824 753 556.
             default_terms_days (int | None | Unset):  Example: 30.
             default_invoice_delivery (UpdateRetailInvoiceSettingsBodyDefaultInvoiceDelivery | Unset):  Example: email.
             invoice_copy_email (None | str | Unset):  Example: accounts@brandy.example.
@@ -39,6 +40,8 @@ class UpdateRetailInvoiceSettingsBody:
             remittance_text (None | str | Unset):  Example: BSB 062-000, account 1234 5678..
             bpay_biller_code (None | str | Unset): Your own BPAY biller code, 3 to 10 digits. Spaces are allowed and
                 removed, so `12 3456` is stored as `123456`. Example: 123456.
+            gst_registered (bool | Unset): Whether your business is registered for GST. False: your end-user invoices charge
+                no GST and are headed Invoice. Example: True.
      """
 
     display_name: None | str | Unset = UNSET
@@ -51,6 +54,7 @@ class UpdateRetailInvoiceSettingsBody:
     invoice_next_number: int | None | Unset = UNSET
     remittance_text: None | str | Unset = UNSET
     bpay_biller_code: None | str | Unset = UNSET
+    gst_registered: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -116,6 +120,8 @@ class UpdateRetailInvoiceSettingsBody:
         else:
             bpay_biller_code = self.bpay_biller_code
 
+        gst_registered = self.gst_registered
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -141,6 +147,8 @@ class UpdateRetailInvoiceSettingsBody:
             field_dict["remittanceText"] = remittance_text
         if bpay_biller_code is not UNSET:
             field_dict["bpayBillerCode"] = bpay_biller_code
+        if gst_registered is not UNSET:
+            field_dict["gstRegistered"] = gst_registered
 
         return field_dict
 
@@ -249,6 +257,8 @@ class UpdateRetailInvoiceSettingsBody:
         bpay_biller_code = _parse_bpay_biller_code(d.pop("bpayBillerCode", UNSET))
 
 
+        gst_registered = d.pop("gstRegistered", UNSET)
+
         update_retail_invoice_settings_body = cls(
             display_name=display_name,
             abn=abn,
@@ -260,6 +270,7 @@ class UpdateRetailInvoiceSettingsBody:
             invoice_next_number=invoice_next_number,
             remittance_text=remittance_text,
             bpay_biller_code=bpay_biller_code,
+            gst_registered=gst_registered,
         )
 
 

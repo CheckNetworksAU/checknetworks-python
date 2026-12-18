@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -42,14 +42,13 @@ def _get_kwargs(
 
     _kwargs["files"] = body.to_multipart()
 
-    headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PutEndUserPortalLogoResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PutEndUserPortalLogoResponse200 | None:
     if response.status_code == 200:
         response_200 = PutEndUserPortalLogoResponse200.from_dict(response.json())
 
@@ -105,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PutEndUserPortalLogoResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PutEndUserPortalLogoResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -128,7 +127,7 @@ def sync_detailed(
 
     Replace a logo. Send the image as the multipart field `logo`. The light
     logo is PNG or JPEG, because it is also your invoice logo. The dark logo
-    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    and the status page's logos are PNG, JPEG or WebP. We never accept SVG. We read the format from the
     file's content, not its name. The size limit is the portal's, which is
     1 MB unless we have told you otherwise.
 
@@ -139,7 +138,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PutEndUserPortalLogoResponse200]
@@ -173,7 +172,7 @@ def sync(
 
     Replace a logo. Send the image as the multipart field `logo`. The light
     logo is PNG or JPEG, because it is also your invoice logo. The dark logo
-    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    and the status page's logos are PNG, JPEG or WebP. We never accept SVG. We read the format from the
     file's content, not its name. The size limit is the portal's, which is
     1 MB unless we have told you otherwise.
 
@@ -184,7 +183,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PutEndUserPortalLogoResponse200
@@ -213,7 +212,7 @@ async def asyncio_detailed(
 
     Replace a logo. Send the image as the multipart field `logo`. The light
     logo is PNG or JPEG, because it is also your invoice logo. The dark logo
-    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    and the status page's logos are PNG, JPEG or WebP. We never accept SVG. We read the format from the
     file's content, not its name. The size limit is the portal's, which is
     1 MB unless we have told you otherwise.
 
@@ -224,7 +223,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PutEndUserPortalLogoResponse200]
@@ -258,7 +257,7 @@ async def asyncio(
 
     Replace a logo. Send the image as the multipart field `logo`. The light
     logo is PNG or JPEG, because it is also your invoice logo. The dark logo
-    is PNG, JPEG or WebP. We never accept SVG. We read the format from the
+    and the status page's logos are PNG, JPEG or WebP. We never accept SVG. We read the format from the
     file's content, not its name. The size limit is the portal's, which is
     1 MB unless we have told you otherwise.
 
@@ -269,7 +268,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PutEndUserPortalLogoResponse200

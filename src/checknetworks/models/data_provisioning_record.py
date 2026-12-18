@@ -10,12 +10,19 @@ from ..types import UNSET, Unset
 
 from ..models.data_provisioning_record_delivery_mode import check_data_provisioning_record_delivery_mode
 from ..models.data_provisioning_record_delivery_mode import DataProvisioningRecordDeliveryMode
+from ..models.data_provisioning_record_ipv_4_type_type_1 import check_data_provisioning_record_ipv_4_type_type_1
+from ..models.data_provisioning_record_ipv_4_type_type_1 import DataProvisioningRecordIpv4TypeType1
+from ..models.data_provisioning_record_ipv_4_type_type_2_type_1 import check_data_provisioning_record_ipv_4_type_type_2_type_1
+from ..models.data_provisioning_record_ipv_4_type_type_2_type_1 import DataProvisioningRecordIpv4TypeType2Type1
+from ..models.data_provisioning_record_ipv_4_type_type_3_type_1 import check_data_provisioning_record_ipv_4_type_type_3_type_1
+from ..models.data_provisioning_record_ipv_4_type_type_3_type_1 import DataProvisioningRecordIpv4TypeType3Type1
 from ..models.data_provisioning_record_protocol import check_data_provisioning_record_protocol
 from ..models.data_provisioning_record_protocol import DataProvisioningRecordProtocol
 from ..models.data_provisioning_record_status import check_data_provisioning_record_status
 from ..models.data_provisioning_record_status import DataProvisioningRecordStatus
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -38,9 +45,14 @@ class DataProvisioningRecord:
                 once the service is built and everything below is final.
             delivery_mode (DataProvisioningRecordDeliveryMode | Unset): How the service is handed to you.
             protocol (DataProvisioningRecordProtocol | Unset): The Layer 3 session protocol. Null for Layer 2.
-            static_ip (bool | None | Unset): Whether the IPv4 address is held stable. Null for Layer 2.
+            static_ip (bool | None | Unset): Whether the service has a static public IPv4 address. Null for Layer 2.
+            ipv_4_type (DataProvisioningRecordIpv4TypeType1 | DataProvisioningRecordIpv4TypeType2Type1 |
+                DataProvisioningRecordIpv4TypeType3Type1 | None | Unset): The IPv4 type asked for: `cgnat`, `dynamic` (public,
+                once we approve it) or `static`. Null for Layer 2. Example: cgnat.
             ipv6 (bool | None | Unset): Whether IPv6 is provisioned. Null for Layer 2.
-            handoff (None | str | Unset): Layer 2 only. The interconnect this service hands off on.
+            interconnect_id (None | Unset | UUID): Layer 2 only. The interconnect this service hands off on, as `GET
+                /data/interconnects` names it.
+            handoff (None | str | Unset): The same as `interconnectId`, kept for compatibility. Use `interconnectId`.
             s_tag (int | None | Unset): Layer 2 only. The outer VLAN.
             c_tag (int | None | Unset): Layer 2 only. The inner VLAN. It is the one you chose while pending, and the one we
                 allocated once complete.
@@ -55,7 +67,9 @@ class DataProvisioningRecord:
     delivery_mode: DataProvisioningRecordDeliveryMode | Unset = UNSET
     protocol: DataProvisioningRecordProtocol | Unset = UNSET
     static_ip: bool | None | Unset = UNSET
+    ipv_4_type: DataProvisioningRecordIpv4TypeType1 | DataProvisioningRecordIpv4TypeType2Type1 | DataProvisioningRecordIpv4TypeType3Type1 | None | Unset = UNSET
     ipv6: bool | None | Unset = UNSET
+    interconnect_id: None | Unset | UUID = UNSET
     handoff: None | str | Unset = UNSET
     s_tag: int | None | Unset = UNSET
     c_tag: int | None | Unset = UNSET
@@ -99,11 +113,31 @@ class DataProvisioningRecord:
         else:
             static_ip = self.static_ip
 
+        ipv_4_type: None | str | Unset
+        if isinstance(self.ipv_4_type, Unset):
+            ipv_4_type = UNSET
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        else:
+            ipv_4_type = self.ipv_4_type
+
         ipv6: bool | None | Unset
         if isinstance(self.ipv6, Unset):
             ipv6 = UNSET
         else:
             ipv6 = self.ipv6
+
+        interconnect_id: None | str | Unset
+        if isinstance(self.interconnect_id, Unset):
+            interconnect_id = UNSET
+        elif isinstance(self.interconnect_id, UUID):
+            interconnect_id = str(self.interconnect_id)
+        else:
+            interconnect_id = self.interconnect_id
 
         handoff: None | str | Unset
         if isinstance(self.handoff, Unset):
@@ -154,8 +188,12 @@ class DataProvisioningRecord:
             field_dict["protocol"] = protocol
         if static_ip is not UNSET:
             field_dict["staticIp"] = static_ip
+        if ipv_4_type is not UNSET:
+            field_dict["ipv4Type"] = ipv_4_type
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
+        if interconnect_id is not UNSET:
+            field_dict["interconnectId"] = interconnect_id
         if handoff is not UNSET:
             field_dict["handoff"] = handoff
         if s_tag is not UNSET:
@@ -228,6 +266,46 @@ class DataProvisioningRecord:
         static_ip = _parse_static_ip(d.pop("staticIp", UNSET))
 
 
+        def _parse_ipv_4_type(data: object) -> DataProvisioningRecordIpv4TypeType1 | DataProvisioningRecordIpv4TypeType2Type1 | DataProvisioningRecordIpv4TypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_1 = check_data_provisioning_record_ipv_4_type_type_1(data)
+
+
+
+                return ipv_4_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_2_type_1 = check_data_provisioning_record_ipv_4_type_type_2_type_1(data)
+
+
+
+                return ipv_4_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_3_type_1 = check_data_provisioning_record_ipv_4_type_type_3_type_1(data)
+
+
+
+                return ipv_4_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataProvisioningRecordIpv4TypeType1 | DataProvisioningRecordIpv4TypeType2Type1 | DataProvisioningRecordIpv4TypeType3Type1 | None | Unset, data)
+
+        ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
+
+
         def _parse_ipv6(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -236,6 +314,26 @@ class DataProvisioningRecord:
             return cast(bool | None | Unset, data)
 
         ipv6 = _parse_ipv6(d.pop("ipv6", UNSET))
+
+
+        def _parse_interconnect_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                interconnect_id_type_0 = UUID(data)
+
+
+
+                return interconnect_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        interconnect_id = _parse_interconnect_id(d.pop("interconnectId", UNSET))
 
 
         def _parse_handoff(data: object) -> None | str | Unset:
@@ -296,7 +394,9 @@ class DataProvisioningRecord:
             delivery_mode=delivery_mode,
             protocol=protocol,
             static_ip=static_ip,
+            ipv_4_type=ipv_4_type,
             ipv6=ipv6,
+            interconnect_id=interconnect_id,
             handoff=handoff,
             s_tag=s_tag,
             c_tag=c_tag,

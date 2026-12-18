@@ -10,6 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.calling_permission import CallingPermission
 from ..models.calling_permission import check_calling_permission
+from ..models.recording_retention import check_recording_retention
+from ..models.recording_retention import RecordingRetention
 from ..models.sip_trunk_auth_method import check_sip_trunk_auth_method
 from ..models.sip_trunk_auth_method import SipTrunkAuthMethod
 from ..models.sip_trunk_currency import check_sip_trunk_currency
@@ -63,14 +65,15 @@ class CreateTrunkResponse201ResultType0:
                 credential, so every `/trunks/{username}` endpoint accepts it in place of the SIP username. Trunk events carry
                 it as `trunkId`. The internal database id is never exposed. Example: 9b2f6c1e-4a7d-4f0e-8d3a-2c5b7e9f1a04.
             name (str | Unset): A friendly name for this trunk.
-            description (None | str | Unset): An optional description for this trunk.
+            description (None | str | Unset): An optional description for this trunk, for your own use. Only the API sets
+                and returns it. The portal does not show it.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -87,17 +90,24 @@ class CreateTrunkResponse201ResultType0:
             product_sku (str | Unset): The product the trunk's plan bills: the channel product on `ultimate`, the calls
                 product on `payg`. Your price for it is the row with this `productSku` on `GET /account/pricing`. Example:
                 BUND_ULTIMATE_SIP_CHANNEL.
-            channels (int | Unset): Maximum concurrent calls allowed on this trunk. On `ultimate` this is also the number of
-                channels billed.
+            channels (int | None | Unset): Maximum concurrent calls allowed on this trunk. On `ultimate` this is also the
+                number of channels billed. On `payg` it is a ceiling only. **Null means no trunk-level ceiling.** Your account-
+                wide limit still applies. `0` is different: it allows no calls at all, in or out, until you raise it. 000 always
+                connects.
             max_international (int | None | Unset): Maximum concurrent international calls. **Null means no trunk-level
                 limit.** The trunk inherits your account's cap. It is not capped at zero. Setting it to `0` is different, and
                 blocks international calling on this trunk. A limit applies only while `International` is among
                 `callingPermissions`. Without it this is null.
             cps_limit (int | Unset): Maximum calls per second.
-            fax_enabled (bool | Unset): Whether T.38 fax is enabled.
+            fax_enabled (bool | Unset): Always `true`: every trunk passes T.38 fax. It cannot be changed, and `POST /trunks`
+                refuses it with a 422. It is kept so existing clients still read it.
             active_calls (int | Unset): Calls up on the trunk now, as the portal's Concurrency card counts them. `GET
                 /voice/calls/active?trunk=` lists them.
             recording_enabled (bool | Unset): Whether call recording is on. When it is, every call on the trunk is recorded.
+            recording_retention (RecordingRetention | Unset): How long the service's call recordings are kept before they
+                are deleted. `standard` keeps them for 90 days, at no charge. `1y`, `2y` and `7y` keep them for 1, 2 or 7 years,
+                each a monthly add-on at your price book's price. A longer period is offered once your price book prices it.
+                Cancelling the service ends the add-on and puts the period back to `standard`. Example: standard.
             calling_permissions (list[CallingPermission] | Unset): The calling-permission classes applied to this trunk,
                 which is its call barring. `AUEmergency` and `AUFreecall` are always listed. We never bar 000 or freecall
                 numbers.
@@ -182,12 +192,13 @@ class CreateTrunkResponse201ResultType0:
     sip_domain: str | Unset = UNSET
     type_: SipTrunkType | Unset = UNSET
     product_sku: str | Unset = UNSET
-    channels: int | Unset = UNSET
+    channels: int | None | Unset = UNSET
     max_international: int | None | Unset = UNSET
     cps_limit: int | Unset = UNSET
     fax_enabled: bool | Unset = UNSET
     active_calls: int | Unset = UNSET
     recording_enabled: bool | Unset = UNSET
+    recording_retention: RecordingRetention | Unset = UNSET
     calling_permissions: list[CallingPermission] | Unset = UNSET
     default_caller_id: None | str | Unset = UNSET
     force_private_cli: bool | Unset = UNSET
@@ -275,7 +286,11 @@ class CreateTrunkResponse201ResultType0:
 
         product_sku = self.product_sku
 
-        channels = self.channels
+        channels: int | None | Unset
+        if isinstance(self.channels, Unset):
+            channels = UNSET
+        else:
+            channels = self.channels
 
         max_international: int | None | Unset
         if isinstance(self.max_international, Unset):
@@ -290,6 +305,11 @@ class CreateTrunkResponse201ResultType0:
         active_calls = self.active_calls
 
         recording_enabled = self.recording_enabled
+
+        recording_retention: str | Unset = UNSET
+        if not isinstance(self.recording_retention, Unset):
+            recording_retention = self.recording_retention
+
 
         calling_permissions: list[str] | Unset = UNSET
         if not isinstance(self.calling_permissions, Unset):
@@ -517,6 +537,8 @@ class CreateTrunkResponse201ResultType0:
             field_dict["activeCalls"] = active_calls
         if recording_enabled is not UNSET:
             field_dict["recordingEnabled"] = recording_enabled
+        if recording_retention is not UNSET:
+            field_dict["recordingRetention"] = recording_retention
         if calling_permissions is not UNSET:
             field_dict["callingPermissions"] = calling_permissions
         if default_caller_id is not UNSET:
@@ -671,7 +693,15 @@ class CreateTrunkResponse201ResultType0:
 
         product_sku = d.pop("productSku", UNSET)
 
-        channels = d.pop("channels", UNSET)
+        def _parse_channels(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        channels = _parse_channels(d.pop("channels", UNSET))
+
 
         def _parse_max_international(data: object) -> int | None | Unset:
             if data is None:
@@ -690,6 +720,16 @@ class CreateTrunkResponse201ResultType0:
         active_calls = d.pop("activeCalls", UNSET)
 
         recording_enabled = d.pop("recordingEnabled", UNSET)
+
+        _recording_retention = d.pop("recordingRetention", UNSET)
+        recording_retention: RecordingRetention | Unset
+        if isinstance(_recording_retention,  Unset):
+            recording_retention = UNSET
+        else:
+            recording_retention = check_recording_retention(_recording_retention)
+
+
+
 
         _calling_permissions = d.pop("callingPermissions", UNSET)
         calling_permissions: list[CallingPermission] | Unset = UNSET
@@ -1099,6 +1139,7 @@ class CreateTrunkResponse201ResultType0:
             fax_enabled=fax_enabled,
             active_calls=active_calls,
             recording_enabled=recording_enabled,
+            recording_retention=recording_retention,
             calling_permissions=calling_permissions,
             default_caller_id=default_caller_id,
             force_private_cli=force_private_cli,

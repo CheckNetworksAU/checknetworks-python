@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PatchDataOrderResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PatchDataOrderResponse200 | None:
     if response.status_code == 200:
         response_200 = PatchDataOrderResponse200.from_dict(response.json())
 
@@ -131,7 +131,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PatchDataOrderResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PatchDataOrderResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -157,7 +157,10 @@ def sync_detailed(
     Gives an order that is waiting for you what it needs. You see this on the
     order as `actionRequired`, and in the `order.appointmentRequired` or
     `order.ntdFull` webhook. We then place the order with the carrier, and it
-    keeps its ID.
+    keeps its ID. An order with no provisioning request yet waits for it
+    instead, announced as `order.provisioningRequired`. An order waiting
+    only for its provisioning request is answered by the provisioning call,
+    not here.
 
     - **Appointment required:** send `appointmentId`, an appointment you
       reserved from the order's timeslots.
@@ -176,7 +179,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchDataOrderResponse200]
@@ -213,7 +216,10 @@ def sync(
     Gives an order that is waiting for you what it needs. You see this on the
     order as `actionRequired`, and in the `order.appointmentRequired` or
     `order.ntdFull` webhook. We then place the order with the carrier, and it
-    keeps its ID.
+    keeps its ID. An order with no provisioning request yet waits for it
+    instead, announced as `order.provisioningRequired`. An order waiting
+    only for its provisioning request is answered by the provisioning call,
+    not here.
 
     - **Appointment required:** send `appointmentId`, an appointment you
       reserved from the order's timeslots.
@@ -232,7 +238,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchDataOrderResponse200
@@ -264,7 +270,10 @@ async def asyncio_detailed(
     Gives an order that is waiting for you what it needs. You see this on the
     order as `actionRequired`, and in the `order.appointmentRequired` or
     `order.ntdFull` webhook. We then place the order with the carrier, and it
-    keeps its ID.
+    keeps its ID. An order with no provisioning request yet waits for it
+    instead, announced as `order.provisioningRequired`. An order waiting
+    only for its provisioning request is answered by the provisioning call,
+    not here.
 
     - **Appointment required:** send `appointmentId`, an appointment you
       reserved from the order's timeslots.
@@ -283,7 +292,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchDataOrderResponse200]
@@ -320,7 +329,10 @@ async def asyncio(
     Gives an order that is waiting for you what it needs. You see this on the
     order as `actionRequired`, and in the `order.appointmentRequired` or
     `order.ntdFull` webhook. We then place the order with the carrier, and it
-    keeps its ID.
+    keeps its ID. An order with no provisioning request yet waits for it
+    instead, announced as `order.provisioningRequired`. An order waiting
+    only for its provisioning request is answered by the provisioning call,
+    not here.
 
     - **Appointment required:** send `appointmentId`, an appointment you
       reserved from the order's timeslots.
@@ -339,7 +351,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchDataOrderResponse200

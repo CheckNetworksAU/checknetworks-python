@@ -1,8 +1,8 @@
 from typing import Literal
 
-NumberRoutingStepWindowsItemRouteType = Literal['disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk']
+NumberRoutingStepWindowsItemRouteType = Literal['disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk', 'voicemail']
 
-NUMBER_ROUTING_STEP_WINDOWS_ITEM_ROUTE_TYPE_VALUES: set[NumberRoutingStepWindowsItemRouteType] = { 'disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk',  }
+NUMBER_ROUTING_STEP_WINDOWS_ITEM_ROUTE_TYPE_VALUES: set[NumberRoutingStepWindowsItemRouteType] = { 'disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk', 'voicemail',  }
 
 def check_number_routing_step_windows_item_route_type(value: str) -> NumberRoutingStepWindowsItemRouteType:
     if value in NUMBER_ROUTING_STEP_WINDOWS_ITEM_ROUTE_TYPE_VALUES:

@@ -41,8 +41,8 @@ class CreatePortFilesBody:
     """ 
         Attributes:
             port_type (PortInRequestPortType):
-            numbers (list[str]): The numbers to port, in E.164 or national form. One, except on `CatC`. Example:
-                ['0299990001'].
+            numbers (list[str]): The numbers to port, in E.164 or national form. One, except on `CatC`, and on `POST
+                /ports/bulk`, which takes up to 50 mobile numbers. Example: ['0299990001'].
             trunk (str): The `sipUsername` of the trunk the numbers land on.
             emergency_address_id (UUID): The emergency address the numbers are listed at.
             end_user_name (str): The legal holder of the numbers with the losing provider.
@@ -60,10 +60,10 @@ class CreatePortFilesBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             contact_number (None | str | Unset):
@@ -79,10 +79,15 @@ class CreatePortFilesBody:
             account_type (PortInRequestAccountType | Unset): Mobile only, and required there.
             account_number (str | Unset): Mobile postpaid only, and required there.
             date_of_birth (datetime.date | Unset): Mobile prepaid only, and required there.
+            handset_will_stop_working (bool | Unset): Mobile only, and required there as `true`: the end user knows the
+                number will stop working on the mobile phone it is in now. We record when you confirmed it, with your API key,
+                as for the consents. Any other port type must not send it.
             authority_holder (PortInRequestAuthorityHolder | Unset): Send the port to the number's holder to give the
                 Porting Authority, instead of giving it in `consents`. It works for any port but `Mob`. We save the port in
                 `awaiting_authority` and email the holder a link on your end-user portal.
-            recent_bill (File | Unset): The losing provider's most recent bill, PDF, up to 8 MB.
+            recent_bill (File | Unset): The losing provider's most recent bill, PDF, up to 8 MB. It is virus-scanned: a bill
+                that fails the scan, or any bill while our scanner can't be reached, is a 422 on `recentBill` and no port is
+                made. Send it again in a few minutes.
      """
 
     port_type: PortInRequestPortType
@@ -106,6 +111,7 @@ class CreatePortFilesBody:
     account_type: PortInRequestAccountType | Unset = UNSET
     account_number: str | Unset = UNSET
     date_of_birth: datetime.date | Unset = UNSET
+    handset_will_stop_working: bool | Unset = UNSET
     authority_holder: PortInRequestAuthorityHolder | Unset = UNSET
     recent_bill: File | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -195,6 +201,8 @@ class CreatePortFilesBody:
         if not isinstance(self.date_of_birth, Unset):
             date_of_birth = self.date_of_birth.isoformat()
 
+        handset_will_stop_working = self.handset_will_stop_working
+
         authority_holder: dict[str, Any] | Unset = UNSET
         if not isinstance(self.authority_holder, Unset):
             authority_holder = self.authority_holder.to_dict()
@@ -240,6 +248,8 @@ class CreatePortFilesBody:
             field_dict["accountNumber"] = account_number
         if date_of_birth is not UNSET:
             field_dict["dateOfBirth"] = date_of_birth
+        if handset_will_stop_working is not UNSET:
+            field_dict["handsetWillStopWorking"] = handset_will_stop_working
         if authority_holder is not UNSET:
             field_dict["authorityHolder"] = authority_holder
         if recent_bill is not UNSET:
@@ -365,6 +375,11 @@ class CreatePortFilesBody:
 
         if not isinstance(self.date_of_birth, Unset):
             files.append(("dateOfBirth", (None, self.date_of_birth.isoformat().encode(), "text/plain")))
+
+
+
+        if not isinstance(self.handset_will_stop_working, Unset):
+            files.append(("handsetWillStopWorking", (None, str(self.handset_will_stop_working).encode(), "text/plain")))
 
 
 
@@ -532,6 +547,8 @@ class CreatePortFilesBody:
 
 
 
+        handset_will_stop_working = d.pop("handsetWillStopWorking", UNSET)
+
         _authority_holder = d.pop("authorityHolder", UNSET)
         authority_holder: PortInRequestAuthorityHolder | Unset
         if isinstance(_authority_holder,  Unset):
@@ -576,6 +593,7 @@ class CreatePortFilesBody:
             account_type=account_type,
             account_number=account_number,
             date_of_birth=date_of_birth,
+            handset_will_stop_working=handset_will_stop_working,
             authority_holder=authority_holder,
             recent_bill=recent_bill,
         )

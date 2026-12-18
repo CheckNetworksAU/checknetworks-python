@@ -1,8 +1,8 @@
 from typing import Literal
 
-OneOffChargeServiceTypeType1 = Literal['colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'transit_service', 'trunk', 'vpn_group', 'vpn_user']
+OneOffChargeServiceTypeType1 = Literal['colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'teams_direct_routing', 'transit_service', 'trunk', 'vpn_group', 'vpn_user']
 
-ONE_OFF_CHARGE_SERVICE_TYPE_TYPE_1_VALUES: set[OneOffChargeServiceTypeType1] = { 'colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'transit_service', 'trunk', 'vpn_group', 'vpn_user',  }
+ONE_OFF_CHARGE_SERVICE_TYPE_TYPE_1_VALUES: set[OneOffChargeServiceTypeType1] = { 'colocation_service', 'data_service', 'fax_plan', 'number', 'port', 'residential_line', 'teams_direct_routing', 'transit_service', 'trunk', 'vpn_group', 'vpn_user',  }
 
 def check_one_off_charge_service_type_type_1(value: str) -> OneOffChargeServiceTypeType1:
     if value in ONE_OFF_CHARGE_SERVICE_TYPE_TYPE_1_VALUES:

@@ -50,7 +50,7 @@ class ApiExport:
             failure_reason (None | str): Why it failed, in words to act on. Null unless `failed`.
             created_at (datetime.datetime | None):
             finished_at (datetime.datetime | None):
-            expires_at (datetime.datetime | None): When the file is removed, 7 days after it was ready.
+            expires_at (datetime.datetime | None): When the file is removed, 91 days after it was ready.
             download_url (None | str | Unset): While the export is ready and kept, a signed link to the file. It is good for
                 one hour and needs no token. Each read gives a new link. An expired link answers `403`. It is on the API's reads
                 only, not in webhook events.

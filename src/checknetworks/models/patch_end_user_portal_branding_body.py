@@ -35,6 +35,9 @@ class PatchEndUserPortalBrandingBody:
             after_hours_phone (None | str | Unset):
             tickets_enabled (bool | Unset):
             email_logo_position (PatchEndUserPortalBrandingBodyEmailLogoPosition | Unset):
+            status_page_name (None | str | Unset):
+            status_page_brand_color (None | str | Unset):
+            status_page_header_color (None | str | Unset):
      """
 
     display_name: str | Unset = UNSET
@@ -46,6 +49,9 @@ class PatchEndUserPortalBrandingBody:
     after_hours_phone: None | str | Unset = UNSET
     tickets_enabled: bool | Unset = UNSET
     email_logo_position: PatchEndUserPortalBrandingBodyEmailLogoPosition | Unset = UNSET
+    status_page_name: None | str | Unset = UNSET
+    status_page_brand_color: None | str | Unset = UNSET
+    status_page_header_color: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -98,6 +104,24 @@ class PatchEndUserPortalBrandingBody:
             email_logo_position = self.email_logo_position
 
 
+        status_page_name: None | str | Unset
+        if isinstance(self.status_page_name, Unset):
+            status_page_name = UNSET
+        else:
+            status_page_name = self.status_page_name
+
+        status_page_brand_color: None | str | Unset
+        if isinstance(self.status_page_brand_color, Unset):
+            status_page_brand_color = UNSET
+        else:
+            status_page_brand_color = self.status_page_brand_color
+
+        status_page_header_color: None | str | Unset
+        if isinstance(self.status_page_header_color, Unset):
+            status_page_header_color = UNSET
+        else:
+            status_page_header_color = self.status_page_header_color
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -121,6 +145,12 @@ class PatchEndUserPortalBrandingBody:
             field_dict["ticketsEnabled"] = tickets_enabled
         if email_logo_position is not UNSET:
             field_dict["emailLogoPosition"] = email_logo_position
+        if status_page_name is not UNSET:
+            field_dict["statusPageName"] = status_page_name
+        if status_page_brand_color is not UNSET:
+            field_dict["statusPageBrandColor"] = status_page_brand_color
+        if status_page_header_color is not UNSET:
+            field_dict["statusPageHeaderColor"] = status_page_header_color
 
         return field_dict
 
@@ -203,6 +233,36 @@ class PatchEndUserPortalBrandingBody:
 
 
 
+        def _parse_status_page_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_page_name = _parse_status_page_name(d.pop("statusPageName", UNSET))
+
+
+        def _parse_status_page_brand_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_page_brand_color = _parse_status_page_brand_color(d.pop("statusPageBrandColor", UNSET))
+
+
+        def _parse_status_page_header_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_page_header_color = _parse_status_page_header_color(d.pop("statusPageHeaderColor", UNSET))
+
+
         patch_end_user_portal_branding_body = cls(
             display_name=display_name,
             brand_color=brand_color,
@@ -213,6 +273,9 @@ class PatchEndUserPortalBrandingBody:
             after_hours_phone=after_hours_phone,
             tickets_enabled=tickets_enabled,
             email_logo_position=email_logo_position,
+            status_page_name=status_page_name,
+            status_page_brand_color=status_page_brand_color,
+            status_page_header_color=status_page_header_color,
         )
 
 

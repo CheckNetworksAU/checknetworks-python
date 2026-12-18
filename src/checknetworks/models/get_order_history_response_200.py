@@ -25,7 +25,7 @@ T = TypeVar("T", bound="GetOrderHistoryResponse200")
 class GetOrderHistoryResponse200:
     """ 
         Attributes:
-            results (list[OrderHistory]): The order state-change events for this Order.
+            results (list[OrderHistory]): The order's state changes, oldest first.
      """
 
     results: list[OrderHistory]

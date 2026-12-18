@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -35,7 +35,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetExportResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetExportResponse200 | None:
     if response.status_code == 200:
         response_200 = GetExportResponse200.from_dict(response.json())
 
@@ -91,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetExportResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetExportResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -112,7 +112,7 @@ def sync_detailed(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    is kept (91 days), `downloadUrl` is a signed link to the file. The link is
     good for one hour. Each read gives a new one, so read the export again
     when a link has expired.
 
@@ -124,7 +124,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetExportResponse200]
@@ -154,7 +154,7 @@ def sync(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    is kept (91 days), `downloadUrl` is a signed link to the file. The link is
     good for one hour. Each read gives a new one, so read the export again
     when a link has expired.
 
@@ -166,7 +166,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetExportResponse200
@@ -191,7 +191,7 @@ async def asyncio_detailed(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    is kept (91 days), `downloadUrl` is a signed link to the file. The link is
     good for one hour. Each read gives a new one, so read the export again
     when a link has expired.
 
@@ -203,7 +203,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetExportResponse200]
@@ -233,7 +233,7 @@ async def asyncio(
     `billing:read` or `data:read`)
 
     The export's state, row count and size. While it is `ready` and its file
-    is kept (7 days), `downloadUrl` is a signed link to the file. The link is
+    is kept (91 days), `downloadUrl` is a signed link to the file. The link is
     good for one hour. Each read gives a new one, so read the export again
     when a link has expired.
 
@@ -245,7 +245,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetExportResponse200

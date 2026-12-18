@@ -1,8 +1,8 @@
 from typing import Literal
 
-WebhookOrderEventDataTrunkTypeType1 = Literal['residentialLine', 'trunk']
+WebhookOrderEventDataTrunkTypeType1 = Literal['residentialLine', 'teamsDirectRouting', 'trunk']
 
-WEBHOOK_ORDER_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES: set[WebhookOrderEventDataTrunkTypeType1] = { 'residentialLine', 'trunk',  }
+WEBHOOK_ORDER_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES: set[WebhookOrderEventDataTrunkTypeType1] = { 'residentialLine', 'teamsDirectRouting', 'trunk',  }
 
 def check_webhook_order_event_data_trunk_type_type_1(value: str) -> WebhookOrderEventDataTrunkTypeType1:
     if value in WEBHOOK_ORDER_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES:

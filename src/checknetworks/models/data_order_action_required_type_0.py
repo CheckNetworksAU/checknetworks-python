@@ -25,13 +25,14 @@ T = TypeVar("T", bound="DataOrderActionRequiredType0")
 
 @_attrs_define
 class DataOrderActionRequiredType0:
-    """ What an order waiting for you needs, or null. Nothing has been sent to the carrier. Answer it with `PATCH
-    /data/orders/{orderId}`.
+    """ What an order waiting for you needs, or null. Nothing has been sent to the carrier. Answer an appointment or port
+    with `PATCH /data/orders/{orderId}`, and a provisioning request with the provisioning call for the order.
 
         Attributes:
-            reason (DataOrderActionRequiredType0Reason): "appointmentRequired" means a technician is needed. Attach an
-                appointment. "ntdFull" means every port on the NTD is in use. Attach an appointment for a new NTD, or name a
-                port to take over.
+            reason (DataOrderActionRequiredType0Reason): "provisioningRequired" means the order has no provisioning request
+                yet. Send it with `POST /data/provisioning/ipoe`, `pppoe` or `layer2`, naming the order. That call places the
+                order with the carrier. "appointmentRequired" means a technician is needed. Attach an appointment. "ntdFull"
+                means every port on the NTD is in use. Attach an appointment for a new NTD, or name a port to take over.
             timeslots_href (str): The order's timeslots read.
             expires_at (datetime.datetime): When the order is cancelled if it is still waiting.
             demand_type (None | str | Unset): The appointment type a technician visit for this order needs. Example:

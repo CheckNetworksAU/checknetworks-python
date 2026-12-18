@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -18,7 +18,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    body: RotateOwnApiKeyBody | Unset = UNSET,
+    body: RotateOwnApiKeyBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -37,9 +37,7 @@ def _get_kwargs(
         "url": "/account/api-keys/self/rotate",
     }
 
-    
-    if not isinstance(body, Unset):
-        _kwargs["json"] = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
     headers["Content-Type"] = "application/json"
 
@@ -48,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | RotateOwnApiKeyResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | RotateOwnApiKeyResponse200 | None:
     if response.status_code == 200:
         response_200 = RotateOwnApiKeyResponse200.from_dict(response.json())
 
@@ -77,12 +75,26 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_403
 
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
     if response.status_code == 409:
         response_409 = Error.from_dict(response.json())
 
 
 
         return response_409
+
+    if response.status_code == 410:
+        response_410 = Error.from_dict(response.json())
+
+
+
+        return response_410
 
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
@@ -118,7 +130,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | RotateOwnApiKeyResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | RotateOwnApiKeyResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -130,17 +142,26 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-    body: RotateOwnApiKeyBody | Unset = UNSET,
+    body: RotateOwnApiKeyBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | RotateOwnApiKeyResponse200]:
     """ Rotate This API Key's Secret
 
-     >**Required Scope(s):** none. Any token rotates the key it was issued to.
+     >**Required Scope(s):** none. Any key's token rotates that key. An OAuth
+    app's token has no key here and gets 404.
 
     Gives the calling key a new secret. The secret is returned in this
     response only, so store it before anything else. Use this to roll a secret
     on a schedule without an outage.
+
+    Send the key's current client secret as `clientSecret`, the secret you
+    request tokens with. A token alone is not enough, so a token that leaks
+    from a log cannot be turned into a lasting secret. During a rotation's
+    overlap the previous secret is accepted too. Without `clientSecret` the
+    call answers `422`, and with a wrong one `403` with code
+    `invalid_client_secret`. Nothing is rotated. This field became required
+    in 2.0.0-pre.10.
 
     `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
     secret working for that long. Both secrets mint tokens, and tokens from
@@ -152,16 +173,18 @@ def sync_detailed(
 
     We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required. A retry with the same key returns the
-    same new secret and does not rotate again.
+    An `Idempotency-Key` is required. A retry with the same key within 24
+    hours returns the same new secret and does not rotate again. After 24
+    hours it answers `410` `idempotency_response_expired`, and still does not
+    rotate again.
 
     Args:
         idempotency_key (str | Unset):
-        body (RotateOwnApiKeyBody | Unset):
+        body (RotateOwnApiKeyBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | RotateOwnApiKeyResponse200]
@@ -183,17 +206,26 @@ idempotency_key=idempotency_key,
 def sync(
     *,
     client: AuthenticatedClient,
-    body: RotateOwnApiKeyBody | Unset = UNSET,
+    body: RotateOwnApiKeyBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | RotateOwnApiKeyResponse200 | None:
     """ Rotate This API Key's Secret
 
-     >**Required Scope(s):** none. Any token rotates the key it was issued to.
+     >**Required Scope(s):** none. Any key's token rotates that key. An OAuth
+    app's token has no key here and gets 404.
 
     Gives the calling key a new secret. The secret is returned in this
     response only, so store it before anything else. Use this to roll a secret
     on a schedule without an outage.
+
+    Send the key's current client secret as `clientSecret`, the secret you
+    request tokens with. A token alone is not enough, so a token that leaks
+    from a log cannot be turned into a lasting secret. During a rotation's
+    overlap the previous secret is accepted too. Without `clientSecret` the
+    call answers `422`, and with a wrong one `403` with code
+    `invalid_client_secret`. Nothing is rotated. This field became required
+    in 2.0.0-pre.10.
 
     `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
     secret working for that long. Both secrets mint tokens, and tokens from
@@ -205,16 +237,18 @@ def sync(
 
     We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required. A retry with the same key returns the
-    same new secret and does not rotate again.
+    An `Idempotency-Key` is required. A retry with the same key within 24
+    hours returns the same new secret and does not rotate again. After 24
+    hours it answers `410` `idempotency_response_expired`, and still does not
+    rotate again.
 
     Args:
         idempotency_key (str | Unset):
-        body (RotateOwnApiKeyBody | Unset):
+        body (RotateOwnApiKeyBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | RotateOwnApiKeyResponse200
@@ -231,17 +265,26 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-    body: RotateOwnApiKeyBody | Unset = UNSET,
+    body: RotateOwnApiKeyBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | RotateOwnApiKeyResponse200]:
     """ Rotate This API Key's Secret
 
-     >**Required Scope(s):** none. Any token rotates the key it was issued to.
+     >**Required Scope(s):** none. Any key's token rotates that key. An OAuth
+    app's token has no key here and gets 404.
 
     Gives the calling key a new secret. The secret is returned in this
     response only, so store it before anything else. Use this to roll a secret
     on a schedule without an outage.
+
+    Send the key's current client secret as `clientSecret`, the secret you
+    request tokens with. A token alone is not enough, so a token that leaks
+    from a log cannot be turned into a lasting secret. During a rotation's
+    overlap the previous secret is accepted too. Without `clientSecret` the
+    call answers `422`, and with a wrong one `403` with code
+    `invalid_client_secret`. Nothing is rotated. This field became required
+    in 2.0.0-pre.10.
 
     `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
     secret working for that long. Both secrets mint tokens, and tokens from
@@ -253,16 +296,18 @@ async def asyncio_detailed(
 
     We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required. A retry with the same key returns the
-    same new secret and does not rotate again.
+    An `Idempotency-Key` is required. A retry with the same key within 24
+    hours returns the same new secret and does not rotate again. After 24
+    hours it answers `410` `idempotency_response_expired`, and still does not
+    rotate again.
 
     Args:
         idempotency_key (str | Unset):
-        body (RotateOwnApiKeyBody | Unset):
+        body (RotateOwnApiKeyBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | RotateOwnApiKeyResponse200]
@@ -284,17 +329,26 @@ idempotency_key=idempotency_key,
 async def asyncio(
     *,
     client: AuthenticatedClient,
-    body: RotateOwnApiKeyBody | Unset = UNSET,
+    body: RotateOwnApiKeyBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | RotateOwnApiKeyResponse200 | None:
     """ Rotate This API Key's Secret
 
-     >**Required Scope(s):** none. Any token rotates the key it was issued to.
+     >**Required Scope(s):** none. Any key's token rotates that key. An OAuth
+    app's token has no key here and gets 404.
 
     Gives the calling key a new secret. The secret is returned in this
     response only, so store it before anything else. Use this to roll a secret
     on a schedule without an outage.
+
+    Send the key's current client secret as `clientSecret`, the secret you
+    request tokens with. A token alone is not enough, so a token that leaks
+    from a log cannot be turned into a lasting secret. During a rotation's
+    overlap the previous secret is accepted too. Without `clientSecret` the
+    call answers `422`, and with a wrong one `403` with code
+    `invalid_client_secret`. Nothing is rotated. This field became required
+    in 2.0.0-pre.10.
 
     `rotationOverlapHours` is 0 to 168, and the default is 24. It keeps the old
     secret working for that long. Both secrets mint tokens, and tokens from
@@ -306,16 +360,18 @@ async def asyncio(
 
     We email the account's Owners each time a key rotates itself.
 
-    An `Idempotency-Key` is required. A retry with the same key returns the
-    same new secret and does not rotate again.
+    An `Idempotency-Key` is required. A retry with the same key within 24
+    hours returns the same new secret and does not rotate again. After 24
+    hours it answers `410` `idempotency_response_expired`, and still does not
+    rotate again.
 
     Args:
         idempotency_key (str | Unset):
-        body (RotateOwnApiKeyBody | Unset):
+        body (RotateOwnApiKeyBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | RotateOwnApiKeyResponse200

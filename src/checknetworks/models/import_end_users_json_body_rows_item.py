@@ -28,23 +28,19 @@ class ImportEndUsersJsonBodyRowsItem:
         Attributes:
             name (str):
             type_ (ImportEndUsersJsonBodyRowsItemType | Unset):  Default: 'residential'.
-            business_name (str | Unset): Required when `type` is `business`, as this or `businessName`.
-            businessName (str | Unset): The same as `business_name`, in the API's own case.
+            business_name (str | Unset): The same as `business_name`, in the API's own case.
             email (str | Unset):
             phone (str | Unset):
-            external_ref (str | Unset): Your own reference for the end user.
-            externalRef (str | Unset): The same as `external_ref`, in the API's own case.
+            external_ref (str | Unset): The same as `external_ref`, in the API's own case.
             invite (bool | Unset): Send a login invite to `email`, which is then required.
      """
 
     name: str
     type_: ImportEndUsersJsonBodyRowsItemType | Unset = 'residential'
     business_name: str | Unset = UNSET
-    businessName: str | Unset = UNSET
     email: str | Unset = UNSET
     phone: str | Unset = UNSET
     external_ref: str | Unset = UNSET
-    externalRef: str | Unset = UNSET
     invite: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -62,15 +58,11 @@ class ImportEndUsersJsonBodyRowsItem:
 
         business_name = self.business_name
 
-        businessName = self.businessName
-
         email = self.email
 
         phone = self.phone
 
         external_ref = self.external_ref
-
-        externalRef = self.externalRef
 
         invite = self.invite
 
@@ -83,17 +75,13 @@ class ImportEndUsersJsonBodyRowsItem:
         if type_ is not UNSET:
             field_dict["type"] = type_
         if business_name is not UNSET:
-            field_dict["business_name"] = business_name
-        if businessName is not UNSET:
-            field_dict["businessName"] = businessName
+            field_dict["businessName"] = business_name
         if email is not UNSET:
             field_dict["email"] = email
         if phone is not UNSET:
             field_dict["phone"] = phone
         if external_ref is not UNSET:
-            field_dict["external_ref"] = external_ref
-        if externalRef is not UNSET:
-            field_dict["externalRef"] = externalRef
+            field_dict["externalRef"] = external_ref
         if invite is not UNSET:
             field_dict["invite"] = invite
 
@@ -116,17 +104,13 @@ class ImportEndUsersJsonBodyRowsItem:
 
 
 
-        business_name = d.pop("business_name", UNSET)
-
-        businessName = d.pop("businessName", UNSET)
+        business_name = d.pop("businessName", UNSET)
 
         email = d.pop("email", UNSET)
 
         phone = d.pop("phone", UNSET)
 
-        external_ref = d.pop("external_ref", UNSET)
-
-        externalRef = d.pop("externalRef", UNSET)
+        external_ref = d.pop("externalRef", UNSET)
 
         invite = d.pop("invite", UNSET)
 
@@ -134,11 +118,9 @@ class ImportEndUsersJsonBodyRowsItem:
             name=name,
             type_=type_,
             business_name=business_name,
-            businessName=businessName,
             email=email,
             phone=phone,
             external_ref=external_ref,
-            externalRef=externalRef,
             invite=invite,
         )
 

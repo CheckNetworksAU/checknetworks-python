@@ -29,11 +29,12 @@ class WebhookDegradationData:
     POIs and where to read it over the API.
 
         Attributes:
-            reference (str):
-            title (str):
-            status (WebhookDegradationDataStatus):
-            area (str): The affected points of interconnect, e.g. `Sandbox (0SND)`.
-            opened_at (datetime.datetime):
+            reference (str): The degradation's reference. `GET /degradations/{reference}` reads it.
+            title (str): Plain-English title, as on the public status page.
+            status (WebhookDegradationDataStatus): `open` until the extra capacity is in place, then `resolved`.
+            area (str): The affected points of interconnect by name, e.g. `Brisbane, Parramatta`, or `Area to be confirmed`.
+                `GET /degradations/{reference}` lists their codes in `pois`.
+            opened_at (datetime.datetime): When we opened the degradation.
             url (str): Where to read the degradation over the API, `GET /degradations/{reference}`. It answers its current
                 state, so you can catch up after a missed event. Example:
                 https://api.checknetworks.tools/v2/degradations/SD-3KQ7ZP.
@@ -41,7 +42,7 @@ class WebhookDegradationData:
             impact (None | str | Unset): What customers may notice until the capacity is added.
             expected_resolution_at (datetime.datetime | None | Unset): When we expect the extra capacity to be in place.
                 Null until we have a date.
-            resolved_at (datetime.datetime | None | Unset):
+            resolved_at (datetime.datetime | None | Unset): When the extra capacity was in place. Null while it is open.
      """
 
     reference: str

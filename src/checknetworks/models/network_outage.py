@@ -62,8 +62,9 @@ class NetworkOutage:
             affected_states (list[NetworkOutageAffectedStatesItem] | Unset): Affected States/Territories
             affected_postcodes (list[str] | Unset): Affected postcodes
             affected_service_types (list[str] | Unset): Types of service affected
-            affected_sites (list[str] | Unset): Our own sites affected (a data centre or exchange), by name. Absent for
-                planned maintenance.
+            affected_sites (list[str] | Unset): Our own sites affected (a data centre or exchange), by code and name.
+                Planned maintenance at one of our sites names it here too, and is sent to every account with colocation or IP
+                transit there.
             premises_affected (int | None | Unset): Number of premises affected. Null where Check Networks has no technical
                 visibility of the count, and always null for planned maintenance.
             responsible_party (None | str | Unset): The carrier or carriage service provider responsible for resolving the

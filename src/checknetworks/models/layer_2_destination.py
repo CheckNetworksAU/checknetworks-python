@@ -14,6 +14,7 @@ from ..models.layer_2_destination_port_state import check_layer_2_destination_po
 from ..models.layer_2_destination_port_state import Layer2DestinationPortState
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -30,7 +31,9 @@ class Layer2Destination:
     Layer 2 service off to you.
 
         Attributes:
-            interconnect_ref (str | Unset): The customer interconnect this destination belongs to.
+            interconnect_id (UUID | Unset): The customer interconnect this destination belongs to, as every other call names
+                it: `id` on `GET /data/interconnects`, and `interconnectId` on `POST /data/provisioning/layer2`.
+            interconnect_ref (str | Unset): The same as `interconnectId`, kept for compatibility. Use `interconnectId`.
             outer_vlan (int | None | Unset): The POI's tag on the interconnect port, for a per-POI destination. Null for a
                 `0NAT` destination. On a single-tag interconnect each service has its own tag on the port, which we give when we
                 build the service.
@@ -47,6 +50,7 @@ class Layer2Destination:
                 up. Null when the port is not up or no name is sent.
      """
 
+    interconnect_id: UUID | Unset = UNSET
     interconnect_ref: str | Unset = UNSET
     outer_vlan: int | None | Unset = UNSET
     poi_code: str | Unset = UNSET
@@ -62,6 +66,10 @@ class Layer2Destination:
 
 
     def to_dict(self) -> dict[str, Any]:
+        interconnect_id: str | Unset = UNSET
+        if not isinstance(self.interconnect_id, Unset):
+            interconnect_id = str(self.interconnect_id)
+
         interconnect_ref = self.interconnect_ref
 
         outer_vlan: int | None | Unset
@@ -105,6 +113,8 @@ class Layer2Destination:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
+        if interconnect_id is not UNSET:
+            field_dict["interconnectId"] = interconnect_id
         if interconnect_ref is not UNSET:
             field_dict["interconnectRef"] = interconnect_ref
         if outer_vlan is not UNSET:
@@ -129,6 +139,16 @@ class Layer2Destination:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        _interconnect_id = d.pop("interconnectId", UNSET)
+        interconnect_id: UUID | Unset
+        if isinstance(_interconnect_id,  Unset):
+            interconnect_id = UNSET
+        else:
+            interconnect_id = UUID(_interconnect_id)
+
+
+
+
         interconnect_ref = d.pop("interconnectRef", UNSET)
 
         def _parse_outer_vlan(data: object) -> int | None | Unset:
@@ -188,6 +208,7 @@ class Layer2Destination:
 
 
         layer_2_destination = cls(
+            interconnect_id=interconnect_id,
             interconnect_ref=interconnect_ref,
             outer_vlan=outer_vlan,
             poi_code=poi_code,

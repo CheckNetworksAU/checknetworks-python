@@ -25,8 +25,8 @@ T = TypeVar("T", bound="PatchAccountNotificationSettingsResponse200")
 class PatchAccountNotificationSettingsResponse200:
     """ 
         Attributes:
-            result (NotificationSettings): Where automated mail goes, and the usage notices sent to your residential end
-                users.
+            result (NotificationSettings): Where automated mail goes, the account's service offline alerts, and the
+                threshold for connection problem alerts.
      """
 
     result: NotificationSettings

@@ -22,8 +22,6 @@ from ..models.end_user_status import check_end_user_status
 from ..models.end_user_status import EndUserStatus
 from ..models.end_user_type import check_end_user_type
 from ..models.end_user_type import EndUserType
-from ..models.end_user_usage_notification_method import check_end_user_usage_notification_method
-from ..models.end_user_usage_notification_method import EndUserUsageNotificationMethod
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -52,7 +50,6 @@ class GetEndUserResponse200Result:
                 it.
             contacts_masked (bool): True while a family violence safety record withholds the contacts and addresses below.
             invoice_delivery (EndUserInvoiceDelivery):
-            usage_notification_method (EndUserUsageNotificationMethod): How the end user is told about their data usage.
             currency (EndUserCurrency):
             final_invoice_allowed (bool): Whether the final invoice can be issued now.
             final_invoice_earliest_date (datetime.date | None): The earliest it can be issued, when that is known.
@@ -105,7 +102,6 @@ class GetEndUserResponse200Result:
     status: EndUserStatus
     contacts_masked: bool
     invoice_delivery: EndUserInvoiceDelivery
-    usage_notification_method: EndUserUsageNotificationMethod
     currency: EndUserCurrency
     final_invoice_allowed: bool
     final_invoice_earliest_date: datetime.date | None
@@ -153,8 +149,6 @@ class GetEndUserResponse200Result:
         contacts_masked = self.contacts_masked
 
         invoice_delivery: str = self.invoice_delivery
-
-        usage_notification_method: str = self.usage_notification_method
 
         currency: str = self.currency
 
@@ -337,7 +331,6 @@ class GetEndUserResponse200Result:
             "status": status,
             "contactsMasked": contacts_masked,
             "invoiceDelivery": invoice_delivery,
-            "usageNotificationMethod": usage_notification_method,
             "currency": currency,
             "finalInvoiceAllowed": final_invoice_allowed,
             "finalInvoiceEarliestDate": final_invoice_earliest_date,
@@ -416,11 +409,6 @@ class GetEndUserResponse200Result:
         contacts_masked = d.pop("contactsMasked")
 
         invoice_delivery = check_end_user_invoice_delivery(d.pop("invoiceDelivery"))
-
-
-
-
-        usage_notification_method = check_end_user_usage_notification_method(d.pop("usageNotificationMethod"))
 
 
 
@@ -777,7 +765,6 @@ class GetEndUserResponse200Result:
             status=status,
             contacts_masked=contacts_masked,
             invoice_delivery=invoice_delivery,
-            usage_notification_method=usage_notification_method,
             currency=currency,
             final_invoice_allowed=final_invoice_allowed,
             final_invoice_earliest_date=final_invoice_earliest_date,

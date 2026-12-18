@@ -12,6 +12,12 @@ from ..models.sms_message_direction import check_sms_message_direction
 from ..models.sms_message_direction import SmsMessageDirection
 from ..models.sms_message_status import check_sms_message_status
 from ..models.sms_message_status import SmsMessageStatus
+from ..models.sms_origin_type_1 import check_sms_origin_type_1
+from ..models.sms_origin_type_1 import SmsOriginType1
+from ..models.sms_origin_type_2_type_1 import check_sms_origin_type_2_type_1
+from ..models.sms_origin_type_2_type_1 import SmsOriginType2Type1
+from ..models.sms_origin_type_3_type_1 import check_sms_origin_type_3_type_1
+from ..models.sms_origin_type_3_type_1 import SmsOriginType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -35,7 +41,8 @@ class SmsMessage:
             direction (SmsMessageDirection):
             from_ (str): The sender, a number in E.164 format or a sender ID.
             to (str): The recipient number in E.164 format.
-            message (str): The message body. Blank once the text is no longer held (90 days, or 7 days after delivery).
+            message (str): The message body. Blank once the text is no longer held (90 days, or 7 days after delivery). In
+                an Entra MFA code, every digit reads `*`.
             status (SmsMessageStatus): `delivered` and `failed` are final. `pending` means the message may still move:
                 queued, awaiting a delivery receipt, or held for review; `statusReason` says which.
             sent_at (datetime.datetime):
@@ -49,6 +56,11 @@ class SmsMessage:
                 takes the month into the next band reprices that month's messages not yet invoiced. So a sent message's charge
                 is `true` until the invoice that bills it is issued, then `false`. `false` for a message that is never billed.
                 Null to a key limited to one end user. Example: True.
+            origin (None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset): What sent an outbound
+                message: `api` for `POST /sms` and `POST /sms/bulk`, `portal` for a send from the portal, `entra_otp` for an
+                Entra MFA code sent with `POST /otp`, and `teams` for a message sent from Microsoft Teams. The digits of an
+                `entra_otp` message read `*`. A message received has none: the field is absent, or null in an export. Example:
+                api.
             status_reason (str | Unset): Present only where the status alone is ambiguous. Example: Held for review before
                 sending..
      """
@@ -62,6 +74,7 @@ class SmsMessage:
     sent_at: datetime.datetime
     charge_ex_gst: None | str
     charge_provisional: bool | None
+    origin: None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset = UNSET
     status_reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -90,6 +103,18 @@ class SmsMessage:
         charge_provisional: bool | None
         charge_provisional = self.charge_provisional
 
+        origin: None | str | Unset
+        if isinstance(self.origin, Unset):
+            origin = UNSET
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        elif isinstance(self.origin, str):
+            origin = self.origin
+        else:
+            origin = self.origin
+
         status_reason = self.status_reason
 
 
@@ -106,6 +131,8 @@ class SmsMessage:
             "chargeExGst": charge_ex_gst,
             "chargeProvisional": charge_provisional,
         })
+        if origin is not UNSET:
+            field_dict["origin"] = origin
         if status_reason is not UNSET:
             field_dict["statusReason"] = status_reason
 
@@ -158,6 +185,46 @@ class SmsMessage:
         charge_provisional = _parse_charge_provisional(d.pop("chargeProvisional"))
 
 
+        def _parse_origin(data: object) -> None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_1 = check_sms_origin_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_2_type_1 = check_sms_origin_type_2_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_sms_origin_type_3_type_1 = check_sms_origin_type_3_type_1(data)
+
+
+
+                return componentsschemas_sms_origin_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsOriginType1 | SmsOriginType2Type1 | SmsOriginType3Type1 | Unset, data)
+
+        origin = _parse_origin(d.pop("origin", UNSET))
+
+
         status_reason = d.pop("statusReason", UNSET)
 
         sms_message = cls(
@@ -170,6 +237,7 @@ class SmsMessage:
             sent_at=sent_at,
             charge_ex_gst=charge_ex_gst,
             charge_provisional=charge_provisional,
+            origin=origin,
             status_reason=status_reason,
         )
 

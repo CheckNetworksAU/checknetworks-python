@@ -29,7 +29,10 @@ class WebhookAccountEventData:
         Attributes:
             account_id (str): Your account, as `clientNumber` on `GET /account`. Example: 840100.
             status (WebhookAccountEventDataStatus): Where the account ended up.
-            reason (str | Unset): On `account.suspended`, the reason we gave you by email. Example: Overdue invoices.
+            reason (str | Unset): On `account.suspended`, the reason we gave you by email. It is one of a fixed set:
+                `Invoices on the account are overdue.`, `We have seen activity on the account that we need to check.` or `We
+                have seen messages or calls on the account that we need to check.` A hardship arrangement's agreed pause gives
+                its own. Example: Invoices on the account are overdue..
             suspended_at (datetime.datetime | Unset): On `account.suspended`, when it was suspended.
             reinstated_at (datetime.datetime | Unset): On `account.reinstated`, when it was reinstated.
      """

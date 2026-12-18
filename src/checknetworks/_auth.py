@@ -12,7 +12,7 @@ import threading
 import time
 from collections.abc import Callable
 
-import httpx
+import httpx2
 
 
 class AuthError(Exception):
@@ -68,7 +68,7 @@ class TokenProvider:
         """The current token, fetching a new one when it is missing or about to expire."""
         with self._lock:
             if self._due():
-                with httpx.Client(timeout=self._timeout) as http:
+                with httpx2.Client(timeout=self._timeout) as http:
                     self._store(http.post(self._token_url, json=self._body, headers={"Accept": "application/json"}))
             return self._token or ""
 
@@ -78,7 +78,7 @@ class TokenProvider:
             self._async_lock = asyncio.Lock()
         async with self._async_lock:
             if self._due():
-                async with httpx.AsyncClient(timeout=self._timeout) as http:
+                async with httpx2.AsyncClient(timeout=self._timeout) as http:
                     self._store(await http.post(self._token_url, json=self._body, headers={"Accept": "application/json"}))
             return self._token or ""
 
@@ -87,7 +87,7 @@ class TokenProvider:
         self._token = None
         self._expires_at = 0.0
 
-    def _store(self, response: httpx.Response) -> None:
+    def _store(self, response: httpx2.Response) -> None:
         try:
             data = response.json()
         except ValueError:

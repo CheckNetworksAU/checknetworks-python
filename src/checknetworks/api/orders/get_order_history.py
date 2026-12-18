@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -34,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetOrderHistoryResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetOrderHistoryResponse200 | None:
     if response.status_code == 200:
         response_200 = GetOrderHistoryResponse200.from_dict(response.json())
 
@@ -84,12 +84,12 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
+    if response.status_code == 502:
+        response_502 = Error.from_dict(response.json())
 
 
 
-        return response_501
+        return response_502
 
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
@@ -104,7 +104,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetOrderHistoryResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetOrderHistoryResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -119,16 +119,24 @@ def sync_detailed(
     client: AuthenticatedClient,
 
 ) -> Response[Error | GetOrderHistoryResponse200]:
-    """ Retrieve order events for an EE Order
+    """ Retrieve an order's history
 
-     **🚧 Coming Soon — not yet available.**
+     Returns each state change nbn has announced for one of your orders,
+    oldest first: the same changes the order callbacks carry, from
+    `OrderAcknowledged` through to `OrderCompleted`, `OrderCancelled` or
+    `OrderRejected`, with any reason nbn gave in `eventNote`.
+
+    An order nbn does not hold yet has no history: find it by its PND on
+    `GET /nbn/orders/product/{orderId}` instead. Here it is a 404.
+
+    A history can be empty while nbn has announced nothing for the order.
 
     Args:
         order_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetOrderHistoryResponse200]
@@ -152,16 +160,24 @@ def sync(
     client: AuthenticatedClient,
 
 ) -> Error | GetOrderHistoryResponse200 | None:
-    """ Retrieve order events for an EE Order
+    """ Retrieve an order's history
 
-     **🚧 Coming Soon — not yet available.**
+     Returns each state change nbn has announced for one of your orders,
+    oldest first: the same changes the order callbacks carry, from
+    `OrderAcknowledged` through to `OrderCompleted`, `OrderCancelled` or
+    `OrderRejected`, with any reason nbn gave in `eventNote`.
+
+    An order nbn does not hold yet has no history: find it by its PND on
+    `GET /nbn/orders/product/{orderId}` instead. Here it is a 404.
+
+    A history can be empty while nbn has announced nothing for the order.
 
     Args:
         order_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetOrderHistoryResponse200
@@ -180,16 +196,24 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 
 ) -> Response[Error | GetOrderHistoryResponse200]:
-    """ Retrieve order events for an EE Order
+    """ Retrieve an order's history
 
-     **🚧 Coming Soon — not yet available.**
+     Returns each state change nbn has announced for one of your orders,
+    oldest first: the same changes the order callbacks carry, from
+    `OrderAcknowledged` through to `OrderCompleted`, `OrderCancelled` or
+    `OrderRejected`, with any reason nbn gave in `eventNote`.
+
+    An order nbn does not hold yet has no history: find it by its PND on
+    `GET /nbn/orders/product/{orderId}` instead. Here it is a 404.
+
+    A history can be empty while nbn has announced nothing for the order.
 
     Args:
         order_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetOrderHistoryResponse200]
@@ -213,16 +237,24 @@ async def asyncio(
     client: AuthenticatedClient,
 
 ) -> Error | GetOrderHistoryResponse200 | None:
-    """ Retrieve order events for an EE Order
+    """ Retrieve an order's history
 
-     **🚧 Coming Soon — not yet available.**
+     Returns each state change nbn has announced for one of your orders,
+    oldest first: the same changes the order callbacks carry, from
+    `OrderAcknowledged` through to `OrderCompleted`, `OrderCancelled` or
+    `OrderRejected`, with any reason nbn gave in `eventNote`.
+
+    An order nbn does not hold yet has no history: find it by its PND on
+    `GET /nbn/orders/product/{orderId}` instead. Here it is a 404.
+
+    A history can be empty while nbn has announced nothing for the order.
 
     Args:
         order_id (str):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetOrderHistoryResponse200

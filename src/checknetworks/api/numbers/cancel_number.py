@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CancelNumberResponse202 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CancelNumberResponse202 | Error | None:
     if response.status_code == 202:
         response_202 = CancelNumberResponse202.from_dict(response.json())
 
@@ -119,7 +119,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CancelNumberResponse202 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CancelNumberResponse202 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -149,10 +149,12 @@ def sync_detailed(
     **What a release does.** When it runs, the number stops working and its
     billing stops. If the number is listed in the IPND, we send an IPND
     disconnect record. The number
-    then cools off for 30 days. During that time no one can order it, you
+    then cools off for 6 months for an Australian number and 3 months for a
+    New Zealand number. During that time no one can order it, you
     included. After that it can be issued to anyone. **There is no undo in
-    the API.** To get back a number released by mistake, ask Support. Once it
-    has cooled off it may already be someone else's. If your end user is
+    the API.** To get back a number released by mistake, ask Support: while
+    it cools off we can give it back to you. Once it has cooled off it may
+    already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
@@ -184,7 +186,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CancelNumberResponse202 | Error]
@@ -225,10 +227,12 @@ def sync(
     **What a release does.** When it runs, the number stops working and its
     billing stops. If the number is listed in the IPND, we send an IPND
     disconnect record. The number
-    then cools off for 30 days. During that time no one can order it, you
+    then cools off for 6 months for an Australian number and 3 months for a
+    New Zealand number. During that time no one can order it, you
     included. After that it can be issued to anyone. **There is no undo in
-    the API.** To get back a number released by mistake, ask Support. Once it
-    has cooled off it may already be someone else's. If your end user is
+    the API.** To get back a number released by mistake, ask Support: while
+    it cools off we can give it back to you. Once it has cooled off it may
+    already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
@@ -260,7 +264,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CancelNumberResponse202 | Error
@@ -296,10 +300,12 @@ async def asyncio_detailed(
     **What a release does.** When it runs, the number stops working and its
     billing stops. If the number is listed in the IPND, we send an IPND
     disconnect record. The number
-    then cools off for 30 days. During that time no one can order it, you
+    then cools off for 6 months for an Australian number and 3 months for a
+    New Zealand number. During that time no one can order it, you
     included. After that it can be issued to anyone. **There is no undo in
-    the API.** To get back a number released by mistake, ask Support. Once it
-    has cooled off it may already be someone else's. If your end user is
+    the API.** To get back a number released by mistake, ask Support: while
+    it cools off we can give it back to you. Once it has cooled off it may
+    already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
@@ -331,7 +337,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CancelNumberResponse202 | Error]
@@ -372,10 +378,12 @@ async def asyncio(
     **What a release does.** When it runs, the number stops working and its
     billing stops. If the number is listed in the IPND, we send an IPND
     disconnect record. The number
-    then cools off for 30 days. During that time no one can order it, you
+    then cools off for 6 months for an Australian number and 3 months for a
+    New Zealand number. During that time no one can order it, you
     included. After that it can be issued to anyone. **There is no undo in
-    the API.** To get back a number released by mistake, ask Support. Once it
-    has cooled off it may already be someone else's. If your end user is
+    the API.** To get back a number released by mistake, ask Support: while
+    it cools off we can give it back to you. Once it has cooled off it may
+    already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
@@ -407,7 +415,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CancelNumberResponse202 | Error

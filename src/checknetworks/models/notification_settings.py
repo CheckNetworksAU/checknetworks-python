@@ -11,7 +11,8 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
-  from ..models.notification_settings_usage_notifications import NotificationSettingsUsageNotifications
+  from ..models.notification_settings_connection_problem_alerts import NotificationSettingsConnectionProblemAlerts
+  from ..models.offline_alert_settings import OfflineAlertSettings
 
 
 
@@ -23,19 +24,26 @@ T = TypeVar("T", bound="NotificationSettings")
 
 @_attrs_define
 class NotificationSettings:
-    """ Where automated mail goes, and the usage notices sent to your residential end users.
+    """ Where automated mail goes, the account's service offline alerts, and the threshold for connection problem alerts.
 
         Attributes:
             notification_email (None | str): The address automated mail goes to, such as a NOC alias. Null sends it to your
                 primary or billing contact (`fallbackEmail`). Example: noc@example.com.au.
             fallback_email (None | str): Where mail goes while `notificationEmail` is null. Example:
                 accounts@example.com.au.
-            usage_notifications (NotificationSettingsUsageNotifications):
+            offline_alerts (OfflineAlertSettings): Service offline alerts: the `service.offline` webhook when one of your
+                live data services has been offline for 10 minutes, and `service.online` when it is back. Off until you turn
+                them on. Services authenticated by the carrier's RADIUS, not ours, are not covered: we hold no session for them.
+                The daily Connection Problems email is separate and still comes to the users who turned it on.
+            connection_problem_alerts (NotificationSettingsConnectionProblemAlerts): The daily connection problem alert
+                lists every live data service that dropped at least this many times in 24 hours. Each user turns the alert on in
+                their own notification preferences in the portal.
      """
 
     notification_email: None | str
     fallback_email: None | str
-    usage_notifications: NotificationSettingsUsageNotifications
+    offline_alerts: OfflineAlertSettings
+    connection_problem_alerts: NotificationSettingsConnectionProblemAlerts
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -43,14 +51,17 @@ class NotificationSettings:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.notification_settings_usage_notifications import NotificationSettingsUsageNotifications # noqa: PLC0415
+        from ..models.notification_settings_connection_problem_alerts import NotificationSettingsConnectionProblemAlerts # noqa: PLC0415
+        from ..models.offline_alert_settings import OfflineAlertSettings # noqa: PLC0415
         notification_email: None | str
         notification_email = self.notification_email
 
         fallback_email: None | str
         fallback_email = self.fallback_email
 
-        usage_notifications = self.usage_notifications.to_dict()
+        offline_alerts = self.offline_alerts.to_dict()
+
+        connection_problem_alerts = self.connection_problem_alerts.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -58,7 +69,8 @@ class NotificationSettings:
         field_dict.update({
             "notificationEmail": notification_email,
             "fallbackEmail": fallback_email,
-            "usageNotifications": usage_notifications,
+            "offlineAlerts": offline_alerts,
+            "connectionProblemAlerts": connection_problem_alerts,
         })
 
         return field_dict
@@ -67,7 +79,8 @@ class NotificationSettings:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.notification_settings_usage_notifications import NotificationSettingsUsageNotifications # noqa: PLC0415
+        from ..models.notification_settings_connection_problem_alerts import NotificationSettingsConnectionProblemAlerts # noqa: PLC0415
+        from ..models.offline_alert_settings import OfflineAlertSettings # noqa: PLC0415
         d = dict(src_dict)
         def _parse_notification_email(data: object) -> None | str:
             if data is None:
@@ -85,7 +98,12 @@ class NotificationSettings:
         fallback_email = _parse_fallback_email(d.pop("fallbackEmail"))
 
 
-        usage_notifications = NotificationSettingsUsageNotifications.from_dict(d.pop("usageNotifications"))
+        offline_alerts = OfflineAlertSettings.from_dict(d.pop("offlineAlerts"))
+
+
+
+
+        connection_problem_alerts = NotificationSettingsConnectionProblemAlerts.from_dict(d.pop("connectionProblemAlerts"))
 
 
 
@@ -93,7 +111,8 @@ class NotificationSettings:
         notification_settings = cls(
             notification_email=notification_email,
             fallback_email=fallback_email,
-            usage_notifications=usage_notifications,
+            offline_alerts=offline_alerts,
+            connection_problem_alerts=connection_problem_alerts,
         )
 
 

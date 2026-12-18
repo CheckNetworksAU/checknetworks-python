@@ -56,8 +56,8 @@ class DataOrderSummary:
             end_user (None | str): The end user the order is for, by its public number, or null. Example: 100042.
             end_user_name (None | str): That end user's name, or null. Example: Acme Pty Ltd.
             action_required (DataOrderSummaryActionRequiredType1 | DataOrderSummaryActionRequiredType2Type1 |
-                DataOrderSummaryActionRequiredType3Type1 | None): What the order waits for from you, `appointmentRequired` or
-                `ntdFull`, or null. The order read has the detail.
+                DataOrderSummaryActionRequiredType3Type1 | None): What the order waits for from you, `provisioningRequired`,
+                `appointmentRequired` or `ntdFull`, or null. The order read has the detail.
             tags (list[str]): Your own tags on the order.
             ordered_at (datetime.datetime): When the order was placed.
             updated_at (datetime.datetime | None): When the order last changed.

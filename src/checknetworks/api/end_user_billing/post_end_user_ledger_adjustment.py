@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -48,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201 | None:
     if response.status_code == 200:
         response_200 = PostEndUserLedgerAdjustmentResponse200.from_dict(response.json())
 
@@ -105,13 +105,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -132,12 +139,20 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note. Use
-    it, for example, to write off a small balance. A positive `amount` adds
-    to what they owe. A negative one takes off it and pays their oldest
-    unpaid invoice first. The amount includes GST. It shows on their
-    statement with your `reason`. Send an `Idempotency-Key`. It names the
-    adjustment, so a retry with the same key posts it once and answers 200.
+    Adjusts what the end user owes, and issues the document behind it in
+    your name. A positive `amount` is a charge: it issues an invoice to the
+    end user with one line, "Adjustment — " and your `reason`, numbered,
+    taxed and due as your other invoices to them, and sends it as they get
+    their invoices. A negative `amount` is a credit: it issues a credit note
+    against the end user's invoice you name in `invoice`, or else their
+    oldest invoice with an amount still uncredited, and comes off what they
+    owe. The amount includes GST.
+
+    A credit is refused with a 422 when the end user has no invoice to
+    credit, or when it is more than the invoice has left to credit.
+
+    Send an `Idempotency-Key`. It names the adjustment, so a retry with the
+    same key returns the same document and answers 200.
 
     Args:
         end_user (str):
@@ -146,7 +161,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201]
@@ -178,12 +193,20 @@ def sync(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note. Use
-    it, for example, to write off a small balance. A positive `amount` adds
-    to what they owe. A negative one takes off it and pays their oldest
-    unpaid invoice first. The amount includes GST. It shows on their
-    statement with your `reason`. Send an `Idempotency-Key`. It names the
-    adjustment, so a retry with the same key posts it once and answers 200.
+    Adjusts what the end user owes, and issues the document behind it in
+    your name. A positive `amount` is a charge: it issues an invoice to the
+    end user with one line, "Adjustment — " and your `reason`, numbered,
+    taxed and due as your other invoices to them, and sends it as they get
+    their invoices. A negative `amount` is a credit: it issues a credit note
+    against the end user's invoice you name in `invoice`, or else their
+    oldest invoice with an amount still uncredited, and comes off what they
+    owe. The amount includes GST.
+
+    A credit is refused with a 422 when the end user has no invoice to
+    credit, or when it is more than the invoice has left to credit.
+
+    Send an `Idempotency-Key`. It names the adjustment, so a retry with the
+    same key returns the same document and answers 200.
 
     Args:
         end_user (str):
@@ -192,7 +215,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201
@@ -219,12 +242,20 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note. Use
-    it, for example, to write off a small balance. A positive `amount` adds
-    to what they owe. A negative one takes off it and pays their oldest
-    unpaid invoice first. The amount includes GST. It shows on their
-    statement with your `reason`. Send an `Idempotency-Key`. It names the
-    adjustment, so a retry with the same key posts it once and answers 200.
+    Adjusts what the end user owes, and issues the document behind it in
+    your name. A positive `amount` is a charge: it issues an invoice to the
+    end user with one line, "Adjustment — " and your `reason`, numbered,
+    taxed and due as your other invoices to them, and sends it as they get
+    their invoices. A negative `amount` is a credit: it issues a credit note
+    against the end user's invoice you name in `invoice`, or else their
+    oldest invoice with an amount still uncredited, and comes off what they
+    owe. The amount includes GST.
+
+    A credit is refused with a 422 when the end user has no invoice to
+    credit, or when it is more than the invoice has left to credit.
+
+    Send an `Idempotency-Key`. It names the adjustment, so a retry with the
+    same key returns the same document and answers 200.
 
     Args:
         end_user (str):
@@ -233,7 +264,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201]
@@ -265,12 +296,20 @@ async def asyncio(
 
      >**Required Scope(s):** retail:create
 
-    Changes what the end user owes without an invoice or credit note. Use
-    it, for example, to write off a small balance. A positive `amount` adds
-    to what they owe. A negative one takes off it and pays their oldest
-    unpaid invoice first. The amount includes GST. It shows on their
-    statement with your `reason`. Send an `Idempotency-Key`. It names the
-    adjustment, so a retry with the same key posts it once and answers 200.
+    Adjusts what the end user owes, and issues the document behind it in
+    your name. A positive `amount` is a charge: it issues an invoice to the
+    end user with one line, "Adjustment — " and your `reason`, numbered,
+    taxed and due as your other invoices to them, and sends it as they get
+    their invoices. A negative `amount` is a credit: it issues a credit note
+    against the end user's invoice you name in `invoice`, or else their
+    oldest invoice with an amount still uncredited, and comes off what they
+    owe. The amount includes GST.
+
+    A credit is refused with a 422 when the end user has no invoice to
+    credit, or when it is more than the invoice has left to credit.
+
+    Send an `Idempotency-Key`. It names the adjustment, so a retry with the
+    same key returns the same document and answers 200.
 
     Args:
         end_user (str):
@@ -279,7 +318,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostEndUserLedgerAdjustmentResponse200 | PostEndUserLedgerAdjustmentResponse201

@@ -27,7 +27,8 @@ class AccountSecurity:
     changes them in the portal.
 
         Attributes:
-            require_two_factor (bool): Whether every staff login must use two-factor to sign in.
+            require_two_factor (bool): Always true. Every portal login must sign in with a second factor, an authenticator
+                app or a passkey, and this can't be turned off.
             sign_in_ip_allowlist (list[AccountSecuritySignInIpAllowlistItem]): The addresses staff may sign in to the portal
                 from. Empty means anywhere. This is the portal's list. Each API key has its own.
      """

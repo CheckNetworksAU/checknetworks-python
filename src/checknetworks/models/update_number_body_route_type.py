@@ -1,8 +1,8 @@
 from typing import Literal
 
-UpdateNumberBodyRouteType = Literal['disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk']
+UpdateNumberBodyRouteType = Literal['disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk', 'voicemail']
 
-UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES: set[UpdateNumberBodyRouteType] = { 'disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk',  }
+UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES: set[UpdateNumberBodyRouteType] = { 'disconnected', 'fax2email', 'redirect', 'sip_address', 'trunk', 'voicemail',  }
 
 def check_update_number_body_route_type(value: str) -> UpdateNumberBodyRouteType:
     if value in UPDATE_NUMBER_BODY_ROUTE_TYPE_VALUES:

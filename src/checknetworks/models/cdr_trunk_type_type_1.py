@@ -1,8 +1,8 @@
 from typing import Literal
 
-CdrTrunkTypeType1 = Literal['residentialLine', 'trunk']
+CdrTrunkTypeType1 = Literal['residentialLine', 'teamsDirectRouting', 'trunk']
 
-CDR_TRUNK_TYPE_TYPE_1_VALUES: set[CdrTrunkTypeType1] = { 'residentialLine', 'trunk',  }
+CDR_TRUNK_TYPE_TYPE_1_VALUES: set[CdrTrunkTypeType1] = { 'residentialLine', 'teamsDirectRouting', 'trunk',  }
 
 def check_cdr_trunk_type_type_1(value: str) -> CdrTrunkTypeType1:
     if value in CDR_TRUNK_TYPE_TYPE_1_VALUES:

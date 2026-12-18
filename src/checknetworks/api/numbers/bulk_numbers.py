@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> BulkNumbersResponse202 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> BulkNumbersResponse202 | Error | None:
     if response.status_code == 202:
         response_202 = BulkNumbersResponse202.from_dict(response.json())
 
@@ -109,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[BulkNumbersResponse202 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[BulkNumbersResponse202 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -134,7 +134,8 @@ def sync_detailed(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 30 days before anyone
+      does. Billing stops. The number cools off for 6 months for an
+      Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
       suspended, one a trunk presents as its default caller ID, and one whose
       release is already asked for. Its result gives the reason. Each release
@@ -162,7 +163,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[BulkNumbersResponse202 | Error]
@@ -197,7 +198,8 @@ def sync(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 30 days before anyone
+      does. Billing stops. The number cools off for 6 months for an
+      Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
       suspended, one a trunk presents as its default caller ID, and one whose
       release is already asked for. Its result gives the reason. Each release
@@ -225,7 +227,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         BulkNumbersResponse202 | Error
@@ -255,7 +257,8 @@ async def asyncio_detailed(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 30 days before anyone
+      does. Billing stops. The number cools off for 6 months for an
+      Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
       suspended, one a trunk presents as its default caller ID, and one whose
       release is already asked for. Its result gives the reason. Each release
@@ -283,7 +286,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[BulkNumbersResponse202 | Error]
@@ -318,7 +321,8 @@ async def asyncio(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 30 days before anyone
+      does. Billing stops. The number cools off for 6 months for an
+      Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
       suspended, one a trunk presents as its default caller ID, and one whose
       release is already asked for. Its result gives the reason. Each release
@@ -346,7 +350,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         BulkNumbersResponse202 | Error

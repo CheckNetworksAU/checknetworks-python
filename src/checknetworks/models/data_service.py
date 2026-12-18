@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.data_service_ipv_4_type_type_1 import check_data_service_ipv_4_type_type_1
+from ..models.data_service_ipv_4_type_type_1 import DataServiceIpv4TypeType1
+from ..models.data_service_ipv_4_type_type_2_type_1 import check_data_service_ipv_4_type_type_2_type_1
+from ..models.data_service_ipv_4_type_type_2_type_1 import DataServiceIpv4TypeType2Type1
+from ..models.data_service_ipv_4_type_type_3_type_1 import check_data_service_ipv_4_type_type_3_type_1
+from ..models.data_service_ipv_4_type_type_3_type_1 import DataServiceIpv4TypeType3Type1
 from ..models.data_service_network import check_data_service_network
 from ..models.data_service_network import DataServiceNetwork
 from ..models.data_service_status import check_data_service_status
@@ -25,6 +31,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.booked_change_ref_type_0 import BookedChangeRefType0
   from ..models.data_service_end_user_detail_type_0 import DataServiceEndUserDetailType0
+  from ..models.data_service_ipv_4_request import DataServiceIpv4Request
   from ..models.data_service_plan_type_0 import DataServicePlanType0
   from ..models.data_service_poi_type_0 import DataServicePoiType0
   from ..models.data_service_speed import DataServiceSpeed
@@ -72,10 +79,10 @@ class DataService:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -84,9 +91,34 @@ class DataService:
                 /data/services/{ref}/tags`. A Connect's tags carry over to the service it builds. Example: ['Site 12'].
             radius_user (None | str | Unset): The service's RADIUS user reference, for the RADIUS endpoints such as `GET
                 /data/radius/{ref}`. Example: USR123456789011.
+            routed_subnet (None | str | Unset): The routed IPv4 /29 on the service, routed to its static address, or null.
+                Add one with `POST /data/services/{ref}/routed-subnet`, or ask for one with the connect's provisioning step
+                (`routedSubnet` on `POST /data/provisioning/ipoe` or `/pppoe`). It is charged monthly. Example: 203.0.113.8/29.
+            ipv_4_type (DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None |
+                Unset): The service's IPv4 address type on our network, read from the address it holds. `cgnat` is a shared
+                address behind carrier-grade NAT, so nothing can connect in. `dynamic` is a public address of its own that can
+                change when the session reconnects. `static` is a public address that stays, charged monthly. CGNAT and dynamic
+                public are free. Change it with `POST /data/services/{ref}/ipv4`. Where the network gives the address (a layer 3
+                service bought from the network), it is `dynamic` or `static` only. Null for a service handed to you at layer 2.
+                Example: cgnat.
+            ipv_4_request (DataServiceIpv4Request | None | Unset): Your latest request on the service, or null if you have
+                never asked: a dynamic public address, or a static address added or removed where the network gives the address.
+                While it is `pending` the service keeps its type.
+            ipv_4_static_offered (bool | Unset): Whether the service can take a static IPv4 address with `POST
+                /data/services/{ref}/ipv4`. On our network it applies at once. Where the network gives the address, we apply it
+                for you, which can take up to one business day. False for a service that is not live or is handed to you at
+                layer 2. Example: True.
             end_user (None | str | Unset): The retail customer you assigned the service to, by its public number, or null.
                 Example: 100042.
             end_user_name (None | str | Unset): That end user's name, or null. Example: Acme Pty Ltd.
+            online (bool | None | Unset): On `GET /data/services` only. Whether the service has a session with us now, by
+                the rule Connection Problems uses. For a layer 2 handoff, whether a device was seen on it in the last 15
+                minutes. Null when we don't hold the session: a service the carrier's RADIUS authenticates (such as an Opticomm
+                layer 3 service, or another carrier's layer 3 service), or one that is not live. Check one of those with `GET
+                /data/radius/{ref}/online`. Example: True.
+            last_seen_at (datetime.datetime | None | Unset): On `GET /data/services` only. When the service's session was
+                last heard, or null when none is in the records we keep. Null too wherever `online` is null. Example:
+                2026-12-10T03:14:00+00:00.
             end_user_detail (DataServiceEndUserDetailType0 | None | Unset): Present only with `expand=endUser`. It is the
                 end user in full, or null when the service has none.
             requested_at (datetime.datetime | None | Unset): When the service was ordered. The list opens newest first on
@@ -117,8 +149,14 @@ class DataService:
     metadata: Metadata | Unset = UNSET
     tags: list[str] | Unset = UNSET
     radius_user: None | str | Unset = UNSET
+    routed_subnet: None | str | Unset = UNSET
+    ipv_4_type: DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None | Unset = UNSET
+    ipv_4_request: DataServiceIpv4Request | None | Unset = UNSET
+    ipv_4_static_offered: bool | Unset = UNSET
     end_user: None | str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
+    online: bool | None | Unset = UNSET
+    last_seen_at: datetime.datetime | None | Unset = UNSET
     end_user_detail: DataServiceEndUserDetailType0 | None | Unset = UNSET
     requested_at: datetime.datetime | None | Unset = UNSET
     activated_at: datetime.datetime | None | Unset = UNSET
@@ -134,6 +172,7 @@ class DataService:
     def to_dict(self) -> dict[str, Any]:
         from ..models.booked_change_ref_type_0 import BookedChangeRefType0 # noqa: PLC0415
         from ..models.data_service_end_user_detail_type_0 import DataServiceEndUserDetailType0 # noqa: PLC0415
+        from ..models.data_service_ipv_4_request import DataServiceIpv4Request # noqa: PLC0415
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
@@ -234,6 +273,34 @@ class DataService:
         else:
             radius_user = self.radius_user
 
+        routed_subnet: None | str | Unset
+        if isinstance(self.routed_subnet, Unset):
+            routed_subnet = UNSET
+        else:
+            routed_subnet = self.routed_subnet
+
+        ipv_4_type: None | str | Unset
+        if isinstance(self.ipv_4_type, Unset):
+            ipv_4_type = UNSET
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        else:
+            ipv_4_type = self.ipv_4_type
+
+        ipv_4_request: dict[str, Any] | None | Unset
+        if isinstance(self.ipv_4_request, Unset):
+            ipv_4_request = UNSET
+        elif isinstance(self.ipv_4_request, DataServiceIpv4Request):
+            ipv_4_request = self.ipv_4_request.to_dict()
+        else:
+            ipv_4_request = self.ipv_4_request
+
+        ipv_4_static_offered = self.ipv_4_static_offered
+
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
             end_user = UNSET
@@ -245,6 +312,20 @@ class DataService:
             end_user_name = UNSET
         else:
             end_user_name = self.end_user_name
+
+        online: bool | None | Unset
+        if isinstance(self.online, Unset):
+            online = UNSET
+        else:
+            online = self.online
+
+        last_seen_at: None | str | Unset
+        if isinstance(self.last_seen_at, Unset):
+            last_seen_at = UNSET
+        elif isinstance(self.last_seen_at, datetime.datetime):
+            last_seen_at = self.last_seen_at.isoformat()
+        else:
+            last_seen_at = self.last_seen_at
 
         end_user_detail: dict[str, Any] | None | Unset
         if isinstance(self.end_user_detail, Unset):
@@ -330,10 +411,22 @@ class DataService:
             field_dict["tags"] = tags
         if radius_user is not UNSET:
             field_dict["radiusUser"] = radius_user
+        if routed_subnet is not UNSET:
+            field_dict["routedSubnet"] = routed_subnet
+        if ipv_4_type is not UNSET:
+            field_dict["ipv4Type"] = ipv_4_type
+        if ipv_4_request is not UNSET:
+            field_dict["ipv4Request"] = ipv_4_request
+        if ipv_4_static_offered is not UNSET:
+            field_dict["ipv4StaticOffered"] = ipv_4_static_offered
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if end_user_name is not UNSET:
             field_dict["endUserName"] = end_user_name
+        if online is not UNSET:
+            field_dict["online"] = online
+        if last_seen_at is not UNSET:
+            field_dict["lastSeenAt"] = last_seen_at
         if end_user_detail is not UNSET:
             field_dict["endUserDetail"] = end_user_detail
         if requested_at is not UNSET:
@@ -355,6 +448,7 @@ class DataService:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.booked_change_ref_type_0 import BookedChangeRefType0 # noqa: PLC0415
         from ..models.data_service_end_user_detail_type_0 import DataServiceEndUserDetailType0 # noqa: PLC0415
+        from ..models.data_service_ipv_4_request import DataServiceIpv4Request # noqa: PLC0415
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
@@ -552,6 +646,78 @@ class DataService:
         radius_user = _parse_radius_user(d.pop("radiusUser", UNSET))
 
 
+        def _parse_routed_subnet(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        routed_subnet = _parse_routed_subnet(d.pop("routedSubnet", UNSET))
+
+
+        def _parse_ipv_4_type(data: object) -> DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_1 = check_data_service_ipv_4_type_type_1(data)
+
+
+
+                return ipv_4_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_2_type_1 = check_data_service_ipv_4_type_type_2_type_1(data)
+
+
+
+                return ipv_4_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_3_type_1 = check_data_service_ipv_4_type_type_3_type_1(data)
+
+
+
+                return ipv_4_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None | Unset, data)
+
+        ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
+
+
+        def _parse_ipv_4_request(data: object) -> DataServiceIpv4Request | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                ipv_4_request_type_0 = DataServiceIpv4Request.from_dict(data)
+
+
+
+                return ipv_4_request_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataServiceIpv4Request | None | Unset, data)
+
+        ipv_4_request = _parse_ipv_4_request(d.pop("ipv4Request", UNSET))
+
+
+        ipv_4_static_offered = d.pop("ipv4StaticOffered", UNSET)
+
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -570,6 +736,36 @@ class DataService:
             return cast(None | str | Unset, data)
 
         end_user_name = _parse_end_user_name(d.pop("endUserName", UNSET))
+
+
+        def _parse_online(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        online = _parse_online(d.pop("online", UNSET))
+
+
+        def _parse_last_seen_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_seen_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return last_seen_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        last_seen_at = _parse_last_seen_at(d.pop("lastSeenAt", UNSET))
 
 
         def _parse_end_user_detail(data: object) -> DataServiceEndUserDetailType0 | None | Unset:
@@ -711,8 +907,14 @@ class DataService:
             metadata=metadata,
             tags=tags,
             radius_user=radius_user,
+            routed_subnet=routed_subnet,
+            ipv_4_type=ipv_4_type,
+            ipv_4_request=ipv_4_request,
+            ipv_4_static_offered=ipv_4_static_offered,
             end_user=end_user,
             end_user_name=end_user_name,
+            online=online,
+            last_seen_at=last_seen_at,
             end_user_detail=end_user_detail,
             requested_at=requested_at,
             activated_at=activated_at,

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -39,14 +39,13 @@ def _get_kwargs(
 
     _kwargs["files"] = body.to_multipart()
 
-    headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreateCallerIdAuthorisationResponse201 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateCallerIdAuthorisationResponse201 | Error | None:
     if response.status_code == 201:
         response_201 = CreateCallerIdAuthorisationResponse201.from_dict(response.json())
 
@@ -102,7 +101,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreateCallerIdAuthorisationResponse201 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateCallerIdAuthorisationResponse201 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -127,11 +126,17 @@ def sync_detailed(
     proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
     such as a recent bill for the number. We review it and email the
     account's technical contact, or its notification address, with the
-    outcome. The decision also sends `callerId.statusChanged`.
+    outcome. The decision also sends `callerId.statusChanged`. To ask for
+    many numbers or a range in one call, use
+    `POST /caller-id-authorisations/bulk`.
 
     A 422 on `number` means one of three things. The number is a 13, 1300,
     1800 or 1900 number, which can never be presented. Or your account can
     already present it. Or a request for it is already pending.
+
+    The proof is virus-scanned. A 422 on `evidence` also means it failed the
+    scan, or our scanner can't be reached just now: send it again in a few
+    minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -139,7 +144,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateCallerIdAuthorisationResponse201 | Error]
@@ -174,11 +179,17 @@ def sync(
     proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
     such as a recent bill for the number. We review it and email the
     account's technical contact, or its notification address, with the
-    outcome. The decision also sends `callerId.statusChanged`.
+    outcome. The decision also sends `callerId.statusChanged`. To ask for
+    many numbers or a range in one call, use
+    `POST /caller-id-authorisations/bulk`.
 
     A 422 on `number` means one of three things. The number is a 13, 1300,
     1800 or 1900 number, which can never be presented. Or your account can
     already present it. Or a request for it is already pending.
+
+    The proof is virus-scanned. A 422 on `evidence` also means it failed the
+    scan, or our scanner can't be reached just now: send it again in a few
+    minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -186,7 +197,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateCallerIdAuthorisationResponse201 | Error
@@ -216,11 +227,17 @@ async def asyncio_detailed(
     proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
     such as a recent bill for the number. We review it and email the
     account's technical contact, or its notification address, with the
-    outcome. The decision also sends `callerId.statusChanged`.
+    outcome. The decision also sends `callerId.statusChanged`. To ask for
+    many numbers or a range in one call, use
+    `POST /caller-id-authorisations/bulk`.
 
     A 422 on `number` means one of three things. The number is a 13, 1300,
     1800 or 1900 number, which can never be presented. Or your account can
     already present it. Or a request for it is already pending.
+
+    The proof is virus-scanned. A 422 on `evidence` also means it failed the
+    scan, or our scanner can't be reached just now: send it again in a few
+    minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -228,7 +245,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateCallerIdAuthorisationResponse201 | Error]
@@ -263,11 +280,17 @@ async def asyncio(
     proof that you may use it. The proof is a PDF, PNG or JPEG up to 8 MB,
     such as a recent bill for the number. We review it and email the
     account's technical contact, or its notification address, with the
-    outcome. The decision also sends `callerId.statusChanged`.
+    outcome. The decision also sends `callerId.statusChanged`. To ask for
+    many numbers or a range in one call, use
+    `POST /caller-id-authorisations/bulk`.
 
     A 422 on `number` means one of three things. The number is a 13, 1300,
     1800 or 1900 number, which can never be presented. Or your account can
     already present it. Or a request for it is already pending.
+
+    The proof is virus-scanned. A 422 on `evidence` also means it failed the
+    scan, or our scanner can't be reached just now: send it again in a few
+    minutes.
 
     Args:
         idempotency_key (str | Unset):
@@ -275,7 +298,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateCallerIdAuthorisationResponse201 | Error

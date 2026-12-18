@@ -27,7 +27,9 @@ T = TypeVar("T", bound="PortalBranding")
 class PortalBranding:
     """ The end-user portal's branding, as Portal Branding shows it in the
     portal. The same values theme the end-user portal and the emails your end
-    users are sent.
+    users are sent. The `statusPage` fields brand your own status page, as
+    Branding & Domain shows them beside its switch; each falls back to the
+    portal's.
 
         Attributes:
             display_name (str): The brand name end users see. Empty until first set.
@@ -45,6 +47,16 @@ class PortalBranding:
             icon (None | str): Where to download the icon your end users see in their browser tab and
                 on a phone's home screen (with your token), or null when none is set
                 and the portal shows a plain neutral icon.
+            status_page_name (None | str): Your status page's name, such as "Acme Network Status", in its header
+                and browser tab. Null uses `displayName`.
+            status_page_brand_color (None | str): Your status page's buttons and links. It carries white text, so it must
+                reach 4.5:1 contrast against white. Null uses `brandColor`. The colours
+                that show each service's state (green, amber and red) never change.
+            status_page_header_color (None | str): An optional background for your status page's header. Its text is white
+                or dark ink, whichever reads on it, and one of them must reach 4.5:1.
+                Null is a white header.
+            status_page_favicon (None | str): Where to download your status page's favicon (with your token), or null
+                when none is set and the page uses `icon`.
      """
 
     display_name: str
@@ -58,6 +70,10 @@ class PortalBranding:
     email_logo_position: PortalBrandingEmailLogoPosition
     logos: PortalBrandingLogos
     icon: None | str
+    status_page_name: None | str
+    status_page_brand_color: None | str
+    status_page_header_color: None | str
+    status_page_favicon: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -95,6 +111,18 @@ class PortalBranding:
         icon: None | str
         icon = self.icon
 
+        status_page_name: None | str
+        status_page_name = self.status_page_name
+
+        status_page_brand_color: None | str
+        status_page_brand_color = self.status_page_brand_color
+
+        status_page_header_color: None | str
+        status_page_header_color = self.status_page_header_color
+
+        status_page_favicon: None | str
+        status_page_favicon = self.status_page_favicon
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -110,6 +138,10 @@ class PortalBranding:
             "emailLogoPosition": email_logo_position,
             "logos": logos,
             "icon": icon,
+            "statusPageName": status_page_name,
+            "statusPageBrandColor": status_page_brand_color,
+            "statusPageHeaderColor": status_page_header_color,
+            "statusPageFavicon": status_page_favicon,
         })
 
         return field_dict
@@ -190,6 +222,38 @@ class PortalBranding:
         icon = _parse_icon(d.pop("icon"))
 
 
+        def _parse_status_page_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status_page_name = _parse_status_page_name(d.pop("statusPageName"))
+
+
+        def _parse_status_page_brand_color(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status_page_brand_color = _parse_status_page_brand_color(d.pop("statusPageBrandColor"))
+
+
+        def _parse_status_page_header_color(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status_page_header_color = _parse_status_page_header_color(d.pop("statusPageHeaderColor"))
+
+
+        def _parse_status_page_favicon(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status_page_favicon = _parse_status_page_favicon(d.pop("statusPageFavicon"))
+
+
         portal_branding = cls(
             display_name=display_name,
             brand_color=brand_color,
@@ -202,6 +266,10 @@ class PortalBranding:
             email_logo_position=email_logo_position,
             logos=logos,
             icon=icon,
+            status_page_name=status_page_name,
+            status_page_brand_color=status_page_brand_color,
+            status_page_header_color=status_page_header_color,
+            status_page_favicon=status_page_favicon,
         )
 
 

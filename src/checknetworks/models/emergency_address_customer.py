@@ -25,9 +25,10 @@ class EmergencyAddressCustomer:
     """ 
         Attributes:
             name1 (str | Unset): The customer's surname or business name.
-            name2 (None | str | Unset): The customer's given names.
+            name2 (None | str | Unset): The customer's given names. Required when `listing.usageCode` is `R` (residential).
             long_name (None | str | Unset):
-            title (None | str | Unset):
+            title (None | str | Unset): The customer's title, such as `Ms`. Required when `listing.usageCode` is `R`
+                (residential).
             contact_name_1 (str | Unset):
             contact_name_2 (None | str | Unset):
             contact_number (str | Unset):

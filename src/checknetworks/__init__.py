@@ -13,7 +13,7 @@ the OpenAPI document.
 
 from __future__ import annotations
 
-import httpx
+import httpx2
 
 from ._auth import AuthError, TokenProvider
 from ._transport import AsyncTransport, Transport, retry_after_seconds
@@ -83,18 +83,18 @@ def create_client(
     )
     client = CheckNetworksClient(
         base_url=url,
-        timeout=httpx.Timeout(timeout),
+        timeout=httpx2.Timeout(timeout),
         raise_on_unexpected_status=raise_on_unexpected_status,
     )
     client.set_httpx_client(
-        httpx.Client(
+        httpx2.Client(
             base_url=url,
             timeout=timeout,
             transport=Transport(tokens, max_retries=max_retries, max_retry_wait=max_retry_wait),
         )
     )
     client.set_async_httpx_client(
-        httpx.AsyncClient(
+        httpx2.AsyncClient(
             base_url=url,
             timeout=timeout,
             transport=AsyncTransport(tokens, max_retries=max_retries, max_retry_wait=max_retry_wait),

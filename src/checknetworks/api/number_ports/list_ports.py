@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -33,6 +33,7 @@ def _get_kwargs(
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    port_group: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
@@ -73,6 +74,8 @@ def _get_kwargs(
 
     params["externalRef"] = external_ref
 
+    params["portGroup"] = port_group
+
     params["endUser"] = end_user
 
     json_format_: str | Unset = UNSET
@@ -100,7 +103,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListPortsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListPortsResponse200 | None:
     if response.status_code == 200:
         response_200 = ListPortsResponse200.from_dict(response.json())
 
@@ -156,7 +159,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListPortsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListPortsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -174,6 +177,7 @@ def sync_detailed(
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    port_group: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
@@ -202,6 +206,8 @@ def sync_detailed(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
+    - `portGroup`, which is the ports one bulk mobile port-in made
+      (`POST /ports/bulk`).
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -249,6 +255,7 @@ def sync_detailed(
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
         external_ref (str | Unset):
+        port_group (str | Unset):
         end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
@@ -256,7 +263,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListPortsResponse200]
@@ -270,6 +277,7 @@ state=state,
 number=number,
 needs_attention=needs_attention,
 external_ref=external_ref,
+port_group=port_group,
 end_user=end_user,
 format_=format_,
 page=page,
@@ -292,6 +300,7 @@ def sync(
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    port_group: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
@@ -320,6 +329,8 @@ def sync(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
+    - `portGroup`, which is the ports one bulk mobile port-in made
+      (`POST /ports/bulk`).
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -367,6 +378,7 @@ def sync(
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
         external_ref (str | Unset):
+        port_group (str | Unset):
         end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
@@ -374,7 +386,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListPortsResponse200
@@ -389,6 +401,7 @@ state=state,
 number=number,
 needs_attention=needs_attention,
 external_ref=external_ref,
+port_group=port_group,
 end_user=end_user,
 format_=format_,
 page=page,
@@ -405,6 +418,7 @@ async def asyncio_detailed(
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    port_group: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
@@ -433,6 +447,8 @@ async def asyncio_detailed(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
+    - `portGroup`, which is the ports one bulk mobile port-in made
+      (`POST /ports/bulk`).
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -480,6 +496,7 @@ async def asyncio_detailed(
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
         external_ref (str | Unset):
+        port_group (str | Unset):
         end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
@@ -487,7 +504,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListPortsResponse200]
@@ -501,6 +518,7 @@ state=state,
 number=number,
 needs_attention=needs_attention,
 external_ref=external_ref,
+port_group=port_group,
 end_user=end_user,
 format_=format_,
 page=page,
@@ -523,6 +541,7 @@ async def asyncio(
     number: str | Unset = UNSET,
     needs_attention: ListPortsNeedsAttention | Unset = UNSET,
     external_ref: str | Unset = UNSET,
+    port_group: str | Unset = UNSET,
     end_user: str | Unset = UNSET,
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
@@ -551,6 +570,8 @@ async def asyncio(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
+    - `portGroup`, which is the ports one bulk mobile port-in made
+      (`POST /ports/bulk`).
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -598,6 +619,7 @@ async def asyncio(
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
         external_ref (str | Unset):
+        port_group (str | Unset):
         end_user (str | Unset):  Example: 100042.
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
@@ -605,7 +627,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListPortsResponse200
@@ -620,6 +642,7 @@ state=state,
 number=number,
 needs_attention=needs_attention,
 external_ref=external_ref,
+port_group=port_group,
 end_user=end_user,
 format_=format_,
 page=page,

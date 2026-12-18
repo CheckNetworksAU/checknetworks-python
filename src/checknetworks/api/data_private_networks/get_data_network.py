@@ -1,0 +1,247 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx2
+
+from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.error import Error
+from ...models.get_data_network_response_200 import GetDataNetworkResponse200
+from typing import cast
+from uuid import UUID
+
+
+
+def _get_kwargs(
+    network_id: UUID,
+
+) -> dict[str, Any]:
+    
+
+    
+
+    
+
+    _kwargs: dict[str, Any] = {
+        "method": "get",
+        "url": "/data/networks/{network_id}".format(network_id=quote(str(network_id), safe=""),),
+    }
+
+
+    return _kwargs
+
+
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetDataNetworkResponse200 | None:
+    if response.status_code == 200:
+        response_200 = GetDataNetworkResponse200.from_dict(response.json())
+
+
+
+        return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+
+
+        return response_404
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
+    if response.status_code == 500:
+        response_500 = Error.from_dict(response.json())
+
+
+
+        return response_500
+
+    if response.status_code == 503:
+        response_503 = Error.from_dict(response.json())
+
+
+
+        return response_503
+
+    if client.raise_on_unexpected_status:
+        raise errors.UnexpectedStatus(response.status_code, response.content)
+    else:
+        return None
+
+
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetDataNetworkResponse200]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    network_id: UUID,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetDataNetworkResponse200]:
+    """ Retrieve a Private Network (Not available yet)
+
+     >**Required Scope(s):** data:read
+
+    **Not available yet.** Private networks are not on sale yet; until
+    they are, this answers `404`.
+
+    One of your networks, with its sites, as `GET /data/networks` lists it.
+    A removed network still reads.
+
+    Args:
+        network_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetDataNetworkResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        network_id=network_id,
+
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+def sync(
+    network_id: UUID,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetDataNetworkResponse200 | None:
+    """ Retrieve a Private Network (Not available yet)
+
+     >**Required Scope(s):** data:read
+
+    **Not available yet.** Private networks are not on sale yet; until
+    they are, this answers `404`.
+
+    One of your networks, with its sites, as `GET /data/networks` lists it.
+    A removed network still reads.
+
+    Args:
+        network_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetDataNetworkResponse200
+     """
+
+
+    return sync_detailed(
+        network_id=network_id,
+client=client,
+
+    ).parsed
+
+async def asyncio_detailed(
+    network_id: UUID,
+    *,
+    client: AuthenticatedClient,
+
+) -> Response[Error | GetDataNetworkResponse200]:
+    """ Retrieve a Private Network (Not available yet)
+
+     >**Required Scope(s):** data:read
+
+    **Not available yet.** Private networks are not on sale yet; until
+    they are, this answers `404`.
+
+    One of your networks, with its sites, as `GET /data/networks` lists it.
+    A removed network still reads.
+
+    Args:
+        network_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Error | GetDataNetworkResponse200]
+     """
+
+
+    kwargs = _get_kwargs(
+        network_id=network_id,
+
+    )
+
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
+
+    return _build_response(client=client, response=response)
+
+async def asyncio(
+    network_id: UUID,
+    *,
+    client: AuthenticatedClient,
+
+) -> Error | GetDataNetworkResponse200 | None:
+    """ Retrieve a Private Network (Not available yet)
+
+     >**Required Scope(s):** data:read
+
+    **Not available yet.** Private networks are not on sale yet; until
+    they are, this answers `404`.
+
+    One of your networks, with its sites, as `GET /data/networks` lists it.
+    A removed network still reads.
+
+    Args:
+        network_id (UUID):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Error | GetDataNetworkResponse200
+     """
+
+
+    return (await asyncio_detailed(
+        network_id=network_id,
+client=client,
+
+    )).parsed

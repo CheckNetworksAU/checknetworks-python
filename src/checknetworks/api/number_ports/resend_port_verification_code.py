@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ResendPortVerificationCodeResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ResendPortVerificationCodeResponse200 | None:
     if response.status_code == 200:
         response_200 = ResendPortVerificationCodeResponse200.from_dict(response.json())
 
@@ -105,7 +105,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ResendPortVerificationCodeResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ResendPortVerificationCodeResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -135,6 +135,12 @@ def sync_detailed(
     the port says how many are left. Resends count against your API rate
     limit like any other write.
 
+    A port can be sent **five** codes in all, the first included, at least a
+    minute apart, whoever asks for them. A resend within a minute of the last
+    code is a `429` with `Retry-After`, and sends nothing. A sixth code is a
+    422 on `reference`: withdraw the port and submit a new one if the holder
+    still needs a code.
+
     A port that is not a mobile port waiting for its code is a 422 on
     `reference`. So is a number the code cannot be sent to. The message says
     why.
@@ -145,7 +151,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResendPortVerificationCodeResponse200]
@@ -185,6 +191,12 @@ def sync(
     the port says how many are left. Resends count against your API rate
     limit like any other write.
 
+    A port can be sent **five** codes in all, the first included, at least a
+    minute apart, whoever asks for them. A resend within a minute of the last
+    code is a `429` with `Retry-After`, and sends nothing. A sixth code is a
+    422 on `reference`: withdraw the port and submit a new one if the holder
+    still needs a code.
+
     A port that is not a mobile port waiting for its code is a 422 on
     `reference`. So is a number the code cannot be sent to. The message says
     why.
@@ -195,7 +207,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResendPortVerificationCodeResponse200
@@ -230,6 +242,12 @@ async def asyncio_detailed(
     the port says how many are left. Resends count against your API rate
     limit like any other write.
 
+    A port can be sent **five** codes in all, the first included, at least a
+    minute apart, whoever asks for them. A resend within a minute of the last
+    code is a `429` with `Retry-After`, and sends nothing. A sixth code is a
+    422 on `reference`: withdraw the port and submit a new one if the holder
+    still needs a code.
+
     A port that is not a mobile port waiting for its code is a 422 on
     `reference`. So is a number the code cannot be sent to. The message says
     why.
@@ -240,7 +258,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ResendPortVerificationCodeResponse200]
@@ -280,6 +298,12 @@ async def asyncio(
     the port says how many are left. Resends count against your API rate
     limit like any other write.
 
+    A port can be sent **five** codes in all, the first included, at least a
+    minute apart, whoever asks for them. A resend within a minute of the last
+    code is a `429` with `Retry-After`, and sends nothing. A sixth code is a
+    422 on `reference`: withdraw the port and submit a new one if the holder
+    still needs a code.
+
     A port that is not a mobile port waiting for its code is a 422 on
     `reference`. So is a number the code cannot be sent to. The message says
     why.
@@ -290,7 +314,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ResendPortVerificationCodeResponse200

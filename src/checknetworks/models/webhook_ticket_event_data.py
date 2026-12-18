@@ -26,6 +26,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.charge_quote import ChargeQuote
   from ..models.metadata import Metadata
 
 
@@ -63,16 +64,18 @@ class WebhookTicketEventData:
                 them. `scam_report` is yours to raise. Use it for a scam call or SMS, or a
                 spoofed number, reported by you or your customer. `feedback` is feedback
                 or a complaint about us. The category does not by itself make the ticket a
-                complaint: we flag one that is.
+                complaint: we flag one that is. `site_visit` is a colocation site visit you
+                asked for with `POST /colocation/services/{id}/visits`; we approve or
+                decline it on the ticket.
             created_at (datetime.datetime):
             last_activity_at (datetime.datetime | None): The ticket's last message or change.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
-                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
-                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
-                to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
+                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -84,6 +87,10 @@ class WebhookTicketEventData:
                 `ticket.informationRequired` only.
             to (WebhookTicketEventDataTo | Unset): The new status. On `ticket.statusChanged` only.
             rating (int | Unset): On `ticket.csatSubmitted` only.
+            quote (ChargeQuote | Unset): A price our staff quoted on a ticket for colocation remote hands or an extra.
+                Accept it and we go ahead; we bill no more than the amount you accepted. A remote-hands request sent with
+                `acceptCharge: true` carries one already accepted, at your listed rate.
+            reason (str | Unset): Why you passed your end user's ticket to us. On `ticket.passedToPlatform` only.
      """
 
     reference: str
@@ -100,6 +107,8 @@ class WebhookTicketEventData:
     from_: WebhookTicketEventDataFrom | Unset = UNSET
     to: WebhookTicketEventDataTo | Unset = UNSET
     rating: int | Unset = UNSET
+    quote: ChargeQuote | Unset = UNSET
+    reason: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -107,6 +116,7 @@ class WebhookTicketEventData:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.charge_quote import ChargeQuote # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         reference = self.reference
 
@@ -152,6 +162,12 @@ class WebhookTicketEventData:
 
         rating = self.rating
 
+        quote: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.quote, Unset):
+            quote = self.quote.to_dict()
+
+        reason = self.reason
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -176,6 +192,10 @@ class WebhookTicketEventData:
             field_dict["to"] = to
         if rating is not UNSET:
             field_dict["rating"] = rating
+        if quote is not UNSET:
+            field_dict["quote"] = quote
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
@@ -183,6 +203,7 @@ class WebhookTicketEventData:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.charge_quote import ChargeQuote # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
         reference = d.pop("reference")
@@ -282,6 +303,18 @@ class WebhookTicketEventData:
 
         rating = d.pop("rating", UNSET)
 
+        _quote = d.pop("quote", UNSET)
+        quote: ChargeQuote | Unset
+        if isinstance(_quote,  Unset):
+            quote = UNSET
+        else:
+            quote = ChargeQuote.from_dict(_quote)
+
+
+
+
+        reason = d.pop("reason", UNSET)
+
         webhook_ticket_event_data = cls(
             reference=reference,
             subject=subject,
@@ -297,6 +330,8 @@ class WebhookTicketEventData:
             from_=from_,
             to=to,
             rating=rating,
+            quote=quote,
+            reason=reason,
         )
 
 

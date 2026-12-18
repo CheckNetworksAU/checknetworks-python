@@ -16,12 +16,8 @@ from ..models.transit_order_export_policy_type_2_type_1 import check_transit_ord
 from ..models.transit_order_export_policy_type_2_type_1 import TransitOrderExportPolicyType2Type1
 from ..models.transit_order_export_policy_type_3_type_1 import check_transit_order_export_policy_type_3_type_1
 from ..models.transit_order_export_policy_type_3_type_1 import TransitOrderExportPolicyType3Type1
-from ..models.transit_order_handoff_type_1 import check_transit_order_handoff_type_1
-from ..models.transit_order_handoff_type_1 import TransitOrderHandoffType1
-from ..models.transit_order_handoff_type_2_type_1 import check_transit_order_handoff_type_2_type_1
-from ..models.transit_order_handoff_type_2_type_1 import TransitOrderHandoffType2Type1
-from ..models.transit_order_handoff_type_3_type_1 import check_transit_order_handoff_type_3_type_1
-from ..models.transit_order_handoff_type_3_type_1 import TransitOrderHandoffType3Type1
+from ..models.transit_order_handoff import check_transit_order_handoff
+from ..models.transit_order_handoff import TransitOrderHandoff
 from ..models.transit_order_mode import check_transit_order_mode
 from ..models.transit_order_mode import TransitOrderMode
 from ..models.transit_order_placed_via import check_transit_order_placed_via
@@ -36,6 +32,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.metadata import Metadata
+  from ..models.transit_order_accepted_prefixes_type_0 import TransitOrderAcceptedPrefixesType0
   from ..models.transit_order_offering_type_0 import TransitOrderOfferingType0
   from ..models.transit_order_service_type_0 import TransitOrderServiceType0
 
@@ -62,7 +59,7 @@ class TransitOrder:
                 `completed` once the service is live. `exception` means our staff are looking at it, and `cancelled` that it
                 will not go ahead.
             mode (TransitOrderMode): `static` routes an assignment of our addresses to you. `bgp` peers with your network.
-            handoff (None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1):
+            handoff (TransitOrderHandoff):
             offering (None | TransitOrderOfferingType0): The delivery option it was ordered on.
             commit_mbps (int):
             port_speed_mbps (TransitOrderPortSpeedMbps): The port the service is handed over on. 10G is included; a faster
@@ -70,18 +67,26 @@ class TransitOrder:
             burst_policy (TransitOrderBurstPolicy): `none` is commit only. `burst_95th` may burst above the commit, and the
                 month's 95th percentile above it is billed.
             requested_prefix_v4 (None | str): For a static order, the size of the IPv4 assignment asked for, such as `/29`.
+            included_prefix_v6 (str): The IPv6 the service includes at no charge: a `/127` link to us for a BGP order's IPv6
+                session, a `/48` routed to you for a static order. Example: /48.
             peer_asn (int | None): For a BGP order, your AS number.
             as_set (None | str): For a BGP order, the AS-SET we filter your routes on, when you gave one.
+            prefixes (list[str]): For a BGP order, the prefixes you listed for us to accept, as you gave them. Empty when
+                you gave an AS-SET instead, and on a static order. Example: ['203.0.113.0/24'].
+            accepted_prefixes (None | TransitOrderAcceptedPrefixesType0): For a BGP order, what we found you may announce
+                when we checked the order against the routing registry (IRR) and RPKI, as the portal's Accepted Prefixes card
+                shows it. Null until the order is checked, and on a static order. This is the check made when the order was
+                built: the routes we refuse now are in `GET /transit/services/{serviceNumber}/status`.
             export_policy (None | TransitOrderExportPolicyType1 | TransitOrderExportPolicyType2Type1 |
                 TransitOrderExportPolicyType3Type1): For a BGP order, the routes we send you. `full` is the full table,
                 `default` a default route only, `partial` our customers' and peering routes.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
-                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
-                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
-                to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
+                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -102,14 +107,17 @@ class TransitOrder:
     order_reference: str
     status: TransitOrderStatus
     mode: TransitOrderMode
-    handoff: None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1
+    handoff: TransitOrderHandoff
     offering: None | TransitOrderOfferingType0
     commit_mbps: int
     port_speed_mbps: TransitOrderPortSpeedMbps
     burst_policy: TransitOrderBurstPolicy
     requested_prefix_v4: None | str
+    included_prefix_v6: str
     peer_asn: int | None
     as_set: None | str
+    prefixes: list[str]
+    accepted_prefixes: None | TransitOrderAcceptedPrefixesType0
     export_policy: None | TransitOrderExportPolicyType1 | TransitOrderExportPolicyType2Type1 | TransitOrderExportPolicyType3Type1
     external_ref: None | str
     metadata: Metadata
@@ -129,6 +137,7 @@ class TransitOrder:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_order_accepted_prefixes_type_0 import TransitOrderAcceptedPrefixesType0 # noqa: PLC0415
         from ..models.transit_order_offering_type_0 import TransitOrderOfferingType0 # noqa: PLC0415
         from ..models.transit_order_service_type_0 import TransitOrderServiceType0 # noqa: PLC0415
         id = str(self.id)
@@ -139,15 +148,7 @@ class TransitOrder:
 
         mode: str = self.mode
 
-        handoff: None | str
-        if isinstance(self.handoff, str):
-            handoff = self.handoff
-        elif isinstance(self.handoff, str):
-            handoff = self.handoff
-        elif isinstance(self.handoff, str):
-            handoff = self.handoff
-        else:
-            handoff = self.handoff
+        handoff: str = self.handoff
 
         offering: dict[str, Any] | None
         if isinstance(self.offering, TransitOrderOfferingType0):
@@ -164,11 +165,23 @@ class TransitOrder:
         requested_prefix_v4: None | str
         requested_prefix_v4 = self.requested_prefix_v4
 
+        included_prefix_v6 = self.included_prefix_v6
+
         peer_asn: int | None
         peer_asn = self.peer_asn
 
         as_set: None | str
         as_set = self.as_set
+
+        prefixes = self.prefixes
+
+
+
+        accepted_prefixes: dict[str, Any] | None
+        if isinstance(self.accepted_prefixes, TransitOrderAcceptedPrefixesType0):
+            accepted_prefixes = self.accepted_prefixes.to_dict()
+        else:
+            accepted_prefixes = self.accepted_prefixes
 
         export_policy: None | str
         if isinstance(self.export_policy, str):
@@ -232,8 +245,11 @@ class TransitOrder:
             "portSpeedMbps": port_speed_mbps,
             "burstPolicy": burst_policy,
             "requestedPrefixV4": requested_prefix_v4,
+            "includedPrefixV6": included_prefix_v6,
             "peerAsn": peer_asn,
             "asSet": as_set,
+            "prefixes": prefixes,
+            "acceptedPrefixes": accepted_prefixes,
             "exportPolicy": export_policy,
             "externalRef": external_ref,
             "metadata": metadata,
@@ -254,6 +270,7 @@ class TransitOrder:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_order_accepted_prefixes_type_0 import TransitOrderAcceptedPrefixesType0 # noqa: PLC0415
         from ..models.transit_order_offering_type_0 import TransitOrderOfferingType0 # noqa: PLC0415
         from ..models.transit_order_service_type_0 import TransitOrderServiceType0 # noqa: PLC0415
         d = dict(src_dict)
@@ -274,42 +291,9 @@ class TransitOrder:
 
 
 
-        def _parse_handoff(data: object) -> None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_1 = check_transit_order_handoff_type_1(data)
+        handoff = check_transit_order_handoff(d.pop("handoff"))
 
 
-
-                return handoff_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_2_type_1 = check_transit_order_handoff_type_2_type_1(data)
-
-
-
-                return handoff_type_2_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_3_type_1 = check_transit_order_handoff_type_3_type_1(data)
-
-
-
-                return handoff_type_3_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | TransitOrderHandoffType1 | TransitOrderHandoffType2Type1 | TransitOrderHandoffType3Type1, data)
-
-        handoff = _parse_handoff(d.pop("handoff"))
 
 
         def _parse_offering(data: object) -> None | TransitOrderOfferingType0:
@@ -350,6 +334,8 @@ class TransitOrder:
         requested_prefix_v4 = _parse_requested_prefix_v4(d.pop("requestedPrefixV4"))
 
 
+        included_prefix_v6 = d.pop("includedPrefixV6")
+
         def _parse_peer_asn(data: object) -> int | None:
             if data is None:
                 return data
@@ -364,6 +350,27 @@ class TransitOrder:
             return cast(None | str, data)
 
         as_set = _parse_as_set(d.pop("asSet"))
+
+
+        prefixes = cast(list[str], d.pop("prefixes"))
+
+
+        def _parse_accepted_prefixes(data: object) -> None | TransitOrderAcceptedPrefixesType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                accepted_prefixes_type_0 = TransitOrderAcceptedPrefixesType0.from_dict(data)
+
+
+
+                return accepted_prefixes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransitOrderAcceptedPrefixesType0, data)
+
+        accepted_prefixes = _parse_accepted_prefixes(d.pop("acceptedPrefixes"))
 
 
         def _parse_export_policy(data: object) -> None | TransitOrderExportPolicyType1 | TransitOrderExportPolicyType2Type1 | TransitOrderExportPolicyType3Type1:
@@ -523,8 +530,11 @@ class TransitOrder:
             port_speed_mbps=port_speed_mbps,
             burst_policy=burst_policy,
             requested_prefix_v4=requested_prefix_v4,
+            included_prefix_v6=included_prefix_v6,
             peer_asn=peer_asn,
             as_set=as_set,
+            prefixes=prefixes,
+            accepted_prefixes=accepted_prefixes,
             export_policy=export_policy,
             external_ref=external_ref,
             metadata=metadata,

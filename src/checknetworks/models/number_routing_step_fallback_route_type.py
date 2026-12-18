@@ -1,8 +1,8 @@
 from typing import Literal
 
-NumberRoutingStepFallbackRouteType = Literal['disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk']
+NumberRoutingStepFallbackRouteType = Literal['disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk', 'voicemail']
 
-NUMBER_ROUTING_STEP_FALLBACK_ROUTE_TYPE_VALUES: set[NumberRoutingStepFallbackRouteType] = { 'disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk',  }
+NUMBER_ROUTING_STEP_FALLBACK_ROUTE_TYPE_VALUES: set[NumberRoutingStepFallbackRouteType] = { 'disconnected', 'fax2email', 'redirect', 'route_to_server', 'sip_address', 'trunk', 'voicemail',  }
 
 def check_number_routing_step_fallback_route_type(value: str) -> NumberRoutingStepFallbackRouteType:
     if value in NUMBER_ROUTING_STEP_FALLBACK_ROUTE_TYPE_VALUES:

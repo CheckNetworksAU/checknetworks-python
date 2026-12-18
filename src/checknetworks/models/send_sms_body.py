@@ -25,10 +25,10 @@ class SendSmsBody:
             from_ (str): The sender. It is an E.164 number that is an SMS-enabled DID on your account, or another sender
                 approved for your account. That is a ported number or an alphanumeric Sender ID. Example: 61485907777.
             to (str): The recipient number in E.164 format. Example: 61412345678.
-            message (str): The body of the SMS message, up to 1600 characters. A longer body is rejected with `422`. A
-                message over one segment is sent and billed as several. A segment holds 160 characters in plain GSM text. It
-                holds 70 if the message has any character outside that set, such as an emoji or most accented letters. Once the
-                message is long enough to be concatenated, each segment holds one fewer. Example: Hello from Check Networks!.
+            message (str): The body of the SMS message, up to 1600 characters. A longer body is rejected with `422`. One
+                part holds 160 characters in plain GSM text, or 70 if the message has any character outside that set, such as an
+                emoji or most accented letters. A longer message is split into parts of 153 plain characters, or 67 if it has
+                any character outside the plain set, and each part is billed. Example: Hello from Check Networks!.
      """
 
     from_: str

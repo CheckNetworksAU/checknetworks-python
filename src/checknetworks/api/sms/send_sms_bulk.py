@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SendSmsBulkResponse202 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SendSmsBulkResponse202 | None:
     if response.status_code == 202:
         response_202 = SendSmsBulkResponse202.from_dict(response.json())
 
@@ -109,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SendSmsBulkResponse202]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SendSmsBulkResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -139,9 +139,18 @@ def sync_detailed(
     would have answered for it:
 
     - `validation_failed` for a number that is not E.164, or a destination
-      your account cannot send to.
-    - `carrier_unavailable` or `service_unavailable` when the SMS service
-      could not take it.
+      your account cannot send to. `reason` says why. Don't send it again
+      unchanged.
+    - `service_unavailable` when sending is paused on our side, or our SMS
+      service could not take the message. Nothing was sent to that number.
+      If no number was sent, retry later with the same `Idempotency-Key`:
+      the answer is not stored against the key, so the retry sends once
+      sending resumes. If any number was sent, send those numbers again
+      later under a new key.
+
+    A message we couldn't hand on at once is `pending`, as on `POST /sms`: we
+    retry it for several hours, so don't send it again. A message the
+    network refuses after we accepted it ends `failed`, with `sms.failed`.
 
     A number listed twice is sent once. The second is `rejected` as already
     listed. Once the cause is fixed, send the rejected numbers again under a
@@ -150,6 +159,12 @@ def sync_detailed(
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
     Nothing is sent.
+
+    An account at its credit limit is refused the same way, with a `403`
+    whose `code` is `credit_limit_reached`, and nothing is sent. If the
+    account reaches its limit part way through, the numbers after that are
+    `rejected` with `credit_limit_reached`. A suspended account is refused
+    with `account_suspended`.
 
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
@@ -174,7 +189,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendSmsBulkResponse202]
@@ -214,9 +229,18 @@ def sync(
     would have answered for it:
 
     - `validation_failed` for a number that is not E.164, or a destination
-      your account cannot send to.
-    - `carrier_unavailable` or `service_unavailable` when the SMS service
-      could not take it.
+      your account cannot send to. `reason` says why. Don't send it again
+      unchanged.
+    - `service_unavailable` when sending is paused on our side, or our SMS
+      service could not take the message. Nothing was sent to that number.
+      If no number was sent, retry later with the same `Idempotency-Key`:
+      the answer is not stored against the key, so the retry sends once
+      sending resumes. If any number was sent, send those numbers again
+      later under a new key.
+
+    A message we couldn't hand on at once is `pending`, as on `POST /sms`: we
+    retry it for several hours, so don't send it again. A message the
+    network refuses after we accepted it ends `failed`, with `sms.failed`.
 
     A number listed twice is sent once. The second is `rejected` as already
     listed. Once the cause is fixed, send the rejected numbers again under a
@@ -225,6 +249,12 @@ def sync(
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
     Nothing is sent.
+
+    An account at its credit limit is refused the same way, with a `403`
+    whose `code` is `credit_limit_reached`, and nothing is sent. If the
+    account reaches its limit part way through, the numbers after that are
+    `rejected` with `credit_limit_reached`. A suspended account is refused
+    with `account_suspended`.
 
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
@@ -249,7 +279,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendSmsBulkResponse202
@@ -284,9 +314,18 @@ async def asyncio_detailed(
     would have answered for it:
 
     - `validation_failed` for a number that is not E.164, or a destination
-      your account cannot send to.
-    - `carrier_unavailable` or `service_unavailable` when the SMS service
-      could not take it.
+      your account cannot send to. `reason` says why. Don't send it again
+      unchanged.
+    - `service_unavailable` when sending is paused on our side, or our SMS
+      service could not take the message. Nothing was sent to that number.
+      If no number was sent, retry later with the same `Idempotency-Key`:
+      the answer is not stored against the key, so the retry sends once
+      sending resumes. If any number was sent, send those numbers again
+      later under a new key.
+
+    A message we couldn't hand on at once is `pending`, as on `POST /sms`: we
+    retry it for several hours, so don't send it again. A message the
+    network refuses after we accepted it ends `failed`, with `sms.failed`.
 
     A number listed twice is sent once. The second is `rejected` as already
     listed. Once the cause is fixed, send the rejected numbers again under a
@@ -295,6 +334,12 @@ async def asyncio_detailed(
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
     Nothing is sent.
+
+    An account at its credit limit is refused the same way, with a `403`
+    whose `code` is `credit_limit_reached`, and nothing is sent. If the
+    account reaches its limit part way through, the numbers after that are
+    `rejected` with `credit_limit_reached`. A suspended account is refused
+    with `account_suspended`.
 
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
@@ -319,7 +364,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendSmsBulkResponse202]
@@ -359,9 +404,18 @@ async def asyncio(
     would have answered for it:
 
     - `validation_failed` for a number that is not E.164, or a destination
-      your account cannot send to.
-    - `carrier_unavailable` or `service_unavailable` when the SMS service
-      could not take it.
+      your account cannot send to. `reason` says why. Don't send it again
+      unchanged.
+    - `service_unavailable` when sending is paused on our side, or our SMS
+      service could not take the message. Nothing was sent to that number.
+      If no number was sent, retry later with the same `Idempotency-Key`:
+      the answer is not stored against the key, so the retry sends once
+      sending resumes. If any number was sent, send those numbers again
+      later under a new key.
+
+    A message we couldn't hand on at once is `pending`, as on `POST /sms`: we
+    retry it for several hours, so don't send it again. A message the
+    network refuses after we accepted it ends `failed`, with `sms.failed`.
 
     A number listed twice is sent once. The second is `rejected` as already
     listed. Once the cause is fixed, send the rejected numbers again under a
@@ -370,6 +424,12 @@ async def asyncio(
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
     Nothing is sent.
+
+    An account at its credit limit is refused the same way, with a `403`
+    whose `code` is `credit_limit_reached`, and nothing is sent. If the
+    account reaches its limit part way through, the numbers after that are
+    `rejected` with `credit_limit_reached`. A suspended account is refused
+    with `account_suspended`.
 
     A key limited to one end user sends only from that end user's own
     senders, as on `POST /sms`. Any other sender is the same `403`. Each
@@ -394,7 +454,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendSmsBulkResponse202

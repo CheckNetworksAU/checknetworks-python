@@ -1,8 +1,8 @@
 from typing import Literal
 
-WebhookPortTestRoutingStartedEventDataTrunkTypeType1 = Literal['residentialLine', 'trunk']
+WebhookPortTestRoutingStartedEventDataTrunkTypeType1 = Literal['residentialLine', 'teamsDirectRouting', 'trunk']
 
-WEBHOOK_PORT_TEST_ROUTING_STARTED_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES: set[WebhookPortTestRoutingStartedEventDataTrunkTypeType1] = { 'residentialLine', 'trunk',  }
+WEBHOOK_PORT_TEST_ROUTING_STARTED_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES: set[WebhookPortTestRoutingStartedEventDataTrunkTypeType1] = { 'residentialLine', 'teamsDirectRouting', 'trunk',  }
 
 def check_webhook_port_test_routing_started_event_data_trunk_type_type_1(value: str) -> WebhookPortTestRoutingStartedEventDataTrunkTypeType1:
     if value in WEBHOOK_PORT_TEST_ROUTING_STARTED_EVENT_DATA_TRUNK_TYPE_TYPE_1_VALUES:

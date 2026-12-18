@@ -14,6 +14,12 @@ from ..models.update_number_body_sms_delivery_method_type_2_type_1 import check_
 from ..models.update_number_body_sms_delivery_method_type_2_type_1 import UpdateNumberBodySmsDeliveryMethodType2Type1
 from ..models.update_number_body_sms_delivery_method_type_3_type_1 import check_update_number_body_sms_delivery_method_type_3_type_1
 from ..models.update_number_body_sms_delivery_method_type_3_type_1 import UpdateNumberBodySmsDeliveryMethodType3Type1
+from ..models.update_number_body_sms_delivery_teams_mode_type_1 import check_update_number_body_sms_delivery_teams_mode_type_1
+from ..models.update_number_body_sms_delivery_teams_mode_type_1 import UpdateNumberBodySmsDeliveryTeamsModeType1
+from ..models.update_number_body_sms_delivery_teams_mode_type_2_type_1 import check_update_number_body_sms_delivery_teams_mode_type_2_type_1
+from ..models.update_number_body_sms_delivery_teams_mode_type_2_type_1 import UpdateNumberBodySmsDeliveryTeamsModeType2Type1
+from ..models.update_number_body_sms_delivery_teams_mode_type_3_type_1 import check_update_number_body_sms_delivery_teams_mode_type_3_type_1
+from ..models.update_number_body_sms_delivery_teams_mode_type_3_type_1 import UpdateNumberBodySmsDeliveryTeamsModeType3Type1
 from ..models.update_number_body_sms_delivery_vendor_type_1 import check_update_number_body_sms_delivery_vendor_type_1
 from ..models.update_number_body_sms_delivery_vendor_type_1 import UpdateNumberBodySmsDeliveryVendorType1
 from ..models.update_number_body_sms_delivery_vendor_type_2_type_1 import check_update_number_body_sms_delivery_vendor_type_2_type_1
@@ -38,18 +44,27 @@ class UpdateNumberBodySmsDelivery:
 
         Attributes:
             method (None | Unset | UpdateNumberBodySmsDeliveryMethodType1 | UpdateNumberBodySmsDeliveryMethodType2Type1 |
-                UpdateNumberBodySmsDeliveryMethodType3Type1):
+                UpdateNumberBodySmsDeliveryMethodType3Type1): `teams` sends each SMS to the number's Microsoft Teams links and
+                needs no `destination`.
             vendor (None | Unset | UpdateNumberBodySmsDeliveryVendorType1 | UpdateNumberBodySmsDeliveryVendorType2Type1 |
                 UpdateNumberBodySmsDeliveryVendorType3Type1): The webhook payload shape. It is `generic` when you leave it out.
             destination (None | str | Unset): The webhook URL or email address.
             secret (None | str | Unset): The signing secret. Required for `yeastar` while none is stored. For `generic` and
                 `3cx`, we generate one when you leave it out.
+            teams_mode (None | Unset | UpdateNumberBodySmsDeliveryTeamsModeType1 |
+                UpdateNumberBodySmsDeliveryTeamsModeType2Type1 | UpdateNumberBodySmsDeliveryTeamsModeType3Type1): For `teams`:
+                `single` for one Teams user, `shared` for any number of users. Team channels can be linked in both.
+            teams_confirmed (bool | Unset): For `teams`: send `true` to confirm that you understand the text of messages to
+                and from this number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+                Microsoft may process it outside Australia. Required with `method: teams` (see above). It is never returned.
      """
 
     method: None | Unset | UpdateNumberBodySmsDeliveryMethodType1 | UpdateNumberBodySmsDeliveryMethodType2Type1 | UpdateNumberBodySmsDeliveryMethodType3Type1 = UNSET
     vendor: None | Unset | UpdateNumberBodySmsDeliveryVendorType1 | UpdateNumberBodySmsDeliveryVendorType2Type1 | UpdateNumberBodySmsDeliveryVendorType3Type1 = UNSET
     destination: None | str | Unset = UNSET
     secret: None | str | Unset = UNSET
+    teams_mode: None | Unset | UpdateNumberBodySmsDeliveryTeamsModeType1 | UpdateNumberBodySmsDeliveryTeamsModeType2Type1 | UpdateNumberBodySmsDeliveryTeamsModeType3Type1 = UNSET
+    teams_confirmed: bool | Unset = UNSET
 
 
 
@@ -92,6 +107,20 @@ class UpdateNumberBodySmsDelivery:
         else:
             secret = self.secret
 
+        teams_mode: None | str | Unset
+        if isinstance(self.teams_mode, Unset):
+            teams_mode = UNSET
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        elif isinstance(self.teams_mode, str):
+            teams_mode = self.teams_mode
+        else:
+            teams_mode = self.teams_mode
+
+        teams_confirmed = self.teams_confirmed
+
 
         field_dict: dict[str, Any] = {}
 
@@ -105,6 +134,10 @@ class UpdateNumberBodySmsDelivery:
             field_dict["destination"] = destination
         if secret is not UNSET:
             field_dict["secret"] = secret
+        if teams_mode is not UNSET:
+            field_dict["teamsMode"] = teams_mode
+        if teams_confirmed is not UNSET:
+            field_dict["teamsConfirmed"] = teams_confirmed
 
         return field_dict
 
@@ -213,11 +246,55 @@ class UpdateNumberBodySmsDelivery:
         secret = _parse_secret(d.pop("secret", UNSET))
 
 
+        def _parse_teams_mode(data: object) -> None | Unset | UpdateNumberBodySmsDeliveryTeamsModeType1 | UpdateNumberBodySmsDeliveryTeamsModeType2Type1 | UpdateNumberBodySmsDeliveryTeamsModeType3Type1:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_1 = check_update_number_body_sms_delivery_teams_mode_type_1(data)
+
+
+
+                return teams_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_2_type_1 = check_update_number_body_sms_delivery_teams_mode_type_2_type_1(data)
+
+
+
+                return teams_mode_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                teams_mode_type_3_type_1 = check_update_number_body_sms_delivery_teams_mode_type_3_type_1(data)
+
+
+
+                return teams_mode_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateNumberBodySmsDeliveryTeamsModeType1 | UpdateNumberBodySmsDeliveryTeamsModeType2Type1 | UpdateNumberBodySmsDeliveryTeamsModeType3Type1, data)
+
+        teams_mode = _parse_teams_mode(d.pop("teamsMode", UNSET))
+
+
+        teams_confirmed = d.pop("teamsConfirmed", UNSET)
+
         update_number_body_sms_delivery = cls(
             method=method,
             vendor=vendor,
             destination=destination,
             secret=secret,
+            teams_mode=teams_mode,
+            teams_confirmed=teams_confirmed,
         )
 
         return update_number_body_sms_delivery

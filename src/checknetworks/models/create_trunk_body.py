@@ -10,6 +10,12 @@ from ..types import UNSET, Unset
 
 from ..models.calling_permission import CallingPermission
 from ..models.calling_permission import check_calling_permission
+from ..models.create_trunk_body_default_state_type_1 import check_create_trunk_body_default_state_type_1
+from ..models.create_trunk_body_default_state_type_1 import CreateTrunkBodyDefaultStateType1
+from ..models.create_trunk_body_default_state_type_2_type_1 import check_create_trunk_body_default_state_type_2_type_1
+from ..models.create_trunk_body_default_state_type_2_type_1 import CreateTrunkBodyDefaultStateType2Type1
+from ..models.create_trunk_body_default_state_type_3_type_1 import check_create_trunk_body_default_state_type_3_type_1
+from ..models.create_trunk_body_default_state_type_3_type_1 import CreateTrunkBodyDefaultStateType3Type1
 from ..models.create_trunk_body_type import check_create_trunk_body_type
 from ..models.create_trunk_body_type import CreateTrunkBodyType
 from ..models.trunk_number_format import check_trunk_number_format
@@ -42,10 +48,10 @@ class CreateTrunkBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): An optional description for this trunk.
@@ -61,6 +67,11 @@ class CreateTrunkBody:
                 them, as a fetched trunk lists them. You cannot leave them out.
             force_outbound_cli (bool | Unset): Present `defaultCallerId` on every outbound call, whatever caller ID the PBX
                 sends. Default: False.
+            force_private_cli (bool | Unset): Present every outbound call as Private, whatever the PBX sends. Default:
+                False.
+            default_state (CreateTrunkBodyDefaultStateType1 | CreateTrunkBodyDefaultStateType2Type1 |
+                CreateTrunkBodyDefaultStateType3Type1 | None | Unset): The trunk's default state, for 8-digit local dialling.
+                Leave it out, or send null, for none.
             recording_enabled (bool | Unset): Order call recording with the trunk, for a monthly charge per trunk. Every
                 call is recorded, with no announcement. You are responsible for telling your callers that calls may be recorded.
                 It needs `acknowledgeRecording: true` and an account that may place orders. Default: False.
@@ -85,8 +96,9 @@ class CreateTrunkBody:
                 trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
                 with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
                 (`61755501234`). Example: international.
-            bundle_id (UUID | Unset): An open bundle to add the trunk to, as a draft. We set it up when the bundle is
-                submitted. A bundle that has been submitted, or is not yours, is a 422.
+            bundle_id (None | Unset | UUID): An open bundle to add the trunk to, as a draft, by the `id` `POST /bundles`
+                returned. We set it up when the bundle is submitted. A value that is not a uuid, or a bundle that has been
+                submitted or is not yours, is a 422. Null, or leaving it out, sets the trunk up now.
      """
 
     name: str
@@ -99,6 +111,8 @@ class CreateTrunkBody:
     max_international: int | Unset = UNSET
     calling_permissions: list[CallingPermission] | Unset = UNSET
     force_outbound_cli: bool | Unset = False
+    force_private_cli: bool | Unset = False
+    default_state: CreateTrunkBodyDefaultStateType1 | CreateTrunkBodyDefaultStateType2Type1 | CreateTrunkBodyDefaultStateType3Type1 | None | Unset = UNSET
     recording_enabled: bool | Unset = False
     acknowledge_recording: bool | Unset = False
     end_user: None | str | Unset = UNSET
@@ -106,7 +120,7 @@ class CreateTrunkBody:
     daily_spend_cap_ex_gst: None | str | Unset = UNSET
     called_number_format: TrunkNumberFormat | Unset = UNSET
     caller_number_format: TrunkNumberFormat | Unset = UNSET
-    bundle_id: UUID | Unset = UNSET
+    bundle_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -159,6 +173,20 @@ class CreateTrunkBody:
 
         force_outbound_cli = self.force_outbound_cli
 
+        force_private_cli = self.force_private_cli
+
+        default_state: None | str | Unset
+        if isinstance(self.default_state, Unset):
+            default_state = UNSET
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        elif isinstance(self.default_state, str):
+            default_state = self.default_state
+        else:
+            default_state = self.default_state
+
         recording_enabled = self.recording_enabled
 
         acknowledge_recording = self.acknowledge_recording
@@ -195,9 +223,13 @@ class CreateTrunkBody:
             caller_number_format = self.caller_number_format
 
 
-        bundle_id: str | Unset = UNSET
-        if not isinstance(self.bundle_id, Unset):
+        bundle_id: None | str | Unset
+        if isinstance(self.bundle_id, Unset):
+            bundle_id = UNSET
+        elif isinstance(self.bundle_id, UUID):
             bundle_id = str(self.bundle_id)
+        else:
+            bundle_id = self.bundle_id
 
 
         field_dict: dict[str, Any] = {}
@@ -222,6 +254,10 @@ class CreateTrunkBody:
             field_dict["callingPermissions"] = calling_permissions
         if force_outbound_cli is not UNSET:
             field_dict["forceOutboundCli"] = force_outbound_cli
+        if force_private_cli is not UNSET:
+            field_dict["forcePrivateCli"] = force_private_cli
+        if default_state is not UNSET:
+            field_dict["defaultState"] = default_state
         if recording_enabled is not UNSET:
             field_dict["recordingEnabled"] = recording_enabled
         if acknowledge_recording is not UNSET:
@@ -319,6 +355,48 @@ class CreateTrunkBody:
 
         force_outbound_cli = d.pop("forceOutboundCli", UNSET)
 
+        force_private_cli = d.pop("forcePrivateCli", UNSET)
+
+        def _parse_default_state(data: object) -> CreateTrunkBodyDefaultStateType1 | CreateTrunkBodyDefaultStateType2Type1 | CreateTrunkBodyDefaultStateType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_1 = check_create_trunk_body_default_state_type_1(data)
+
+
+
+                return default_state_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_2_type_1 = check_create_trunk_body_default_state_type_2_type_1(data)
+
+
+
+                return default_state_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                default_state_type_3_type_1 = check_create_trunk_body_default_state_type_3_type_1(data)
+
+
+
+                return default_state_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreateTrunkBodyDefaultStateType1 | CreateTrunkBodyDefaultStateType2Type1 | CreateTrunkBodyDefaultStateType3Type1 | None | Unset, data)
+
+        default_state = _parse_default_state(d.pop("defaultState", UNSET))
+
+
         recording_enabled = d.pop("recordingEnabled", UNSET)
 
         acknowledge_recording = d.pop("acknowledgeRecording", UNSET)
@@ -381,14 +459,24 @@ class CreateTrunkBody:
 
 
 
-        _bundle_id = d.pop("bundleId", UNSET)
-        bundle_id: UUID | Unset
-        if isinstance(_bundle_id,  Unset):
-            bundle_id = UNSET
-        else:
-            bundle_id = UUID(_bundle_id)
+        def _parse_bundle_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                bundle_id_type_0 = UUID(data)
 
 
+
+                return bundle_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        bundle_id = _parse_bundle_id(d.pop("bundleId", UNSET))
 
 
         create_trunk_body = cls(
@@ -402,6 +490,8 @@ class CreateTrunkBody:
             max_international=max_international,
             calling_permissions=calling_permissions,
             force_outbound_cli=force_outbound_cli,
+            force_private_cli=force_private_cli,
+            default_state=default_state,
             recording_enabled=recording_enabled,
             acknowledge_recording=acknowledge_recording,
             end_user=end_user,

@@ -12,6 +12,7 @@ from ..models.error_error_code import check_error_error_code
 from ..models.error_error_code import ErrorErrorCode
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -36,31 +37,47 @@ class ErrorError:
             code (ErrorErrorCode): A stable code to branch on. `reason` is free text and may change. Each code has an entry
                 at `docUrl` saying what to do. A refusal says why. `key_revoked`, `key_expired`, `secret_rotated`,
                 `scopes_changed` and `missing_scope` need a new key, token or scope. `ip_not_allowed` needs the caller's address
-                on the key's allowlist. `account_suspended` and `account_inactive` need a person on your side.
-                `end_user_keys_off` is a key limited to one end user while their provider has API keys switched off for them.
-                `owner_protected` is a change to an Owner, which a key, acting as an Admin, may never make. That covers an
-                Owner's name, email, role, two-factor or removal. `app_disabled` and `app_access_revoked` mean the app must be
-                connected again. Both come from an OAuth app's token. `idempotency_in_progress` comes with `Retry-After` and
-                means retry later. `idempotency_key_reused` means send the new request under a new key. The `carrier_` codes and
-                the five before them are the canonical carrier errors. They are the same whichever carrier refused.
-                `address_not_serviceable`, `duplicate_order`, `insufficient_capacity`, `auth_validation_failed`,
-                `customer_authority_required` and `charge_acknowledgement_required` mean a carrier refused the request on its
-                merits. `carrier_bad_request` means a carrier refused it for any other reason, and its own code is in
-                `carrierCode`. `carrier_unauthenticated`, `carrier_rate_limited` and `carrier_unavailable` mean our link to the
-                carrier failed, so retry later. `carrier_unknown` is a carrier failure we could not classify.
-                `caller_id_authorisation_required` means a trunk's caller ID is one your account neither holds nor has had
-                approved. Ask for it with `POST /caller-id-authorisations`. `hold_expired` means a number order named a hold
+                on the key's allowlist. `invalid_client_secret` means a call on the key itself sent a `clientSecret` that is not
+                the key's. `account_suspended` and `account_inactive` need a person on your side. `end_user_keys_off` is a key
+                limited to one end user while their provider has API keys switched off for them. `owner_protected` is a change
+                to an Owner, which a key, acting as an Admin, may never make. That covers an Owner's name, email, role, two-
+                factor or removal. `app_disabled` and `app_access_revoked` mean the app must be connected again. Both come from
+                an OAuth app's token. `idempotency_in_progress` comes with `Retry-After` and means retry later.
+                `idempotency_key_reused` means send the new request under a new key. `idempotency_response_expired` is a retry,
+                more than 24 hours on, of a request whose response held a secret. The request ran once and does not run again.
+                The `carrier_` codes and the five before them are the canonical carrier errors. They are the same whichever
+                carrier refused. `address_not_serviceable`, `duplicate_order`, `insufficient_capacity`,
+                `auth_validation_failed`, `customer_authority_required` and `charge_acknowledgement_required` mean a carrier
+                refused the request on its merits. `carrier_bad_request` means a carrier refused it for any other reason, and
+                its own code is in `carrierCode`. `carrier_unauthenticated`, `carrier_rate_limited` and `carrier_unavailable`
+                mean our link to the carrier failed, so retry later. `carrier_unknown` is a carrier failure we could not
+                classify. `caller_id_authorisation_required` means a trunk's caller ID is one your account neither holds nor has
+                had approved. Ask for it with `POST /caller-id-authorisations`. `hold_expired` means a number order named a hold
                 that has run out. Hold the number again. `no_end_user_portal_access` means you asked for a sign-in link for an
                 end user who cannot use the end-user portal. `sender_not_approved` means a `POST /sms` or `POST /sms/bulk` used
-                a sender your account has no approval for. Request one with `POST /sms/senders`. `emergency_call` means we
-                refused a hang-up because the call is to 000, 112 or 106. `sq_batch_allowance_exceeded` means a qualification
-                batch is over your account's allowance. `remainingRows` says how many rows you may still send today.
-                `no_live_session` means you asked for a session reset with nothing connected to drop. `session_not_resettable`
-                means you asked for one on a network where a reset is not possible. `res_line_needs_number` means a change would
-                leave a Res Line with no number. `resLines` names each line. Send the request again with a `resLineResolutions`
-                choice for each. `bundle_draft_limit` means you sent a data order for a bundle that already holds as many draft
-                orders as one may. Send or remove some of its drafts, or start another bundle. We may add codes. Treat an
-                unknown code by its `status`. Example: not_found.
+                a sender your account has no approval for. Request one with `POST /sms/senders`. `credit_limit_reached` means a
+                `POST /sms` or `POST /sms/bulk` from an account at its credit limit. A payment that brings it back under lifts
+                it. `emergency_call` means we refused a hang-up because the call is to 000, 112 or 106.
+                `sq_batch_allowance_exceeded` means a qualification batch is over your account's allowance. `remainingRows` says
+                how many rows you may still send today. `no_live_session` means you asked for a session reset, a ping or a
+                traceroute with nothing connected. `session_not_resettable` means you asked for one on a network where a reset
+                is not possible. `probe_not_possible` means you asked for a ping or traceroute of a service our network cannot
+                test: one handed to you at layer 2, one that signs in to the carrier's network, or one that is suspended or not
+                live. `res_line_needs_number` means a change would leave a Res Line with no number. `resLines` names each line.
+                Send the request again with a `resLineResolutions` choice for each. `bundle_draft_limit` means you sent a data
+                order for a bundle that already holds as many draft orders as one may. Send or remove some of its drafts, or
+                start another bundle. `routed_subnet_not_offered` means the service cannot take a routed /29. `reason` says why.
+                `ip_pool_missing` and `ip_pool_exhausted` mean we have no /29 for it yet. Contact us. On an IPv4 type change
+                they mean we have no address of that type free for the service. `ipv4_type_not_changeable` means the service's
+                IPv4 type cannot be changed: it is not live, or the type is not offered on it (`cgnat` where the network gives
+                the address). `not_an_address`, `not_live`, `gateway_address`, `outside_prefixes`, `expiry_too_long`,
+                `limit_reached`, `already_blackholed` and `placed_by_us` say why a transit blackhole was refused. They never
+                pass on a retry. `registry_unavailable` comes with `503` and `Retry-After`. We could not reach the routing
+                registry to check the address, so try again. `paused`, `destination_not_allowed`, `cap_reached`,
+                `sender_blocked`, `credit_hold`, `not_available`, `content`, `tenant_mismatch`, `velocity_destination`,
+                `velocity_integration`, `send_failed` and `send_timed_out` come from `POST /otp` only, and say why an Entra MFA
+                code was not accepted. `POST /otp` describes each. We may add codes. Treat an unknown code by its `status`.
+                Example: not_found.
             reason (str): Client-friendly reason for the error. Example: Resource not found..
             message_id (str | Unset): This request's id, the same as the `CN-Message-Id` response header. Quote it to
                 support. Example: 01JD3Q5V8Y6W2K4N7R9T1B3C5E.
@@ -87,10 +104,13 @@ class ErrorError:
             res_lines (list[ErrorErrorResLinesItem] | Unset): On a `res_line_needs_number` error, each Res Line the change
                 would leave with no number, and the choices for it. Send the request again with `resLineResolutions` holding one
                 choice per line. Absent on every other error.
+            id (None | Unset | UUID): On an error from `POST /otp`, our ID for the code request, when we recorded one.
+                Absent on every other error. Example: a7e3c9d1-2b4f-4c8e-9d6a-5f1e0b3c7a29.
             existing_webhook_id (str | Unset): On a `409` from `POST /webhooks`, the endpoint already registered at that
                 URL. Absent on every other error. Example: 12.
             fields (list[ErrorErrorFieldsItem] | Unset): On a `validation_failed` error, one entry per failed rule, naming
-                the input it was about. Absent on every other error.
+                the input it was about. A transit blackhole refusal about one input names it here too, such as `address` or
+                `expiresInHours`. Absent on every other error.
      """
 
     status: int
@@ -106,6 +126,7 @@ class ErrorError:
     held_until: datetime.datetime | Unset = UNSET
     allowance: ErrorErrorAllowance | Unset = UNSET
     res_lines: list[ErrorErrorResLinesItem] | Unset = UNSET
+    id: None | Unset | UUID = UNSET
     existing_webhook_id: str | Unset = UNSET
     fields: list[ErrorErrorFieldsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -162,6 +183,14 @@ class ErrorError:
 
 
 
+        id: None | str | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        elif isinstance(self.id, UUID):
+            id = str(self.id)
+        else:
+            id = self.id
+
         existing_webhook_id = self.existing_webhook_id
 
         fields: list[dict[str, Any]] | Unset = UNSET
@@ -201,6 +230,8 @@ class ErrorError:
             field_dict["allowance"] = allowance
         if res_lines is not UNSET:
             field_dict["resLines"] = res_lines
+        if id is not UNSET:
+            field_dict["id"] = id
         if existing_webhook_id is not UNSET:
             field_dict["existingWebhookId"] = existing_webhook_id
         if fields is not UNSET:
@@ -288,6 +319,26 @@ class ErrorError:
                 res_lines.append(res_lines_item)
 
 
+        def _parse_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                id_type_0 = UUID(data)
+
+
+
+                return id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        id = _parse_id(d.pop("id", UNSET))
+
+
         existing_webhook_id = d.pop("existingWebhookId", UNSET)
 
         _fields = d.pop("fields", UNSET)
@@ -316,6 +367,7 @@ class ErrorError:
             held_until=held_until,
             allowance=allowance,
             res_lines=res_lines,
+            id=id,
             existing_webhook_id=existing_webhook_id,
             fields=fields,
         )

@@ -27,10 +27,17 @@ class PortalBrandingLogos:
         Attributes:
             light (None | str): The main logo, also the logo on your end users' invoices.
             dark (None | str): The logo shown in dark mode.
+            status (None | str): Your status page's own logo, for a white header. Null uses the
+                main logo. Set it with the `status` variant.
+            status_dark (None | str): Your status page's logo for a header background that takes white
+                text. Null uses the dark-mode logo, then the status page's logo.
+                Set it with the `status-dark` variant.
      """
 
     light: None | str
     dark: None | str
+    status: None | str
+    status_dark: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -44,12 +51,20 @@ class PortalBrandingLogos:
         dark: None | str
         dark = self.dark
 
+        status: None | str
+        status = self.status
+
+        status_dark: None | str
+        status_dark = self.status_dark
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "light": light,
             "dark": dark,
+            "status": status,
+            "statusDark": status_dark,
         })
 
         return field_dict
@@ -75,9 +90,27 @@ class PortalBrandingLogos:
         dark = _parse_dark(d.pop("dark"))
 
 
+        def _parse_status(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status = _parse_status(d.pop("status"))
+
+
+        def _parse_status_dark(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        status_dark = _parse_status_dark(d.pop("statusDark"))
+
+
         portal_branding_logos = cls(
             light=light,
             dark=dark,
+            status=status,
+            status_dark=status_dark,
         )
 
 

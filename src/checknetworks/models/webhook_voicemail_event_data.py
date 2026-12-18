@@ -29,10 +29,12 @@ class WebhookVoicemailEventData:
         Attributes:
             service_type (WebhookVoicemailEventDataServiceType | Unset):
             service_id (None | str | Unset): The trunk's sipUsername, as `GET /trunks` and the trunk events name it. Null
-                for a line with no SIP credential.
-            tenant_handle (str | Unset): Deprecated. Use `serviceId`. The voice tenancy's internal handle. We remove it in
-                the next release.
-            mailbox (str | Unset): The mailbox number.
+                for a line with no SIP credential. For a message left in a Voicemail route's box, the number the call came in
+                on, in E.164 without the plus (as the number events name it). Each message records its own number, so when
+                several numbers share the box each message names the one that was called.
+            tenant_handle (str | Unset): Deprecated. Use `serviceId`. The voice tenancy's internal handle. Absent for a
+                Voicemail route's box, which has no voice tenancy. We remove it in the next release.
+            mailbox (str | Unset): The mailbox number, or a Voicemail route's box name.
             caller_id_number (None | str | Unset):
             caller_id_name (None | str | Unset):
             duration_seconds (int | Unset):

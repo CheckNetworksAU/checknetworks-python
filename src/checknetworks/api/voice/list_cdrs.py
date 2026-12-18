@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -138,7 +138,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListCdrsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListCdrsResponse200 | None:
     if response.status_code == 200:
         response_200 = ListCdrsResponse200.from_dict(response.json())
 
@@ -194,7 +194,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListCdrsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListCdrsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -241,12 +241,20 @@ def sync_detailed(
     response gives the window it used in `window`. A cursor keeps the first
     page's window, so a walk does not drift as new calls arrive.
 
+    The list reaches back **13 months**: to the first day of the month 13
+    months ago, on the Brisbane calendar. A `from` before that, or an
+    `invoice` whose period starts before it, returns `422` on `from`, and so
+    do the summary and `format=csv|ndjson`. For older calls, use
+    `POST /exports` with `type: cdrs`, which takes any 93-day window however
+    old.
+
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
     `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
     filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
     end user or invoice, or a value outside an enum, is a `422`.
 
-    A page holds at most 200 records. `q` searches the source and destination.
+    A page holds at most 200 records. `q` matches the dialled number and the
+    caller ID from their start, and the SIP Call-ID whole.
 
     A re-rated call is listed once, under its `cgrid`, at its new price. It
     has `rerated: true`, and the price before the most recent re-rate is in
@@ -269,6 +277,8 @@ def sync_detailed(
     the **entire** filtered result set as a single download instead of paged
     JSON. The `from` and `to` window still applies. `page` and `perPage` are
     ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    It leaves out the call quality fields, `codec`, `quality` and
+    `poorQuality`, which are in the JSON only.
     `ndjson` returns `application/x-ndjson`, with one JSON object per line,
     each identical to a `results[]` item. An unrecognised `format` returns
     `422`. An export covers at most **93 days**. A longer window answers `422`
@@ -295,7 +305,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListCdrsResponse200]
@@ -367,12 +377,20 @@ def sync(
     response gives the window it used in `window`. A cursor keeps the first
     page's window, so a walk does not drift as new calls arrive.
 
+    The list reaches back **13 months**: to the first day of the month 13
+    months ago, on the Brisbane calendar. A `from` before that, or an
+    `invoice` whose period starts before it, returns `422` on `from`, and so
+    do the summary and `format=csv|ndjson`. For older calls, use
+    `POST /exports` with `type: cdrs`, which takes any 93-day window however
+    old.
+
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
     `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
     filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
     end user or invoice, or a value outside an enum, is a `422`.
 
-    A page holds at most 200 records. `q` searches the source and destination.
+    A page holds at most 200 records. `q` matches the dialled number and the
+    caller ID from their start, and the SIP Call-ID whole.
 
     A re-rated call is listed once, under its `cgrid`, at its new price. It
     has `rerated: true`, and the price before the most recent re-rate is in
@@ -395,6 +413,8 @@ def sync(
     the **entire** filtered result set as a single download instead of paged
     JSON. The `from` and `to` window still applies. `page` and `perPage` are
     ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    It leaves out the call quality fields, `codec`, `quality` and
+    `poorQuality`, which are in the JSON only.
     `ndjson` returns `application/x-ndjson`, with one JSON object per line,
     each identical to a `results[]` item. An unrecognised `format` returns
     `422`. An export covers at most **93 days**. A longer window answers `422`
@@ -421,7 +441,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListCdrsResponse200
@@ -488,12 +508,20 @@ async def asyncio_detailed(
     response gives the window it used in `window`. A cursor keeps the first
     page's window, so a walk does not drift as new calls arrive.
 
+    The list reaches back **13 months**: to the first day of the month 13
+    months ago, on the Brisbane calendar. A `from` before that, or an
+    `invoice` whose period starts before it, returns `422` on `from`, and so
+    do the summary and `format=csv|ndjson`. For older calls, use
+    `POST /exports` with `type: cdrs`, which takes any 93-day window however
+    old.
+
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
     `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
     filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
     end user or invoice, or a value outside an enum, is a `422`.
 
-    A page holds at most 200 records. `q` searches the source and destination.
+    A page holds at most 200 records. `q` matches the dialled number and the
+    caller ID from their start, and the SIP Call-ID whole.
 
     A re-rated call is listed once, under its `cgrid`, at its new price. It
     has `rerated: true`, and the price before the most recent re-rate is in
@@ -516,6 +544,8 @@ async def asyncio_detailed(
     the **entire** filtered result set as a single download instead of paged
     JSON. The `from` and `to` window still applies. `page` and `perPage` are
     ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    It leaves out the call quality fields, `codec`, `quality` and
+    `poorQuality`, which are in the JSON only.
     `ndjson` returns `application/x-ndjson`, with one JSON object per line,
     each identical to a `results[]` item. An unrecognised `format` returns
     `422`. An export covers at most **93 days**. A longer window answers `422`
@@ -542,7 +572,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListCdrsResponse200]
@@ -614,12 +644,20 @@ async def asyncio(
     response gives the window it used in `window`. A cursor keeps the first
     page's window, so a walk does not drift as new calls arrive.
 
+    The list reaches back **13 months**: to the first day of the month 13
+    months ago, on the Brisbane calendar. A `from` before that, or an
+    `invoice` whose period starts before it, returns `422` on `from`, and so
+    do the summary and `format=csv|ndjson`. For older calls, use
+    `POST /exports` with `type: cdrs`, which takes any 93-day window however
+    old.
+
     Filter further with `trunk`, `endUser`, `direction`, `disposition`,
     `invoice` and `q`. `GET /voice/cdrs/summary` gives the totals for the same
     filters, and `GET /voice/cdrs/{cgrid}` returns one call. An unknown trunk,
     end user or invoice, or a value outside an enum, is a `422`.
 
-    A page holds at most 200 records. `q` searches the source and destination.
+    A page holds at most 200 records. `q` matches the dialled number and the
+    caller ID from their start, and the SIP Call-ID whole.
 
     A re-rated call is listed once, under its `cgrid`, at its new price. It
     has `rerated: true`, and the price before the most recent re-rate is in
@@ -642,6 +680,8 @@ async def asyncio(
     the **entire** filtered result set as a single download instead of paged
     JSON. The `from` and `to` window still applies. `page` and `perPage` are
     ignored. `csv` returns `text/csv`, with a header row and one row per call.
+    It leaves out the call quality fields, `codec`, `quality` and
+    `poorQuality`, which are in the JSON only.
     `ndjson` returns `application/x-ndjson`, with one JSON object per line,
     each identical to a `results[]` item. An unrecognised `format` returns
     `422`. An export covers at most **93 days**. A longer window answers `422`
@@ -668,7 +708,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListCdrsResponse200

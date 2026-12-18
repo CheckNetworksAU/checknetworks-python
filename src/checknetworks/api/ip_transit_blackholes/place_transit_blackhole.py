@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PlaceTransitBlackholeResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PlaceTransitBlackholeResponse201 | None:
     if response.status_code == 201:
         response_201 = PlaceTransitBlackholeResponse201.from_dict(response.json())
 
@@ -97,13 +97,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -117,7 +110,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PlaceTransitBlackholeResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PlaceTransitBlackholeResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -136,7 +129,7 @@ def sync_detailed(
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
     """ Blackhole an Address
 
-     >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit-blackholes:write
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -155,7 +148,25 @@ def sync_detailed(
         Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
-    one to expire, to place another.
+    one to expire, to place another. The blackhole list gives the service's
+    `limit` and `maxExpiresInHours`.
+
+    A refusal names why in the error's `code`, and the input it concerns in
+    `fields`. None of these pass on a retry:
+
+    | Code | Status | Field | Why |
+    |---|---|---|---|
+    | `not_an_address` | 422 | `address` | Not one IP address. |
+    | `outside_prefixes` | 422 | `address` | Outside the service's prefixes and its AS-SET's routes. |
+    | `gateway_address` | 422 | `address` | Our gateway or our side of your link. |
+    | `already_blackholed` | 422 | `address` | Already blackholed. |
+    | `expiry_too_long` | 422 | `expiresInHours` | Longer than the service allows. |
+    | `limit_reached` | 422 | none | The service holds as many as it may. |
+    | `not_live` | 422 | none | The service is not live. |
+
+    `registry_unavailable` answers `503` with `Retry-After`: we could not
+    reach the routing registry to check the address. Try again after the
+    `Retry-After` seconds, or signal the blackhole over BGP.
 
     Args:
         service_number (str):
@@ -164,7 +175,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PlaceTransitBlackholeResponse201]
@@ -194,7 +205,7 @@ def sync(
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
     """ Blackhole an Address
 
-     >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit-blackholes:write
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -213,7 +224,25 @@ def sync(
         Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
-    one to expire, to place another.
+    one to expire, to place another. The blackhole list gives the service's
+    `limit` and `maxExpiresInHours`.
+
+    A refusal names why in the error's `code`, and the input it concerns in
+    `fields`. None of these pass on a retry:
+
+    | Code | Status | Field | Why |
+    |---|---|---|---|
+    | `not_an_address` | 422 | `address` | Not one IP address. |
+    | `outside_prefixes` | 422 | `address` | Outside the service's prefixes and its AS-SET's routes. |
+    | `gateway_address` | 422 | `address` | Our gateway or our side of your link. |
+    | `already_blackholed` | 422 | `address` | Already blackholed. |
+    | `expiry_too_long` | 422 | `expiresInHours` | Longer than the service allows. |
+    | `limit_reached` | 422 | none | The service holds as many as it may. |
+    | `not_live` | 422 | none | The service is not live. |
+
+    `registry_unavailable` answers `503` with `Retry-After`: we could not
+    reach the routing registry to check the address. Try again after the
+    `Retry-After` seconds, or signal the blackhole over BGP.
 
     Args:
         service_number (str):
@@ -222,7 +251,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PlaceTransitBlackholeResponse201
@@ -247,7 +276,7 @@ async def asyncio_detailed(
 ) -> Response[Error | PlaceTransitBlackholeResponse201]:
     """ Blackhole an Address
 
-     >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit-blackholes:write
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -266,7 +295,25 @@ async def asyncio_detailed(
         Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
-    one to expire, to place another.
+    one to expire, to place another. The blackhole list gives the service's
+    `limit` and `maxExpiresInHours`.
+
+    A refusal names why in the error's `code`, and the input it concerns in
+    `fields`. None of these pass on a retry:
+
+    | Code | Status | Field | Why |
+    |---|---|---|---|
+    | `not_an_address` | 422 | `address` | Not one IP address. |
+    | `outside_prefixes` | 422 | `address` | Outside the service's prefixes and its AS-SET's routes. |
+    | `gateway_address` | 422 | `address` | Our gateway or our side of your link. |
+    | `already_blackholed` | 422 | `address` | Already blackholed. |
+    | `expiry_too_long` | 422 | `expiresInHours` | Longer than the service allows. |
+    | `limit_reached` | 422 | none | The service holds as many as it may. |
+    | `not_live` | 422 | none | The service is not live. |
+
+    `registry_unavailable` answers `503` with `Retry-After`: we could not
+    reach the routing registry to check the address. Try again after the
+    `Retry-After` seconds, or signal the blackhole over BGP.
 
     Args:
         service_number (str):
@@ -275,7 +322,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PlaceTransitBlackholeResponse201]
@@ -305,7 +352,7 @@ async def asyncio(
 ) -> Error | PlaceTransitBlackholeResponse201 | None:
     """ Blackhole an Address
 
-     >**Required Scope(s):** transit:create
+     >**Required Scope(s):** transit-blackholes:write
 
     Drops all traffic to one of the service's addresses, to stop an attack on
     it reaching your service. We drop the traffic at our border within a
@@ -324,7 +371,25 @@ async def asyncio(
         Place it again if the attack is still running.
 
     A service holds at most 10 blackholes at once. Release one, or wait for
-    one to expire, to place another.
+    one to expire, to place another. The blackhole list gives the service's
+    `limit` and `maxExpiresInHours`.
+
+    A refusal names why in the error's `code`, and the input it concerns in
+    `fields`. None of these pass on a retry:
+
+    | Code | Status | Field | Why |
+    |---|---|---|---|
+    | `not_an_address` | 422 | `address` | Not one IP address. |
+    | `outside_prefixes` | 422 | `address` | Outside the service's prefixes and its AS-SET's routes. |
+    | `gateway_address` | 422 | `address` | Our gateway or our side of your link. |
+    | `already_blackholed` | 422 | `address` | Already blackholed. |
+    | `expiry_too_long` | 422 | `expiresInHours` | Longer than the service allows. |
+    | `limit_reached` | 422 | none | The service holds as many as it may. |
+    | `not_live` | 422 | none | The service is not live. |
+
+    `registry_unavailable` answers `503` with `Retry-After`: we could not
+    reach the routing registry to check the address. Try again after the
+    `Retry-After` seconds, or signal the blackhole over BGP.
 
     Args:
         service_number (str):
@@ -333,7 +398,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PlaceTransitBlackholeResponse201

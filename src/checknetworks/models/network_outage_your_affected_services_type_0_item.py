@@ -25,7 +25,8 @@ T = TypeVar("T", bound="NetworkOutageYourAffectedServicesType0Item")
 class NetworkOutageYourAffectedServicesType0Item:
     """ 
         Attributes:
-            service (str): The service's reference (a data service id, trunk or number). Example: PRI000012345678.
+            service (str): The service's reference (a data service id, trunk or number), a Hosted PBX's name, or `Portals
+                and API` for an outage on our portals and API, which reaches your account as a whole. Example: PRI000012345678.
             category (NetworkOutageYourAffectedServicesType0ItemCategory): The kind of service.
             address (None | str): The service address. Null when it is masked (`addressMasked`), or when we hold none.
                 Example: 12 Sturt Street, Ballarat VIC 3350.

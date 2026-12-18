@@ -2,5 +2,5 @@
 # the generator and the sdist/wheel builder. Pinned; not the client's own
 # dependencies (pyproject.toml). twine, for the PyPI upload, is in
 # publish-requirements.txt, hashed (#5194).
-openapi-python-client==0.29.1
+openapi-python-client==0.30.0
 build==1.6.1

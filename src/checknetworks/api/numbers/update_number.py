@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -49,7 +49,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateNumberResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | UpdateNumberResponse200 | None:
     if response.status_code == 200:
         response_200 = UpdateNumberResponse200.from_dict(response.json())
 
@@ -85,6 +85,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 410:
+        response_410 = Error.from_dict(response.json())
+
+
+
+        return response_410
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -119,7 +126,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateNumberResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | UpdateNumberResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -150,11 +157,16 @@ def sync_detailed(
     **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
 
-    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it, or a Teams Direct Routing
+      service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
+    - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
+      message is emailed to the addresses in `voicemailBox.emails`, one to five. `voicemailBox.pin` sets
+      the mailbox PIN; without one we set a PIN nobody knows. A number already routed to voicemail keeps
+      its mailbox: leave `emails` or `pin` out to keep them. Nothing can follow a voicemail route.
     - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
       you leave it out.
 
@@ -181,12 +193,24 @@ def sync_detailed(
       Messages are still received and stored.
     - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
     needs
-      a valid email address.
+      a valid email address. `teams` needs none: it sends each SMS to the number's Microsoft Teams links
+      (`/numbers/{number}/teams-links`), and `teamsMode` says whether it takes one Teams user or many.
+    - `teams` needs your confirmation, `teamsConfirmed: true`, that the text of messages to and from the
+      number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+    Microsoft may
+      process it outside Australia. A request that turns Teams on, or that leaves a number on Teams with
+    no
+      confirmation on record, answers `422` on `smsDelivery.teamsConfirmed` without it, and nothing
+    changes.
+      A number already confirmed is not asked again. We record the confirmation with the key that gave
+    it
+      and when. Turning Teams off withdraws it.
     - We sign every webhook request. See the `SmsDelivery` schema.
     - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
     - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
-      `smsDelivery.secret` in this answer.
-    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+      `smsDelivery.secret` in this answer. A retry with the same `Idempotency-Key` returns
+      it again for 24 hours only, then answers `410`.
+    - A blank `secret` keeps the stored one. Switching to `email`, `teams` or off removes it.
     - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
@@ -205,7 +229,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateNumberResponse200]
@@ -247,11 +271,16 @@ def sync(
     **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
 
-    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it, or a Teams Direct Routing
+      service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
+    - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
+      message is emailed to the addresses in `voicemailBox.emails`, one to five. `voicemailBox.pin` sets
+      the mailbox PIN; without one we set a PIN nobody knows. A number already routed to voicemail keeps
+      its mailbox: leave `emails` or `pin` out to keep them. Nothing can follow a voicemail route.
     - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
       you leave it out.
 
@@ -278,12 +307,24 @@ def sync(
       Messages are still received and stored.
     - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
     needs
-      a valid email address.
+      a valid email address. `teams` needs none: it sends each SMS to the number's Microsoft Teams links
+      (`/numbers/{number}/teams-links`), and `teamsMode` says whether it takes one Teams user or many.
+    - `teams` needs your confirmation, `teamsConfirmed: true`, that the text of messages to and from the
+      number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+    Microsoft may
+      process it outside Australia. A request that turns Teams on, or that leaves a number on Teams with
+    no
+      confirmation on record, answers `422` on `smsDelivery.teamsConfirmed` without it, and nothing
+    changes.
+      A number already confirmed is not asked again. We record the confirmation with the key that gave
+    it
+      and when. Turning Teams off withdraws it.
     - We sign every webhook request. See the `SmsDelivery` schema.
     - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
     - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
-      `smsDelivery.secret` in this answer.
-    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+      `smsDelivery.secret` in this answer. A retry with the same `Idempotency-Key` returns
+      it again for 24 hours only, then answers `410`.
+    - A blank `secret` keeps the stored one. Switching to `email`, `teams` or off removes it.
     - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
@@ -302,7 +343,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateNumberResponse200
@@ -339,11 +380,16 @@ async def asyncio_detailed(
     **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
 
-    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it, or a Teams Direct Routing
+      service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
+    - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
+      message is emailed to the addresses in `voicemailBox.emails`, one to five. `voicemailBox.pin` sets
+      the mailbox PIN; without one we set a PIN nobody knows. A number already routed to voicemail keeps
+      its mailbox: leave `emails` or `pin` out to keep them. Nothing can follow a voicemail route.
     - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
       you leave it out.
 
@@ -370,12 +416,24 @@ async def asyncio_detailed(
       Messages are still received and stored.
     - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
     needs
-      a valid email address.
+      a valid email address. `teams` needs none: it sends each SMS to the number's Microsoft Teams links
+      (`/numbers/{number}/teams-links`), and `teamsMode` says whether it takes one Teams user or many.
+    - `teams` needs your confirmation, `teamsConfirmed: true`, that the text of messages to and from the
+      number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+    Microsoft may
+      process it outside Australia. A request that turns Teams on, or that leaves a number on Teams with
+    no
+      confirmation on record, answers `422` on `smsDelivery.teamsConfirmed` without it, and nothing
+    changes.
+      A number already confirmed is not asked again. We record the confirmation with the key that gave
+    it
+      and when. Turning Teams off withdraws it.
     - We sign every webhook request. See the `SmsDelivery` schema.
     - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
     - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
-      `smsDelivery.secret` in this answer.
-    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+      `smsDelivery.secret` in this answer. A retry with the same `Idempotency-Key` returns
+      it again for 24 hours only, then answers `410`.
+    - A blank `secret` keeps the stored one. Switching to `email`, `teams` or off removes it.
     - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
@@ -394,7 +452,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateNumberResponse200]
@@ -436,11 +494,16 @@ async def asyncio(
     **One route.** `routeType` and `routeTarget` set a single route. What `routeTarget` holds depends on
     `routeType`:
 
-    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it.
+    - `trunk`: the target trunk's `sipUsername`, as `GET /trunks` returns it, or a Teams Direct Routing
+      service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
+    - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
+      message is emailed to the addresses in `voicemailBox.emails`, one to five. `voicemailBox.pin` sets
+      the mailbox PIN; without one we set a PIN nobody knows. A number already routed to voicemail keeps
+      its mailbox: leave `emails` or `pin` out to keep them. Nothing can follow a voicemail route.
     - `disconnected`: no target. `disconnectResponse` says what the caller hears. It is `hangup` when
       you leave it out.
 
@@ -467,12 +530,24 @@ async def asyncio(
       Messages are still received and stored.
     - `webhook` needs a public HTTPS `destination`. A private or reserved address is refused. `email`
     needs
-      a valid email address.
+      a valid email address. `teams` needs none: it sends each SMS to the number's Microsoft Teams links
+      (`/numbers/{number}/teams-links`), and `teamsMode` says whether it takes one Teams user or many.
+    - `teams` needs your confirmation, `teamsConfirmed: true`, that the text of messages to and from the
+      number passes through Microsoft's Bot Framework service to reach Microsoft Teams, and that
+    Microsoft may
+      process it outside Australia. A request that turns Teams on, or that leaves a number on Teams with
+    no
+      confirmation on record, answers `422` on `smsDelivery.teamsConfirmed` without it, and nothing
+    changes.
+      A number already confirmed is not asked again. We record the confirmation with the key that gave
+    it
+      and when. Turning Teams off withdraws it.
     - We sign every webhook request. See the `SmsDelivery` schema.
     - For `yeastar`, send the `secret` set on the PBX. It is required while none is stored.
     - For `generic` and `3cx`, leave `secret` out. We generate one and return it once, as
-      `smsDelivery.secret` in this answer.
-    - A blank `secret` keeps the stored one. Switching to `email` or off removes it.
+      `smsDelivery.secret` in this answer. A retry with the same `Idempotency-Key` returns
+      it again for 24 hours only, then answers `410`.
+    - A blank `secret` keeps the stored one. Switching to `email`, `teams` or off removes it.
     - `secret` is write-only. A read never returns it.
 
     **A Res Line always has a number.** A route that takes away the last number ringing a Res Line
@@ -491,7 +566,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateNumberResponse200

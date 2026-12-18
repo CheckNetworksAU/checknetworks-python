@@ -25,6 +25,8 @@ from ..models.number_routing_step_windows_item_route_type import NumberRoutingSt
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.voicemail_box_type_0 import VoicemailBoxType0
 
 
 
@@ -50,6 +52,11 @@ class NumberRoutingStepWindowsItem:
                 NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1
                 | Unset):
             label (None | str | Unset):
+            voicemail_box (None | Unset | VoicemailBoxType0): The mailbox a `voicemail` route records to, on your account.
+                Each message is emailed, with its recording, to every address in `emails`, and sends `voice.voicemail.received`
+                with the number as `serviceId`. Null on every other route type. Sent with a route that already records to a
+                mailbox, it changes that mailbox: leave `emails` out to keep the addresses, and `pin` out to keep the PIN. A new
+                mailbox needs `emails`.
      """
 
     days: list[int]
@@ -60,6 +67,7 @@ class NumberRoutingStepWindowsItem:
     disconnect_response: None | NumberRoutingStepWindowsItemDisconnectResponseType1 | NumberRoutingStepWindowsItemDisconnectResponseType2Type1 | NumberRoutingStepWindowsItemDisconnectResponseType3Type1 | Unset = UNSET
     redirect_caller_id: None | NumberRoutingStepWindowsItemRedirectCallerIdType1 | NumberRoutingStepWindowsItemRedirectCallerIdType2Type1 | NumberRoutingStepWindowsItemRedirectCallerIdType3Type1 | Unset = UNSET
     label: None | str | Unset = UNSET
+    voicemail_box: None | Unset | VoicemailBoxType0 = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -67,6 +75,7 @@ class NumberRoutingStepWindowsItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         days = self.days
 
 
@@ -113,6 +122,14 @@ class NumberRoutingStepWindowsItem:
         else:
             label = self.label
 
+        voicemail_box: dict[str, Any] | None | Unset
+        if isinstance(self.voicemail_box, Unset):
+            voicemail_box = UNSET
+        elif isinstance(self.voicemail_box, VoicemailBoxType0):
+            voicemail_box = self.voicemail_box.to_dict()
+        else:
+            voicemail_box = self.voicemail_box
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -130,6 +147,8 @@ class NumberRoutingStepWindowsItem:
             field_dict["redirectCallerId"] = redirect_caller_id
         if label is not UNSET:
             field_dict["label"] = label
+        if voicemail_box is not UNSET:
+            field_dict["voicemailBox"] = voicemail_box
 
         return field_dict
 
@@ -137,6 +156,7 @@ class NumberRoutingStepWindowsItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         d = dict(src_dict)
         days = cast(list[int], d.pop("days"))
 
@@ -250,6 +270,26 @@ class NumberRoutingStepWindowsItem:
         label = _parse_label(d.pop("label", UNSET))
 
 
+        def _parse_voicemail_box(data: object) -> None | Unset | VoicemailBoxType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_voicemail_box_type_0 = VoicemailBoxType0.from_dict(data)
+
+
+
+                return componentsschemas_voicemail_box_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VoicemailBoxType0, data)
+
+        voicemail_box = _parse_voicemail_box(d.pop("voicemailBox", UNSET))
+
+
         number_routing_step_windows_item = cls(
             days=days,
             start=start,
@@ -259,6 +299,7 @@ class NumberRoutingStepWindowsItem:
             disconnect_response=disconnect_response,
             redirect_caller_id=redirect_caller_id,
             label=label,
+            voicemail_box=voicemail_box,
         )
 
 

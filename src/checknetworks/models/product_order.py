@@ -40,7 +40,8 @@ class ProductOrder:
     """ 
         Attributes:
             id (str | Unset): The unique NBN Order ID. While nbn does not hold the order, it is one of our PNDs. That is the
-                case when the order is Acknowledged before it reaches nbn, or is PendingReview.
+                case when the order is Acknowledged before it reaches nbn (held for its provisioning request, or on its way), or
+                is PendingReview.
             href (str | Unset): Link to this order on this API.
             order_type (ProductOrderOrderType | Unset): The type of order. It is Connect a new service, Modify an existing
                 service, or Disconnect an existing service. Example: Connect.
@@ -51,7 +52,8 @@ class ProductOrder:
                 The order ends `Cancelled` if it cannot be placed. A genuine refusal is never `PendingReview`. Examples are
                 informed consent not evidenced, or no NTD capacity. The order is refused with a 422. Example: Acknowledged.
             sub_state (ProductOrderSubState | Unset): The current substate of the order as per the nbn Product Order state
-                model. Example: Held.
+                model. An order we hold for its provisioning request is "Acknowledged" and "Pending" until the provisioning call
+                places it with nbn. Example: Held.
             order_date (datetime.datetime | Unset): Date when the order was created
             completion_date (datetime.datetime | Unset): Date when the order was completed
             planned_completion_date (datetime.datetime | Unset): Date when all appointments and the order expected to be

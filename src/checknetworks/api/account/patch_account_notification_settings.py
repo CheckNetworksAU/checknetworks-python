@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PatchAccountNotificationSettingsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PatchAccountNotificationSettingsResponse200 | None:
     if response.status_code == 200:
         response_200 = PatchAccountNotificationSettingsResponse200.from_dict(response.json())
 
@@ -95,7 +95,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PatchAccountNotificationSettingsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PatchAccountNotificationSettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -115,8 +115,17 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Changes the notification address, the usage notices, or both. Only the
-    fields you send change. A sender must be one of `availableSenders`.
+    Changes the notification address and the service offline alerts. Only
+    the fields sent change; in `offlineAlerts`, only the switches sent.
+    Offline alerts send `service.offline` when a live data service has been
+    offline for 10 minutes and `service.online` when it is back, and, with
+    `email` on, email them to the `serviceOffline` notice recipients.
+    Services authenticated by the carrier's RADIUS are not covered.
+
+    `connectionProblemAlerts.minDropouts` sets how many dropouts in 24 hours
+    put a service on the daily connection problem alert, from 1 to 500. Null
+    puts back the default, 10. Every change is recorded in the audit log, as
+    a change in the portal is.
 
     Args:
         idempotency_key (str | Unset):
@@ -124,7 +133,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchAccountNotificationSettingsResponse200]
@@ -154,8 +163,17 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Changes the notification address, the usage notices, or both. Only the
-    fields you send change. A sender must be one of `availableSenders`.
+    Changes the notification address and the service offline alerts. Only
+    the fields sent change; in `offlineAlerts`, only the switches sent.
+    Offline alerts send `service.offline` when a live data service has been
+    offline for 10 minutes and `service.online` when it is back, and, with
+    `email` on, email them to the `serviceOffline` notice recipients.
+    Services authenticated by the carrier's RADIUS are not covered.
+
+    `connectionProblemAlerts.minDropouts` sets how many dropouts in 24 hours
+    put a service on the daily connection problem alert, from 1 to 500. Null
+    puts back the default, 10. Every change is recorded in the audit log, as
+    a change in the portal is.
 
     Args:
         idempotency_key (str | Unset):
@@ -163,7 +181,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchAccountNotificationSettingsResponse200
@@ -188,8 +206,17 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Changes the notification address, the usage notices, or both. Only the
-    fields you send change. A sender must be one of `availableSenders`.
+    Changes the notification address and the service offline alerts. Only
+    the fields sent change; in `offlineAlerts`, only the switches sent.
+    Offline alerts send `service.offline` when a live data service has been
+    offline for 10 minutes and `service.online` when it is back, and, with
+    `email` on, email them to the `serviceOffline` notice recipients.
+    Services authenticated by the carrier's RADIUS are not covered.
+
+    `connectionProblemAlerts.minDropouts` sets how many dropouts in 24 hours
+    put a service on the daily connection problem alert, from 1 to 500. Null
+    puts back the default, 10. Every change is recorded in the audit log, as
+    a change in the portal is.
 
     Args:
         idempotency_key (str | Unset):
@@ -197,7 +224,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchAccountNotificationSettingsResponse200]
@@ -227,8 +254,17 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Changes the notification address, the usage notices, or both. Only the
-    fields you send change. A sender must be one of `availableSenders`.
+    Changes the notification address and the service offline alerts. Only
+    the fields sent change; in `offlineAlerts`, only the switches sent.
+    Offline alerts send `service.offline` when a live data service has been
+    offline for 10 minutes and `service.online` when it is back, and, with
+    `email` on, email them to the `serviceOffline` notice recipients.
+    Services authenticated by the carrier's RADIUS are not covered.
+
+    `connectionProblemAlerts.minDropouts` sets how many dropouts in 24 hours
+    put a service on the daily connection problem alert, from 1 to 500. Null
+    puts back the default, 10. Every change is recorded in the audit log, as
+    a change in the portal is.
 
     Args:
         idempotency_key (str | Unset):
@@ -236,7 +272,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchAccountNotificationSettingsResponse200

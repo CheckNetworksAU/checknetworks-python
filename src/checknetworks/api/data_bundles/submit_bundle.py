@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SubmitBundleResponse202 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SubmitBundleResponse202 | None:
     if response.status_code == 202:
         response_202 = SubmitBundleResponse202.from_dict(response.json())
 
@@ -127,7 +127,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SubmitBundleResponse202]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SubmitBundleResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -213,7 +213,8 @@ def sync_detailed(
 
     The bundle's send time changes and cancels only the drafts it holds. A
     placed order is with nbn. Move its appointment to change its day.
-    Cancelling it asks our team, who withdraw it with nbn by hand.
+    Cancelling it withdraws it with nbn; only one nbn refuses goes to our
+    team.
 
     Args:
         id (UUID):
@@ -222,7 +223,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SubmitBundleResponse202]
@@ -319,7 +320,8 @@ def sync(
 
     The bundle's send time changes and cancels only the drafts it holds. A
     placed order is with nbn. Move its appointment to change its day.
-    Cancelling it asks our team, who withdraw it with nbn by hand.
+    Cancelling it withdraws it with nbn; only one nbn refuses goes to our
+    team.
 
     Args:
         id (UUID):
@@ -328,7 +330,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SubmitBundleResponse202
@@ -420,7 +422,8 @@ async def asyncio_detailed(
 
     The bundle's send time changes and cancels only the drafts it holds. A
     placed order is with nbn. Move its appointment to change its day.
-    Cancelling it asks our team, who withdraw it with nbn by hand.
+    Cancelling it withdraws it with nbn; only one nbn refuses goes to our
+    team.
 
     Args:
         id (UUID):
@@ -429,7 +432,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SubmitBundleResponse202]
@@ -526,7 +529,8 @@ async def asyncio(
 
     The bundle's send time changes and cancels only the drafts it holds. A
     placed order is with nbn. Move its appointment to change its day.
-    Cancelling it asks our team, who withdraw it with nbn by hand.
+    Cancelling it withdraws it with nbn; only one nbn refuses goes to our
+    team.
 
     Args:
         id (UUID):
@@ -535,7 +539,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SubmitBundleResponse202

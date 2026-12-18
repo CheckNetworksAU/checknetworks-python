@@ -130,9 +130,9 @@ class WebhookOrderEventData:
                 land on, or on a port `out` the one they leave from. Null when there is none. Absent on other order types.
                 Example: trunk123456.
             trunk_type (None | Unset | WebhookOrderEventDataTrunkTypeType1 | WebhookOrderEventDataTrunkTypeType2Type1 |
-                WebhookOrderEventDataTrunkTypeType3Type1): On a `numberPort`, whether `trunk` is a trunk or a Residential Line,
-                so you know whether to read it at `/trunks/{username}` or `/residential-lines/{username}`. Absent on other order
-                types.
+                WebhookOrderEventDataTrunkTypeType3Type1): On a `numberPort`, whether `trunk` is a trunk, a Residential Line or
+                a Teams Direct Routing service, so you know whether to read it at `/trunks/{username}`, `/residential-
+                lines/{username}` or `/teams-direct-routing/{label}`. Absent on other order types.
             service_id (None | str | Unset): The service the order produced, once one exists. Null until the carrier has
                 allocated it. Expect it to be populated by the time the order reaches `Completed`. On a `numberPort`, the same
                 as `trunk`: the trunk or Residential Line the port is for.

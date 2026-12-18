@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | ListRetailNoticesResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListRetailNoticesResponse200 | None:
     if response.status_code == 200:
         response_200 = ListRetailNoticesResponse200.from_dict(response.json())
 
@@ -82,7 +82,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | ListRetailNoticesResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListRetailNoticesResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -101,16 +101,19 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns the notices your end users receive that you may reword. They are
-    the compliance notices, such as complaints, and the end-user billing
-    emails. Company Settings → Notice Wording lists them the same way. You
-    get them all in one response, because the list is not paginated.
+    the compliance notices, such as complaints, the end-user billing emails,
+    and, while you have Outage Emails to End Users on, the outage emails we
+    send your end users in your name (`retail.outage_initial`,
+    `retail.outage_update` and `retail.outage_restored`). Company Settings →
+    Notice Wording lists them the same way. You get them all in one
+    response, because the list is not paginated.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListRetailNoticesResponse200]
@@ -137,16 +140,19 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns the notices your end users receive that you may reword. They are
-    the compliance notices, such as complaints, and the end-user billing
-    emails. Company Settings → Notice Wording lists them the same way. You
-    get them all in one response, because the list is not paginated.
+    the compliance notices, such as complaints, the end-user billing emails,
+    and, while you have Outage Emails to End Users on, the outage emails we
+    send your end users in your name (`retail.outage_initial`,
+    `retail.outage_update` and `retail.outage_restored`). Company Settings →
+    Notice Wording lists them the same way. You get them all in one
+    response, because the list is not paginated.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListRetailNoticesResponse200
@@ -168,16 +174,19 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns the notices your end users receive that you may reword. They are
-    the compliance notices, such as complaints, and the end-user billing
-    emails. Company Settings → Notice Wording lists them the same way. You
-    get them all in one response, because the list is not paginated.
+    the compliance notices, such as complaints, the end-user billing emails,
+    and, while you have Outage Emails to End Users on, the outage emails we
+    send your end users in your name (`retail.outage_initial`,
+    `retail.outage_update` and `retail.outage_restored`). Company Settings →
+    Notice Wording lists them the same way. You get them all in one
+    response, because the list is not paginated.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | ListRetailNoticesResponse200]
@@ -204,16 +213,19 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns the notices your end users receive that you may reword. They are
-    the compliance notices, such as complaints, and the end-user billing
-    emails. Company Settings → Notice Wording lists them the same way. You
-    get them all in one response, because the list is not paginated.
+    the compliance notices, such as complaints, the end-user billing emails,
+    and, while you have Outage Emails to End Users on, the outage emails we
+    send your end users in your name (`retail.outage_initial`,
+    `retail.outage_update` and `retail.outage_restored`). Company Settings →
+    Notice Wording lists them the same way. You get them all in one
+    response, because the list is not paginated.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | ListRetailNoticesResponse200

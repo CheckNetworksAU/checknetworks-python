@@ -31,11 +31,6 @@ class DataUsageRow:
             download_bytes (int): Bytes sent to the end user in the month.
             upload_bytes (int): Bytes the end user sent in the month.
             total_bytes (int):
-            allowance_bytes (int | None): The plan's monthly allowance, or null for an unlimited plan.
-            percent_used (int | None): The total as a percentage of the allowance, as a whole number rounded
-                down, as your portal and our usage notices measure it. Null with no
-                allowance.
-                 Example: 42.
             complete (bool): False for the current month, which is counted up to now.
      """
 
@@ -45,8 +40,6 @@ class DataUsageRow:
     download_bytes: int
     upload_bytes: int
     total_bytes: int
-    allowance_bytes: int | None
-    percent_used: int | None
     complete: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -68,12 +61,6 @@ class DataUsageRow:
 
         total_bytes = self.total_bytes
 
-        allowance_bytes: int | None
-        allowance_bytes = self.allowance_bytes
-
-        percent_used: int | None
-        percent_used = self.percent_used
-
         complete = self.complete
 
 
@@ -86,8 +73,6 @@ class DataUsageRow:
             "downloadBytes": download_bytes,
             "uploadBytes": upload_bytes,
             "totalBytes": total_bytes,
-            "allowanceBytes": allowance_bytes,
-            "percentUsed": percent_used,
             "complete": complete,
         })
 
@@ -119,22 +104,6 @@ class DataUsageRow:
 
         total_bytes = d.pop("totalBytes")
 
-        def _parse_allowance_bytes(data: object) -> int | None:
-            if data is None:
-                return data
-            return cast(int | None, data)
-
-        allowance_bytes = _parse_allowance_bytes(d.pop("allowanceBytes"))
-
-
-        def _parse_percent_used(data: object) -> int | None:
-            if data is None:
-                return data
-            return cast(int | None, data)
-
-        percent_used = _parse_percent_used(d.pop("percentUsed"))
-
-
         complete = d.pop("complete")
 
         data_usage_row = cls(
@@ -144,8 +113,6 @@ class DataUsageRow:
             download_bytes=download_bytes,
             upload_bytes=upload_bytes,
             total_bytes=total_bytes,
-            allowance_bytes=allowance_bytes,
-            percent_used=percent_used,
             complete=complete,
         )
 

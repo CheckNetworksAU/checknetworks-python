@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -70,7 +70,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetAccountAuditLogResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetAccountAuditLogResponse200 | None:
     if response.status_code == 200:
         response_200 = GetAccountAuditLogResponse200.from_dict(response.json())
 
@@ -126,7 +126,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetAccountAuditLogResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetAccountAuditLogResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -156,8 +156,9 @@ def sync_detailed(
     portal users did and what your API keys did, named by the key. It shows
     what each OAuth app you connected did on your account. Those entries show
     as `apiKey`, named by the app, and appear only on your account's trail. It
-    also shows what our support staff did on your behalf. Those show as
-    `Support`, and we never name the staff member. The entries are the same as
+    also shows what our support staff did on your behalf, and the changes our
+    staff made to your account's settings, credit and contacts. Those show as
+    `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
@@ -179,7 +180,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountAuditLogResponse200]
@@ -227,8 +228,9 @@ def sync(
     portal users did and what your API keys did, named by the key. It shows
     what each OAuth app you connected did on your account. Those entries show
     as `apiKey`, named by the app, and appear only on your account's trail. It
-    also shows what our support staff did on your behalf. Those show as
-    `Support`, and we never name the staff member. The entries are the same as
+    also shows what our support staff did on your behalf, and the changes our
+    staff made to your account's settings, credit and contacts. Those show as
+    `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
@@ -250,7 +252,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountAuditLogResponse200
@@ -293,8 +295,9 @@ async def asyncio_detailed(
     portal users did and what your API keys did, named by the key. It shows
     what each OAuth app you connected did on your account. Those entries show
     as `apiKey`, named by the app, and appear only on your account's trail. It
-    also shows what our support staff did on your behalf. Those show as
-    `Support`, and we never name the staff member. The entries are the same as
+    also shows what our support staff did on your behalf, and the changes our
+    staff made to your account's settings, credit and contacts. Those show as
+    `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
@@ -316,7 +319,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetAccountAuditLogResponse200]
@@ -364,8 +367,9 @@ async def asyncio(
     portal users did and what your API keys did, named by the key. It shows
     what each OAuth app you connected did on your account. Those entries show
     as `apiKey`, named by the app, and appear only on your account's trail. It
-    also shows what our support staff did on your behalf. Those show as
-    `Support`, and we never name the staff member. The entries are the same as
+    also shows what our support staff did on your behalf, and the changes our
+    staff made to your account's settings, credit and contacts. Those show as
+    `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
@@ -387,7 +391,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetAccountAuditLogResponse200

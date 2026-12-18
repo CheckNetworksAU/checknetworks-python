@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreateTransitOrderResponse201 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateTransitOrderResponse201 | Error | None:
     if response.status_code == 201:
         response_201 = CreateTransitOrderResponse201.from_dict(response.json())
 
@@ -103,20 +103,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 501:
-        response_501 = Error.from_dict(response.json())
-
-
-
-        return response_501
-
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreateTransitOrderResponse201 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateTransitOrderResponse201 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -164,6 +157,11 @@ def sync_detailed(
         prefixes are no longer than /24 and IPv6 no longer than /48. A
         prefix that is ours or another customer's is refused.
 
+    IPv6 is included at no charge: a static service also has a `/48` routed
+    to you, and a BGP service a `/127` link to us for its IPv6 session
+    beside the IPv4 `/31`. The order's `includedPrefixV6` names it, and the
+    service's `prefixes` and `linknet` hold the addresses once it is set up.
+
     Give `externalRef` and `metadata` to keep your own reference on it. We
     hold them on the order and set them on the service when we set it up.
     A reference another of your transit services holds, or another open
@@ -179,7 +177,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateTransitOrderResponse201 | Error]
@@ -237,6 +235,11 @@ def sync(
         prefixes are no longer than /24 and IPv6 no longer than /48. A
         prefix that is ours or another customer's is refused.
 
+    IPv6 is included at no charge: a static service also has a `/48` routed
+    to you, and a BGP service a `/127` link to us for its IPv6 session
+    beside the IPv4 `/31`. The order's `includedPrefixV6` names it, and the
+    service's `prefixes` and `linknet` hold the addresses once it is set up.
+
     Give `externalRef` and `metadata` to keep your own reference on it. We
     hold them on the order and set them on the service when we set it up.
     A reference another of your transit services holds, or another open
@@ -252,7 +255,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateTransitOrderResponse201 | Error
@@ -305,6 +308,11 @@ async def asyncio_detailed(
         prefixes are no longer than /24 and IPv6 no longer than /48. A
         prefix that is ours or another customer's is refused.
 
+    IPv6 is included at no charge: a static service also has a `/48` routed
+    to you, and a BGP service a `/127` link to us for its IPv6 session
+    beside the IPv4 `/31`. The order's `includedPrefixV6` names it, and the
+    service's `prefixes` and `linknet` hold the addresses once it is set up.
+
     Give `externalRef` and `metadata` to keep your own reference on it. We
     hold them on the order and set them on the service when we set it up.
     A reference another of your transit services holds, or another open
@@ -320,7 +328,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateTransitOrderResponse201 | Error]
@@ -378,6 +386,11 @@ async def asyncio(
         prefixes are no longer than /24 and IPv6 no longer than /48. A
         prefix that is ours or another customer's is refused.
 
+    IPv6 is included at no charge: a static service also has a `/48` routed
+    to you, and a BGP service a `/127` link to us for its IPv6 session
+    beside the IPv4 `/31`. The order's `includedPrefixV6` names it, and the
+    service's `prefixes` and `linknet` hold the addresses once it is set up.
+
     Give `externalRef` and `metadata` to keep your own reference on it. We
     hold them on the order and set them on the service when we set it up.
     A reference another of your transit services holds, or another open
@@ -393,7 +406,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateTransitOrderResponse201 | Error

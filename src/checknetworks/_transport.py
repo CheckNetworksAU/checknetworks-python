@@ -1,4 +1,4 @@
-"""The httpx transports every call goes through. Hand-written.
+"""The httpx2 transports every call goes through. Hand-written.
 
 For each request, in this order:
 
@@ -19,7 +19,7 @@ import time
 import uuid
 from collections.abc import Callable
 
-import httpx
+import httpx2
 
 from ._auth import TokenProvider
 
@@ -27,7 +27,7 @@ WRITES = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 RETRY_STATUSES = frozenset({409, 429, 503})
 
 
-def retry_after_seconds(response: httpx.Response) -> float | None:
+def retry_after_seconds(response: httpx2.Response) -> float | None:
     """``Retry-After`` in seconds, as a number or an HTTP date; None when absent or unreadable."""
     value = response.headers.get("Retry-After", "").strip()
     if not value:
@@ -41,7 +41,7 @@ def retry_after_seconds(response: httpx.Response) -> float | None:
     return max(0.0, at.timestamp() - time.time())
 
 
-def _add_idempotency_key(request: httpx.Request) -> None:
+def _add_idempotency_key(request: httpx2.Request) -> None:
     if request.method.upper() in WRITES and "Idempotency-Key" not in request.headers:
         request.headers["Idempotency-Key"] = str(uuid.uuid4())
 
@@ -51,7 +51,7 @@ class _Policy:
         self.max_retries = max_retries
         self.max_retry_wait = max_retry_wait
 
-    def wait(self, response: httpx.Response, attempt: int) -> float | None:
+    def wait(self, response: httpx2.Response, attempt: int) -> float | None:
         if attempt >= self.max_retries or response.status_code not in RETRY_STATUSES:
             return None
         wait = retry_after_seconds(response)
@@ -60,22 +60,22 @@ class _Policy:
         return wait
 
 
-class Transport(httpx.BaseTransport):
+class Transport(httpx2.BaseTransport):
     def __init__(
         self,
         tokens: TokenProvider,
         *,
         max_retries: int = 2,
         max_retry_wait: float = 60,
-        inner: httpx.BaseTransport | None = None,
+        inner: httpx2.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._tokens = tokens
         self._policy = _Policy(max_retries, max_retry_wait)
-        self._inner = inner or httpx.HTTPTransport()
+        self._inner = inner or httpx2.HTTPTransport()
         self._sleep = sleep
 
-    def handle_request(self, request: httpx.Request) -> httpx.Response:
+    def handle_request(self, request: httpx2.Request) -> httpx2.Response:
         _add_idempotency_key(request)
         request.read()
         refreshed = False
@@ -99,20 +99,20 @@ class Transport(httpx.BaseTransport):
         self._inner.close()
 
 
-class AsyncTransport(httpx.AsyncBaseTransport):
+class AsyncTransport(httpx2.AsyncBaseTransport):
     def __init__(
         self,
         tokens: TokenProvider,
         *,
         max_retries: int = 2,
         max_retry_wait: float = 60,
-        inner: httpx.AsyncBaseTransport | None = None,
+        inner: httpx2.AsyncBaseTransport | None = None,
     ) -> None:
         self._tokens = tokens
         self._policy = _Policy(max_retries, max_retry_wait)
-        self._inner = inner or httpx.AsyncHTTPTransport()
+        self._inner = inner or httpx2.AsyncHTTPTransport()
 
-    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+    async def handle_async_request(self, request: httpx2.Request) -> httpx2.Response:
         _add_idempotency_key(request)
         await request.aread()
         refreshed = False

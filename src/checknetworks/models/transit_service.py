@@ -10,12 +10,8 @@ from ..types import UNSET, Unset
 
 from ..models.transit_service_burst_policy import check_transit_service_burst_policy
 from ..models.transit_service_burst_policy import TransitServiceBurstPolicy
-from ..models.transit_service_handoff_type_1 import check_transit_service_handoff_type_1
-from ..models.transit_service_handoff_type_1 import TransitServiceHandoffType1
-from ..models.transit_service_handoff_type_2_type_1 import check_transit_service_handoff_type_2_type_1
-from ..models.transit_service_handoff_type_2_type_1 import TransitServiceHandoffType2Type1
-from ..models.transit_service_handoff_type_3_type_1 import check_transit_service_handoff_type_3_type_1
-from ..models.transit_service_handoff_type_3_type_1 import TransitServiceHandoffType3Type1
+from ..models.transit_service_handoff import check_transit_service_handoff
+from ..models.transit_service_handoff import TransitServiceHandoff
 from ..models.transit_service_mode import check_transit_service_mode
 from ..models.transit_service_mode import TransitServiceMode
 from ..models.transit_service_state import check_transit_service_state
@@ -26,6 +22,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.metadata import Metadata
+  from ..models.transit_service_linknet_type_0 import TransitServiceLinknetType0
   from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0
   from ..models.transit_service_prefixes_item import TransitServicePrefixesItem
 
@@ -47,7 +44,7 @@ class TransitService:
                 IPT612021859279.
             state (TransitServiceState):
             mode (TransitServiceMode):
-            handoff (None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1):
+            handoff (TransitServiceHandoff):
             offering (None | TransitServiceOfferingType0): The delivery option it was ordered on.
             service_address (None | str): Where the service is handed over.
             commit_mbps (int):
@@ -55,15 +52,23 @@ class TransitService:
             burst_policy (TransitServiceBurstPolicy):
             burst_limit_mbps (int | None): The most a burstable service may carry, in Mbps. Traffic above it is held to it.
             vlan (int | None): The VLAN the service is handed over on, once set up.
+            linknet (None | TransitServiceLinknetType0): For a BGP service, the link to us each session runs over: an IPv4
+                `/31` and an IPv6 `/127`, included at no charge. Each end is an address with its prefix length. Null for a
+                static service.
             prefixes (list[TransitServicePrefixesItem]): The service's prefixes. `assigned` are our addresses routed to you;
-                `announced` are yours, announced over BGP.
+                a static service has an IPv6 `/48` beside its IPv4 block, included at no charge. `announced` are yours,
+                announced over BGP. `linknet` is the link between our router and yours, with `localAddress` our end and
+                `peerAddress` yours.
+            has_loa (bool): Whether the service has a Letter of Authority, for ordering a cross-connect at the data centre.
+                `GET /transit/services/{serviceNumber}/loa` downloads it.
+            loa_issued_at (datetime.datetime | None): When the Letter of Authority was issued, or null when there is none.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
-                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
-                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
-                to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
+                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -78,7 +83,7 @@ class TransitService:
     service_number: str
     state: TransitServiceState
     mode: TransitServiceMode
-    handoff: None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1
+    handoff: TransitServiceHandoff
     offering: None | TransitServiceOfferingType0
     service_address: None | str
     commit_mbps: int
@@ -86,7 +91,10 @@ class TransitService:
     burst_policy: TransitServiceBurstPolicy
     burst_limit_mbps: int | None
     vlan: int | None
+    linknet: None | TransitServiceLinknetType0
     prefixes: list[TransitServicePrefixesItem]
+    has_loa: bool
+    loa_issued_at: datetime.datetime | None
     external_ref: None | str
     metadata: Metadata
     live_at: datetime.datetime | None
@@ -101,6 +109,7 @@ class TransitService:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_service_linknet_type_0 import TransitServiceLinknetType0 # noqa: PLC0415
         from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0 # noqa: PLC0415
         from ..models.transit_service_prefixes_item import TransitServicePrefixesItem # noqa: PLC0415
         id = str(self.id)
@@ -111,15 +120,7 @@ class TransitService:
 
         mode: str = self.mode
 
-        handoff: None | str
-        if isinstance(self.handoff, str):
-            handoff = self.handoff
-        elif isinstance(self.handoff, str):
-            handoff = self.handoff
-        elif isinstance(self.handoff, str):
-            handoff = self.handoff
-        else:
-            handoff = self.handoff
+        handoff: str = self.handoff
 
         offering: dict[str, Any] | None
         if isinstance(self.offering, TransitServiceOfferingType0):
@@ -143,12 +144,26 @@ class TransitService:
         vlan: int | None
         vlan = self.vlan
 
+        linknet: dict[str, Any] | None
+        if isinstance(self.linknet, TransitServiceLinknetType0):
+            linknet = self.linknet.to_dict()
+        else:
+            linknet = self.linknet
+
         prefixes = []
         for prefixes_item_data in self.prefixes:
             prefixes_item = prefixes_item_data.to_dict()
             prefixes.append(prefixes_item)
 
 
+
+        has_loa = self.has_loa
+
+        loa_issued_at: None | str
+        if isinstance(self.loa_issued_at, datetime.datetime):
+            loa_issued_at = self.loa_issued_at.isoformat()
+        else:
+            loa_issued_at = self.loa_issued_at
 
         external_ref: None | str
         external_ref = self.external_ref
@@ -187,7 +202,10 @@ class TransitService:
             "burstPolicy": burst_policy,
             "burstLimitMbps": burst_limit_mbps,
             "vlan": vlan,
+            "linknet": linknet,
             "prefixes": prefixes,
+            "hasLoa": has_loa,
+            "loaIssuedAt": loa_issued_at,
             "externalRef": external_ref,
             "metadata": metadata,
             "liveAt": live_at,
@@ -203,6 +221,7 @@ class TransitService:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transit_service_linknet_type_0 import TransitServiceLinknetType0 # noqa: PLC0415
         from ..models.transit_service_offering_type_0 import TransitServiceOfferingType0 # noqa: PLC0415
         from ..models.transit_service_prefixes_item import TransitServicePrefixesItem # noqa: PLC0415
         d = dict(src_dict)
@@ -223,42 +242,9 @@ class TransitService:
 
 
 
-        def _parse_handoff(data: object) -> None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_1 = check_transit_service_handoff_type_1(data)
+        handoff = check_transit_service_handoff(d.pop("handoff"))
 
 
-
-                return handoff_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_2_type_1 = check_transit_service_handoff_type_2_type_1(data)
-
-
-
-                return handoff_type_2_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                handoff_type_3_type_1 = check_transit_service_handoff_type_3_type_1(data)
-
-
-
-                return handoff_type_3_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | TransitServiceHandoffType1 | TransitServiceHandoffType2Type1 | TransitServiceHandoffType3Type1, data)
-
-        handoff = _parse_handoff(d.pop("handoff"))
 
 
         def _parse_offering(data: object) -> None | TransitServiceOfferingType0:
@@ -318,6 +304,24 @@ class TransitService:
         vlan = _parse_vlan(d.pop("vlan"))
 
 
+        def _parse_linknet(data: object) -> None | TransitServiceLinknetType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                linknet_type_0 = TransitServiceLinknetType0.from_dict(data)
+
+
+
+                return linknet_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TransitServiceLinknetType0, data)
+
+        linknet = _parse_linknet(d.pop("linknet"))
+
+
         prefixes = []
         _prefixes = d.pop("prefixes")
         for prefixes_item_data in (_prefixes):
@@ -326,6 +330,26 @@ class TransitService:
 
 
             prefixes.append(prefixes_item)
+
+
+        has_loa = d.pop("hasLoa")
+
+        def _parse_loa_issued_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                loa_issued_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return loa_issued_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        loa_issued_at = _parse_loa_issued_at(d.pop("loaIssuedAt"))
 
 
         def _parse_external_ref(data: object) -> None | str:
@@ -400,7 +424,10 @@ class TransitService:
             burst_policy=burst_policy,
             burst_limit_mbps=burst_limit_mbps,
             vlan=vlan,
+            linknet=linknet,
             prefixes=prefixes,
+            has_loa=has_loa,
+            loa_issued_at=loa_issued_at,
             external_ref=external_ref,
             metadata=metadata,
             live_at=live_at,

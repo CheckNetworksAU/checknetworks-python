@@ -25,7 +25,8 @@ T = TypeVar("T", bound="PostDelayedOrderResponse201ResultType1")
 
 @_attrs_define
 class PostDelayedOrderResponse201ResultType1:
-    """ Placed with nbn now with its appointment; not held.
+    """ Made with its appointment, not held. It waits for its provisioning request (`AwaitingProvisioningRequest`), and is
+    placed with nbn when that is sent (`Submitted`).
 
         Attributes:
             id (str): The Check Networks Delayed Order Reference #, by which it is cancelled.

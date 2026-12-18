@@ -32,6 +32,8 @@ class GetAccountUsageResponse200Result:
             period_end (datetime.date):  Example: 2026-11-30.
             days_total (int):  Example: 30.
             days_remaining (int): Days of the month left after today. `0` for a past month. Example: 9.
+            as_at (datetime.datetime | None): When the month's call figures were last worked out, in UTC. They are refreshed
+                every 15 minutes. `null` when the month has no calls. Example: 2026-11-15T01:45:00+00:00.
             currency (str):  Example: AUD.
             groups (list[GetAccountUsageResponse200ResultGroupsItem]): The charges, by the group the bill puts them in.
                 Groups with nothing in them are left out.
@@ -46,6 +48,7 @@ class GetAccountUsageResponse200Result:
     period_end: datetime.date
     days_total: int
     days_remaining: int
+    as_at: datetime.datetime | None
     currency: str
     groups: list[GetAccountUsageResponse200ResultGroupsItem]
     total_ex_gst: str
@@ -70,6 +73,12 @@ class GetAccountUsageResponse200Result:
         days_total = self.days_total
 
         days_remaining = self.days_remaining
+
+        as_at: None | str
+        if isinstance(self.as_at, datetime.datetime):
+            as_at = self.as_at.isoformat()
+        else:
+            as_at = self.as_at
 
         currency = self.currency
 
@@ -97,6 +106,7 @@ class GetAccountUsageResponse200Result:
             "periodEnd": period_end,
             "daysTotal": days_total,
             "daysRemaining": days_remaining,
+            "asAt": as_at,
             "currency": currency,
             "groups": groups,
             "totalExGst": total_ex_gst,
@@ -130,6 +140,24 @@ class GetAccountUsageResponse200Result:
 
         days_remaining = d.pop("daysRemaining")
 
+        def _parse_as_at(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                as_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return as_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        as_at = _parse_as_at(d.pop("asAt"))
+
+
         currency = d.pop("currency")
 
         groups = []
@@ -159,6 +187,7 @@ class GetAccountUsageResponse200Result:
             period_end=period_end,
             days_total=days_total,
             days_remaining=days_remaining,
+            as_at=as_at,
             currency=currency,
             groups=groups,
             total_ex_gst=total_ex_gst,

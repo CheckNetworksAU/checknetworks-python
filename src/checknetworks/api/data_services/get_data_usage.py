@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -65,7 +65,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetDataUsageResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetDataUsageResponse200 | None:
     if response.status_code == 200:
         response_200 = GetDataUsageResponse200.from_dict(response.json())
 
@@ -114,7 +114,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetDataUsageResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetDataUsageResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -136,8 +136,8 @@ def sync_detailed(
     """ List Every Service's Usage for a Month
 
      Returns one month of data usage for every data service on your account,
-    one row per service, paged. It gives you what you need to bill or warn
-    your end users in one call, not one call per service. Each row's totals
+    one row per service, paged. It gives you every service's usage in one
+    call, not one call per service. Each row's totals
     are the ones `GET /data/services/{ref}/usage` gives for the same month.
     We report usage and never charge for it.
 
@@ -155,7 +155,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetDataUsageResponse200]
@@ -190,8 +190,8 @@ def sync(
     """ List Every Service's Usage for a Month
 
      Returns one month of data usage for every data service on your account,
-    one row per service, paged. It gives you what you need to bill or warn
-    your end users in one call, not one call per service. Each row's totals
+    one row per service, paged. It gives you every service's usage in one
+    call, not one call per service. Each row's totals
     are the ones `GET /data/services/{ref}/usage` gives for the same month.
     We report usage and never charge for it.
 
@@ -209,7 +209,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetDataUsageResponse200
@@ -239,8 +239,8 @@ async def asyncio_detailed(
     """ List Every Service's Usage for a Month
 
      Returns one month of data usage for every data service on your account,
-    one row per service, paged. It gives you what you need to bill or warn
-    your end users in one call, not one call per service. Each row's totals
+    one row per service, paged. It gives you every service's usage in one
+    call, not one call per service. Each row's totals
     are the ones `GET /data/services/{ref}/usage` gives for the same month.
     We report usage and never charge for it.
 
@@ -258,7 +258,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetDataUsageResponse200]
@@ -293,8 +293,8 @@ async def asyncio(
     """ List Every Service's Usage for a Month
 
      Returns one month of data usage for every data service on your account,
-    one row per service, paged. It gives you what you need to bill or warn
-    your end users in one call, not one call per service. Each row's totals
+    one row per service, paged. It gives you every service's usage in one
+    call, not one call per service. Each row's totals
     are the ones `GET /data/services/{ref}/usage` gives for the same month.
     We report usage and never charge for it.
 
@@ -312,7 +312,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetDataUsageResponse200

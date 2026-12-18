@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.webhook_end_user_event_data_reason_type import check_webhook_end_user_event_data_reason_type
+from ..models.webhook_end_user_event_data_reason_type import WebhookEndUserEventDataReasonType
 from ..types import UNSET, Unset
 from typing import cast
 import datetime
@@ -33,6 +35,9 @@ class WebhookEndUserEventData:
                 Example: CRM-1042.
             changed_fields (list[str] | Unset): On `endUser.updated`, the names of the fields that changed, such as `name`
                 or `billingEmail`. The values are not sent. Example: ['name', 'billingEmail'].
+            reason_type (WebhookEndUserEventDataReasonType | Unset): On `endUser.suspended` only, why the end user was
+                suspended: `nonPayment` or `other`, as the suspension gave it. A suspension we place, or one made without a
+                type, is `other`. Example: nonPayment.
      """
 
     end_user_id: str
@@ -41,6 +46,7 @@ class WebhookEndUserEventData:
     details_withheld: bool
     reference: None | str | Unset = UNSET
     changed_fields: list[str] | Unset = UNSET
+    reason_type: WebhookEndUserEventDataReasonType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -68,6 +74,11 @@ class WebhookEndUserEventData:
 
 
 
+        reason_type: str | Unset = UNSET
+        if not isinstance(self.reason_type, Unset):
+            reason_type = self.reason_type
+
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -81,6 +92,8 @@ class WebhookEndUserEventData:
             field_dict["reference"] = reference
         if changed_fields is not UNSET:
             field_dict["changedFields"] = changed_fields
+        if reason_type is not UNSET:
+            field_dict["reasonType"] = reason_type
 
         return field_dict
 
@@ -113,6 +126,16 @@ class WebhookEndUserEventData:
         changed_fields = cast(list[str], d.pop("changedFields", UNSET))
 
 
+        _reason_type = d.pop("reasonType", UNSET)
+        reason_type: WebhookEndUserEventDataReasonType | Unset
+        if isinstance(_reason_type,  Unset):
+            reason_type = UNSET
+        else:
+            reason_type = check_webhook_end_user_event_data_reason_type(_reason_type)
+
+
+
+
         webhook_end_user_event_data = cls(
             end_user_id=end_user_id,
             changed_at=changed_at,
@@ -120,6 +143,7 @@ class WebhookEndUserEventData:
             details_withheld=details_withheld,
             reference=reference,
             changed_fields=changed_fields,
+            reason_type=reason_type,
         )
 
 

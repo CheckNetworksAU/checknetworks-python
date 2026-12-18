@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.emergency_address_directory_address_state_type_1 import check_emergency_address_directory_address_state_type_1
+from ..models.emergency_address_directory_address_state_type_1 import EmergencyAddressDirectoryAddressStateType1
+from ..models.emergency_address_directory_address_state_type_2_type_1 import check_emergency_address_directory_address_state_type_2_type_1
+from ..models.emergency_address_directory_address_state_type_2_type_1 import EmergencyAddressDirectoryAddressStateType2Type1
+from ..models.emergency_address_directory_address_state_type_3_type_1 import check_emergency_address_directory_address_state_type_3_type_1
+from ..models.emergency_address_directory_address_state_type_3_type_1 import EmergencyAddressDirectoryAddressStateType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -36,7 +42,9 @@ class EmergencyAddressDirectoryAddress:
             street_name (None | str | Unset):
             street_type (None | str | Unset):
             locality (None | str | Unset):
-            state (None | str | Unset):
+            state (EmergencyAddressDirectoryAddressStateType1 | EmergencyAddressDirectoryAddressStateType2Type1 |
+                EmergencyAddressDirectoryAddressStateType3Type1 | None | Unset): The state or territory, in capitals, as for the
+                service address.
             postcode (None | str | Unset):
      """
 
@@ -47,7 +55,7 @@ class EmergencyAddressDirectoryAddress:
     street_name: None | str | Unset = UNSET
     street_type: None | str | Unset = UNSET
     locality: None | str | Unset = UNSET
-    state: None | str | Unset = UNSET
+    state: EmergencyAddressDirectoryAddressStateType1 | EmergencyAddressDirectoryAddressStateType2Type1 | EmergencyAddressDirectoryAddressStateType3Type1 | None | Unset = UNSET
     postcode: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -97,6 +105,12 @@ class EmergencyAddressDirectoryAddress:
         state: None | str | Unset
         if isinstance(self.state, Unset):
             state = UNSET
+        elif isinstance(self.state, str):
+            state = self.state
+        elif isinstance(self.state, str):
+            state = self.state
+        elif isinstance(self.state, str):
+            state = self.state
         else:
             state = self.state
 
@@ -199,12 +213,42 @@ class EmergencyAddressDirectoryAddress:
         locality = _parse_locality(d.pop("locality", UNSET))
 
 
-        def _parse_state(data: object) -> None | str | Unset:
+        def _parse_state(data: object) -> EmergencyAddressDirectoryAddressStateType1 | EmergencyAddressDirectoryAddressStateType2Type1 | EmergencyAddressDirectoryAddressStateType3Type1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_1 = check_emergency_address_directory_address_state_type_1(data)
+
+
+
+                return state_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_2_type_1 = check_emergency_address_directory_address_state_type_2_type_1(data)
+
+
+
+                return state_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_3_type_1 = check_emergency_address_directory_address_state_type_3_type_1(data)
+
+
+
+                return state_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EmergencyAddressDirectoryAddressStateType1 | EmergencyAddressDirectoryAddressStateType2Type1 | EmergencyAddressDirectoryAddressStateType3Type1 | None | Unset, data)
 
         state = _parse_state(d.pop("state", UNSET))
 

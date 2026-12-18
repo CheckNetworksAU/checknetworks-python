@@ -1,6 +1,6 @@
 """Runs in the release build (#4916) against a stand-in for the API on a local
-port: nothing here reaches Check Networks. Standard library only:
-``python -m unittest discover -s tests``."""
+port: nothing here reaches Check Networks. The standard library and the
+package's own dependencies only: ``python -m unittest discover -s tests``."""
 
 from __future__ import annotations
 
@@ -9,6 +9,8 @@ import re
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import httpx2
 
 import checknetworks
 from checknetworks.api.authentication import ping
@@ -146,6 +148,16 @@ class ClientTest(unittest.TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(result["attempts"], 2)
         self.assertRegex(result["idempotencyKey"], re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+
+    def test_hands_the_generated_client_httpx2_clients_on_its_own_transports(self) -> None:
+        # The generated client imports httpx2 from openapi-python-client 0.30
+        # (#6875): a caller's own client for set_httpx_client is an httpx2 one.
+        cn = self.client()
+
+        self.assertIsInstance(cn.get_httpx_client(), httpx2.Client)
+        self.assertIsInstance(cn.get_httpx_client()._transport, checknetworks.Transport)
+        self.assertIsInstance(cn.get_async_httpx_client(), httpx2.AsyncClient)
+        self.assertIsInstance(cn.get_async_httpx_client()._transport, checknetworks.AsyncTransport)
 
     def test_says_why_a_token_was_refused(self) -> None:
         with self.assertRaisesRegex(checknetworks.AuthError, "invalid_client"):

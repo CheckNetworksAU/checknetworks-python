@@ -44,13 +44,17 @@ class SmsSender:
             revoked_at (datetime.datetime | None):
             decline_reason (None | str): Why our team declined the request, written for you. `sms.senderDeclined` carries
                 the same reason. Null unless `status` is `rejected`.
+            reason (None | str): Why the sender cannot be used, written for you: on a `rejected` request the same as
+                `declineReason`, on a sender our team `revoked` on a notice from the ACMA "Withdrawn on a notice from the ACMA",
+                and on a `blocked` sender the reason our team gave. `sms.senderDeclined`, `sms.senderRevoked` and
+                `sms.senderBlocked` carry it. Null otherwise, including a sender revoked because you stopped holding its number.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one either. A
-                port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it on create
-                or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender. Send null
-                to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
+                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -65,6 +69,7 @@ class SmsSender:
     approved_at: datetime.datetime | None
     revoked_at: datetime.datetime | None
     decline_reason: None | str
+    reason: None | str
     external_ref: None | str
     metadata: Metadata
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -105,6 +110,9 @@ class SmsSender:
         decline_reason: None | str
         decline_reason = self.decline_reason
 
+        reason: None | str
+        reason = self.reason
+
         external_ref: None | str
         external_ref = self.external_ref
 
@@ -122,6 +130,7 @@ class SmsSender:
             "approvedAt": approved_at,
             "revokedAt": revoked_at,
             "declineReason": decline_reason,
+            "reason": reason,
             "externalRef": external_ref,
             "metadata": metadata,
         })
@@ -216,6 +225,14 @@ class SmsSender:
         decline_reason = _parse_decline_reason(d.pop("declineReason"))
 
 
+        def _parse_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        reason = _parse_reason(d.pop("reason"))
+
+
         def _parse_external_ref(data: object) -> None | str:
             if data is None:
                 return data
@@ -238,6 +255,7 @@ class SmsSender:
             approved_at=approved_at,
             revoked_at=revoked_at,
             decline_reason=decline_reason,
+            reason=reason,
             external_ref=external_ref,
             metadata=metadata,
         )

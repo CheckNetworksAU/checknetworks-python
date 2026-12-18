@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.emergency_address_service_address_state import check_emergency_address_service_address_state
+from ..models.emergency_address_service_address_state import EmergencyAddressServiceAddressState
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -44,7 +46,9 @@ class EmergencyAddressServiceAddress:
             street_type (None | str | Unset):
             street_suffix (None | str | Unset):
             locality (str | Unset):
-            state (str | Unset):  Example: QLD.
+            state (EmergencyAddressServiceAddressState | Unset): The state or territory, in capitals. `OT` is the Other
+                Territories (Jervis Bay, Christmas Island, the Cocos (Keeling) Islands and Norfolk Island). Any other value
+                answers `422` on this field with "Choose the state." Example: QLD.
             postcode (str | Unset):  Example: 4000.
      """
 
@@ -62,7 +66,7 @@ class EmergencyAddressServiceAddress:
     street_type: None | str | Unset = UNSET
     street_suffix: None | str | Unset = UNSET
     locality: str | Unset = UNSET
-    state: str | Unset = UNSET
+    state: EmergencyAddressServiceAddressState | Unset = UNSET
     postcode: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -151,7 +155,10 @@ class EmergencyAddressServiceAddress:
 
         locality = self.locality
 
-        state = self.state
+        state: str | Unset = UNSET
+        if not isinstance(self.state, Unset):
+            state = self.state
+
 
         postcode = self.postcode
 
@@ -332,7 +339,15 @@ class EmergencyAddressServiceAddress:
 
         locality = d.pop("locality", UNSET)
 
-        state = d.pop("state", UNSET)
+        _state = d.pop("state", UNSET)
+        state: EmergencyAddressServiceAddressState | Unset
+        if isinstance(_state,  Unset):
+            state = UNSET
+        else:
+            state = check_emergency_address_service_address_state(_state)
+
+
+
 
         postcode = d.pop("postcode", UNSET)
 

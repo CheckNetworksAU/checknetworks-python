@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SendSmsResponse202 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SendSmsResponse202 | None:
     if response.status_code == 202:
         response_202 = SendSmsResponse202.from_dict(response.json())
 
@@ -96,13 +96,6 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_500
 
-    if response.status_code == 502:
-        response_502 = Error.from_dict(response.json())
-
-
-
-        return response_502
-
     if response.status_code == 503:
         response_503 = Error.from_dict(response.json())
 
@@ -116,7 +109,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SendSmsResponse202]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SendSmsResponse202]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -148,6 +141,10 @@ def sync_detailed(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    An account at its credit limit can't send. The send is rejected with a `403` whose `code` is
+    `credit_limit_reached`, and nothing is sent or charged. A payment that brings the account back under
+    its limit lifts it. A suspended account is rejected with `account_suspended`.
+
     A message your own key sends from one of an end user's senders is recorded against that end user
     too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
     One from your own sender is recorded against no end user.
@@ -168,7 +165,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendSmsResponse202]
@@ -210,6 +207,10 @@ def sync(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    An account at its credit limit can't send. The send is rejected with a `403` whose `code` is
+    `credit_limit_reached`, and nothing is sent or charged. A payment that brings the account back under
+    its limit lifts it. A suspended account is rejected with `account_suspended`.
+
     A message your own key sends from one of an end user's senders is recorded against that end user
     too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
     One from your own sender is recorded against no end user.
@@ -230,7 +231,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendSmsResponse202
@@ -267,6 +268,10 @@ async def asyncio_detailed(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    An account at its credit limit can't send. The send is rejected with a `403` whose `code` is
+    `credit_limit_reached`, and nothing is sent or charged. A payment that brings the account back under
+    its limit lifts it. A suspended account is rejected with `account_suspended`.
+
     A message your own key sends from one of an end user's senders is recorded against that end user
     too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
     One from your own sender is recorded against no end user.
@@ -287,7 +292,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SendSmsResponse202]
@@ -329,6 +334,10 @@ async def asyncio(
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
     `403`. The message is recorded against the end user, so it counts on their bill.
 
+    An account at its credit limit can't send. The send is rejected with a `403` whose `code` is
+    `credit_limit_reached`, and nothing is sent or charged. A payment that brings the account back under
+    its limit lifts it. A suspended account is rejected with `account_suspended`.
+
     A message your own key sends from one of an end user's senders is recorded against that end user
     too. It shows in their history, their webhook endpoints get its events, and it counts on their bill.
     One from your own sender is recorded against no end user.
@@ -349,7 +358,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SendSmsResponse202

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -46,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PostWebhooksResponse201 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PostWebhooksResponse201 | None:
     if response.status_code == 201:
         response_201 = PostWebhooksResponse201.from_dict(response.json())
 
@@ -82,6 +82,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 410:
+        response_410 = Error.from_dict(response.json())
+
+
+
+        return response_410
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -116,7 +123,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PostWebhooksResponse201]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PostWebhooksResponse201]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -139,7 +146,8 @@ def sync_detailed(
     you cannot read it afterwards. You can rotate it with `PATCH`. The secret
     is the HMAC key for the `X-CN-Signature` body signature on every
     delivery. We never send the secret itself, so check the signature, not a
-    header.
+    header. A retry with the same `Idempotency-Key` returns the secret
+    again for 24 hours only, then answers `410`.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
@@ -153,9 +161,10 @@ def sync_detailed(
     25-endpoint limit.
 
     A key limited to one end user registers an endpoint for that end user.
-    It gets only that end user's SMS and fax events. Its `events` may list
-    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
-    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    It gets only that end user's SMS and fax events, and their numbers'
+    Microsoft Teams link changes. Its `events` may list only `sms.received`,
+    `sms.delivered`, `sms.failed`, `fax.received`, `fax.sent`, `fax.failed`
+    and `number.teamsLinkChanged`, and any other type, or `*`, is `422`. It
     cannot set `filters`. One end user can register at most 5 endpoints. They
     do not count towards your account's 25, and a URL you already use is free
     for them.
@@ -166,7 +175,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostWebhooksResponse201]
@@ -199,7 +208,8 @@ def sync(
     you cannot read it afterwards. You can rotate it with `PATCH`. The secret
     is the HMAC key for the `X-CN-Signature` body signature on every
     delivery. We never send the secret itself, so check the signature, not a
-    header.
+    header. A retry with the same `Idempotency-Key` returns the secret
+    again for 24 hours only, then answers `410`.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
@@ -213,9 +223,10 @@ def sync(
     25-endpoint limit.
 
     A key limited to one end user registers an endpoint for that end user.
-    It gets only that end user's SMS and fax events. Its `events` may list
-    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
-    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    It gets only that end user's SMS and fax events, and their numbers'
+    Microsoft Teams link changes. Its `events` may list only `sms.received`,
+    `sms.delivered`, `sms.failed`, `fax.received`, `fax.sent`, `fax.failed`
+    and `number.teamsLinkChanged`, and any other type, or `*`, is `422`. It
     cannot set `filters`. One end user can register at most 5 endpoints. They
     do not count towards your account's 25, and a URL you already use is free
     for them.
@@ -226,7 +237,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostWebhooksResponse201
@@ -254,7 +265,8 @@ async def asyncio_detailed(
     you cannot read it afterwards. You can rotate it with `PATCH`. The secret
     is the HMAC key for the `X-CN-Signature` body signature on every
     delivery. We never send the secret itself, so check the signature, not a
-    header.
+    header. A retry with the same `Idempotency-Key` returns the secret
+    again for 24 hours only, then answers `410`.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
@@ -268,9 +280,10 @@ async def asyncio_detailed(
     25-endpoint limit.
 
     A key limited to one end user registers an endpoint for that end user.
-    It gets only that end user's SMS and fax events. Its `events` may list
-    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
-    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    It gets only that end user's SMS and fax events, and their numbers'
+    Microsoft Teams link changes. Its `events` may list only `sms.received`,
+    `sms.delivered`, `sms.failed`, `fax.received`, `fax.sent`, `fax.failed`
+    and `number.teamsLinkChanged`, and any other type, or `*`, is `422`. It
     cannot set `filters`. One end user can register at most 5 endpoints. They
     do not count towards your account's 25, and a URL you already use is free
     for them.
@@ -281,7 +294,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PostWebhooksResponse201]
@@ -314,7 +327,8 @@ async def asyncio(
     you cannot read it afterwards. You can rotate it with `PATCH`. The secret
     is the HMAC key for the `X-CN-Signature` body signature on every
     delivery. We never send the secret itself, so check the signature, not a
-    header.
+    header. A retry with the same `Idempotency-Key` returns the secret
+    again for 24 hours only, then answers `410`.
 
     Endpoint URLs must use `https` on port 443 or 8443, carry no username
     or password, and name a host that already resolves to a public address
@@ -328,9 +342,10 @@ async def asyncio(
     25-endpoint limit.
 
     A key limited to one end user registers an endpoint for that end user.
-    It gets only that end user's SMS and fax events. Its `events` may list
-    only `sms.received`, `sms.delivered`, `sms.failed`, `fax.received`,
-    `fax.sent` and `fax.failed`, and any other type, or `*`, is `422`. It
+    It gets only that end user's SMS and fax events, and their numbers'
+    Microsoft Teams link changes. Its `events` may list only `sms.received`,
+    `sms.delivered`, `sms.failed`, `fax.received`, `fax.sent`, `fax.failed`
+    and `number.teamsLinkChanged`, and any other type, or `*`, is `422`. It
     cannot set `filters`. One end user can register at most 5 endpoints. They
     do not count towards your account's 25, and a URL you already use is free
     for them.
@@ -341,7 +356,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PostWebhooksResponse201

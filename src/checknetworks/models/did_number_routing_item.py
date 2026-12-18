@@ -32,6 +32,7 @@ if TYPE_CHECKING:
   from ..models.number_routing_step_fallback import NumberRoutingStepFallback
   from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem
   from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem
+  from ..models.voicemail_box_type_0 import VoicemailBoxType0
 
 
 
@@ -46,13 +47,16 @@ class DidNumberRoutingItem:
     """ 
         Attributes:
             route_type (NumberRoutingStepRouteType): Where this step sends the call. Only we set `route_to_server`. You can
-                read a chain that has one, but you cannot send it back. `fax2email` needs the number on a fax plan.
+                read a chain that has one, but you cannot send it back. `fax2email` needs the number on a fax plan. `voicemail`
+                records a message to the mailbox in `voicemailBox`.
             route_target (None | str): What it holds depends on `routeType`. It is a trunk's `sipUsername` or its `id`, a
                 phone number, a SIP URI, or an email address. You can send either the `sipUsername` or the `id` of a trunk. It
-                reads back as the `sipUsername`, or the `id` for a trunk with none, such as an IP-authenticated trunk. A SIP URI
-                starts `sip:` or `sips:` and is not a private or reserved address. Null for `disconnected`, `time_of_day` and
-                `geographic`. A phone number is never 000, 112 or 106, in any form (`+61000`, `0061112`, `1831000`). That is a
-                `422`, "Calls can’t be diverted to an emergency number (000, 112 or 106)."
+                reads back as the `sipUsername`, or the `id` for a trunk with none, such as an IP-authenticated trunk. A Teams
+                Direct Routing service is sent and reads back by its `label`. A SIP URI starts `sip:` or `sips:` and is not a
+                private or reserved address. Null for `disconnected`, `time_of_day` and `geographic`. A phone number is never
+                000, 112 or 106, in any form (`+61000`, `0061112`, `1831000`). That is a `422`, "Calls can’t be diverted to an
+                emergency number (000, 112 or 106)." For `voicemail` it reads back as the mailbox's first address; send
+                `voicemailBox` instead.
             disconnect_response (None | NumberRoutingStepDisconnectResponseType1 |
                 NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1): For
                 `disconnected`, what the caller hears. It is `hangup` when you send none. Null for every other route type.
@@ -60,6 +64,11 @@ class DidNumberRoutingItem:
                 | NumberRoutingStepRedirectCallerIdType3Type1): For `redirect`, the caller ID the forwarded call shows. It is
                 the original caller's (the default) or this number. Null for every other route type.
             label (None | str): Your name for this step; null for none.
+            voicemail_box (None | VoicemailBoxType0): The mailbox a `voicemail` route records to, on your account. Each
+                message is emailed, with its recording, to every address in `emails`, and sends `voice.voicemail.received` with
+                the number as `serviceId`. Null on every other route type. Sent with a route that already records to a mailbox,
+                it changes that mailbox: leave `emails` out to keep the addresses, and `pin` out to keep the PIN. A new mailbox
+                needs `emails`.
             failover (None | NumberRoutingStepFailoverType0): When the call moves on to the next step. Null on the last
                 step, and on a step that never fails over.
             timezone (NumberRoutingStepTimezone | Unset): The time zone its windows are in. Required for `time_of_day`, and
@@ -77,6 +86,7 @@ class DidNumberRoutingItem:
     disconnect_response: None | NumberRoutingStepDisconnectResponseType1 | NumberRoutingStepDisconnectResponseType2Type1 | NumberRoutingStepDisconnectResponseType3Type1
     redirect_caller_id: None | NumberRoutingStepRedirectCallerIdType1 | NumberRoutingStepRedirectCallerIdType2Type1 | NumberRoutingStepRedirectCallerIdType3Type1
     label: None | str
+    voicemail_box: None | VoicemailBoxType0
     failover: None | NumberRoutingStepFailoverType0
     timezone: NumberRoutingStepTimezone | Unset = UNSET
     windows: list[NumberRoutingStepWindowsItem] | Unset = UNSET
@@ -93,6 +103,7 @@ class DidNumberRoutingItem:
         from ..models.number_routing_step_fallback import NumberRoutingStepFallback # noqa: PLC0415
         from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem # noqa: PLC0415
         from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem # noqa: PLC0415
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         route_type: str = self.route_type
 
         route_target: None | str
@@ -120,6 +131,12 @@ class DidNumberRoutingItem:
 
         label: None | str
         label = self.label
+
+        voicemail_box: dict[str, Any] | None
+        if isinstance(self.voicemail_box, VoicemailBoxType0):
+            voicemail_box = self.voicemail_box.to_dict()
+        else:
+            voicemail_box = self.voicemail_box
 
         failover: dict[str, Any] | None
         if isinstance(self.failover, NumberRoutingStepFailoverType0):
@@ -163,6 +180,7 @@ class DidNumberRoutingItem:
             "disconnectResponse": disconnect_response,
             "redirectCallerId": redirect_caller_id,
             "label": label,
+            "voicemailBox": voicemail_box,
             "failover": failover,
         })
         if timezone is not UNSET:
@@ -184,6 +202,7 @@ class DidNumberRoutingItem:
         from ..models.number_routing_step_fallback import NumberRoutingStepFallback # noqa: PLC0415
         from ..models.number_routing_step_rules_item import NumberRoutingStepRulesItem # noqa: PLC0415
         from ..models.number_routing_step_windows_item import NumberRoutingStepWindowsItem # noqa: PLC0415
+        from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         d = dict(src_dict)
         route_type = check_number_routing_step_route_type(d.pop("routeType"))
 
@@ -282,6 +301,24 @@ class DidNumberRoutingItem:
         label = _parse_label(d.pop("label"))
 
 
+        def _parse_voicemail_box(data: object) -> None | VoicemailBoxType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_voicemail_box_type_0 = VoicemailBoxType0.from_dict(data)
+
+
+
+                return componentsschemas_voicemail_box_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | VoicemailBoxType0, data)
+
+        voicemail_box = _parse_voicemail_box(d.pop("voicemailBox"))
+
+
         def _parse_failover(data: object) -> None | NumberRoutingStepFailoverType0:
             if data is None:
                 return data
@@ -350,6 +387,7 @@ class DidNumberRoutingItem:
             disconnect_response=disconnect_response,
             redirect_caller_id=redirect_caller_id,
             label=label,
+            voicemail_box=voicemail_box,
             failover=failover,
             timezone=timezone,
             windows=windows,

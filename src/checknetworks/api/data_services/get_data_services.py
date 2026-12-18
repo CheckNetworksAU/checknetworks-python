@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -15,6 +15,8 @@ from ...models.get_data_services_needs_attention import check_get_data_services_
 from ...models.get_data_services_needs_attention import GetDataServicesNeedsAttention
 from ...models.get_data_services_network_item import check_get_data_services_network_item
 from ...models.get_data_services_network_item import GetDataServicesNetworkItem
+from ...models.get_data_services_online import check_get_data_services_online
+from ...models.get_data_services_online import GetDataServicesOnline
 from ...models.get_data_services_response_200 import GetDataServicesResponse200
 from ...models.get_data_services_sort import check_get_data_services_sort
 from ...models.get_data_services_sort import GetDataServicesSort
@@ -46,6 +48,7 @@ def _get_kwargs(
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
+    online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -134,6 +137,12 @@ def _get_kwargs(
 
     params["needsAttention"] = json_needs_attention
 
+    json_online: str | Unset = UNSET
+    if not isinstance(online, Unset):
+        json_online = online
+
+    params["online"] = json_online
+
     params["endUser"] = end_user
 
 
@@ -151,7 +160,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetDataServicesResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetDataServicesResponse200 | None:
     if response.status_code == 200:
         response_200 = GetDataServicesResponse200.from_dict(response.json())
 
@@ -200,7 +209,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetDataServicesResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetDataServicesResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -229,6 +238,7 @@ def sync_detailed(
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
+    online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataServicesResponse200]:
@@ -246,6 +256,12 @@ def sync_detailed(
 
     Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
+
+    Each service says whether it is `online` now and when it was
+    `lastSeenAt`, so you need not ask `GET /data/radius/{ref}/online` for
+    each. `online=true` or `online=false` narrows the list. Both are null
+    for a service the carrier's RADIUS authenticates, which `online` never
+    matches.
 
     A connect still in flight is an order (GET /data/orders), not a service.
     It appears here once it is live.
@@ -273,11 +289,12 @@ def sync_detailed(
         created_from (str | Unset):
         created_to (str | Unset):
         needs_attention (GetDataServicesNeedsAttention | Unset):
+        online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetDataServicesResponse200]
@@ -302,6 +319,7 @@ updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
+online=online,
 end_user=end_user,
 
     )
@@ -332,6 +350,7 @@ def sync(
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
+    online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
 
 ) -> Error | GetDataServicesResponse200 | None:
@@ -349,6 +368,12 @@ def sync(
 
     Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
+
+    Each service says whether it is `online` now and when it was
+    `lastSeenAt`, so you need not ask `GET /data/radius/{ref}/online` for
+    each. `online=true` or `online=false` narrows the list. Both are null
+    for a service the carrier's RADIUS authenticates, which `online` never
+    matches.
 
     A connect still in flight is an order (GET /data/orders), not a service.
     It appears here once it is live.
@@ -376,11 +401,12 @@ def sync(
         created_from (str | Unset):
         created_to (str | Unset):
         needs_attention (GetDataServicesNeedsAttention | Unset):
+        online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetDataServicesResponse200
@@ -406,6 +432,7 @@ updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
+online=online,
 end_user=end_user,
 
     ).parsed
@@ -430,6 +457,7 @@ async def asyncio_detailed(
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
+    online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataServicesResponse200]:
@@ -447,6 +475,12 @@ async def asyncio_detailed(
 
     Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
+
+    Each service says whether it is `online` now and when it was
+    `lastSeenAt`, so you need not ask `GET /data/radius/{ref}/online` for
+    each. `online=true` or `online=false` narrows the list. Both are null
+    for a service the carrier's RADIUS authenticates, which `online` never
+    matches.
 
     A connect still in flight is an order (GET /data/orders), not a service.
     It appears here once it is live.
@@ -474,11 +508,12 @@ async def asyncio_detailed(
         created_from (str | Unset):
         created_to (str | Unset):
         needs_attention (GetDataServicesNeedsAttention | Unset):
+        online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetDataServicesResponse200]
@@ -503,6 +538,7 @@ updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
+online=online,
 end_user=end_user,
 
     )
@@ -533,6 +569,7 @@ async def asyncio(
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
+    online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
 
 ) -> Error | GetDataServicesResponse200 | None:
@@ -550,6 +587,12 @@ async def asyncio(
 
     Send `expand=endUser` to get each service's end user in full, as
     `endUserDetail`, in the same call.
+
+    Each service says whether it is `online` now and when it was
+    `lastSeenAt`, so you need not ask `GET /data/radius/{ref}/online` for
+    each. `online=true` or `online=false` narrows the list. Both are null
+    for a service the carrier's RADIUS authenticates, which `online` never
+    matches.
 
     A connect still in flight is an order (GET /data/orders), not a service.
     It appears here once it is live.
@@ -577,11 +620,12 @@ async def asyncio(
         created_from (str | Unset):
         created_to (str | Unset):
         needs_attention (GetDataServicesNeedsAttention | Unset):
+        online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetDataServicesResponse200
@@ -607,6 +651,7 @@ updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
+online=online,
 end_user=end_user,
 
     )).parsed

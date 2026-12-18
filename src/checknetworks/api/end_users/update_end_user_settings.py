@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateEndUserSettingsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | UpdateEndUserSettingsResponse200 | None:
     if response.status_code == 200:
         response_200 = UpdateEndUserSettingsResponse200.from_dict(response.json())
 
@@ -117,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateEndUserSettingsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | UpdateEndUserSettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -158,7 +158,9 @@ def sync_detailed(
     `allowApiKeys: true` lets API keys limited to this end user work. You
     make those keys under API Keys in the portal. `false` refuses every call
     they make with `403 end_user_keys_off`. The keys are not revoked, and
-    they work again when you send `true`.
+    they work again when you send `true`. The token of the end user's own
+    Entra MFA integration is not an API key, so `false` leaves it sending
+    sign-in codes.
 
     Each change is in your Audit Log.
 
@@ -169,7 +171,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateEndUserSettingsResponse200]
@@ -221,7 +223,9 @@ def sync(
     `allowApiKeys: true` lets API keys limited to this end user work. You
     make those keys under API Keys in the portal. `false` refuses every call
     they make with `403 end_user_keys_off`. The keys are not revoked, and
-    they work again when you send `true`.
+    they work again when you send `true`. The token of the end user's own
+    Entra MFA integration is not an API key, so `false` leaves it sending
+    sign-in codes.
 
     Each change is in your Audit Log.
 
@@ -232,7 +236,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateEndUserSettingsResponse200
@@ -279,7 +283,9 @@ async def asyncio_detailed(
     `allowApiKeys: true` lets API keys limited to this end user work. You
     make those keys under API Keys in the portal. `false` refuses every call
     they make with `403 end_user_keys_off`. The keys are not revoked, and
-    they work again when you send `true`.
+    they work again when you send `true`. The token of the end user's own
+    Entra MFA integration is not an API key, so `false` leaves it sending
+    sign-in codes.
 
     Each change is in your Audit Log.
 
@@ -290,7 +296,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateEndUserSettingsResponse200]
@@ -342,7 +348,9 @@ async def asyncio(
     `allowApiKeys: true` lets API keys limited to this end user work. You
     make those keys under API Keys in the portal. `false` refuses every call
     they make with `403 end_user_keys_off`. The keys are not revoked, and
-    they work again when you send `true`.
+    they work again when you send `true`. The token of the end user's own
+    Entra MFA integration is not an API key, so `false` leaves it sending
+    sign-in codes.
 
     Each change is in your Audit Log.
 
@@ -353,7 +361,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateEndUserSettingsResponse200

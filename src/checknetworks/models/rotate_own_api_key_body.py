@@ -23,9 +23,11 @@ T = TypeVar("T", bound="RotateOwnApiKeyBody")
 class RotateOwnApiKeyBody:
     """ 
         Attributes:
+            client_secret (str): The key's current client secret, or the previous one while a rotation's overlap runs.
             rotation_overlap_hours (int | Unset): How long the old secret keeps working, in hours. Default: 24.
      """
 
+    client_secret: str
     rotation_overlap_hours: int | Unset = 24
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -34,12 +36,15 @@ class RotateOwnApiKeyBody:
 
 
     def to_dict(self) -> dict[str, Any]:
+        client_secret = self.client_secret
+
         rotation_overlap_hours = self.rotation_overlap_hours
 
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "clientSecret": client_secret,
         })
         if rotation_overlap_hours is not UNSET:
             field_dict["rotationOverlapHours"] = rotation_overlap_hours
@@ -51,9 +56,12 @@ class RotateOwnApiKeyBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        client_secret = d.pop("clientSecret")
+
         rotation_overlap_hours = d.pop("rotationOverlapHours", UNSET)
 
         rotate_own_api_key_body = cls(
+            client_secret=client_secret,
             rotation_overlap_hours=rotation_overlap_hours,
         )
 

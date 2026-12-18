@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -92,7 +92,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SummariseCdrsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SummariseCdrsResponse200 | None:
     if response.status_code == 200:
         response_200 = SummariseCdrsResponse200.from_dict(response.json())
 
@@ -141,7 +141,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SummariseCdrsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SummariseCdrsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -172,6 +172,10 @@ def sync_detailed(
     cover the same window and filters as `GET /voice/cdrs`. You get calls,
     answered calls, minutes, cost, answer rate and average call length.
 
+    It reaches back 13 months, as the list does: a `from`, or an `invoice`
+    whose period starts, before the first day of the month 13 months ago is
+    `422` on `from`. Use `POST /exports` with `type: cdrs` for older calls.
+
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
@@ -185,7 +189,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SummariseCdrsResponse200]
@@ -233,6 +237,10 @@ def sync(
     cover the same window and filters as `GET /voice/cdrs`. You get calls,
     answered calls, minutes, cost, answer rate and average call length.
 
+    It reaches back 13 months, as the list does: a `from`, or an `invoice`
+    whose period starts, before the first day of the month 13 months ago is
+    `422` on `from`. Use `POST /exports` with `type: cdrs` for older calls.
+
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
@@ -246,7 +254,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SummariseCdrsResponse200
@@ -289,6 +297,10 @@ async def asyncio_detailed(
     cover the same window and filters as `GET /voice/cdrs`. You get calls,
     answered calls, minutes, cost, answer rate and average call length.
 
+    It reaches back 13 months, as the list does: a `from`, or an `invoice`
+    whose period starts, before the first day of the month 13 months ago is
+    `422` on `from`. Use `POST /exports` with `type: cdrs` for older calls.
+
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
@@ -302,7 +314,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SummariseCdrsResponse200]
@@ -350,6 +362,10 @@ async def asyncio(
     cover the same window and filters as `GET /voice/cdrs`. You get calls,
     answered calls, minutes, cost, answer rate and average call length.
 
+    It reaches back 13 months, as the list does: a `from`, or an `invoice`
+    whose period starts, before the first day of the month 13 months ago is
+    `422` on `from`. Use `POST /exports` with `type: cdrs` for older calls.
+
     Args:
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
@@ -363,7 +379,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SummariseCdrsResponse200

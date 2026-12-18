@@ -16,6 +16,12 @@ from ..models.data_order_create_end_user_type_type_3_type_1 import check_data_or
 from ..models.data_order_create_end_user_type_type_3_type_1 import DataOrderCreateEndUserTypeType3Type1
 from ..models.data_order_create_install import check_data_order_create_install
 from ..models.data_order_create_install import DataOrderCreateInstall
+from ..models.data_order_create_ipv_4_type_type_1 import check_data_order_create_ipv_4_type_type_1
+from ..models.data_order_create_ipv_4_type_type_1 import DataOrderCreateIpv4TypeType1
+from ..models.data_order_create_ipv_4_type_type_2_type_1 import check_data_order_create_ipv_4_type_type_2_type_1
+from ..models.data_order_create_ipv_4_type_type_2_type_1 import DataOrderCreateIpv4TypeType2Type1
+from ..models.data_order_create_ipv_4_type_type_3_type_1 import check_data_order_create_ipv_4_type_type_3_type_1
+from ..models.data_order_create_ipv_4_type_type_3_type_1 import DataOrderCreateIpv4TypeType3Type1
 from ..models.data_order_create_ntd_type_type_1 import check_data_order_create_ntd_type_type_1
 from ..models.data_order_create_ntd_type_type_1 import DataOrderCreateNtdTypeType1
 from ..models.data_order_create_ntd_type_type_2_type_1 import check_data_order_create_ntd_type_type_2_type_1
@@ -66,10 +72,10 @@ class DataOrderCreate:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             resource_id (str | Unset): Optional. One of the `resources` from the Service Qualification. It is the NTD or OTD
@@ -120,8 +126,17 @@ class DataOrderCreate:
             restoration_sla_sku (None | str | Unset): Optional, NBN only. The restoration SLA. It must be one the chosen
                 plan allows at this location. The standard SLA applies when you leave it out. We refuse it on an Opticomm order.
                 Example: NBN-RSLA-STANDARD.
-            static_ip (bool | Unset): Optional. A static IPv4 address, rather than one from the dynamic pool. A monthly
-                charge applies. Default: False.
+            static_ip (bool | Unset): Optional. A static IPv4 address. A monthly charge applies. The same as `ipv4Type:
+                static`. Default: False.
+            ipv_4_type (DataOrderCreateIpv4TypeType1 | DataOrderCreateIpv4TypeType2Type1 | DataOrderCreateIpv4TypeType3Type1
+                | None | Unset): Optional. The IPv4 address type on our network. `cgnat` is a shared address behind carrier-
+                grade NAT, so nothing can connect in. It is free, and what you get when you send neither this nor `staticIp`.
+                `dynamic` is a public address of its own that can change when the session reconnects. It is free, but we approve
+                it first: the service is built on CGNAT and changes once we do. `static` is a public address that stays, with a
+                monthly charge. With `staticIp`, the two must agree. Example: cgnat.
+            routed_subnet (bool | Unset): Optional. A routed IPv4 /29, routed to the static address, so send `staticIp:
+                true` with it. It is added once the service is live, and a monthly charge applies from then. Refused with
+                `routed_subnet_not_offered` where the carrier holds the address. Default: False.
             ipv6 (bool | Unset): Optional. IPv6, with a framed /64 and a delegated prefix. It is free, and on unless you
                 turn it off. Default: True.
             install (DataOrderCreateInstall | Unset): Optional. How the service reaches the premises.
@@ -187,6 +202,8 @@ class DataOrderCreate:
     addons: list[DataOrderCreateAddonsType0Item] | None | Unset = UNSET
     restoration_sla_sku: None | str | Unset = UNSET
     static_ip: bool | Unset = False
+    ipv_4_type: DataOrderCreateIpv4TypeType1 | DataOrderCreateIpv4TypeType2Type1 | DataOrderCreateIpv4TypeType3Type1 | None | Unset = UNSET
+    routed_subnet: bool | Unset = False
     ipv6: bool | Unset = True
     install: DataOrderCreateInstall | Unset = 'existing'
     ntd_type: DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 | None | Unset = UNSET
@@ -294,6 +311,20 @@ class DataOrderCreate:
 
         static_ip = self.static_ip
 
+        ipv_4_type: None | str | Unset
+        if isinstance(self.ipv_4_type, Unset):
+            ipv_4_type = UNSET
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        elif isinstance(self.ipv_4_type, str):
+            ipv_4_type = self.ipv_4_type
+        else:
+            ipv_4_type = self.ipv_4_type
+
+        routed_subnet = self.routed_subnet
+
         ipv6 = self.ipv6
 
         install: str | Unset = UNSET
@@ -380,6 +411,10 @@ class DataOrderCreate:
             field_dict["restorationSlaSku"] = restoration_sla_sku
         if static_ip is not UNSET:
             field_dict["staticIp"] = static_ip
+        if ipv_4_type is not UNSET:
+            field_dict["ipv4Type"] = ipv_4_type
+        if routed_subnet is not UNSET:
+            field_dict["routedSubnet"] = routed_subnet
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
         if install is not UNSET:
@@ -579,6 +614,48 @@ class DataOrderCreate:
 
         static_ip = d.pop("staticIp", UNSET)
 
+        def _parse_ipv_4_type(data: object) -> DataOrderCreateIpv4TypeType1 | DataOrderCreateIpv4TypeType2Type1 | DataOrderCreateIpv4TypeType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_1 = check_data_order_create_ipv_4_type_type_1(data)
+
+
+
+                return ipv_4_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_2_type_1 = check_data_order_create_ipv_4_type_type_2_type_1(data)
+
+
+
+                return ipv_4_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                ipv_4_type_type_3_type_1 = check_data_order_create_ipv_4_type_type_3_type_1(data)
+
+
+
+                return ipv_4_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DataOrderCreateIpv4TypeType1 | DataOrderCreateIpv4TypeType2Type1 | DataOrderCreateIpv4TypeType3Type1 | None | Unset, data)
+
+        ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
+
+
+        routed_subnet = d.pop("routedSubnet", UNSET)
+
         ipv6 = d.pop("ipv6", UNSET)
 
         _install = d.pop("install", UNSET)
@@ -722,6 +799,8 @@ class DataOrderCreate:
             addons=addons,
             restoration_sla_sku=restoration_sla_sku,
             static_ip=static_ip,
+            ipv_4_type=ipv_4_type,
+            routed_subnet=routed_subnet,
             ipv6=ipv6,
             install=install,
             ntd_type=ntd_type,

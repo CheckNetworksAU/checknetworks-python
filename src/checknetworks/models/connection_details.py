@@ -15,6 +15,8 @@ from ..models.trunk_number_format import TrunkNumberFormat
 from ..types import UNSET, Unset
 from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.trunk_inbound_target import TrunkInboundTarget
 
 
 
@@ -43,6 +45,12 @@ class ConnectionDetails:
                 is `0` plus the national number (`0755501234`). `international` is the international number with a plus
                 (`+61755501234`). `internationalDigits` is the international digits only, with no plus (`61755501234`). Example:
                 international.
+            inbound_warning (None | str): A warning when numbers route to the trunk but nothing can reach it: it has no SIP
+                credential to register with and no `inboundTargets`. The route is kept; calls to those numbers run the number's
+                failover. Null otherwise.
+            inbound_targets (list[TrunkInboundTarget]): Where inbound calls go when the trunk does not register, in the
+                order they are tried. A registered trunk takes its calls on its registration. Set with `PUT
+                /trunks/{username}/inbound-targets`. Always empty on a Residential Line.
             allow_list (list[str] | Unset): The addresses to allow through your firewall, read from DNS. Returned by the
                 single read only (`GET /trunks/{username}` or `GET /residential-lines/{username}`), not on a list. Empty when
                 DNS could not be read. Example: ['203.0.113.20', '203.0.113.21'].
@@ -56,6 +64,8 @@ class ConnectionDetails:
     dtmf_mode: ConnectionDetailsDtmfMode
     dtmf_warning: None | str
     number_format: TrunkNumberFormat
+    inbound_warning: None | str
+    inbound_targets: list[TrunkInboundTarget]
     allow_list: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -64,6 +74,7 @@ class ConnectionDetails:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.trunk_inbound_target import TrunkInboundTarget # noqa: PLC0415
         registrar: None | str
         registrar = self.registrar
 
@@ -84,6 +95,16 @@ class ConnectionDetails:
 
         number_format: str = self.number_format
 
+        inbound_warning: None | str
+        inbound_warning = self.inbound_warning
+
+        inbound_targets = []
+        for inbound_targets_item_data in self.inbound_targets:
+            inbound_targets_item = inbound_targets_item_data.to_dict()
+            inbound_targets.append(inbound_targets_item)
+
+
+
         allow_list: list[str] | Unset = UNSET
         if not isinstance(self.allow_list, Unset):
             allow_list = self.allow_list
@@ -102,6 +123,8 @@ class ConnectionDetails:
             "dtmfMode": dtmf_mode,
             "dtmfWarning": dtmf_warning,
             "numberFormat": number_format,
+            "inboundWarning": inbound_warning,
+            "inboundTargets": inbound_targets,
         })
         if allow_list is not UNSET:
             field_dict["allowList"] = allow_list
@@ -112,6 +135,7 @@ class ConnectionDetails:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.trunk_inbound_target import TrunkInboundTarget # noqa: PLC0415
         d = dict(src_dict)
         def _parse_registrar(data: object) -> None | str:
             if data is None:
@@ -148,6 +172,24 @@ class ConnectionDetails:
 
 
 
+        def _parse_inbound_warning(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        inbound_warning = _parse_inbound_warning(d.pop("inboundWarning"))
+
+
+        inbound_targets = []
+        _inbound_targets = d.pop("inboundTargets")
+        for inbound_targets_item_data in (_inbound_targets):
+            inbound_targets_item = TrunkInboundTarget.from_dict(inbound_targets_item_data)
+
+
+
+            inbound_targets.append(inbound_targets_item)
+
+
         allow_list = cast(list[str], d.pop("allowList", UNSET))
 
 
@@ -160,6 +202,8 @@ class ConnectionDetails:
             dtmf_mode=dtmf_mode,
             dtmf_warning=dtmf_warning,
             number_format=number_format,
+            inbound_warning=inbound_warning,
+            inbound_targets=inbound_targets,
             allow_list=allow_list,
         )
 

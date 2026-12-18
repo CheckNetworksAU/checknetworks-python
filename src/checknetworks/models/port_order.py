@@ -121,6 +121,13 @@ class PortOrder:
                 The account number does not match the losing carrier's records..
             port_out_response_code (None | str | Unset): On a port-out, the industry response code we gave the gaining
                 carrier. `000` means approved. Any other code is the reason it was refused. Null on a port-in. Example: 000.
+            port_group (None | str | Unset): The group reference of the bulk mobile port-in (`POST /ports/bulk`) that made
+                this port, shared by every port it made. Filter on it with `GET /ports?portGroup=`. Null on every other port.
+                Example: LNPG-7KQ2XM.
+            respond_by (datetime.datetime | None | Unset): On a port-out to another Check Networks client, until when you
+                may object to it with `POST /ports/{reference}/object`. Without an objection the number moves at `scheduledFor`.
+                Null on every other port, and once the time has passed. You are never told who the other client is, and they are
+                never told who you are. Example: 2027-02-16T10:00:00+10:00.
             losing_provider (None | str | Unset): The provider the numbers are leaving, on a port-in. Example: Telstra.
             carrier_reference (None | str | Unset): The losing carrier's reference for the port, once it has one.
             end_user_name (None | str | Unset): The legal holder of the numbers, as given on the request.
@@ -130,10 +137,10 @@ class PortOrder:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -166,6 +173,8 @@ class PortOrder:
     completed_at: datetime.datetime | None | Unset = UNSET
     status_reason: None | str | Unset = UNSET
     port_out_response_code: None | str | Unset = UNSET
+    port_group: None | str | Unset = UNSET
+    respond_by: datetime.datetime | None | Unset = UNSET
     losing_provider: None | str | Unset = UNSET
     carrier_reference: None | str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
@@ -316,6 +325,20 @@ class PortOrder:
         else:
             port_out_response_code = self.port_out_response_code
 
+        port_group: None | str | Unset
+        if isinstance(self.port_group, Unset):
+            port_group = UNSET
+        else:
+            port_group = self.port_group
+
+        respond_by: None | str | Unset
+        if isinstance(self.respond_by, Unset):
+            respond_by = UNSET
+        elif isinstance(self.respond_by, datetime.datetime):
+            respond_by = self.respond_by.isoformat()
+        else:
+            respond_by = self.respond_by
+
         losing_provider: None | str | Unset
         if isinstance(self.losing_provider, Unset):
             losing_provider = UNSET
@@ -419,6 +442,10 @@ class PortOrder:
             field_dict["statusReason"] = status_reason
         if port_out_response_code is not UNSET:
             field_dict["portOutResponseCode"] = port_out_response_code
+        if port_group is not UNSET:
+            field_dict["portGroup"] = port_group
+        if respond_by is not UNSET:
+            field_dict["respondBy"] = respond_by
         if losing_provider is not UNSET:
             field_dict["losingProvider"] = losing_provider
         if carrier_reference is not UNSET:
@@ -751,6 +778,36 @@ class PortOrder:
         port_out_response_code = _parse_port_out_response_code(d.pop("portOutResponseCode", UNSET))
 
 
+        def _parse_port_group(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        port_group = _parse_port_group(d.pop("portGroup", UNSET))
+
+
+        def _parse_respond_by(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                respond_by_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return respond_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        respond_by = _parse_respond_by(d.pop("respondBy", UNSET))
+
+
         def _parse_losing_provider(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -903,6 +960,8 @@ class PortOrder:
             completed_at=completed_at,
             status_reason=status_reason,
             port_out_response_code=port_out_response_code,
+            port_group=port_group,
+            respond_by=respond_by,
             losing_provider=losing_provider,
             carrier_reference=carrier_reference,
             end_user_name=end_user_name,

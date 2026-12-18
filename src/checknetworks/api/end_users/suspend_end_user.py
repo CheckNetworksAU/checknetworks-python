@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | SuspendEndUserResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | SuspendEndUserResponse200 | None:
     if response.status_code == 200:
         response_200 = SuspendEndUserResponse200.from_dict(response.json())
 
@@ -117,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | SuspendEndUserResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | SuspendEndUserResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -149,6 +149,13 @@ def sync_detailed(
       the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
     - An archived end user cannot be suspended. The call answers 409.
+    - `reasonType` says why: `nonPayment` emails the end user that their
+      services are suspended for an unpaid balance, listing each overdue
+      invoice; `other` sends no email.
+    - The call answers 422 on `reasonType`, with the reason in the message,
+      while the end user has a financial hardship arrangement, proposed or in
+      place, that doesn't include a temporary suspension, or an open dispute
+      on one of their invoices.
 
     Args:
         end_user (str):
@@ -157,7 +164,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SuspendEndUserResponse200]
@@ -200,6 +207,13 @@ def sync(
       the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
     - An archived end user cannot be suspended. The call answers 409.
+    - `reasonType` says why: `nonPayment` emails the end user that their
+      services are suspended for an unpaid balance, listing each overdue
+      invoice; `other` sends no email.
+    - The call answers 422 on `reasonType`, with the reason in the message,
+      while the end user has a financial hardship arrangement, proposed or in
+      place, that doesn't include a temporary suspension, or an open dispute
+      on one of their invoices.
 
     Args:
         end_user (str):
@@ -208,7 +222,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SuspendEndUserResponse200
@@ -246,6 +260,13 @@ async def asyncio_detailed(
       the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
     - An archived end user cannot be suspended. The call answers 409.
+    - `reasonType` says why: `nonPayment` emails the end user that their
+      services are suspended for an unpaid balance, listing each overdue
+      invoice; `other` sends no email.
+    - The call answers 422 on `reasonType`, with the reason in the message,
+      while the end user has a financial hardship arrangement, proposed or in
+      place, that doesn't include a temporary suspension, or an open dispute
+      on one of their invoices.
 
     Args:
         end_user (str):
@@ -254,7 +275,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | SuspendEndUserResponse200]
@@ -297,6 +318,13 @@ async def asyncio(
       the `reason` you give. We record the suspension and its reason
       against their registration, naming your API key.
     - An archived end user cannot be suspended. The call answers 409.
+    - `reasonType` says why: `nonPayment` emails the end user that their
+      services are suspended for an unpaid balance, listing each overdue
+      invoice; `other` sends no email.
+    - The call answers 422 on `reasonType`, with the reason in the message,
+      while the end user has a financial hardship arrangement, proposed or in
+      place, that doesn't include a temporary suspension, or an open dispute
+      on one of their invoices.
 
     Args:
         end_user (str):
@@ -305,7 +333,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | SuspendEndUserResponse200

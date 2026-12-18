@@ -28,12 +28,18 @@ class ListTransitBlackholesResponse200:
             total (int):
             page (int):
             per_page (int):
+            limit (int): The most blackholes the service may hold at once, whoever placed them. A blackhole past it is
+                refused with `limit_reached`. Example: 10.
+            max_expires_in_hours (int): The longest `expiresInHours` a blackhole on the service may ask for. A longer one is
+                refused. Example: 24.
             results (list[TransitBlackhole]):
      """
 
     total: int
     page: int
     per_page: int
+    limit: int
+    max_expires_in_hours: int
     results: list[TransitBlackhole]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -49,6 +55,10 @@ class ListTransitBlackholesResponse200:
 
         per_page = self.per_page
 
+        limit = self.limit
+
+        max_expires_in_hours = self.max_expires_in_hours
+
         results = []
         for results_item_data in self.results:
             results_item = results_item_data.to_dict()
@@ -63,6 +73,8 @@ class ListTransitBlackholesResponse200:
             "total": total,
             "page": page,
             "perPage": per_page,
+            "limit": limit,
+            "maxExpiresInHours": max_expires_in_hours,
             "results": results,
         })
 
@@ -80,6 +92,10 @@ class ListTransitBlackholesResponse200:
 
         per_page = d.pop("perPage")
 
+        limit = d.pop("limit")
+
+        max_expires_in_hours = d.pop("maxExpiresInHours")
+
         results = []
         _results = d.pop("results")
         for results_item_data in (_results):
@@ -94,6 +110,8 @@ class ListTransitBlackholesResponse200:
             total=total,
             page=page,
             per_page=per_page,
+            limit=limit,
+            max_expires_in_hours=max_expires_in_hours,
             results=results,
         )
 

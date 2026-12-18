@@ -28,15 +28,18 @@ class WebhookMaintenanceData:
     """ Planned maintenance in an `outage.*` event, as the public status page shows it.
 
         Attributes:
-            planned (bool):
-            reference (str):
-            title (str):
-            status (WebhookMaintenanceDataStatus):
-            window_start (datetime.datetime):
-            window_end (datetime.datetime):
+            planned (bool): True for planned maintenance. An unplanned outage has `planned` false.
+            reference (str): The maintenance window's reference.
+            title (str): Plain-English title, as on the public status page.
+            status (WebhookMaintenanceDataStatus): Where the window is: `scheduled` before it starts, `in_progress` during
+                it, then `completed`, or `cancelled` if it will not go ahead.
+            window_start (datetime.datetime): When the window starts.
+            window_end (datetime.datetime): When the window ends.
             impact (None | str | Unset): What customers will notice during the window.
-            area (str | Unset):
-            services (str | Unset):
+            area (str | Unset): The suburbs, postcodes and States the window covers, then any of our own sites it is at, by
+                code and name, as on the status page. `Network-wide` when the window names none.
+            services (str | Unset): The kinds of service the window affects, by name, as on the status page, with Colocation
+                and IP transit when it is at one of our sites. `All services` when the window names none.
             url (str | Unset): The maintenance on the public status page.
      """
 

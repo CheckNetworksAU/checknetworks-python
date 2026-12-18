@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -45,14 +45,13 @@ def _get_kwargs(
     if isinstance(body, CreatePortFilesBody):
         _kwargs["files"] = body.to_multipart()
 
-        headers["Content-Type"] = "multipart/form-data; boundary=+++"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreatePortResponse201 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreatePortResponse201 | Error | None:
     if response.status_code == 201:
         response_201 = CreatePortResponse201.from_dict(response.json())
 
@@ -115,7 +114,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreatePortResponse201 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreatePortResponse201 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -142,7 +141,8 @@ def sync_detailed(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number.
+      one number. To port several mobile numbers at once, one port each, use
+      `POST /ports/bulk`.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
       `emergencyAddressId` comes from `GET /emergency-addresses`.
@@ -152,6 +152,11 @@ def sync_detailed(
       `dateOfBirth` is the proof instead.
     - A mobile port needs `accountType`. Send `postpaid` with the losing
       carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
+      user knows the number will stop working on the mobile phone it is in
+      now. Calls and texts to it come to your service instead, with no SIM.
+      Without it, the port is a 422 on `handsetWillStopWorking`. Any other
+      port type must not send it.
     - You must accept `consents.portingAuthority` and `consents.terms`.
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
@@ -192,7 +197,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreatePortResponse201 | Error]
@@ -229,7 +234,8 @@ def sync(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number.
+      one number. To port several mobile numbers at once, one port each, use
+      `POST /ports/bulk`.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
       `emergencyAddressId` comes from `GET /emergency-addresses`.
@@ -239,6 +245,11 @@ def sync(
       `dateOfBirth` is the proof instead.
     - A mobile port needs `accountType`. Send `postpaid` with the losing
       carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
+      user knows the number will stop working on the mobile phone it is in
+      now. Calls and texts to it come to your service instead, with no SIM.
+      Without it, the port is a 422 on `handsetWillStopWorking`. Any other
+      port type must not send it.
     - You must accept `consents.portingAuthority` and `consents.terms`.
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
@@ -279,7 +290,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreatePortResponse201 | Error
@@ -311,7 +322,8 @@ async def asyncio_detailed(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number.
+      one number. To port several mobile numbers at once, one port each, use
+      `POST /ports/bulk`.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
       `emergencyAddressId` comes from `GET /emergency-addresses`.
@@ -321,6 +333,11 @@ async def asyncio_detailed(
       `dateOfBirth` is the proof instead.
     - A mobile port needs `accountType`. Send `postpaid` with the losing
       carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
+      user knows the number will stop working on the mobile phone it is in
+      now. Calls and texts to it come to your service instead, with no SIM.
+      Without it, the port is a 422 on `handsetWillStopWorking`. Any other
+      port type must not send it.
     - You must accept `consents.portingAuthority` and `consents.terms`.
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
@@ -361,7 +378,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreatePortResponse201 | Error]
@@ -398,7 +415,8 @@ async def asyncio(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number.
+      one number. To port several mobile numbers at once, one port each, use
+      `POST /ports/bulk`.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
       `emergencyAddressId` comes from `GET /emergency-addresses`.
@@ -408,6 +426,11 @@ async def asyncio(
       `dateOfBirth` is the proof instead.
     - A mobile port needs `accountType`. Send `postpaid` with the losing
       carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
+      user knows the number will stop working on the mobile phone it is in
+      now. Calls and texts to it come to your service instead, with no SIM.
+      Without it, the port is a 422 on `handsetWillStopWorking`. Any other
+      port type must not send it.
     - You must accept `consents.portingAuthority` and `consents.terms`.
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
@@ -448,7 +471,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreatePortResponse201 | Error

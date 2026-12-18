@@ -36,10 +36,12 @@ class EndUserService:
 
         Attributes:
             kind (EndUserServiceKind): What the service is. A Residential Line is `residentialLine`, read at `/residential-
-                lines/{username}`. `trunk` is a SIP trunk, read at `/trunks/{username}`.
+                lines/{username}`. A Teams Direct Routing service is `teamsDirectRouting`, read at `/teams-direct-
+                routing/{label}`. `trunk` is a SIP trunk, read at `/trunks/{username}`.
             reference (str): The reference the service's own calls take. For a data service it is
                 the service reference. For a trunk or a Residential Line it is the SIP
-                username. For a number it is the number. For an IP transit service it
+                username. For a Teams Direct Routing service it is its label. For a
+                number it is the number. For an IP transit service it
                 is the service number.
                 For a fax plan or a hosted PBX it is the id. A closed hosted PBX is not
                 listed.

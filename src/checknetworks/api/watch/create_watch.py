@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CreateWatchResponse200 | CreateWatchResponse201 | Error | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateWatchResponse200 | CreateWatchResponse201 | Error | None:
     if response.status_code == 200:
         response_200 = CreateWatchResponse200.from_dict(response.json())
 
@@ -117,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -177,7 +177,14 @@ def sync_detailed(
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
-    * a **service**, by its carrier service id or a trunk's SIP username;
+    * a **service**, by its carrier service id or a trunk's SIP username, or
+      an interconnect by its `id` (`referenceType` is `service`), for
+      `interconnect.down` and `interconnect.up`, or an IP transit service
+      by its `id`, for `service.*` and its session and link events
+      (`transit.sessionDown`, `transit.sessionUp`, `transit.linkDown`,
+      `transit.linkUp`). A data service's watch also hears
+      `service.offline` and `service.online` while your offline alerts are
+      on;
     * an **outage**, by its register reference.
 
     The reference must belong to your account. Anything else answers `404`,
@@ -194,7 +201,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]
@@ -264,7 +271,14 @@ def sync(
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
-    * a **service**, by its carrier service id or a trunk's SIP username;
+    * a **service**, by its carrier service id or a trunk's SIP username, or
+      an interconnect by its `id` (`referenceType` is `service`), for
+      `interconnect.down` and `interconnect.up`, or an IP transit service
+      by its `id`, for `service.*` and its session and link events
+      (`transit.sessionDown`, `transit.sessionUp`, `transit.linkDown`,
+      `transit.linkUp`). A data service's watch also hears
+      `service.offline` and `service.online` while your offline alerts are
+      on;
     * an **outage**, by its register reference.
 
     The reference must belong to your account. Anything else answers `404`,
@@ -281,7 +295,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateWatchResponse200 | CreateWatchResponse201 | Error
@@ -346,7 +360,14 @@ async def asyncio_detailed(
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
-    * a **service**, by its carrier service id or a trunk's SIP username;
+    * a **service**, by its carrier service id or a trunk's SIP username, or
+      an interconnect by its `id` (`referenceType` is `service`), for
+      `interconnect.down` and `interconnect.up`, or an IP transit service
+      by its `id`, for `service.*` and its session and link events
+      (`transit.sessionDown`, `transit.sessionUp`, `transit.linkDown`,
+      `transit.linkUp`). A data service's watch also hears
+      `service.offline` and `service.online` while your offline alerts are
+      on;
     * an **outage**, by its register reference.
 
     The reference must belong to your account. Anything else answers `404`,
@@ -363,7 +384,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]
@@ -433,7 +454,14 @@ async def asyncio(
 
     * an **order**, by the carrier's reference or ours;
     * a technician **appointment**, by its carrier reference;
-    * a **service**, by its carrier service id or a trunk's SIP username;
+    * a **service**, by its carrier service id or a trunk's SIP username, or
+      an interconnect by its `id` (`referenceType` is `service`), for
+      `interconnect.down` and `interconnect.up`, or an IP transit service
+      by its `id`, for `service.*` and its session and link events
+      (`transit.sessionDown`, `transit.sessionUp`, `transit.linkDown`,
+      `transit.linkUp`). A data service's watch also hears
+      `service.offline` and `service.online` while your offline alerts are
+      on;
     * an **outage**, by its register reference.
 
     The reference must belong to your account. Anything else answers `404`,
@@ -450,7 +478,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         CreateWatchResponse200 | CreateWatchResponse201 | Error

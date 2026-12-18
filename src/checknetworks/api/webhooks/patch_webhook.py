@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -48,7 +48,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | PatchWebhookResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | PatchWebhookResponse200 | None:
     if response.status_code == 200:
         response_200 = PatchWebhookResponse200.from_dict(response.json())
 
@@ -84,6 +84,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 410:
+        response_410 = Error.from_dict(response.json())
+
+
+
+        return response_410
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -118,7 +125,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | PatchWebhookResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | PatchWebhookResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -159,7 +166,9 @@ def sync_detailed(
     client that retries a request whose response it never saw must not
     silently rotate a secret it never read. With the header set, a retry of
     the exact same request replays the already-rotated secret instead of
-    minting another one. An update that does not rotate the secret runs
+    minting another one, for 24 hours. After that it answers `410`
+    `idempotency_response_expired`, and still rotates nothing. An update that does not rotate the secret
+    runs
     without the header too. Send one on every update anyway, so a client
     never has to tell them apart.
 
@@ -175,7 +184,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchWebhookResponse200]
@@ -227,7 +236,9 @@ def sync(
     client that retries a request whose response it never saw must not
     silently rotate a secret it never read. With the header set, a retry of
     the exact same request replays the already-rotated secret instead of
-    minting another one. An update that does not rotate the secret runs
+    minting another one, for 24 hours. After that it answers `410`
+    `idempotency_response_expired`, and still rotates nothing. An update that does not rotate the secret
+    runs
     without the header too. Send one on every update anyway, so a client
     never has to tell them apart.
 
@@ -243,7 +254,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchWebhookResponse200
@@ -290,7 +301,9 @@ async def asyncio_detailed(
     client that retries a request whose response it never saw must not
     silently rotate a secret it never read. With the header set, a retry of
     the exact same request replays the already-rotated secret instead of
-    minting another one. An update that does not rotate the secret runs
+    minting another one, for 24 hours. After that it answers `410`
+    `idempotency_response_expired`, and still rotates nothing. An update that does not rotate the secret
+    runs
     without the header too. Send one on every update anyway, so a client
     never has to tell them apart.
 
@@ -306,7 +319,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | PatchWebhookResponse200]
@@ -358,7 +371,9 @@ async def asyncio(
     client that retries a request whose response it never saw must not
     silently rotate a secret it never read. With the header set, a retry of
     the exact same request replays the already-rotated secret instead of
-    minting another one. An update that does not rotate the secret runs
+    minting another one, for 24 hours. After that it answers `410`
+    `idempotency_response_expired`, and still rotates nothing. An update that does not rotate the secret
+    runs
     without the header too. Send one on every update anyway, so a client
     never has to tell them apart.
 
@@ -374,7 +389,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | PatchWebhookResponse200

@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -33,7 +33,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | GetRetailInvoiceSettingsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetRetailInvoiceSettingsResponse200 | None:
     if response.status_code == 200:
         response_200 = GetRetailInvoiceSettingsResponse200.from_dict(response.json())
 
@@ -82,7 +82,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | GetRetailInvoiceSettingsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetRetailInvoiceSettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -103,14 +103,15 @@ def sync_detailed(
     Returns the settings printed on every invoice to your end users. They are
     the name and ABN you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
-    and how end users pay you outside a gateway.
+    how end users pay you outside a gateway, and whether you are registered
+    for GST.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetRetailInvoiceSettingsResponse200]
@@ -139,14 +140,15 @@ def sync(
     Returns the settings printed on every invoice to your end users. They are
     the name and ABN you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
-    and how end users pay you outside a gateway.
+    how end users pay you outside a gateway, and whether you are registered
+    for GST.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetRetailInvoiceSettingsResponse200
@@ -170,14 +172,15 @@ async def asyncio_detailed(
     Returns the settings printed on every invoice to your end users. They are
     the name and ABN you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
-    and how end users pay you outside a gateway.
+    how end users pay you outside a gateway, and whether you are registered
+    for GST.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | GetRetailInvoiceSettingsResponse200]
@@ -206,14 +209,15 @@ async def asyncio(
     Returns the settings printed on every invoice to your end users. They are
     the name and ABN you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
-    and how end users pay you outside a gateway.
+    how end users pay you outside a gateway, and whether you are registered
+    for GST.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | GetRetailInvoiceSettingsResponse200

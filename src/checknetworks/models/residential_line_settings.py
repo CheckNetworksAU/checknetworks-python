@@ -17,6 +17,8 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.conditional_forward import ConditionalForward
+  from ..models.no_answer_forward import NoAnswerForward
   from ..models.residential_line_settings_forwarding import ResidentialLineSettingsForwarding
   from ..models.residential_line_settings_international_hold_type_0 import ResidentialLineSettingsInternationalHoldType0
 
@@ -38,6 +40,19 @@ class ResidentialLineSettings:
             do_not_disturb (bool | Unset): Send every incoming call straight to voicemail.
             anonymous_reject (bool | Unset): Refuse incoming calls that withhold their number.
             call_waiting (bool | Unset): Let a second call through while the line is on a call.
+            forward_busy (ConditionalForward | Unset): A forward that applies only when the line can't take the call.
+                Forwarding every call (`forwarding`) comes first. A forward that doesn't connect leaves the caller with the
+                line's voicemail.
+            forward_no_answer (NoAnswerForward | Unset): A forward for a call the line does not answer: a ConditionalForward
+                with how long the line rings first. Forwarding every call (`forwarding`) comes first. A forward that doesn't
+                connect leaves the caller with the line's voicemail. Written out flat rather than as an allOf, which the .NET
+                client's generator reads as a circular reference.
+            forward_unreachable (ConditionalForward | Unset): A forward that applies only when the line can't take the call.
+                Forwarding every call (`forwarding`) comes first. A forward that doesn't connect leaves the caller with the
+                line's voicemail.
+            blocked_callers (list[str] | Unset): Callers this line refuses before it rings: never forwarded or sent to
+                voicemail. Send them as dialled in Australia or in international format; they are returned in E.164. Sending the
+                list replaces it. Example: ['+61412345678'].
             calling_permissions (list[CallingPermission] | Unset): The calling-permission classes applied to this line,
                 which is its call barring. `AUEmergency` and `AUFreecall` are always listed. We never bar 000 or freecall
                 numbers.
@@ -74,6 +89,10 @@ class ResidentialLineSettings:
     do_not_disturb: bool | Unset = UNSET
     anonymous_reject: bool | Unset = UNSET
     call_waiting: bool | Unset = UNSET
+    forward_busy: ConditionalForward | Unset = UNSET
+    forward_no_answer: NoAnswerForward | Unset = UNSET
+    forward_unreachable: ConditionalForward | Unset = UNSET
+    blocked_callers: list[str] | Unset = UNSET
     calling_permissions: list[CallingPermission] | Unset = UNSET
     max_international: int | None | Unset = UNSET
     international_hold: None | ResidentialLineSettingsInternationalHoldType0 | Unset = UNSET
@@ -96,6 +115,8 @@ class ResidentialLineSettings:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.conditional_forward import ConditionalForward # noqa: PLC0415
+        from ..models.no_answer_forward import NoAnswerForward # noqa: PLC0415
         from ..models.residential_line_settings_forwarding import ResidentialLineSettingsForwarding # noqa: PLC0415
         from ..models.residential_line_settings_international_hold_type_0 import ResidentialLineSettingsInternationalHoldType0 # noqa: PLC0415
         forwarding: dict[str, Any] | Unset = UNSET
@@ -107,6 +128,24 @@ class ResidentialLineSettings:
         anonymous_reject = self.anonymous_reject
 
         call_waiting = self.call_waiting
+
+        forward_busy: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.forward_busy, Unset):
+            forward_busy = self.forward_busy.to_dict()
+
+        forward_no_answer: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.forward_no_answer, Unset):
+            forward_no_answer = self.forward_no_answer.to_dict()
+
+        forward_unreachable: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.forward_unreachable, Unset):
+            forward_unreachable = self.forward_unreachable.to_dict()
+
+        blocked_callers: list[str] | Unset = UNSET
+        if not isinstance(self.blocked_callers, Unset):
+            blocked_callers = self.blocked_callers
+
+
 
         calling_permissions: list[str] | Unset = UNSET
         if not isinstance(self.calling_permissions, Unset):
@@ -201,6 +240,14 @@ class ResidentialLineSettings:
             field_dict["anonymousReject"] = anonymous_reject
         if call_waiting is not UNSET:
             field_dict["callWaiting"] = call_waiting
+        if forward_busy is not UNSET:
+            field_dict["forwardBusy"] = forward_busy
+        if forward_no_answer is not UNSET:
+            field_dict["forwardNoAnswer"] = forward_no_answer
+        if forward_unreachable is not UNSET:
+            field_dict["forwardUnreachable"] = forward_unreachable
+        if blocked_callers is not UNSET:
+            field_dict["blockedCallers"] = blocked_callers
         if calling_permissions is not UNSET:
             field_dict["callingPermissions"] = calling_permissions
         if max_international is not UNSET:
@@ -238,6 +285,8 @@ class ResidentialLineSettings:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.conditional_forward import ConditionalForward # noqa: PLC0415
+        from ..models.no_answer_forward import NoAnswerForward # noqa: PLC0415
         from ..models.residential_line_settings_forwarding import ResidentialLineSettingsForwarding # noqa: PLC0415
         from ..models.residential_line_settings_international_hold_type_0 import ResidentialLineSettingsInternationalHoldType0 # noqa: PLC0415
         d = dict(src_dict)
@@ -256,6 +305,39 @@ class ResidentialLineSettings:
         anonymous_reject = d.pop("anonymousReject", UNSET)
 
         call_waiting = d.pop("callWaiting", UNSET)
+
+        _forward_busy = d.pop("forwardBusy", UNSET)
+        forward_busy: ConditionalForward | Unset
+        if isinstance(_forward_busy,  Unset):
+            forward_busy = UNSET
+        else:
+            forward_busy = ConditionalForward.from_dict(_forward_busy)
+
+
+
+
+        _forward_no_answer = d.pop("forwardNoAnswer", UNSET)
+        forward_no_answer: NoAnswerForward | Unset
+        if isinstance(_forward_no_answer,  Unset):
+            forward_no_answer = UNSET
+        else:
+            forward_no_answer = NoAnswerForward.from_dict(_forward_no_answer)
+
+
+
+
+        _forward_unreachable = d.pop("forwardUnreachable", UNSET)
+        forward_unreachable: ConditionalForward | Unset
+        if isinstance(_forward_unreachable,  Unset):
+            forward_unreachable = UNSET
+        else:
+            forward_unreachable = ConditionalForward.from_dict(_forward_unreachable)
+
+
+
+
+        blocked_callers = cast(list[str], d.pop("blockedCallers", UNSET))
+
 
         _calling_permissions = d.pop("callingPermissions", UNSET)
         calling_permissions: list[CallingPermission] | Unset = UNSET
@@ -395,6 +477,10 @@ class ResidentialLineSettings:
             do_not_disturb=do_not_disturb,
             anonymous_reject=anonymous_reject,
             call_waiting=call_waiting,
+            forward_busy=forward_busy,
+            forward_no_answer=forward_no_answer,
+            forward_unreachable=forward_unreachable,
+            blocked_callers=blocked_callers,
             calling_permissions=calling_permissions,
             max_international=max_international,
             international_hold=international_hold,

@@ -51,8 +51,9 @@ class DidNumber:
             route_type (DidNumberRouteTypeType1 | DidNumberRouteTypeType2Type1 | DidNumberRouteTypeType3Type1 | None): How
                 incoming calls to this number are routed first. It is the first step of `routing`. Null for unrouted numbers.
                 `route_to_server` is not yet generally available.
-            route_target (None | str): The target for the first route. It is a trunk's `sipUsername`, a redirect number, a
-                SIP URI or a fax email. Null for disconnected, unrouted and composite routes.
+            route_target (None | str): The target for the first route. It is a trunk's `sipUsername`, a Teams Direct Routing
+                service's `label`, a redirect number, a SIP URI, a fax email or a voicemail mailbox's first address. Null for
+                disconnected, unrouted and composite routes.
             routing_steps (int): How many routes the number's chain has. That counts the first route and its failovers. 0
                 for an unrouted number. Example: 1.
             has_advanced_routing (bool): True when the chain has a failover, or its first route is time of day or
@@ -86,17 +87,18 @@ class DidNumber:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks and residential lines count as one kind, so a trunk and a line cannot share one
-                either. A port in takes one too, kept for the port. The list's `externalRef` filter matches it exactly. Set it
-                on create or with PATCH, on create only for a port in, or on an SMS sender request when you ask for the sender.
-                Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
+                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
+                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
+                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
                 null to clear it. An empty object when none is set. Example: {'costCentre': 'BNE-04', 'salesRep': 'jlee'}.
             trunk_type (DidNumberTrunkTypeType1 | DidNumberTrunkTypeType2Type1 | DidNumberTrunkTypeType3Type1 | None |
                 Unset): On a `trunk` route, where to find `routeTarget`. `trunk` is at `GET /trunks/{username}`.
-                `residentialLine` is at `GET /residential-lines/{username}`. Null on every other route.
+                `residentialLine` is at `GET /residential-lines/{username}`. `teamsDirectRouting` is at `GET /teams-direct-
+                routing/{label}`. Null on every other route.
             product_sku (None | str | Unset): The hosting product the number's type bills against. Your price for it is the
                 row with this `productSku` on `GET /account/pricing`. Null when we have no hosting product for the type.
                 Example: HOST_AU_GEOGRAPHIC.

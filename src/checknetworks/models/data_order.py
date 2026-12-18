@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.data_order_ipv_4_type import check_data_order_ipv_4_type
+from ..models.data_order_ipv_4_type import DataOrderIpv4Type
 from ..models.data_order_network import check_data_order_network
 from ..models.data_order_network import DataOrderNetwork
 from ..models.data_order_ntd_type_type_1 import check_data_order_ntd_type_type_1
@@ -47,9 +49,9 @@ class DataOrder:
 
         Attributes:
             id (str | Unset): The order ID. This is the carrier's ID, or a Check Networks PND for an order the carrier does
-                not have yet. That is an order waiting for your appointment or port (see `actionRequired`), or an NBN order
-                awaiting Check Networks validation (see `statusReason`). The PND keeps finding the order after the carrier gives
-                it an ID. Example: ORD010258996360.
+                not have yet. That is an order waiting for your provisioning request, appointment or port (see
+                `actionRequired`), or an NBN order awaiting Check Networks validation (see `statusReason`). The PND keeps
+                finding the order after the carrier gives it an ID. Example: ORD010258996360.
             href (str | Unset): Link to this order on the Check Networks API.
             type_ (DataOrderType | Unset): What the order does. Example: Connect.
             status (DataOrderStatus | Unset): Where the order has got to. "InProgress" covers everything still moving,
@@ -59,7 +61,8 @@ class DataOrder:
                 needed from you. We correct and resubmit the order. It ends Failed only if we cannot place it. For an order
                 waiting for you, this says what it needs (see `actionRequired`). Null otherwise.
             action_required (DataOrderActionRequiredType0 | None | Unset): What an order waiting for you needs, or null.
-                Nothing has been sent to the carrier. Answer it with `PATCH /data/orders/{orderId}`.
+                Nothing has been sent to the carrier. Answer an appointment or port with `PATCH /data/orders/{orderId}`, and a
+                provisioning request with the provisioning call for the order.
             preferred_appointment_date (datetime.date | None | Unset): The first day you would like a technician, as you
                 placed the order.
             network (DataOrderNetwork | Unset): The network delivering the service. Example: nbn.
@@ -87,6 +90,11 @@ class DataOrder:
             restoration_sla_sku (None | str | Unset): The restoration SLA ordered, for NBN. Null for the standard one.
             addons (list[DataOrderAddonsItem] | Unset): The add-ons sold with the service.
             static_ip (bool | Unset): Whether a static IPv4 address was ordered.
+            ipv_4_type (DataOrderIpv4Type | Unset): The IPv4 type ordered: `cgnat`, `dynamic` (public) or `static`. A
+                service ordered with `dynamic` starts on CGNAT and changes once we approve it; `ipv4Request` on the service says
+                where that stands. Example: cgnat.
+            routed_subnet (bool | Unset): Whether a routed IPv4 /29 was ordered with it. It is added, and its monthly charge
+                starts, once the service is live. The service's `routedSubnet` then names it.
             ipv6 (bool | None | Unset): Whether IPv6 was ordered. Null where the order does not say.
             price (DataOrderPriceType0 | None | Unset): The monthly charge and the one-off charges the order will start. It
                 adds the plan and each add-on times its quantity, at your prices. Null for a key without `billing:read`, or
@@ -130,6 +138,8 @@ class DataOrder:
     restoration_sla_sku: None | str | Unset = UNSET
     addons: list[DataOrderAddonsItem] | Unset = UNSET
     static_ip: bool | Unset = UNSET
+    ipv_4_type: DataOrderIpv4Type | Unset = UNSET
+    routed_subnet: bool | Unset = UNSET
     ipv6: bool | None | Unset = UNSET
     price: DataOrderPriceType0 | None | Unset = UNSET
     contacts: list[DataOrderContactsType0Item] | None | Unset = UNSET
@@ -309,6 +319,13 @@ class DataOrder:
 
         static_ip = self.static_ip
 
+        ipv_4_type: str | Unset = UNSET
+        if not isinstance(self.ipv_4_type, Unset):
+            ipv_4_type = self.ipv_4_type
+
+
+        routed_subnet = self.routed_subnet
+
         ipv6: bool | None | Unset
         if isinstance(self.ipv6, Unset):
             ipv6 = UNSET
@@ -426,6 +443,10 @@ class DataOrder:
             field_dict["addons"] = addons
         if static_ip is not UNSET:
             field_dict["staticIp"] = static_ip
+        if ipv_4_type is not UNSET:
+            field_dict["ipv4Type"] = ipv_4_type
+        if routed_subnet is not UNSET:
+            field_dict["routedSubnet"] = routed_subnet
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
         if price is not UNSET:
@@ -758,6 +779,18 @@ class DataOrder:
 
         static_ip = d.pop("staticIp", UNSET)
 
+        _ipv_4_type = d.pop("ipv4Type", UNSET)
+        ipv_4_type: DataOrderIpv4Type | Unset
+        if isinstance(_ipv_4_type,  Unset):
+            ipv_4_type = UNSET
+        else:
+            ipv_4_type = check_data_order_ipv_4_type(_ipv_4_type)
+
+
+
+
+        routed_subnet = d.pop("routedSubnet", UNSET)
+
         def _parse_ipv6(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -903,6 +936,8 @@ class DataOrder:
             restoration_sla_sku=restoration_sla_sku,
             addons=addons,
             static_ip=static_ip,
+            ipv_4_type=ipv_4_type,
+            routed_subnet=routed_subnet,
             ipv6=ipv6,
             price=price,
             contacts=contacts,

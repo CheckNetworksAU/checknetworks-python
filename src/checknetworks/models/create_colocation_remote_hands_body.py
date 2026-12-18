@@ -28,10 +28,13 @@ class CreateColocationRemoteHandsBody:
         Attributes:
             description (str): The work needed at the rack.
             priority (CreateColocationRemoteHandsBodyPriority | Unset):  Default: 'normal'.
+            accept_charge (bool | Unset): Accept your listed remote-hands rate, the answer's `priceExGst`, for this request.
+                Only when your price books set one: otherwise `422`. Default: False.
      """
 
     description: str
     priority: CreateColocationRemoteHandsBodyPriority | Unset = 'normal'
+    accept_charge: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -46,6 +49,8 @@ class CreateColocationRemoteHandsBody:
             priority = self.priority
 
 
+        accept_charge = self.accept_charge
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,6 +59,8 @@ class CreateColocationRemoteHandsBody:
         })
         if priority is not UNSET:
             field_dict["priority"] = priority
+        if accept_charge is not UNSET:
+            field_dict["acceptCharge"] = accept_charge
 
         return field_dict
 
@@ -74,9 +81,12 @@ class CreateColocationRemoteHandsBody:
 
 
 
+        accept_charge = d.pop("acceptCharge", UNSET)
+
         create_colocation_remote_hands_body = cls(
             description=description,
             priority=priority,
+            accept_charge=accept_charge,
         )
 
 

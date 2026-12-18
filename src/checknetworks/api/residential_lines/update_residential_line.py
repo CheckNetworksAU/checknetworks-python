@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Error | UpdateResidentialLineResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | UpdateResidentialLineResponse200 | None:
     if response.status_code == 200:
         response_200 = UpdateResidentialLineResponse200.from_dict(response.json())
 
@@ -110,7 +110,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Error | UpdateResidentialLineResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | UpdateResidentialLineResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -151,18 +151,37 @@ def sync_detailed(
     plan has no price for the line. This is a link on our side only: nothing
     changes on the line itself.
 
-    A request that sends none of the four is a 422. When one part is
-    refused, nothing changes.
+    `name`, `forcePrivateCli` and `defaultState` change the line as its
+    portal page does.
+
+    `number` makes another of your numbers the line's number. We move it onto
+    the line and send its calls there, and it becomes the line's
+    `defaultCallerId`. A line's caller ID is always the number on the line,
+    so `defaultCallerId` cannot be sent: it is a 422. The number must be one
+    of your active numbers, not on another residential line, and not a 13 or
+    1300 number. A spare number with no emergency address takes the address
+    of the line's current number. The number the line had leaves the line in
+    the same change. It goes back to your spare numbers, routed to
+    Disconnected. It is still yours and still billed, with its emergency
+    address. Release it when you no longer need it.
+
+    `recordingEnabled` orders or cancels call recording on the line, as on a
+    trunk: the same monthly charge and the same acknowledgement.
+
+    A line we have cancelled reads as `cancelled`, and this answers 422.
+
+    A request that sends none of these is a 422. When one part is refused,
+    nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody): `plan` is required unless the request sends
-            `externalRef`, `metadata` or `endUser`.
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends another of
+            these fields.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateResidentialLineResponse200]
@@ -214,18 +233,37 @@ def sync(
     plan has no price for the line. This is a link on our side only: nothing
     changes on the line itself.
 
-    A request that sends none of the four is a 422. When one part is
-    refused, nothing changes.
+    `name`, `forcePrivateCli` and `defaultState` change the line as its
+    portal page does.
+
+    `number` makes another of your numbers the line's number. We move it onto
+    the line and send its calls there, and it becomes the line's
+    `defaultCallerId`. A line's caller ID is always the number on the line,
+    so `defaultCallerId` cannot be sent: it is a 422. The number must be one
+    of your active numbers, not on another residential line, and not a 13 or
+    1300 number. A spare number with no emergency address takes the address
+    of the line's current number. The number the line had leaves the line in
+    the same change. It goes back to your spare numbers, routed to
+    Disconnected. It is still yours and still billed, with its emergency
+    address. Release it when you no longer need it.
+
+    `recordingEnabled` orders or cancels call recording on the line, as on a
+    trunk: the same monthly charge and the same acknowledgement.
+
+    A line we have cancelled reads as `cancelled`, and this answers 422.
+
+    A request that sends none of these is a 422. When one part is refused,
+    nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody): `plan` is required unless the request sends
-            `externalRef`, `metadata` or `endUser`.
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends another of
+            these fields.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateResidentialLineResponse200
@@ -272,18 +310,37 @@ async def asyncio_detailed(
     plan has no price for the line. This is a link on our side only: nothing
     changes on the line itself.
 
-    A request that sends none of the four is a 422. When one part is
-    refused, nothing changes.
+    `name`, `forcePrivateCli` and `defaultState` change the line as its
+    portal page does.
+
+    `number` makes another of your numbers the line's number. We move it onto
+    the line and send its calls there, and it becomes the line's
+    `defaultCallerId`. A line's caller ID is always the number on the line,
+    so `defaultCallerId` cannot be sent: it is a 422. The number must be one
+    of your active numbers, not on another residential line, and not a 13 or
+    1300 number. A spare number with no emergency address takes the address
+    of the line's current number. The number the line had leaves the line in
+    the same change. It goes back to your spare numbers, routed to
+    Disconnected. It is still yours and still billed, with its emergency
+    address. Release it when you no longer need it.
+
+    `recordingEnabled` orders or cancels call recording on the line, as on a
+    trunk: the same monthly charge and the same acknowledgement.
+
+    A line we have cancelled reads as `cancelled`, and this answers 422.
+
+    A request that sends none of these is a 422. When one part is refused,
+    nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody): `plan` is required unless the request sends
-            `externalRef`, `metadata` or `endUser`.
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends another of
+            these fields.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Error | UpdateResidentialLineResponse200]
@@ -335,18 +392,37 @@ async def asyncio(
     plan has no price for the line. This is a link on our side only: nothing
     changes on the line itself.
 
-    A request that sends none of the four is a 422. When one part is
-    refused, nothing changes.
+    `name`, `forcePrivateCli` and `defaultState` change the line as its
+    portal page does.
+
+    `number` makes another of your numbers the line's number. We move it onto
+    the line and send its calls there, and it becomes the line's
+    `defaultCallerId`. A line's caller ID is always the number on the line,
+    so `defaultCallerId` cannot be sent: it is a 422. The number must be one
+    of your active numbers, not on another residential line, and not a 13 or
+    1300 number. A spare number with no emergency address takes the address
+    of the line's current number. The number the line had leaves the line in
+    the same change. It goes back to your spare numbers, routed to
+    Disconnected. It is still yours and still billed, with its emergency
+    address. Release it when you no longer need it.
+
+    `recordingEnabled` orders or cancels call recording on the line, as on a
+    trunk: the same monthly charge and the same acknowledgement.
+
+    A line we have cancelled reads as `cancelled`, and this answers 422.
+
+    A request that sends none of these is a 422. When one part is refused,
+    nothing changes.
 
     Args:
         username (str):
         idempotency_key (str | Unset):
-        body (UpdateResidentialLineBody): `plan` is required unless the request sends
-            `externalRef`, `metadata` or `endUser`.
+        body (UpdateResidentialLineBody): `plan` is required unless the request sends another of
+            these fields.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Error | UpdateResidentialLineResponse200
