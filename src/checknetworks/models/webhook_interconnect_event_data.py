@@ -29,8 +29,8 @@ class WebhookInterconnectEventData:
         Attributes:
             interconnect_id (UUID): The interconnect, as `GET /data/interconnects/{interconnectId}` reads it. Watch it by
                 this id with `POST /watch`.
-            name (str): The interconnect as the portal names it: "Interconnect" and the first eight characters of its id.
-                Example: Interconnect 5d2a9c4e.
+            name (str): The interconnect as the portal names it: the name we gave it, such as "BNE-IC-01", or "Interconnect"
+                and the first eight characters of its id when it has none. Example: Interconnect 5d2a9c4e.
             port_state (WebhookInterconnectEventDataPortState): The port's state now: `down` on `interconnect.down`, `up` on
                 `interconnect.up`. The same value as `portState` on the interconnect.
             live_handoff_services (int): How many live layer 2 handoff services are on the port. A suspended service is not

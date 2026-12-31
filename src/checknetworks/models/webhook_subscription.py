@@ -49,10 +49,13 @@ class WebhookSubscription:
                 attempts over about 8.6 hours. While the endpoint is disabled, we still record events as `dead` deliveries with
                 zero attempts. We do not drop them. Re-enable with a PATCH once your endpoint is healthy, then replay dead
                 deliveries to catch up.
+            brand (None | Unset | UUID): The one brand whose events the endpoint gets, by its id from `GET /brands`. Null
+                for an endpoint that gets every event.
             filters (WebhookFilters | Unset): Limits an endpoint to some services or end users. We send an event about a
                 service when its service is in `serviceIds` or its end user is in `endUserIds`. We send an event about no
-                service or end user, such as an invoice or a ticket, only when the endpoint names its type in `events`. `*` does
-                not cover it. Empty lists, or no filters, mean every event the endpoint takes.
+                service or end user, such as an invoice, only when the endpoint names its type in `events`. `*` does not cover
+                it. A ticket's events are about its end user, never its service, so a ticket with no end user counts as an event
+                about neither. Empty lists, or no filters, mean every event the endpoint takes.
             consecutive_failures (int | Unset): Dead deliveries in a row. We disable the endpoint automatically at 20. The
                 count resets to zero on a successful delivery or a re-enable. The dead deliveries themselves stay in the
                 delivery history.
@@ -73,6 +76,7 @@ class WebhookSubscription:
     url: str
     events: list[WebhookEventType]
     is_active: bool
+    brand: None | Unset | UUID = UNSET
     filters: WebhookFilters | Unset = UNSET
     consecutive_failures: int | Unset = UNSET
     disabled_at: datetime.datetime | None | Unset = UNSET
@@ -102,6 +106,14 @@ class WebhookSubscription:
 
 
         is_active = self.is_active
+
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         filters: dict[str, Any] | Unset = UNSET
         if not isinstance(self.filters, Unset):
@@ -172,6 +184,8 @@ class WebhookSubscription:
             "events": events,
             "isActive": is_active,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if filters is not UNSET:
             field_dict["filters"] = filters
         if consecutive_failures is not UNSET:
@@ -217,6 +231,26 @@ class WebhookSubscription:
 
 
         is_active = d.pop("isActive")
+
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                brand_type_0 = UUID(data)
+
+
+
+                return brand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
 
         _filters = d.pop("filters", UNSET)
         filters: WebhookFilters | Unset
@@ -375,6 +409,7 @@ class WebhookSubscription:
             url=url,
             events=events,
             is_active=is_active,
+            brand=brand,
             filters=filters,
             consecutive_failures=consecutive_failures,
             disabled_at=disabled_at,

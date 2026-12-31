@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostWebhooksBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/webhooks",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -136,6 +144,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostWebhooksBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostWebhooksResponse201]:
@@ -160,6 +169,9 @@ def sync_detailed(
     or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
 
+    An endpoint registered by a key for one brand, or with `brand`, gets only
+    the events about that brand. Any other endpoint gets every event.
+
     A key limited to one end user registers an endpoint for that end user.
     It gets only that end user's SMS and fax events, and their numbers'
     Microsoft Teams link changes. Its `events` may list only `sms.received`,
@@ -170,6 +182,7 @@ def sync_detailed(
     for them.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostWebhooksBody):
 
@@ -184,6 +197,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -198,6 +212,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostWebhooksBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostWebhooksResponse201 | None:
@@ -222,6 +237,9 @@ def sync(
     or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
 
+    An endpoint registered by a key for one brand, or with `brand`, gets only
+    the events about that brand. Any other endpoint gets every event.
+
     A key limited to one end user registers an endpoint for that end user.
     It gets only that end user's SMS and fax events, and their numbers'
     Microsoft Teams link changes. Its `events` may list only `sms.received`,
@@ -232,6 +250,7 @@ def sync(
     for them.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostWebhooksBody):
 
@@ -247,6 +266,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -255,6 +275,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostWebhooksBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostWebhooksResponse201]:
@@ -279,6 +300,9 @@ async def asyncio_detailed(
     or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
 
+    An endpoint registered by a key for one brand, or with `brand`, gets only
+    the events about that brand. Any other endpoint gets every event.
+
     A key limited to one end user registers an endpoint for that end user.
     It gets only that end user's SMS and fax events, and their numbers'
     Microsoft Teams link changes. Its `events` may list only `sms.received`,
@@ -289,6 +313,7 @@ async def asyncio_detailed(
     for them.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostWebhooksBody):
 
@@ -303,6 +328,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -317,6 +343,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostWebhooksBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostWebhooksResponse201 | None:
@@ -341,6 +368,9 @@ async def asyncio(
     or get a new secret with `rotateSecret`. We check this before the
     25-endpoint limit.
 
+    An endpoint registered by a key for one brand, or with `brand`, gets only
+    the events about that brand. Any other endpoint gets every event.
+
     A key limited to one end user registers an endpoint for that end user.
     It gets only that end user's SMS and fax events, and their numbers'
     Microsoft Teams link changes. Its `events` may list only `sms.received`,
@@ -351,6 +381,7 @@ async def asyncio(
     for them.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostWebhooksBody):
 
@@ -366,6 +397,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

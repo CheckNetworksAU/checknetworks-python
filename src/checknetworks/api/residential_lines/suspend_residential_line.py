@@ -18,6 +18,8 @@ from typing import cast
 def _get_kwargs(
     username: str,
     *,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -29,11 +31,20 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/residential-lines/{username}/suspend".format(username=quote(str(username), safe=""),),
+        "params": params,
     }
 
 
@@ -70,6 +81,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_404
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
 
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
@@ -118,6 +136,8 @@ def sync_detailed(
     username: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SuspendResidentialLineResponse200]:
@@ -137,8 +157,17 @@ def sync_detailed(
     as it stands. The line then reads `status: suspended` and, when you
     suspended it, `suspendedBy: account`.
 
+    With `forNonPayment=true`, a line whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case open, or an application
+    waiting for you, answers `409` unless they have accepted an offer that
+    includes a temporary suspension or you send `endUserRequested=true`. That
+    offer never allows one with `forNonPayment=true`.
+
     Args:
         username (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -152,6 +181,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         username=username,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -166,6 +197,8 @@ def sync(
     username: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SuspendResidentialLineResponse200 | None:
@@ -185,8 +218,17 @@ def sync(
     as it stands. The line then reads `status: suspended` and, when you
     suspended it, `suspendedBy: account`.
 
+    With `forNonPayment=true`, a line whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case open, or an application
+    waiting for you, answers `409` unless they have accepted an offer that
+    includes a temporary suspension or you send `endUserRequested=true`. That
+    offer never allows one with `forNonPayment=true`.
+
     Args:
         username (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -201,6 +243,8 @@ def sync(
     return sync_detailed(
         username=username,
 client=client,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -209,6 +253,8 @@ async def asyncio_detailed(
     username: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SuspendResidentialLineResponse200]:
@@ -228,8 +274,17 @@ async def asyncio_detailed(
     as it stands. The line then reads `status: suspended` and, when you
     suspended it, `suspendedBy: account`.
 
+    With `forNonPayment=true`, a line whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case open, or an application
+    waiting for you, answers `409` unless they have accepted an offer that
+    includes a temporary suspension or you send `endUserRequested=true`. That
+    offer never allows one with `forNonPayment=true`.
+
     Args:
         username (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -243,6 +298,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         username=username,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -257,6 +314,8 @@ async def asyncio(
     username: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SuspendResidentialLineResponse200 | None:
@@ -276,8 +335,17 @@ async def asyncio(
     as it stands. The line then reads `status: suspended` and, when you
     suspended it, `suspendedBy: account`.
 
+    With `forNonPayment=true`, a line whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case open, or an application
+    waiting for you, answers `409` unless they have accepted an offer that
+    includes a temporary suspension or you send `endUserRequested=true`. That
+    offer never allows one with `forNonPayment=true`.
+
     Args:
         username (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -292,6 +360,8 @@ async def asyncio(
     return (await asyncio_detailed(
         username=username,
 client=client,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -45,9 +45,11 @@ class WebhookVoiceHoldEventData:
     """ 
         Attributes:
             hold_type (WebhookVoiceHoldEventDataHoldType): `spendVelocity` and `callingPattern` pause the account's new
-                outbound calls until we release the hold. `internationalCap` refuses one trunk's international calls until we
-                release it. `dailySpendCap` refuses one trunk's outbound calls, all but 000 and 1800, until midnight Brisbane
-                time or until you release it or raise the cap.
+                outbound calls until we release the hold. `accountSecurity` does the same when someone else may have access to
+                the account, until we have called a contact you have on file. `internationalCap` refuses one trunk's
+                international calls until we release it. `dailySpendCap` refuses one trunk's outbound calls, all but 000 and
+                1800, until midnight Brisbane time or until you release it or raise the cap. `internationalDailySpendCap` does
+                the same for one trunk's international calls alone.
             service_type (None | WebhookVoiceHoldEventDataServiceTypeType1 | WebhookVoiceHoldEventDataServiceTypeType2Type1
                 | WebhookVoiceHoldEventDataServiceTypeType3Type1): `voice` for a trunk's hold. Null for an account hold.
             service_id (None | str): The trunk's `sipUsername`. Null for an account hold. Example: trunk123456.
@@ -57,10 +59,10 @@ class WebhookVoiceHoldEventData:
             threshold (None | str): The cap the hold tripped at, as a string in `unit`. Example: 50.00.
             measured (None | str): What the trunk had used when the hold tripped, in `unit`. Example: 50.12.
             window_seconds (int | None): The rolling window the figure was measured over. Null for a daily cap, which is
-                measured since midnight Brisbane time.
+                measured since midnight Brisbane time, and for `accountSecurity`, which measures nothing.
             tripped_at (datetime.datetime | None):
-            releases_at (datetime.datetime | None): When a `dailySpendCap` hold lifts by itself. Null for the others, which
-                we release.
+            releases_at (datetime.datetime | None): When a `dailySpendCap` or `internationalDailySpendCap` hold lifts by
+                itself. Null for the others, which we release.
             released_at (datetime.datetime | None): When the hold lifted, on `voice.hold.released`.
             release_reason (None | WebhookVoiceHoldEventDataReleaseReasonType1 |
                 WebhookVoiceHoldEventDataReleaseReasonType2Type1 | WebhookVoiceHoldEventDataReleaseReasonType3Type1): On

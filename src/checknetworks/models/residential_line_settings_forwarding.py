@@ -29,8 +29,8 @@ class ResidentialLineSettingsForwarding:
             destination (None | str | Unset): The number calls are forwarded to, 6 to 15 digits. Required to turn forwarding
                 on. Null while forwarding is off. An Australian number comes back in national form (`0412345678`, `131234`,
                 `1300123456`) however it was sent; another country's number comes back in international form without `0011`
-                (`64211234567`). It is never 000, 112 or 106, in any form (`0061000`, `1831112`). That is a `422`, "Calls can’t
-                be diverted to an emergency number (000, 112 or 106)." Example: 0412345678.
+                (`64211234567`). It is never 000, 112, 106 or 111, in any form (`0061000`, `1831112`, `64111`). That is a `422`,
+                "Calls can’t be diverted to an emergency number." Example: 0412345678.
      """
 
     enabled: bool | Unset = UNSET

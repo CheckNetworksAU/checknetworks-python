@@ -24,6 +24,7 @@ def _get_kwargs(
     external_ref: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -45,6 +46,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -127,6 +130,7 @@ def sync_detailed(
     external_ref: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEnterpriseEthernetOrdersResponse200]:
     """ List your Enterprise Ethernet orders
@@ -143,6 +147,7 @@ def sync_detailed(
         external_ref (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,6 +164,7 @@ quote_id=quote_id,
 external_ref=external_ref,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -176,6 +182,7 @@ def sync(
     external_ref: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEnterpriseEthernetOrdersResponse200 | None:
     """ List your Enterprise Ethernet orders
@@ -192,6 +199,7 @@ def sync(
         external_ref (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,6 +217,7 @@ quote_id=quote_id,
 external_ref=external_ref,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -220,6 +229,7 @@ async def asyncio_detailed(
     external_ref: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEnterpriseEthernetOrdersResponse200]:
     """ List your Enterprise Ethernet orders
@@ -236,6 +246,7 @@ async def asyncio_detailed(
         external_ref (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -252,6 +263,7 @@ quote_id=quote_id,
 external_ref=external_ref,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -269,6 +281,7 @@ async def asyncio(
     external_ref: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEnterpriseEthernetOrdersResponse200 | None:
     """ List your Enterprise Ethernet orders
@@ -285,6 +298,7 @@ async def asyncio(
         external_ref (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -302,5 +316,6 @@ quote_id=quote_id,
 external_ref=external_ref,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

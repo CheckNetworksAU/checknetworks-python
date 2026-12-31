@@ -8,6 +8,18 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.hardship_case_contact_preference_type_1 import check_hardship_case_contact_preference_type_1
+from ..models.hardship_case_contact_preference_type_1 import HardshipCaseContactPreferenceType1
+from ..models.hardship_case_contact_preference_type_2_type_1 import check_hardship_case_contact_preference_type_2_type_1
+from ..models.hardship_case_contact_preference_type_2_type_1 import HardshipCaseContactPreferenceType2Type1
+from ..models.hardship_case_contact_preference_type_3_type_1 import check_hardship_case_contact_preference_type_3_type_1
+from ..models.hardship_case_contact_preference_type_3_type_1 import HardshipCaseContactPreferenceType3Type1
+from ..models.hardship_case_end_reason_type_1 import check_hardship_case_end_reason_type_1
+from ..models.hardship_case_end_reason_type_1 import HardshipCaseEndReasonType1
+from ..models.hardship_case_end_reason_type_2_type_1 import check_hardship_case_end_reason_type_2_type_1
+from ..models.hardship_case_end_reason_type_2_type_1 import HardshipCaseEndReasonType2Type1
+from ..models.hardship_case_end_reason_type_3_type_1 import check_hardship_case_end_reason_type_3_type_1
+from ..models.hardship_case_end_reason_type_3_type_1 import HardshipCaseEndReasonType3Type1
 from ..models.hardship_case_status import check_hardship_case_status
 from ..models.hardship_case_status import HardshipCaseStatus
 from ..models.hardship_case_type import check_hardship_case_type
@@ -17,6 +29,10 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.hardship_case_instalments_item import HardshipCaseInstalmentsItem
+  from ..models.hardship_offer import HardshipOffer
+  from ..models.hardship_review import HardshipReview
 
 
 
@@ -35,8 +51,11 @@ class HardshipCase:
             id (UUID): The case's public id, as `/end-users/{endUser}/hardship/{caseId}` takes it.
             type_ (HardshipCaseType):
             end_user (str):
-            status (HardshipCaseStatus): `proposed` is an application under assessment. `active` is an arrangement in force.
+            status (HardshipCaseStatus): `proposed` is an application under assessment. `offered` is one you approved,
+                waiting for the end user to accept or decline your offer. `active` is an arrangement in force.
             options (list[str]): The assistance agreed, from the options you offer at `/retail/hardship-options`.
+            reference (str | Unset): The reference in every notice we send the end user about the case. Example:
+                FH-3F9A12C7.
             end_user_name (None | str | Unset):
             pause_autopay (bool | Unset): Whether automatic payments are paused while the case is open.
             opened_at (datetime.datetime | None | Unset):
@@ -47,11 +66,25 @@ class HardshipCase:
                 days on your calendar.
             assessed_at (datetime.datetime | None | Unset):
             closed_at (datetime.datetime | None | Unset):
+            closed_reason (None | str | Unset): Why it was declined or closed. The end user is told the reason for a
+                decline.
+            end_reason (HardshipCaseEndReasonType1 | HardshipCaseEndReasonType2Type1 | HardshipCaseEndReasonType3Type1 |
+                None | Unset): How the arrangement ended. `not_kept` is one you ended that way, or that passed its end date with
+                an instalment unpaid. You must then take the steps in `creditAction` before you restrict, suspend or disconnect
+                them.
             reason (None | str | Unset):
             notes (None | str | Unset):
-            instalment_amount (None | str | Unset): On a payment plan, each instalment.
+            contact_preference (HardshipCaseContactPreferenceType1 | HardshipCaseContactPreferenceType2Type1 |
+                HardshipCaseContactPreferenceType3Type1 | None | Unset): How the end user would like to be contacted about the
+                case. Null when they didn't say, or when it is not to be used. If they have a safety record, contact them the
+                way agreed in it.
+            contact_time (None | str | Unset): A good time to contact them, in their words. Example: Weekday mornings.
+            instalment_amount (None | str | Unset): Each instalment, when they are all the same amount.
             instalment_count (int | None | Unset):
             relief_amount (None | str | Unset): Fee or debt relief agreed.
+            instalments (list[HardshipCaseInstalmentsItem] | Unset): The instalments of the terms in force, in date order.
+            offer (HardshipOffer | None | Unset): The offer waiting for the end user's answer, if there is one.
+            review (HardshipReview | None | Unset): The latest review of the arrangement, if there has been one.
             currency (str | Unset):  Example: AUD.
      """
 
@@ -60,6 +93,7 @@ class HardshipCase:
     end_user: str
     status: HardshipCaseStatus
     options: list[str]
+    reference: str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
     pause_autopay: bool | Unset = UNSET
     opened_at: datetime.datetime | None | Unset = UNSET
@@ -69,11 +103,18 @@ class HardshipCase:
     assessment_due_at: datetime.datetime | None | Unset = UNSET
     assessed_at: datetime.datetime | None | Unset = UNSET
     closed_at: datetime.datetime | None | Unset = UNSET
+    closed_reason: None | str | Unset = UNSET
+    end_reason: HardshipCaseEndReasonType1 | HardshipCaseEndReasonType2Type1 | HardshipCaseEndReasonType3Type1 | None | Unset = UNSET
     reason: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
+    contact_preference: HardshipCaseContactPreferenceType1 | HardshipCaseContactPreferenceType2Type1 | HardshipCaseContactPreferenceType3Type1 | None | Unset = UNSET
+    contact_time: None | str | Unset = UNSET
     instalment_amount: None | str | Unset = UNSET
     instalment_count: int | None | Unset = UNSET
     relief_amount: None | str | Unset = UNSET
+    instalments: list[HardshipCaseInstalmentsItem] | Unset = UNSET
+    offer: HardshipOffer | None | Unset = UNSET
+    review: HardshipReview | None | Unset = UNSET
     currency: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -82,6 +123,9 @@ class HardshipCase:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.hardship_case_instalments_item import HardshipCaseInstalmentsItem # noqa: PLC0415
+        from ..models.hardship_offer import HardshipOffer # noqa: PLC0415
+        from ..models.hardship_review import HardshipReview # noqa: PLC0415
         id = str(self.id)
 
         type_: str = self.type_
@@ -93,6 +137,8 @@ class HardshipCase:
         options = self.options
 
 
+
+        reference = self.reference
 
         end_user_name: None | str | Unset
         if isinstance(self.end_user_name, Unset):
@@ -158,6 +204,24 @@ class HardshipCase:
         else:
             closed_at = self.closed_at
 
+        closed_reason: None | str | Unset
+        if isinstance(self.closed_reason, Unset):
+            closed_reason = UNSET
+        else:
+            closed_reason = self.closed_reason
+
+        end_reason: None | str | Unset
+        if isinstance(self.end_reason, Unset):
+            end_reason = UNSET
+        elif isinstance(self.end_reason, str):
+            end_reason = self.end_reason
+        elif isinstance(self.end_reason, str):
+            end_reason = self.end_reason
+        elif isinstance(self.end_reason, str):
+            end_reason = self.end_reason
+        else:
+            end_reason = self.end_reason
+
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
             reason = UNSET
@@ -169,6 +233,24 @@ class HardshipCase:
             notes = UNSET
         else:
             notes = self.notes
+
+        contact_preference: None | str | Unset
+        if isinstance(self.contact_preference, Unset):
+            contact_preference = UNSET
+        elif isinstance(self.contact_preference, str):
+            contact_preference = self.contact_preference
+        elif isinstance(self.contact_preference, str):
+            contact_preference = self.contact_preference
+        elif isinstance(self.contact_preference, str):
+            contact_preference = self.contact_preference
+        else:
+            contact_preference = self.contact_preference
+
+        contact_time: None | str | Unset
+        if isinstance(self.contact_time, Unset):
+            contact_time = UNSET
+        else:
+            contact_time = self.contact_time
 
         instalment_amount: None | str | Unset
         if isinstance(self.instalment_amount, Unset):
@@ -188,6 +270,31 @@ class HardshipCase:
         else:
             relief_amount = self.relief_amount
 
+        instalments: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.instalments, Unset):
+            instalments = []
+            for instalments_item_data in self.instalments:
+                instalments_item = instalments_item_data.to_dict()
+                instalments.append(instalments_item)
+
+
+
+        offer: dict[str, Any] | None | Unset
+        if isinstance(self.offer, Unset):
+            offer = UNSET
+        elif isinstance(self.offer, HardshipOffer):
+            offer = self.offer.to_dict()
+        else:
+            offer = self.offer
+
+        review: dict[str, Any] | None | Unset
+        if isinstance(self.review, Unset):
+            review = UNSET
+        elif isinstance(self.review, HardshipReview):
+            review = self.review.to_dict()
+        else:
+            review = self.review
+
         currency = self.currency
 
 
@@ -200,6 +307,8 @@ class HardshipCase:
             "status": status,
             "options": options,
         })
+        if reference is not UNSET:
+            field_dict["reference"] = reference
         if end_user_name is not UNSET:
             field_dict["endUserName"] = end_user_name
         if pause_autopay is not UNSET:
@@ -218,16 +327,30 @@ class HardshipCase:
             field_dict["assessedAt"] = assessed_at
         if closed_at is not UNSET:
             field_dict["closedAt"] = closed_at
+        if closed_reason is not UNSET:
+            field_dict["closedReason"] = closed_reason
+        if end_reason is not UNSET:
+            field_dict["endReason"] = end_reason
         if reason is not UNSET:
             field_dict["reason"] = reason
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if contact_preference is not UNSET:
+            field_dict["contactPreference"] = contact_preference
+        if contact_time is not UNSET:
+            field_dict["contactTime"] = contact_time
         if instalment_amount is not UNSET:
             field_dict["instalmentAmount"] = instalment_amount
         if instalment_count is not UNSET:
             field_dict["instalmentCount"] = instalment_count
         if relief_amount is not UNSET:
             field_dict["reliefAmount"] = relief_amount
+        if instalments is not UNSET:
+            field_dict["instalments"] = instalments
+        if offer is not UNSET:
+            field_dict["offer"] = offer
+        if review is not UNSET:
+            field_dict["review"] = review
         if currency is not UNSET:
             field_dict["currency"] = currency
 
@@ -237,6 +360,9 @@ class HardshipCase:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.hardship_case_instalments_item import HardshipCaseInstalmentsItem # noqa: PLC0415
+        from ..models.hardship_offer import HardshipOffer # noqa: PLC0415
+        from ..models.hardship_review import HardshipReview # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -257,6 +383,8 @@ class HardshipCase:
 
         options = cast(list[str], d.pop("options"))
 
+
+        reference = d.pop("reference", UNSET)
 
         def _parse_end_user_name(data: object) -> None | str | Unset:
             if data is None:
@@ -410,6 +538,56 @@ class HardshipCase:
         closed_at = _parse_closed_at(d.pop("closedAt", UNSET))
 
 
+        def _parse_closed_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        closed_reason = _parse_closed_reason(d.pop("closedReason", UNSET))
+
+
+        def _parse_end_reason(data: object) -> HardshipCaseEndReasonType1 | HardshipCaseEndReasonType2Type1 | HardshipCaseEndReasonType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                end_reason_type_1 = check_hardship_case_end_reason_type_1(data)
+
+
+
+                return end_reason_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                end_reason_type_2_type_1 = check_hardship_case_end_reason_type_2_type_1(data)
+
+
+
+                return end_reason_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                end_reason_type_3_type_1 = check_hardship_case_end_reason_type_3_type_1(data)
+
+
+
+                return end_reason_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(HardshipCaseEndReasonType1 | HardshipCaseEndReasonType2Type1 | HardshipCaseEndReasonType3Type1 | None | Unset, data)
+
+        end_reason = _parse_end_reason(d.pop("endReason", UNSET))
+
+
         def _parse_reason(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -428,6 +606,56 @@ class HardshipCase:
             return cast(None | str | Unset, data)
 
         notes = _parse_notes(d.pop("notes", UNSET))
+
+
+        def _parse_contact_preference(data: object) -> HardshipCaseContactPreferenceType1 | HardshipCaseContactPreferenceType2Type1 | HardshipCaseContactPreferenceType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contact_preference_type_1 = check_hardship_case_contact_preference_type_1(data)
+
+
+
+                return contact_preference_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contact_preference_type_2_type_1 = check_hardship_case_contact_preference_type_2_type_1(data)
+
+
+
+                return contact_preference_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                contact_preference_type_3_type_1 = check_hardship_case_contact_preference_type_3_type_1(data)
+
+
+
+                return contact_preference_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(HardshipCaseContactPreferenceType1 | HardshipCaseContactPreferenceType2Type1 | HardshipCaseContactPreferenceType3Type1 | None | Unset, data)
+
+        contact_preference = _parse_contact_preference(d.pop("contactPreference", UNSET))
+
+
+        def _parse_contact_time(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_time = _parse_contact_time(d.pop("contactTime", UNSET))
 
 
         def _parse_instalment_amount(data: object) -> None | str | Unset:
@@ -460,6 +688,58 @@ class HardshipCase:
         relief_amount = _parse_relief_amount(d.pop("reliefAmount", UNSET))
 
 
+        _instalments = d.pop("instalments", UNSET)
+        instalments: list[HardshipCaseInstalmentsItem] | Unset = UNSET
+        if _instalments is not UNSET:
+            instalments = []
+            for instalments_item_data in _instalments:
+                instalments_item = HardshipCaseInstalmentsItem.from_dict(instalments_item_data)
+
+
+
+                instalments.append(instalments_item)
+
+
+        def _parse_offer(data: object) -> HardshipOffer | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                offer_type_0 = HardshipOffer.from_dict(data)
+
+
+
+                return offer_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(HardshipOffer | None | Unset, data)
+
+        offer = _parse_offer(d.pop("offer", UNSET))
+
+
+        def _parse_review(data: object) -> HardshipReview | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                review_type_0 = HardshipReview.from_dict(data)
+
+
+
+                return review_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(HardshipReview | None | Unset, data)
+
+        review = _parse_review(d.pop("review", UNSET))
+
+
         currency = d.pop("currency", UNSET)
 
         hardship_case = cls(
@@ -468,6 +748,7 @@ class HardshipCase:
             end_user=end_user,
             status=status,
             options=options,
+            reference=reference,
             end_user_name=end_user_name,
             pause_autopay=pause_autopay,
             opened_at=opened_at,
@@ -477,11 +758,18 @@ class HardshipCase:
             assessment_due_at=assessment_due_at,
             assessed_at=assessed_at,
             closed_at=closed_at,
+            closed_reason=closed_reason,
+            end_reason=end_reason,
             reason=reason,
             notes=notes,
+            contact_preference=contact_preference,
+            contact_time=contact_time,
             instalment_amount=instalment_amount,
             instalment_count=instalment_count,
             relief_amount=relief_amount,
+            instalments=instalments,
+            offer=offer,
+            review=review,
             currency=currency,
         )
 

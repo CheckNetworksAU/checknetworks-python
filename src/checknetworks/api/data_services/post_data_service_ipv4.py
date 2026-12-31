@@ -157,7 +157,8 @@ def sync_detailed(
     `cgnat` gives the service an address of the new type, and the live
     session reconnects with it. Between `dynamic` and `static` the address
     and the session stay. Static starts its charge today. Leaving static
-    stops it today, and removes a routed /29 and its charge too.
+    stops it today, removes every routed IPv4 block and its charge too, and
+    withdraws a routed IPv4 request still waiting for our approval.
 
     A change to `dynamic` answers `pending`: it waits for our approval, and
     the service keeps its type until then. Once we approve it a `cgnat`
@@ -238,7 +239,8 @@ def sync(
     `cgnat` gives the service an address of the new type, and the live
     session reconnects with it. Between `dynamic` and `static` the address
     and the session stay. Static starts its charge today. Leaving static
-    stops it today, and removes a routed /29 and its charge too.
+    stops it today, removes every routed IPv4 block and its charge too, and
+    withdraws a routed IPv4 request still waiting for our approval.
 
     A change to `dynamic` answers `pending`: it waits for our approval, and
     the service keeps its type until then. Once we approve it a `cgnat`
@@ -314,7 +316,8 @@ async def asyncio_detailed(
     `cgnat` gives the service an address of the new type, and the live
     session reconnects with it. Between `dynamic` and `static` the address
     and the session stay. Static starts its charge today. Leaving static
-    stops it today, and removes a routed /29 and its charge too.
+    stops it today, removes every routed IPv4 block and its charge too, and
+    withdraws a routed IPv4 request still waiting for our approval.
 
     A change to `dynamic` answers `pending`: it waits for our approval, and
     the service keeps its type until then. Once we approve it a `cgnat`
@@ -395,7 +398,8 @@ async def asyncio(
     `cgnat` gives the service an address of the new type, and the live
     session reconnects with it. Between `dynamic` and `static` the address
     and the session stay. Static starts its charge today. Leaving static
-    stops it today, and removes a routed /29 and its charge too.
+    stops it today, removes every routed IPv4 block and its charge too, and
+    withdraws a routed IPv4 request still waiting for our approval.
 
     A change to `dynamic` answers `pending`: it waits for our approval, and
     the service keeps its type until then. Once we approve it a `cgnat`

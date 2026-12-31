@@ -29,6 +29,7 @@ def _get_kwargs(
     changed_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -64,6 +65,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -157,6 +160,7 @@ def sync_detailed(
     changed_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetUsageSummaryResponse200]:
     """ Get Usage and Charges per Service
@@ -202,6 +206,7 @@ def sync_detailed(
         changed_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -222,6 +227,7 @@ end_user=end_user,
 changed_since=changed_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -243,6 +249,7 @@ def sync(
     changed_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetUsageSummaryResponse200 | None:
     """ Get Usage and Charges per Service
@@ -288,6 +295,7 @@ def sync(
         changed_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -309,6 +317,7 @@ end_user=end_user,
 changed_since=changed_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -324,6 +333,7 @@ async def asyncio_detailed(
     changed_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetUsageSummaryResponse200]:
     """ Get Usage and Charges per Service
@@ -369,6 +379,7 @@ async def asyncio_detailed(
         changed_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -389,6 +400,7 @@ end_user=end_user,
 changed_since=changed_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -410,6 +422,7 @@ async def asyncio(
     changed_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetUsageSummaryResponse200 | None:
     """ Get Usage and Charges per Service
@@ -455,6 +468,7 @@ async def asyncio(
         changed_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -476,5 +490,6 @@ end_user=end_user,
 changed_since=changed_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

@@ -115,7 +115,8 @@ def sync_detailed(
     """ Get a Support Ticket
 
      Returns the ticket with its public conversation thread, oldest message
-    first. Internal Check Networks notes are never included.
+    first. Internal notes are never included, neither ours nor the ones your
+    team adds in the portal.
 
     Args:
         ticket_ref (str):
@@ -149,7 +150,8 @@ def sync(
     """ Get a Support Ticket
 
      Returns the ticket with its public conversation thread, oldest message
-    first. Internal Check Networks notes are never included.
+    first. Internal notes are never included, neither ours nor the ones your
+    team adds in the portal.
 
     Args:
         ticket_ref (str):
@@ -178,7 +180,8 @@ async def asyncio_detailed(
     """ Get a Support Ticket
 
      Returns the ticket with its public conversation thread, oldest message
-    first. Internal Check Networks notes are never included.
+    first. Internal notes are never included, neither ours nor the ones your
+    team adds in the portal.
 
     Args:
         ticket_ref (str):
@@ -212,7 +215,8 @@ async def asyncio(
     """ Get a Support Ticket
 
      Returns the ticket with its public conversation thread, oldest message
-    first. Internal Check Networks notes are never included.
+    first. Internal notes are never included, neither ours nor the ones your
+    team adds in the portal.
 
     Args:
         ticket_ref (str):

@@ -141,10 +141,22 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchTicketComplaintResponse200]:
-    """ Change a Complaint's Urgency
+    """ Change a Complaint's Urgency, Billing Error or Record
 
-     Sets or clears the complaint's urgency, which moves its resolution
-    deadline. A ticket that is not a complaint is `409`.
+     Send any of the fields. `representativeName`, `representativeContact`,
+    `investigation`, `agreedActions` and `cause` are the record you must keep
+    of your end user's complaint: one you leave out stays, and `null` clears
+    it. You can change them after it closes. On a complaint about us they are
+    `409`.
+
+    Send `billingError` to say whether the complaint is about a billing error,
+    with `billingPeriodEnd` when you know it. That sets `billingErrorDueAt`
+    and never moves the resolution deadline. Send `urgent` to set or clear the
+    complaint's urgency, which moves its resolution
+    deadline. Sent as urgent with no `urgentReason`, a complaint that is
+    already urgent keeps the reason it has. Clearing the urgency clears the
+    reason too, so a safety complaint is then shown to your end user's other
+    logins and to your partners. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -181,10 +193,22 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchTicketComplaintResponse200 | None:
-    """ Change a Complaint's Urgency
+    """ Change a Complaint's Urgency, Billing Error or Record
 
-     Sets or clears the complaint's urgency, which moves its resolution
-    deadline. A ticket that is not a complaint is `409`.
+     Send any of the fields. `representativeName`, `representativeContact`,
+    `investigation`, `agreedActions` and `cause` are the record you must keep
+    of your end user's complaint: one you leave out stays, and `null` clears
+    it. You can change them after it closes. On a complaint about us they are
+    `409`.
+
+    Send `billingError` to say whether the complaint is about a billing error,
+    with `billingPeriodEnd` when you know it. That sets `billingErrorDueAt`
+    and never moves the resolution deadline. Send `urgent` to set or clear the
+    complaint's urgency, which moves its resolution
+    deadline. Sent as urgent with no `urgentReason`, a complaint that is
+    already urgent keeps the reason it has. Clearing the urgency clears the
+    reason too, so a safety complaint is then shown to your end user's other
+    logins and to your partners. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -216,10 +240,22 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PatchTicketComplaintResponse200]:
-    """ Change a Complaint's Urgency
+    """ Change a Complaint's Urgency, Billing Error or Record
 
-     Sets or clears the complaint's urgency, which moves its resolution
-    deadline. A ticket that is not a complaint is `409`.
+     Send any of the fields. `representativeName`, `representativeContact`,
+    `investigation`, `agreedActions` and `cause` are the record you must keep
+    of your end user's complaint: one you leave out stays, and `null` clears
+    it. You can change them after it closes. On a complaint about us they are
+    `409`.
+
+    Send `billingError` to say whether the complaint is about a billing error,
+    with `billingPeriodEnd` when you know it. That sets `billingErrorDueAt`
+    and never moves the resolution deadline. Send `urgent` to set or clear the
+    complaint's urgency, which moves its resolution
+    deadline. Sent as urgent with no `urgentReason`, a complaint that is
+    already urgent keeps the reason it has. Clearing the urgency clears the
+    reason too, so a safety complaint is then shown to your end user's other
+    logins and to your partners. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
@@ -256,10 +292,22 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PatchTicketComplaintResponse200 | None:
-    """ Change a Complaint's Urgency
+    """ Change a Complaint's Urgency, Billing Error or Record
 
-     Sets or clears the complaint's urgency, which moves its resolution
-    deadline. A ticket that is not a complaint is `409`.
+     Send any of the fields. `representativeName`, `representativeContact`,
+    `investigation`, `agreedActions` and `cause` are the record you must keep
+    of your end user's complaint: one you leave out stays, and `null` clears
+    it. You can change them after it closes. On a complaint about us they are
+    `409`.
+
+    Send `billingError` to say whether the complaint is about a billing error,
+    with `billingPeriodEnd` when you know it. That sets `billingErrorDueAt`
+    and never moves the resolution deadline. Send `urgent` to set or clear the
+    complaint's urgency, which moves its resolution
+    deadline. Sent as urgent with no `urgentReason`, a complaint that is
+    already urgent keeps the reason it has. Clearing the urgency clears the
+    reason too, so a safety complaint is then shown to your end user's other
+    logins and to your partners. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):

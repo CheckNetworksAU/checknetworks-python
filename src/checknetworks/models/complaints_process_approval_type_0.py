@@ -25,11 +25,15 @@ class ComplaintsProcessApprovalType0:
     """ Null until approved, and again after a summary change.
 
         Attributes:
+            most_senior_executive (bool): Whether the approval says this person is your most senior executive
+                responsible for complaints handling (s7(2)). False on an approval
+                recorded before we asked: record it again before you next publish.
             name (None | str):
             title (None | str):
             approved_at (datetime.datetime | None):
      """
 
+    most_senior_executive: bool
     name: None | str
     title: None | str
     approved_at: datetime.datetime | None
@@ -40,6 +44,8 @@ class ComplaintsProcessApprovalType0:
 
 
     def to_dict(self) -> dict[str, Any]:
+        most_senior_executive = self.most_senior_executive
+
         name: None | str
         name = self.name
 
@@ -56,6 +62,7 @@ class ComplaintsProcessApprovalType0:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "mostSeniorExecutive": most_senior_executive,
             "name": name,
             "title": title,
             "approvedAt": approved_at,
@@ -68,6 +75,8 @@ class ComplaintsProcessApprovalType0:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        most_senior_executive = d.pop("mostSeniorExecutive")
+
         def _parse_name(data: object) -> None | str:
             if data is None:
                 return data
@@ -103,6 +112,7 @@ class ComplaintsProcessApprovalType0:
 
 
         complaints_process_approval_type_0 = cls(
+            most_senior_executive=most_senior_executive,
             name=name,
             title=title,
             approved_at=approved_at,

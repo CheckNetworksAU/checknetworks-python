@@ -103,11 +103,15 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns how much of the monthly spend limit you set on an end user is
-    used this month. You get the limit, the amount spent so far with and
+    used this billing period, `periodStart` to `periodEnd`. That is the
+    calendar month, or runs from their billing day when that is not the 1st.
+    `month` is the month `periodStart` is in. You get the limit, the amount spent so far with and
     without GST, the per cent, and the alert tiers already reached. The
-    amount spent is the end user's Next Bill Estimate. Their spend alert
-    emails and your portal show the same figure. Once the month's invoice is
-    issued, the estimate starts again from nothing.
+    amount spent is the end user's next invoice so far, calls, SMS and other
+    usage included, worked out every hour (`workedOutAt`). `usageExcluded` is
+    true while some usage has no price yet. Their spend alert emails and your
+    portal show the same figure. Once the period's invoice is issued, the
+    estimate starts again from nothing.
 
     An end user with no limit answers `result: null`. Set the limit on the
     end user. `endUser.spendThreshold` tells you as each tier is reached.
@@ -146,11 +150,15 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns how much of the monthly spend limit you set on an end user is
-    used this month. You get the limit, the amount spent so far with and
+    used this billing period, `periodStart` to `periodEnd`. That is the
+    calendar month, or runs from their billing day when that is not the 1st.
+    `month` is the month `periodStart` is in. You get the limit, the amount spent so far with and
     without GST, the per cent, and the alert tiers already reached. The
-    amount spent is the end user's Next Bill Estimate. Their spend alert
-    emails and your portal show the same figure. Once the month's invoice is
-    issued, the estimate starts again from nothing.
+    amount spent is the end user's next invoice so far, calls, SMS and other
+    usage included, worked out every hour (`workedOutAt`). `usageExcluded` is
+    true while some usage has no price yet. Their spend alert emails and your
+    portal show the same figure. Once the period's invoice is issued, the
+    estimate starts again from nothing.
 
     An end user with no limit answers `result: null`. Set the limit on the
     end user. `endUser.spendThreshold` tells you as each tier is reached.
@@ -184,11 +192,15 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns how much of the monthly spend limit you set on an end user is
-    used this month. You get the limit, the amount spent so far with and
+    used this billing period, `periodStart` to `periodEnd`. That is the
+    calendar month, or runs from their billing day when that is not the 1st.
+    `month` is the month `periodStart` is in. You get the limit, the amount spent so far with and
     without GST, the per cent, and the alert tiers already reached. The
-    amount spent is the end user's Next Bill Estimate. Their spend alert
-    emails and your portal show the same figure. Once the month's invoice is
-    issued, the estimate starts again from nothing.
+    amount spent is the end user's next invoice so far, calls, SMS and other
+    usage included, worked out every hour (`workedOutAt`). `usageExcluded` is
+    true while some usage has no price yet. Their spend alert emails and your
+    portal show the same figure. Once the period's invoice is issued, the
+    estimate starts again from nothing.
 
     An end user with no limit answers `result: null`. Set the limit on the
     end user. `endUser.spendThreshold` tells you as each tier is reached.
@@ -227,11 +239,15 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns how much of the monthly spend limit you set on an end user is
-    used this month. You get the limit, the amount spent so far with and
+    used this billing period, `periodStart` to `periodEnd`. That is the
+    calendar month, or runs from their billing day when that is not the 1st.
+    `month` is the month `periodStart` is in. You get the limit, the amount spent so far with and
     without GST, the per cent, and the alert tiers already reached. The
-    amount spent is the end user's Next Bill Estimate. Their spend alert
-    emails and your portal show the same figure. Once the month's invoice is
-    issued, the estimate starts again from nothing.
+    amount spent is the end user's next invoice so far, calls, SMS and other
+    usage included, worked out every hour (`workedOutAt`). `usageExcluded` is
+    true while some usage has no price yet. Their spend alert emails and your
+    portal show the same figure. Once the period's invoice is issued, the
+    estimate starts again from nothing.
 
     An end user with no limit answers `result: null`. Set the limit on the
     end user. `endUser.spendThreshold` tells you as each tier is reached.

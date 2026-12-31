@@ -29,6 +29,7 @@ def _get_kwargs(
     to: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -60,6 +61,8 @@ def _get_kwargs(
     params["cursor"] = cursor
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -159,6 +162,7 @@ def sync_detailed(
     to: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListFaxesResponse200]:
     """ List Faxes
@@ -183,6 +187,7 @@ def sync_detailed(
         to (str | Unset):  Example: 2026-11-01.
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -202,6 +207,7 @@ from_=from_,
 to=to,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -222,6 +228,7 @@ def sync(
     to: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListFaxesResponse200 | None:
     """ List Faxes
@@ -246,6 +253,7 @@ def sync(
         to (str | Unset):  Example: 2026-11-01.
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -266,6 +274,7 @@ from_=from_,
 to=to,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -280,6 +289,7 @@ async def asyncio_detailed(
     to: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListFaxesResponse200]:
     """ List Faxes
@@ -304,6 +314,7 @@ async def asyncio_detailed(
         to (str | Unset):  Example: 2026-11-01.
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -323,6 +334,7 @@ from_=from_,
 to=to,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -343,6 +355,7 @@ async def asyncio(
     to: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListFaxesResponse200 | None:
     """ List Faxes
@@ -367,6 +380,7 @@ async def asyncio(
         to (str | Unset):  Example: 2026-11-01.
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -387,5 +401,6 @@ from_=from_,
 to=to,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )).parsed

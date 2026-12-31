@@ -162,7 +162,8 @@ def sync_detailed(
     API Calls panel on the API Keys page. A call refused for its key is listed
     too. That covers a revoked key, a missing scope, and an address not on the
     key's allowlist. A call with no valid token belongs to no account, so it is
-    not listed.
+    not listed. A key without `safety:read` doesn't get calls to the family
+    violence safety endpoints.
 
     Each entry is a summary only. It never holds the request or response body,
     the query string or a header. Page with `page`, or follow `nextCursor` by
@@ -233,7 +234,8 @@ def sync(
     API Calls panel on the API Keys page. A call refused for its key is listed
     too. That covers a revoked key, a missing scope, and an address not on the
     key's allowlist. A call with no valid token belongs to no account, so it is
-    not listed.
+    not listed. A key without `safety:read` doesn't get calls to the family
+    violence safety endpoints.
 
     Each entry is a summary only. It never holds the request or response body,
     the query string or a header. Page with `page`, or follow `nextCursor` by
@@ -299,7 +301,8 @@ async def asyncio_detailed(
     API Calls panel on the API Keys page. A call refused for its key is listed
     too. That covers a revoked key, a missing scope, and an address not on the
     key's allowlist. A call with no valid token belongs to no account, so it is
-    not listed.
+    not listed. A key without `safety:read` doesn't get calls to the family
+    violence safety endpoints.
 
     Each entry is a summary only. It never holds the request or response body,
     the query string or a header. Page with `page`, or follow `nextCursor` by
@@ -370,7 +373,8 @@ async def asyncio(
     API Calls panel on the API Keys page. A call refused for its key is listed
     too. That covers a revoked key, a missing scope, and an address not on the
     key's allowlist. A call with no valid token belongs to no account, so it is
-    not listed.
+    not listed. A key without `safety:read` doesn't get calls to the family
+    violence safety endpoints.
 
     Each entry is a summary only. It never holds the request or response body,
     the query string or a header. Page with `page`, or follow `nextCursor` by

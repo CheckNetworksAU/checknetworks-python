@@ -39,6 +39,9 @@ class Interconnect:
         Attributes:
             id (UUID): The interconnect. Every call names it `interconnectId`: the layer 2 destinations and provisioning
                 calls too, where the older `interconnectRef` and `handoff` are kept for compatibility.
+            name (str): The interconnect's name, as the portal and the `interconnect.down` and `interconnect.up` webhooks
+                show it: the name we gave the port, such as `BNE-IC-01`, or `Interconnect` and the first 8 characters of its
+                `id` when it has none. Example: BNE-IC-01.
             status (InterconnectStatus): `commissioning` until we have set the port up, `active` once services can be
                 ordered on it, `disabled` once it is closed.
             mode (InterconnectMode): `single`: one tag per service on the port. `per_poi`: one tag per POI, with the
@@ -62,6 +65,7 @@ class Interconnect:
      """
 
     id: UUID
+    name: str
     status: InterconnectStatus
     mode: InterconnectMode
     port_state: InterconnectPortState
@@ -83,6 +87,8 @@ class Interconnect:
         from ..models.interconnect_reserved_tags_item import InterconnectReservedTagsItem # noqa: PLC0415
         from ..models.interconnect_tags_in_use_item import InterconnectTagsInUseItem # noqa: PLC0415
         id = str(self.id)
+
+        name = self.name
 
         status: str = self.status
 
@@ -136,6 +142,7 @@ class Interconnect:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "id": id,
+            "name": name,
             "status": status,
             "mode": mode,
             "portState": port_state,
@@ -166,6 +173,8 @@ class Interconnect:
 
 
 
+
+        name = d.pop("name")
 
         status = check_interconnect_status(d.pop("status"))
 
@@ -246,6 +255,7 @@ class Interconnect:
 
         interconnect = cls(
             id=id,
+            name=name,
             status=status,
             mode=mode,
             port_state=port_state,

@@ -39,8 +39,8 @@ class AddEndUserChargeBody:
             starts_on (datetime.date): The start date (recurring) or the date of the charge (once-off).
             ends_on (datetime.date | None | Unset): Recurring only. The last day it bills.
             billing (AddEndUserChargeBodyBillingType1 | AddEndUserChargeBodyBillingType2Type1 |
-                AddEndUserChargeBodyBillingType3Type1 | None | Unset): Recurring only. Required when `startsOn` is in an earlier
-                month.
+                AddEndUserChargeBodyBillingType3Type1 | None | Unset): Recurring only. Required when `startsOn` is before the
+                end user's current billing period.
             bill_from (datetime.date | None | Unset): With `billing` `later`, the first day to bill from. Not before
                 `startsOn`.
      """

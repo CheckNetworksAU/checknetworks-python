@@ -161,7 +161,8 @@ def sync_detailed(
     landline) in a country added to the integration. A premium-rate, shared-cost, personal or freephone
     number never is. |
     | 422 | `cap_reached` | The integration has sent its `monthlyCap` this month. |
-    | 422 | `sender_blocked` | The integration's sender may not send now. |
+    | 422 | `sender_blocked` | The integration's sender may not send now, or, for a voice code, the
+    number it calls from may not call. One reason is that it is on the Do Not Carry List. |
     | 422 | `credit_hold` | A voice code while your account's voice calls are on hold under its spend
     controls. |
     | 422 | `not_available` | Voice codes are not available, or no shared number is set for SMS codes. |
@@ -237,7 +238,8 @@ def sync(
     landline) in a country added to the integration. A premium-rate, shared-cost, personal or freephone
     number never is. |
     | 422 | `cap_reached` | The integration has sent its `monthlyCap` this month. |
-    | 422 | `sender_blocked` | The integration's sender may not send now. |
+    | 422 | `sender_blocked` | The integration's sender may not send now, or, for a voice code, the
+    number it calls from may not call. One reason is that it is on the Do Not Carry List. |
     | 422 | `credit_hold` | A voice code while your account's voice calls are on hold under its spend
     controls. |
     | 422 | `not_available` | Voice codes are not available, or no shared number is set for SMS codes. |
@@ -308,7 +310,8 @@ async def asyncio_detailed(
     landline) in a country added to the integration. A premium-rate, shared-cost, personal or freephone
     number never is. |
     | 422 | `cap_reached` | The integration has sent its `monthlyCap` this month. |
-    | 422 | `sender_blocked` | The integration's sender may not send now. |
+    | 422 | `sender_blocked` | The integration's sender may not send now, or, for a voice code, the
+    number it calls from may not call. One reason is that it is on the Do Not Carry List. |
     | 422 | `credit_hold` | A voice code while your account's voice calls are on hold under its spend
     controls. |
     | 422 | `not_available` | Voice codes are not available, or no shared number is set for SMS codes. |
@@ -384,7 +387,8 @@ async def asyncio(
     landline) in a country added to the integration. A premium-rate, shared-cost, personal or freephone
     number never is. |
     | 422 | `cap_reached` | The integration has sent its `monthlyCap` this month. |
-    | 422 | `sender_blocked` | The integration's sender may not send now. |
+    | 422 | `sender_blocked` | The integration's sender may not send now, or, for a voice code, the
+    number it calls from may not call. One reason is that it is on the Do Not Carry List. |
     | 422 | `credit_hold` | A voice code while your account's voice calls are on hold under its spend
     controls. |
     | 422 | `not_available` | Voice codes are not available, or no shared number is set for SMS codes. |

@@ -25,25 +25,29 @@ T = TypeVar("T", bound="EndUserSpend")
 
 @_attrs_define
 class EndUserSpend:
-    """ An end user's spend this month against the monthly spend limit you set on them. Spent is their Next Bill Estimate so
-    far, with GST. Their spend alerts and your portal show the same figure. The limit is an alert only. Nothing is
-    stopped when it is reached.
+    """ An end user's spend this billing period against the monthly spend limit you set on them. The period is the calendar
+    month, or runs from their billing day when that is not the 1st. Spent is their next invoice so far, usage included,
+    with GST. It is worked out every hour. Their spend alerts and your portal show the same figure. The limit is an
+    alert only. Nothing is stopped when it is reached.
 
         Attributes:
             end_user (str): The end user's number. Example: SA123456.
-            month (str): The calendar month, in the billing time zone (Australia/Brisbane). Example: 2026-11.
+            month (str): The month `periodStart` is in. Example: 2026-11.
             limit (str): The monthly spend limit, in dollars, GST-inclusive. Example: 100.00.
-            spent_ex_gst (str): Spent so far this month without GST, in dollars. Example: 77.27.
+            spent_ex_gst (str): Spent so far this period without GST, in dollars. Example: 77.27.
             spent_gst (str):  Example: 7.73.
             spent_inc_gst (str): Spent so far with GST. We compare this figure with `limit`. Example: 85.00.
             currency (str):  Example: AUD.
             percent (int): Whole per cent of the limit spent, rounded down. Example: 85.
             tiers_reached (list[EndUserSpendTiersReachedItem]): The alert tiers (50, 85 and 100 per cent) reached this
-                month. Example: [50, 85].
-            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate. The figure is
-                their services and charges only.
-            period_start (datetime.date | Unset):  Example: 2026-11-01.
-            period_end (datetime.date | Unset):  Example: 2026-11-30.
+                period. Example: [50, 85].
+            usage_excluded (bool): Some usage has no price yet, such as a call to a number your prices don't cover, and is
+                not in the amount spent.
+            worked_out_at (datetime.datetime): When we worked out the amount spent. We do it every hour. Example:
+                2026-11-20T09:10:00+10:00.
+            period_start (datetime.date | Unset): The first day of their billing period, in the time zone they are billed
+                in. Example: 2026-11-01.
+            period_end (datetime.date | Unset): The last day of their billing period. Example: 2026-11-30.
      """
 
     end_user: str
@@ -56,6 +60,7 @@ class EndUserSpend:
     percent: int
     tiers_reached: list[EndUserSpendTiersReachedItem]
     usage_excluded: bool
+    worked_out_at: datetime.datetime
     period_start: datetime.date | Unset = UNSET
     period_end: datetime.date | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -90,6 +95,8 @@ class EndUserSpend:
 
         usage_excluded = self.usage_excluded
 
+        worked_out_at = self.worked_out_at.isoformat()
+
         period_start: str | Unset = UNSET
         if not isinstance(self.period_start, Unset):
             period_start = self.period_start.isoformat()
@@ -112,6 +119,7 @@ class EndUserSpend:
             "percent": percent,
             "tiersReached": tiers_reached,
             "usageExcluded": usage_excluded,
+            "workedOutAt": worked_out_at,
         })
         if period_start is not UNSET:
             field_dict["periodStart"] = period_start
@@ -153,6 +161,11 @@ class EndUserSpend:
 
         usage_excluded = d.pop("usageExcluded")
 
+        worked_out_at = datetime.datetime.fromisoformat(d.pop("workedOutAt"))
+
+
+
+
         _period_start = d.pop("periodStart", UNSET)
         period_start: datetime.date | Unset
         if isinstance(_period_start,  Unset):
@@ -184,6 +197,7 @@ class EndUserSpend:
             percent=percent,
             tiers_reached=tiers_reached,
             usage_excluded=usage_excluded,
+            worked_out_at=worked_out_at,
             period_start=period_start,
             period_end=period_end,
         )

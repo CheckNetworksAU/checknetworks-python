@@ -98,8 +98,8 @@ def sync_detailed(
 
     The answer shows which key and account answered, the scopes the token
     carries, and the address we saw you call from. It also shows whether the
-    key's IP allowlist is on, which environment answered and when the token
-    expires.
+    key's IP allowlist is on, which environment answered, when the token
+    expires and which release is running.
 
     A token from a revoked client, or one issued before its secret was
     rotated, is refused here as on every other endpoint, with `403`.
@@ -137,8 +137,8 @@ def sync(
 
     The answer shows which key and account answered, the scopes the token
     carries, and the address we saw you call from. It also shows whether the
-    key's IP allowlist is on, which environment answered and when the token
-    expires.
+    key's IP allowlist is on, which environment answered, when the token
+    expires and which release is running.
 
     A token from a revoked client, or one issued before its secret was
     rotated, is refused here as on every other endpoint, with `403`.
@@ -171,8 +171,8 @@ async def asyncio_detailed(
 
     The answer shows which key and account answered, the scopes the token
     carries, and the address we saw you call from. It also shows whether the
-    key's IP allowlist is on, which environment answered and when the token
-    expires.
+    key's IP allowlist is on, which environment answered, when the token
+    expires and which release is running.
 
     A token from a revoked client, or one issued before its secret was
     rotated, is refused here as on every other endpoint, with `403`.
@@ -210,8 +210,8 @@ async def asyncio(
 
     The answer shows which key and account answered, the scopes the token
     carries, and the address we saw you call from. It also shows whether the
-    key's IP allowlist is on, which environment answered and when the token
-    expires.
+    key's IP allowlist is on, which environment answered, when the token
+    expires and which release is running.
 
     A token from a revoked client, or one issued before its secret was
     rotated, is refused here as on every other endpoint, with `403`.

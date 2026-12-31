@@ -28,6 +28,7 @@ def _get_kwargs(
     status: list[GetTicketsStatusItem] | Unset = UNSET,
     category: list[TicketCategory] | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    partner: str | Unset = UNSET,
     is_complaint: GetTicketsIsComplaint | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -38,6 +39,7 @@ def _get_kwargs(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -68,6 +70,8 @@ def _get_kwargs(
 
     params["endUser"] = end_user
 
+    params["partner"] = partner
+
     json_is_complaint: str | Unset = UNSET
     if not isinstance(is_complaint, Unset):
         json_is_complaint = is_complaint
@@ -95,6 +99,8 @@ def _get_kwargs(
     params["createdFrom"] = created_from
 
     params["createdTo"] = created_to
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -189,6 +195,7 @@ def sync_detailed(
     status: list[GetTicketsStatusItem] | Unset = UNSET,
     category: list[TicketCategory] | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    partner: str | Unset = UNSET,
     is_complaint: GetTicketsIsComplaint | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -199,6 +206,7 @@ def sync_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetTicketsResponse200]:
     """ List Support Tickets
@@ -216,6 +224,7 @@ def sync_detailed(
         status (list[GetTicketsStatusItem] | Unset):
         category (list[TicketCategory] | Unset):
         end_user (str | Unset):  Example: 100042.
+        partner (str | Unset):  Example: 3f2b8c1e-6d47-4b0a-9a51-7c2e5d8f9b10.
         is_complaint (GetTicketsIsComplaint | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -226,6 +235,7 @@ def sync_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -240,6 +250,7 @@ def sync_detailed(
         status=status,
 category=category,
 end_user=end_user,
+partner=partner,
 is_complaint=is_complaint,
 page=page,
 per_page=per_page,
@@ -250,6 +261,7 @@ external_ref=external_ref,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -265,6 +277,7 @@ def sync(
     status: list[GetTicketsStatusItem] | Unset = UNSET,
     category: list[TicketCategory] | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    partner: str | Unset = UNSET,
     is_complaint: GetTicketsIsComplaint | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -275,6 +288,7 @@ def sync(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetTicketsResponse200 | None:
     """ List Support Tickets
@@ -292,6 +306,7 @@ def sync(
         status (list[GetTicketsStatusItem] | Unset):
         category (list[TicketCategory] | Unset):
         end_user (str | Unset):  Example: 100042.
+        partner (str | Unset):  Example: 3f2b8c1e-6d47-4b0a-9a51-7c2e5d8f9b10.
         is_complaint (GetTicketsIsComplaint | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -302,6 +317,7 @@ def sync(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -317,6 +333,7 @@ def sync(
 status=status,
 category=category,
 end_user=end_user,
+partner=partner,
 is_complaint=is_complaint,
 page=page,
 per_page=per_page,
@@ -327,6 +344,7 @@ external_ref=external_ref,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     ).parsed
 
@@ -336,6 +354,7 @@ async def asyncio_detailed(
     status: list[GetTicketsStatusItem] | Unset = UNSET,
     category: list[TicketCategory] | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    partner: str | Unset = UNSET,
     is_complaint: GetTicketsIsComplaint | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -346,6 +365,7 @@ async def asyncio_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetTicketsResponse200]:
     """ List Support Tickets
@@ -363,6 +383,7 @@ async def asyncio_detailed(
         status (list[GetTicketsStatusItem] | Unset):
         category (list[TicketCategory] | Unset):
         end_user (str | Unset):  Example: 100042.
+        partner (str | Unset):  Example: 3f2b8c1e-6d47-4b0a-9a51-7c2e5d8f9b10.
         is_complaint (GetTicketsIsComplaint | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -373,6 +394,7 @@ async def asyncio_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -387,6 +409,7 @@ async def asyncio_detailed(
         status=status,
 category=category,
 end_user=end_user,
+partner=partner,
 is_complaint=is_complaint,
 page=page,
 per_page=per_page,
@@ -397,6 +420,7 @@ external_ref=external_ref,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -412,6 +436,7 @@ async def asyncio(
     status: list[GetTicketsStatusItem] | Unset = UNSET,
     category: list[TicketCategory] | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    partner: str | Unset = UNSET,
     is_complaint: GetTicketsIsComplaint | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
@@ -422,6 +447,7 @@ async def asyncio(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetTicketsResponse200 | None:
     """ List Support Tickets
@@ -439,6 +465,7 @@ async def asyncio(
         status (list[GetTicketsStatusItem] | Unset):
         category (list[TicketCategory] | Unset):
         end_user (str | Unset):  Example: 100042.
+        partner (str | Unset):  Example: 3f2b8c1e-6d47-4b0a-9a51-7c2e5d8f9b10.
         is_complaint (GetTicketsIsComplaint | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
@@ -449,6 +476,7 @@ async def asyncio(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -464,6 +492,7 @@ async def asyncio(
 status=status,
 category=category,
 end_user=end_user,
+partner=partner,
 is_complaint=is_complaint,
 page=page,
 per_page=per_page,
@@ -474,5 +503,6 @@ external_ref=external_ref,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )).parsed

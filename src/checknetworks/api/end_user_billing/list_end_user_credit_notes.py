@@ -23,6 +23,7 @@ def _get_kwargs(
     issued_to: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -46,6 +47,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -135,6 +138,7 @@ def sync_detailed(
     issued_to: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserCreditNotesResponse200]:
     """ List End-User Credit Notes
@@ -150,6 +154,7 @@ def sync_detailed(
         issued_to (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,6 +171,7 @@ issued_from=issued_from,
 issued_to=issued_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -183,6 +189,7 @@ def sync(
     issued_to: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserCreditNotesResponse200 | None:
     """ List End-User Credit Notes
@@ -198,6 +205,7 @@ def sync(
         issued_to (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,6 +223,7 @@ issued_from=issued_from,
 issued_to=issued_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -226,6 +235,7 @@ async def asyncio_detailed(
     issued_to: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserCreditNotesResponse200]:
     """ List End-User Credit Notes
@@ -241,6 +251,7 @@ async def asyncio_detailed(
         issued_to (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -257,6 +268,7 @@ issued_from=issued_from,
 issued_to=issued_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -274,6 +286,7 @@ async def asyncio(
     issued_to: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserCreditNotesResponse200 | None:
     """ List End-User Credit Notes
@@ -289,6 +302,7 @@ async def asyncio(
         issued_to (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -306,5 +320,6 @@ issued_from=issued_from,
 issued_to=issued_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

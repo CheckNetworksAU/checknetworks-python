@@ -42,6 +42,8 @@ class WebhookDelivery:
             created_at (datetime.datetime):
             webhook_id (UUID | Unset): The endpoint it went to, as `GET /webhooks` names it.
             test (bool | Unset): `true` for a delivery sent by `POST /webhooks/{webhookId}/test`.
+            brand (None | Unset | UUID): The brand the event is about, by its id from `GET /brands`, or null when it is
+                about none.
             sequence (int | Unset): A counter for the deliveries to this endpoint. Each delivery queued for it takes the
                 next number. A redelivery or a replay is a new delivery, so it takes a new, higher number, and an old event sent
                 again sorts after newer ones. Do not order events by it. Order them by `occurredAt`, which a redelivery keeps,
@@ -63,6 +65,7 @@ class WebhookDelivery:
     created_at: datetime.datetime
     webhook_id: UUID | Unset = UNSET
     test: bool | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     sequence: int | Unset = UNSET
     response_code: int | None | Unset = UNSET
     last_error: None | str | Unset = UNSET
@@ -94,6 +97,14 @@ class WebhookDelivery:
             webhook_id = str(self.webhook_id)
 
         test = self.test
+
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         sequence = self.sequence
 
@@ -150,6 +161,8 @@ class WebhookDelivery:
             field_dict["webhookId"] = webhook_id
         if test is not UNSET:
             field_dict["test"] = test
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if sequence is not UNSET:
             field_dict["sequence"] = sequence
         if response_code is not UNSET:
@@ -207,6 +220,26 @@ class WebhookDelivery:
 
 
         test = d.pop("test", UNSET)
+
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                brand_type_0 = UUID(data)
+
+
+
+                return brand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
 
         sequence = d.pop("sequence", UNSET)
 
@@ -301,6 +334,7 @@ class WebhookDelivery:
             created_at=created_at,
             webhook_id=webhook_id,
             test=test,
+            brand=brand,
             sequence=sequence,
             response_code=response_code,
             last_error=last_error,

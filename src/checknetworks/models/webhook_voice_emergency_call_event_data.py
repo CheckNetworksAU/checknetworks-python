@@ -32,9 +32,9 @@ class WebhookVoiceEmergencyCallEventData:
         Attributes:
             service_type (WebhookVoiceEmergencyCallEventDataServiceType):
             service_kind (WebhookVoiceEmergencyCallEventDataServiceKind): Whether the call came from a SIP trunk, a
-                residential line or a Teams Direct Routing service.
-            service_id (None | str): The trunk or line's sipUsername, as `GET /trunks` names it, or a Teams Direct Routing
-                service's `label`. Null for a trunk or line with no SIP credential.
+                residential line, a Teams Direct Routing service or a Voice API application.
+            service_id (None | str): The trunk or line's sipUsername, as `GET /trunks` names it, a Teams Direct Routing
+                service's `label` or a Voice API application's `id`. Null for a trunk or line with no SIP credential.
             service_name (None | str): The name you gave the trunk or line.
             caller_number (None | str): The number the call presented, in E.164 without the plus. Null when it presented
                 none we could read.

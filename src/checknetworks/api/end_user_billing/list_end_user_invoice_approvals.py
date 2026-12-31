@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -30,6 +31,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -75,6 +78,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -109,21 +119,27 @@ def sync_detailed(
     client: AuthenticatedClient,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserInvoiceApprovalsResponse200]:
     """ List Held End-User Invoices
 
      >**Required Scope(s):** retail:read
 
-    Lists the invoices the bill run held instead of sending, oldest first.
-    Each one is held because something on it had no price. While an invoice
-    is held, we post nothing to the end user's account and email nothing.
-    Release it as it stands, or price what is listed in `unpriced` and rerun
-    it.
+    Lists the invoices we held instead of sending, oldest first. While an
+    invoice is held, we post nothing to the end user's account and email
+    nothing.
+
+    An invoice is held when something on it had no price: release it as it
+    stands, or price what is listed in `unpriced` and rerun it. It is also
+    held while a detail of yours that every bill must carry is missing, listed
+    in `missingDetails`. Add the details and we send it within about an hour,
+    due from the day we send it.
 
     Args:
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -137,6 +153,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -151,21 +168,27 @@ def sync(
     client: AuthenticatedClient,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserInvoiceApprovalsResponse200 | None:
     """ List Held End-User Invoices
 
      >**Required Scope(s):** retail:read
 
-    Lists the invoices the bill run held instead of sending, oldest first.
-    Each one is held because something on it had no price. While an invoice
-    is held, we post nothing to the end user's account and email nothing.
-    Release it as it stands, or price what is listed in `unpriced` and rerun
-    it.
+    Lists the invoices we held instead of sending, oldest first. While an
+    invoice is held, we post nothing to the end user's account and email
+    nothing.
+
+    An invoice is held when something on it had no price: release it as it
+    stands, or price what is listed in `unpriced` and rerun it. It is also
+    held while a detail of yours that every bill must carry is missing, listed
+    in `missingDetails`. Add the details and we send it within about an hour,
+    due from the day we send it.
 
     Args:
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,6 +203,7 @@ def sync(
         client=client,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -188,21 +212,27 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserInvoiceApprovalsResponse200]:
     """ List Held End-User Invoices
 
      >**Required Scope(s):** retail:read
 
-    Lists the invoices the bill run held instead of sending, oldest first.
-    Each one is held because something on it had no price. While an invoice
-    is held, we post nothing to the end user's account and email nothing.
-    Release it as it stands, or price what is listed in `unpriced` and rerun
-    it.
+    Lists the invoices we held instead of sending, oldest first. While an
+    invoice is held, we post nothing to the end user's account and email
+    nothing.
+
+    An invoice is held when something on it had no price: release it as it
+    stands, or price what is listed in `unpriced` and rerun it. It is also
+    held while a detail of yours that every bill must carry is missing, listed
+    in `missingDetails`. Add the details and we send it within about an hour,
+    due from the day we send it.
 
     Args:
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +246,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -230,21 +261,27 @@ async def asyncio(
     client: AuthenticatedClient,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserInvoiceApprovalsResponse200 | None:
     """ List Held End-User Invoices
 
      >**Required Scope(s):** retail:read
 
-    Lists the invoices the bill run held instead of sending, oldest first.
-    Each one is held because something on it had no price. While an invoice
-    is held, we post nothing to the end user's account and email nothing.
-    Release it as it stands, or price what is listed in `unpriced` and rerun
-    it.
+    Lists the invoices we held instead of sending, oldest first. While an
+    invoice is held, we post nothing to the end user's account and email
+    nothing.
+
+    An invoice is held when something on it had no price: release it as it
+    stands, or price what is listed in `unpriced` and rerun it. It is also
+    held while a detail of yours that every bill must carry is missing, listed
+    in `missingDetails`. Add the details and we send it within about an hour,
+    due from the day we send it.
 
     Args:
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,5 +296,6 @@ async def asyncio(
         client=client,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

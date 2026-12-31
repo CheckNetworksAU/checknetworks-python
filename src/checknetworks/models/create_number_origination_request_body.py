@@ -28,10 +28,16 @@ class CreateNumberOriginationRequestBody:
         Attributes:
             type_ (CreateNumberOriginationRequestBodyType): What you are asking for.
             note (None | str | Unset): Why. For a block, who is presenting the number, or why it never calls out.
+            requester_name (None | str | Unset): The person asking. Required for the two Do Not Carry types, and ignored for
+                the others.
+            authority (None | str | Unset): What authority they have to ask this for the number. Required for the two Do Not
+                Carry types, and ignored for the others.
      """
 
     type_: CreateNumberOriginationRequestBodyType
     note: None | str | Unset = UNSET
+    requester_name: None | str | Unset = UNSET
+    authority: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -47,6 +53,18 @@ class CreateNumberOriginationRequestBody:
         else:
             note = self.note
 
+        requester_name: None | str | Unset
+        if isinstance(self.requester_name, Unset):
+            requester_name = UNSET
+        else:
+            requester_name = self.requester_name
+
+        authority: None | str | Unset
+        if isinstance(self.authority, Unset):
+            authority = UNSET
+        else:
+            authority = self.authority
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -55,6 +73,10 @@ class CreateNumberOriginationRequestBody:
         })
         if note is not UNSET:
             field_dict["note"] = note
+        if requester_name is not UNSET:
+            field_dict["requesterName"] = requester_name
+        if authority is not UNSET:
+            field_dict["authority"] = authority
 
         return field_dict
 
@@ -78,9 +100,31 @@ class CreateNumberOriginationRequestBody:
         note = _parse_note(d.pop("note", UNSET))
 
 
+        def _parse_requester_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        requester_name = _parse_requester_name(d.pop("requesterName", UNSET))
+
+
+        def _parse_authority(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        authority = _parse_authority(d.pop("authority", UNSET))
+
+
         create_number_origination_request_body = cls(
             type_=type_,
             note=note,
+            requester_name=requester_name,
+            authority=authority,
         )
 
 

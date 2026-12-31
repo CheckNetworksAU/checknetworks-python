@@ -135,9 +135,15 @@ def sync_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Records the outcome of an application under assessment. Send `decision`
-    as `approve` to make it an active arrangement. We send the end user the
-    written confirmation. Send `decline` to close it. We tell the end user
-    the outcome. A case that is not under assessment answers 409.
+    as `approve` with the terms you offer. The case becomes `offered`, and we
+    send the end user the offer to accept or decline. It becomes `active`
+    only when they accept. Send `decline` with a `reason` to close it. We
+    tell the end user the outcome and the reason. A case that is not under
+    assessment answers 409.
+
+    An offer lapses after 10 business days with no answer, and we remind the
+    end user after 5. A declined or lapsed offer puts the case back to
+    `proposed` with a new `assessmentDueAt`.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
@@ -188,9 +194,15 @@ def sync(
      >**Required Scope(s):** retail-cases:update
 
     Records the outcome of an application under assessment. Send `decision`
-    as `approve` to make it an active arrangement. We send the end user the
-    written confirmation. Send `decline` to close it. We tell the end user
-    the outcome. A case that is not under assessment answers 409.
+    as `approve` with the terms you offer. The case becomes `offered`, and we
+    send the end user the offer to accept or decline. It becomes `active`
+    only when they accept. Send `decline` with a `reason` to close it. We
+    tell the end user the outcome and the reason. A case that is not under
+    assessment answers 409.
+
+    An offer lapses after 10 business days with no answer, and we remind the
+    end user after 5. A declined or lapsed offer puts the case back to
+    `proposed` with a new `assessmentDueAt`.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
@@ -236,9 +248,15 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Records the outcome of an application under assessment. Send `decision`
-    as `approve` to make it an active arrangement. We send the end user the
-    written confirmation. Send `decline` to close it. We tell the end user
-    the outcome. A case that is not under assessment answers 409.
+    as `approve` with the terms you offer. The case becomes `offered`, and we
+    send the end user the offer to accept or decline. It becomes `active`
+    only when they accept. Send `decline` with a `reason` to close it. We
+    tell the end user the outcome and the reason. A case that is not under
+    assessment answers 409.
+
+    An offer lapses after 10 business days with no answer, and we remind the
+    end user after 5. A declined or lapsed offer puts the case back to
+    `proposed` with a new `assessmentDueAt`.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)
@@ -289,9 +307,15 @@ async def asyncio(
      >**Required Scope(s):** retail-cases:update
 
     Records the outcome of an application under assessment. Send `decision`
-    as `approve` to make it an active arrangement. We send the end user the
-    written confirmation. Send `decline` to close it. We tell the end user
-    the outcome. A case that is not under assessment answers 409.
+    as `approve` with the terms you offer. The case becomes `offered`, and we
+    send the end user the offer to accept or decline. It becomes `active`
+    only when they accept. Send `decline` with a `reason` to close it. We
+    tell the end user the outcome and the reason. A case that is not under
+    assessment answers 409.
+
+    An offer lapses after 10 business days with no answer, and we remind the
+    end user after 5. A declined or lapsed offer puts the case back to
+    `proposed` with a new `assessmentDueAt`.
 
     **Your obligations.** An assessment made through the API carries the
     same obligations under the Telecommunications (Financial Hardship)

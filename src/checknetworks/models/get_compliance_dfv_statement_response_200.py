@@ -28,8 +28,13 @@ class GetComplianceDfvStatementResponse200:
             result (DfvStatement): Your own domestic and family violence statement, under F2025L00664
                 (ss16-18). Your end-user portal shows yours once it is published, and is
                 not open to your end users until it and your complaints process are both
-                published (`endUserAccess`). Approval by your most senior executive and
-                publishing both happen in the portal, at `portalUrl`.
+                published (`endUserAccess`). Approval by your most senior executive,
+                confirming the three `commitments` and publishing all happen in the
+                portal, at `portalUrl`.
+
+                The wording, `channels` and `approval` are your latest text. Once the
+                statement is published, a change waits until it is approved and published
+                (`changesPending`), and `live` is what your end users see until then.
      """
 
     result: DfvStatement

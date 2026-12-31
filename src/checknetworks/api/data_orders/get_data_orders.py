@@ -45,6 +45,7 @@ def _get_kwargs(
     created_to: str | Unset = UNSET,
     needs_attention: GetDataOrdersNeedsAttention | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -129,6 +130,8 @@ def _get_kwargs(
     params["needsAttention"] = json_needs_attention
 
     params["endUser"] = end_user
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -222,6 +225,7 @@ def sync_detailed(
     created_to: str | Unset = UNSET,
     needs_attention: GetDataOrdersNeedsAttention | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataOrdersResponse200]:
     """ List Your Orders
@@ -266,6 +270,7 @@ def sync_detailed(
         created_to (str | Unset):
         needs_attention (GetDataOrdersNeedsAttention | Unset):
         end_user (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -293,6 +298,7 @@ created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
 end_user=end_user,
+brand=brand,
 
     )
 
@@ -321,6 +327,7 @@ def sync(
     created_to: str | Unset = UNSET,
     needs_attention: GetDataOrdersNeedsAttention | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetDataOrdersResponse200 | None:
     """ List Your Orders
@@ -365,6 +372,7 @@ def sync(
         created_to (str | Unset):
         needs_attention (GetDataOrdersNeedsAttention | Unset):
         end_user (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -393,6 +401,7 @@ created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
 end_user=end_user,
+brand=brand,
 
     ).parsed
 
@@ -415,6 +424,7 @@ async def asyncio_detailed(
     created_to: str | Unset = UNSET,
     needs_attention: GetDataOrdersNeedsAttention | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataOrdersResponse200]:
     """ List Your Orders
@@ -459,6 +469,7 @@ async def asyncio_detailed(
         created_to (str | Unset):
         needs_attention (GetDataOrdersNeedsAttention | Unset):
         end_user (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -486,6 +497,7 @@ created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
 end_user=end_user,
+brand=brand,
 
     )
 
@@ -514,6 +526,7 @@ async def asyncio(
     created_to: str | Unset = UNSET,
     needs_attention: GetDataOrdersNeedsAttention | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetDataOrdersResponse200 | None:
     """ List Your Orders
@@ -558,6 +571,7 @@ async def asyncio(
         created_to (str | Unset):
         needs_attention (GetDataOrdersNeedsAttention | Unset):
         end_user (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -586,5 +600,6 @@ created_from=created_from,
 created_to=created_to,
 needs_attention=needs_attention,
 end_user=end_user,
+brand=brand,
 
     )).parsed

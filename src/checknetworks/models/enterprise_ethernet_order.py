@@ -40,6 +40,8 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.enterprise_ethernet_btd_mounting_change import EnterpriseEthernetBtdMountingChange
+  from ..models.enterprise_ethernet_build_cost_approval import EnterpriseEthernetBuildCostApproval
   from ..models.enterprise_ethernet_order_carrier import EnterpriseEthernetOrderCarrier
   from ..models.enterprise_ethernet_order_price_type_0 import EnterpriseEthernetOrderPriceType0
   from ..models.enterprise_ethernet_order_site_access import EnterpriseEthernetOrderSiteAccess
@@ -80,7 +82,15 @@ class EnterpriseEthernetOrder:
                 NBN_EE_LOW_R1_R3_500_36M_CBD.
             price (EnterpriseEthernetOrderPriceType0 | None): The monthly price the order was placed at, ex GST.
             restoration_sla (EnterpriseEthernetOrderRestorationSla):
-            mounting (EnterpriseEthernetOrderMounting):
+            mounting (EnterpriseEthernetOrderMounting): How the BTD is to be mounted. A BTD mounting change, once done, sets
+                it.
+            btd_device_version (None | str): The BTD device version the order is to be fitted with. Null until a BTD
+                mounting change sets it: the order itself does not ask for one. Example: BTD-2.1.
+            btd_mounting_change (EnterpriseEthernetBtdMountingChange | None): The latest BTD mounting change asked for with
+                `PATCH /nbn/orders/update_btd_mounting`, and where it stands. Null when none has been asked for.
+            build_cost_approval (EnterpriseEthernetBuildCostApproval | None): The latest higher build cost NBN asked for
+                after assessing the premises, and where it stands. While it is `Pending` the order is on hold for your answer.
+                Null when there has been none.
             power_supply_1 (EnterpriseEthernetOrderPowerSupply1):
             power_supply_2 (EnterpriseEthernetOrderPowerSupply2Type1 | EnterpriseEthernetOrderPowerSupply2Type2Type1 |
                 EnterpriseEthernetOrderPowerSupply2Type3Type1 | None): Null when no second supply is needed.
@@ -92,10 +102,11 @@ class EnterpriseEthernetOrder:
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
-                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count as one
+                kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an
+                SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -105,6 +116,8 @@ class EnterpriseEthernetOrder:
             ordered_at (datetime.datetime | None):
             completed_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user_name (None | str | Unset):
      """
 
@@ -124,6 +137,9 @@ class EnterpriseEthernetOrder:
     price: EnterpriseEthernetOrderPriceType0 | None
     restoration_sla: EnterpriseEthernetOrderRestorationSla
     mounting: EnterpriseEthernetOrderMounting
+    btd_device_version: None | str
+    btd_mounting_change: EnterpriseEthernetBtdMountingChange | None
+    build_cost_approval: EnterpriseEthernetBuildCostApproval | None
     power_supply_1: EnterpriseEthernetOrderPowerSupply1
     power_supply_2: EnterpriseEthernetOrderPowerSupply2Type1 | EnterpriseEthernetOrderPowerSupply2Type2Type1 | EnterpriseEthernetOrderPowerSupply2Type3Type1 | None
     interface_type: EnterpriseEthernetOrderInterfaceType
@@ -138,6 +154,7 @@ class EnterpriseEthernetOrder:
     ordered_at: datetime.datetime | None
     completed_at: datetime.datetime | None
     updated_at: datetime.datetime | None
+    brand: None | Unset | UUID = UNSET
     end_user_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -146,6 +163,8 @@ class EnterpriseEthernetOrder:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.enterprise_ethernet_btd_mounting_change import EnterpriseEthernetBtdMountingChange # noqa: PLC0415
+        from ..models.enterprise_ethernet_build_cost_approval import EnterpriseEthernetBuildCostApproval # noqa: PLC0415
         from ..models.enterprise_ethernet_order_carrier import EnterpriseEthernetOrderCarrier # noqa: PLC0415
         from ..models.enterprise_ethernet_order_price_type_0 import EnterpriseEthernetOrderPriceType0 # noqa: PLC0415
         from ..models.enterprise_ethernet_order_site_access import EnterpriseEthernetOrderSiteAccess # noqa: PLC0415
@@ -190,6 +209,21 @@ class EnterpriseEthernetOrder:
         restoration_sla: str = self.restoration_sla
 
         mounting: str = self.mounting
+
+        btd_device_version: None | str
+        btd_device_version = self.btd_device_version
+
+        btd_mounting_change: dict[str, Any] | None
+        if isinstance(self.btd_mounting_change, EnterpriseEthernetBtdMountingChange):
+            btd_mounting_change = self.btd_mounting_change.to_dict()
+        else:
+            btd_mounting_change = self.btd_mounting_change
+
+        build_cost_approval: dict[str, Any] | None
+        if isinstance(self.build_cost_approval, EnterpriseEthernetBuildCostApproval):
+            build_cost_approval = self.build_cost_approval.to_dict()
+        else:
+            build_cost_approval = self.build_cost_approval
 
         power_supply_1: str = self.power_supply_1
 
@@ -243,6 +277,14 @@ class EnterpriseEthernetOrder:
         else:
             updated_at = self.updated_at
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user_name: None | str | Unset
         if isinstance(self.end_user_name, Unset):
             end_user_name = UNSET
@@ -269,6 +311,9 @@ class EnterpriseEthernetOrder:
             "price": price,
             "restorationSla": restoration_sla,
             "mounting": mounting,
+            "btdDeviceVersion": btd_device_version,
+            "btdMountingChange": btd_mounting_change,
+            "buildCostApproval": build_cost_approval,
             "powerSupply1": power_supply_1,
             "powerSupply2": power_supply_2,
             "interfaceType": interface_type,
@@ -284,6 +329,8 @@ class EnterpriseEthernetOrder:
             "completedAt": completed_at,
             "updatedAt": updated_at,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user_name is not UNSET:
             field_dict["endUserName"] = end_user_name
 
@@ -293,6 +340,8 @@ class EnterpriseEthernetOrder:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.enterprise_ethernet_btd_mounting_change import EnterpriseEthernetBtdMountingChange # noqa: PLC0415
+        from ..models.enterprise_ethernet_build_cost_approval import EnterpriseEthernetBuildCostApproval # noqa: PLC0415
         from ..models.enterprise_ethernet_order_carrier import EnterpriseEthernetOrderCarrier # noqa: PLC0415
         from ..models.enterprise_ethernet_order_price_type_0 import EnterpriseEthernetOrderPriceType0 # noqa: PLC0415
         from ..models.enterprise_ethernet_order_site_access import EnterpriseEthernetOrderSiteAccess # noqa: PLC0415
@@ -396,6 +445,50 @@ class EnterpriseEthernetOrder:
         mounting = check_enterprise_ethernet_order_mounting(d.pop("mounting"))
 
 
+
+
+        def _parse_btd_device_version(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        btd_device_version = _parse_btd_device_version(d.pop("btdDeviceVersion"))
+
+
+        def _parse_btd_mounting_change(data: object) -> EnterpriseEthernetBtdMountingChange | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                btd_mounting_change_type_0 = EnterpriseEthernetBtdMountingChange.from_dict(data)
+
+
+
+                return btd_mounting_change_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnterpriseEthernetBtdMountingChange | None, data)
+
+        btd_mounting_change = _parse_btd_mounting_change(d.pop("btdMountingChange"))
+
+
+        def _parse_build_cost_approval(data: object) -> EnterpriseEthernetBuildCostApproval | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                build_cost_approval_type_0 = EnterpriseEthernetBuildCostApproval.from_dict(data)
+
+
+
+                return build_cost_approval_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EnterpriseEthernetBuildCostApproval | None, data)
+
+        build_cost_approval = _parse_build_cost_approval(d.pop("buildCostApproval"))
 
 
         power_supply_1 = check_enterprise_ethernet_order_power_supply_1(d.pop("powerSupply1"))
@@ -552,6 +645,26 @@ class EnterpriseEthernetOrder:
         updated_at = _parse_updated_at(d.pop("updatedAt"))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -579,6 +692,9 @@ class EnterpriseEthernetOrder:
             price=price,
             restoration_sla=restoration_sla,
             mounting=mounting,
+            btd_device_version=btd_device_version,
+            btd_mounting_change=btd_mounting_change,
+            build_cost_approval=build_cost_approval,
             power_supply_1=power_supply_1,
             power_supply_2=power_supply_2,
             interface_type=interface_type,
@@ -593,6 +709,7 @@ class EnterpriseEthernetOrder:
             ordered_at=ordered_at,
             completed_at=completed_at,
             updated_at=updated_at,
+            brand=brand,
             end_user_name=end_user_name,
         )
 

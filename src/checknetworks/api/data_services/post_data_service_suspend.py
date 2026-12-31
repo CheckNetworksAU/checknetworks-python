@@ -20,6 +20,8 @@ def _get_kwargs(
     ref: str,
     *,
     body: PostDataServiceSuspendBody,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +33,20 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/data/services/{ref}/suspend".format(ref=quote(str(ref), safe=""),),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -124,6 +135,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceSuspendBody,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DataServiceSuspensionResult | Error]:
@@ -141,6 +154,14 @@ def sync_detailed(
     and `suspension.notOfferedReason` says why not. Any other service answers
     `409` with that reason, and so does one already suspended.
 
+    With `forNonPayment=true`, a service whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case
+    open, or an application waiting for you, answers `409` unless they have
+    accepted an offer that includes a temporary suspension or you send
+    `endUserRequested=true`. That offer never allows one with
+    `forNonPayment=true`.
+
     The suspension takes effect within the time `takesEffect` gives. Any
     session online is dropped, and the end user cannot connect again until
     the service is resumed. A reason is required. It is recorded against the
@@ -148,6 +169,8 @@ def sync_detailed(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceSuspendBody):
 
@@ -163,6 +186,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         ref=ref,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -178,6 +203,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceSuspendBody,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DataServiceSuspensionResult | Error | None:
@@ -195,6 +222,14 @@ def sync(
     and `suspension.notOfferedReason` says why not. Any other service answers
     `409` with that reason, and so does one already suspended.
 
+    With `forNonPayment=true`, a service whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case
+    open, or an application waiting for you, answers `409` unless they have
+    accepted an offer that includes a temporary suspension or you send
+    `endUserRequested=true`. That offer never allows one with
+    `forNonPayment=true`.
+
     The suspension takes effect within the time `takesEffect` gives. Any
     session online is dropped, and the end user cannot connect again until
     the service is resumed. A reason is required. It is recorded against the
@@ -202,6 +237,8 @@ def sync(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceSuspendBody):
 
@@ -218,6 +255,8 @@ def sync(
         ref=ref,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -227,6 +266,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceSuspendBody,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DataServiceSuspensionResult | Error]:
@@ -244,6 +285,14 @@ async def asyncio_detailed(
     and `suspension.notOfferedReason` says why not. Any other service answers
     `409` with that reason, and so does one already suspended.
 
+    With `forNonPayment=true`, a service whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case
+    open, or an application waiting for you, answers `409` unless they have
+    accepted an offer that includes a temporary suspension or you send
+    `endUserRequested=true`. That offer never allows one with
+    `forNonPayment=true`.
+
     The suspension takes effect within the time `takesEffect` gives. Any
     session online is dropped, and the end user cannot connect again until
     the service is resumed. A reason is required. It is recorded against the
@@ -251,6 +300,8 @@ async def asyncio_detailed(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceSuspendBody):
 
@@ -266,6 +317,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         ref=ref,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -281,6 +334,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceSuspendBody,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DataServiceSuspensionResult | Error | None:
@@ -298,6 +353,14 @@ async def asyncio(
     and `suspension.notOfferedReason` says why not. Any other service answers
     `409` with that reason, and so does one already suspended.
 
+    With `forNonPayment=true`, a service whose end user has nothing overdue
+    except amounts on hold for a dispute or a complaint answers `409`. One
+    whose end user has a financial hardship case
+    open, or an application waiting for you, answers `409` unless they have
+    accepted an offer that includes a temporary suspension or you send
+    `endUserRequested=true`. That offer never allows one with
+    `forNonPayment=true`.
+
     The suspension takes effect within the time `takesEffect` gives. Any
     session online is dropped, and the end user cannot connect again until
     the service is resumed. A reason is required. It is recorded against the
@@ -305,6 +368,8 @@ async def asyncio(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceSuspendBody):
 
@@ -321,6 +386,8 @@ async def asyncio(
         ref=ref,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

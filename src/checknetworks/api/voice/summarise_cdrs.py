@@ -33,6 +33,7 @@ def _get_kwargs(
     disposition: SummariseCdrsDisposition | Unset = UNSET,
     invoice: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -76,6 +77,8 @@ def _get_kwargs(
     params["invoice"] = invoice
 
     params["q"] = q
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -162,6 +165,7 @@ def sync_detailed(
     disposition: SummariseCdrsDisposition | Unset = UNSET,
     invoice: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | SummariseCdrsResponse200]:
     """ Summarise Calls
@@ -186,6 +190,7 @@ def sync_detailed(
         disposition (SummariseCdrsDisposition | Unset):
         invoice (str | Unset):
         q (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -206,6 +211,7 @@ direction=direction,
 disposition=disposition,
 invoice=invoice,
 q=q,
+brand=brand,
 
     )
 
@@ -227,6 +233,7 @@ def sync(
     disposition: SummariseCdrsDisposition | Unset = UNSET,
     invoice: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | SummariseCdrsResponse200 | None:
     """ Summarise Calls
@@ -251,6 +258,7 @@ def sync(
         disposition (SummariseCdrsDisposition | Unset):
         invoice (str | Unset):
         q (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -272,6 +280,7 @@ direction=direction,
 disposition=disposition,
 invoice=invoice,
 q=q,
+brand=brand,
 
     ).parsed
 
@@ -287,6 +296,7 @@ async def asyncio_detailed(
     disposition: SummariseCdrsDisposition | Unset = UNSET,
     invoice: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | SummariseCdrsResponse200]:
     """ Summarise Calls
@@ -311,6 +321,7 @@ async def asyncio_detailed(
         disposition (SummariseCdrsDisposition | Unset):
         invoice (str | Unset):
         q (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -331,6 +342,7 @@ direction=direction,
 disposition=disposition,
 invoice=invoice,
 q=q,
+brand=brand,
 
     )
 
@@ -352,6 +364,7 @@ async def asyncio(
     disposition: SummariseCdrsDisposition | Unset = UNSET,
     invoice: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | SummariseCdrsResponse200 | None:
     """ Summarise Calls
@@ -376,6 +389,7 @@ async def asyncio(
         disposition (SummariseCdrsDisposition | Unset):
         invoice (str | Unset):
         q (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -397,5 +411,6 @@ direction=direction,
 disposition=disposition,
 invoice=invoice,
 q=q,
+brand=brand,
 
     )).parsed

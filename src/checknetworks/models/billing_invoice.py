@@ -50,8 +50,8 @@ class BillingInvoice:
                 prints it. Example: 0.00.
             amount_paid (str | Unset): The payments applied to this invoice so far, with GST, as the portal's invoice page
                 lists them. Example: 50.00.
-            amount_due (str | Unset): What is still owed on this invoice now, with GST. `0.00` once it is paid or void. A
-                part-paid invoice shows what is left. Example: 60.00.
+            amount_due (str | Unset): What is still owed now for this invoice's own charges, with GST. An older unpaid
+                invoice is not in it. `0.00` once it is paid or void. A part-paid invoice shows what is left. Example: 60.00.
             amount_disputed (str | Unset): The part of `amountDue` an open dispute holds off collection and reminders, with
                 GST. `0.00` when nothing is disputed. Example: 0.00.
             due_date (datetime.date | None | Unset):

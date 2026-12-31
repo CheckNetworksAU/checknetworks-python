@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.end_user_safety_record_input_affected_person_is_type_1 import check_end_user_safety_record_input_affected_person_is_type_1
+from ..models.end_user_safety_record_input_affected_person_is_type_1 import EndUserSafetyRecordInputAffectedPersonIsType1
+from ..models.end_user_safety_record_input_affected_person_is_type_2_type_1 import check_end_user_safety_record_input_affected_person_is_type_2_type_1
+from ..models.end_user_safety_record_input_affected_person_is_type_2_type_1 import EndUserSafetyRecordInputAffectedPersonIsType2Type1
+from ..models.end_user_safety_record_input_affected_person_is_type_3_type_1 import check_end_user_safety_record_input_affected_person_is_type_3_type_1
+from ..models.end_user_safety_record_input_affected_person_is_type_3_type_1 import EndUserSafetyRecordInputAffectedPersonIsType3Type1
 from ..models.end_user_safety_record_input_agreed_communication_method_type_1 import check_end_user_safety_record_input_agreed_communication_method_type_1
 from ..models.end_user_safety_record_input_agreed_communication_method_type_1 import EndUserSafetyRecordInputAgreedCommunicationMethodType1
 from ..models.end_user_safety_record_input_agreed_communication_method_type_2_type_1 import check_end_user_safety_record_input_agreed_communication_method_type_2_type_1
@@ -24,6 +30,8 @@ from ..models.end_user_safety_record_input_identified_reason import check_end_us
 from ..models.end_user_safety_record_input_identified_reason import EndUserSafetyRecordInputIdentifiedReason
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
+import datetime
 
 if TYPE_CHECKING:
   from ..models.end_user_address import EndUserAddress
@@ -41,6 +49,11 @@ class CreateEndUserSafetyRecordBody:
     """ 
         Attributes:
             identified_reason (EndUserSafetyRecordInputIdentifiedReason): Required when raising a record.
+            affected_person_is (EndUserSafetyRecordInputAffectedPersonIsType1 |
+                EndUserSafetyRecordInputAffectedPersonIsType2Type1 | EndUserSafetyRecordInputAffectedPersonIsType3Type1 | None |
+                Unset): Whether the affected person is the customer, who holds the account, or someone else using the service.
+            affected_login (None | Unset | UUID): The affected person's own login, by its `id`. It must be one of this end
+                user's logins, or the call answers 422. Null hides their details from every login on the end user.
             agreed_communication_method (EndUserSafetyRecordInputAgreedCommunicationMethodType1 |
                 EndUserSafetyRecordInputAgreedCommunicationMethodType2Type1 |
                 EndUserSafetyRecordInputAgreedCommunicationMethodType3Type1 | None | Unset):
@@ -60,9 +73,18 @@ class CreateEndUserSafetyRecordBody:
             bill_delivery_request (None | str | Unset): Sets `billDeliveryNote`. Deprecated. Send `billDelivery` and
                 `billDeliveryNote`. We ignore this field when you send `billDeliveryNote`.
             notes (None | str | Unset):
+            concern_first_expressed_on (datetime.date | None | Unset): The day they first expressed a concern about their
+                safety, never after today. Today when you leave it out of a new record. For 30 days after it you can't suspend,
+                disconnect or archive them unless they ask.
+            protected_until (datetime.date | None | Unset): The last day of a longer period agreed with them. It must be
+                after the 30 days end. Null clears it.
+            last_sought_help_on (datetime.date | None | Unset): The day they last asked for help, never after today. Today
+                when you leave it out of a new record. Change it each time they ask.
      """
 
     identified_reason: EndUserSafetyRecordInputIdentifiedReason
+    affected_person_is: EndUserSafetyRecordInputAffectedPersonIsType1 | EndUserSafetyRecordInputAffectedPersonIsType2Type1 | EndUserSafetyRecordInputAffectedPersonIsType3Type1 | None | Unset = UNSET
+    affected_login: None | Unset | UUID = UNSET
     agreed_communication_method: EndUserSafetyRecordInputAgreedCommunicationMethodType1 | EndUserSafetyRecordInputAgreedCommunicationMethodType2Type1 | EndUserSafetyRecordInputAgreedCommunicationMethodType3Type1 | None | Unset = UNSET
     agreed_communication_time: None | str | Unset = UNSET
     suppress_contact_disclosure: bool | Unset = True
@@ -73,6 +95,9 @@ class CreateEndUserSafetyRecordBody:
     bill_delivery_note: None | str | Unset = UNSET
     bill_delivery_request: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
+    concern_first_expressed_on: datetime.date | None | Unset = UNSET
+    protected_until: datetime.date | None | Unset = UNSET
+    last_sought_help_on: datetime.date | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -82,6 +107,26 @@ class CreateEndUserSafetyRecordBody:
     def to_dict(self) -> dict[str, Any]:
         from ..models.end_user_address import EndUserAddress # noqa: PLC0415
         identified_reason: str = self.identified_reason
+
+        affected_person_is: None | str | Unset
+        if isinstance(self.affected_person_is, Unset):
+            affected_person_is = UNSET
+        elif isinstance(self.affected_person_is, str):
+            affected_person_is = self.affected_person_is
+        elif isinstance(self.affected_person_is, str):
+            affected_person_is = self.affected_person_is
+        elif isinstance(self.affected_person_is, str):
+            affected_person_is = self.affected_person_is
+        else:
+            affected_person_is = self.affected_person_is
+
+        affected_login: None | str | Unset
+        if isinstance(self.affected_login, Unset):
+            affected_login = UNSET
+        elif isinstance(self.affected_login, UUID):
+            affected_login = str(self.affected_login)
+        else:
+            affected_login = self.affected_login
 
         agreed_communication_method: None | str | Unset
         if isinstance(self.agreed_communication_method, Unset):
@@ -153,12 +198,40 @@ class CreateEndUserSafetyRecordBody:
         else:
             notes = self.notes
 
+        concern_first_expressed_on: None | str | Unset
+        if isinstance(self.concern_first_expressed_on, Unset):
+            concern_first_expressed_on = UNSET
+        elif isinstance(self.concern_first_expressed_on, datetime.date):
+            concern_first_expressed_on = self.concern_first_expressed_on.isoformat()
+        else:
+            concern_first_expressed_on = self.concern_first_expressed_on
+
+        protected_until: None | str | Unset
+        if isinstance(self.protected_until, Unset):
+            protected_until = UNSET
+        elif isinstance(self.protected_until, datetime.date):
+            protected_until = self.protected_until.isoformat()
+        else:
+            protected_until = self.protected_until
+
+        last_sought_help_on: None | str | Unset
+        if isinstance(self.last_sought_help_on, Unset):
+            last_sought_help_on = UNSET
+        elif isinstance(self.last_sought_help_on, datetime.date):
+            last_sought_help_on = self.last_sought_help_on.isoformat()
+        else:
+            last_sought_help_on = self.last_sought_help_on
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "identifiedReason": identified_reason,
         })
+        if affected_person_is is not UNSET:
+            field_dict["affectedPersonIs"] = affected_person_is
+        if affected_login is not UNSET:
+            field_dict["affectedLogin"] = affected_login
         if agreed_communication_method is not UNSET:
             field_dict["agreedCommunicationMethod"] = agreed_communication_method
         if agreed_communication_time is not UNSET:
@@ -179,6 +252,12 @@ class CreateEndUserSafetyRecordBody:
             field_dict["billDeliveryRequest"] = bill_delivery_request
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if concern_first_expressed_on is not UNSET:
+            field_dict["concernFirstExpressedOn"] = concern_first_expressed_on
+        if protected_until is not UNSET:
+            field_dict["protectedUntil"] = protected_until
+        if last_sought_help_on is not UNSET:
+            field_dict["lastSoughtHelpOn"] = last_sought_help_on
 
         return field_dict
 
@@ -191,6 +270,66 @@ class CreateEndUserSafetyRecordBody:
         identified_reason = check_end_user_safety_record_input_identified_reason(d.pop("identifiedReason"))
 
 
+
+
+        def _parse_affected_person_is(data: object) -> EndUserSafetyRecordInputAffectedPersonIsType1 | EndUserSafetyRecordInputAffectedPersonIsType2Type1 | EndUserSafetyRecordInputAffectedPersonIsType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                affected_person_is_type_1 = check_end_user_safety_record_input_affected_person_is_type_1(data)
+
+
+
+                return affected_person_is_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                affected_person_is_type_2_type_1 = check_end_user_safety_record_input_affected_person_is_type_2_type_1(data)
+
+
+
+                return affected_person_is_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                affected_person_is_type_3_type_1 = check_end_user_safety_record_input_affected_person_is_type_3_type_1(data)
+
+
+
+                return affected_person_is_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EndUserSafetyRecordInputAffectedPersonIsType1 | EndUserSafetyRecordInputAffectedPersonIsType2Type1 | EndUserSafetyRecordInputAffectedPersonIsType3Type1 | None | Unset, data)
+
+        affected_person_is = _parse_affected_person_is(d.pop("affectedPersonIs", UNSET))
+
+
+        def _parse_affected_login(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                affected_login_type_0 = UUID(data)
+
+
+
+                return affected_login_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        affected_login = _parse_affected_login(d.pop("affectedLogin", UNSET))
 
 
         def _parse_agreed_communication_method(data: object) -> EndUserSafetyRecordInputAgreedCommunicationMethodType1 | EndUserSafetyRecordInputAgreedCommunicationMethodType2Type1 | EndUserSafetyRecordInputAgreedCommunicationMethodType3Type1 | None | Unset:
@@ -355,8 +494,70 @@ class CreateEndUserSafetyRecordBody:
         notes = _parse_notes(d.pop("notes", UNSET))
 
 
+        def _parse_concern_first_expressed_on(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                concern_first_expressed_on_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return concern_first_expressed_on_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        concern_first_expressed_on = _parse_concern_first_expressed_on(d.pop("concernFirstExpressedOn", UNSET))
+
+
+        def _parse_protected_until(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                protected_until_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return protected_until_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        protected_until = _parse_protected_until(d.pop("protectedUntil", UNSET))
+
+
+        def _parse_last_sought_help_on(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_sought_help_on_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return last_sought_help_on_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        last_sought_help_on = _parse_last_sought_help_on(d.pop("lastSoughtHelpOn", UNSET))
+
+
         create_end_user_safety_record_body = cls(
             identified_reason=identified_reason,
+            affected_person_is=affected_person_is,
+            affected_login=affected_login,
             agreed_communication_method=agreed_communication_method,
             agreed_communication_time=agreed_communication_time,
             suppress_contact_disclosure=suppress_contact_disclosure,
@@ -367,6 +568,9 @@ class CreateEndUserSafetyRecordBody:
             bill_delivery_note=bill_delivery_note,
             bill_delivery_request=bill_delivery_request,
             notes=notes,
+            concern_first_expressed_on=concern_first_expressed_on,
+            protected_until=protected_until,
+            last_sought_help_on=last_sought_help_on,
         )
 
 

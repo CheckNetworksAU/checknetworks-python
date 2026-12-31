@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
@@ -47,6 +48,9 @@ class WebhookFeedEvent:
                 out of order. Re-read it rather than trusting the event alone. Null when there is no single resource to read,
                 and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
             data (Any): The event's `data`, as the event's own schema under `webhooks` describes it.
+            brand (None | Unset | UUID): The brand the event is about, by its id from `GET /brands`. Null when it is about
+                no brand, such as our own invoice to you, or about several. A delivery to an endpoint that a key limited to one
+                end user registered leaves it out. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
      """
 
     event_id: UUID
@@ -59,6 +63,7 @@ class WebhookFeedEvent:
     account_id: None | str
     resource_url: None | str
     data: Any
+    brand: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -89,6 +94,14 @@ class WebhookFeedEvent:
 
         data = self.data
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -104,6 +117,8 @@ class WebhookFeedEvent:
             "resourceUrl": resource_url,
             "data": data,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
 
         return field_dict
 
@@ -156,6 +171,26 @@ class WebhookFeedEvent:
 
         data = d.pop("data")
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_event_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_event_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         webhook_feed_event = cls(
             event_id=event_id,
             event_type=event_type,
@@ -167,6 +202,7 @@ class WebhookFeedEvent:
             account_id=account_id,
             resource_url=resource_url,
             data=data,
+            brand=brand,
         )
 
 

@@ -160,6 +160,8 @@ def sync_detailed(
     staff made to your account's settings, credit and contacts. Those show as
     `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
+    Entries about family violence safety records need `safety:read` on the
+    key too. A key without it doesn't get them.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
     until it is `null`. Following the cursor reads every entry exactly once
@@ -232,6 +234,8 @@ def sync(
     staff made to your account's settings, credit and contacts. Those show as
     `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
+    Entries about family violence safety records need `safety:read` on the
+    key too. A key without it doesn't get them.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
     until it is `null`. Following the cursor reads every entry exactly once
@@ -299,6 +303,8 @@ async def asyncio_detailed(
     staff made to your account's settings, credit and contacts. Those show as
     `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
+    Entries about family violence safety records need `safety:read` on the
+    key too. A key without it doesn't get them.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
     until it is `null`. Following the cursor reads every entry exactly once
@@ -371,6 +377,8 @@ async def asyncio(
     staff made to your account's settings, credit and contacts. Those show as
     `Support`, with no name, email or IP address. The entries are the same as
     the portal's Audit Log page. Use them to feed a security log system.
+    Entries about family violence safety records need `safety:read` on the
+    key too. A key without it doesn't get them.
 
     Page with `page`, or follow `nextCursor` by passing it back as `cursor`
     until it is `null`. Following the cursor reads every entry exactly once

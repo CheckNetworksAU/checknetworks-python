@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: SendFaxBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/fax/documents",
+        "params": params,
     }
 
     _kwargs["files"] = body.to_multipart()
@@ -135,6 +143,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendFaxResponse202]:
@@ -179,6 +188,7 @@ def sync_detailed(
     aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendFaxBody):
 
@@ -193,6 +203,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -207,6 +218,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendFaxResponse202 | None:
@@ -251,6 +263,7 @@ def sync(
     aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendFaxBody):
 
@@ -266,6 +279,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -274,6 +288,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendFaxResponse202]:
@@ -318,6 +333,7 @@ async def asyncio_detailed(
     aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendFaxBody):
 
@@ -332,6 +348,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -346,6 +363,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SendFaxBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendFaxResponse202 | None:
@@ -390,6 +408,7 @@ async def asyncio(
     aside for fiction. Four of them have a fixed outcome. Any other destination answers `422` on `to`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendFaxBody):
 
@@ -405,6 +424,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

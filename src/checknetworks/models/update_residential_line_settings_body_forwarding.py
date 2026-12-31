@@ -25,8 +25,8 @@ class UpdateResidentialLineSettingsBodyForwarding:
     """ 
         Attributes:
             enabled (bool | Unset):
-            destination (None | str | Unset): Never 000, 112 or 106, in any form; that is a `422`, "Calls can’t be diverted
-                to an emergency number (000, 112 or 106)." Example: 0412345678.
+            destination (None | str | Unset): Never 000, 112, 106 or 111, in any form; that is a `422`, "Calls can’t be
+                diverted to an emergency number." Example: 0412345678.
      """
 
     enabled: bool | Unset = UNSET

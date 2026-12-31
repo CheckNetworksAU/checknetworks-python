@@ -35,6 +35,8 @@ class CreateAccountUserResponse202Result:
             invite_id (UUID | Unset): The invitation's id, as `/account/invites/{inviteId}` takes it to resend or revoke it.
             email (str | Unset):
             role (CreateAccountUserResponse202ResultRole | Unset):
+            brands (list[UUID] | None | Unset): The brands the person has, by their ids from `GET /brands`. Null for every
+                brand, new ones included. Example: ['0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10'].
             status (CreateAccountUserResponse202ResultStatus | Unset): Always `pending`. The invitation has not been
                 accepted.
             expires_at (datetime.datetime | Unset): When the invitation lapses unaccepted, in UTC.
@@ -43,6 +45,7 @@ class CreateAccountUserResponse202Result:
     invite_id: UUID | Unset = UNSET
     email: str | Unset = UNSET
     role: CreateAccountUserResponse202ResultRole | Unset = UNSET
+    brands: list[UUID] | None | Unset = UNSET
     status: CreateAccountUserResponse202ResultStatus | Unset = UNSET
     expires_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -62,6 +65,19 @@ class CreateAccountUserResponse202Result:
         if not isinstance(self.role, Unset):
             role = self.role
 
+
+        brands: list[str] | None | Unset
+        if isinstance(self.brands, Unset):
+            brands = UNSET
+        elif isinstance(self.brands, list):
+            brands = []
+            for componentsschemas_person_brands_type_0_item_data in self.brands:
+                componentsschemas_person_brands_type_0_item = str(componentsschemas_person_brands_type_0_item_data)
+                brands.append(componentsschemas_person_brands_type_0_item)
+
+
+        else:
+            brands = self.brands
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -83,6 +99,8 @@ class CreateAccountUserResponse202Result:
             field_dict["email"] = email
         if role is not UNSET:
             field_dict["role"] = role
+        if brands is not UNSET:
+            field_dict["brands"] = brands
         if status is not UNSET:
             field_dict["status"] = status
         if expires_at is not UNSET:
@@ -117,6 +135,31 @@ class CreateAccountUserResponse202Result:
 
 
 
+        def _parse_brands(data: object) -> list[UUID] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_person_brands_type_0 = []
+                _componentsschemas_person_brands_type_0 = data
+                for componentsschemas_person_brands_type_0_item_data in (_componentsschemas_person_brands_type_0):
+                    componentsschemas_person_brands_type_0_item = UUID(componentsschemas_person_brands_type_0_item_data)
+
+
+
+                    componentsschemas_person_brands_type_0.append(componentsschemas_person_brands_type_0_item)
+
+                return componentsschemas_person_brands_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UUID] | None | Unset, data)
+
+        brands = _parse_brands(d.pop("brands", UNSET))
+
+
         _status = d.pop("status", UNSET)
         status: CreateAccountUserResponse202ResultStatus | Unset
         if isinstance(_status,  Unset):
@@ -141,6 +184,7 @@ class CreateAccountUserResponse202Result:
             invite_id=invite_id,
             email=email,
             role=role,
+            brands=brands,
             status=status,
             expires_at=expires_at,
         )

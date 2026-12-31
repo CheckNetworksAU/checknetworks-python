@@ -135,8 +135,11 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. We keep the record as
-    history. Revoking one that is already revoked changes nothing. A
+    Ends the representative's authority at once. The portal login or open
+    invite their appointment gave them is removed with it. If we can't tell
+    whether a login came from the appointment we leave it, and
+    `portalLoginLeft` is true. We keep the record as history. Revoking one that is already revoked
+    changes nothing. A
     representative of another end user answers 404.
 
     Args:
@@ -181,8 +184,11 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. We keep the record as
-    history. Revoking one that is already revoked changes nothing. A
+    Ends the representative's authority at once. The portal login or open
+    invite their appointment gave them is removed with it. If we can't tell
+    whether a login came from the appointment we leave it, and
+    `portalLoginLeft` is true. We keep the record as history. Revoking one that is already revoked
+    changes nothing. A
     representative of another end user answers 404.
 
     Args:
@@ -222,8 +228,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. We keep the record as
-    history. Revoking one that is already revoked changes nothing. A
+    Ends the representative's authority at once. The portal login or open
+    invite their appointment gave them is removed with it. If we can't tell
+    whether a login came from the appointment we leave it, and
+    `portalLoginLeft` is true. We keep the record as history. Revoking one that is already revoked
+    changes nothing. A
     representative of another end user answers 404.
 
     Args:
@@ -268,8 +277,11 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Ends the representative's authority at once. We keep the record as
-    history. Revoking one that is already revoked changes nothing. A
+    Ends the representative's authority at once. The portal login or open
+    invite their appointment gave them is removed with it. If we can't tell
+    whether a login came from the appointment we leave it, and
+    `portalLoginLeft` is true. We keep the record as history. Revoking one that is already revoked
+    changes nothing. A
     representative of another end user answers 404.
 
     Args:

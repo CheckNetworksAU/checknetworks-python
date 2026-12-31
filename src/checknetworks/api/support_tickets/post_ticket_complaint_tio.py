@@ -146,10 +146,11 @@ def sync_detailed(
      Use this when the consumer took the complaint to the Telecommunications
     Industry Ombudsman. It records the TIO's case reference and starts the
     deadline to respond to the TIO. The deadline shows as
-    `complaint.tioDueAt`, and it has fewer working days for an urgent
-    complaint. A ticket that is not yet a complaint is marked one first, as in
-    the portal. Logging the case again updates the reference and leaves the
-    deadline where it is. A network outage complaint is `409`.
+    `complaint.tioDueAt`, or `outageComplaint.tioDueAt` on a network outage
+    complaint, and it has fewer working days for an urgent complaint. A ticket
+    that is not yet a complaint is marked one first, as in the portal. Logging
+    the case again updates the reference and leaves the deadline where it is,
+    unless you send a different `referredOn`, which moves it.
 
     Args:
         ticket_ref (str):
@@ -191,10 +192,11 @@ def sync(
      Use this when the consumer took the complaint to the Telecommunications
     Industry Ombudsman. It records the TIO's case reference and starts the
     deadline to respond to the TIO. The deadline shows as
-    `complaint.tioDueAt`, and it has fewer working days for an urgent
-    complaint. A ticket that is not yet a complaint is marked one first, as in
-    the portal. Logging the case again updates the reference and leaves the
-    deadline where it is. A network outage complaint is `409`.
+    `complaint.tioDueAt`, or `outageComplaint.tioDueAt` on a network outage
+    complaint, and it has fewer working days for an urgent complaint. A ticket
+    that is not yet a complaint is marked one first, as in the portal. Logging
+    the case again updates the reference and leaves the deadline where it is,
+    unless you send a different `referredOn`, which moves it.
 
     Args:
         ticket_ref (str):
@@ -231,10 +233,11 @@ async def asyncio_detailed(
      Use this when the consumer took the complaint to the Telecommunications
     Industry Ombudsman. It records the TIO's case reference and starts the
     deadline to respond to the TIO. The deadline shows as
-    `complaint.tioDueAt`, and it has fewer working days for an urgent
-    complaint. A ticket that is not yet a complaint is marked one first, as in
-    the portal. Logging the case again updates the reference and leaves the
-    deadline where it is. A network outage complaint is `409`.
+    `complaint.tioDueAt`, or `outageComplaint.tioDueAt` on a network outage
+    complaint, and it has fewer working days for an urgent complaint. A ticket
+    that is not yet a complaint is marked one first, as in the portal. Logging
+    the case again updates the reference and leaves the deadline where it is,
+    unless you send a different `referredOn`, which moves it.
 
     Args:
         ticket_ref (str):
@@ -276,10 +279,11 @@ async def asyncio(
      Use this when the consumer took the complaint to the Telecommunications
     Industry Ombudsman. It records the TIO's case reference and starts the
     deadline to respond to the TIO. The deadline shows as
-    `complaint.tioDueAt`, and it has fewer working days for an urgent
-    complaint. A ticket that is not yet a complaint is marked one first, as in
-    the portal. Logging the case again updates the reference and leaves the
-    deadline where it is. A network outage complaint is `409`.
+    `complaint.tioDueAt`, or `outageComplaint.tioDueAt` on a network outage
+    complaint, and it has fewer working days for an urgent complaint. A ticket
+    that is not yet a complaint is marked one first, as in the portal. Logging
+    the case again updates the reference and leaves the deadline where it is,
+    unless you send a different `referredOn`, which moves it.
 
     Args:
         ticket_ref (str):

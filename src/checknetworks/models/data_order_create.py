@@ -28,6 +28,8 @@ from ..models.data_order_create_ntd_type_type_2_type_1 import check_data_order_c
 from ..models.data_order_create_ntd_type_type_2_type_1 import DataOrderCreateNtdTypeType2Type1
 from ..models.data_order_create_ntd_type_type_3_type_1 import check_data_order_create_ntd_type_type_3_type_1
 from ..models.data_order_create_ntd_type_type_3_type_1 import DataOrderCreateNtdTypeType3Type1
+from ..models.data_order_create_routed_prefixes_item import check_data_order_create_routed_prefixes_item
+from ..models.data_order_create_routed_prefixes_item import DataOrderCreateRoutedPrefixesItem
 from ..models.data_order_create_transfer_type_type_1 import check_data_order_create_transfer_type_type_1
 from ..models.data_order_create_transfer_type_type_1 import DataOrderCreateTransferTypeType1
 from ..models.data_order_create_transfer_type_type_2_type_1 import check_data_order_create_transfer_type_type_2_type_1
@@ -43,6 +45,7 @@ if TYPE_CHECKING:
   from ..models.data_order_create_addons_type_0_item import DataOrderCreateAddonsType0Item
   from ..models.data_order_create_new_end_user import DataOrderCreateNewEndUser
   from ..models.metadata import Metadata
+  from ..models.transfer_authority import TransferAuthority
 
 
 
@@ -72,10 +75,11 @@ class DataOrderCreate:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             resource_id (str | Unset): Optional. One of the `resources` from the Service Qualification. It is the NTD or OTD
@@ -101,12 +105,17 @@ class DataOrderCreate:
             end_user (None | str | Unset): Optional. The end user the service is for, by its public number. The service, its
                 charges and its usage are then theirs, as for an order placed in the portal for them. It must be one of your end
                 users and not archived. Any other number is a 422 and we place no order. Example: 100042.
-            occupancy_document_id (UUID | Unset): Optional. For an NBN Connect Outstanding, the `id` of a proof of occupancy
-                you uploaded with `POST /data/occupancy-documents`. Send it instead of the old service's id. It is evidence that
-                the end user occupies the premises. We keep it with the order, and one order uses each document. A retry with
-                the same `orderReference` may name it again. A retry after a call that stopped before the order was sent keeps
-                it with the order before sending the order, unless the order already keeps one. Do not send it with
-                `serviceRef`. Another account's document, or one another order used, is a 422.
+            occupancy_document_id (UUID | Unset): Required for an NBN Connect Outstanding, and for nothing else: the `id` of
+                a proof of occupancy you uploaded with `POST /data/occupancy-documents`. An order without one is a 422, unless
+                it retries an `orderReference` that already keeps its document. Send it instead of the old service's id. It is
+                evidence that the end user occupies the premises. We keep it with the order, and one order uses each document. A
+                retry with the same `orderReference` may name it again. A retry after a call that stopped before the order was
+                sent keeps it with the order before sending the order, unless the order already keeps one. Do not send it with
+                `serviceRef`. Another account's document, or one another order used, is a 422. So is an order that would connect
+                before the document's `occupancyDate`: we take the day from `preferredAppointmentDate`, else your booked
+                appointment, else today.
+            occupancy_confirmed (bool | Unset): Required with `occupancyDocumentId`, and must be true: you confirm that the
+                name and address on the document match this order.
             bundle_id (UUID | Unset): Optional. An open bundle to add the order to. The order goes in as a draft, and we
                 place it when the bundle is submitted. A bundle that has been submitted, or is not yours, is a 422. A bundle
                 already holds 200 draft orders at most. Past that it is a 422 with code `bundle_draft_limit`, and we make no
@@ -134,9 +143,15 @@ class DataOrderCreate:
                 `dynamic` is a public address of its own that can change when the session reconnects. It is free, but we approve
                 it first: the service is built on CGNAT and changes once we do. `static` is a public address that stays, with a
                 monthly charge. With `staticIp`, the two must agree. Example: cgnat.
-            routed_subnet (bool | Unset): Optional. A routed IPv4 /29, routed to the static address, so send `staticIp:
-                true` with it. It is added once the service is live, and a monthly charge applies from then. Refused with
-                `routed_subnet_not_offered` where the carrier holds the address. Default: False.
+            routed_prefixes (list[DataOrderCreateRoutedPrefixesItem] | Unset): Optional. Routed IPv4 blocks, by prefix
+                length: `32` for a single address, or `30`, `29`, `28` or `27`. They are routed to the static address, so send
+                `staticIp: true` with them. They are added once the service is live, and a monthly charge applies to each from
+                then. Up to 64 addresses in all, counting every address in each block (refused with
+                `routed_prefix_limit_reached`). 16 or more need `routedPrefixJustification` (refused with
+                `routed_prefix_justification_required`) and wait for our approval once the service is live. Refused with
+                `routed_prefix_not_offered` where the carrier holds the address. Example: [29].
+            routed_prefix_justification (None | str | Unset): What the routed IPv4 is for. Needed where `routedPrefixes`
+                comes to 16 or more addresses.
             ipv6 (bool | Unset): Optional. IPv6, with a framed /64 and a delegated prefix. It is free, and on unless you
                 turn it off. Default: True.
             install (DataOrderCreateInstall | Unset): Optional. How the service reaches the premises.
@@ -174,12 +189,25 @@ class DataOrderCreate:
                 DataOrderCreateTransferTypeType3Type1 | None | Unset): Optional. Takes over a service another provider has at
                 the premises, in this one call. On NBN, send it as the NBN order routes take it, with `serviceRef` and
                 `customerAuthorityDate`. On Opticomm, send `Service Transfer` or `Service Transfer Reversal` with
-                `customerAuthorityDate` and no `serviceRef`.
+                `customerAuthorityDate` and no `serviceRef`. Every one needs `transferInformationGiven` and `transferAuthority`.
+                A `Service Transfer Reversal` is sent only for a transfer whose dispute is `invalid`; `POST /data/transfer-
+                disputes/{disputeId}/reversal` places one for you, and needs `transferAuthority` alone.
             service_ref (None | str | Unset): The AVC of the service being taken over. For an NBN transfer only. Example:
                 AVC000012345678.
             customer_authority_date (datetime.date | None | Unset): The day the end user authorised the transfer. Required
                 with `transferType`. It is today or earlier, in your account's time zone, or the one you sent in `CN-Time-Zone`.
                 Example: 2026-11-20.
+            transfer_information_given (bool | None | Unset): Must be `true` with `transferType`: you have given the end
+                customer the information about the transfer that the industry codes require. On every network: the request is
+                checked first; their service may be interrupted or change; their current provider may charge them; what happens
+                when the last occupant's service is still at the address, and the proofs of occupancy accepted; how long it
+                takes, and how they will know it is done; and who to contact. On NBN also: their service continues until it
+                moves; a phone service on it is cancelled, and its numbers may be quarantined; open faults are closed; whether
+                anyone needs access to the premises; no battery backup is offered; and not to have an older service disconnected
+                until the NBN service works. We keep our wording of it with the order. Example: True.
+            transfer_authority (TransferAuthority | Unset): Who authorised a transfer, and how you checked them. The
+                Telecommunications Consumer Protections Code has this record kept for at least two years, so we keep it with the
+                order. It is never sent to the carrier. Do not send ID document numbers.
      """
 
     loc_id: str
@@ -196,6 +224,7 @@ class DataOrderCreate:
     priority_assist: bool | Unset = False
     end_user: None | str | Unset = UNSET
     occupancy_document_id: UUID | Unset = UNSET
+    occupancy_confirmed: bool | Unset = UNSET
     bundle_id: UUID | Unset = UNSET
     new_end_user: DataOrderCreateNewEndUser | Unset = UNSET
     end_user_type: DataOrderCreateEndUserTypeType1 | DataOrderCreateEndUserTypeType2Type1 | DataOrderCreateEndUserTypeType3Type1 | None | Unset = UNSET
@@ -203,13 +232,16 @@ class DataOrderCreate:
     restoration_sla_sku: None | str | Unset = UNSET
     static_ip: bool | Unset = False
     ipv_4_type: DataOrderCreateIpv4TypeType1 | DataOrderCreateIpv4TypeType2Type1 | DataOrderCreateIpv4TypeType3Type1 | None | Unset = UNSET
-    routed_subnet: bool | Unset = False
+    routed_prefixes: list[DataOrderCreateRoutedPrefixesItem] | Unset = UNSET
+    routed_prefix_justification: None | str | Unset = UNSET
     ipv6: bool | Unset = True
     install: DataOrderCreateInstall | Unset = 'existing'
     ntd_type: DataOrderCreateNtdTypeType1 | DataOrderCreateNtdTypeType2Type1 | DataOrderCreateNtdTypeType3Type1 | None | Unset = UNSET
     transfer_type: DataOrderCreateTransferTypeType1 | DataOrderCreateTransferTypeType2Type1 | DataOrderCreateTransferTypeType3Type1 | None | Unset = UNSET
     service_ref: None | str | Unset = UNSET
     customer_authority_date: datetime.date | None | Unset = UNSET
+    transfer_information_given: bool | None | Unset = UNSET
+    transfer_authority: TransferAuthority | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -220,6 +252,7 @@ class DataOrderCreate:
         from ..models.data_order_create_addons_type_0_item import DataOrderCreateAddonsType0Item # noqa: PLC0415
         from ..models.data_order_create_new_end_user import DataOrderCreateNewEndUser # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         loc_id = self.loc_id
 
         bandwidth_product_sku = self.bandwidth_product_sku
@@ -269,6 +302,8 @@ class DataOrderCreate:
         occupancy_document_id: str | Unset = UNSET
         if not isinstance(self.occupancy_document_id, Unset):
             occupancy_document_id = str(self.occupancy_document_id)
+
+        occupancy_confirmed = self.occupancy_confirmed
 
         bundle_id: str | Unset = UNSET
         if not isinstance(self.bundle_id, Unset):
@@ -323,7 +358,20 @@ class DataOrderCreate:
         else:
             ipv_4_type = self.ipv_4_type
 
-        routed_subnet = self.routed_subnet
+        routed_prefixes: list[int] | Unset = UNSET
+        if not isinstance(self.routed_prefixes, Unset):
+            routed_prefixes = []
+            for routed_prefixes_item_data in self.routed_prefixes:
+                routed_prefixes_item: int = routed_prefixes_item_data
+                routed_prefixes.append(routed_prefixes_item)
+
+
+
+        routed_prefix_justification: None | str | Unset
+        if isinstance(self.routed_prefix_justification, Unset):
+            routed_prefix_justification = UNSET
+        else:
+            routed_prefix_justification = self.routed_prefix_justification
 
         ipv6 = self.ipv6
 
@@ -370,6 +418,16 @@ class DataOrderCreate:
         else:
             customer_authority_date = self.customer_authority_date
 
+        transfer_information_given: bool | None | Unset
+        if isinstance(self.transfer_information_given, Unset):
+            transfer_information_given = UNSET
+        else:
+            transfer_information_given = self.transfer_information_given
+
+        transfer_authority: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.transfer_authority, Unset):
+            transfer_authority = self.transfer_authority.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -399,6 +457,8 @@ class DataOrderCreate:
             field_dict["endUser"] = end_user
         if occupancy_document_id is not UNSET:
             field_dict["occupancyDocumentId"] = occupancy_document_id
+        if occupancy_confirmed is not UNSET:
+            field_dict["occupancyConfirmed"] = occupancy_confirmed
         if bundle_id is not UNSET:
             field_dict["bundleId"] = bundle_id
         if new_end_user is not UNSET:
@@ -413,8 +473,10 @@ class DataOrderCreate:
             field_dict["staticIp"] = static_ip
         if ipv_4_type is not UNSET:
             field_dict["ipv4Type"] = ipv_4_type
-        if routed_subnet is not UNSET:
-            field_dict["routedSubnet"] = routed_subnet
+        if routed_prefixes is not UNSET:
+            field_dict["routedPrefixes"] = routed_prefixes
+        if routed_prefix_justification is not UNSET:
+            field_dict["routedPrefixJustification"] = routed_prefix_justification
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
         if install is not UNSET:
@@ -427,6 +489,10 @@ class DataOrderCreate:
             field_dict["serviceRef"] = service_ref
         if customer_authority_date is not UNSET:
             field_dict["customerAuthorityDate"] = customer_authority_date
+        if transfer_information_given is not UNSET:
+            field_dict["transferInformationGiven"] = transfer_information_given
+        if transfer_authority is not UNSET:
+            field_dict["transferAuthority"] = transfer_authority
 
         return field_dict
 
@@ -437,6 +503,7 @@ class DataOrderCreate:
         from ..models.data_order_create_addons_type_0_item import DataOrderCreateAddonsType0Item # noqa: PLC0415
         from ..models.data_order_create_new_end_user import DataOrderCreateNewEndUser # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         d = dict(src_dict)
         loc_id = d.pop("locId")
 
@@ -516,6 +583,8 @@ class DataOrderCreate:
 
 
 
+
+        occupancy_confirmed = d.pop("occupancyConfirmed", UNSET)
 
         _bundle_id = d.pop("bundleId", UNSET)
         bundle_id: UUID | Unset
@@ -654,7 +723,27 @@ class DataOrderCreate:
         ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
 
 
-        routed_subnet = d.pop("routedSubnet", UNSET)
+        _routed_prefixes = d.pop("routedPrefixes", UNSET)
+        routed_prefixes: list[DataOrderCreateRoutedPrefixesItem] | Unset = UNSET
+        if _routed_prefixes is not UNSET:
+            routed_prefixes = []
+            for routed_prefixes_item_data in _routed_prefixes:
+                routed_prefixes_item = check_data_order_create_routed_prefixes_item(routed_prefixes_item_data)
+
+
+
+                routed_prefixes.append(routed_prefixes_item)
+
+
+        def _parse_routed_prefix_justification(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        routed_prefix_justification = _parse_routed_prefix_justification(d.pop("routedPrefixJustification", UNSET))
+
 
         ipv6 = d.pop("ipv6", UNSET)
 
@@ -778,6 +867,26 @@ class DataOrderCreate:
         customer_authority_date = _parse_customer_authority_date(d.pop("customerAuthorityDate", UNSET))
 
 
+        def _parse_transfer_information_given(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        transfer_information_given = _parse_transfer_information_given(d.pop("transferInformationGiven", UNSET))
+
+
+        _transfer_authority = d.pop("transferAuthority", UNSET)
+        transfer_authority: TransferAuthority | Unset
+        if isinstance(_transfer_authority,  Unset):
+            transfer_authority = UNSET
+        else:
+            transfer_authority = TransferAuthority.from_dict(_transfer_authority)
+
+
+
+
         data_order_create = cls(
             loc_id=loc_id,
             bandwidth_product_sku=bandwidth_product_sku,
@@ -793,6 +902,7 @@ class DataOrderCreate:
             priority_assist=priority_assist,
             end_user=end_user,
             occupancy_document_id=occupancy_document_id,
+            occupancy_confirmed=occupancy_confirmed,
             bundle_id=bundle_id,
             new_end_user=new_end_user,
             end_user_type=end_user_type,
@@ -800,13 +910,16 @@ class DataOrderCreate:
             restoration_sla_sku=restoration_sla_sku,
             static_ip=static_ip,
             ipv_4_type=ipv_4_type,
-            routed_subnet=routed_subnet,
+            routed_prefixes=routed_prefixes,
+            routed_prefix_justification=routed_prefix_justification,
             ipv6=ipv6,
             install=install,
             ntd_type=ntd_type,
             transfer_type=transfer_type,
             service_ref=service_ref,
             customer_authority_date=customer_authority_date,
+            transfer_information_given=transfer_information_given,
+            transfer_authority=transfer_authority,
         )
 
 

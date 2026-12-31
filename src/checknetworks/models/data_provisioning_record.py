@@ -54,8 +54,9 @@ class DataProvisioningRecord:
                 /data/interconnects` names it.
             handoff (None | str | Unset): The same as `interconnectId`, kept for compatibility. Use `interconnectId`.
             s_tag (int | None | Unset): Layer 2 only. The outer VLAN.
-            c_tag (int | None | Unset): Layer 2 only. The inner VLAN. It is the one you chose while pending, and the one we
-                allocated once complete.
+            c_tag (int | None | Unset): Layer 2 only. The inner VLAN. While pending it is the one you chose or we gave you
+                when you provisioned, and once complete the one the service carries. On a per-POI interconnect it is null until
+                the service is built, then the carrier's inner tag.
             pppoe_username (None | str | Unset): PPPoE only. The login the CPE dials with, once it exists.
             service_id (None | str | Unset): The service this produced, as an AVC or OVC id, once assigned.
      """

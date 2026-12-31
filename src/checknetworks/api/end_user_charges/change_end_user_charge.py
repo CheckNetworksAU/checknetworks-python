@@ -140,7 +140,7 @@ def sync_detailed(
 
     - A **once-off** charge can no longer change. The call answers 422.
     - A **recurring** charge can change only its `description`, `amount`
-      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      (for periods not yet charged) and `endsOn`. Sending `startsOn`,
       `billing` or `billFrom` answers 422.
 
     Args:
@@ -191,7 +191,7 @@ def sync(
 
     - A **once-off** charge can no longer change. The call answers 422.
     - A **recurring** charge can change only its `description`, `amount`
-      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      (for periods not yet charged) and `endsOn`. Sending `startsOn`,
       `billing` or `billFrom` answers 422.
 
     Args:
@@ -237,7 +237,7 @@ async def asyncio_detailed(
 
     - A **once-off** charge can no longer change. The call answers 422.
     - A **recurring** charge can change only its `description`, `amount`
-      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      (for periods not yet charged) and `endsOn`. Sending `startsOn`,
       `billing` or `billFrom` answers 422.
 
     Args:
@@ -288,7 +288,7 @@ async def asyncio(
 
     - A **once-off** charge can no longer change. The call answers 422.
     - A **recurring** charge can change only its `description`, `amount`
-      (for months not yet charged) and `endsOn`. Sending `startsOn`,
+      (for periods not yet charged) and `endsOn`. Sending `startsOn`,
       `billing` or `billFrom` answers 422.
 
     Args:

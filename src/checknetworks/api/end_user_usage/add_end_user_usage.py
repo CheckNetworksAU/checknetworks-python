@@ -152,7 +152,9 @@ def sync_detailed(
         end_user (str):
         idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
-            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
+            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99. We
+            refuse a `description`, `unit` or `reference` that names the phone number of a listed
+            support service, such as 1800RESPECT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +211,9 @@ def sync(
         end_user (str):
         idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
-            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
+            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99. We
+            refuse a `description`, `unit` or `reference` that names the phone number of a listed
+            support service, such as 1800RESPECT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -261,7 +265,9 @@ async def asyncio_detailed(
         end_user (str):
         idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
-            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
+            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99. We
+            refuse a `description`, `unit` or `reference` that names the phone number of a listed
+            support service, such as 1800RESPECT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -318,7 +324,9 @@ async def asyncio(
         end_user (str):
         idempotency_key (str | Unset):
         body (EndUserUsageInput): One record of usage you rated yourself. The unit price is in
-            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99.
+            dollars, ex GST, as the portal takes it. A record can come to at most $999,999.99. We
+            refuse a `description`, `unit` or `reference` that names the phone number of a listed
+            support service, such as 1800RESPECT.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

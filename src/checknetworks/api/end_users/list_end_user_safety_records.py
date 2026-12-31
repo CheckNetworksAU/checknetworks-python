@@ -115,7 +115,7 @@ def sync_detailed(
     page before you use it.
 
     Lists the end user's records, active first, then newest. Each record has
-    every field the portal shows.
+    every field the portal shows. We audit each read, naming this key.
 
     Args:
         end_user (str):
@@ -156,7 +156,7 @@ def sync(
     page before you use it.
 
     Lists the end user's records, active first, then newest. Each record has
-    every field the portal shows.
+    every field the portal shows. We audit each read, naming this key.
 
     Args:
         end_user (str):
@@ -192,7 +192,7 @@ async def asyncio_detailed(
     page before you use it.
 
     Lists the end user's records, active first, then newest. Each record has
-    every field the portal shows.
+    every field the portal shows. We audit each read, naming this key.
 
     Args:
         end_user (str):
@@ -233,7 +233,7 @@ async def asyncio(
     page before you use it.
 
     Lists the end user's records, active first, then newest. Each record has
-    every field the portal shows.
+    every field the portal shows. We audit each read, naming this key.
 
     Args:
         end_user (str):

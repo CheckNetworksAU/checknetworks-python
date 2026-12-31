@@ -128,7 +128,9 @@ def sync_detailed(
     Issues and sends a held invoice as it stands. What had no price is not
     on it. The release runs on our side, and the call answers 202. The
     invoice then appears on `/end-users/invoices`. An invoice that is no
-    longer held, or is already being released or rerun, answers 409. 503
+    longer held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. One with `missingDetails` as well stays
+    held after its release, and we send it once you have added them. 503
     means billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -171,7 +173,9 @@ def sync(
     Issues and sends a held invoice as it stands. What had no price is not
     on it. The release runs on our side, and the call answers 202. The
     invoice then appears on `/end-users/invoices`. An invoice that is no
-    longer held, or is already being released or rerun, answers 409. 503
+    longer held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. One with `missingDetails` as well stays
+    held after its release, and we send it once you have added them. 503
     means billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -209,7 +213,9 @@ async def asyncio_detailed(
     Issues and sends a held invoice as it stands. What had no price is not
     on it. The release runs on our side, and the call answers 202. The
     invoice then appears on `/end-users/invoices`. An invoice that is no
-    longer held, or is already being released or rerun, answers 409. 503
+    longer held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. One with `missingDetails` as well stays
+    held after its release, and we send it once you have added them. 503
     means billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -252,7 +258,9 @@ async def asyncio(
     Issues and sends a held invoice as it stands. What had no price is not
     on it. The release runs on our side, and the call answers 202. The
     invoice then appears on `/end-users/invoices`. An invoice that is no
-    longer held, or is already being released or rerun, answers 409. 503
+    longer held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. One with `missingDetails` as well stays
+    held after its release, and we send it once you have added them. 503
     means billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 

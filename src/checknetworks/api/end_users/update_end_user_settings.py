@@ -162,7 +162,19 @@ def sync_detailed(
     Entra MFA integration is not an API key, so `false` leaves it sending
     sign-in codes.
 
-    Each change is in your Audit Log.
+    `billingDay` moves the day of the month they are billed on, from the 1st
+    to the 28th. An end user you have never billed takes it at once. Anyone
+    else moves with their next bill, which has fees up to the new day only,
+    and `pendingBillingDay` shows the move until then. To cancel it, send the
+    `billingDay` they are on now. Any other day answers 422 while a move is
+    waiting. An end user your PSA bills stays on the 1st, and another day
+    answers 422.
+
+    `addedServices` says when they are charged for a service added between
+    two bills. Null goes back to your default.
+
+    When one field is refused, none of the fields you sent are saved. Each
+    change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -227,7 +239,19 @@ def sync(
     Entra MFA integration is not an API key, so `false` leaves it sending
     sign-in codes.
 
-    Each change is in your Audit Log.
+    `billingDay` moves the day of the month they are billed on, from the 1st
+    to the 28th. An end user you have never billed takes it at once. Anyone
+    else moves with their next bill, which has fees up to the new day only,
+    and `pendingBillingDay` shows the move until then. To cancel it, send the
+    `billingDay` they are on now. Any other day answers 422 while a move is
+    waiting. An end user your PSA bills stays on the 1st, and another day
+    answers 422.
+
+    `addedServices` says when they are charged for a service added between
+    two bills. Null goes back to your default.
+
+    When one field is refused, none of the fields you sent are saved. Each
+    change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -287,7 +311,19 @@ async def asyncio_detailed(
     Entra MFA integration is not an API key, so `false` leaves it sending
     sign-in codes.
 
-    Each change is in your Audit Log.
+    `billingDay` moves the day of the month they are billed on, from the 1st
+    to the 28th. An end user you have never billed takes it at once. Anyone
+    else moves with their next bill, which has fees up to the new day only,
+    and `pendingBillingDay` shows the move until then. To cancel it, send the
+    `billingDay` they are on now. Any other day answers 422 while a move is
+    waiting. An end user your PSA bills stays on the 1st, and another day
+    answers 422.
+
+    `addedServices` says when they are charged for a service added between
+    two bills. Null goes back to your default.
+
+    When one field is refused, none of the fields you sent are saved. Each
+    change is in your Audit Log.
 
     Args:
         end_user (str):
@@ -352,7 +388,19 @@ async def asyncio(
     Entra MFA integration is not an API key, so `false` leaves it sending
     sign-in codes.
 
-    Each change is in your Audit Log.
+    `billingDay` moves the day of the month they are billed on, from the 1st
+    to the 28th. An end user you have never billed takes it at once. Anyone
+    else moves with their next bill, which has fees up to the new day only,
+    and `pendingBillingDay` shows the move until then. To cancel it, send the
+    `billingDay` they are on now. Any other day answers 422 while a move is
+    waiting. An end user your PSA bills stays on the 1st, and another day
+    answers 422.
+
+    `addedServices` says when they are charged for a service added between
+    two bills. Null goes back to your default.
+
+    When one field is refused, none of the fields you sent are saved. Each
+    change is in your Audit Log.
 
     Args:
         end_user (str):

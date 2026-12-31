@@ -14,6 +14,8 @@ from ..models.recording_retention import check_recording_retention
 from ..models.recording_retention import RecordingRetention
 from ..models.sip_trunk_auth_method import check_sip_trunk_auth_method
 from ..models.sip_trunk_auth_method import SipTrunkAuthMethod
+from ..models.sip_trunk_country import check_sip_trunk_country
+from ..models.sip_trunk_country import SipTrunkCountry
 from ..models.sip_trunk_currency import check_sip_trunk_currency
 from ..models.sip_trunk_currency import SipTrunkCurrency
 from ..models.sip_trunk_default_state_type_1 import check_sip_trunk_default_state_type_1
@@ -22,6 +24,8 @@ from ..models.sip_trunk_default_state_type_2_type_1 import check_sip_trunk_defau
 from ..models.sip_trunk_default_state_type_2_type_1 import SipTrunkDefaultStateType2Type1
 from ..models.sip_trunk_default_state_type_3_type_1 import check_sip_trunk_default_state_type_3_type_1
 from ..models.sip_trunk_default_state_type_3_type_1 import SipTrunkDefaultStateType3Type1
+from ..models.sip_trunk_media_location_from import check_sip_trunk_media_location_from
+from ..models.sip_trunk_media_location_from import SipTrunkMediaLocationFrom
 from ..models.sip_trunk_provisioning_state import check_sip_trunk_provisioning_state
 from ..models.sip_trunk_provisioning_state import SipTrunkProvisioningState
 from ..models.sip_trunk_status import check_sip_trunk_status
@@ -70,10 +74,11 @@ class SipTrunk:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -94,6 +99,12 @@ class SipTrunk:
                 number of channels billed. On `payg` it is a ceiling only. **Null means no trunk-level ceiling.** Your account-
                 wide limit still applies. `0` is different: it allows no calls at all, in or out, until you raise it. 000 always
                 connects.
+            max_inbound (int | None | Unset): Maximum concurrent inbound calls, within `channels`. Null means inbound calls
+                have no limit of their own and share `channels`. `0` delivers no inbound calls to the trunk. If `channels` falls
+                below it, it falls to match.
+            max_outbound (int | None | Unset): Maximum concurrent outbound calls, within `channels`. Null means outbound
+                calls have no limit of their own and share `channels`. `0` allows no outbound calls. 000 always connects. If
+                `channels` falls below it, it falls to match.
             max_international (int | None | Unset): Maximum concurrent international calls. **Null means no trunk-level
                 limit.** The trunk inherits your account's cap. It is not capped at zero. Setting it to `0` is different, and
                 blocks international calling on this trunk. A limit applies only while `International` is among
@@ -118,6 +129,13 @@ class SipTrunk:
                 the PBX sends.
             default_state (None | SipTrunkDefaultStateType1 | SipTrunkDefaultStateType2Type1 |
                 SipTrunkDefaultStateType3Type1 | Unset): The default registration state for this trunk. Null when none is set.
+            country (SipTrunkCountry | Unset): The trunk's country, as an ISO 3166 code. It decides how a number dialled on
+                the trunk is read, which call permission a call needs and which numbers are emergency calls: 000, 112 and 106 on
+                an `AU` trunk, 111 on an `NZ` trunk. Set when the trunk is created. Example: AU.
+            media_location_from (SipTrunkMediaLocationFrom | Unset): Where a call's location is taken from to choose the
+                media server that carries its audio. `trunk` uses the trunk's default state first, then the caller's address;
+                `caller` uses the caller's address first, then the default state. It has no effect until Check Networks carries
+                customer call audio on media nodes; until then audio is carried as before. Default: 'trunk'. Example: trunk.
             status (SipTrunkStatus | Unset): A `suspended` trunk makes and receives no calls. We refuse new outbound calls.
                 We refuse calls to its numbers before they reach your PBX. It still places 000 (and 112 and 106) calls. For an
                 hour after one, we deliver calls to its numbers so the emergency service can call back. See `suspendedBy`.
@@ -151,6 +169,8 @@ class SipTrunk:
                 changes/{id}` cancels it.
             connection (ConnectionDetails | Unset): What a PBX, ATA or phone needs to connect to a trunk or Residential
                 Line, as the portal's Trunk Configuration panel shows it.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user (None | str | Unset): The end user this trunk belongs to, by its public number. Its calls are billed to
                 that end user. Null when the trunk is your own. Example: 100042.
             allowed_countries (list[str] | None | Unset): This trunk's own list of countries it may call (ISO 3166 alpha-2),
@@ -173,6 +193,20 @@ class SipTrunk:
                 outbound calls, all but 000 and 1800. Inbound calls are not affected.
             spend_cap_releases_at (datetime.datetime | None | Unset): When the hold lifts by itself, the next midnight
                 Brisbane time. Null when the trunk is not held. Release Spend Cap Hold lifts it sooner.
+            international_daily_spend_cap_ex_gst (None | str | Unset): The trunk's daily spend cap on international calls
+                alone, ex GST, as a dollar string. Null is no separate cap. It is measured as `dailySpendCapExGst` is, on
+                international calls only, and both caps apply. Calls to New Zealand are not counted. Null without
+                `International` among `callingPermissions`. Example: 20.00.
+            international_daily_spend_cap_gst (None | str | Unset): The GST on the international cap. Example: 2.00.
+            international_daily_spend_cap_inc_gst (None | str | Unset): The international cap with GST. Example: 22.00.
+            international_spend_today_ex_gst (str | Unset): The trunk's international calls today, ex GST, since midnight
+                Brisbane time. It is part of `spendTodayExGst`. A call counts when it ends. Example: 4.10.
+            international_spend_today_gst (str | Unset):  Example: 0.41.
+            international_spend_today_inc_gst (str | Unset):  Example: 4.51.
+            international_spend_cap_held (bool | Unset): True while the trunk is held for reaching its international daily
+                spend cap. We refuse its international calls and nothing else.
+            international_spend_cap_releases_at (datetime.datetime | None | Unset): When the international hold lifts by
+                itself, the next midnight Brisbane time. Null when there is none. Release Spend Cap Hold lifts it sooner.
             currency (SipTrunkCurrency | Unset):
             ips (list[TrunkIpEntry] | Unset): IP ACL entries for this trunk. Empty when the trunk authenticates only by
                 registration.
@@ -191,6 +225,8 @@ class SipTrunk:
     type_: SipTrunkType | Unset = UNSET
     product_sku: str | Unset = UNSET
     channels: int | None | Unset = UNSET
+    max_inbound: int | None | Unset = UNSET
+    max_outbound: int | None | Unset = UNSET
     max_international: int | None | Unset = UNSET
     cps_limit: int | Unset = UNSET
     fax_enabled: bool | Unset = UNSET
@@ -202,6 +238,8 @@ class SipTrunk:
     force_private_cli: bool | Unset = UNSET
     force_outbound_cli: bool | Unset = UNSET
     default_state: None | SipTrunkDefaultStateType1 | SipTrunkDefaultStateType2Type1 | SipTrunkDefaultStateType3Type1 | Unset = UNSET
+    country: SipTrunkCountry | Unset = UNSET
+    media_location_from: SipTrunkMediaLocationFrom | Unset = 'trunk'
     status: SipTrunkStatus | Unset = UNSET
     suspended_by: None | SipTrunkSuspendedByType1 | SipTrunkSuspendedByType2Type1 | SipTrunkSuspendedByType3Type1 | Unset = UNSET
     called_number_format: TrunkNumberFormat | Unset = UNSET
@@ -212,6 +250,7 @@ class SipTrunk:
     pending_plan_change: None | SipTrunkPendingPlanChangeType0 | Unset = UNSET
     booked_change: BookedChangeRefType0 | None | Unset = UNSET
     connection: ConnectionDetails | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     end_user: None | str | Unset = UNSET
     allowed_countries: list[str] | None | Unset = UNSET
     effective_allowed_countries: list[str] | Unset = UNSET
@@ -224,6 +263,14 @@ class SipTrunk:
     spend_today_inc_gst: str | Unset = UNSET
     spend_cap_held: bool | Unset = UNSET
     spend_cap_releases_at: datetime.datetime | None | Unset = UNSET
+    international_daily_spend_cap_ex_gst: None | str | Unset = UNSET
+    international_daily_spend_cap_gst: None | str | Unset = UNSET
+    international_daily_spend_cap_inc_gst: None | str | Unset = UNSET
+    international_spend_today_ex_gst: str | Unset = UNSET
+    international_spend_today_gst: str | Unset = UNSET
+    international_spend_today_inc_gst: str | Unset = UNSET
+    international_spend_cap_held: bool | Unset = UNSET
+    international_spend_cap_releases_at: datetime.datetime | None | Unset = UNSET
     currency: SipTrunkCurrency | Unset = UNSET
     ips: list[TrunkIpEntry] | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
@@ -289,6 +336,18 @@ class SipTrunk:
         else:
             channels = self.channels
 
+        max_inbound: int | None | Unset
+        if isinstance(self.max_inbound, Unset):
+            max_inbound = UNSET
+        else:
+            max_inbound = self.max_inbound
+
+        max_outbound: int | None | Unset
+        if isinstance(self.max_outbound, Unset):
+            max_outbound = UNSET
+        else:
+            max_outbound = self.max_outbound
+
         max_international: int | None | Unset
         if isinstance(self.max_international, Unset):
             max_international = UNSET
@@ -338,6 +397,16 @@ class SipTrunk:
             default_state = self.default_state
         else:
             default_state = self.default_state
+
+        country: str | Unset = UNSET
+        if not isinstance(self.country, Unset):
+            country = self.country
+
+
+        media_location_from: str | Unset = UNSET
+        if not isinstance(self.media_location_from, Unset):
+            media_location_from = self.media_location_from
+
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -407,6 +476,14 @@ class SipTrunk:
         if not isinstance(self.connection, Unset):
             connection = self.connection.to_dict()
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
             end_user = UNSET
@@ -465,6 +542,40 @@ class SipTrunk:
         else:
             spend_cap_releases_at = self.spend_cap_releases_at
 
+        international_daily_spend_cap_ex_gst: None | str | Unset
+        if isinstance(self.international_daily_spend_cap_ex_gst, Unset):
+            international_daily_spend_cap_ex_gst = UNSET
+        else:
+            international_daily_spend_cap_ex_gst = self.international_daily_spend_cap_ex_gst
+
+        international_daily_spend_cap_gst: None | str | Unset
+        if isinstance(self.international_daily_spend_cap_gst, Unset):
+            international_daily_spend_cap_gst = UNSET
+        else:
+            international_daily_spend_cap_gst = self.international_daily_spend_cap_gst
+
+        international_daily_spend_cap_inc_gst: None | str | Unset
+        if isinstance(self.international_daily_spend_cap_inc_gst, Unset):
+            international_daily_spend_cap_inc_gst = UNSET
+        else:
+            international_daily_spend_cap_inc_gst = self.international_daily_spend_cap_inc_gst
+
+        international_spend_today_ex_gst = self.international_spend_today_ex_gst
+
+        international_spend_today_gst = self.international_spend_today_gst
+
+        international_spend_today_inc_gst = self.international_spend_today_inc_gst
+
+        international_spend_cap_held = self.international_spend_cap_held
+
+        international_spend_cap_releases_at: None | str | Unset
+        if isinstance(self.international_spend_cap_releases_at, Unset):
+            international_spend_cap_releases_at = UNSET
+        elif isinstance(self.international_spend_cap_releases_at, datetime.datetime):
+            international_spend_cap_releases_at = self.international_spend_cap_releases_at.isoformat()
+        else:
+            international_spend_cap_releases_at = self.international_spend_cap_releases_at
+
         currency: str | Unset = UNSET
         if not isinstance(self.currency, Unset):
             currency = self.currency
@@ -522,6 +633,10 @@ class SipTrunk:
             field_dict["productSku"] = product_sku
         if channels is not UNSET:
             field_dict["channels"] = channels
+        if max_inbound is not UNSET:
+            field_dict["maxInbound"] = max_inbound
+        if max_outbound is not UNSET:
+            field_dict["maxOutbound"] = max_outbound
         if max_international is not UNSET:
             field_dict["maxInternational"] = max_international
         if cps_limit is not UNSET:
@@ -544,6 +659,10 @@ class SipTrunk:
             field_dict["forceOutboundCli"] = force_outbound_cli
         if default_state is not UNSET:
             field_dict["defaultState"] = default_state
+        if country is not UNSET:
+            field_dict["country"] = country
+        if media_location_from is not UNSET:
+            field_dict["mediaLocationFrom"] = media_location_from
         if status is not UNSET:
             field_dict["status"] = status
         if suspended_by is not UNSET:
@@ -564,6 +683,8 @@ class SipTrunk:
             field_dict["bookedChange"] = booked_change
         if connection is not UNSET:
             field_dict["connection"] = connection
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if allowed_countries is not UNSET:
@@ -588,6 +709,22 @@ class SipTrunk:
             field_dict["spendCapHeld"] = spend_cap_held
         if spend_cap_releases_at is not UNSET:
             field_dict["spendCapReleasesAt"] = spend_cap_releases_at
+        if international_daily_spend_cap_ex_gst is not UNSET:
+            field_dict["internationalDailySpendCapExGst"] = international_daily_spend_cap_ex_gst
+        if international_daily_spend_cap_gst is not UNSET:
+            field_dict["internationalDailySpendCapGst"] = international_daily_spend_cap_gst
+        if international_daily_spend_cap_inc_gst is not UNSET:
+            field_dict["internationalDailySpendCapIncGst"] = international_daily_spend_cap_inc_gst
+        if international_spend_today_ex_gst is not UNSET:
+            field_dict["internationalSpendTodayExGst"] = international_spend_today_ex_gst
+        if international_spend_today_gst is not UNSET:
+            field_dict["internationalSpendTodayGst"] = international_spend_today_gst
+        if international_spend_today_inc_gst is not UNSET:
+            field_dict["internationalSpendTodayIncGst"] = international_spend_today_inc_gst
+        if international_spend_cap_held is not UNSET:
+            field_dict["internationalSpendCapHeld"] = international_spend_cap_held
+        if international_spend_cap_releases_at is not UNSET:
+            field_dict["internationalSpendCapReleasesAt"] = international_spend_cap_releases_at
         if currency is not UNSET:
             field_dict["currency"] = currency
         if ips is not UNSET:
@@ -696,6 +833,26 @@ class SipTrunk:
         channels = _parse_channels(d.pop("channels", UNSET))
 
 
+        def _parse_max_inbound(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_inbound = _parse_max_inbound(d.pop("maxInbound", UNSET))
+
+
+        def _parse_max_outbound(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_outbound = _parse_max_outbound(d.pop("maxOutbound", UNSET))
+
+
         def _parse_max_international(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -788,6 +945,26 @@ class SipTrunk:
             return cast(None | SipTrunkDefaultStateType1 | SipTrunkDefaultStateType2Type1 | SipTrunkDefaultStateType3Type1 | Unset, data)
 
         default_state = _parse_default_state(d.pop("defaultState", UNSET))
+
+
+        _country = d.pop("country", UNSET)
+        country: SipTrunkCountry | Unset
+        if isinstance(_country,  Unset):
+            country = UNSET
+        else:
+            country = check_sip_trunk_country(_country)
+
+
+
+
+        _media_location_from = d.pop("mediaLocationFrom", UNSET)
+        media_location_from: SipTrunkMediaLocationFrom | Unset
+        if isinstance(_media_location_from,  Unset):
+            media_location_from = UNSET
+        else:
+            media_location_from = check_sip_trunk_media_location_from(_media_location_from)
+
+
 
 
         _status = d.pop("status", UNSET)
@@ -960,6 +1137,26 @@ class SipTrunk:
 
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1051,6 +1248,64 @@ class SipTrunk:
         spend_cap_releases_at = _parse_spend_cap_releases_at(d.pop("spendCapReleasesAt", UNSET))
 
 
+        def _parse_international_daily_spend_cap_ex_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        international_daily_spend_cap_ex_gst = _parse_international_daily_spend_cap_ex_gst(d.pop("internationalDailySpendCapExGst", UNSET))
+
+
+        def _parse_international_daily_spend_cap_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        international_daily_spend_cap_gst = _parse_international_daily_spend_cap_gst(d.pop("internationalDailySpendCapGst", UNSET))
+
+
+        def _parse_international_daily_spend_cap_inc_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        international_daily_spend_cap_inc_gst = _parse_international_daily_spend_cap_inc_gst(d.pop("internationalDailySpendCapIncGst", UNSET))
+
+
+        international_spend_today_ex_gst = d.pop("internationalSpendTodayExGst", UNSET)
+
+        international_spend_today_gst = d.pop("internationalSpendTodayGst", UNSET)
+
+        international_spend_today_inc_gst = d.pop("internationalSpendTodayIncGst", UNSET)
+
+        international_spend_cap_held = d.pop("internationalSpendCapHeld", UNSET)
+
+        def _parse_international_spend_cap_releases_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                international_spend_cap_releases_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return international_spend_cap_releases_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        international_spend_cap_releases_at = _parse_international_spend_cap_releases_at(d.pop("internationalSpendCapReleasesAt", UNSET))
+
+
         _currency = d.pop("currency", UNSET)
         currency: SipTrunkCurrency | Unset
         if isinstance(_currency,  Unset):
@@ -1125,6 +1380,8 @@ class SipTrunk:
             type_=type_,
             product_sku=product_sku,
             channels=channels,
+            max_inbound=max_inbound,
+            max_outbound=max_outbound,
             max_international=max_international,
             cps_limit=cps_limit,
             fax_enabled=fax_enabled,
@@ -1136,6 +1393,8 @@ class SipTrunk:
             force_private_cli=force_private_cli,
             force_outbound_cli=force_outbound_cli,
             default_state=default_state,
+            country=country,
+            media_location_from=media_location_from,
             status=status,
             suspended_by=suspended_by,
             called_number_format=called_number_format,
@@ -1146,6 +1405,7 @@ class SipTrunk:
             pending_plan_change=pending_plan_change,
             booked_change=booked_change,
             connection=connection,
+            brand=brand,
             end_user=end_user,
             allowed_countries=allowed_countries,
             effective_allowed_countries=effective_allowed_countries,
@@ -1158,6 +1418,14 @@ class SipTrunk:
             spend_today_inc_gst=spend_today_inc_gst,
             spend_cap_held=spend_cap_held,
             spend_cap_releases_at=spend_cap_releases_at,
+            international_daily_spend_cap_ex_gst=international_daily_spend_cap_ex_gst,
+            international_daily_spend_cap_gst=international_daily_spend_cap_gst,
+            international_daily_spend_cap_inc_gst=international_daily_spend_cap_inc_gst,
+            international_spend_today_ex_gst=international_spend_today_ex_gst,
+            international_spend_today_gst=international_spend_today_gst,
+            international_spend_today_inc_gst=international_spend_today_inc_gst,
+            international_spend_cap_held=international_spend_cap_held,
+            international_spend_cap_releases_at=international_spend_cap_releases_at,
             currency=currency,
             ips=ips,
             created_at=created_at,

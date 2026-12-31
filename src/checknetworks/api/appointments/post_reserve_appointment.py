@@ -159,10 +159,12 @@ def sync_detailed(
 
     A Service Restoration appointment needs one of your services at the
     location. An install appointment comes before the order that books it. So
-    instead, an account may hold at most 5 open install reservations. These
-    are reserved in the last 24 hours and not yet on an order. The sixth is
-    refused with `409` until one is attached or cancelled. This is not a rate
-    limit, so retrying without releasing one gets the same answer.
+    instead, an account may hold at most 5 open install reservations, unless
+    we have set another number for your account. These are reserved in the
+    last 24 hours and not yet on an order. The next one is refused with
+    `409`, whose `reason` gives your number, until one is attached or
+    cancelled. This is not a rate limit, so retrying without releasing one
+    gets the same answer. Opticomm reservations are counted separately.
 
     The RSP reference at the carrier is ours, so you cannot send
     `rspReference`. This call needs an `Idempotency-Key` header.
@@ -212,10 +214,12 @@ def sync(
 
     A Service Restoration appointment needs one of your services at the
     location. An install appointment comes before the order that books it. So
-    instead, an account may hold at most 5 open install reservations. These
-    are reserved in the last 24 hours and not yet on an order. The sixth is
-    refused with `409` until one is attached or cancelled. This is not a rate
-    limit, so retrying without releasing one gets the same answer.
+    instead, an account may hold at most 5 open install reservations, unless
+    we have set another number for your account. These are reserved in the
+    last 24 hours and not yet on an order. The next one is refused with
+    `409`, whose `reason` gives your number, until one is attached or
+    cancelled. This is not a rate limit, so retrying without releasing one
+    gets the same answer. Opticomm reservations are counted separately.
 
     The RSP reference at the carrier is ours, so you cannot send
     `rspReference`. This call needs an `Idempotency-Key` header.
@@ -260,10 +264,12 @@ async def asyncio_detailed(
 
     A Service Restoration appointment needs one of your services at the
     location. An install appointment comes before the order that books it. So
-    instead, an account may hold at most 5 open install reservations. These
-    are reserved in the last 24 hours and not yet on an order. The sixth is
-    refused with `409` until one is attached or cancelled. This is not a rate
-    limit, so retrying without releasing one gets the same answer.
+    instead, an account may hold at most 5 open install reservations, unless
+    we have set another number for your account. These are reserved in the
+    last 24 hours and not yet on an order. The next one is refused with
+    `409`, whose `reason` gives your number, until one is attached or
+    cancelled. This is not a rate limit, so retrying without releasing one
+    gets the same answer. Opticomm reservations are counted separately.
 
     The RSP reference at the carrier is ours, so you cannot send
     `rspReference`. This call needs an `Idempotency-Key` header.
@@ -313,10 +319,12 @@ async def asyncio(
 
     A Service Restoration appointment needs one of your services at the
     location. An install appointment comes before the order that books it. So
-    instead, an account may hold at most 5 open install reservations. These
-    are reserved in the last 24 hours and not yet on an order. The sixth is
-    refused with `409` until one is attached or cancelled. This is not a rate
-    limit, so retrying without releasing one gets the same answer.
+    instead, an account may hold at most 5 open install reservations, unless
+    we have set another number for your account. These are reserved in the
+    last 24 hours and not yet on an order. The next one is refused with
+    `409`, whose `reason` gives your number, until one is attached or
+    cancelled. This is not a rate limit, so retrying without releasing one
+    gets the same answer. Opticomm reservations are counted separately.
 
     The RSP reference at the carrier is ours, so you cannot send
     `rspReference`. This call needs an `Idempotency-Key` header.

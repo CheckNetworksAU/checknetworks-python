@@ -8,7 +8,9 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 
@@ -39,6 +41,8 @@ class ApiKey:
             last_used_at (datetime.datetime | None):
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):
+            brand (None | Unset | UUID): The one brand the key is limited to, by its id from `GET /brands`. Null for a key
+                that works for every brand.
      """
 
     client_id: str
@@ -50,6 +54,7 @@ class ApiKey:
     last_used_at: datetime.datetime | None
     created_at: datetime.datetime | None
     updated_at: datetime.datetime | None
+    brand: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -99,6 +104,14 @@ class ApiKey:
         else:
             updated_at = self.updated_at
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -113,6 +126,8 @@ class ApiKey:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
 
         return field_dict
 
@@ -221,6 +236,26 @@ class ApiKey:
         updated_at = _parse_updated_at(d.pop("updatedAt"))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                brand_type_0 = UUID(data)
+
+
+
+                return brand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         api_key = cls(
             client_id=client_id,
             name=name,
@@ -231,6 +266,7 @@ class ApiKey:
             last_used_at=last_used_at,
             created_at=created_at,
             updated_at=updated_at,
+            brand=brand,
         )
 
 

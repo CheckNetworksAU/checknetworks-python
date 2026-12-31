@@ -32,7 +32,11 @@ class PortalBranding:
     portal's.
 
         Attributes:
-            display_name (str): The brand name end users see. Empty until first set.
+            display_name (str): The brand name end users see. Empty until first set. On an account with
+                several brands, a live brand keeps this name until we approve the new
+                one you send.
+            new_display_name (None | str): The name waiting for us to approve, or null when none is.
+            new_display_name_declined_reason (None | str): Why we declined the last new name, or null.
             brand_color (None | str): Filled under white text, so it must reach 4.5:1 contrast against
                 white. Null uses the platform's colour.
             support_email (None | str):
@@ -40,6 +44,10 @@ class PortalBranding:
             support_url (None | str):
             support_hours (None | str): Free text, such as "Mon to Fri, 8am to 6pm", in the portal footer.
             after_hours_phone (None | str): A fault number for outside those hours, in the portal footer.
+            billing_call_cost (None | str): What a call to `supportPhone` costs, in your words, printed on your end
+                users' bills. Null says nothing about the cost.
+            pricing_contact (None | str): Who your end users ask about prices, printed on their bills. Null when
+                it is `supportPhone`.
             tickets_enabled (bool): Whether end users may raise tickets in the end-user portal.
             email_logo_position (PortalBrandingEmailLogoPosition): Where the logo sits in emails to end users.
             logos (PortalBrandingLogos): Where to download each logo (with your token), or null when none is
@@ -60,12 +68,16 @@ class PortalBranding:
      """
 
     display_name: str
+    new_display_name: None | str
+    new_display_name_declined_reason: None | str
     brand_color: None | str
     support_email: None | str
     support_phone: None | str
     support_url: None | str
     support_hours: None | str
     after_hours_phone: None | str
+    billing_call_cost: None | str
+    pricing_contact: None | str
     tickets_enabled: bool
     email_logo_position: PortalBrandingEmailLogoPosition
     logos: PortalBrandingLogos
@@ -84,6 +96,12 @@ class PortalBranding:
         from ..models.portal_branding_logos import PortalBrandingLogos # noqa: PLC0415
         display_name = self.display_name
 
+        new_display_name: None | str
+        new_display_name = self.new_display_name
+
+        new_display_name_declined_reason: None | str
+        new_display_name_declined_reason = self.new_display_name_declined_reason
+
         brand_color: None | str
         brand_color = self.brand_color
 
@@ -101,6 +119,12 @@ class PortalBranding:
 
         after_hours_phone: None | str
         after_hours_phone = self.after_hours_phone
+
+        billing_call_cost: None | str
+        billing_call_cost = self.billing_call_cost
+
+        pricing_contact: None | str
+        pricing_contact = self.pricing_contact
 
         tickets_enabled = self.tickets_enabled
 
@@ -128,12 +152,16 @@ class PortalBranding:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "displayName": display_name,
+            "newDisplayName": new_display_name,
+            "newDisplayNameDeclinedReason": new_display_name_declined_reason,
             "brandColor": brand_color,
             "supportEmail": support_email,
             "supportPhone": support_phone,
             "supportUrl": support_url,
             "supportHours": support_hours,
             "afterHoursPhone": after_hours_phone,
+            "billingCallCost": billing_call_cost,
+            "pricingContact": pricing_contact,
             "ticketsEnabled": tickets_enabled,
             "emailLogoPosition": email_logo_position,
             "logos": logos,
@@ -153,6 +181,22 @@ class PortalBranding:
         from ..models.portal_branding_logos import PortalBrandingLogos # noqa: PLC0415
         d = dict(src_dict)
         display_name = d.pop("displayName")
+
+        def _parse_new_display_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        new_display_name = _parse_new_display_name(d.pop("newDisplayName"))
+
+
+        def _parse_new_display_name_declined_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        new_display_name_declined_reason = _parse_new_display_name_declined_reason(d.pop("newDisplayNameDeclinedReason"))
+
 
         def _parse_brand_color(data: object) -> None | str:
             if data is None:
@@ -200,6 +244,22 @@ class PortalBranding:
             return cast(None | str, data)
 
         after_hours_phone = _parse_after_hours_phone(d.pop("afterHoursPhone"))
+
+
+        def _parse_billing_call_cost(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        billing_call_cost = _parse_billing_call_cost(d.pop("billingCallCost"))
+
+
+        def _parse_pricing_contact(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        pricing_contact = _parse_pricing_contact(d.pop("pricingContact"))
 
 
         tickets_enabled = d.pop("ticketsEnabled")
@@ -256,12 +316,16 @@ class PortalBranding:
 
         portal_branding = cls(
             display_name=display_name,
+            new_display_name=new_display_name,
+            new_display_name_declined_reason=new_display_name_declined_reason,
             brand_color=brand_color,
             support_email=support_email,
             support_phone=support_phone,
             support_url=support_url,
             support_hours=support_hours,
             after_hours_phone=after_hours_phone,
+            billing_call_cost=billing_call_cost,
+            pricing_contact=pricing_contact,
             tickets_enabled=tickets_enabled,
             email_logo_position=email_logo_position,
             logos=logos,

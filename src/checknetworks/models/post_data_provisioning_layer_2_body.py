@@ -39,13 +39,19 @@ class PostDataProvisioningLayer2Body:
                 first keeps the tag, and the other is refused when it is
                 built.
 
-                If you leave it out, we allocate the next free one and return
-                it to you.
+                If you leave it out, we allocate the lowest free one and
+                return it to you.
 
                 Either way, we allocate the tags as soon as you ask, not when
                 the carrier finishes. You can configure your own side
                 immediately, and a tag we allocate is never given to another
                 order meanwhile.
+
+                On a per-POI interconnect, each service rides the carrier's
+                own inner tag inside its POI's tag, so a tag can't be chosen:
+                a `cTag` is refused with `422`. Leave it out. `cTag` in the
+                answer is then null until we build the service, and is the
+                carrier's inner tag after.
      """
 
     order_number: str

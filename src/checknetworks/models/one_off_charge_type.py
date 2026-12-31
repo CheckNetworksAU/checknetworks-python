@@ -1,8 +1,8 @@
 from typing import Literal
 
-OneOffChargeType = Literal['adjustment', 'appointment', 'correction', 'dishonour', 'early_termination', 'late_usage', 'missed_appointment', 'other', 'port', 'setup', 'ticket']
+OneOffChargeType = Literal['adjustment', 'appointment', 'correction', 'dishonour', 'early_termination', 'hardware', 'late_usage', 'missed_appointment', 'other', 'port', 'setup', 'ticket']
 
-ONE_OFF_CHARGE_TYPE_VALUES: set[OneOffChargeType] = { 'adjustment', 'appointment', 'correction', 'dishonour', 'early_termination', 'late_usage', 'missed_appointment', 'other', 'port', 'setup', 'ticket',  }
+ONE_OFF_CHARGE_TYPE_VALUES: set[OneOffChargeType] = { 'adjustment', 'appointment', 'correction', 'dishonour', 'early_termination', 'hardware', 'late_usage', 'missed_appointment', 'other', 'port', 'setup', 'ticket',  }
 
 def check_one_off_charge_type(value: str) -> OneOffChargeType:
     if value in ONE_OFF_CHARGE_TYPE_VALUES:

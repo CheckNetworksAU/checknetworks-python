@@ -13,12 +13,14 @@ from ...models.set_retail_hardship_options_body import SetRetailHardshipOptionsB
 from ...models.set_retail_hardship_options_response_200 import SetRetailHardshipOptionsResponse200
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body: SetRetailHardshipOptionsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +32,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/retail/hardship-options",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -115,6 +127,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SetRetailHardshipOptionsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SetRetailHardshipOptionsResponse200]:
@@ -123,8 +136,16 @@ def sync_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Replaces the assistance you offer. Send at least six options, as s18(1)
-    of the Standard requires. Fewer is a 422. We store them in the
-    catalogue's order.
+    of the Standard requires. They must include `payment_extension` and
+    `payment_plan`. Fewer, or a set without either, is a 422. We store them
+    in the catalogue's order.
+
+    `contactPhone` and `contactEmail` are the contacts your payment
+    reminders give an end user who can't pay. The Standard asks for both.
+
+    `policyUrl` is your own website's page for your payment assistance
+    policy. Each bill must give the policy's address, so with no `policyUrl`
+    and no policy published on your portal, we hold your end-user bills.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -132,6 +153,7 @@ def sync_detailed(
     meeting them.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (SetRetailHardshipOptionsBody):
 
@@ -146,6 +168,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -160,6 +183,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SetRetailHardshipOptionsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SetRetailHardshipOptionsResponse200 | None:
@@ -168,8 +192,16 @@ def sync(
      >**Required Scope(s):** retail-cases:update
 
     Replaces the assistance you offer. Send at least six options, as s18(1)
-    of the Standard requires. Fewer is a 422. We store them in the
-    catalogue's order.
+    of the Standard requires. They must include `payment_extension` and
+    `payment_plan`. Fewer, or a set without either, is a 422. We store them
+    in the catalogue's order.
+
+    `contactPhone` and `contactEmail` are the contacts your payment
+    reminders give an end user who can't pay. The Standard asks for both.
+
+    `policyUrl` is your own website's page for your payment assistance
+    policy. Each bill must give the policy's address, so with no `policyUrl`
+    and no policy published on your portal, we hold your end-user bills.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -177,6 +209,7 @@ def sync(
     meeting them.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (SetRetailHardshipOptionsBody):
 
@@ -192,6 +225,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -200,6 +234,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SetRetailHardshipOptionsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SetRetailHardshipOptionsResponse200]:
@@ -208,8 +243,16 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail-cases:update
 
     Replaces the assistance you offer. Send at least six options, as s18(1)
-    of the Standard requires. Fewer is a 422. We store them in the
-    catalogue's order.
+    of the Standard requires. They must include `payment_extension` and
+    `payment_plan`. Fewer, or a set without either, is a 422. We store them
+    in the catalogue's order.
+
+    `contactPhone` and `contactEmail` are the contacts your payment
+    reminders give an end user who can't pay. The Standard asks for both.
+
+    `policyUrl` is your own website's page for your payment assistance
+    policy. Each bill must give the policy's address, so with no `policyUrl`
+    and no policy published on your portal, we hold your end-user bills.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -217,6 +260,7 @@ async def asyncio_detailed(
     meeting them.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (SetRetailHardshipOptionsBody):
 
@@ -231,6 +275,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -245,6 +290,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SetRetailHardshipOptionsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SetRetailHardshipOptionsResponse200 | None:
@@ -253,8 +299,16 @@ async def asyncio(
      >**Required Scope(s):** retail-cases:update
 
     Replaces the assistance you offer. Send at least six options, as s18(1)
-    of the Standard requires. Fewer is a 422. We store them in the
-    catalogue's order.
+    of the Standard requires. They must include `payment_extension` and
+    `payment_plan`. Fewer, or a set without either, is a 422. We store them
+    in the catalogue's order.
+
+    `contactPhone` and `contactEmail` are the contacts your payment
+    reminders give an end user who can't pay. The Standard asks for both.
+
+    `policyUrl` is your own website's page for your payment assistance
+    policy. Each bill must give the policy's address, so with no `policyUrl`
+    and no policy published on your portal, we hold your end-user bills.
 
     **Your obligations.** Setting these through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -262,6 +316,7 @@ async def asyncio(
     meeting them.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (SetRetailHardshipOptionsBody):
 
@@ -277,6 +332,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

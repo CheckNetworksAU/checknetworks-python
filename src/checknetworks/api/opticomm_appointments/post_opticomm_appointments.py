@@ -186,12 +186,14 @@ def sync_detailed(
     `Service Restoration` and `Single Truck Roll` need you to hold a service
     at the property.
 
-    An account may hold at most **5 open install reservations**. An open
-    install reservation is a `Standard Install` or `Additional Install` that
-    is RESERVED, not yet attached to an order, with its timer not lapsed.
-    The next one answers `409`. Waiting does not free a place, so attach one
-    to a Connect order or cancel it first. Like every carrier write, it
-    needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**, unless we
+    have set another number for your account. An open install reservation is
+    a `Standard Install` or `Additional Install` that is RESERVED, not yet
+    attached to an order, with its timer not lapsed. NBN reservations are
+    counted separately. The next one answers `409`, whose `reason` gives
+    your number. Waiting does not free a place, so attach one to a Connect
+    order or cancel it first. Like every carrier write, it needs an
+    `Idempotency-Key`.
 
     Args:
         idempotency_key (str | Unset):
@@ -242,12 +244,14 @@ def sync(
     `Service Restoration` and `Single Truck Roll` need you to hold a service
     at the property.
 
-    An account may hold at most **5 open install reservations**. An open
-    install reservation is a `Standard Install` or `Additional Install` that
-    is RESERVED, not yet attached to an order, with its timer not lapsed.
-    The next one answers `409`. Waiting does not free a place, so attach one
-    to a Connect order or cancel it first. Like every carrier write, it
-    needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**, unless we
+    have set another number for your account. An open install reservation is
+    a `Standard Install` or `Additional Install` that is RESERVED, not yet
+    attached to an order, with its timer not lapsed. NBN reservations are
+    counted separately. The next one answers `409`, whose `reason` gives
+    your number. Waiting does not free a place, so attach one to a Connect
+    order or cancel it first. Like every carrier write, it needs an
+    `Idempotency-Key`.
 
     Args:
         idempotency_key (str | Unset):
@@ -293,12 +297,14 @@ async def asyncio_detailed(
     `Service Restoration` and `Single Truck Roll` need you to hold a service
     at the property.
 
-    An account may hold at most **5 open install reservations**. An open
-    install reservation is a `Standard Install` or `Additional Install` that
-    is RESERVED, not yet attached to an order, with its timer not lapsed.
-    The next one answers `409`. Waiting does not free a place, so attach one
-    to a Connect order or cancel it first. Like every carrier write, it
-    needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**, unless we
+    have set another number for your account. An open install reservation is
+    a `Standard Install` or `Additional Install` that is RESERVED, not yet
+    attached to an order, with its timer not lapsed. NBN reservations are
+    counted separately. The next one answers `409`, whose `reason` gives
+    your number. Waiting does not free a place, so attach one to a Connect
+    order or cancel it first. Like every carrier write, it needs an
+    `Idempotency-Key`.
 
     Args:
         idempotency_key (str | Unset):
@@ -349,12 +355,14 @@ async def asyncio(
     `Service Restoration` and `Single Truck Roll` need you to hold a service
     at the property.
 
-    An account may hold at most **5 open install reservations**. An open
-    install reservation is a `Standard Install` or `Additional Install` that
-    is RESERVED, not yet attached to an order, with its timer not lapsed.
-    The next one answers `409`. Waiting does not free a place, so attach one
-    to a Connect order or cancel it first. Like every carrier write, it
-    needs an `Idempotency-Key`.
+    An account may hold at most **5 open install reservations**, unless we
+    have set another number for your account. An open install reservation is
+    a `Standard Install` or `Additional Install` that is RESERVED, not yet
+    attached to an order, with its timer not lapsed. NBN reservations are
+    counted separately. The next one answers `409`, whose `reason` gives
+    your number. Waiting does not free a place, so attach one to a Connect
+    order or cancel it first. Like every carrier write, it needs an
+    `Idempotency-Key`.
 
     Args:
         idempotency_key (str | Unset):

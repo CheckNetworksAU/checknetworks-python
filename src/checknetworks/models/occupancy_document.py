@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.occupancy_document_document_type import check_occupancy_document_document_type
+from ..models.occupancy_document_document_type import OccupancyDocumentDocumentType
 from typing import cast
 from uuid import UUID
 import datetime
@@ -31,6 +33,10 @@ class OccupancyDocument:
             name (str): The file's name, as it was sent. Example: lease-unit-4.pdf.
             size_bytes (int):
             mime_type (str):  Example: application/pdf.
+            document_type (OccupancyDocumentDocumentType): Which accepted proof it is.
+            occupancy_date (datetime.date): The date it says occupancy starts. No order connects before it.
+            name_on_document (str): The name it is in.
+            supporting_name (None | str): The second file's name, for a pair, or null. Example: water-bill.pdf.
             used (bool): Whether an order has used it. Each document is used once.
             order_id (None | str): The order that used it, or null.
             created_at (datetime.datetime):
@@ -40,6 +46,10 @@ class OccupancyDocument:
     name: str
     size_bytes: int
     mime_type: str
+    document_type: OccupancyDocumentDocumentType
+    occupancy_date: datetime.date
+    name_on_document: str
+    supporting_name: None | str
     used: bool
     order_id: None | str
     created_at: datetime.datetime
@@ -58,6 +68,15 @@ class OccupancyDocument:
 
         mime_type = self.mime_type
 
+        document_type: str = self.document_type
+
+        occupancy_date = self.occupancy_date.isoformat()
+
+        name_on_document = self.name_on_document
+
+        supporting_name: None | str
+        supporting_name = self.supporting_name
+
         used = self.used
 
         order_id: None | str
@@ -73,6 +92,10 @@ class OccupancyDocument:
             "name": name,
             "sizeBytes": size_bytes,
             "mimeType": mime_type,
+            "documentType": document_type,
+            "occupancyDate": occupancy_date,
+            "nameOnDocument": name_on_document,
+            "supportingName": supporting_name,
             "used": used,
             "orderId": order_id,
             "createdAt": created_at,
@@ -96,6 +119,26 @@ class OccupancyDocument:
 
         mime_type = d.pop("mimeType")
 
+        document_type = check_occupancy_document_document_type(d.pop("documentType"))
+
+
+
+
+        occupancy_date = datetime.date.fromisoformat(d.pop("occupancyDate"))
+
+
+
+
+        name_on_document = d.pop("nameOnDocument")
+
+        def _parse_supporting_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        supporting_name = _parse_supporting_name(d.pop("supportingName"))
+
+
         used = d.pop("used")
 
         def _parse_order_id(data: object) -> None | str:
@@ -116,6 +159,10 @@ class OccupancyDocument:
             name=name,
             size_bytes=size_bytes,
             mime_type=mime_type,
+            document_type=document_type,
+            occupancy_date=occupancy_date,
+            name_on_document=name_on_document,
+            supporting_name=supporting_name,
             used=used,
             order_id=order_id,
             created_at=created_at,

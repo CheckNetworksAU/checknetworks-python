@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateFaxPlanBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/fax/plans",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateFaxPlanResponse201 | Error]:
@@ -142,6 +151,7 @@ def sync_detailed(
     `GET /fax/plans?externalRef=`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
@@ -156,6 +166,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -170,6 +181,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateFaxPlanResponse201 | Error | None:
@@ -190,6 +202,7 @@ def sync(
     `GET /fax/plans?externalRef=`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
@@ -205,6 +218,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -213,6 +227,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateFaxPlanResponse201 | Error]:
@@ -233,6 +248,7 @@ async def asyncio_detailed(
     `GET /fax/plans?externalRef=`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
@@ -247,6 +263,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -261,6 +278,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateFaxPlanBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateFaxPlanResponse201 | Error | None:
@@ -281,6 +299,7 @@ async def asyncio(
     `GET /fax/plans?externalRef=`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateFaxPlanBody):
 
@@ -296,6 +315,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

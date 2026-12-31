@@ -19,6 +19,7 @@ if TYPE_CHECKING:
   from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem
   from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace
   from ..models.opticomm_realized_entry import OpticommRealizedEntry
+  from ..models.transfer_authority import TransferAuthority
 
 
 
@@ -47,6 +48,14 @@ class OpticommProductOrderCreate:
                 to that end user. With `orderItem.product.priorityAssist` "Yes", that end user's registration is the one that
                 counts. An end user that is not on this account is refused with a 422 on `priorityAssist`, or on `endUser` when
                 the flag is not set.
+            transfer_information_given (bool | Unset): Ours, not the carrier's. Must be `true` on a Connect whose
+                `orderItem.product` has a `transferType`: you have given the end customer the information about the transfer
+                that the industry codes require: the request is checked first; their service may be interrupted or change; their
+                current provider may charge them; what happens when the last occupant's service is still at the address, and the
+                proofs of occupancy accepted; how long it takes, and how they will know it is done; and who to contact.
+            transfer_authority (TransferAuthority | Unset): Who authorised a transfer, and how you checked them. The
+                Telecommunications Consumer Protections Code has this record kept for at least two years, so we keep it with the
+                order. It is never sent to the carrier. Do not send ID document numbers.
             related_place (OpticommProductOrderCreateRelatedPlace | Unset): The property (required for a Connect): the
                 Opticomm Property ID.
             appointment (OpticommProductOrderCreateAppointment | Unset): A reserved appointment to attach (new installs
@@ -63,6 +72,8 @@ class OpticommProductOrderCreate:
     external_id: str
     planned_completion_date: datetime.date | Unset = UNSET
     end_user: str | Unset = UNSET
+    transfer_information_given: bool | Unset = UNSET
+    transfer_authority: TransferAuthority | Unset = UNSET
     related_place: OpticommProductOrderCreateRelatedPlace | Unset = UNSET
     appointment: OpticommProductOrderCreateAppointment | Unset = UNSET
     order_item: OpticommProductOrderCreateOrderItem | Unset = UNSET
@@ -79,6 +90,7 @@ class OpticommProductOrderCreate:
         from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem # noqa: PLC0415
         from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace # noqa: PLC0415
         from ..models.opticomm_realized_entry import OpticommRealizedEntry # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         order_type: str = self.order_type
 
         external_id = self.external_id
@@ -88,6 +100,12 @@ class OpticommProductOrderCreate:
             planned_completion_date = self.planned_completion_date.isoformat()
 
         end_user = self.end_user
+
+        transfer_information_given = self.transfer_information_given
+
+        transfer_authority: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.transfer_authority, Unset):
+            transfer_authority = self.transfer_authority.to_dict()
 
         related_place: dict[str, Any] | Unset = UNSET
         if not isinstance(self.related_place, Unset):
@@ -130,6 +148,10 @@ class OpticommProductOrderCreate:
             field_dict["plannedCompletionDate"] = planned_completion_date
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
+        if transfer_information_given is not UNSET:
+            field_dict["transferInformationGiven"] = transfer_information_given
+        if transfer_authority is not UNSET:
+            field_dict["transferAuthority"] = transfer_authority
         if related_place is not UNSET:
             field_dict["relatedPlace"] = related_place
         if appointment is not UNSET:
@@ -151,6 +173,7 @@ class OpticommProductOrderCreate:
         from ..models.opticomm_product_order_create_order_item import OpticommProductOrderCreateOrderItem # noqa: PLC0415
         from ..models.opticomm_product_order_create_related_place import OpticommProductOrderCreateRelatedPlace # noqa: PLC0415
         from ..models.opticomm_realized_entry import OpticommRealizedEntry # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         d = dict(src_dict)
         order_type = check_opticomm_product_order_create_order_type(d.pop("orderType"))
 
@@ -170,6 +193,18 @@ class OpticommProductOrderCreate:
 
 
         end_user = d.pop("endUser", UNSET)
+
+        transfer_information_given = d.pop("transferInformationGiven", UNSET)
+
+        _transfer_authority = d.pop("transferAuthority", UNSET)
+        transfer_authority: TransferAuthority | Unset
+        if isinstance(_transfer_authority,  Unset):
+            transfer_authority = UNSET
+        else:
+            transfer_authority = TransferAuthority.from_dict(_transfer_authority)
+
+
+
 
         _related_place = d.pop("relatedPlace", UNSET)
         related_place: OpticommProductOrderCreateRelatedPlace | Unset
@@ -230,6 +265,8 @@ class OpticommProductOrderCreate:
             external_id=external_id,
             planned_completion_date=planned_completion_date,
             end_user=end_user,
+            transfer_information_given=transfer_information_given,
+            transfer_authority=transfer_authority,
             related_place=related_place,
             appointment=appointment,
             order_item=order_item,

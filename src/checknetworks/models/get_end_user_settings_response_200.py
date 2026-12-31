@@ -27,7 +27,7 @@ class GetEndUserSettingsResponse200:
     """ 
         Attributes:
             result (EndUserSettings | Unset): An end user's own defaults for the calls to their lines, whether they get
-                billing texts, and whether you bill them through the platform.
+                billing texts, whether you bill them through the platform, and the day they are billed on.
      """
 
     result: EndUserSettings | Unset = UNSET

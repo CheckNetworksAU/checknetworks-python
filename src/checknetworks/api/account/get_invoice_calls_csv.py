@@ -112,9 +112,11 @@ def sync_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Downloads every call a Detailed invoice charges, as CSV. The invoice's
-    PDF lists up to 5,000 calls; this file lists them all. It is the same file
-    the portal offers and the invoice email attaches when it is under 10 MB.
+    Downloads every call an invoice charges, as CSV. A Detailed invoice's PDF
+    lists up to 5,000 calls and a Summary invoice's lists none; this file
+    lists them all. It is the same file the portal offers. The email for a
+    Detailed invoice of more than 5,000 calls attaches it when it is under
+    10 MB.
 
     One row per call, after a header row:
 
@@ -127,9 +129,12 @@ def sync_detailed(
     | `Call Class` | The class the call is billed under, as the invoice names it. |
     | `Charge (excl. GST)` | The call's charge in dollars, to $0.0001. |
     | `Included` | `Yes` when a plan included the call, which then charges `0.0000`. |
+    | `Calling Number` | The number the call was made from. |
+    | `Service` | The SIP trunk or hosted PBX the call was on. |
+    | `End User` | The end user that service is assigned to, or empty. |
 
-    A Summary invoice, an invoice with no calls, a draft, or an invoice
-    outside your account returns `404`.
+    An invoice with no calls, a draft, or an invoice outside your account
+    returns `404`.
 
     Args:
         invoice_id (str):
@@ -164,9 +169,11 @@ def sync(
 
      >**Required Scope(s):** billing:read
 
-    Downloads every call a Detailed invoice charges, as CSV. The invoice's
-    PDF lists up to 5,000 calls; this file lists them all. It is the same file
-    the portal offers and the invoice email attaches when it is under 10 MB.
+    Downloads every call an invoice charges, as CSV. A Detailed invoice's PDF
+    lists up to 5,000 calls and a Summary invoice's lists none; this file
+    lists them all. It is the same file the portal offers. The email for a
+    Detailed invoice of more than 5,000 calls attaches it when it is under
+    10 MB.
 
     One row per call, after a header row:
 
@@ -179,9 +186,12 @@ def sync(
     | `Call Class` | The class the call is billed under, as the invoice names it. |
     | `Charge (excl. GST)` | The call's charge in dollars, to $0.0001. |
     | `Included` | `Yes` when a plan included the call, which then charges `0.0000`. |
+    | `Calling Number` | The number the call was made from. |
+    | `Service` | The SIP trunk or hosted PBX the call was on. |
+    | `End User` | The end user that service is assigned to, or empty. |
 
-    A Summary invoice, an invoice with no calls, a draft, or an invoice
-    outside your account returns `404`.
+    An invoice with no calls, a draft, or an invoice outside your account
+    returns `404`.
 
     Args:
         invoice_id (str):
@@ -211,9 +221,11 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** billing:read
 
-    Downloads every call a Detailed invoice charges, as CSV. The invoice's
-    PDF lists up to 5,000 calls; this file lists them all. It is the same file
-    the portal offers and the invoice email attaches when it is under 10 MB.
+    Downloads every call an invoice charges, as CSV. A Detailed invoice's PDF
+    lists up to 5,000 calls and a Summary invoice's lists none; this file
+    lists them all. It is the same file the portal offers. The email for a
+    Detailed invoice of more than 5,000 calls attaches it when it is under
+    10 MB.
 
     One row per call, after a header row:
 
@@ -226,9 +238,12 @@ async def asyncio_detailed(
     | `Call Class` | The class the call is billed under, as the invoice names it. |
     | `Charge (excl. GST)` | The call's charge in dollars, to $0.0001. |
     | `Included` | `Yes` when a plan included the call, which then charges `0.0000`. |
+    | `Calling Number` | The number the call was made from. |
+    | `Service` | The SIP trunk or hosted PBX the call was on. |
+    | `End User` | The end user that service is assigned to, or empty. |
 
-    A Summary invoice, an invoice with no calls, a draft, or an invoice
-    outside your account returns `404`.
+    An invoice with no calls, a draft, or an invoice outside your account
+    returns `404`.
 
     Args:
         invoice_id (str):
@@ -263,9 +278,11 @@ async def asyncio(
 
      >**Required Scope(s):** billing:read
 
-    Downloads every call a Detailed invoice charges, as CSV. The invoice's
-    PDF lists up to 5,000 calls; this file lists them all. It is the same file
-    the portal offers and the invoice email attaches when it is under 10 MB.
+    Downloads every call an invoice charges, as CSV. A Detailed invoice's PDF
+    lists up to 5,000 calls and a Summary invoice's lists none; this file
+    lists them all. It is the same file the portal offers. The email for a
+    Detailed invoice of more than 5,000 calls attaches it when it is under
+    10 MB.
 
     One row per call, after a header row:
 
@@ -278,9 +295,12 @@ async def asyncio(
     | `Call Class` | The class the call is billed under, as the invoice names it. |
     | `Charge (excl. GST)` | The call's charge in dollars, to $0.0001. |
     | `Included` | `Yes` when a plan included the call, which then charges `0.0000`. |
+    | `Calling Number` | The number the call was made from. |
+    | `Service` | The SIP trunk or hosted PBX the call was on. |
+    | `End User` | The end user that service is assigned to, or empty. |
 
-    A Summary invoice, an invoice with no calls, a draft, or an invoice
-    outside your account returns `404`.
+    An invoice with no calls, a draft, or an invoice outside your account
+    returns `404`.
 
     Args:
         invoice_id (str):

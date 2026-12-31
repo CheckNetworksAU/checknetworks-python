@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: SendSmsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/sms",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SendSmsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendSmsResponse202]:
@@ -135,7 +144,8 @@ def sync_detailed(
     Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
     account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
     other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
-    `sender_not_approved`.
+    `sender_not_approved`. A sender of yours on the Do Not Carry List is rejected with
+    `sender_do_not_carry`.
 
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
@@ -160,6 +170,7 @@ def sync_detailed(
     each with a fixed outcome.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendSmsBody):
 
@@ -174,6 +185,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -188,6 +200,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SendSmsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendSmsResponse202 | None:
@@ -201,7 +214,8 @@ def sync(
     Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
     account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
     other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
-    `sender_not_approved`.
+    `sender_not_approved`. A sender of yours on the Do Not Carry List is rejected with
+    `sender_do_not_carry`.
 
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
@@ -226,6 +240,7 @@ def sync(
     each with a fixed outcome.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendSmsBody):
 
@@ -241,6 +256,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -249,6 +265,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SendSmsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SendSmsResponse202]:
@@ -262,7 +279,8 @@ async def asyncio_detailed(
     Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
     account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
     other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
-    `sender_not_approved`.
+    `sender_not_approved`. A sender of yours on the Do Not Carry List is rejected with
+    `sender_do_not_carry`.
 
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
@@ -287,6 +305,7 @@ async def asyncio_detailed(
     each with a fixed outcome.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendSmsBody):
 
@@ -301,6 +320,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -315,6 +335,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SendSmsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SendSmsResponse202 | None:
@@ -328,7 +349,8 @@ async def asyncio(
     Check the `smsEnabled` field on `GET /numbers`. Or it can be another sender approved for your
     account, which is a number ported for SMS or an alphanumeric Sender ID. Request approval for any
     other sender with `POST /sms/senders`. An unapproved sender is rejected with a `403` whose `code` is
-    `sender_not_approved`.
+    `sender_not_approved`. A sender of yours on the Do Not Carry List is rejected with
+    `sender_do_not_carry`.
 
     A key limited to one end user sends only from that end user's own senders. That is a mobile number
     they hold, or a sender they asked for and we approved. Any other sender is rejected with the same
@@ -353,6 +375,7 @@ async def asyncio(
     each with a fixed outcome.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SendSmsBody):
 
@@ -368,6 +391,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

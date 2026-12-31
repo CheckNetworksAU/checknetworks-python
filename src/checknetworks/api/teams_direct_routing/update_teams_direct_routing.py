@@ -134,7 +134,8 @@ def sync_detailed(
     Changes any of the service's settings, alone or together: its name,
     channel limit and caller ID on forwarded calls; your own `externalRef`
     and `metadata`; its caller ID, call barring, international limit,
-    countries and daily spend cap, under the names a trunk's `PATCH` uses;
+    countries, daily spend cap and international daily spend cap, under the
+    names a trunk's `PATCH` uses;
     and call recording, as on a trunk. Its SIP settings are the ones
     Microsoft requires, and are not changed here.
 
@@ -191,7 +192,8 @@ def sync(
     Changes any of the service's settings, alone or together: its name,
     channel limit and caller ID on forwarded calls; your own `externalRef`
     and `metadata`; its caller ID, call barring, international limit,
-    countries and daily spend cap, under the names a trunk's `PATCH` uses;
+    countries, daily spend cap and international daily spend cap, under the
+    names a trunk's `PATCH` uses;
     and call recording, as on a trunk. Its SIP settings are the ones
     Microsoft requires, and are not changed here.
 
@@ -243,7 +245,8 @@ async def asyncio_detailed(
     Changes any of the service's settings, alone or together: its name,
     channel limit and caller ID on forwarded calls; your own `externalRef`
     and `metadata`; its caller ID, call barring, international limit,
-    countries and daily spend cap, under the names a trunk's `PATCH` uses;
+    countries, daily spend cap and international daily spend cap, under the
+    names a trunk's `PATCH` uses;
     and call recording, as on a trunk. Its SIP settings are the ones
     Microsoft requires, and are not changed here.
 
@@ -300,7 +303,8 @@ async def asyncio(
     Changes any of the service's settings, alone or together: its name,
     channel limit and caller ID on forwarded calls; your own `externalRef`
     and `metadata`; its caller ID, call barring, international limit,
-    countries and daily spend cap, under the names a trunk's `PATCH` uses;
+    countries, daily spend cap and international daily spend cap, under the
+    names a trunk's `PATCH` uses;
     and call recording, as on a trunk. Its SIP settings are the ones
     Microsoft requires, and are not changed here.
 

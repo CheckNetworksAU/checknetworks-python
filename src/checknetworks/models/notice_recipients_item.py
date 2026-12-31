@@ -36,7 +36,10 @@ class NoticeRecipientsItem:
                 back (account, end user and transit service). `webhookEndpointDisabled`: one of your webhook endpoints started
                 failing, or was turned off after repeated failed deliveries (account only). `smsDeliveryFailing`: a number's
                 texts stopped reaching a Microsoft Teams user or channel, or a text reached nobody in Teams (account and end
-                user; for an end user's number, both hear it).
+                user; for an end user's number, both hear it). `hostedPbxOutage`: a hosted PBX's phones stopped working, and are
+                working again. `hostedPbxSuspended`: a hosted PBX was suspended or restored, by you, by us or with its account.
+                `hostedPbxSpendCap`: a hosted PBX reached its spend cap; PBXs have no spend cap yet, so this isn't sent. These
+                three are set at the account, an end user and a hosted PBX, and are listed once Hosted PBX is on sale.
             emails (list[str]):
      """
 

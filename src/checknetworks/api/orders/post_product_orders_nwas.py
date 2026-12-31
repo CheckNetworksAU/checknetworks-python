@@ -170,10 +170,13 @@ def sync_detailed(
       and optionally an `installationWorkforce`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -256,10 +259,13 @@ def sync(
       and optionally an `installationWorkforce`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -337,10 +343,13 @@ async def asyncio_detailed(
       and optionally an `installationWorkforce`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -423,10 +432,13 @@ async def asyncio(
       and optionally an `installationWorkforce`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.

@@ -14,12 +14,20 @@ from ..models.recording_retention import check_recording_retention
 from ..models.recording_retention import RecordingRetention
 from ..models.trunk_number_format import check_trunk_number_format
 from ..models.trunk_number_format import TrunkNumberFormat
+from ..models.update_trunk_body_country_type_1 import check_update_trunk_body_country_type_1
+from ..models.update_trunk_body_country_type_1 import UpdateTrunkBodyCountryType1
+from ..models.update_trunk_body_country_type_2_type_1 import check_update_trunk_body_country_type_2_type_1
+from ..models.update_trunk_body_country_type_2_type_1 import UpdateTrunkBodyCountryType2Type1
+from ..models.update_trunk_body_country_type_3_type_1 import check_update_trunk_body_country_type_3_type_1
+from ..models.update_trunk_body_country_type_3_type_1 import UpdateTrunkBodyCountryType3Type1
 from ..models.update_trunk_body_default_state_type_1 import check_update_trunk_body_default_state_type_1
 from ..models.update_trunk_body_default_state_type_1 import UpdateTrunkBodyDefaultStateType1
 from ..models.update_trunk_body_default_state_type_2_type_1 import check_update_trunk_body_default_state_type_2_type_1
 from ..models.update_trunk_body_default_state_type_2_type_1 import UpdateTrunkBodyDefaultStateType2Type1
 from ..models.update_trunk_body_default_state_type_3_type_1 import check_update_trunk_body_default_state_type_3_type_1
 from ..models.update_trunk_body_default_state_type_3_type_1 import UpdateTrunkBodyDefaultStateType3Type1
+from ..models.update_trunk_body_media_location_from import check_update_trunk_body_media_location_from
+from ..models.update_trunk_body_media_location_from import UpdateTrunkBodyMediaLocationFrom
 from ..models.update_trunk_body_type import check_update_trunk_body_type
 from ..models.update_trunk_body_type import UpdateTrunkBodyType
 from ..types import UNSET, Unset
@@ -45,10 +53,11 @@ class UpdateTrunkBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             description (None | str | Unset): Your free-text notes on the trunk, up to 500 characters. Null clears them.
@@ -59,6 +68,12 @@ class UpdateTrunkBody:
                 `payg`, it is a concurrency ceiling only, with no billing effect. On `payg`, null removes the trunk's own
                 ceiling, so only your account-wide limit applies, and `0` allows no calls at all, in or out, until you raise it.
                 000 always connects. An `ultimate` trunk needs at least 1, and never takes null.
+            max_inbound (int | None | Unset): Maximum concurrent inbound calls. Null removes the limit, so inbound calls
+                share `channels`. `0` delivers none. More than the trunk's `channels`, after this request's change, is a 422; a
+                downgrade that waits for the next billing cycle counts at today's `channels`. Lowering `channels` below it
+                lowers it too.
+            max_outbound (int | None | Unset): Maximum concurrent outbound calls, under the rules of `maxInbound`. `0`
+                allows none, though 000 always connects.
             max_international (int | None | Unset): Maximum concurrent international calls. Send null to remove the trunk's
                 own limit. It applies only to a trunk that may call internationally. A limit sent while `International` is not
                 among the calling permissions, after this request's change, is refused with a 422. Removing `International`
@@ -69,6 +84,12 @@ class UpdateTrunkBody:
                 them or not. The answer's `callingPermissionsKept` names any this list left out.
             default_state (None | Unset | UpdateTrunkBodyDefaultStateType1 | UpdateTrunkBodyDefaultStateType2Type1 |
                 UpdateTrunkBodyDefaultStateType3Type1): The trunk's default state; null clears it.
+            country (None | Unset | UpdateTrunkBodyCountryType1 | UpdateTrunkBodyCountryType2Type1 |
+                UpdateTrunkBodyCountryType3Type1): The trunk's country, which is set when it is created. Send it only as the
+                trunk has it; any other country is a 422.
+            media_location_from (UpdateTrunkBodyMediaLocationFrom | Unset): Where a call's location is taken from to choose
+                the media server that carries its audio: `trunk` for the trunk's default state first, `caller` for the caller's
+                address first. It has no effect until Check Networks carries customer call audio on media nodes.
             default_caller_id (str | Unset): Default outbound caller ID. It is a number on your account, or one approved
                 through `POST /caller-id-authorisations`. Send digits, which may include `+` and spaces. Any other number is a
                 422 with the code `caller_id_authorisation_required`. The change is in the trunk's history with its before and
@@ -98,6 +119,11 @@ class UpdateTrunkBody:
                 on. Spend counts a call when it ends. A cap at or below `spendTodayExGst` holds the trunk at once, and `"0.00"`
                 does too. The answer then reads `spendCapHeld: true`. Raising the cap above `spendTodayExGst` resumes calls at
                 once. `null` removes the cap. 000 always connects. Example: 50.00.
+            international_daily_spend_cap_ex_gst (None | str | Unset): The most this trunk's international calls may cost in
+                a day, ex GST, as a dollar string. It works as `dailySpendCapExGst` does, on international calls alone, and both
+                caps apply. At the cap the answer reads `internationalSpendCapHeld: true` and only international calls stop.
+                `null` removes the cap. It needs `International` among the calling permissions, after this request's change;
+                otherwise it is a 422. Removing `International` clears it. Example: 20.00.
             called_number_format (TrunkNumberFormat | Unset): How an Australian number is written on calls delivered to a
                 trunk. `national` is `0` plus the national number (`0755501234`). `international` is the international number
                 with a plus (`+61755501234`). `internationalDigits` is the international digits only, with no plus
@@ -114,9 +140,13 @@ class UpdateTrunkBody:
     description: None | str | Unset = UNSET
     type_: UpdateTrunkBodyType | Unset = UNSET
     channels: int | None | Unset = UNSET
+    max_inbound: int | None | Unset = UNSET
+    max_outbound: int | None | Unset = UNSET
     max_international: int | None | Unset = UNSET
     calling_permissions: list[CallingPermission] | Unset = UNSET
     default_state: None | Unset | UpdateTrunkBodyDefaultStateType1 | UpdateTrunkBodyDefaultStateType2Type1 | UpdateTrunkBodyDefaultStateType3Type1 = UNSET
+    country: None | Unset | UpdateTrunkBodyCountryType1 | UpdateTrunkBodyCountryType2Type1 | UpdateTrunkBodyCountryType3Type1 = UNSET
+    media_location_from: UpdateTrunkBodyMediaLocationFrom | Unset = UNSET
     default_caller_id: str | Unset = UNSET
     force_outbound_cli: bool | Unset = UNSET
     force_private_cli: bool | Unset = UNSET
@@ -125,6 +155,7 @@ class UpdateTrunkBody:
     recording_retention: RecordingRetention | Unset = UNSET
     allowed_countries: list[str] | None | Unset = UNSET
     daily_spend_cap_ex_gst: None | str | Unset = UNSET
+    international_daily_spend_cap_ex_gst: None | str | Unset = UNSET
     called_number_format: TrunkNumberFormat | Unset = UNSET
     caller_number_format: TrunkNumberFormat | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -168,6 +199,18 @@ class UpdateTrunkBody:
         else:
             channels = self.channels
 
+        max_inbound: int | None | Unset
+        if isinstance(self.max_inbound, Unset):
+            max_inbound = UNSET
+        else:
+            max_inbound = self.max_inbound
+
+        max_outbound: int | None | Unset
+        if isinstance(self.max_outbound, Unset):
+            max_outbound = UNSET
+        else:
+            max_outbound = self.max_outbound
+
         max_international: int | None | Unset
         if isinstance(self.max_international, Unset):
             max_international = UNSET
@@ -194,6 +237,23 @@ class UpdateTrunkBody:
             default_state = self.default_state
         else:
             default_state = self.default_state
+
+        country: None | str | Unset
+        if isinstance(self.country, Unset):
+            country = UNSET
+        elif isinstance(self.country, str):
+            country = self.country
+        elif isinstance(self.country, str):
+            country = self.country
+        elif isinstance(self.country, str):
+            country = self.country
+        else:
+            country = self.country
+
+        media_location_from: str | Unset = UNSET
+        if not isinstance(self.media_location_from, Unset):
+            media_location_from = self.media_location_from
+
 
         default_caller_id = self.default_caller_id
 
@@ -226,6 +286,12 @@ class UpdateTrunkBody:
         else:
             daily_spend_cap_ex_gst = self.daily_spend_cap_ex_gst
 
+        international_daily_spend_cap_ex_gst: None | str | Unset
+        if isinstance(self.international_daily_spend_cap_ex_gst, Unset):
+            international_daily_spend_cap_ex_gst = UNSET
+        else:
+            international_daily_spend_cap_ex_gst = self.international_daily_spend_cap_ex_gst
+
         called_number_format: str | Unset = UNSET
         if not isinstance(self.called_number_format, Unset):
             called_number_format = self.called_number_format
@@ -253,12 +319,20 @@ class UpdateTrunkBody:
             field_dict["type"] = type_
         if channels is not UNSET:
             field_dict["channels"] = channels
+        if max_inbound is not UNSET:
+            field_dict["maxInbound"] = max_inbound
+        if max_outbound is not UNSET:
+            field_dict["maxOutbound"] = max_outbound
         if max_international is not UNSET:
             field_dict["maxInternational"] = max_international
         if calling_permissions is not UNSET:
             field_dict["callingPermissions"] = calling_permissions
         if default_state is not UNSET:
             field_dict["defaultState"] = default_state
+        if country is not UNSET:
+            field_dict["country"] = country
+        if media_location_from is not UNSET:
+            field_dict["mediaLocationFrom"] = media_location_from
         if default_caller_id is not UNSET:
             field_dict["defaultCallerId"] = default_caller_id
         if force_outbound_cli is not UNSET:
@@ -275,6 +349,8 @@ class UpdateTrunkBody:
             field_dict["allowedCountries"] = allowed_countries
         if daily_spend_cap_ex_gst is not UNSET:
             field_dict["dailySpendCapExGst"] = daily_spend_cap_ex_gst
+        if international_daily_spend_cap_ex_gst is not UNSET:
+            field_dict["internationalDailySpendCapExGst"] = international_daily_spend_cap_ex_gst
         if called_number_format is not UNSET:
             field_dict["calledNumberFormat"] = called_number_format
         if caller_number_format is not UNSET:
@@ -350,6 +426,26 @@ class UpdateTrunkBody:
         channels = _parse_channels(d.pop("channels", UNSET))
 
 
+        def _parse_max_inbound(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_inbound = _parse_max_inbound(d.pop("maxInbound", UNSET))
+
+
+        def _parse_max_outbound(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_outbound = _parse_max_outbound(d.pop("maxOutbound", UNSET))
+
+
         def _parse_max_international(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -412,6 +508,56 @@ class UpdateTrunkBody:
         default_state = _parse_default_state(d.pop("defaultState", UNSET))
 
 
+        def _parse_country(data: object) -> None | Unset | UpdateTrunkBodyCountryType1 | UpdateTrunkBodyCountryType2Type1 | UpdateTrunkBodyCountryType3Type1:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                country_type_1 = check_update_trunk_body_country_type_1(data)
+
+
+
+                return country_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                country_type_2_type_1 = check_update_trunk_body_country_type_2_type_1(data)
+
+
+
+                return country_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                country_type_3_type_1 = check_update_trunk_body_country_type_3_type_1(data)
+
+
+
+                return country_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateTrunkBodyCountryType1 | UpdateTrunkBodyCountryType2Type1 | UpdateTrunkBodyCountryType3Type1, data)
+
+        country = _parse_country(d.pop("country", UNSET))
+
+
+        _media_location_from = d.pop("mediaLocationFrom", UNSET)
+        media_location_from: UpdateTrunkBodyMediaLocationFrom | Unset
+        if isinstance(_media_location_from,  Unset):
+            media_location_from = UNSET
+        else:
+            media_location_from = check_update_trunk_body_media_location_from(_media_location_from)
+
+
+
+
         default_caller_id = d.pop("defaultCallerId", UNSET)
 
         force_outbound_cli = d.pop("forceOutboundCli", UNSET)
@@ -460,6 +606,16 @@ class UpdateTrunkBody:
         daily_spend_cap_ex_gst = _parse_daily_spend_cap_ex_gst(d.pop("dailySpendCapExGst", UNSET))
 
 
+        def _parse_international_daily_spend_cap_ex_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        international_daily_spend_cap_ex_gst = _parse_international_daily_spend_cap_ex_gst(d.pop("internationalDailySpendCapExGst", UNSET))
+
+
         _called_number_format = d.pop("calledNumberFormat", UNSET)
         called_number_format: TrunkNumberFormat | Unset
         if isinstance(_called_number_format,  Unset):
@@ -487,9 +643,13 @@ class UpdateTrunkBody:
             description=description,
             type_=type_,
             channels=channels,
+            max_inbound=max_inbound,
+            max_outbound=max_outbound,
             max_international=max_international,
             calling_permissions=calling_permissions,
             default_state=default_state,
+            country=country,
+            media_location_from=media_location_from,
             default_caller_id=default_caller_id,
             force_outbound_cli=force_outbound_cli,
             force_private_cli=force_private_cli,
@@ -498,6 +658,7 @@ class UpdateTrunkBody:
             recording_retention=recording_retention,
             allowed_countries=allowed_countries,
             daily_spend_cap_ex_gst=daily_spend_cap_ex_gst,
+            international_daily_spend_cap_ex_gst=international_daily_spend_cap_ex_gst,
             called_number_format=called_number_format,
             caller_number_format=caller_number_format,
         )

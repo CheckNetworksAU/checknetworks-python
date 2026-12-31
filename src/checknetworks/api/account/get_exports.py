@@ -26,6 +26,7 @@ def _get_kwargs(
     created_to: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -51,6 +52,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -142,6 +145,7 @@ def sync_detailed(
     created_to: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetExportsResponse200]:
     """ List Exports
@@ -162,6 +166,7 @@ def sync_detailed(
         created_to (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,6 +185,7 @@ created_from=created_from,
 created_to=created_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -199,6 +205,7 @@ def sync(
     created_to: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetExportsResponse200 | None:
     """ List Exports
@@ -219,6 +226,7 @@ def sync(
         created_to (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -238,6 +246,7 @@ created_from=created_from,
 created_to=created_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -251,6 +260,7 @@ async def asyncio_detailed(
     created_to: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetExportsResponse200]:
     """ List Exports
@@ -271,6 +281,7 @@ async def asyncio_detailed(
         created_to (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -289,6 +300,7 @@ created_from=created_from,
 created_to=created_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -308,6 +320,7 @@ async def asyncio(
     created_to: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetExportsResponse200 | None:
     """ List Exports
@@ -328,6 +341,7 @@ async def asyncio(
         created_to (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -347,5 +361,6 @@ created_from=created_from,
 created_to=created_to,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

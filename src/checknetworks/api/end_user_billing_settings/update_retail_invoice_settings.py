@@ -13,12 +13,14 @@ from ...models.update_retail_invoice_settings_body import UpdateRetailInvoiceSet
 from ...models.update_retail_invoice_settings_response_200 import UpdateRetailInvoiceSettingsResponse200
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body: UpdateRetailInvoiceSettingsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +32,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/retail/settings",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -115,6 +127,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailInvoiceSettingsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateRetailInvoiceSettingsResponse200]:
@@ -130,7 +143,13 @@ def sync_detailed(
     `invoiceNextNumber`. Each bill run moves it on, so a PATCH of any other
     field never winds it back.
 
+    `billingDayRule` is for your new end users. One you have already billed
+    keeps their day: move them with `billingDay` on
+    `/end-users/{endUser}/settings`. The rule `fixed` needs a `billingDay`,
+    and a `billingDay` with any other rule answers 422.
+
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailInvoiceSettingsBody):
 
@@ -145,6 +164,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -159,6 +179,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailInvoiceSettingsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateRetailInvoiceSettingsResponse200 | None:
@@ -174,7 +195,13 @@ def sync(
     `invoiceNextNumber`. Each bill run moves it on, so a PATCH of any other
     field never winds it back.
 
+    `billingDayRule` is for your new end users. One you have already billed
+    keeps their day: move them with `billingDay` on
+    `/end-users/{endUser}/settings`. The rule `fixed` needs a `billingDay`,
+    and a `billingDay` with any other rule answers 422.
+
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailInvoiceSettingsBody):
 
@@ -190,6 +217,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -198,6 +226,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailInvoiceSettingsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateRetailInvoiceSettingsResponse200]:
@@ -213,7 +242,13 @@ async def asyncio_detailed(
     `invoiceNextNumber`. Each bill run moves it on, so a PATCH of any other
     field never winds it back.
 
+    `billingDayRule` is for your new end users. One you have already billed
+    keeps their day: move them with `billingDay` on
+    `/end-users/{endUser}/settings`. The rule `fixed` needs a `billingDay`,
+    and a `billingDay` with any other rule answers 422.
+
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailInvoiceSettingsBody):
 
@@ -228,6 +263,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -242,6 +278,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailInvoiceSettingsBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateRetailInvoiceSettingsResponse200 | None:
@@ -257,7 +294,13 @@ async def asyncio(
     `invoiceNextNumber`. Each bill run moves it on, so a PATCH of any other
     field never winds it back.
 
+    `billingDayRule` is for your new end users. One you have already billed
+    keeps their day: move them with `billingDay` on
+    `/end-users/{endUser}/settings`. The rule `fixed` needs a `billingDay`,
+    and a `billingDay` with any other rule answers 422.
+
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailInvoiceSettingsBody):
 
@@ -273,6 +316,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

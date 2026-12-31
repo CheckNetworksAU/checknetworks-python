@@ -1,8 +1,8 @@
 from typing import Literal
 
-TicketSummaryRelatedServiceType0Type = Literal['data', 'invoice', 'number', 'trunk']
+TicketSummaryRelatedServiceType0Type = Literal['colocation_service', 'data', 'fax_plan', 'hosted_pbx', 'interconnect', 'invoice', 'number', 'private_network', 'residential_line', 'teams_direct_routing', 'transit_service', 'trunk', 'voice_application', 'vpn_group', 'vpn_user']
 
-TICKET_SUMMARY_RELATED_SERVICE_TYPE_0_TYPE_VALUES: set[TicketSummaryRelatedServiceType0Type] = { 'data', 'invoice', 'number', 'trunk',  }
+TICKET_SUMMARY_RELATED_SERVICE_TYPE_0_TYPE_VALUES: set[TicketSummaryRelatedServiceType0Type] = { 'colocation_service', 'data', 'fax_plan', 'hosted_pbx', 'interconnect', 'invoice', 'number', 'private_network', 'residential_line', 'teams_direct_routing', 'transit_service', 'trunk', 'voice_application', 'vpn_group', 'vpn_user',  }
 
 def check_ticket_summary_related_service_type_0_type(value: str) -> TicketSummaryRelatedServiceType0Type:
     if value in TICKET_SUMMARY_RELATED_SERVICE_TYPE_0_TYPE_VALUES:

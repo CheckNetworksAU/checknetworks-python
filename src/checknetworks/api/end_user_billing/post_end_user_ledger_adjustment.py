@@ -143,7 +143,11 @@ def sync_detailed(
     your name. A positive `amount` is a charge: it issues an invoice to the
     end user with one line, "Adjustment — " and your `reason`, numbered,
     taxed and due as your other invoices to them, and sends it as they get
-    their invoices. A negative `amount` is a credit: it issues a credit note
+    their invoices. While a detail that every bill must carry is missing, we
+    make that invoice and hold it, and `entry` is null until we send it. See
+    `GET /end-users/invoice-approvals`.
+
+    A negative `amount` is a credit: it issues a credit note
     against the end user's invoice you name in `invoice`, or else their
     oldest invoice with an amount still uncredited, and comes off what they
     owe. The amount includes GST.
@@ -197,7 +201,11 @@ def sync(
     your name. A positive `amount` is a charge: it issues an invoice to the
     end user with one line, "Adjustment — " and your `reason`, numbered,
     taxed and due as your other invoices to them, and sends it as they get
-    their invoices. A negative `amount` is a credit: it issues a credit note
+    their invoices. While a detail that every bill must carry is missing, we
+    make that invoice and hold it, and `entry` is null until we send it. See
+    `GET /end-users/invoice-approvals`.
+
+    A negative `amount` is a credit: it issues a credit note
     against the end user's invoice you name in `invoice`, or else their
     oldest invoice with an amount still uncredited, and comes off what they
     owe. The amount includes GST.
@@ -246,7 +254,11 @@ async def asyncio_detailed(
     your name. A positive `amount` is a charge: it issues an invoice to the
     end user with one line, "Adjustment — " and your `reason`, numbered,
     taxed and due as your other invoices to them, and sends it as they get
-    their invoices. A negative `amount` is a credit: it issues a credit note
+    their invoices. While a detail that every bill must carry is missing, we
+    make that invoice and hold it, and `entry` is null until we send it. See
+    `GET /end-users/invoice-approvals`.
+
+    A negative `amount` is a credit: it issues a credit note
     against the end user's invoice you name in `invoice`, or else their
     oldest invoice with an amount still uncredited, and comes off what they
     owe. The amount includes GST.
@@ -300,7 +312,11 @@ async def asyncio(
     your name. A positive `amount` is a charge: it issues an invoice to the
     end user with one line, "Adjustment — " and your `reason`, numbered,
     taxed and due as your other invoices to them, and sends it as they get
-    their invoices. A negative `amount` is a credit: it issues a credit note
+    their invoices. While a detail that every bill must carry is missing, we
+    make that invoice and hold it, and `entry` is null until we send it. See
+    `GET /end-users/invoice-approvals`.
+
+    A negative `amount` is a credit: it issues a credit note
     against the end user's invoice you name in `invoice`, or else their
     oldest invoice with an amount still uncredited, and comes off what they
     owe. The amount includes GST.

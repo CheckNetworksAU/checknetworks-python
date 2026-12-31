@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateAccountUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/account/users",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateAccountUserResponse202 | Error]:
@@ -135,7 +144,8 @@ def sync_detailed(
     This is for adding staff, not your clients' users.
 
     We send the person the normal invitation email. No login exists until
-    they accept it. They choose their own password then, and a `password` in
+    they accept it. The page they accept on opens with the name you gave, for
+    them to correct. They choose their own password then, and a `password` in
     the request is refused with `422`. The invitation lasts 72 hours. Inviting
     the same address again replaces the open invitation.
 
@@ -149,7 +159,11 @@ def sync_detailed(
     Owners when a user is invited, naming the API key that made the request.
     Only an Owner can grant a key the `account:create` scope.
 
+    `brands` limits them to some of your brands. Leave it out and they have
+    every brand, or the one in the `brand` parameter when you send it.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
@@ -164,6 +178,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -178,6 +193,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateAccountUserResponse202 | Error | None:
@@ -191,7 +207,8 @@ def sync(
     This is for adding staff, not your clients' users.
 
     We send the person the normal invitation email. No login exists until
-    they accept it. They choose their own password then, and a `password` in
+    they accept it. The page they accept on opens with the name you gave, for
+    them to correct. They choose their own password then, and a `password` in
     the request is refused with `422`. The invitation lasts 72 hours. Inviting
     the same address again replaces the open invitation.
 
@@ -205,7 +222,11 @@ def sync(
     Owners when a user is invited, naming the API key that made the request.
     Only an Owner can grant a key the `account:create` scope.
 
+    `brands` limits them to some of your brands. Leave it out and they have
+    every brand, or the one in the `brand` parameter when you send it.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
@@ -221,6 +242,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -229,6 +251,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateAccountUserResponse202 | Error]:
@@ -242,7 +265,8 @@ async def asyncio_detailed(
     This is for adding staff, not your clients' users.
 
     We send the person the normal invitation email. No login exists until
-    they accept it. They choose their own password then, and a `password` in
+    they accept it. The page they accept on opens with the name you gave, for
+    them to correct. They choose their own password then, and a `password` in
     the request is refused with `422`. The invitation lasts 72 hours. Inviting
     the same address again replaces the open invitation.
 
@@ -256,7 +280,11 @@ async def asyncio_detailed(
     Owners when a user is invited, naming the API key that made the request.
     Only an Owner can grant a key the `account:create` scope.
 
+    `brands` limits them to some of your brands. Leave it out and they have
+    every brand, or the one in the `brand` parameter when you send it.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
@@ -271,6 +299,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -285,6 +314,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateAccountUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateAccountUserResponse202 | Error | None:
@@ -298,7 +328,8 @@ async def asyncio(
     This is for adding staff, not your clients' users.
 
     We send the person the normal invitation email. No login exists until
-    they accept it. They choose their own password then, and a `password` in
+    they accept it. The page they accept on opens with the name you gave, for
+    them to correct. They choose their own password then, and a `password` in
     the request is refused with `422`. The invitation lasts 72 hours. Inviting
     the same address again replaces the open invitation.
 
@@ -312,7 +343,11 @@ async def asyncio(
     Owners when a user is invited, naming the API key that made the request.
     Only an Owner can grant a key the `account:create` scope.
 
+    `brands` limits them to some of your brands. Leave it out and they have
+    every brand, or the one in the `brand` parameter when you send it.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateAccountUserBody):
 
@@ -328,6 +363,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -21,6 +21,7 @@ def _get_kwargs(
     plan_id: UUID,
     *,
     body: AddRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -32,11 +33,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/retail/plans/{plan_id}/destinations".format(plan_id=quote(str(plan_id), safe=""),),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -125,6 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: AddRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddRetailPlanDestinationResponse201 | Error]:
@@ -141,6 +153,7 @@ def sync_detailed(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (AddRetailPlanDestinationBody):
 
@@ -156,6 +169,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         plan_id=plan_id,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -171,6 +185,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: AddRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> AddRetailPlanDestinationResponse201 | Error | None:
@@ -187,6 +202,7 @@ def sync(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (AddRetailPlanDestinationBody):
 
@@ -203,6 +219,7 @@ def sync(
         plan_id=plan_id,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -212,6 +229,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: AddRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AddRetailPlanDestinationResponse201 | Error]:
@@ -228,6 +246,7 @@ async def asyncio_detailed(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (AddRetailPlanDestinationBody):
 
@@ -243,6 +262,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         plan_id=plan_id,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -258,6 +278,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: AddRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> AddRetailPlanDestinationResponse201 | Error | None:
@@ -274,6 +295,7 @@ async def asyncio(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (AddRetailPlanDestinationBody):
 
@@ -290,6 +312,7 @@ async def asyncio(
         plan_id=plan_id,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

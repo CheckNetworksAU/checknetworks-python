@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateEnterpriseEthernetOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/nbn/enterprise-ethernet/orders",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -129,6 +137,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateEnterpriseEthernetOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateEnterpriseEthernetOrderResponse201 | Error]:
@@ -162,6 +171,7 @@ def sync_detailed(
     the reason, as a data order is.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEnterpriseEthernetOrderBody):
 
@@ -176,6 +186,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -190,6 +201,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateEnterpriseEthernetOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateEnterpriseEthernetOrderResponse201 | Error | None:
@@ -223,6 +235,7 @@ def sync(
     the reason, as a data order is.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEnterpriseEthernetOrderBody):
 
@@ -238,6 +251,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -246,6 +260,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateEnterpriseEthernetOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateEnterpriseEthernetOrderResponse201 | Error]:
@@ -279,6 +294,7 @@ async def asyncio_detailed(
     the reason, as a data order is.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEnterpriseEthernetOrderBody):
 
@@ -293,6 +309,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -307,6 +324,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateEnterpriseEthernetOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateEnterpriseEthernetOrderResponse201 | Error | None:
@@ -340,6 +358,7 @@ async def asyncio(
     the reason, as a data order is.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEnterpriseEthernetOrderBody):
 
@@ -355,6 +374,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

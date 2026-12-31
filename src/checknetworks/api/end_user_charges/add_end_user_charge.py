@@ -137,14 +137,17 @@ def sync_detailed(
     `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
     portal's form takes it the same way. We add GST on the invoice.
 
-    A recurring charge that starts in an earlier month must say what to do
-    with the months since then. Nothing back-bills by default. `billing`
+    A recurring charge that starts before the end user's current billing
+    period must say what to do with the months since then. The period is the
+    calendar month, or runs from their billing day when that is not the 1st. Nothing back-bills by
+    default. `billing`
     `start` bills every month since `startsOn`. `billing` `later` bills from
     `billFrom`, and it does not bill again the months you billed elsewhere.
     Leaving `billing` out for such a charge answers 422. A charge that
-    starts this month or later bills from its start.
+    starts in this period or later bills from its start.
 
-    An archived end user answers 422.
+    An archived end user answers 422. So does a `description` that names the
+    phone number of a listed support service, such as 1800RESPECT.
 
     Args:
         end_user (str):
@@ -191,14 +194,17 @@ def sync(
     `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
     portal's form takes it the same way. We add GST on the invoice.
 
-    A recurring charge that starts in an earlier month must say what to do
-    with the months since then. Nothing back-bills by default. `billing`
+    A recurring charge that starts before the end user's current billing
+    period must say what to do with the months since then. The period is the
+    calendar month, or runs from their billing day when that is not the 1st. Nothing back-bills by
+    default. `billing`
     `start` bills every month since `startsOn`. `billing` `later` bills from
     `billFrom`, and it does not bill again the months you billed elsewhere.
     Leaving `billing` out for such a charge answers 422. A charge that
-    starts this month or later bills from its start.
+    starts in this period or later bills from its start.
 
-    An archived end user answers 422.
+    An archived end user answers 422. So does a `description` that names the
+    phone number of a listed support service, such as 1800RESPECT.
 
     Args:
         end_user (str):
@@ -240,14 +246,17 @@ async def asyncio_detailed(
     `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
     portal's form takes it the same way. We add GST on the invoice.
 
-    A recurring charge that starts in an earlier month must say what to do
-    with the months since then. Nothing back-bills by default. `billing`
+    A recurring charge that starts before the end user's current billing
+    period must say what to do with the months since then. The period is the
+    calendar month, or runs from their billing day when that is not the 1st. Nothing back-bills by
+    default. `billing`
     `start` bills every month since `startsOn`. `billing` `later` bills from
     `billFrom`, and it does not bill again the months you billed elsewhere.
     Leaving `billing` out for such a charge answers 422. A charge that
-    starts this month or later bills from its start.
+    starts in this period or later bills from its start.
 
-    An archived end user answers 422.
+    An archived end user answers 422. So does a `description` that names the
+    phone number of a listed support service, such as 1800RESPECT.
 
     Args:
         end_user (str):
@@ -294,14 +303,17 @@ async def asyncio(
     `amount` is an **ex-GST** dollar amount, from 0.01 to 999,999.99. The
     portal's form takes it the same way. We add GST on the invoice.
 
-    A recurring charge that starts in an earlier month must say what to do
-    with the months since then. Nothing back-bills by default. `billing`
+    A recurring charge that starts before the end user's current billing
+    period must say what to do with the months since then. The period is the
+    calendar month, or runs from their billing day when that is not the 1st. Nothing back-bills by
+    default. `billing`
     `start` bills every month since `startsOn`. `billing` `later` bills from
     `billFrom`, and it does not bill again the months you billed elsewhere.
     Leaving `billing` out for such a charge answers 422. A charge that
-    starts this month or later bills from its start.
+    starts in this period or later bills from its start.
 
-    An archived end user answers 422.
+    An archived end user answers 422. So does a `description` that names the
+    phone number of a listed support service, such as 1800RESPECT.
 
     Args:
         end_user (str):

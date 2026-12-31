@@ -42,6 +42,8 @@ class ApiExport:
             format_ (ApiExportFormat):
             state (ApiExportState): `queued` until a worker picks it up, `running` while the file is written, then `ready`
                 or `failed`.
+            brand (None | UUID): The brand whose rows it holds, by its id from `GET /brands`. Null when it was started for
+                every brand.
             from_ (datetime.datetime | None):
             to (datetime.datetime | None):
             filters (ApiExportFilters): The list filters it was started with.
@@ -61,6 +63,7 @@ class ApiExport:
     type_: ApiExportType
     format_: ApiExportFormat
     state: ApiExportState
+    brand: None | UUID
     from_: datetime.datetime | None
     to: datetime.datetime | None
     filters: ApiExportFilters
@@ -87,6 +90,12 @@ class ApiExport:
         format_: str = self.format_
 
         state: str = self.state
+
+        brand: None | str
+        if isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         from_: None | str
         if isinstance(self.from_, datetime.datetime):
@@ -151,6 +160,7 @@ class ApiExport:
             "type": type_,
             "format": format_,
             "state": state,
+            "brand": brand,
             "from": from_,
             "to": to,
             "filters": filters,
@@ -192,6 +202,24 @@ class ApiExport:
         state = check_api_export_state(d.pop("state"))
 
 
+
+
+        def _parse_brand(data: object) -> None | UUID:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                brand_type_0 = UUID(data)
+
+
+
+                return brand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UUID, data)
+
+        brand = _parse_brand(d.pop("brand"))
 
 
         def _parse_from_(data: object) -> datetime.datetime | None:
@@ -348,6 +376,7 @@ class ApiExport:
             type_=type_,
             format_=format_,
             state=state,
+            brand=brand,
             from_=from_,
             to=to,
             filters=filters,

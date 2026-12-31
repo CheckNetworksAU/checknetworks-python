@@ -13,6 +13,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0
+  from ..models.complaints_process_outage_report_link_type_0 import ComplaintsProcessOutageReportLinkType0
   from ..models.end_user_portal_access import EndUserPortalAccess
 
 
@@ -34,18 +35,31 @@ class PutComplianceComplaintsProcessResponse200Result:
             contact_url (None | str):
             contact_postal_address (None | str):
             hours (None | str):
-            outage_procedures_url (None | str): Where you publish your network outage communications procedures
-                (s10B(1)(n)). Your end users' network outage complaints page links it
-                when set.
+            outage_procedures_url (None | str): The published link to your outage procedures (s10B(1)(n)), the same one
+                as `linkUrl` on `/compliance/outage-procedures`. Null when you publish
+                them as a PDF or in our template, or not at all.
+            outage_updates (None | str): How you send updates during an outage. This and the next three are added
+                to your network outage complaint emails and your outage complaints page.
+            outage_information (None | str): What is known about an outage, or where to find it.
+            outage_remedies (None | str): What else you can do for someone affected.
+            outage_bulk_offer (None | str): An offer you are making to everyone affected, and the last day to accept it.
+            outage_report_link (ComplaintsProcessOutageReportLinkType0 | None): The link to how to report an outage, for the
+                home page of your own
+                website (s10B(2)). Null until your end-user portal is open on your own
+                domain.
             approval (ComplaintsProcessApprovalType0 | None): Null until approved, and again after a summary change.
             published_at (datetime.datetime | None):
             ready_to_publish (bool): Approved, with nothing outstanding.
-            outstanding (list[str]): What stands between the process and publishing.
+            outstanding (list[str]): What stands between the process and publishing. A process published
+                before something here was asked for stays published.
             portal_url (str): The portal page where the process is approved and published.
             end_user_access (EndUserPortalAccess): Whether your end-user portal is open to your end users. It opens once you
-                have published both your complaints process and your DFV statement. Until
-                then your end users cannot sign in, and every page of the portal shows
-                that it is not available yet, with your name and support details.
+                have published both your complaints process and your DFV statement, and
+                filled in your support phone and hours in Portal Branding. Until then your
+                end users cannot sign in, and every page of the portal shows that it is not
+                available yet, with your name and support details. A portal that has opened
+                once stays open without a support phone or hours. `missingContacts` says
+                which to fill in.
             approval_revoked (bool): This change revoked an approval and unpublished the process.
      """
 
@@ -57,6 +71,11 @@ class PutComplianceComplaintsProcessResponse200Result:
     contact_postal_address: None | str
     hours: None | str
     outage_procedures_url: None | str
+    outage_updates: None | str
+    outage_information: None | str
+    outage_remedies: None | str
+    outage_bulk_offer: None | str
+    outage_report_link: ComplaintsProcessOutageReportLinkType0 | None
     approval: ComplaintsProcessApprovalType0 | None
     published_at: datetime.datetime | None
     ready_to_publish: bool
@@ -72,6 +91,7 @@ class PutComplianceComplaintsProcessResponse200Result:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0 # noqa: PLC0415
+        from ..models.complaints_process_outage_report_link_type_0 import ComplaintsProcessOutageReportLinkType0 # noqa: PLC0415
         from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         process_summary: None | str
         process_summary = self.process_summary
@@ -96,6 +116,24 @@ class PutComplianceComplaintsProcessResponse200Result:
 
         outage_procedures_url: None | str
         outage_procedures_url = self.outage_procedures_url
+
+        outage_updates: None | str
+        outage_updates = self.outage_updates
+
+        outage_information: None | str
+        outage_information = self.outage_information
+
+        outage_remedies: None | str
+        outage_remedies = self.outage_remedies
+
+        outage_bulk_offer: None | str
+        outage_bulk_offer = self.outage_bulk_offer
+
+        outage_report_link: dict[str, Any] | None
+        if isinstance(self.outage_report_link, ComplaintsProcessOutageReportLinkType0):
+            outage_report_link = self.outage_report_link.to_dict()
+        else:
+            outage_report_link = self.outage_report_link
 
         approval: dict[str, Any] | None
         if isinstance(self.approval, ComplaintsProcessApprovalType0):
@@ -133,6 +171,11 @@ class PutComplianceComplaintsProcessResponse200Result:
             "contactPostalAddress": contact_postal_address,
             "hours": hours,
             "outageProceduresUrl": outage_procedures_url,
+            "outageUpdates": outage_updates,
+            "outageInformation": outage_information,
+            "outageRemedies": outage_remedies,
+            "outageBulkOffer": outage_bulk_offer,
+            "outageReportLink": outage_report_link,
             "approval": approval,
             "publishedAt": published_at,
             "readyToPublish": ready_to_publish,
@@ -149,6 +192,7 @@ class PutComplianceComplaintsProcessResponse200Result:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.complaints_process_approval_type_0 import ComplaintsProcessApprovalType0 # noqa: PLC0415
+        from ..models.complaints_process_outage_report_link_type_0 import ComplaintsProcessOutageReportLinkType0 # noqa: PLC0415
         from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         d = dict(src_dict)
         def _parse_process_summary(data: object) -> None | str:
@@ -215,6 +259,56 @@ class PutComplianceComplaintsProcessResponse200Result:
         outage_procedures_url = _parse_outage_procedures_url(d.pop("outageProceduresUrl"))
 
 
+        def _parse_outage_updates(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        outage_updates = _parse_outage_updates(d.pop("outageUpdates"))
+
+
+        def _parse_outage_information(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        outage_information = _parse_outage_information(d.pop("outageInformation"))
+
+
+        def _parse_outage_remedies(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        outage_remedies = _parse_outage_remedies(d.pop("outageRemedies"))
+
+
+        def _parse_outage_bulk_offer(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        outage_bulk_offer = _parse_outage_bulk_offer(d.pop("outageBulkOffer"))
+
+
+        def _parse_outage_report_link(data: object) -> ComplaintsProcessOutageReportLinkType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                outage_report_link_type_0 = ComplaintsProcessOutageReportLinkType0.from_dict(data)
+
+
+
+                return outage_report_link_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ComplaintsProcessOutageReportLinkType0 | None, data)
+
+        outage_report_link = _parse_outage_report_link(d.pop("outageReportLink"))
+
+
         def _parse_approval(data: object) -> ComplaintsProcessApprovalType0 | None:
             if data is None:
                 return data
@@ -274,6 +368,11 @@ class PutComplianceComplaintsProcessResponse200Result:
             contact_postal_address=contact_postal_address,
             hours=hours,
             outage_procedures_url=outage_procedures_url,
+            outage_updates=outage_updates,
+            outage_information=outage_information,
+            outage_remedies=outage_remedies,
+            outage_bulk_offer=outage_bulk_offer,
+            outage_report_link=outage_report_link,
             approval=approval,
             published_at=published_at,
             ready_to_publish=ready_to_publish,

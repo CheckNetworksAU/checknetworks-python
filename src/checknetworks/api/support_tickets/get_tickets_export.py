@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     from_: datetime.date | Unset = UNSET,
     to: datetime.date | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -36,6 +37,8 @@ def _get_kwargs(
     if not isinstance(to, Unset):
         json_to = to.isoformat()
     params["to"] = json_to
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -126,6 +129,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     from_: datetime.date | Unset = UNSET,
     to: datetime.date | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | str]:
     """ Export Support Tickets
@@ -135,8 +139,10 @@ def sync_detailed(
     range, oldest first. The columns are `reference`, `subject`, `status`,
     `priority`, `category`, `is_complaint`, `created_utc`,
     `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
-    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
-    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `resolution_due_utc`, `closed_utc`, `csat_rating` and
+    `inaccurate_sale_remedy`. That last one is the remedy on a complaint
+    marked as inaccurate information at sale, and empty on every other
+    ticket. Times are ISO 8601. A cell that would open as a spreadsheet formula starts with `'`. Without
     `from` and `to`, the range is the last 90 days to today. The days are
     calendar days in your account's time zone. That is Australia/Brisbane
     unless you set another.
@@ -144,6 +150,7 @@ def sync_detailed(
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,6 +164,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         from_=from_,
 to=to,
+brand=brand,
 
     )
 
@@ -171,6 +179,7 @@ def sync(
     client: AuthenticatedClient,
     from_: datetime.date | Unset = UNSET,
     to: datetime.date | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | str | None:
     """ Export Support Tickets
@@ -180,8 +189,10 @@ def sync(
     range, oldest first. The columns are `reference`, `subject`, `status`,
     `priority`, `category`, `is_complaint`, `created_utc`,
     `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
-    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
-    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `resolution_due_utc`, `closed_utc`, `csat_rating` and
+    `inaccurate_sale_remedy`. That last one is the remedy on a complaint
+    marked as inaccurate information at sale, and empty on every other
+    ticket. Times are ISO 8601. A cell that would open as a spreadsheet formula starts with `'`. Without
     `from` and `to`, the range is the last 90 days to today. The days are
     calendar days in your account's time zone. That is Australia/Brisbane
     unless you set another.
@@ -189,6 +200,7 @@ def sync(
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -203,6 +215,7 @@ def sync(
         client=client,
 from_=from_,
 to=to,
+brand=brand,
 
     ).parsed
 
@@ -211,6 +224,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     from_: datetime.date | Unset = UNSET,
     to: datetime.date | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | str]:
     """ Export Support Tickets
@@ -220,8 +234,10 @@ async def asyncio_detailed(
     range, oldest first. The columns are `reference`, `subject`, `status`,
     `priority`, `category`, `is_complaint`, `created_utc`,
     `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
-    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
-    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `resolution_due_utc`, `closed_utc`, `csat_rating` and
+    `inaccurate_sale_remedy`. That last one is the remedy on a complaint
+    marked as inaccurate information at sale, and empty on every other
+    ticket. Times are ISO 8601. A cell that would open as a spreadsheet formula starts with `'`. Without
     `from` and `to`, the range is the last 90 days to today. The days are
     calendar days in your account's time zone. That is Australia/Brisbane
     unless you set another.
@@ -229,6 +245,7 @@ async def asyncio_detailed(
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -242,6 +259,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         from_=from_,
 to=to,
+brand=brand,
 
     )
 
@@ -256,6 +274,7 @@ async def asyncio(
     client: AuthenticatedClient,
     from_: datetime.date | Unset = UNSET,
     to: datetime.date | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | str | None:
     """ Export Support Tickets
@@ -265,8 +284,10 @@ async def asyncio(
     range, oldest first. The columns are `reference`, `subject`, `status`,
     `priority`, `category`, `is_complaint`, `created_utc`,
     `first_response_utc`, `first_response_due_utc`, `resolved_utc`,
-    `resolution_due_utc`, `closed_utc` and `csat_rating`. Times are ISO 8601.
-    A cell that would open as a spreadsheet formula starts with `'`. Without
+    `resolution_due_utc`, `closed_utc`, `csat_rating` and
+    `inaccurate_sale_remedy`. That last one is the remedy on a complaint
+    marked as inaccurate information at sale, and empty on every other
+    ticket. Times are ISO 8601. A cell that would open as a spreadsheet formula starts with `'`. Without
     `from` and `to`, the range is the last 90 days to today. The days are
     calendar days in your account's time zone. That is Australia/Brisbane
     unless you set another.
@@ -274,6 +295,7 @@ async def asyncio(
     Args:
         from_ (datetime.date | Unset):
         to (datetime.date | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -288,5 +310,6 @@ async def asyncio(
         client=client,
 from_=from_,
 to=to,
+brand=brand,
 
     )).parsed

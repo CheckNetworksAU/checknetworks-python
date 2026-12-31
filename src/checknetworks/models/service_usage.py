@@ -35,14 +35,14 @@ class ServiceUsage:
     `correctionChargeExGst`.
 
         Attributes:
-            service_type (ServiceUsageServiceType): `trunk` and `residential_line` carry calls. `number` carries the SMS
-                sent from and received on one of your numbers. `sms_sender` carries the SMS sent from a sender ID or a number
-                you do not hold with us, one row per sender for each end user that sent as it. `fax_plan` carries fax pages, and
-                `data_service` data.
-            service_ref (None | str): The service as its own routes name it: a trunk's or Residential Line's SIP username,
-                the number in E.164 format, the sender ID, the fax plan's id, or the data service's reference, as `GET
-                /data/services/{ref}` takes it. Invoice lines name a service the same way. Null only for a trunk with no SIP
-                username. Example: acme-trunk-01.
+            service_type (ServiceUsageServiceType): `trunk`, `residential_line` and `voice_application` carry calls.
+                `number` carries the SMS sent from and received on one of your numbers. `sms_sender` carries the SMS sent from a
+                sender ID or a number you do not hold with us, one row per sender for each end user that sent as it. `fax_plan`
+                carries fax pages, and `data_service` data.
+            service_ref (None | str): The service as its own routes name it: a trunk's or Residential Line's SIP username, a
+                Voice API application's id, the number in E.164 format, the sender ID, the fax plan's id, or the data service's
+                reference, as `GET /data/services/{ref}` takes it. Invoice lines name a service the same way. Null only for a
+                trunk with no SIP username. Example: acme-trunk-01.
             external_ref (None | str): Your own reference on the trunk, Residential Line, number or data service. Null when
                 you have set none, and for a sender ID. Example: CUST-1001.
             end_user (None | str): The end user the service is theirs, by its public number. Null for your own services.

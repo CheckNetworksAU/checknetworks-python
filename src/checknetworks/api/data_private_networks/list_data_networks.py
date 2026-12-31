@@ -27,6 +27,7 @@ def _get_kwargs(
     end_user: str | Unset = UNSET,
     kind: ListDataNetworksKind | Unset = UNSET,
     state: ListDataNetworksState | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -54,6 +55,8 @@ def _get_kwargs(
         json_state = state
 
     params["state"] = json_state
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -151,6 +154,7 @@ def sync_detailed(
     end_user: str | Unset = UNSET,
     kind: ListDataNetworksKind | Unset = UNSET,
     state: ListDataNetworksState | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListDataNetworksResponse200]:
     """ List Private Networks (Not available yet)
@@ -171,6 +175,7 @@ def sync_detailed(
         end_user (str | Unset):
         kind (ListDataNetworksKind | Unset):
         state (ListDataNetworksState | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,6 +193,7 @@ external_ref=external_ref,
 end_user=end_user,
 kind=kind,
 state=state,
+brand=brand,
 
     )
 
@@ -206,6 +212,7 @@ def sync(
     end_user: str | Unset = UNSET,
     kind: ListDataNetworksKind | Unset = UNSET,
     state: ListDataNetworksState | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListDataNetworksResponse200 | None:
     """ List Private Networks (Not available yet)
@@ -226,6 +233,7 @@ def sync(
         end_user (str | Unset):
         kind (ListDataNetworksKind | Unset):
         state (ListDataNetworksState | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -244,6 +252,7 @@ external_ref=external_ref,
 end_user=end_user,
 kind=kind,
 state=state,
+brand=brand,
 
     ).parsed
 
@@ -256,6 +265,7 @@ async def asyncio_detailed(
     end_user: str | Unset = UNSET,
     kind: ListDataNetworksKind | Unset = UNSET,
     state: ListDataNetworksState | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListDataNetworksResponse200]:
     """ List Private Networks (Not available yet)
@@ -276,6 +286,7 @@ async def asyncio_detailed(
         end_user (str | Unset):
         kind (ListDataNetworksKind | Unset):
         state (ListDataNetworksState | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -293,6 +304,7 @@ external_ref=external_ref,
 end_user=end_user,
 kind=kind,
 state=state,
+brand=brand,
 
     )
 
@@ -311,6 +323,7 @@ async def asyncio(
     end_user: str | Unset = UNSET,
     kind: ListDataNetworksKind | Unset = UNSET,
     state: ListDataNetworksState | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListDataNetworksResponse200 | None:
     """ List Private Networks (Not available yet)
@@ -331,6 +344,7 @@ async def asyncio(
         end_user (str | Unset):
         kind (ListDataNetworksKind | Unset):
         state (ListDataNetworksState | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -349,5 +363,6 @@ external_ref=external_ref,
 end_user=end_user,
 kind=kind,
 state=state,
+brand=brand,
 
     )).parsed

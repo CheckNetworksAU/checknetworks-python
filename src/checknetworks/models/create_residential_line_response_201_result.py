@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.residential_line_country import check_residential_line_country
+from ..models.residential_line_country import ResidentialLineCountry
 from ..models.residential_line_default_state_type_1 import check_residential_line_default_state_type_1
 from ..models.residential_line_default_state_type_1 import ResidentialLineDefaultStateType1
 from ..models.residential_line_default_state_type_2_type_1 import check_residential_line_default_state_type_2_type_1
@@ -63,10 +65,11 @@ class CreateResidentialLineResponse201Result:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -80,6 +83,8 @@ class CreateResidentialLineResponse201Result:
                 means you did, in the portal or with `POST /residential-lines/{username}/suspend`. You can resume it.
                 `checkNetworks` means we placed a hold, for example for non-payment, or we suspended its end user. Only we lift
                 it, and `POST /residential-lines/{username}/resume` answers 409. Null when the line is not suspended.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user (None | str | Unset): The end user this line is for, by its public number. Null for a line that is your
                 own. Example: 100042.
             numbers_routed_here (list[str] | Unset): The numbers in `numbers` whose route sends calls to this line. A number
@@ -93,6 +98,8 @@ class CreateResidentialLineResponse201Result:
             default_state (None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 |
                 ResidentialLineDefaultStateType3Type1 | Unset): The line's default state, which allows 8-digit local dialling.
                 Null when none is set.
+            country (ResidentialLineCountry | Unset): The line's country, as an ISO 3166 code. It decides how a number
+                dialled on the line is read and which numbers are emergency calls. Every line is `AU` today. Example: AU.
             recording_enabled (bool | Unset): Whether every call on the line is recorded, a paid add-on. Turn it on or off
                 with `recordingEnabled` on `PATCH /residential-lines/{username}`.
             created_at (datetime.datetime | None | Unset):
@@ -112,11 +119,13 @@ class CreateResidentialLineResponse201Result:
     sip_domain: None | str | Unset = UNSET
     product_sku: None | str | Unset = UNSET
     suspended_by: None | ResidentialLineSuspendedByType1 | ResidentialLineSuspendedByType2Type1 | ResidentialLineSuspendedByType3Type1 | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     end_user: None | str | Unset = UNSET
     numbers_routed_here: list[str] | Unset = UNSET
     default_caller_id: None | str | Unset = UNSET
     force_private_cli: bool | Unset = UNSET
     default_state: None | ResidentialLineDefaultStateType1 | ResidentialLineDefaultStateType2Type1 | ResidentialLineDefaultStateType3Type1 | Unset = UNSET
+    country: ResidentialLineCountry | Unset = UNSET
     recording_enabled: bool | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
     sip_password: str | Unset = UNSET
@@ -180,6 +189,14 @@ class CreateResidentialLineResponse201Result:
         else:
             suspended_by = self.suspended_by
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
             end_user = UNSET
@@ -211,6 +228,11 @@ class CreateResidentialLineResponse201Result:
             default_state = self.default_state
         else:
             default_state = self.default_state
+
+        country: str | Unset = UNSET
+        if not isinstance(self.country, Unset):
+            country = self.country
+
 
         recording_enabled = self.recording_enabled
 
@@ -250,6 +272,8 @@ class CreateResidentialLineResponse201Result:
             field_dict["productSku"] = product_sku
         if suspended_by is not UNSET:
             field_dict["suspendedBy"] = suspended_by
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if numbers_routed_here is not UNSET:
@@ -260,6 +284,8 @@ class CreateResidentialLineResponse201Result:
             field_dict["forcePrivateCli"] = force_private_cli
         if default_state is not UNSET:
             field_dict["defaultState"] = default_state
+        if country is not UNSET:
+            field_dict["country"] = country
         if recording_enabled is not UNSET:
             field_dict["recordingEnabled"] = recording_enabled
         if created_at is not UNSET:
@@ -382,6 +408,26 @@ class CreateResidentialLineResponse201Result:
         suspended_by = _parse_suspended_by(d.pop("suspendedBy", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -447,6 +493,16 @@ class CreateResidentialLineResponse201Result:
         default_state = _parse_default_state(d.pop("defaultState", UNSET))
 
 
+        _country = d.pop("country", UNSET)
+        country: ResidentialLineCountry | Unset
+        if isinstance(_country,  Unset):
+            country = UNSET
+        else:
+            country = check_residential_line_country(_country)
+
+
+
+
         recording_enabled = d.pop("recordingEnabled", UNSET)
 
         def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
@@ -494,11 +550,13 @@ class CreateResidentialLineResponse201Result:
             sip_domain=sip_domain,
             product_sku=product_sku,
             suspended_by=suspended_by,
+            brand=brand,
             end_user=end_user,
             numbers_routed_here=numbers_routed_here,
             default_caller_id=default_caller_id,
             force_private_cli=force_private_cli,
             default_state=default_state,
+            country=country,
             recording_enabled=recording_enabled,
             created_at=created_at,
             sip_password=sip_password,

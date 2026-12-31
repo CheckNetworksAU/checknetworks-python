@@ -116,14 +116,37 @@ def sync_detailed(
 
     Use this when the end user has moved into premises whose line or port is
     still in use by someone else, and you can't give the old service's id.
-    Order a Connect Outstanding with a proof of occupancy instead. That is a
-    lease, a utility bill or similar showing the end user occupies the
-    premises.
+    Order a Connect Outstanding with a proof of occupancy instead.
 
-    Send `multipart/form-data` with the document as `file`. It must be a
-    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
-    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
-    Each document is used by one order. We keep it with the order as
+    Say which proof it is as `documentType`. Only these are accepted. Three
+    stand alone:
+
+    - `lease`: a lease.
+    - `rentalAgreement`: a rental agreement.
+    - `contractOfSale`: a contract of sale.
+
+    The others are pairs, and need both documents. Send the first as `file`
+    and the second as `supportingFile`:
+
+    - `occupantDeclarationUtilityBill`: the new occupant's statutory
+      declaration, with a utility bill (rates, power or water).
+    - `ownerDeclarationRentReceipt`: the property owner's statutory
+      declaration, with a rent receipt.
+    - `ownerDeclarationBondReceipt`: the property owner's statutory
+      declaration, with a bond payment receipt.
+    - `agentDocumentRentReceipt`: real estate agent documentation, with a
+      rent receipt.
+    - `agentDocumentBondReceipt`: real estate agent documentation, with a
+      bond payment receipt.
+
+    Send `multipart/form-data`. Each document must be a PDF, JPEG or PNG up
+    to 10 MB. `occupancyDate` is the date it says occupancy starts, and
+    `nameOnDocument` the name it is in. The service can't be connected before
+    `occupancyDate`: an earlier order is a `422`.
+
+    Put the answer's `id` on the order as `occupancyDocumentId`, with
+    `occupancyConfirmed` true, on `POST /data/orders` or the NBN Connect
+    routes. Each proof is used by one order. We keep it with the order as
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
@@ -170,14 +193,37 @@ def sync(
 
     Use this when the end user has moved into premises whose line or port is
     still in use by someone else, and you can't give the old service's id.
-    Order a Connect Outstanding with a proof of occupancy instead. That is a
-    lease, a utility bill or similar showing the end user occupies the
-    premises.
+    Order a Connect Outstanding with a proof of occupancy instead.
 
-    Send `multipart/form-data` with the document as `file`. It must be a
-    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
-    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
-    Each document is used by one order. We keep it with the order as
+    Say which proof it is as `documentType`. Only these are accepted. Three
+    stand alone:
+
+    - `lease`: a lease.
+    - `rentalAgreement`: a rental agreement.
+    - `contractOfSale`: a contract of sale.
+
+    The others are pairs, and need both documents. Send the first as `file`
+    and the second as `supportingFile`:
+
+    - `occupantDeclarationUtilityBill`: the new occupant's statutory
+      declaration, with a utility bill (rates, power or water).
+    - `ownerDeclarationRentReceipt`: the property owner's statutory
+      declaration, with a rent receipt.
+    - `ownerDeclarationBondReceipt`: the property owner's statutory
+      declaration, with a bond payment receipt.
+    - `agentDocumentRentReceipt`: real estate agent documentation, with a
+      rent receipt.
+    - `agentDocumentBondReceipt`: real estate agent documentation, with a
+      bond payment receipt.
+
+    Send `multipart/form-data`. Each document must be a PDF, JPEG or PNG up
+    to 10 MB. `occupancyDate` is the date it says occupancy starts, and
+    `nameOnDocument` the name it is in. The service can't be connected before
+    `occupancyDate`: an earlier order is a `422`.
+
+    Put the answer's `id` on the order as `occupancyDocumentId`, with
+    `occupancyConfirmed` true, on `POST /data/orders` or the NBN Connect
+    routes. Each proof is used by one order. We keep it with the order as
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
@@ -219,14 +265,37 @@ async def asyncio_detailed(
 
     Use this when the end user has moved into premises whose line or port is
     still in use by someone else, and you can't give the old service's id.
-    Order a Connect Outstanding with a proof of occupancy instead. That is a
-    lease, a utility bill or similar showing the end user occupies the
-    premises.
+    Order a Connect Outstanding with a proof of occupancy instead.
 
-    Send `multipart/form-data` with the document as `file`. It must be a
-    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
-    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
-    Each document is used by one order. We keep it with the order as
+    Say which proof it is as `documentType`. Only these are accepted. Three
+    stand alone:
+
+    - `lease`: a lease.
+    - `rentalAgreement`: a rental agreement.
+    - `contractOfSale`: a contract of sale.
+
+    The others are pairs, and need both documents. Send the first as `file`
+    and the second as `supportingFile`:
+
+    - `occupantDeclarationUtilityBill`: the new occupant's statutory
+      declaration, with a utility bill (rates, power or water).
+    - `ownerDeclarationRentReceipt`: the property owner's statutory
+      declaration, with a rent receipt.
+    - `ownerDeclarationBondReceipt`: the property owner's statutory
+      declaration, with a bond payment receipt.
+    - `agentDocumentRentReceipt`: real estate agent documentation, with a
+      rent receipt.
+    - `agentDocumentBondReceipt`: real estate agent documentation, with a
+      bond payment receipt.
+
+    Send `multipart/form-data`. Each document must be a PDF, JPEG or PNG up
+    to 10 MB. `occupancyDate` is the date it says occupancy starts, and
+    `nameOnDocument` the name it is in. The service can't be connected before
+    `occupancyDate`: an earlier order is a `422`.
+
+    Put the answer's `id` on the order as `occupancyDocumentId`, with
+    `occupancyConfirmed` true, on `POST /data/orders` or the NBN Connect
+    routes. Each proof is used by one order. We keep it with the order as
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 
@@ -273,14 +342,37 @@ async def asyncio(
 
     Use this when the end user has moved into premises whose line or port is
     still in use by someone else, and you can't give the old service's id.
-    Order a Connect Outstanding with a proof of occupancy instead. That is a
-    lease, a utility bill or similar showing the end user occupies the
-    premises.
+    Order a Connect Outstanding with a proof of occupancy instead.
 
-    Send `multipart/form-data` with the document as `file`. It must be a
-    PDF, JPEG or PNG up to 10 MB. Put the answer's `id` on the order as
-    `occupancyDocumentId`, on `POST /data/orders` or the NBN Connect routes.
-    Each document is used by one order. We keep it with the order as
+    Say which proof it is as `documentType`. Only these are accepted. Three
+    stand alone:
+
+    - `lease`: a lease.
+    - `rentalAgreement`: a rental agreement.
+    - `contractOfSale`: a contract of sale.
+
+    The others are pairs, and need both documents. Send the first as `file`
+    and the second as `supportingFile`:
+
+    - `occupantDeclarationUtilityBill`: the new occupant's statutory
+      declaration, with a utility bill (rates, power or water).
+    - `ownerDeclarationRentReceipt`: the property owner's statutory
+      declaration, with a rent receipt.
+    - `ownerDeclarationBondReceipt`: the property owner's statutory
+      declaration, with a bond payment receipt.
+    - `agentDocumentRentReceipt`: real estate agent documentation, with a
+      rent receipt.
+    - `agentDocumentBondReceipt`: real estate agent documentation, with a
+      bond payment receipt.
+
+    Send `multipart/form-data`. Each document must be a PDF, JPEG or PNG up
+    to 10 MB. `occupancyDate` is the date it says occupancy starts, and
+    `nameOnDocument` the name it is in. The service can't be connected before
+    `occupancyDate`: an earlier order is a `422`.
+
+    Put the answer's `id` on the order as `occupancyDocumentId`, with
+    `occupancyConfirmed` true, on `POST /data/orders` or the NBN Connect
+    routes. Each proof is used by one order. We keep it with the order as
     evidence, for as long as we keep the order record. We store it privately
     against your account and never serve it to anyone outside it.
 

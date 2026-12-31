@@ -55,29 +55,37 @@ class ErrorError:
                 had approved. Ask for it with `POST /caller-id-authorisations`. `hold_expired` means a number order named a hold
                 that has run out. Hold the number again. `no_end_user_portal_access` means you asked for a sign-in link for an
                 end user who cannot use the end-user portal. `sender_not_approved` means a `POST /sms` or `POST /sms/bulk` used
-                a sender your account has no approval for. Request one with `POST /sms/senders`. `credit_limit_reached` means a
+                a sender your account has no approval for. Request one with `POST /sms/senders`. `sender_do_not_carry` means the
+                sender is your account's, but it is on the Do Not Carry List, so it can't send. `credit_limit_reached` means a
                 `POST /sms` or `POST /sms/bulk` from an account at its credit limit. A payment that brings it back under lifts
-                it. `emergency_call` means we refused a hang-up because the call is to 000, 112 or 106.
-                `sq_batch_allowance_exceeded` means a qualification batch is over your account's allowance. `remainingRows` says
-                how many rows you may still send today. `no_live_session` means you asked for a session reset, a ping or a
-                traceroute with nothing connected. `session_not_resettable` means you asked for one on a network where a reset
-                is not possible. `probe_not_possible` means you asked for a ping or traceroute of a service our network cannot
-                test: one handed to you at layer 2, one that signs in to the carrier's network, or one that is suspended or not
-                live. `res_line_needs_number` means a change would leave a Res Line with no number. `resLines` names each line.
-                Send the request again with a `resLineResolutions` choice for each. `bundle_draft_limit` means you sent a data
-                order for a bundle that already holds as many draft orders as one may. Send or remove some of its drafts, or
-                start another bundle. `routed_subnet_not_offered` means the service cannot take a routed /29. `reason` says why.
-                `ip_pool_missing` and `ip_pool_exhausted` mean we have no /29 for it yet. Contact us. On an IPv4 type change
-                they mean we have no address of that type free for the service. `ipv4_type_not_changeable` means the service's
-                IPv4 type cannot be changed: it is not live, or the type is not offered on it (`cgnat` where the network gives
-                the address). `not_an_address`, `not_live`, `gateway_address`, `outside_prefixes`, `expiry_too_long`,
-                `limit_reached`, `already_blackholed` and `placed_by_us` say why a transit blackhole was refused. They never
-                pass on a retry. `registry_unavailable` comes with `503` and `Retry-After`. We could not reach the routing
-                registry to check the address, so try again. `paused`, `destination_not_allowed`, `cap_reached`,
-                `sender_blocked`, `credit_hold`, `not_available`, `content`, `tenant_mismatch`, `velocity_destination`,
-                `velocity_integration`, `send_failed` and `send_timed_out` come from `POST /otp` only, and say why an Entra MFA
-                code was not accepted. `POST /otp` describes each. We may add codes. Treat an unknown code by its `status`.
-                Example: not_found.
+                it. `sms_not_activated` means a send from an account whose SMS is not activated, or is suspended. Ask for
+                activation with `POST /sms/activation-requests`. `brand_required` means a brand's own settings were asked for on
+                an account with several brands. Name one with the `brand` parameter. `emergency_call` means we refused to hang
+                up, or to start, a call to 000, 112 or 106. `sq_batch_allowance_exceeded` means a qualification batch is over
+                your account's allowance. `remainingRows` says how many rows you may still send today. `no_live_session` means
+                you asked for a session reset, a ping or a traceroute with nothing connected. `session_not_resettable` means you
+                asked for one on a network where a reset is not possible. `probe_not_possible` means you asked for a ping or
+                traceroute of a service our network cannot test: one handed to you at layer 2, one that signs in to the
+                carrier's network, or one that is suspended or not live. `res_line_needs_number` means a change would leave a
+                Res Line with no number. `resLines` names each line. Send the request again with a `resLineResolutions` choice
+                for each. `bundle_draft_limit` means you sent a data order for a bundle that already holds as many draft orders
+                as one may. Send or remove some of its drafts, or start another bundle. `routed_prefix_not_offered` means the
+                service cannot take routed IPv4. `reason` says why. `routed_prefix_limit_reached` means it would pass 64 extra
+                addresses. `routed_prefix_justification_required` means 16 or more extra addresses need a `justification`.
+                `ip_pool_missing` and `ip_pool_exhausted` mean we have no routed block of that size for it yet. Contact us. On
+                an IPv4 type change they mean we have no address of that type free for the service. `ipv4_type_not_changeable`
+                means the service's IPv4 type cannot be changed: it is not live, or the type is not offered on it (`cgnat` where
+                the network gives the address). `managed_router_not_offered` means the service cannot have a managed router, and
+                `managed_router_model_not_supported` that we do not manage the model you named. `managed_router_already_added`
+                means it has one. `managed_router_not_ready` means there is no router to ask, `managed_router_busy` that it is
+                still on an earlier action, and `managed_router_firmware_not_offered` that the firmware you named is not offered
+                for it. `not_an_address`, `not_live`, `gateway_address`, `outside_prefixes`, `expiry_too_long`, `limit_reached`,
+                `already_blackholed` and `placed_by_us` say why a transit blackhole was refused. They never pass on a retry.
+                `registry_unavailable` comes with `503` and `Retry-After`. We could not reach the routing registry to check the
+                address, so try again. `paused`, `destination_not_allowed`, `cap_reached`, `sender_blocked`, `credit_hold`,
+                `not_available`, `content`, `tenant_mismatch`, `velocity_destination`, `velocity_integration`, `send_failed` and
+                `send_timed_out` come from `POST /otp` only, and say why an Entra MFA code was not accepted. `POST /otp`
+                describes each. We may add codes. Treat an unknown code by its `status`. Example: not_found.
             reason (str): Client-friendly reason for the error. Example: Resource not found..
             message_id (str | Unset): This request's id, the same as the `CN-Message-Id` response header. Quote it to
                 support. Example: 01JD3Q5V8Y6W2K4N7R9T1B3C5E.
@@ -110,7 +118,8 @@ class ErrorError:
                 URL. Absent on every other error. Example: 12.
             fields (list[ErrorErrorFieldsItem] | Unset): On a `validation_failed` error, one entry per failed rule, naming
                 the input it was about. A transit blackhole refusal about one input names it here too, such as `address` or
-                `expiresInHours`. Absent on every other error.
+                `expiresInHours`. So does `brand_required`, and a `403` for a setting a key for one brand may not change. Absent
+                on every other error.
      """
 
     status: int

@@ -25,6 +25,7 @@ def _get_kwargs(
     assessment_due_before: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -49,6 +50,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -145,6 +148,7 @@ def sync_detailed(
     assessment_due_before: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserHardshipCasesResponse200]:
     """ List Hardship Cases
@@ -167,6 +171,7 @@ def sync_detailed(
         assessment_due_before (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -183,6 +188,7 @@ status=status,
 assessment_due_before=assessment_due_before,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -200,6 +206,7 @@ def sync(
     assessment_due_before: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserHardshipCasesResponse200 | None:
     """ List Hardship Cases
@@ -222,6 +229,7 @@ def sync(
         assessment_due_before (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -239,6 +247,7 @@ status=status,
 assessment_due_before=assessment_due_before,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -250,6 +259,7 @@ async def asyncio_detailed(
     assessment_due_before: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserHardshipCasesResponse200]:
     """ List Hardship Cases
@@ -272,6 +282,7 @@ async def asyncio_detailed(
         assessment_due_before (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -288,6 +299,7 @@ status=status,
 assessment_due_before=assessment_due_before,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -305,6 +317,7 @@ async def asyncio(
     assessment_due_before: datetime.date | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserHardshipCasesResponse200 | None:
     """ List Hardship Cases
@@ -327,6 +340,7 @@ async def asyncio(
         assessment_due_before (datetime.date | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -344,5 +358,6 @@ status=status,
 assessment_due_before=assessment_due_before,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

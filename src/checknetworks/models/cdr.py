@@ -34,6 +34,7 @@ from ..models.cdr_trunk_type_type_3_type_1 import CdrTrunkTypeType3Type1
 from ..models.cdr_trunk_type_type_3_type_1 import check_cdr_trunk_type_type_3_type_1
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -87,10 +88,14 @@ class Cdr:
             call_class (None | str | Unset): The permission class the dialled destination fell into, such as `AUMobile` or
                 `International`. Example: AUMobile.
             trunk (None | str | Unset): The `sipUsername` of the trunk this call belongs to, as `GET /trunks` returns it.
-                For a Teams Direct Routing service it is the service's `label`. Null for a call with no trunk.
+                For a Teams Direct Routing service it is the service's `label`, and for a Voice API application its `id`. Null
+                for a call with no trunk.
             trunk_type (CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset): Where to find
                 `trunk`. `trunk` is at `GET /trunks/{username}`. `residentialLine` is at `GET /residential-lines/{username}`.
-                `teamsDirectRouting` is at `GET /teams-direct-routing/{label}`. Null with no trunk.
+                `teamsDirectRouting` is at `GET /teams-direct-routing/{label}`. `voiceApplication` is at `GET
+                /voice/applications/{applicationId}`. Null with no trunk.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user (None | str | Unset): The end user of the call's trunk, by its public number. We bill the call to that
                 end user. Null for your own trunk or a call with no trunk.
                  Example: 100042.
@@ -132,6 +137,7 @@ class Cdr:
     call_class: None | str | Unset = UNSET
     trunk: None | str | Unset = UNSET
     trunk_type: CdrTrunkTypeType1 | CdrTrunkTypeType2Type1 | CdrTrunkTypeType3Type1 | None | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     end_user: None | str | Unset = UNSET
     codec: None | str | Unset = UNSET
     quality: CdrQuality | Unset = UNSET
@@ -259,6 +265,14 @@ class Cdr:
         else:
             trunk_type = self.trunk_type
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
             end_user = UNSET
@@ -356,6 +370,8 @@ class Cdr:
             field_dict["trunk"] = trunk
         if trunk_type is not UNSET:
             field_dict["trunkType"] = trunk_type
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if codec is not UNSET:
@@ -621,6 +637,26 @@ class Cdr:
         trunk_type = _parse_trunk_type(d.pop("trunkType", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -757,6 +793,7 @@ class Cdr:
             call_class=call_class,
             trunk=trunk,
             trunk_type=trunk_type,
+            brand=brand,
             end_user=end_user,
             codec=codec,
             quality=quality,

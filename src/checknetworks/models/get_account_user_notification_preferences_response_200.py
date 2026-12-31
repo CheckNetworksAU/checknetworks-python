@@ -25,9 +25,8 @@ T = TypeVar("T", bound="GetAccountUserNotificationPreferencesResponse200")
 class GetAccountUserNotificationPreferencesResponse200:
     """ 
         Attributes:
-            result (NotificationPreferences): A staff user's notice choices, as on their Notifications page: for each notice
-                they can receive, the channels it can use and the one they chose. Read only: each user sets their own in the
-                portal.
+            result (NotificationPreferences): One user's notice choices, as on their own profile page: for each notice they
+                can receive, the channels it can use and the one they chose.
      """
 
     result: NotificationPreferences

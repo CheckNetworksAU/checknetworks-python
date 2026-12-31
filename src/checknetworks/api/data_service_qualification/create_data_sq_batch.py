@@ -140,8 +140,9 @@ def sync_detailed(
     Qualification page does with a CSV. Each row is a location id (`locId`,
     LOC… or OPC…) or a street `address`, with your own `reference` for it.
     For a premises whose port or line is in use, `avc` and `authorityDate`
-    carry the service id and customer authority date for a transfer. The
-    CSV's `avc` and `authority_date` columns do the same.
+    carry the service id and customer authority date for a transfer, and
+    `transferAuthority` who gave that authority. The CSV's `avc`,
+    `authority_date`, `authoriser_…` and `authority_…` columns do the same.
 
     We accept the batch at once (`202`) and qualify each row on our side,
     usually within minutes. Follow it with `GET /data/sq/batches/{id}` until
@@ -197,8 +198,9 @@ def sync(
     Qualification page does with a CSV. Each row is a location id (`locId`,
     LOC… or OPC…) or a street `address`, with your own `reference` for it.
     For a premises whose port or line is in use, `avc` and `authorityDate`
-    carry the service id and customer authority date for a transfer. The
-    CSV's `avc` and `authority_date` columns do the same.
+    carry the service id and customer authority date for a transfer, and
+    `transferAuthority` who gave that authority. The CSV's `avc`,
+    `authority_date`, `authoriser_…` and `authority_…` columns do the same.
 
     We accept the batch at once (`202`) and qualify each row on our side,
     usually within minutes. Follow it with `GET /data/sq/batches/{id}` until
@@ -249,8 +251,9 @@ async def asyncio_detailed(
     Qualification page does with a CSV. Each row is a location id (`locId`,
     LOC… or OPC…) or a street `address`, with your own `reference` for it.
     For a premises whose port or line is in use, `avc` and `authorityDate`
-    carry the service id and customer authority date for a transfer. The
-    CSV's `avc` and `authority_date` columns do the same.
+    carry the service id and customer authority date for a transfer, and
+    `transferAuthority` who gave that authority. The CSV's `avc`,
+    `authority_date`, `authoriser_…` and `authority_…` columns do the same.
 
     We accept the batch at once (`202`) and qualify each row on our side,
     usually within minutes. Follow it with `GET /data/sq/batches/{id}` until
@@ -306,8 +309,9 @@ async def asyncio(
     Qualification page does with a CSV. Each row is a location id (`locId`,
     LOC… or OPC…) or a street `address`, with your own `reference` for it.
     For a premises whose port or line is in use, `avc` and `authorityDate`
-    carry the service id and customer authority date for a transfer. The
-    CSV's `avc` and `authority_date` columns do the same.
+    carry the service id and customer authority date for a transfer, and
+    `transferAuthority` who gave that authority. The CSV's `avc`,
+    `authority_date`, `authoriser_…` and `authority_…` columns do the same.
 
     We accept the batch at once (`202`) and qualify each row on our side,
     usually within minutes. Follow it with `GET /data/sq/batches/{id}` until

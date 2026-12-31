@@ -34,14 +34,19 @@ class CreateEmergencyAddressBody:
     """ 
         Attributes:
             label (str): Your name for the address. Unique on your account. Example: Head Office.
-            listing (EmergencyAddressListing):
             customer (EmergencyAddressCustomer):
             service_address (EmergencyAddressServiceAddress): Where the service is used. This is the address emergency
-                services are sent to. Give a `streetName` or a `buildingProperty`.
+                services are sent to. On an `AU` address, give a `streetName` or a `buildingProperty`. On an `NZ` address, give
+                `houseNumber`, `streetName`, `locality` (the town or city), `postcode` and `usage`; a PO Box or private bag
+                answers `422`.
             id (UUID | Unset): The address's identifier, as `emergencyAddressId` on a number names it. Example:
                 9b2f4c1e-6a7d-4e0b-9c3a-2d5e8f1a7b64.
-            country (EmergencyAddressCountry | Unset): The country whose emergency register lists the address. `AU` is the
-                only value today. You can leave it out when you create an address. Example: AU.
+            country (EmergencyAddressCountry | Unset): The country whose emergency register lists the address. Leave it out
+                for `AU`. It cannot change: an edit that sends another country answers `422` on this field. On an `NZ` address,
+                `listing` and `directoryAddress` are ours to fill (unlisted, business), and the Australian-only service address
+                fields (`gnafPid`, `building*`, `floor*`, `streetType`, `streetSuffix` and `state`) are null. Default: 'AU'.
+                Example: AU.
+            listing (EmergencyAddressListing | Unset):
             directory_address (EmergencyAddressDirectoryAddress | Unset): The address printed in directories. On an `LE` or
                 `SA` listing that does not use the service address, `locality`, `state`, `postcode` and a `streetName` or
                 `buildingProperty` are required.
@@ -52,11 +57,11 @@ class CreateEmergencyAddressBody:
      """
 
     label: str
-    listing: EmergencyAddressListing
     customer: EmergencyAddressCustomer
     service_address: EmergencyAddressServiceAddress
     id: UUID | Unset = UNSET
-    country: EmergencyAddressCountry | Unset = UNSET
+    country: EmergencyAddressCountry | Unset = 'AU'
+    listing: EmergencyAddressListing | Unset = UNSET
     directory_address: EmergencyAddressDirectoryAddress | Unset = UNSET
     live_numbers: int | Unset = UNSET
     created_at: datetime.datetime | None | Unset = UNSET
@@ -74,8 +79,6 @@ class CreateEmergencyAddressBody:
         from ..models.emergency_address_service_address import EmergencyAddressServiceAddress # noqa: PLC0415
         label = self.label
 
-        listing = self.listing.to_dict()
-
         customer = self.customer.to_dict()
 
         service_address = self.service_address.to_dict()
@@ -88,6 +91,10 @@ class CreateEmergencyAddressBody:
         if not isinstance(self.country, Unset):
             country = self.country
 
+
+        listing: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.listing, Unset):
+            listing = self.listing.to_dict()
 
         directory_address: dict[str, Any] | Unset = UNSET
         if not isinstance(self.directory_address, Unset):
@@ -116,7 +123,6 @@ class CreateEmergencyAddressBody:
         field_dict.update(self.additional_properties)
         field_dict.update({
             "label": label,
-            "listing": listing,
             "customer": customer,
             "serviceAddress": service_address,
         })
@@ -124,6 +130,8 @@ class CreateEmergencyAddressBody:
             field_dict["id"] = id
         if country is not UNSET:
             field_dict["country"] = country
+        if listing is not UNSET:
+            field_dict["listing"] = listing
         if directory_address is not UNSET:
             field_dict["directoryAddress"] = directory_address
         if live_numbers is not UNSET:
@@ -145,11 +153,6 @@ class CreateEmergencyAddressBody:
         from ..models.emergency_address_service_address import EmergencyAddressServiceAddress # noqa: PLC0415
         d = dict(src_dict)
         label = d.pop("label")
-
-        listing = EmergencyAddressListing.from_dict(d.pop("listing"))
-
-
-
 
         customer = EmergencyAddressCustomer.from_dict(d.pop("customer"))
 
@@ -177,6 +180,16 @@ class CreateEmergencyAddressBody:
             country = UNSET
         else:
             country = check_emergency_address_country(_country)
+
+
+
+
+        _listing = d.pop("listing", UNSET)
+        listing: EmergencyAddressListing | Unset
+        if isinstance(_listing,  Unset):
+            listing = UNSET
+        else:
+            listing = EmergencyAddressListing.from_dict(_listing)
 
 
 
@@ -235,11 +248,11 @@ class CreateEmergencyAddressBody:
 
         create_emergency_address_body = cls(
             label=label,
-            listing=listing,
             customer=customer,
             service_address=service_address,
             id=id,
             country=country,
+            listing=listing,
             directory_address=directory_address,
             live_numbers=live_numbers,
             created_at=created_at,

@@ -8,12 +8,19 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.retail_invoice_advance_bill_type_1 import check_retail_invoice_advance_bill_type_1
+from ..models.retail_invoice_advance_bill_type_1 import RetailInvoiceAdvanceBillType1
+from ..models.retail_invoice_advance_bill_type_2_type_1 import check_retail_invoice_advance_bill_type_2_type_1
+from ..models.retail_invoice_advance_bill_type_2_type_1 import RetailInvoiceAdvanceBillType2Type1
+from ..models.retail_invoice_advance_bill_type_3_type_1 import check_retail_invoice_advance_bill_type_3_type_1
+from ..models.retail_invoice_advance_bill_type_3_type_1 import RetailInvoiceAdvanceBillType3Type1
 from ..models.retail_invoice_status import check_retail_invoice_status
 from ..models.retail_invoice_status import RetailInvoiceStatus
 from ..models.retail_invoice_type import check_retail_invoice_type
 from ..models.retail_invoice_type import RetailInvoiceType
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -37,17 +44,27 @@ class RetailInvoice:
             type_ (RetailInvoiceType):
             invoice_number (str):  Example: R-000412.
             end_user (str): The end user's number. Example: 482113.
-            status (RetailInvoiceStatus): `held` only on a final invoice that answered held for approval. The lists never
-                carry a held invoice. See `/end-users/invoice-approvals`.
+            status (RetailInvoiceStatus): `overdue` is issued and past its due date. One past its due date that is waiting
+                for the end user's automatic payment, taken no sooner than 10 working days after issue, is `unpaid` until that
+                day has passed. `held` only on a final invoice that answered held for approval. The lists never carry a held
+                invoice. See `/end-users/invoice-approvals`.
             total_ex_gst (str):  Example: 45.41.
             total_gst (str):  Example: 4.54.
             total_inc_gst (str):  Example: 49.95.
             amount_paid (str): What has been paid against this invoice, inc. GST. Example: 0.00.
             amount_due (str): What is still owed on it, inc. GST. Example: 49.95.
             currency (str):  Example: AUD.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user_name (None | str | Unset):
             final (bool | Unset): True on an end user's final invoice.
-            period_start (datetime.date | None | Unset):
+            advance_bill (None | RetailInvoiceAdvanceBillType1 | RetailInvoiceAdvanceBillType2Type1 |
+                RetailInvoiceAdvanceBillType3Type1 | Unset): Set on a bill for fees in advance only, sent between two of the end
+                user's usual bills. `first` is their first bill, sent when their billing starts on a day of their own. `added`
+                charges a service added between two bills. Null on every other invoice. A period can have such a bill as well as
+                its own invoice, with the same `periodStart` and `periodEnd`, so don't key an invoice by its period.
+            period_start (datetime.date | None | Unset): The first day of the billing period. It is the 1st of a month, or
+                the end user's own billing day.
             period_end (datetime.date | None | Unset):
             issued_at (datetime.datetime | None | Unset):
             due_date (datetime.date | None | Unset):
@@ -69,8 +86,10 @@ class RetailInvoice:
     amount_paid: str
     amount_due: str
     currency: str
+    brand: None | Unset | UUID = UNSET
     end_user_name: None | str | Unset = UNSET
     final: bool | Unset = UNSET
+    advance_bill: None | RetailInvoiceAdvanceBillType1 | RetailInvoiceAdvanceBillType2Type1 | RetailInvoiceAdvanceBillType3Type1 | Unset = UNSET
     period_start: datetime.date | None | Unset = UNSET
     period_end: datetime.date | None | Unset = UNSET
     issued_at: datetime.datetime | None | Unset = UNSET
@@ -109,6 +128,14 @@ class RetailInvoice:
 
         currency = self.currency
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user_name: None | str | Unset
         if isinstance(self.end_user_name, Unset):
             end_user_name = UNSET
@@ -116,6 +143,18 @@ class RetailInvoice:
             end_user_name = self.end_user_name
 
         final = self.final
+
+        advance_bill: None | str | Unset
+        if isinstance(self.advance_bill, Unset):
+            advance_bill = UNSET
+        elif isinstance(self.advance_bill, str):
+            advance_bill = self.advance_bill
+        elif isinstance(self.advance_bill, str):
+            advance_bill = self.advance_bill
+        elif isinstance(self.advance_bill, str):
+            advance_bill = self.advance_bill
+        else:
+            advance_bill = self.advance_bill
 
         period_start: None | str | Unset
         if isinstance(self.period_start, Unset):
@@ -196,10 +235,14 @@ class RetailInvoice:
             "amountDue": amount_due,
             "currency": currency,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user_name is not UNSET:
             field_dict["endUserName"] = end_user_name
         if final is not UNSET:
             field_dict["final"] = final
+        if advance_bill is not UNSET:
+            field_dict["advanceBill"] = advance_bill
         if period_start is not UNSET:
             field_dict["periodStart"] = period_start
         if period_end is not UNSET:
@@ -253,6 +296,26 @@ class RetailInvoice:
 
         currency = d.pop("currency")
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -264,6 +327,46 @@ class RetailInvoice:
 
 
         final = d.pop("final", UNSET)
+
+        def _parse_advance_bill(data: object) -> None | RetailInvoiceAdvanceBillType1 | RetailInvoiceAdvanceBillType2Type1 | RetailInvoiceAdvanceBillType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                advance_bill_type_1 = check_retail_invoice_advance_bill_type_1(data)
+
+
+
+                return advance_bill_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                advance_bill_type_2_type_1 = check_retail_invoice_advance_bill_type_2_type_1(data)
+
+
+
+                return advance_bill_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                advance_bill_type_3_type_1 = check_retail_invoice_advance_bill_type_3_type_1(data)
+
+
+
+                return advance_bill_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RetailInvoiceAdvanceBillType1 | RetailInvoiceAdvanceBillType2Type1 | RetailInvoiceAdvanceBillType3Type1 | Unset, data)
+
+        advance_bill = _parse_advance_bill(d.pop("advanceBill", UNSET))
+
 
         def _parse_period_start(data: object) -> datetime.date | None | Unset:
             if data is None:
@@ -419,8 +522,10 @@ class RetailInvoice:
             amount_paid=amount_paid,
             amount_due=amount_due,
             currency=currency,
+            brand=brand,
             end_user_name=end_user_name,
             final=final,
+            advance_bill=advance_bill,
             period_start=period_start,
             period_end=period_end,
             issued_at=issued_at,

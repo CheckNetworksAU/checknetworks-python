@@ -26,6 +26,7 @@ from ..models.suspension_takes_effect_type_3_type_1 import check_suspension_take
 from ..models.suspension_takes_effect_type_3_type_1 import SuspensionTakesEffectType3Type1
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -34,6 +35,7 @@ if TYPE_CHECKING:
   from ..models.data_service_ipv_4_request import DataServiceIpv4Request
   from ..models.data_service_plan_type_0 import DataServicePlanType0
   from ..models.data_service_poi_type_0 import DataServicePoiType0
+  from ..models.data_service_routed_prefix import DataServiceRoutedPrefix
   from ..models.data_service_speed import DataServiceSpeed
   from ..models.metadata import Metadata
 
@@ -79,10 +81,11 @@ class DataService:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -91,9 +94,10 @@ class DataService:
                 /data/services/{ref}/tags`. A Connect's tags carry over to the service it builds. Example: ['Site 12'].
             radius_user (None | str | Unset): The service's RADIUS user reference, for the RADIUS endpoints such as `GET
                 /data/radius/{ref}`. Example: USR123456789011.
-            routed_subnet (None | str | Unset): The routed IPv4 /29 on the service, routed to its static address, or null.
-                Add one with `POST /data/services/{ref}/routed-subnet`, or ask for one with the connect's provisioning step
-                (`routedSubnet` on `POST /data/provisioning/ipoe` or `/pppoe`). It is charged monthly. Example: 203.0.113.8/29.
+            routed_prefixes (list[DataServiceRoutedPrefix] | Unset): The routed IPv4 blocks on the service, routed to its
+                static address, each charged monthly; the requests waiting for our approval; and one we declined in the last 30
+                days. Empty when there are none. Add one with `POST /data/services/{ref}/routed-prefixes`, or ask for them with
+                the order or its provisioning step (`routedPrefixes`).
             ipv_4_type (DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None |
                 Unset): The service's IPv4 address type on our network, read from the address it holds. `cgnat` is a shared
                 address behind carrier-grade NAT, so nothing can connect in. `dynamic` is a public address of its own that can
@@ -108,6 +112,8 @@ class DataService:
                 /data/services/{ref}/ipv4`. On our network it applies at once. Where the network gives the address, we apply it
                 for you, which can take up to one business day. False for a service that is not live or is handed to you at
                 layer 2. Example: True.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user (None | str | Unset): The retail customer you assigned the service to, by its public number, or null.
                 Example: 100042.
             end_user_name (None | str | Unset): That end user's name, or null. Example: Acme Pty Ltd.
@@ -149,10 +155,11 @@ class DataService:
     metadata: Metadata | Unset = UNSET
     tags: list[str] | Unset = UNSET
     radius_user: None | str | Unset = UNSET
-    routed_subnet: None | str | Unset = UNSET
+    routed_prefixes: list[DataServiceRoutedPrefix] | Unset = UNSET
     ipv_4_type: DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None | Unset = UNSET
     ipv_4_request: DataServiceIpv4Request | None | Unset = UNSET
     ipv_4_static_offered: bool | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     end_user: None | str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
     online: bool | None | Unset = UNSET
@@ -175,6 +182,7 @@ class DataService:
         from ..models.data_service_ipv_4_request import DataServiceIpv4Request # noqa: PLC0415
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
+        from ..models.data_service_routed_prefix import DataServiceRoutedPrefix # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         id = self.id
@@ -273,11 +281,14 @@ class DataService:
         else:
             radius_user = self.radius_user
 
-        routed_subnet: None | str | Unset
-        if isinstance(self.routed_subnet, Unset):
-            routed_subnet = UNSET
-        else:
-            routed_subnet = self.routed_subnet
+        routed_prefixes: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.routed_prefixes, Unset):
+            routed_prefixes = []
+            for routed_prefixes_item_data in self.routed_prefixes:
+                routed_prefixes_item = routed_prefixes_item_data.to_dict()
+                routed_prefixes.append(routed_prefixes_item)
+
+
 
         ipv_4_type: None | str | Unset
         if isinstance(self.ipv_4_type, Unset):
@@ -300,6 +311,14 @@ class DataService:
             ipv_4_request = self.ipv_4_request
 
         ipv_4_static_offered = self.ipv_4_static_offered
+
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
@@ -411,14 +430,16 @@ class DataService:
             field_dict["tags"] = tags
         if radius_user is not UNSET:
             field_dict["radiusUser"] = radius_user
-        if routed_subnet is not UNSET:
-            field_dict["routedSubnet"] = routed_subnet
+        if routed_prefixes is not UNSET:
+            field_dict["routedPrefixes"] = routed_prefixes
         if ipv_4_type is not UNSET:
             field_dict["ipv4Type"] = ipv_4_type
         if ipv_4_request is not UNSET:
             field_dict["ipv4Request"] = ipv_4_request
         if ipv_4_static_offered is not UNSET:
             field_dict["ipv4StaticOffered"] = ipv_4_static_offered
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if end_user_name is not UNSET:
@@ -451,6 +472,7 @@ class DataService:
         from ..models.data_service_ipv_4_request import DataServiceIpv4Request # noqa: PLC0415
         from ..models.data_service_plan_type_0 import DataServicePlanType0 # noqa: PLC0415
         from ..models.data_service_poi_type_0 import DataServicePoiType0 # noqa: PLC0415
+        from ..models.data_service_routed_prefix import DataServiceRoutedPrefix # noqa: PLC0415
         from ..models.data_service_speed import DataServiceSpeed # noqa: PLC0415
         from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
@@ -646,14 +668,16 @@ class DataService:
         radius_user = _parse_radius_user(d.pop("radiusUser", UNSET))
 
 
-        def _parse_routed_subnet(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        _routed_prefixes = d.pop("routedPrefixes", UNSET)
+        routed_prefixes: list[DataServiceRoutedPrefix] | Unset = UNSET
+        if _routed_prefixes is not UNSET:
+            routed_prefixes = []
+            for routed_prefixes_item_data in _routed_prefixes:
+                routed_prefixes_item = DataServiceRoutedPrefix.from_dict(routed_prefixes_item_data)
 
-        routed_subnet = _parse_routed_subnet(d.pop("routedSubnet", UNSET))
+
+
+                routed_prefixes.append(routed_prefixes_item)
 
 
         def _parse_ipv_4_type(data: object) -> DataServiceIpv4TypeType1 | DataServiceIpv4TypeType2Type1 | DataServiceIpv4TypeType3Type1 | None | Unset:
@@ -717,6 +741,26 @@ class DataService:
 
 
         ipv_4_static_offered = d.pop("ipv4StaticOffered", UNSET)
+
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
 
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
@@ -907,10 +951,11 @@ class DataService:
             metadata=metadata,
             tags=tags,
             radius_user=radius_user,
-            routed_subnet=routed_subnet,
+            routed_prefixes=routed_prefixes,
             ipv_4_type=ipv_4_type,
             ipv_4_request=ipv_4_request,
             ipv_4_static_offered=ipv_4_static_offered,
+            brand=brand,
             end_user=end_user,
             end_user_name=end_user_name,
             online=online,

@@ -53,6 +53,10 @@ class PrivateNetworkSite:
             addressing (PrivateNetworkSiteAddressing | Unset): How a routed network's site is addressed. Every address is
                 private IPv4 (10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16). No site of a network may overlap another, by its
                 subnet or a route; another customer's network may use the same ranges.
+            backup_of (UUID | Unset): A backup service only: the `id` of the site it backs up. Absent on every other site.
+            check_address (str | Unset): A backup service only: the address of your device at the site that our network asks
+                through both services to choose which carries the site. Example: 192.168.1.1.
+            backup_site_id (UUID | Unset): A site with a backup service only: the backup's `id`. Absent on every other site.
             added_at (datetime.datetime | None | Unset):
             removed_at (datetime.datetime | None | Unset):
      """
@@ -67,6 +71,9 @@ class PrivateNetworkSite:
     port: None | PrivateNetworkSitePortType0 | Unset = UNSET
     path_error: None | str | Unset = UNSET
     addressing: PrivateNetworkSiteAddressing | Unset = UNSET
+    backup_of: UUID | Unset = UNSET
+    check_address: str | Unset = UNSET
+    backup_site_id: UUID | Unset = UNSET
     added_at: datetime.datetime | None | Unset = UNSET
     removed_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -117,6 +124,16 @@ class PrivateNetworkSite:
         if not isinstance(self.addressing, Unset):
             addressing = self.addressing.to_dict()
 
+        backup_of: str | Unset = UNSET
+        if not isinstance(self.backup_of, Unset):
+            backup_of = str(self.backup_of)
+
+        check_address = self.check_address
+
+        backup_site_id: str | Unset = UNSET
+        if not isinstance(self.backup_site_id, Unset):
+            backup_site_id = str(self.backup_site_id)
+
         added_at: None | str | Unset
         if isinstance(self.added_at, Unset):
             added_at = UNSET
@@ -152,6 +169,12 @@ class PrivateNetworkSite:
             field_dict["pathError"] = path_error
         if addressing is not UNSET:
             field_dict["addressing"] = addressing
+        if backup_of is not UNSET:
+            field_dict["backupOf"] = backup_of
+        if check_address is not UNSET:
+            field_dict["checkAddress"] = check_address
+        if backup_site_id is not UNSET:
+            field_dict["backupSiteId"] = backup_site_id
         if added_at is not UNSET:
             field_dict["addedAt"] = added_at
         if removed_at is not UNSET:
@@ -251,6 +274,28 @@ class PrivateNetworkSite:
 
 
 
+        _backup_of = d.pop("backupOf", UNSET)
+        backup_of: UUID | Unset
+        if isinstance(_backup_of,  Unset):
+            backup_of = UNSET
+        else:
+            backup_of = UUID(_backup_of)
+
+
+
+
+        check_address = d.pop("checkAddress", UNSET)
+
+        _backup_site_id = d.pop("backupSiteId", UNSET)
+        backup_site_id: UUID | Unset
+        if isinstance(_backup_site_id,  Unset):
+            backup_site_id = UNSET
+        else:
+            backup_site_id = UUID(_backup_site_id)
+
+
+
+
         def _parse_added_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -302,6 +347,9 @@ class PrivateNetworkSite:
             port=port,
             path_error=path_error,
             addressing=addressing,
+            backup_of=backup_of,
+            check_address=check_address,
+            backup_site_id=backup_site_id,
             added_at=added_at,
             removed_at=removed_at,
         )

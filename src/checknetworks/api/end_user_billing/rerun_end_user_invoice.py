@@ -128,7 +128,8 @@ def sync_detailed(
     Rebuilds a held invoice with your current prices and sends it. If
     something is still unpriced, we hold the invoice again. The rerun runs
     on our side, and the call answers 202. An invoice that is no longer
-    held, or is already being released or rerun, answers 409. 503 means
+    held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. 503 means
     billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -171,7 +172,8 @@ def sync(
     Rebuilds a held invoice with your current prices and sends it. If
     something is still unpriced, we hold the invoice again. The rerun runs
     on our side, and the call answers 202. An invoice that is no longer
-    held, or is already being released or rerun, answers 409. 503 means
+    held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. 503 means
     billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -209,7 +211,8 @@ async def asyncio_detailed(
     Rebuilds a held invoice with your current prices and sends it. If
     something is still unpriced, we hold the invoice again. The rerun runs
     on our side, and the call answers 202. An invoice that is no longer
-    held, or is already being released or rerun, answers 409. 503 means
+    held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. 503 means
     billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 
@@ -252,7 +255,8 @@ async def asyncio(
     Rebuilds a held invoice with your current prices and sends it. If
     something is still unpriced, we hold the invoice again. The rerun runs
     on our side, and the call answers 202. An invoice that is no longer
-    held, or is already being released or rerun, answers 409. 503 means
+    held, is already being released or rerun, or waits only for your
+    `missingDetails`, answers 409. 503 means
     billing could not be reached, so retry. It is the API key's own
     decision, and the audit log names the key.
 

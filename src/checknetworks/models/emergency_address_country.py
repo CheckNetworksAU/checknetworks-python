@@ -1,8 +1,8 @@
 from typing import Literal
 
-EmergencyAddressCountry = Literal['AU']
+EmergencyAddressCountry = Literal['AU', 'NZ']
 
-EMERGENCY_ADDRESS_COUNTRY_VALUES: set[EmergencyAddressCountry] = { 'AU',  }
+EMERGENCY_ADDRESS_COUNTRY_VALUES: set[EmergencyAddressCountry] = { 'AU', 'NZ',  }
 
 def check_emergency_address_country(value: str) -> EmergencyAddressCountry:
     if value in EMERGENCY_ADDRESS_COUNTRY_VALUES:

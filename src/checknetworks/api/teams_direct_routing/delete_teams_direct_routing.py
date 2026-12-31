@@ -18,6 +18,8 @@ def _get_kwargs(
     label: str,
     *,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -32,6 +34,10 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["acknowledgeEarlyTermination"] = acknowledge_early_termination
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -74,6 +80,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_404
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
 
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
@@ -123,6 +136,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -142,7 +157,9 @@ def sync_detailed(
     releases the number with the service. If we cannot release the number
     just then, the answer is `503` and nothing changes. Try again shortly. A
     service with any other live number answers `422`. Route that number
-    somewhere else, or cancel it, first.
+    somewhere else, or cancel it, first. A number porting out to another
+    provider does not stop the close. It stays on your account, and billed,
+    until the port completes.
 
     A service with an early termination charge answers `422` with the code
     `charge_acknowledgement_required` and the charge in `error.charge`. Send
@@ -153,6 +170,8 @@ def sync_detailed(
     Args:
         label (str):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -167,6 +186,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         label=label,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -182,6 +203,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -201,7 +224,9 @@ def sync(
     releases the number with the service. If we cannot release the number
     just then, the answer is `503` and nothing changes. Try again shortly. A
     service with any other live number answers `422`. Route that number
-    somewhere else, or cancel it, first.
+    somewhere else, or cancel it, first. A number porting out to another
+    provider does not stop the close. It stays on your account, and billed,
+    until the port completes.
 
     A service with an early termination charge answers `422` with the code
     `charge_acknowledgement_required` and the charge in `error.charge`. Send
@@ -212,6 +237,8 @@ def sync(
     Args:
         label (str):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -227,6 +254,8 @@ def sync(
         label=label,
 client=client,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -236,6 +265,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -255,7 +286,9 @@ async def asyncio_detailed(
     releases the number with the service. If we cannot release the number
     just then, the answer is `503` and nothing changes. Try again shortly. A
     service with any other live number answers `422`. Route that number
-    somewhere else, or cancel it, first.
+    somewhere else, or cancel it, first. A number porting out to another
+    provider does not stop the close. It stays on your account, and billed,
+    until the port completes.
 
     A service with an early termination charge answers `422` with the code
     `charge_acknowledgement_required` and the charge in `error.charge`. Send
@@ -266,6 +299,8 @@ async def asyncio_detailed(
     Args:
         label (str):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -280,6 +315,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         label=label,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -295,6 +332,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -314,7 +353,9 @@ async def asyncio(
     releases the number with the service. If we cannot release the number
     just then, the answer is `503` and nothing changes. Try again shortly. A
     service with any other live number answers `422`. Route that number
-    somewhere else, or cancel it, first.
+    somewhere else, or cancel it, first. A number porting out to another
+    provider does not stop the close. It stays on your account, and billed,
+    until the port completes.
 
     A service with an early termination charge answers `422` with the code
     `charge_acknowledgement_required` and the charge in `error.charge`. Send
@@ -325,6 +366,8 @@ async def asyncio(
     Args:
         label (str):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -340,6 +383,8 @@ async def asyncio(
         label=label,
 client=client,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

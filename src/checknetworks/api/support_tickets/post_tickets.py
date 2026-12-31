@@ -20,6 +20,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body:    TicketCreateRequest  |     PostTicketsFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +32,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/tickets",
+        "params": params,
     }
 
     if isinstance(body, TicketCreateRequest):
@@ -127,6 +135,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body:    TicketCreateRequest  |     PostTicketsFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostTicketsResponse201]:
@@ -137,6 +146,7 @@ def sync_detailed(
     addresses the ticket in all other endpoints.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (TicketCreateRequest):
         body (PostTicketsFilesBody):
@@ -152,6 +162,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -166,6 +177,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body:    TicketCreateRequest  |     PostTicketsFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostTicketsResponse201 | None:
@@ -176,6 +188,7 @@ def sync(
     addresses the ticket in all other endpoints.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (TicketCreateRequest):
         body (PostTicketsFilesBody):
@@ -192,6 +205,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -200,6 +214,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body:    TicketCreateRequest  |     PostTicketsFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostTicketsResponse201]:
@@ -210,6 +225,7 @@ async def asyncio_detailed(
     addresses the ticket in all other endpoints.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (TicketCreateRequest):
         body (PostTicketsFilesBody):
@@ -225,6 +241,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -239,6 +256,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body:    TicketCreateRequest  |     PostTicketsFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostTicketsResponse201 | None:
@@ -249,6 +267,7 @@ async def asyncio(
     addresses the ticket in all other endpoints.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (TicketCreateRequest):
         body (PostTicketsFilesBody):
@@ -265,6 +284,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

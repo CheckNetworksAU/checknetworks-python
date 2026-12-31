@@ -36,7 +36,8 @@ class WebhookEndUserEventData:
             changed_fields (list[str] | Unset): On `endUser.updated`, the names of the fields that changed, such as `name`
                 or `billingEmail`. The values are not sent. Example: ['name', 'billingEmail'].
             reason_type (WebhookEndUserEventDataReasonType | Unset): On `endUser.suspended` only, why the end user was
-                suspended: `nonPayment` or `other`, as the suspension gave it. A suspension we place, or one made without a
+                suspended: `nonPayment`, `fraudOrCreditRisk` or `other`, as the suspension gave it, or `unwelcomeCommunications`
+                when you suspended them from an unwelcome communications case. A suspension we place, or one made without a
                 type, is `other`. Example: nonPayment.
      """
 

@@ -24,23 +24,26 @@ T = TypeVar("T", bound="EmergencyAddressCustomer")
 class EmergencyAddressCustomer:
     """ 
         Attributes:
-            name1 (str | Unset): The customer's surname or business name.
+            name1 (str | Unset): The customer's surname or business name, up to 40 characters. On an `NZ` address it is the
+                name on the customer's bill, up to 80.
             name2 (None | str | Unset): The customer's given names. Required when `listing.usageCode` is `R` (residential).
             long_name (None | str | Unset):
             title (None | str | Unset): The customer's title, such as `Ms`. Required when `listing.usageCode` is `R`
                 (residential).
-            contact_name_1 (str | Unset):
+            contact_name_1 (None | str | Unset): Who emergency services contact at the site. Required on an Australian
+                address; null on a New Zealand one, which holds no contact.
             contact_name_2 (None | str | Unset):
-            contact_number (str | Unset):
+            contact_number (None | str | Unset): The contact's number. Required on an Australian address; null on a New
+                Zealand one.
      """
 
     name1: str | Unset = UNSET
     name2: None | str | Unset = UNSET
     long_name: None | str | Unset = UNSET
     title: None | str | Unset = UNSET
-    contact_name_1: str | Unset = UNSET
+    contact_name_1: None | str | Unset = UNSET
     contact_name_2: None | str | Unset = UNSET
-    contact_number: str | Unset = UNSET
+    contact_number: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -68,7 +71,11 @@ class EmergencyAddressCustomer:
         else:
             title = self.title
 
-        contact_name_1 = self.contact_name_1
+        contact_name_1: None | str | Unset
+        if isinstance(self.contact_name_1, Unset):
+            contact_name_1 = UNSET
+        else:
+            contact_name_1 = self.contact_name_1
 
         contact_name_2: None | str | Unset
         if isinstance(self.contact_name_2, Unset):
@@ -76,7 +83,11 @@ class EmergencyAddressCustomer:
         else:
             contact_name_2 = self.contact_name_2
 
-        contact_number = self.contact_number
+        contact_number: None | str | Unset
+        if isinstance(self.contact_number, Unset):
+            contact_number = UNSET
+        else:
+            contact_number = self.contact_number
 
 
         field_dict: dict[str, Any] = {}
@@ -137,7 +148,15 @@ class EmergencyAddressCustomer:
         title = _parse_title(d.pop("title", UNSET))
 
 
-        contact_name_1 = d.pop("contactName1", UNSET)
+        def _parse_contact_name_1(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_name_1 = _parse_contact_name_1(d.pop("contactName1", UNSET))
+
 
         def _parse_contact_name_2(data: object) -> None | str | Unset:
             if data is None:
@@ -149,7 +168,15 @@ class EmergencyAddressCustomer:
         contact_name_2 = _parse_contact_name_2(d.pop("contactName2", UNSET))
 
 
-        contact_number = d.pop("contactNumber", UNSET)
+        def _parse_contact_number(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_number = _parse_contact_number(d.pop("contactNumber", UNSET))
+
 
         emergency_address_customer = cls(
             name1=name1,

@@ -12,11 +12,13 @@ from ...models.error import Error
 from ...models.post_end_user_portal_domain_verify_response_200 import PostEndUserPortalDomainVerifyResponse200
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -28,11 +30,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/end-user-portal/domain/verify",
+        "params": params,
     }
 
 
@@ -70,6 +82,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -102,6 +121,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostEndUserPortalDomainVerifyResponse200]:
@@ -117,6 +137,7 @@ def sync_detailed(
     waiting to be verified.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -129,7 +150,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        idempotency_key=idempotency_key,
+        brand=brand,
+idempotency_key=idempotency_key,
 
     )
 
@@ -142,6 +164,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostEndUserPortalDomainVerifyResponse200 | None:
@@ -157,6 +180,7 @@ def sync(
     waiting to be verified.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -170,6 +194,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -177,6 +202,7 @@ idempotency_key=idempotency_key,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostEndUserPortalDomainVerifyResponse200]:
@@ -192,6 +218,7 @@ async def asyncio_detailed(
     waiting to be verified.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -204,7 +231,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        idempotency_key=idempotency_key,
+        brand=brand,
+idempotency_key=idempotency_key,
 
     )
 
@@ -217,6 +245,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostEndUserPortalDomainVerifyResponse200 | None:
@@ -232,6 +261,7 @@ async def asyncio(
     waiting to be verified.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -245,6 +275,7 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

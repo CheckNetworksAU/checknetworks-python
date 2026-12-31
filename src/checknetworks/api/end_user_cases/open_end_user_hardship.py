@@ -144,13 +144,18 @@ def sync_detailed(
     user the acknowledgement or the written confirmation under your brand,
     as the portal does.
 
-    `options` must be ones you offer (`/retail/hardship-options`). A payment
-    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
-    needs `reliefAmount`.
+    `options` must be ones you offer (`/retail/hardship-options`). An
+    `active` arrangement needs its terms: `instalments` for a payment plan or
+    a payment extension, `reliefAmount` for fee or debt relief, and an end
+    date or a review date. It also needs `acceptedOn` and `acceptedMethod`,
+    the day the end user agreed and how they told you. It starts that day. An
+    application needs only the `options` they asked for.
 
-    An end user has one case at a time. While one is under assessment
-    (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first.
+    You can use this however you bill your end users. If you don't bill them
+    through us, we don't check their instalments.
+
+    An end user has one case at a time. While one is `proposed`, `offered` or
+    `active`, opening another answers `409` and sends nothing.
 
     An `Idempotency-Key` is required. A retry after a timeout replays the
     first answer and never opens a second case or sends a second notice.
@@ -206,13 +211,18 @@ def sync(
     user the acknowledgement or the written confirmation under your brand,
     as the portal does.
 
-    `options` must be ones you offer (`/retail/hardship-options`). A payment
-    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
-    needs `reliefAmount`.
+    `options` must be ones you offer (`/retail/hardship-options`). An
+    `active` arrangement needs its terms: `instalments` for a payment plan or
+    a payment extension, `reliefAmount` for fee or debt relief, and an end
+    date or a review date. It also needs `acceptedOn` and `acceptedMethod`,
+    the day the end user agreed and how they told you. It starts that day. An
+    application needs only the `options` they asked for.
 
-    An end user has one case at a time. While one is under assessment
-    (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first.
+    You can use this however you bill your end users. If you don't bill them
+    through us, we don't check their instalments.
+
+    An end user has one case at a time. While one is `proposed`, `offered` or
+    `active`, opening another answers `409` and sends nothing.
 
     An `Idempotency-Key` is required. A retry after a timeout replays the
     first answer and never opens a second case or sends a second notice.
@@ -263,13 +273,18 @@ async def asyncio_detailed(
     user the acknowledgement or the written confirmation under your brand,
     as the portal does.
 
-    `options` must be ones you offer (`/retail/hardship-options`). A payment
-    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
-    needs `reliefAmount`.
+    `options` must be ones you offer (`/retail/hardship-options`). An
+    `active` arrangement needs its terms: `instalments` for a payment plan or
+    a payment extension, `reliefAmount` for fee or debt relief, and an end
+    date or a review date. It also needs `acceptedOn` and `acceptedMethod`,
+    the day the end user agreed and how they told you. It starts that day. An
+    application needs only the `options` they asked for.
 
-    An end user has one case at a time. While one is under assessment
-    (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first.
+    You can use this however you bill your end users. If you don't bill them
+    through us, we don't check their instalments.
+
+    An end user has one case at a time. While one is `proposed`, `offered` or
+    `active`, opening another answers `409` and sends nothing.
 
     An `Idempotency-Key` is required. A retry after a timeout replays the
     first answer and never opens a second case or sends a second notice.
@@ -325,13 +340,18 @@ async def asyncio(
     user the acknowledgement or the written confirmation under your brand,
     as the portal does.
 
-    `options` must be ones you offer (`/retail/hardship-options`). A payment
-    plan needs `instalmentAmount` and `instalmentCount`. Fee or debt relief
-    needs `reliefAmount`.
+    `options` must be ones you offer (`/retail/hardship-options`). An
+    `active` arrangement needs its terms: `instalments` for a payment plan or
+    a payment extension, `reliefAmount` for fee or debt relief, and an end
+    date or a review date. It also needs `acceptedOn` and `acceptedMethod`,
+    the day the end user agreed and how they told you. It starts that day. An
+    application needs only the `options` they asked for.
 
-    An end user has one case at a time. While one is under assessment
-    (`proposed`) or `active`, opening another answers `409` and sends
-    nothing. Assess or close that case first.
+    You can use this however you bill your end users. If you don't bill them
+    through us, we don't check their instalments.
+
+    An end user has one case at a time. While one is `proposed`, `offered` or
+    `active`, opening another answers `409` and sends nothing.
 
     An `Idempotency-Key` is required. A retry after a timeout replays the
     first answer and never opens a second case or sends a second notice.

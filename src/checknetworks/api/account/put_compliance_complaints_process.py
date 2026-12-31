@@ -13,12 +13,14 @@ from ...models.put_compliance_complaints_process_body import PutComplianceCompla
 from ...models.put_compliance_complaints_process_response_200 import PutComplianceComplaintsProcessResponse200
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body: PutComplianceComplaintsProcessBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +32,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/compliance/complaints-process",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -115,6 +127,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PutComplianceComplaintsProcessBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PutComplianceComplaintsProcessResponse200]:
@@ -129,12 +142,22 @@ def sync_detailed(
     summary revokes it and takes the process off your portal, which closes
     the portal to your end users until it is approved and published again.
     `approvalRevoked` says when that happened.
-    The contact details do not touch approval.
+    The contact and outage details do not touch approval.
+
+    Publishing needs a phone number, postal address, email address, web
+    address and hours. Any of them but the postal address can come from your
+    portal branding.
 
     `contactUrl` and `outageProceduresUrl` must be `http` or `https`
-    addresses, because we publish them as links.
+    addresses, because we publish them as links. An `outageProceduresUrl`
+    publishes that link as your outage procedures at once, in place of what
+    is published now. A new link needs a support phone number in your portal
+    branding first: without one the request answers `422` and saves nothing.
+    Null takes a published link down, and leaves a PDF or our template as it
+    is.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutComplianceComplaintsProcessBody):
 
@@ -149,6 +172,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -163,6 +187,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PutComplianceComplaintsProcessBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PutComplianceComplaintsProcessResponse200 | None:
@@ -177,12 +202,22 @@ def sync(
     summary revokes it and takes the process off your portal, which closes
     the portal to your end users until it is approved and published again.
     `approvalRevoked` says when that happened.
-    The contact details do not touch approval.
+    The contact and outage details do not touch approval.
+
+    Publishing needs a phone number, postal address, email address, web
+    address and hours. Any of them but the postal address can come from your
+    portal branding.
 
     `contactUrl` and `outageProceduresUrl` must be `http` or `https`
-    addresses, because we publish them as links.
+    addresses, because we publish them as links. An `outageProceduresUrl`
+    publishes that link as your outage procedures at once, in place of what
+    is published now. A new link needs a support phone number in your portal
+    branding first: without one the request answers `422` and saves nothing.
+    Null takes a published link down, and leaves a PDF or our template as it
+    is.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutComplianceComplaintsProcessBody):
 
@@ -198,6 +233,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -206,6 +242,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PutComplianceComplaintsProcessBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PutComplianceComplaintsProcessResponse200]:
@@ -220,12 +257,22 @@ async def asyncio_detailed(
     summary revokes it and takes the process off your portal, which closes
     the portal to your end users until it is approved and published again.
     `approvalRevoked` says when that happened.
-    The contact details do not touch approval.
+    The contact and outage details do not touch approval.
+
+    Publishing needs a phone number, postal address, email address, web
+    address and hours. Any of them but the postal address can come from your
+    portal branding.
 
     `contactUrl` and `outageProceduresUrl` must be `http` or `https`
-    addresses, because we publish them as links.
+    addresses, because we publish them as links. An `outageProceduresUrl`
+    publishes that link as your outage procedures at once, in place of what
+    is published now. A new link needs a support phone number in your portal
+    branding first: without one the request answers `422` and saves nothing.
+    Null takes a published link down, and leaves a PDF or our template as it
+    is.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutComplianceComplaintsProcessBody):
 
@@ -240,6 +287,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -254,6 +302,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PutComplianceComplaintsProcessBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PutComplianceComplaintsProcessResponse200 | None:
@@ -268,12 +317,22 @@ async def asyncio(
     summary revokes it and takes the process off your portal, which closes
     the portal to your end users until it is approved and published again.
     `approvalRevoked` says when that happened.
-    The contact details do not touch approval.
+    The contact and outage details do not touch approval.
+
+    Publishing needs a phone number, postal address, email address, web
+    address and hours. Any of them but the postal address can come from your
+    portal branding.
 
     `contactUrl` and `outageProceduresUrl` must be `http` or `https`
-    addresses, because we publish them as links.
+    addresses, because we publish them as links. An `outageProceduresUrl`
+    publishes that link as your outage procedures at once, in place of what
+    is published now. A new link needs a support phone number in your portal
+    branding first: without one the request answers `422` and saves nothing.
+    Null takes a published link down, and leaves a PDF or our template as it
+    is.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutComplianceComplaintsProcessBody):
 
@@ -289,6 +348,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

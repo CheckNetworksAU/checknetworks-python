@@ -139,7 +139,8 @@ def sync_detailed(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so you need
+    portal. Send what the login can do as `permissions`, or as a `role`, and
+    not both. A login is a way into the portal, so you need
     `end-users:sign-in` as well as `end-users:update`. A portal session
     needs both too. The call answers 422 when a login or an open invite
     already has that email. It answers 409 when your end-user portal is off
@@ -185,7 +186,8 @@ def sync(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so you need
+    portal. Send what the login can do as `permissions`, or as a `role`, and
+    not both. A login is a way into the portal, so you need
     `end-users:sign-in` as well as `end-users:update`. A portal session
     needs both too. The call answers 422 when a login or an open invite
     already has that email. It answers 409 when your end-user portal is off
@@ -226,7 +228,8 @@ async def asyncio_detailed(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so you need
+    portal. Send what the login can do as `permissions`, or as a `role`, and
+    not both. A login is a way into the portal, so you need
     `end-users:sign-in` as well as `end-users:update`. A portal session
     needs both too. The call answers 422 when a login or an open invite
     already has that email. It answers 409 when your end-user portal is off
@@ -272,7 +275,8 @@ async def asyncio(
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
     Emails an invite, in your brand, to set up a login to the end user's
-    portal. A login is a way into the portal, so you need
+    portal. Send what the login can do as `permissions`, or as a `role`, and
+    not both. A login is a way into the portal, so you need
     `end-users:sign-in` as well as `end-users:update`. A portal session
     needs both too. The call answers 422 when a login or an open invite
     already has that email. It answers 409 when your end-user portal is off

@@ -169,10 +169,13 @@ def sync_detailed(
     - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -194,8 +197,7 @@ def sync_detailed(
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
      - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
@@ -283,10 +285,13 @@ def sync(
     - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -308,8 +313,7 @@ def sync(
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
      - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
@@ -392,10 +396,13 @@ async def asyncio_detailed(
     - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -417,8 +424,7 @@ async def asyncio_detailed(
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
      - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
@@ -506,10 +512,13 @@ async def asyncio(
     - A new install: `ntdId` "NEW" with a "Standard Install" `appointmentId`.
     - A spare port on an installed NTD: send `ntdId`, and optionally
       `unidPortId`.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     A transfer that moves to a different UNI-D Port without downtime adds
     `overlapPeriod` "4" and `fromPortId`.
@@ -531,8 +540,7 @@ async def asyncio(
      - `port_not_in_use` a transfer needs the Port the existing service is on
      - `no_free_port` the NTD is full — order an additional NTD with `ntdId` "NEW"
      - `ntd_type_needs_new_ntd` `ntdType` is for a new NTD only: send `ntdId` "NEW", or leave it out
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `unid_port_required_for_transfer` a transfer must name the Port
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over

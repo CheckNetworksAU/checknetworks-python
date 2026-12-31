@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 if TYPE_CHECKING:
   from ..models.metadata import Metadata
@@ -32,13 +33,17 @@ class RequestSmsSenderBody:
             end_user (None | str | Unset): The end user the sender is for, by its public number. It must be one of your end
                 users, and not archived. Any other number is a 422. Leave it out, or send null, to ask for your own. Example:
                 100042.
+            brand (None | Unset | UUID): The brand the sender is for, by its public id. Any other id is a 422. Leave it out,
+                or send null, to ask for all your brands. A key for one brand always asks for that brand, and a sender for an
+                end user is always for that end user's brand.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
      """
@@ -46,6 +51,7 @@ class RequestSmsSenderBody:
     sender: str
     notes: None | str | Unset = UNSET
     end_user: None | str | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -69,6 +75,14 @@ class RequestSmsSenderBody:
             end_user = UNSET
         else:
             end_user = self.end_user
+
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         external_ref: None | str | Unset
         if isinstance(self.external_ref, Unset):
@@ -94,6 +108,8 @@ class RequestSmsSenderBody:
             field_dict["notes"] = notes
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if external_ref is not UNSET:
             field_dict["externalRef"] = external_ref
         if metadata is not UNSET:
@@ -127,6 +143,26 @@ class RequestSmsSenderBody:
             return cast(None | str | Unset, data)
 
         end_user = _parse_end_user(d.pop("endUser", UNSET))
+
+
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                brand_type_0 = UUID(data)
+
+
+
+                return brand_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
 
 
         def _parse_external_ref(data: object) -> None | str | Unset:
@@ -163,6 +199,7 @@ class RequestSmsSenderBody:
             sender=sender,
             notes=notes,
             end_user=end_user,
+            brand=brand,
             external_ref=external_ref,
             metadata=metadata,
         )

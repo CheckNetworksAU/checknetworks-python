@@ -31,6 +31,7 @@ def _get_kwargs(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -70,6 +71,8 @@ def _get_kwargs(
     params["createdFrom"] = created_from
 
     params["createdTo"] = created_to
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -164,6 +167,7 @@ def sync_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListFaxPlansResponse200]:
     """ List Fax Plans
@@ -172,8 +176,8 @@ def sync_detailed(
 
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
-    `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference. Filter by `endUser` for one end user's plans, or by
+    `status=all` for both. `q` searches the plan's name, its numbers and its
+    end user's reference. Filter by `endUser` for one end user's plans, or by
     `externalRef` for the plan holding your own reference. Each plan carries
     its `addresses`.
 
@@ -190,6 +194,7 @@ def sync_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,6 +216,7 @@ q=q,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -233,6 +239,7 @@ def sync(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListFaxPlansResponse200 | None:
     """ List Fax Plans
@@ -241,8 +248,8 @@ def sync(
 
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
-    `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference. Filter by `endUser` for one end user's plans, or by
+    `status=all` for both. `q` searches the plan's name, its numbers and its
+    end user's reference. Filter by `endUser` for one end user's plans, or by
     `externalRef` for the plan holding your own reference. Each plan carries
     its `addresses`.
 
@@ -259,6 +266,7 @@ def sync(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -281,6 +289,7 @@ q=q,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     ).parsed
 
@@ -297,6 +306,7 @@ async def asyncio_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListFaxPlansResponse200]:
     """ List Fax Plans
@@ -305,8 +315,8 @@ async def asyncio_detailed(
 
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
-    `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference. Filter by `endUser` for one end user's plans, or by
+    `status=all` for both. `q` searches the plan's name, its numbers and its
+    end user's reference. Filter by `endUser` for one end user's plans, or by
     `externalRef` for the plan holding your own reference. Each plan carries
     its `addresses`.
 
@@ -323,6 +333,7 @@ async def asyncio_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -344,6 +355,7 @@ q=q,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -366,6 +378,7 @@ async def asyncio(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListFaxPlansResponse200 | None:
     """ List Fax Plans
@@ -374,8 +387,8 @@ async def asyncio(
 
     Returns the account's fax plans, oldest first, paged like every list.
     You get open plans by default. Pass `status=closed` for closed ones, or
-    `status=all` for both. `q` searches the plan's numbers and its end user's
-    reference. Filter by `endUser` for one end user's plans, or by
+    `status=all` for both. `q` searches the plan's name, its numbers and its
+    end user's reference. Filter by `endUser` for one end user's plans, or by
     `externalRef` for the plan holding your own reference. Each plan carries
     its `addresses`.
 
@@ -392,6 +405,7 @@ async def asyncio(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -414,5 +428,6 @@ q=q,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )).parsed

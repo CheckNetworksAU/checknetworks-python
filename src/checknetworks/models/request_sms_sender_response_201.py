@@ -27,7 +27,7 @@ class RequestSmsSenderResponse201:
         Attributes:
             result (SmsSender): A sender your account has asked for or holds. It is a number you control, or a sender ID of
                 3 to 11 letters and digits. We approve numbers you hold with us automatically. Our team checks anything else
-                first.
+                first, and for any other number you first enter a code we text to it.
      """
 
     result: SmsSender

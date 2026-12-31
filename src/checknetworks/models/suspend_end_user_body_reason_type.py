@@ -1,8 +1,8 @@
 from typing import Literal
 
-SuspendEndUserBodyReasonType = Literal['nonPayment', 'other']
+SuspendEndUserBodyReasonType = Literal['fraudOrCreditRisk', 'nonPayment', 'other']
 
-SUSPEND_END_USER_BODY_REASON_TYPE_VALUES: set[SuspendEndUserBodyReasonType] = { 'nonPayment', 'other',  }
+SUSPEND_END_USER_BODY_REASON_TYPE_VALUES: set[SuspendEndUserBodyReasonType] = { 'fraudOrCreditRisk', 'nonPayment', 'other',  }
 
 def check_suspend_end_user_body_reason_type(value: str) -> SuspendEndUserBodyReasonType:
     if value in SUSPEND_END_USER_BODY_REASON_TYPE_VALUES:

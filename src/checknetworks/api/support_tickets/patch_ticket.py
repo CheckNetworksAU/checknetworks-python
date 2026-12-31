@@ -145,17 +145,42 @@ def sync_detailed(
     reason's `code`, such as `ticket_not_open`.
 
     Resolving a complaint records its outcome in `complaintOutcome`. The
-    default is `resolved`. Only Check Networks records
-    `closed_no_further_action`.
+    default is `resolved`. An end user's complaint can be resolved this way
+    once they have accepted a resolution. Otherwise record its outcome first,
+    with `POST /tickets/{ticketRef}/complaint/outcome`, or the call answers 422
+    with `complaint_outcome_required`. On your own complaint about us, only
+    Check Networks records `closed_no_further_action`.
+
+    When you resolve an end user's enquiry that took more than one reply, or
+    was reopened, `firstContactReason` says why it was not resolved at first
+    contact. When you resolve one with no reply on it, `resolvedAtFirstContact`
+    says whether it was, and `firstContactReason` says why not. Both are
+    optional, and ignored for other tickets. `GET /tickets/summary` counts
+    them, and leaves out an enquiry with no reply and no answer. A `comment` in
+    the same call is a reply. An enquiry that was reopened is never counted as
+    resolved at first contact, so its answer is kept as `false`.
 
     `comment` is posted as a public reply before the status changes, in the
     same step.
 
+    `partner` changes the partner the ticket is recorded for, and null clears
+    it. A ticket that was merged into another refuses it with a 422.
+
+    `priority`, `category` and `department` change your end user's own ticket.
+    On a ticket you raised with us they answer 422: reply on it instead. They
+    never make a complaint urgent or stop it being urgent, and never make a
+    ticket a complaint. `category` takes `billing`, `technical`, `general`,
+    `scam_report` or `feedback`, or the one the ticket has. Some tickets keep
+    their category, such as a scam ticket with an open assistance case. A
+    `technical` ticket of an end user with Priority Assistance stays `urgent`.
+    Any of these answers 422 and names the field. Your end user isn't told of
+    the change.
+
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PatchTicketBody): `status`, or `externalRef` and `metadata` alone to change only
-            your own reference on the ticket.
+        body (PatchTicketBody): `status`, or any of `externalRef`, `metadata`, `partner`,
+            `priority`, `category` and `department` alone to change only those.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,17 +223,42 @@ def sync(
     reason's `code`, such as `ticket_not_open`.
 
     Resolving a complaint records its outcome in `complaintOutcome`. The
-    default is `resolved`. Only Check Networks records
-    `closed_no_further_action`.
+    default is `resolved`. An end user's complaint can be resolved this way
+    once they have accepted a resolution. Otherwise record its outcome first,
+    with `POST /tickets/{ticketRef}/complaint/outcome`, or the call answers 422
+    with `complaint_outcome_required`. On your own complaint about us, only
+    Check Networks records `closed_no_further_action`.
+
+    When you resolve an end user's enquiry that took more than one reply, or
+    was reopened, `firstContactReason` says why it was not resolved at first
+    contact. When you resolve one with no reply on it, `resolvedAtFirstContact`
+    says whether it was, and `firstContactReason` says why not. Both are
+    optional, and ignored for other tickets. `GET /tickets/summary` counts
+    them, and leaves out an enquiry with no reply and no answer. A `comment` in
+    the same call is a reply. An enquiry that was reopened is never counted as
+    resolved at first contact, so its answer is kept as `false`.
 
     `comment` is posted as a public reply before the status changes, in the
     same step.
 
+    `partner` changes the partner the ticket is recorded for, and null clears
+    it. A ticket that was merged into another refuses it with a 422.
+
+    `priority`, `category` and `department` change your end user's own ticket.
+    On a ticket you raised with us they answer 422: reply on it instead. They
+    never make a complaint urgent or stop it being urgent, and never make a
+    ticket a complaint. `category` takes `billing`, `technical`, `general`,
+    `scam_report` or `feedback`, or the one the ticket has. Some tickets keep
+    their category, such as a scam ticket with an open assistance case. A
+    `technical` ticket of an end user with Priority Assistance stays `urgent`.
+    Any of these answers 422 and names the field. Your end user isn't told of
+    the change.
+
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PatchTicketBody): `status`, or `externalRef` and `metadata` alone to change only
-            your own reference on the ticket.
+        body (PatchTicketBody): `status`, or any of `externalRef`, `metadata`, `partner`,
+            `priority`, `category` and `department` alone to change only those.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,17 +296,42 @@ async def asyncio_detailed(
     reason's `code`, such as `ticket_not_open`.
 
     Resolving a complaint records its outcome in `complaintOutcome`. The
-    default is `resolved`. Only Check Networks records
-    `closed_no_further_action`.
+    default is `resolved`. An end user's complaint can be resolved this way
+    once they have accepted a resolution. Otherwise record its outcome first,
+    with `POST /tickets/{ticketRef}/complaint/outcome`, or the call answers 422
+    with `complaint_outcome_required`. On your own complaint about us, only
+    Check Networks records `closed_no_further_action`.
+
+    When you resolve an end user's enquiry that took more than one reply, or
+    was reopened, `firstContactReason` says why it was not resolved at first
+    contact. When you resolve one with no reply on it, `resolvedAtFirstContact`
+    says whether it was, and `firstContactReason` says why not. Both are
+    optional, and ignored for other tickets. `GET /tickets/summary` counts
+    them, and leaves out an enquiry with no reply and no answer. A `comment` in
+    the same call is a reply. An enquiry that was reopened is never counted as
+    resolved at first contact, so its answer is kept as `false`.
 
     `comment` is posted as a public reply before the status changes, in the
     same step.
 
+    `partner` changes the partner the ticket is recorded for, and null clears
+    it. A ticket that was merged into another refuses it with a 422.
+
+    `priority`, `category` and `department` change your end user's own ticket.
+    On a ticket you raised with us they answer 422: reply on it instead. They
+    never make a complaint urgent or stop it being urgent, and never make a
+    ticket a complaint. `category` takes `billing`, `technical`, `general`,
+    `scam_report` or `feedback`, or the one the ticket has. Some tickets keep
+    their category, such as a scam ticket with an open assistance case. A
+    `technical` ticket of an end user with Priority Assistance stays `urgent`.
+    Any of these answers 422 and names the field. Your end user isn't told of
+    the change.
+
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PatchTicketBody): `status`, or `externalRef` and `metadata` alone to change only
-            your own reference on the ticket.
+        body (PatchTicketBody): `status`, or any of `externalRef`, `metadata`, `partner`,
+            `priority`, `category` and `department` alone to change only those.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -299,17 +374,42 @@ async def asyncio(
     reason's `code`, such as `ticket_not_open`.
 
     Resolving a complaint records its outcome in `complaintOutcome`. The
-    default is `resolved`. Only Check Networks records
-    `closed_no_further_action`.
+    default is `resolved`. An end user's complaint can be resolved this way
+    once they have accepted a resolution. Otherwise record its outcome first,
+    with `POST /tickets/{ticketRef}/complaint/outcome`, or the call answers 422
+    with `complaint_outcome_required`. On your own complaint about us, only
+    Check Networks records `closed_no_further_action`.
+
+    When you resolve an end user's enquiry that took more than one reply, or
+    was reopened, `firstContactReason` says why it was not resolved at first
+    contact. When you resolve one with no reply on it, `resolvedAtFirstContact`
+    says whether it was, and `firstContactReason` says why not. Both are
+    optional, and ignored for other tickets. `GET /tickets/summary` counts
+    them, and leaves out an enquiry with no reply and no answer. A `comment` in
+    the same call is a reply. An enquiry that was reopened is never counted as
+    resolved at first contact, so its answer is kept as `false`.
 
     `comment` is posted as a public reply before the status changes, in the
     same step.
 
+    `partner` changes the partner the ticket is recorded for, and null clears
+    it. A ticket that was merged into another refuses it with a 422.
+
+    `priority`, `category` and `department` change your end user's own ticket.
+    On a ticket you raised with us they answer 422: reply on it instead. They
+    never make a complaint urgent or stop it being urgent, and never make a
+    ticket a complaint. `category` takes `billing`, `technical`, `general`,
+    `scam_report` or `feedback`, or the one the ticket has. Some tickets keep
+    their category, such as a scam ticket with an open assistance case. A
+    `technical` ticket of an end user with Priority Assistance stays `urgent`.
+    Any of these answers 422 and names the field. Your end user isn't told of
+    the change.
+
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PatchTicketBody): `status`, or `externalRef` and `metadata` alone to change only
-            your own reference on the ticket.
+        body (PatchTicketBody): `status`, or any of `externalRef`, `metadata`, `partner`,
+            `priority`, `category` and `department` alone to change only those.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

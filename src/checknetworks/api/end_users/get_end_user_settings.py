@@ -110,8 +110,9 @@ def sync_detailed(
      >**Required Scope(s):** end-users:read
 
     Returns the end user's default screening of international calls to
-    their lines. It also says whether they get billing texts, and whether
-    you bill them through the platform. The end user sees the screening on
+    their lines. It also says whether they get billing texts, whether you
+    bill them through the platform, and the day they are billed on, with any
+    move to another day still to come. The end user sees the screening on
     their Profile page in the end-user portal.
 
     Args:
@@ -148,8 +149,9 @@ def sync(
      >**Required Scope(s):** end-users:read
 
     Returns the end user's default screening of international calls to
-    their lines. It also says whether they get billing texts, and whether
-    you bill them through the platform. The end user sees the screening on
+    their lines. It also says whether they get billing texts, whether you
+    bill them through the platform, and the day they are billed on, with any
+    move to another day still to come. The end user sees the screening on
     their Profile page in the end-user portal.
 
     Args:
@@ -181,8 +183,9 @@ async def asyncio_detailed(
      >**Required Scope(s):** end-users:read
 
     Returns the end user's default screening of international calls to
-    their lines. It also says whether they get billing texts, and whether
-    you bill them through the platform. The end user sees the screening on
+    their lines. It also says whether they get billing texts, whether you
+    bill them through the platform, and the day they are billed on, with any
+    move to another day still to come. The end user sees the screening on
     their Profile page in the end-user portal.
 
     Args:
@@ -219,8 +222,9 @@ async def asyncio(
      >**Required Scope(s):** end-users:read
 
     Returns the end user's default screening of international calls to
-    their lines. It also says whether they get billing texts, and whether
-    you bill them through the platform. The end user sees the screening on
+    their lines. It also says whether they get billing texts, whether you
+    bill them through the platform, and the day they are billed on, with any
+    move to another day still to come. The end user sees the screening on
     their Profile page in the end-user portal.
 
     Args:

@@ -135,6 +135,12 @@ def sync_detailed(
     in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
     we lodge it with the carrier.
 
+    Send it only while the holder is with you and has the phone that received
+    the code, and say so with `holderPresent`. Without it the code is not
+    checked and no attempt is used. If the holder is not with you, ask them to
+    reply to the text with the code, which needs no call from you, or send
+    them a link with `POST /ports/{reference}/delegations`.
+
     A refusal is a 422 on `code`. Its message says what to do. The code is
     wrong, and the message gives the attempts left. Or it has lapsed, and you
     send a fresh one with `POST /ports/{reference}/verification-code`. Or the
@@ -185,6 +191,12 @@ def sync(
     in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
     we lodge it with the carrier.
 
+    Send it only while the holder is with you and has the phone that received
+    the code, and say so with `holderPresent`. Without it the code is not
+    checked and no attempt is used. If the holder is not with you, ask them to
+    reply to the text with the code, which needs no call from you, or send
+    them a link with `POST /ports/{reference}/delegations`.
+
     A refusal is a 422 on `code`. Its message says what to do. The code is
     wrong, and the message gives the attempts left. Or it has lapsed, and you
     send a fresh one with `POST /ports/{reference}/verification-code`. Or the
@@ -229,6 +241,12 @@ async def asyncio_detailed(
     Confirms the six-digit code we sent the mobile number's holder, for a port
     in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
     we lodge it with the carrier.
+
+    Send it only while the holder is with you and has the phone that received
+    the code, and say so with `holderPresent`. Without it the code is not
+    checked and no attempt is used. If the holder is not with you, ask them to
+    reply to the text with the code, which needs no call from you, or send
+    them a link with `POST /ports/{reference}/delegations`.
 
     A refusal is a 422 on `code`. Its message says what to do. The code is
     wrong, and the message gives the attempts left. Or it has lapsed, and you
@@ -279,6 +297,12 @@ async def asyncio(
     Confirms the six-digit code we sent the mobile number's holder, for a port
     in state `ppv_sent`. A correct code moves the port to `ppv_validated` and
     we lodge it with the carrier.
+
+    Send it only while the holder is with you and has the phone that received
+    the code, and say so with `holderPresent`. Without it the code is not
+    checked and no attempt is used. If the holder is not with you, ask them to
+    reply to the text with the code, which needs no call from you, or send
+    them a link with `POST /ports/{reference}/delegations`.
 
     A refusal is a 422 on `code`. Its message says what to do. The code is
     wrong, and the message gives the attempts left. Or it has lapsed, and you

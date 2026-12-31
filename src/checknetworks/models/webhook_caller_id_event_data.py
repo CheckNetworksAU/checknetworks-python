@@ -32,8 +32,9 @@ class WebhookCallerIdEventData:
                 2e8b4c17-9f3a-4d60-8b1e-7c5a2f9d0e63.
             caller_id (str): The number asked for, E.164 digits without the `+`. Example: 61299990000.
             status (WebhookCallerIdEventDataStatus): `approved` means the number can now be set as a trunk's default caller
-                ID. `rejected` means it cannot, and `reason` says why.
-            reason (str | Unset): Why the request was refused. On `rejected` only.
+                ID. `rejected` means it cannot, and `reason` says why. `revoked` means an approval was withdrawn because your
+                right to use the number could not be confirmed again: it can no longer be presented, and `reason` says why.
+            reason (str | Unset): Why the request was refused or the approval revoked. On `rejected` and `revoked` only.
             decided_at (datetime.datetime | Unset):
      """
 

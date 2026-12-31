@@ -8,8 +8,18 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from ..models.emergency_address_service_address_state import check_emergency_address_service_address_state
-from ..models.emergency_address_service_address_state import EmergencyAddressServiceAddressState
+from ..models.emergency_address_service_address_state_type_1 import check_emergency_address_service_address_state_type_1
+from ..models.emergency_address_service_address_state_type_1 import EmergencyAddressServiceAddressStateType1
+from ..models.emergency_address_service_address_state_type_2_type_1 import check_emergency_address_service_address_state_type_2_type_1
+from ..models.emergency_address_service_address_state_type_2_type_1 import EmergencyAddressServiceAddressStateType2Type1
+from ..models.emergency_address_service_address_state_type_3_type_1 import check_emergency_address_service_address_state_type_3_type_1
+from ..models.emergency_address_service_address_state_type_3_type_1 import EmergencyAddressServiceAddressStateType3Type1
+from ..models.emergency_address_service_address_usage_type_1 import check_emergency_address_service_address_usage_type_1
+from ..models.emergency_address_service_address_usage_type_1 import EmergencyAddressServiceAddressUsageType1
+from ..models.emergency_address_service_address_usage_type_2_type_1 import check_emergency_address_service_address_usage_type_2_type_1
+from ..models.emergency_address_service_address_usage_type_2_type_1 import EmergencyAddressServiceAddressUsageType2Type1
+from ..models.emergency_address_service_address_usage_type_3_type_1 import check_emergency_address_service_address_usage_type_3_type_1
+from ..models.emergency_address_service_address_usage_type_3_type_1 import EmergencyAddressServiceAddressUsageType3Type1
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -24,8 +34,9 @@ T = TypeVar("T", bound="EmergencyAddressServiceAddress")
 
 @_attrs_define
 class EmergencyAddressServiceAddress:
-    """ Where the service is used. This is the address emergency services are sent to. Give a `streetName` or a
-    `buildingProperty`.
+    """ Where the service is used. This is the address emergency services are sent to. On an `AU` address, give a
+    `streetName` or a `buildingProperty`. On an `NZ` address, give `houseNumber`, `streetName`, `locality` (the town or
+    city), `postcode` and `usage`; a PO Box or private bag answers `422`.
 
         Attributes:
             gnaf_pid (None | str | Unset): The G-NAF address detail PID. It is the `gnafId` of a `GET /addresses/search`
@@ -41,15 +52,28 @@ class EmergencyAddressServiceAddress:
             building_property (None | str | Unset):
             building_location (None | str | Unset):
             house_number (None | str | Unset):
-            house_number_suffix (None | str | Unset):
-            street_name (None | str | Unset):
+            house_number_suffix (None | str | Unset): On an `NZ` address, the street number's letter, one or two letters
+                (`12A`).
+            street_name (None | str | Unset): Up to 25 characters on an `AU` address, without its type. On an `NZ` address,
+                the whole street name, up to 60 (`Queen Street`).
             street_type (None | str | Unset):
             street_suffix (None | str | Unset):
-            locality (str | Unset):
-            state (EmergencyAddressServiceAddressState | Unset): The state or territory, in capitals. `OT` is the Other
-                Territories (Jervis Bay, Christmas Island, the Cocos (Keeling) Islands and Norfolk Island). Any other value
-                answers `422` on this field with "Choose the state." Example: QLD.
+            locality (str | Unset): The suburb on an `AU` address; the town or city on an `NZ` one.
+            state (EmergencyAddressServiceAddressStateType1 | EmergencyAddressServiceAddressStateType2Type1 |
+                EmergencyAddressServiceAddressStateType3Type1 | None | Unset): The state or territory, in capitals. `OT` is the
+                Other Territories (Jervis Bay, Christmas Island, the Cocos (Keeling) Islands and Norfolk Island). Any other
+                value answers `422` on this field with "Choose the state." Required on an `AU` address; null on an `NZ` one.
+                Example: QLD.
             postcode (str | Unset):  Example: 4000.
+            unit (None | str | Unset): `NZ` only: the unit, flat or level (`Level 2`, `Flat 3`).
+            suburb (None | str | Unset): `NZ` only: the suburb, where the address has one.
+            premises_note (None | str | Unset): `NZ` only: the building, floor or tenancy, to help emergency services find
+                the site.
+            usage (EmergencyAddressServiceAddressUsageType1 | EmergencyAddressServiceAddressUsageType2Type1 |
+                EmergencyAddressServiceAddressUsageType3Type1 | None | Unset): `NZ` only: always `nomadic`. We deliver every New
+                Zealand service over the internet, so it can be used away from this address, and the register is told the
+                caller's location may be uncertain. You don't choose it: a value you send is ignored, not refused. `null` on an
+                Australian address.
      """
 
     gnaf_pid: None | str | Unset = UNSET
@@ -66,8 +90,12 @@ class EmergencyAddressServiceAddress:
     street_type: None | str | Unset = UNSET
     street_suffix: None | str | Unset = UNSET
     locality: str | Unset = UNSET
-    state: EmergencyAddressServiceAddressState | Unset = UNSET
+    state: EmergencyAddressServiceAddressStateType1 | EmergencyAddressServiceAddressStateType2Type1 | EmergencyAddressServiceAddressStateType3Type1 | None | Unset = UNSET
     postcode: str | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    suburb: None | str | Unset = UNSET
+    premises_note: None | str | Unset = UNSET
+    usage: EmergencyAddressServiceAddressUsageType1 | EmergencyAddressServiceAddressUsageType2Type1 | EmergencyAddressServiceAddressUsageType3Type1 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -155,12 +183,49 @@ class EmergencyAddressServiceAddress:
 
         locality = self.locality
 
-        state: str | Unset = UNSET
-        if not isinstance(self.state, Unset):
+        state: None | str | Unset
+        if isinstance(self.state, Unset):
+            state = UNSET
+        elif isinstance(self.state, str):
+            state = self.state
+        elif isinstance(self.state, str):
+            state = self.state
+        elif isinstance(self.state, str):
+            state = self.state
+        else:
             state = self.state
 
-
         postcode = self.postcode
+
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
+
+        suburb: None | str | Unset
+        if isinstance(self.suburb, Unset):
+            suburb = UNSET
+        else:
+            suburb = self.suburb
+
+        premises_note: None | str | Unset
+        if isinstance(self.premises_note, Unset):
+            premises_note = UNSET
+        else:
+            premises_note = self.premises_note
+
+        usage: None | str | Unset
+        if isinstance(self.usage, Unset):
+            usage = UNSET
+        elif isinstance(self.usage, str):
+            usage = self.usage
+        elif isinstance(self.usage, str):
+            usage = self.usage
+        elif isinstance(self.usage, str):
+            usage = self.usage
+        else:
+            usage = self.usage
 
 
         field_dict: dict[str, Any] = {}
@@ -199,6 +264,14 @@ class EmergencyAddressServiceAddress:
             field_dict["state"] = state
         if postcode is not UNSET:
             field_dict["postcode"] = postcode
+        if unit is not UNSET:
+            field_dict["unit"] = unit
+        if suburb is not UNSET:
+            field_dict["suburb"] = suburb
+        if premises_note is not UNSET:
+            field_dict["premisesNote"] = premises_note
+        if usage is not UNSET:
+            field_dict["usage"] = usage
 
         return field_dict
 
@@ -339,17 +412,117 @@ class EmergencyAddressServiceAddress:
 
         locality = d.pop("locality", UNSET)
 
-        _state = d.pop("state", UNSET)
-        state: EmergencyAddressServiceAddressState | Unset
-        if isinstance(_state,  Unset):
-            state = UNSET
-        else:
-            state = check_emergency_address_service_address_state(_state)
+        def _parse_state(data: object) -> EmergencyAddressServiceAddressStateType1 | EmergencyAddressServiceAddressStateType2Type1 | EmergencyAddressServiceAddressStateType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_1 = check_emergency_address_service_address_state_type_1(data)
 
 
+
+                return state_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_2_type_1 = check_emergency_address_service_address_state_type_2_type_1(data)
+
+
+
+                return state_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                state_type_3_type_1 = check_emergency_address_service_address_state_type_3_type_1(data)
+
+
+
+                return state_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EmergencyAddressServiceAddressStateType1 | EmergencyAddressServiceAddressStateType2Type1 | EmergencyAddressServiceAddressStateType3Type1 | None | Unset, data)
+
+        state = _parse_state(d.pop("state", UNSET))
 
 
         postcode = d.pop("postcode", UNSET)
+
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit = _parse_unit(d.pop("unit", UNSET))
+
+
+        def _parse_suburb(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        suburb = _parse_suburb(d.pop("suburb", UNSET))
+
+
+        def _parse_premises_note(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        premises_note = _parse_premises_note(d.pop("premisesNote", UNSET))
+
+
+        def _parse_usage(data: object) -> EmergencyAddressServiceAddressUsageType1 | EmergencyAddressServiceAddressUsageType2Type1 | EmergencyAddressServiceAddressUsageType3Type1 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                usage_type_1 = check_emergency_address_service_address_usage_type_1(data)
+
+
+
+                return usage_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                usage_type_2_type_1 = check_emergency_address_service_address_usage_type_2_type_1(data)
+
+
+
+                return usage_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                usage_type_3_type_1 = check_emergency_address_service_address_usage_type_3_type_1(data)
+
+
+
+                return usage_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(EmergencyAddressServiceAddressUsageType1 | EmergencyAddressServiceAddressUsageType2Type1 | EmergencyAddressServiceAddressUsageType3Type1 | None | Unset, data)
+
+        usage = _parse_usage(d.pop("usage", UNSET))
+
 
         emergency_address_service_address = cls(
             gnaf_pid=gnaf_pid,
@@ -368,6 +541,10 @@ class EmergencyAddressServiceAddress:
             locality=locality,
             state=state,
             postcode=postcode,
+            unit=unit,
+            suburb=suburb,
+            premises_note=premises_note,
+            usage=usage,
         )
 
 

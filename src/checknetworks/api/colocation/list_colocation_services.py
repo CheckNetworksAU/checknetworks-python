@@ -28,6 +28,7 @@ def _get_kwargs(
     updated_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -57,6 +58,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -143,6 +146,7 @@ def sync_detailed(
     updated_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListColocationServicesResponse200]:
     """ List your colocation services
@@ -164,6 +168,7 @@ def sync_detailed(
         updated_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,6 +189,7 @@ created_to=created_to,
 updated_since=updated_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -205,6 +211,7 @@ def sync(
     updated_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListColocationServicesResponse200 | None:
     """ List your colocation services
@@ -226,6 +233,7 @@ def sync(
         updated_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -247,6 +255,7 @@ created_to=created_to,
 updated_since=updated_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -262,6 +271,7 @@ async def asyncio_detailed(
     updated_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListColocationServicesResponse200]:
     """ List your colocation services
@@ -283,6 +293,7 @@ async def asyncio_detailed(
         updated_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -303,6 +314,7 @@ created_to=created_to,
 updated_since=updated_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -324,6 +336,7 @@ async def asyncio(
     updated_since: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListColocationServicesResponse200 | None:
     """ List your colocation services
@@ -345,6 +358,7 @@ async def asyncio(
         updated_since (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -366,5 +380,6 @@ created_to=created_to,
 updated_since=updated_since,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

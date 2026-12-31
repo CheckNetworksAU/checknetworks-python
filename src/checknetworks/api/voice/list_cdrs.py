@@ -45,6 +45,7 @@ def _get_kwargs(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -122,6 +123,8 @@ def _get_kwargs(
     params["createdFrom"] = created_from
 
     params["createdTo"] = created_to
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -223,6 +226,7 @@ def sync_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCdrsResponse200]:
     """ List Call Detail Records
@@ -302,6 +306,7 @@ def sync_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -330,6 +335,7 @@ sort=sort,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -359,6 +365,7 @@ def sync(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCdrsResponse200 | None:
     """ List Call Detail Records
@@ -438,6 +445,7 @@ def sync(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -467,6 +475,7 @@ sort=sort,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     ).parsed
 
@@ -490,6 +499,7 @@ async def asyncio_detailed(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCdrsResponse200]:
     """ List Call Detail Records
@@ -569,6 +579,7 @@ async def asyncio_detailed(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -597,6 +608,7 @@ sort=sort,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -626,6 +638,7 @@ async def asyncio(
     updated_since: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCdrsResponse200 | None:
     """ List Call Detail Records
@@ -705,6 +718,7 @@ async def asyncio(
         updated_since (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -734,5 +748,6 @@ sort=sort,
 updated_since=updated_since,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )).parsed

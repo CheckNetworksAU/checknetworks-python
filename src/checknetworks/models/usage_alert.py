@@ -38,8 +38,9 @@ class UsageAlert:
                 `callSpendMonth` is call charges this month, without GST. `minutesMonth` is minutes of answered calls this
                 month. `smsMonth` is messages sent this month. Days and months run on the Brisbane calendar our bill runs on.
                 Only the call metrics can be limited to one trunk.
-            trunk (None | str): The SIP trunk the alert watches, by its `sipUsername`. `null` watches the whole account.
-                Only the call metrics take a trunk. Example: acme-sip-01.
+            trunk (None | str): The SIP trunk the alert watches, by its `sipUsername`. An alert set in the portal can watch
+                a Teams Direct Routing service, shown by its `label`, or a Voice API application, shown by its `id`. `null`
+                watches the whole account. Only the call metrics take a trunk. Example: acme-sip-01.
             threshold (str): Dollars without GST for a spend metric (`"50.00"`), otherwise a whole number of minutes or
                 messages (`"1000"`). Example: 50.00.
             currency (None | str): The threshold's currency for a spend metric. `null` otherwise. Example: AUD.

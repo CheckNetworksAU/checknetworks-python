@@ -20,6 +20,9 @@ def _get_kwargs(
     number: str,
     *,
     body: CancelNumberBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
+    unwelcome_calls: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +34,22 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+    params["unwelcomeCalls"] = unwelcome_calls
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/numbers/{number}".format(number=quote(str(number), safe=""),),
+        "params": params,
     }
 
     
@@ -133,6 +147,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CancelNumberBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
+    unwelcome_calls: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CancelNumberResponse202 | Error]:
@@ -151,20 +168,36 @@ def sync_detailed(
     disconnect record. The number
     then cools off for 6 months for an Australian number and 3 months for a
     New Zealand number. During that time no one can order it, you
-    included. After that it can be issued to anyone. **There is no undo in
+    included. One released with `unwelcomeCalls` cools off for 12 months.
+    After that it can be issued to anyone. **There is no undo in
     the API.** To get back a number released by mistake, ask Support: while
     it cools off we can give it back to you. Once it has cooled off it may
     already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
+
+    **13, 1300 and 1800 numbers.** If you have told us who holds the enhanced
+    rights of use (EROU) to the number, and your account looks after it for
+    them, we keep it for them after the release. It is never issued to anyone
+    else, and its monthly charge goes on until it is given back or
+    surrendered. One released with `unwelcomeCalls` is not charged for. Ask
+    Support to give it back or to surrender it.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
     The number stays yours, unchanged.
 
     - Check Networks has suspended the number. Only Check Networks can lift
       the suspension, so contact Support.
+    - Another provider is porting the number out. It leaves your account when
+      the port completes. If the port is rejected or withdrawn, release the
+      number then.
     - A trunk presents the number as its default caller ID. Change that
       trunk's default caller ID first with `PATCH /trunks/{username}`, then
       release the number.
+    - The number's end user has a financial hardship case open, and you
+      didn't send `endUserRequested=true`.
+    - Your choice for a Res Line suspends or cancels the line of an end user
+      with a hardship case open, or suspends one with an open invoice
+      dispute. Make another choice.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
     answers `409` with `code` `res_line_needs_number`. `error.resLines` names
@@ -175,12 +208,16 @@ def sync_detailed(
     default caller ID moved off the number.
 
     The same checks run again when the release runs. The release is dropped if
-    the number was suspended after the `202`, or made a trunk's default caller
-    ID, or the choice can no longer be made. Then `GET` no longer shows it as
-    `releasing`, and we send no `number.released` webhook.
+    the number was suspended after the `202`, or began porting out, or was made
+    a trunk's default caller ID, or the choice can no longer be made. Then
+    `GET` no longer shows it as `releasing`, and we send no `number.released`
+    webhook.
 
     Args:
         number (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
+        unwelcome_calls (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
         body (CancelNumberBody | Unset):
 
@@ -196,6 +233,9 @@ def sync_detailed(
     kwargs = _get_kwargs(
         number=number,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
+unwelcome_calls=unwelcome_calls,
 idempotency_key=idempotency_key,
 
     )
@@ -211,6 +251,9 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CancelNumberBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
+    unwelcome_calls: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CancelNumberResponse202 | Error | None:
@@ -229,20 +272,36 @@ def sync(
     disconnect record. The number
     then cools off for 6 months for an Australian number and 3 months for a
     New Zealand number. During that time no one can order it, you
-    included. After that it can be issued to anyone. **There is no undo in
+    included. One released with `unwelcomeCalls` cools off for 12 months.
+    After that it can be issued to anyone. **There is no undo in
     the API.** To get back a number released by mistake, ask Support: while
     it cools off we can give it back to you. Once it has cooled off it may
     already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
+
+    **13, 1300 and 1800 numbers.** If you have told us who holds the enhanced
+    rights of use (EROU) to the number, and your account looks after it for
+    them, we keep it for them after the release. It is never issued to anyone
+    else, and its monthly charge goes on until it is given back or
+    surrendered. One released with `unwelcomeCalls` is not charged for. Ask
+    Support to give it back or to surrender it.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
     The number stays yours, unchanged.
 
     - Check Networks has suspended the number. Only Check Networks can lift
       the suspension, so contact Support.
+    - Another provider is porting the number out. It leaves your account when
+      the port completes. If the port is rejected or withdrawn, release the
+      number then.
     - A trunk presents the number as its default caller ID. Change that
       trunk's default caller ID first with `PATCH /trunks/{username}`, then
       release the number.
+    - The number's end user has a financial hardship case open, and you
+      didn't send `endUserRequested=true`.
+    - Your choice for a Res Line suspends or cancels the line of an end user
+      with a hardship case open, or suspends one with an open invoice
+      dispute. Make another choice.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
     answers `409` with `code` `res_line_needs_number`. `error.resLines` names
@@ -253,12 +312,16 @@ def sync(
     default caller ID moved off the number.
 
     The same checks run again when the release runs. The release is dropped if
-    the number was suspended after the `202`, or made a trunk's default caller
-    ID, or the choice can no longer be made. Then `GET` no longer shows it as
-    `releasing`, and we send no `number.released` webhook.
+    the number was suspended after the `202`, or began porting out, or was made
+    a trunk's default caller ID, or the choice can no longer be made. Then
+    `GET` no longer shows it as `releasing`, and we send no `number.released`
+    webhook.
 
     Args:
         number (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
+        unwelcome_calls (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
         body (CancelNumberBody | Unset):
 
@@ -275,6 +338,9 @@ def sync(
         number=number,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
+unwelcome_calls=unwelcome_calls,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -284,6 +350,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CancelNumberBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
+    unwelcome_calls: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CancelNumberResponse202 | Error]:
@@ -302,20 +371,36 @@ async def asyncio_detailed(
     disconnect record. The number
     then cools off for 6 months for an Australian number and 3 months for a
     New Zealand number. During that time no one can order it, you
-    included. After that it can be issued to anyone. **There is no undo in
+    included. One released with `unwelcomeCalls` cools off for 12 months.
+    After that it can be issued to anyone. **There is no undo in
     the API.** To get back a number released by mistake, ask Support: while
     it cools off we can give it back to you. Once it has cooled off it may
     already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
+
+    **13, 1300 and 1800 numbers.** If you have told us who holds the enhanced
+    rights of use (EROU) to the number, and your account looks after it for
+    them, we keep it for them after the release. It is never issued to anyone
+    else, and its monthly charge goes on until it is given back or
+    surrendered. One released with `unwelcomeCalls` is not charged for. Ask
+    Support to give it back or to surrender it.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
     The number stays yours, unchanged.
 
     - Check Networks has suspended the number. Only Check Networks can lift
       the suspension, so contact Support.
+    - Another provider is porting the number out. It leaves your account when
+      the port completes. If the port is rejected or withdrawn, release the
+      number then.
     - A trunk presents the number as its default caller ID. Change that
       trunk's default caller ID first with `PATCH /trunks/{username}`, then
       release the number.
+    - The number's end user has a financial hardship case open, and you
+      didn't send `endUserRequested=true`.
+    - Your choice for a Res Line suspends or cancels the line of an end user
+      with a hardship case open, or suspends one with an open invoice
+      dispute. Make another choice.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
     answers `409` with `code` `res_line_needs_number`. `error.resLines` names
@@ -326,12 +411,16 @@ async def asyncio_detailed(
     default caller ID moved off the number.
 
     The same checks run again when the release runs. The release is dropped if
-    the number was suspended after the `202`, or made a trunk's default caller
-    ID, or the choice can no longer be made. Then `GET` no longer shows it as
-    `releasing`, and we send no `number.released` webhook.
+    the number was suspended after the `202`, or began porting out, or was made
+    a trunk's default caller ID, or the choice can no longer be made. Then
+    `GET` no longer shows it as `releasing`, and we send no `number.released`
+    webhook.
 
     Args:
         number (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
+        unwelcome_calls (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
         body (CancelNumberBody | Unset):
 
@@ -347,6 +436,9 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         number=number,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
+unwelcome_calls=unwelcome_calls,
 idempotency_key=idempotency_key,
 
     )
@@ -362,6 +454,9 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CancelNumberBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
+    unwelcome_calls: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CancelNumberResponse202 | Error | None:
@@ -380,20 +475,36 @@ async def asyncio(
     disconnect record. The number
     then cools off for 6 months for an Australian number and 3 months for a
     New Zealand number. During that time no one can order it, you
-    included. After that it can be issued to anyone. **There is no undo in
+    included. One released with `unwelcomeCalls` cools off for 12 months.
+    After that it can be issued to anyone. **There is no undo in
     the API.** To get back a number released by mistake, ask Support: while
     it cools off we can give it back to you. Once it has cooled off it may
     already be someone else's. If your end user is
     moving to another provider, have them port the number out instead.
+
+    **13, 1300 and 1800 numbers.** If you have told us who holds the enhanced
+    rights of use (EROU) to the number, and your account looks after it for
+    them, we keep it for them after the release. It is never issued to anyone
+    else, and its monthly charge goes on until it is given back or
+    surrendered. One released with `unwelcomeCalls` is not charged for. Ask
+    Support to give it back or to surrender it.
 
     **Refusals.** Each answers `409` with `code` `conflict` and a `reason`.
     The number stays yours, unchanged.
 
     - Check Networks has suspended the number. Only Check Networks can lift
       the suspension, so contact Support.
+    - Another provider is porting the number out. It leaves your account when
+      the port completes. If the port is rejected or withdrawn, release the
+      number then.
     - A trunk presents the number as its default caller ID. Change that
       trunk's default caller ID first with `PATCH /trunks/{username}`, then
       release the number.
+    - The number's end user has a financial hardship case open, and you
+      didn't send `endUserRequested=true`.
+    - Your choice for a Res Line suspends or cancels the line of an end user
+      with a hardship case open, or suspends one with an open invoice
+      dispute. Make another choice.
 
     **A Res Line always has a number.** Releasing a Res Line's last number
     answers `409` with `code` `res_line_needs_number`. `error.resLines` names
@@ -404,12 +515,16 @@ async def asyncio(
     default caller ID moved off the number.
 
     The same checks run again when the release runs. The release is dropped if
-    the number was suspended after the `202`, or made a trunk's default caller
-    ID, or the choice can no longer be made. Then `GET` no longer shows it as
-    `releasing`, and we send no `number.released` webhook.
+    the number was suspended after the `202`, or began porting out, or was made
+    a trunk's default caller ID, or the choice can no longer be made. Then
+    `GET` no longer shows it as `releasing`, and we send no `number.released`
+    webhook.
 
     Args:
         number (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
+        unwelcome_calls (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
         body (CancelNumberBody | Unset):
 
@@ -426,6 +541,9 @@ async def asyncio(
         number=number,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
+unwelcome_calls=unwelcome_calls,
 idempotency_key=idempotency_key,
 
     )).parsed

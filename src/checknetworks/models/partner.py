@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 from ..models.partner_permissions_item import check_partner_permissions_item
 from ..models.partner_permissions_item import PartnerPermissionsItem
+from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -29,8 +31,10 @@ class Partner:
     """ A partner: a login that sees only the end users, products and permissions you give it.
 
         Attributes:
+            brands (list[UUID] | None): The brands the person has, by their ids from `GET /brands`. Null for every brand,
+                new ones included. Example: ['0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10'].
             id (str): The partner's id, as in the commission routes. Example: 1f6b9a2c-0d3e-4c7a-8b1e-2a9d5c6e7f80.
-            name (str):
+            name (str): The full name, made from `firstName` and `lastName`.
             email (str):
             is_active (bool):
             last_sign_in_at (datetime.datetime | None):
@@ -39,8 +43,11 @@ class Partner:
             permissions (list[PartnerPermissionsItem]): What else the partner may do for its end users.
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):
+            first_name (str | Unset):
+            last_name (str | Unset): Empty for a login stored without a last name.
      """
 
+    brands: list[UUID] | None
     id: str
     name: str
     email: str
@@ -51,6 +58,8 @@ class Partner:
     permissions: list[PartnerPermissionsItem]
     created_at: datetime.datetime | None
     updated_at: datetime.datetime | None
+    first_name: str | Unset = UNSET
+    last_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +68,17 @@ class Partner:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.partner_product_ref import PartnerProductRef # noqa: PLC0415
+        brands: list[str] | None
+        if isinstance(self.brands, list):
+            brands = []
+            for componentsschemas_person_brands_type_0_item_data in self.brands:
+                componentsschemas_person_brands_type_0_item = str(componentsschemas_person_brands_type_0_item_data)
+                brands.append(componentsschemas_person_brands_type_0_item)
+
+
+        else:
+            brands = self.brands
+
         id = self.id
 
         name = self.name
@@ -103,10 +123,15 @@ class Partner:
         else:
             updated_at = self.updated_at
 
+        first_name = self.first_name
+
+        last_name = self.last_name
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "brands": brands,
             "id": id,
             "name": name,
             "email": email,
@@ -118,6 +143,10 @@ class Partner:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if first_name is not UNSET:
+            field_dict["firstName"] = first_name
+        if last_name is not UNSET:
+            field_dict["lastName"] = last_name
 
         return field_dict
 
@@ -127,6 +156,29 @@ class Partner:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.partner_product_ref import PartnerProductRef # noqa: PLC0415
         d = dict(src_dict)
+        def _parse_brands(data: object) -> list[UUID] | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_person_brands_type_0 = []
+                _componentsschemas_person_brands_type_0 = data
+                for componentsschemas_person_brands_type_0_item_data in (_componentsschemas_person_brands_type_0):
+                    componentsschemas_person_brands_type_0_item = UUID(componentsschemas_person_brands_type_0_item_data)
+
+
+
+                    componentsschemas_person_brands_type_0.append(componentsschemas_person_brands_type_0_item)
+
+                return componentsschemas_person_brands_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UUID] | None, data)
+
+        brands = _parse_brands(d.pop("brands"))
+
+
         id = d.pop("id")
 
         name = d.pop("name")
@@ -212,7 +264,12 @@ class Partner:
         updated_at = _parse_updated_at(d.pop("updatedAt"))
 
 
+        first_name = d.pop("firstName", UNSET)
+
+        last_name = d.pop("lastName", UNSET)
+
         partner = cls(
+            brands=brands,
             id=id,
             name=name,
             email=email,
@@ -223,6 +280,8 @@ class Partner:
             permissions=permissions,
             created_at=created_at,
             updated_at=updated_at,
+            first_name=first_name,
+            last_name=last_name,
         )
 
 

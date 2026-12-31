@@ -23,6 +23,7 @@ def _get_kwargs(
     status: ListEndUserDisputesStatus | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -42,6 +43,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -137,6 +140,7 @@ def sync_detailed(
     status: ListEndUserDisputesStatus | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserDisputesResponse200]:
     """ List End-User Disputes
@@ -157,6 +161,7 @@ def sync_detailed(
         status (ListEndUserDisputesStatus | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,6 +177,7 @@ def sync_detailed(
 status=status,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -188,6 +194,7 @@ def sync(
     status: ListEndUserDisputesStatus | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserDisputesResponse200 | None:
     """ List End-User Disputes
@@ -208,6 +215,7 @@ def sync(
         status (ListEndUserDisputesStatus | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,6 +232,7 @@ end_user=end_user,
 status=status,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -234,6 +243,7 @@ async def asyncio_detailed(
     status: ListEndUserDisputesStatus | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserDisputesResponse200]:
     """ List End-User Disputes
@@ -254,6 +264,7 @@ async def asyncio_detailed(
         status (ListEndUserDisputesStatus | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -269,6 +280,7 @@ async def asyncio_detailed(
 status=status,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -285,6 +297,7 @@ async def asyncio(
     status: ListEndUserDisputesStatus | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserDisputesResponse200 | None:
     """ List End-User Disputes
@@ -305,6 +318,7 @@ async def asyncio(
         status (ListEndUserDisputesStatus | Unset):
         page (int | Unset):
         per_page (int | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -321,5 +335,6 @@ end_user=end_user,
 status=status,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

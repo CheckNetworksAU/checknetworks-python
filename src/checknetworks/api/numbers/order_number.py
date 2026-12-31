@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: OrderNumberBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/numbers",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -129,6 +137,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OrderNumberResponse202]:
@@ -145,6 +154,9 @@ def sync_detailed(
     `spare: true` to keep it on no service, routed to Disconnected until you
     route it.
 
+    For a `mobile`, `smsDelivery` is where its texts go once it is live. It
+    works for a spare number and in a bundle too.
+
     To pick the number:
 
     - A `holdId` from `POST /numbers/holds` orders the number you held.
@@ -170,6 +182,7 @@ def sync_detailed(
     is required, so a retry never orders twice.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (OrderNumberBody):
 
@@ -184,6 +197,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -198,6 +212,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OrderNumberResponse202 | None:
@@ -214,6 +229,9 @@ def sync(
     `spare: true` to keep it on no service, routed to Disconnected until you
     route it.
 
+    For a `mobile`, `smsDelivery` is where its texts go once it is live. It
+    works for a spare number and in a bundle too.
+
     To pick the number:
 
     - A `holdId` from `POST /numbers/holds` orders the number you held.
@@ -239,6 +257,7 @@ def sync(
     is required, so a retry never orders twice.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (OrderNumberBody):
 
@@ -254,6 +273,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -262,6 +282,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | OrderNumberResponse202]:
@@ -278,6 +299,9 @@ async def asyncio_detailed(
     `spare: true` to keep it on no service, routed to Disconnected until you
     route it.
 
+    For a `mobile`, `smsDelivery` is where its texts go once it is live. It
+    works for a spare number and in a bundle too.
+
     To pick the number:
 
     - A `holdId` from `POST /numbers/holds` orders the number you held.
@@ -303,6 +327,7 @@ async def asyncio_detailed(
     is required, so a retry never orders twice.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (OrderNumberBody):
 
@@ -317,6 +342,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -331,6 +357,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OrderNumberBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | OrderNumberResponse202 | None:
@@ -347,6 +374,9 @@ async def asyncio(
     `spare: true` to keep it on no service, routed to Disconnected until you
     route it.
 
+    For a `mobile`, `smsDelivery` is where its texts go once it is live. It
+    works for a spare number and in a bundle too.
+
     To pick the number:
 
     - A `holdId` from `POST /numbers/holds` orders the number you held.
@@ -372,6 +402,7 @@ async def asyncio(
     is required, so a retry never orders twice.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (OrderNumberBody):
 
@@ -387,6 +418,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -20,6 +20,8 @@ def _get_kwargs(
     id: UUID,
     *,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -34,6 +36,10 @@ def _get_kwargs(
     params: dict[str, Any] = {}
 
     params["acknowledgeEarlyTermination"] = acknowledge_early_termination
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -135,6 +141,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteColocationServiceResponse202 | Error]:
@@ -166,6 +174,8 @@ def sync_detailed(
     Args:
         id (UUID):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -180,6 +190,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -195,6 +207,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteColocationServiceResponse202 | Error | None:
@@ -226,6 +240,8 @@ def sync(
     Args:
         id (UUID):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -241,6 +257,8 @@ def sync(
         id=id,
 client=client,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -250,6 +268,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteColocationServiceResponse202 | Error]:
@@ -281,6 +301,8 @@ async def asyncio_detailed(
     Args:
         id (UUID):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -295,6 +317,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -310,6 +334,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     acknowledge_early_termination: bool | Unset = False,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteColocationServiceResponse202 | Error | None:
@@ -341,6 +367,8 @@ async def asyncio(
     Args:
         id (UUID):
         acknowledge_early_termination (bool | Unset):  Default: False.
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -356,6 +384,8 @@ async def asyncio(
         id=id,
 client=client,
 acknowledge_early_termination=acknowledge_early_termination,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

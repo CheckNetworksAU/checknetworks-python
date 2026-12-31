@@ -27,7 +27,7 @@ T = TypeVar("T", bound="PostEndUserLedgerAdjustmentResponse201ResultEntryType0")
 
 @_attrs_define
 class PostEndUserLedgerAdjustmentResponse201ResultEntryType0:
-    """ The document's entry on the end user's ledger.
+    """ The document's entry on the end user's ledger. Null while we hold the invoice.
 
         Attributes:
             id (str | Unset):

@@ -26,6 +26,7 @@ def _get_kwargs(
     cursor: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -52,6 +53,8 @@ def _get_kwargs(
     params["createdFrom"] = created_from
 
     params["createdTo"] = created_to
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -144,6 +147,7 @@ def sync_detailed(
     cursor: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetEventsResponse200]:
     """ List Events
@@ -172,6 +176,7 @@ def sync_detailed(
         cursor (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -191,6 +196,7 @@ per_page=per_page,
 cursor=cursor,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -211,6 +217,7 @@ def sync(
     cursor: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetEventsResponse200 | None:
     """ List Events
@@ -239,6 +246,7 @@ def sync(
         cursor (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,6 +267,7 @@ per_page=per_page,
 cursor=cursor,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     ).parsed
 
@@ -273,6 +282,7 @@ async def asyncio_detailed(
     cursor: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetEventsResponse200]:
     """ List Events
@@ -301,6 +311,7 @@ async def asyncio_detailed(
         cursor (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -320,6 +331,7 @@ per_page=per_page,
 cursor=cursor,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )
 
@@ -340,6 +352,7 @@ async def asyncio(
     cursor: str | Unset = UNSET,
     created_from: str | Unset = UNSET,
     created_to: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetEventsResponse200 | None:
     """ List Events
@@ -368,6 +381,7 @@ async def asyncio(
         cursor (str | Unset):
         created_from (str | Unset):
         created_to (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -388,5 +402,6 @@ per_page=per_page,
 cursor=cursor,
 created_from=created_from,
 created_to=created_to,
+brand=brand,
 
     )).parsed

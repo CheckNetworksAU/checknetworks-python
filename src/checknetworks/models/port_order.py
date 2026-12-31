@@ -18,6 +18,12 @@ from ..models.port_order_port_type_type_2_type_1 import check_port_order_port_ty
 from ..models.port_order_port_type_type_2_type_1 import PortOrderPortTypeType2Type1
 from ..models.port_order_port_type_type_3_type_1 import check_port_order_port_type_type_3_type_1
 from ..models.port_order_port_type_type_3_type_1 import PortOrderPortTypeType3Type1
+from ..models.port_order_route_type_type_1 import check_port_order_route_type_type_1
+from ..models.port_order_route_type_type_1 import PortOrderRouteTypeType1
+from ..models.port_order_route_type_type_2_type_1 import check_port_order_route_type_type_2_type_1
+from ..models.port_order_route_type_type_2_type_1 import PortOrderRouteTypeType2Type1
+from ..models.port_order_route_type_type_3_type_1 import check_port_order_route_type_type_3_type_1
+from ..models.port_order_route_type_type_3_type_1 import PortOrderRouteTypeType3Type1
 from ..models.port_state import check_port_state
 from ..models.port_state import PortState
 from ..models.port_waiting_on_type_1 import check_port_waiting_on_type_1
@@ -36,6 +42,7 @@ if TYPE_CHECKING:
   from ..models.port_order_contact_type_0 import PortOrderContactType0
   from ..models.port_order_history_item import PortOrderHistoryItem
   from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0
+  from ..models.sms_delivery import SmsDelivery
 
 
 
@@ -63,6 +70,8 @@ class PortOrder:
 
                 | State | Track | `waitingOn` |
                 |---|---|---|
+                | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams service the port goes
+                to; the port is submitted and its code texted once you do. A port you request by API is never a draft |
                 | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the number's holder
                 confirms the Porting Authority by the emailed link; resend it if they need a new one. Cancelled after 14 days
                 without |
@@ -80,6 +89,9 @@ class PortOrder:
                 | `ported_away` | port-out, finished | null: the number has left |
                 | `rejected` | finished | null: refused; `statusReason` says why |
                 | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+                A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+                `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
                  Example: ppv_sent.
             state_name (str): The state's name, as the portal shows it. Example: PPV Sent.
             group (PortOrderGroup): The portal's tab for the port. `active` is in flight. `completed` is `activated` or
@@ -101,7 +113,7 @@ class PortOrder:
                 than it should. Example: PPV code expired without validation.
             state_entered_at (datetime.datetime | None | Unset): When the port entered its current state; null once
                 finished.
-            requested_at (datetime.datetime | None | Unset):
+            requested_at (datetime.datetime | None | Unset): When the port was asked for. Null while it is a `draft`.
             preferred_cutover_on (datetime.date | None | Unset): The cutover date you asked for, if any. The carriers set
                 the real one.
             cutover_asap (bool | None | Unset): `true` when you asked for the port to cut over as soon as possible. `false`
@@ -109,6 +121,9 @@ class PortOrder:
                 means no cutover was asked for yet: set one with `PATCH /ports/{reference}`.
             scheduled_for (datetime.datetime | None | Unset): The booked cutover, once the carriers have set it. On a port-
                 out, it is the agreed date.
+            withdrawal_requested_at (datetime.datetime | None | Unset): Set when you withdrew the port after we sent it to
+                the carrier, while we cancel it with them. The port stays `submitted`, `confirmed` or `scheduled` until then.
+                Null otherwise.
             test_from (datetime.datetime | None | Unset): When the numbers start routing to your trunk on our network, ahead
                 of the cutover, so you can test your PBX. Calls from our network reach you from then, and calls from other
                 networks once the numbers move at the cutover. It is 24 hours before the cutover unless you set another time
@@ -117,13 +132,22 @@ class PortOrder:
                 ahead of the cutover. Null until then.
             completed_at (datetime.datetime | None | Unset): When the number went live on our network, or left it on a port-
                 out.
+            authority_on (datetime.date | None | Unset): The day the customer authorised a port-in. Null on a port-out, and
+                until the holder confirms a port sent to them. We lodge the port within 60 days of it for a mobile number, or 90
+                for any other.
+            authority_renew_by (datetime.datetime | None | Unset): Set when the authority expired before the port was
+                lodged: we cancel the port at this time unless you send the date of a new one, as `authorityOn` on `PATCH
+                /ports/{reference}`. Null otherwise.
+            transfer_information_given_at (datetime.datetime | None | Unset): When you confirmed the end customer was given
+                the transfer information. The port's page in the portal has it as a PDF. Null on a port-out, and on a port
+                requested before we asked for it.
             status_reason (None | str | Unset): Why the port was rejected, withdrawn or cancelled. Null otherwise. Example:
                 The account number does not match the losing carrier's records..
             port_out_response_code (None | str | Unset): On a port-out, the industry response code we gave the gaining
                 carrier. `000` means approved. Any other code is the reason it was refused. Null on a port-in. Example: 000.
-            port_group (None | str | Unset): The group reference of the bulk mobile port-in (`POST /ports/bulk`) that made
-                this port, shared by every port it made. Filter on it with `GET /ports?portGroup=`. Null on every other port.
-                Example: LNPG-7KQ2XM.
+            port_group (None | str | Unset): The reference shared by mobile ports that were lodged together as a list. Each
+                port now takes one mobile number, so only older ports have one. Filter on it with `GET /ports?portGroup=`. Null
+                on every other port. Example: LNPG-7KQ2XM.
             respond_by (datetime.datetime | None | Unset): On a port-out to another Check Networks client, until when you
                 may object to it with `POST /ports/{reference}/object`. Without an objection the number moves at `scheduledFor`.
                 Null on every other port, and once the time has passed. You are never told who the other client is, and they are
@@ -131,16 +155,26 @@ class PortOrder:
             losing_provider (None | str | Unset): The provider the numbers are leaving, on a port-in. Example: Telstra.
             carrier_reference (None | str | Unset): The losing carrier's reference for the port, once it has one.
             end_user_name (None | str | Unset): The legal holder of the numbers, as given on the request.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             end_user (None | str | Unset): The end user the port is for, by its number: the one the port named in `endUser`,
                 else the end user of the trunk the numbers land on. Null for your own. Example: 100042.
-            trunk (None | str | Unset): The `sipUsername` of the trunk the numbers land on.
+            trunk (None | str | Unset): The `sipUsername` of the trunk the numbers land on. Null when they land on none.
+            route_type (None | PortOrderRouteTypeType1 | PortOrderRouteTypeType2Type1 | PortOrderRouteTypeType3Type1 |
+                Unset): Where calls go once a port-in completes. `hosted_pbx` is chosen in the portal only. `disconnected` rings
+                nowhere until you route the number. Null on a port-out.
+            route_target (None | str | Unset): The trunk's `sipUsername`, a Teams Direct Routing service's `label`, the
+                forward number, the SIP URI or the hosted PBX's name. Null when `disconnected`.
+            sms_delivery (None | SmsDelivery | Unset): Where a mobile port's inbound SMS go once it completes, as chosen on
+                the port. From then on, `GET /numbers/{number}` has the number's own. Null on any other port.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -168,9 +202,13 @@ class PortOrder:
     preferred_cutover_on: datetime.date | None | Unset = UNSET
     cutover_asap: bool | None | Unset = UNSET
     scheduled_for: datetime.datetime | None | Unset = UNSET
+    withdrawal_requested_at: datetime.datetime | None | Unset = UNSET
     test_from: datetime.datetime | None | Unset = UNSET
     test_routing_started_at: datetime.datetime | None | Unset = UNSET
     completed_at: datetime.datetime | None | Unset = UNSET
+    authority_on: datetime.date | None | Unset = UNSET
+    authority_renew_by: datetime.datetime | None | Unset = UNSET
+    transfer_information_given_at: datetime.datetime | None | Unset = UNSET
     status_reason: None | str | Unset = UNSET
     port_out_response_code: None | str | Unset = UNSET
     port_group: None | str | Unset = UNSET
@@ -178,8 +216,12 @@ class PortOrder:
     losing_provider: None | str | Unset = UNSET
     carrier_reference: None | str | Unset = UNSET
     end_user_name: None | str | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     end_user: None | str | Unset = UNSET
     trunk: None | str | Unset = UNSET
+    route_type: None | PortOrderRouteTypeType1 | PortOrderRouteTypeType2Type1 | PortOrderRouteTypeType3Type1 | Unset = UNSET
+    route_target: None | str | Unset = UNSET
+    sms_delivery: None | SmsDelivery | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
     emergency_address_id: None | Unset | UUID = UNSET
@@ -196,6 +238,7 @@ class PortOrder:
         from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
         from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
         from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
+        from ..models.sms_delivery import SmsDelivery # noqa: PLC0415
         reference = self.reference
 
         direction: str = self.direction
@@ -289,6 +332,14 @@ class PortOrder:
         else:
             scheduled_for = self.scheduled_for
 
+        withdrawal_requested_at: None | str | Unset
+        if isinstance(self.withdrawal_requested_at, Unset):
+            withdrawal_requested_at = UNSET
+        elif isinstance(self.withdrawal_requested_at, datetime.datetime):
+            withdrawal_requested_at = self.withdrawal_requested_at.isoformat()
+        else:
+            withdrawal_requested_at = self.withdrawal_requested_at
+
         test_from: None | str | Unset
         if isinstance(self.test_from, Unset):
             test_from = UNSET
@@ -312,6 +363,30 @@ class PortOrder:
             completed_at = self.completed_at.isoformat()
         else:
             completed_at = self.completed_at
+
+        authority_on: None | str | Unset
+        if isinstance(self.authority_on, Unset):
+            authority_on = UNSET
+        elif isinstance(self.authority_on, datetime.date):
+            authority_on = self.authority_on.isoformat()
+        else:
+            authority_on = self.authority_on
+
+        authority_renew_by: None | str | Unset
+        if isinstance(self.authority_renew_by, Unset):
+            authority_renew_by = UNSET
+        elif isinstance(self.authority_renew_by, datetime.datetime):
+            authority_renew_by = self.authority_renew_by.isoformat()
+        else:
+            authority_renew_by = self.authority_renew_by
+
+        transfer_information_given_at: None | str | Unset
+        if isinstance(self.transfer_information_given_at, Unset):
+            transfer_information_given_at = UNSET
+        elif isinstance(self.transfer_information_given_at, datetime.datetime):
+            transfer_information_given_at = self.transfer_information_given_at.isoformat()
+        else:
+            transfer_information_given_at = self.transfer_information_given_at
 
         status_reason: None | str | Unset
         if isinstance(self.status_reason, Unset):
@@ -357,6 +432,14 @@ class PortOrder:
         else:
             end_user_name = self.end_user_name
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         end_user: None | str | Unset
         if isinstance(self.end_user, Unset):
             end_user = UNSET
@@ -368,6 +451,32 @@ class PortOrder:
             trunk = UNSET
         else:
             trunk = self.trunk
+
+        route_type: None | str | Unset
+        if isinstance(self.route_type, Unset):
+            route_type = UNSET
+        elif isinstance(self.route_type, str):
+            route_type = self.route_type
+        elif isinstance(self.route_type, str):
+            route_type = self.route_type
+        elif isinstance(self.route_type, str):
+            route_type = self.route_type
+        else:
+            route_type = self.route_type
+
+        route_target: None | str | Unset
+        if isinstance(self.route_target, Unset):
+            route_target = UNSET
+        else:
+            route_target = self.route_target
+
+        sms_delivery: dict[str, Any] | None | Unset
+        if isinstance(self.sms_delivery, Unset):
+            sms_delivery = UNSET
+        elif isinstance(self.sms_delivery, SmsDelivery):
+            sms_delivery = self.sms_delivery.to_dict()
+        else:
+            sms_delivery = self.sms_delivery
 
         external_ref: None | str | Unset
         if isinstance(self.external_ref, Unset):
@@ -432,12 +541,20 @@ class PortOrder:
             field_dict["cutoverAsap"] = cutover_asap
         if scheduled_for is not UNSET:
             field_dict["scheduledFor"] = scheduled_for
+        if withdrawal_requested_at is not UNSET:
+            field_dict["withdrawalRequestedAt"] = withdrawal_requested_at
         if test_from is not UNSET:
             field_dict["testFrom"] = test_from
         if test_routing_started_at is not UNSET:
             field_dict["testRoutingStartedAt"] = test_routing_started_at
         if completed_at is not UNSET:
             field_dict["completedAt"] = completed_at
+        if authority_on is not UNSET:
+            field_dict["authorityOn"] = authority_on
+        if authority_renew_by is not UNSET:
+            field_dict["authorityRenewBy"] = authority_renew_by
+        if transfer_information_given_at is not UNSET:
+            field_dict["transferInformationGivenAt"] = transfer_information_given_at
         if status_reason is not UNSET:
             field_dict["statusReason"] = status_reason
         if port_out_response_code is not UNSET:
@@ -452,10 +569,18 @@ class PortOrder:
             field_dict["carrierReference"] = carrier_reference
         if end_user_name is not UNSET:
             field_dict["endUserName"] = end_user_name
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if end_user is not UNSET:
             field_dict["endUser"] = end_user
         if trunk is not UNSET:
             field_dict["trunk"] = trunk
+        if route_type is not UNSET:
+            field_dict["routeType"] = route_type
+        if route_target is not UNSET:
+            field_dict["routeTarget"] = route_target
+        if sms_delivery is not UNSET:
+            field_dict["smsDelivery"] = sms_delivery
         if external_ref is not UNSET:
             field_dict["externalRef"] = external_ref
         if metadata is not UNSET:
@@ -477,6 +602,7 @@ class PortOrder:
         from ..models.port_order_contact_type_0 import PortOrderContactType0 # noqa: PLC0415
         from ..models.port_order_history_item import PortOrderHistoryItem # noqa: PLC0415
         from ..models.port_order_verification_code_type_0 import PortOrderVerificationCodeType0 # noqa: PLC0415
+        from ..models.sms_delivery import SmsDelivery # noqa: PLC0415
         d = dict(src_dict)
         reference = d.pop("reference")
 
@@ -698,6 +824,26 @@ class PortOrder:
         scheduled_for = _parse_scheduled_for(d.pop("scheduledFor", UNSET))
 
 
+        def _parse_withdrawal_requested_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                withdrawal_requested_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return withdrawal_requested_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        withdrawal_requested_at = _parse_withdrawal_requested_at(d.pop("withdrawalRequestedAt", UNSET))
+
+
         def _parse_test_from(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
@@ -756,6 +902,66 @@ class PortOrder:
             return cast(datetime.datetime | None | Unset, data)
 
         completed_at = _parse_completed_at(d.pop("completedAt", UNSET))
+
+
+        def _parse_authority_on(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                authority_on_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return authority_on_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        authority_on = _parse_authority_on(d.pop("authorityOn", UNSET))
+
+
+        def _parse_authority_renew_by(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                authority_renew_by_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return authority_renew_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        authority_renew_by = _parse_authority_renew_by(d.pop("authorityRenewBy", UNSET))
+
+
+        def _parse_transfer_information_given_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                transfer_information_given_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return transfer_information_given_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        transfer_information_given_at = _parse_transfer_information_given_at(d.pop("transferInformationGivenAt", UNSET))
 
 
         def _parse_status_reason(data: object) -> None | str | Unset:
@@ -838,6 +1044,26 @@ class PortOrder:
         end_user_name = _parse_end_user_name(d.pop("endUserName", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_end_user(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -856,6 +1082,76 @@ class PortOrder:
             return cast(None | str | Unset, data)
 
         trunk = _parse_trunk(d.pop("trunk", UNSET))
+
+
+        def _parse_route_type(data: object) -> None | PortOrderRouteTypeType1 | PortOrderRouteTypeType2Type1 | PortOrderRouteTypeType3Type1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                route_type_type_1 = check_port_order_route_type_type_1(data)
+
+
+
+                return route_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                route_type_type_2_type_1 = check_port_order_route_type_type_2_type_1(data)
+
+
+
+                return route_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                route_type_type_3_type_1 = check_port_order_route_type_type_3_type_1(data)
+
+
+
+                return route_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PortOrderRouteTypeType1 | PortOrderRouteTypeType2Type1 | PortOrderRouteTypeType3Type1 | Unset, data)
+
+        route_type = _parse_route_type(d.pop("routeType", UNSET))
+
+
+        def _parse_route_target(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        route_target = _parse_route_target(d.pop("routeTarget", UNSET))
+
+
+        def _parse_sms_delivery(data: object) -> None | SmsDelivery | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sms_delivery_type_0 = SmsDelivery.from_dict(data)
+
+
+
+                return sms_delivery_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsDelivery | Unset, data)
+
+        sms_delivery = _parse_sms_delivery(d.pop("smsDelivery", UNSET))
 
 
         def _parse_external_ref(data: object) -> None | str | Unset:
@@ -955,9 +1251,13 @@ class PortOrder:
             preferred_cutover_on=preferred_cutover_on,
             cutover_asap=cutover_asap,
             scheduled_for=scheduled_for,
+            withdrawal_requested_at=withdrawal_requested_at,
             test_from=test_from,
             test_routing_started_at=test_routing_started_at,
             completed_at=completed_at,
+            authority_on=authority_on,
+            authority_renew_by=authority_renew_by,
+            transfer_information_given_at=transfer_information_given_at,
             status_reason=status_reason,
             port_out_response_code=port_out_response_code,
             port_group=port_group,
@@ -965,8 +1265,12 @@ class PortOrder:
             losing_provider=losing_provider,
             carrier_reference=carrier_reference,
             end_user_name=end_user_name,
+            brand=brand,
             end_user=end_user,
             trunk=trunk,
+            route_type=route_type,
+            route_target=route_target,
+            sms_delivery=sms_delivery,
             external_ref=external_ref,
             metadata=metadata,
             emergency_address_id=emergency_address_id,

@@ -24,20 +24,24 @@ T = TypeVar("T", bound="UpdateFaxPlanBody")
 
 @_attrs_define
 class UpdateFaxPlanBody:
-    """ Send `externalRef`, `metadata` or both.
+    """ Send `name`, `externalRef`, `metadata`, or any of them together.
 
         Attributes:
+            name (None | str | Unset): Your own name for the plan, up to 100 characters. Null or an empty string clears it.
+                Example: Head office faxes.
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
      """
 
+    name: None | str | Unset = UNSET
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -48,6 +52,12 @@ class UpdateFaxPlanBody:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.metadata import Metadata # noqa: PLC0415
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
         external_ref: None | str | Unset
         if isinstance(self.external_ref, Unset):
             external_ref = UNSET
@@ -67,6 +77,8 @@ class UpdateFaxPlanBody:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
+        if name is not UNSET:
+            field_dict["name"] = name
         if external_ref is not UNSET:
             field_dict["externalRef"] = external_ref
         if metadata is not UNSET:
@@ -80,6 +92,16 @@ class UpdateFaxPlanBody:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.metadata import Metadata # noqa: PLC0415
         d = dict(src_dict)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+
         def _parse_external_ref(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -111,6 +133,7 @@ class UpdateFaxPlanBody:
 
 
         update_fax_plan_body = cls(
+            name=name,
             external_ref=external_ref,
             metadata=metadata,
         )

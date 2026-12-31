@@ -126,7 +126,8 @@ def sync_detailed(
 
      >**Required Scope(s):** sms-senders:delete
 
-    Takes back one of your own pending requests. It then reads `withdrawn`. A
+    Takes back one of your own requests that is `pending` or `awaiting_code`.
+    It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
 
@@ -169,7 +170,8 @@ def sync(
 
      >**Required Scope(s):** sms-senders:delete
 
-    Takes back one of your own pending requests. It then reads `withdrawn`. A
+    Takes back one of your own requests that is `pending` or `awaiting_code`.
+    It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
 
@@ -207,7 +209,8 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** sms-senders:delete
 
-    Takes back one of your own pending requests. It then reads `withdrawn`. A
+    Takes back one of your own requests that is `pending` or `awaiting_code`.
+    It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
 
@@ -250,7 +253,8 @@ async def asyncio(
 
      >**Required Scope(s):** sms-senders:delete
 
-    Takes back one of your own pending requests. It then reads `withdrawn`. A
+    Takes back one of your own requests that is `pending` or `awaiting_code`.
+    It then reads `withdrawn`. A
     request our team has already decided, or one an end user made, answers
     `409` and is unchanged.
 

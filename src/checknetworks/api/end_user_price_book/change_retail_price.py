@@ -21,6 +21,7 @@ def _get_kwargs(
     item_id: UUID,
     *,
     body: ChangeRetailPriceBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -32,11 +33,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/retail/price-book/items/{item_id}".format(item_id=quote(str(item_id), safe=""),),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -125,6 +136,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ChangeRetailPriceBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[ChangeRetailPriceResponse200 | Error]:
@@ -138,6 +150,7 @@ def sync_detailed(
 
     Args:
         item_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ChangeRetailPriceBody):
 
@@ -153,6 +166,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         item_id=item_id,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -168,6 +182,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ChangeRetailPriceBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> ChangeRetailPriceResponse200 | Error | None:
@@ -181,6 +196,7 @@ def sync(
 
     Args:
         item_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ChangeRetailPriceBody):
 
@@ -197,6 +213,7 @@ def sync(
         item_id=item_id,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -206,6 +223,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: ChangeRetailPriceBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[ChangeRetailPriceResponse200 | Error]:
@@ -219,6 +237,7 @@ async def asyncio_detailed(
 
     Args:
         item_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ChangeRetailPriceBody):
 
@@ -234,6 +253,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         item_id=item_id,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -249,6 +269,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ChangeRetailPriceBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> ChangeRetailPriceResponse200 | Error | None:
@@ -262,6 +283,7 @@ async def asyncio(
 
     Args:
         item_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ChangeRetailPriceBody):
 
@@ -278,6 +300,7 @@ async def asyncio(
         item_id=item_id,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

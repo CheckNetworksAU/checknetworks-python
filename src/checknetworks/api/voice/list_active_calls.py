@@ -20,6 +20,7 @@ def _get_kwargs(
     trunk: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -33,6 +34,8 @@ def _get_kwargs(
     params["cursor"] = cursor
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -113,6 +116,7 @@ def sync_detailed(
     trunk: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListActiveCallsResponse200]:
     """ List Live Calls
@@ -122,7 +126,8 @@ def sync_detailed(
     Returns the calls up now on your trunks, oldest first. The trunk page of
     the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
-    A call to an emergency number (000, 112 or 106) is listed with
+    A call to an emergency number (000, 112 or 106, or 111 from a New
+    Zealand trunk) is listed with
     `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
@@ -132,6 +137,7 @@ def sync_detailed(
         trunk (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,6 +152,7 @@ def sync_detailed(
         trunk=trunk,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -161,6 +168,7 @@ def sync(
     trunk: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListActiveCallsResponse200 | None:
     """ List Live Calls
@@ -170,7 +178,8 @@ def sync(
     Returns the calls up now on your trunks, oldest first. The trunk page of
     the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
-    A call to an emergency number (000, 112 or 106) is listed with
+    A call to an emergency number (000, 112 or 106, or 111 from a New
+    Zealand trunk) is listed with
     `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
@@ -180,6 +189,7 @@ def sync(
         trunk (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,6 +205,7 @@ def sync(
 trunk=trunk,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -204,6 +215,7 @@ async def asyncio_detailed(
     trunk: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListActiveCallsResponse200]:
     """ List Live Calls
@@ -213,7 +225,8 @@ async def asyncio_detailed(
     Returns the calls up now on your trunks, oldest first. The trunk page of
     the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
-    A call to an emergency number (000, 112 or 106) is listed with
+    A call to an emergency number (000, 112 or 106, or 111 from a New
+    Zealand trunk) is listed with
     `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
@@ -223,6 +236,7 @@ async def asyncio_detailed(
         trunk (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,6 +251,7 @@ async def asyncio_detailed(
         trunk=trunk,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -252,6 +267,7 @@ async def asyncio(
     trunk: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListActiveCallsResponse200 | None:
     """ List Live Calls
@@ -261,7 +277,8 @@ async def asyncio(
     Returns the calls up now on your trunks, oldest first. The trunk page of
     the portal lists them under Concurrency. Filter to one trunk with `trunk`.
 
-    A call to an emergency number (000, 112 or 106) is listed with
+    A call to an emergency number (000, 112 or 106, or 111 from a New
+    Zealand trunk) is listed with
     `emergency: true`. It is never hung up. `POST /voice/calls/{callId}/hangup`
     refuses it with `422 emergency_call`.
 
@@ -271,6 +288,7 @@ async def asyncio(
         trunk (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -286,5 +304,6 @@ async def asyncio(
 trunk=trunk,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )).parsed

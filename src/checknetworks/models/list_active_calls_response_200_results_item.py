@@ -32,7 +32,8 @@ class ListActiveCallsResponse200ResultsItem:
     """ 
         Attributes:
             call_id (str | Unset): The call's id; hang it up with `POST /voice/calls/{callId}/hangup`.
-            trunk (None | str | Unset): The sipUsername of the trunk the call is on.
+            trunk (None | str | Unset): The sipUsername of the trunk the call is on, a Teams Direct Routing service's
+                `label` or a Voice API application's `id`.
             direction (ListActiveCallsResponse200ResultsItemDirectionType1 |
                 ListActiveCallsResponse200ResultsItemDirectionType2Type1 |
                 ListActiveCallsResponse200ResultsItemDirectionType3Type1 | None | Unset):

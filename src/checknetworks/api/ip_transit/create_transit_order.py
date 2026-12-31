@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateTransitOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/transit/orders",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTransitOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTransitOrderResponse201 | Error]:
@@ -172,6 +181,7 @@ def sync_detailed(
     and the reason. That covers its credit or an onboarding check.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTransitOrderBody):
 
@@ -186,6 +196,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -200,6 +211,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateTransitOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTransitOrderResponse201 | Error | None:
@@ -250,6 +262,7 @@ def sync(
     and the reason. That covers its credit or an onboarding check.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTransitOrderBody):
 
@@ -265,6 +278,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -273,6 +287,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTransitOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTransitOrderResponse201 | Error]:
@@ -323,6 +338,7 @@ async def asyncio_detailed(
     and the reason. That covers its credit or an onboarding check.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTransitOrderBody):
 
@@ -337,6 +353,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -351,6 +368,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateTransitOrderBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTransitOrderResponse201 | Error | None:
@@ -401,6 +419,7 @@ async def asyncio(
     and the reason. That covers its credit or an onboarding check.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTransitOrderBody):
 
@@ -416,6 +435,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

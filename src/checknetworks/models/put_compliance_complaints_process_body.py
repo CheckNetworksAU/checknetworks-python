@@ -32,6 +32,10 @@ class PutComplianceComplaintsProcessBody:
             contact_postal_address (None | str | Unset):
             hours (None | str | Unset):
             outage_procedures_url (None | str | Unset):
+            outage_updates (None | str | Unset):
+            outage_information (None | str | Unset):
+            outage_remedies (None | str | Unset):
+            outage_bulk_offer (None | str | Unset):
      """
 
     process_summary: None | str | Unset = UNSET
@@ -42,6 +46,10 @@ class PutComplianceComplaintsProcessBody:
     contact_postal_address: None | str | Unset = UNSET
     hours: None | str | Unset = UNSET
     outage_procedures_url: None | str | Unset = UNSET
+    outage_updates: None | str | Unset = UNSET
+    outage_information: None | str | Unset = UNSET
+    outage_remedies: None | str | Unset = UNSET
+    outage_bulk_offer: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -97,6 +105,30 @@ class PutComplianceComplaintsProcessBody:
         else:
             outage_procedures_url = self.outage_procedures_url
 
+        outage_updates: None | str | Unset
+        if isinstance(self.outage_updates, Unset):
+            outage_updates = UNSET
+        else:
+            outage_updates = self.outage_updates
+
+        outage_information: None | str | Unset
+        if isinstance(self.outage_information, Unset):
+            outage_information = UNSET
+        else:
+            outage_information = self.outage_information
+
+        outage_remedies: None | str | Unset
+        if isinstance(self.outage_remedies, Unset):
+            outage_remedies = UNSET
+        else:
+            outage_remedies = self.outage_remedies
+
+        outage_bulk_offer: None | str | Unset
+        if isinstance(self.outage_bulk_offer, Unset):
+            outage_bulk_offer = UNSET
+        else:
+            outage_bulk_offer = self.outage_bulk_offer
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -118,6 +150,14 @@ class PutComplianceComplaintsProcessBody:
             field_dict["hours"] = hours
         if outage_procedures_url is not UNSET:
             field_dict["outageProceduresUrl"] = outage_procedures_url
+        if outage_updates is not UNSET:
+            field_dict["outageUpdates"] = outage_updates
+        if outage_information is not UNSET:
+            field_dict["outageInformation"] = outage_information
+        if outage_remedies is not UNSET:
+            field_dict["outageRemedies"] = outage_remedies
+        if outage_bulk_offer is not UNSET:
+            field_dict["outageBulkOffer"] = outage_bulk_offer
 
         return field_dict
 
@@ -206,6 +246,46 @@ class PutComplianceComplaintsProcessBody:
         outage_procedures_url = _parse_outage_procedures_url(d.pop("outageProceduresUrl", UNSET))
 
 
+        def _parse_outage_updates(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_updates = _parse_outage_updates(d.pop("outageUpdates", UNSET))
+
+
+        def _parse_outage_information(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_information = _parse_outage_information(d.pop("outageInformation", UNSET))
+
+
+        def _parse_outage_remedies(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_remedies = _parse_outage_remedies(d.pop("outageRemedies", UNSET))
+
+
+        def _parse_outage_bulk_offer(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        outage_bulk_offer = _parse_outage_bulk_offer(d.pop("outageBulkOffer", UNSET))
+
+
         put_compliance_complaints_process_body = cls(
             process_summary=process_summary,
             outage_process_summary=outage_process_summary,
@@ -215,6 +295,10 @@ class PutComplianceComplaintsProcessBody:
             contact_postal_address=contact_postal_address,
             hours=hours,
             outage_procedures_url=outage_procedures_url,
+            outage_updates=outage_updates,
+            outage_information=outage_information,
+            outage_remedies=outage_remedies,
+            outage_bulk_offer=outage_bulk_offer,
         )
 
 

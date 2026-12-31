@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.emergency_address import EmergencyAddress
 from ...models.error import Error
+from ...models.update_emergency_address_body import UpdateEmergencyAddressBody
 from ...models.update_emergency_address_response_200 import UpdateEmergencyAddressResponse200
 from ...types import UNSET, Unset
 from typing import cast
@@ -20,7 +20,7 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
-    body: EmergencyAddress,
+    body: UpdateEmergencyAddressBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -124,7 +124,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: EmergencyAddress,
+    body: UpdateEmergencyAddressBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateEmergencyAddressResponse200]:
@@ -137,14 +137,14 @@ def sync_detailed(
     this address, we lodge the change with the emergency register for each of
     them.
 
+    A change to the service address can put an Australian geographic number
+    listed here outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services get for a number, with the
-            customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing. Every Australian number needs one linked before it can be
-            routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. The fields and their lengths are the IPND's own.
+        body (UpdateEmergencyAddressBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,7 +172,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: EmergencyAddress,
+    body: UpdateEmergencyAddressBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateEmergencyAddressResponse200 | None:
@@ -185,14 +185,14 @@ def sync(
     this address, we lodge the change with the emergency register for each of
     them.
 
+    A change to the service address can put an Australian geographic number
+    listed here outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services get for a number, with the
-            customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing. Every Australian number needs one linked before it can be
-            routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. The fields and their lengths are the IPND's own.
+        body (UpdateEmergencyAddressBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,7 +215,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: EmergencyAddress,
+    body: UpdateEmergencyAddressBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateEmergencyAddressResponse200]:
@@ -228,14 +228,14 @@ async def asyncio_detailed(
     this address, we lodge the change with the emergency register for each of
     them.
 
+    A change to the service address can put an Australian geographic number
+    listed here outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services get for a number, with the
-            customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing. Every Australian number needs one linked before it can be
-            routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. The fields and their lengths are the IPND's own.
+        body (UpdateEmergencyAddressBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -263,7 +263,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-    body: EmergencyAddress,
+    body: UpdateEmergencyAddressBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateEmergencyAddressResponse200 | None:
@@ -276,14 +276,14 @@ async def asyncio(
     this address, we lodge the change with the emergency register for each of
     them.
 
+    A change to the service address can put an Australian geographic number
+    listed here outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`.
+
     Args:
         id (UUID):
         idempotency_key (str | Unset):
-        body (EmergencyAddress): The address emergency services get for a number, with the
-            customer it is listed under. In Australia this is the number's IPND (Integrated Public
-            Number Database) listing. Every Australian number needs one linked before it can be
-            routed. Link a number to an address with `emergencyAddressId` on `PATCH
-            /numbers/{number}`. The fields and their lengths are the IPND's own.
+        body (UpdateEmergencyAddressBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

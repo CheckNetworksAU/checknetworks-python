@@ -39,8 +39,9 @@ class DataServiceQualification:
             resources (list[DataServiceQualificationResourcesItem]): The in-ground access resources a service can be
                 provisioned on. These are NTD and OTD ports and copper pairs. Empty when the technology needs no resource pick,
                 such as a new-install fibre premises.
-            available_plans (list[DataServiceQualificationAvailablePlansItem]): The bandwidth products the carrier sells at
-                the premises. These are the SKUs the order endpoints accept. Empty when the lookup is unavailable.
+            available_plans (list[DataServiceQualificationAvailablePlansItem]): The plans you can order at the premises.
+                These are the SKUs the order endpoints accept there, so a plan the carrier sells but we can't supply at this
+                address is left out. Empty when the lookup is unavailable.
 
                 A key that also holds `billing:read` gets each plan's price: `currency`, `monthly*`, `setup*`, `termMonths` and
                 `discount`. They are your prices, from your own price books as we bill them, the same as the plan's row on `GET

@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     end_user: str,
     *,
+    end_user_requested: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/end-users/{end_user}/archive".format(end_user=quote(str(end_user), safe=""),),
+        "params": params,
     }
 
 
@@ -119,6 +127,7 @@ def sync_detailed(
     end_user: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[ArchiveEndUserResponse200 | ArchiveEndUserResponse409 | Error]:
@@ -129,11 +138,14 @@ def sync_detailed(
     Archives a former end user. Their history stays, and their sign-in to
     the end-user portal is closed. You can archive only when nothing is
     live or owed. A live service, an open order, or a balance either way
-    answers 409, with each reason in `error.blockers`. A suspension Check
-    Networks placed also answers 409.
+    answers 409, with each reason in `error.blockers`. So does an end user
+    who can be archived right now only if they asked for it: send
+    `endUserRequested=true` when they did. A suspension Check Networks
+    placed also answers 409.
 
     Args:
         end_user (str):
+        end_user_requested (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
 
     Raises:
@@ -147,6 +159,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         end_user=end_user,
+end_user_requested=end_user_requested,
 idempotency_key=idempotency_key,
 
     )
@@ -161,6 +174,7 @@ def sync(
     end_user: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> ArchiveEndUserResponse200 | ArchiveEndUserResponse409 | Error | None:
@@ -171,11 +185,14 @@ def sync(
     Archives a former end user. Their history stays, and their sign-in to
     the end-user portal is closed. You can archive only when nothing is
     live or owed. A live service, an open order, or a balance either way
-    answers 409, with each reason in `error.blockers`. A suspension Check
-    Networks placed also answers 409.
+    answers 409, with each reason in `error.blockers`. So does an end user
+    who can be archived right now only if they asked for it: send
+    `endUserRequested=true` when they did. A suspension Check Networks
+    placed also answers 409.
 
     Args:
         end_user (str):
+        end_user_requested (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
 
     Raises:
@@ -190,6 +207,7 @@ def sync(
     return sync_detailed(
         end_user=end_user,
 client=client,
+end_user_requested=end_user_requested,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -198,6 +216,7 @@ async def asyncio_detailed(
     end_user: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[ArchiveEndUserResponse200 | ArchiveEndUserResponse409 | Error]:
@@ -208,11 +227,14 @@ async def asyncio_detailed(
     Archives a former end user. Their history stays, and their sign-in to
     the end-user portal is closed. You can archive only when nothing is
     live or owed. A live service, an open order, or a balance either way
-    answers 409, with each reason in `error.blockers`. A suspension Check
-    Networks placed also answers 409.
+    answers 409, with each reason in `error.blockers`. So does an end user
+    who can be archived right now only if they asked for it: send
+    `endUserRequested=true` when they did. A suspension Check Networks
+    placed also answers 409.
 
     Args:
         end_user (str):
+        end_user_requested (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
 
     Raises:
@@ -226,6 +248,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         end_user=end_user,
+end_user_requested=end_user_requested,
 idempotency_key=idempotency_key,
 
     )
@@ -240,6 +263,7 @@ async def asyncio(
     end_user: str,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
     idempotency_key: str | Unset = UNSET,
 
 ) -> ArchiveEndUserResponse200 | ArchiveEndUserResponse409 | Error | None:
@@ -250,11 +274,14 @@ async def asyncio(
     Archives a former end user. Their history stays, and their sign-in to
     the end-user portal is closed. You can archive only when nothing is
     live or owed. A live service, an open order, or a balance either way
-    answers 409, with each reason in `error.blockers`. A suspension Check
-    Networks placed also answers 409.
+    answers 409, with each reason in `error.blockers`. So does an end user
+    who can be archived right now only if they asked for it: send
+    `endUserRequested=true` when they did. A suspension Check Networks
+    placed also answers 409.
 
     Args:
         end_user (str):
+        end_user_requested (bool | Unset):  Default: False.
         idempotency_key (str | Unset):
 
     Raises:
@@ -269,6 +296,7 @@ async def asyncio(
     return (await asyncio_detailed(
         end_user=end_user,
 client=client,
+end_user_requested=end_user_requested,
 idempotency_key=idempotency_key,
 
     )).parsed

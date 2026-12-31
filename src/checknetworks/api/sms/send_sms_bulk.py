@@ -158,7 +158,8 @@ def sync_detailed(
 
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
-    Nothing is sent.
+    A sender of yours on the Do Not Carry List is refused with
+    `sender_do_not_carry`. Nothing is sent.
 
     An account at its credit limit is refused the same way, with a `403`
     whose `code` is `credit_limit_reached`, and nothing is sent. If the
@@ -248,7 +249,8 @@ def sync(
 
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
-    Nothing is sent.
+    A sender of yours on the Do Not Carry List is refused with
+    `sender_do_not_carry`. Nothing is sent.
 
     An account at its credit limit is refused the same way, with a `403`
     whose `code` is `credit_limit_reached`, and nothing is sent. If the
@@ -333,7 +335,8 @@ async def asyncio_detailed(
 
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
-    Nothing is sent.
+    A sender of yours on the Do Not Carry List is refused with
+    `sender_do_not_carry`. Nothing is sent.
 
     An account at its credit limit is refused the same way, with a `403`
     whose `code` is `credit_limit_reached`, and nothing is sent. If the
@@ -423,7 +426,8 @@ async def asyncio(
 
     The sender is the same for every number. An unapproved sender is refused
     as on `POST /sms`, with a `403` whose `code` is `sender_not_approved`.
-    Nothing is sent.
+    A sender of yours on the Do Not Carry List is refused with
+    `sender_do_not_carry`. Nothing is sent.
 
     An account at its credit limit is refused the same way, with a `403`
     whose `code` is `credit_limit_reached`, and nothing is sent. If the

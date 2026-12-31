@@ -16,6 +16,7 @@ if TYPE_CHECKING:
   from ..models.tickets_summary_by_priority import TicketsSummaryByPriority
   from ..models.tickets_summary_by_status import TicketsSummaryByStatus
   from ..models.tickets_summary_csat import TicketsSummaryCsat
+  from ..models.tickets_summary_first_contact import TicketsSummaryFirstContact
   from ..models.tickets_summary_volume_by_month_item import TicketsSummaryVolumeByMonthItem
 
 
@@ -36,6 +37,7 @@ class TicketsSummary:
             total (int): Tickets raised in the range.
             open_ (int): Of those, the ones still `open` or `pending`.
             complaints (int): Of those, the complaints.
+            inaccurate_sales (int): Of the complaints, the ones marked as inaccurate information at sale.
             by_status (TicketsSummaryByStatus): Tickets by status, every status listed, zeros included. Example: {'open': 4,
                 'pending': 1, 'resolved': 12, 'closed': 3}.
             by_priority (TicketsSummaryByPriority): Tickets by priority, every priority listed, zeros included. Example:
@@ -53,6 +55,9 @@ class TicketsSummary:
             average_resolution_minutes (int | None): The average minutes from raising a ticket to its resolution, over the
                 resolved ones.
             csat (TicketsSummaryCsat):
+            first_contact (TicketsSummaryFirstContact): Your end users' enquiries that were resolved at first contact: with
+                one reply, and never reopened. One resolved with no reply on it counts by its `resolvedAtFirstContact`, and is
+                left out when that is null. Complaints, and `technical` and `life_threatening` tickets, are not counted.
      """
 
     from_: datetime.date
@@ -60,6 +65,7 @@ class TicketsSummary:
     total: int
     open_: int
     complaints: int
+    inaccurate_sales: int
     by_status: TicketsSummaryByStatus
     by_priority: TicketsSummaryByPriority
     by_category: TicketsSummaryByCategory
@@ -69,6 +75,7 @@ class TicketsSummary:
     average_first_response_minutes: int | None
     average_resolution_minutes: int | None
     csat: TicketsSummaryCsat
+    first_contact: TicketsSummaryFirstContact
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -80,6 +87,7 @@ class TicketsSummary:
         from ..models.tickets_summary_by_priority import TicketsSummaryByPriority # noqa: PLC0415
         from ..models.tickets_summary_by_status import TicketsSummaryByStatus # noqa: PLC0415
         from ..models.tickets_summary_csat import TicketsSummaryCsat # noqa: PLC0415
+        from ..models.tickets_summary_first_contact import TicketsSummaryFirstContact # noqa: PLC0415
         from ..models.tickets_summary_volume_by_month_item import TicketsSummaryVolumeByMonthItem # noqa: PLC0415
         from_ = self.from_.isoformat()
 
@@ -90,6 +98,8 @@ class TicketsSummary:
         open_ = self.open_
 
         complaints = self.complaints
+
+        inaccurate_sales = self.inaccurate_sales
 
         by_status = self.by_status.to_dict()
 
@@ -118,6 +128,8 @@ class TicketsSummary:
 
         csat = self.csat.to_dict()
 
+        first_contact = self.first_contact.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -127,6 +139,7 @@ class TicketsSummary:
             "total": total,
             "open": open_,
             "complaints": complaints,
+            "inaccurateSales": inaccurate_sales,
             "byStatus": by_status,
             "byPriority": by_priority,
             "byCategory": by_category,
@@ -136,6 +149,7 @@ class TicketsSummary:
             "averageFirstResponseMinutes": average_first_response_minutes,
             "averageResolutionMinutes": average_resolution_minutes,
             "csat": csat,
+            "firstContact": first_contact,
         })
 
         return field_dict
@@ -148,6 +162,7 @@ class TicketsSummary:
         from ..models.tickets_summary_by_priority import TicketsSummaryByPriority # noqa: PLC0415
         from ..models.tickets_summary_by_status import TicketsSummaryByStatus # noqa: PLC0415
         from ..models.tickets_summary_csat import TicketsSummaryCsat # noqa: PLC0415
+        from ..models.tickets_summary_first_contact import TicketsSummaryFirstContact # noqa: PLC0415
         from ..models.tickets_summary_volume_by_month_item import TicketsSummaryVolumeByMonthItem # noqa: PLC0415
         d = dict(src_dict)
         from_ = datetime.date.fromisoformat(d.pop("from"))
@@ -165,6 +180,8 @@ class TicketsSummary:
         open_ = d.pop("open")
 
         complaints = d.pop("complaints")
+
+        inaccurate_sales = d.pop("inaccurateSales")
 
         by_status = TicketsSummaryByStatus.from_dict(d.pop("byStatus"))
 
@@ -228,12 +245,18 @@ class TicketsSummary:
 
 
 
+        first_contact = TicketsSummaryFirstContact.from_dict(d.pop("firstContact"))
+
+
+
+
         tickets_summary = cls(
             from_=from_,
             to=to,
             total=total,
             open_=open_,
             complaints=complaints,
+            inaccurate_sales=inaccurate_sales,
             by_status=by_status,
             by_priority=by_priority,
             by_category=by_category,
@@ -243,6 +266,7 @@ class TicketsSummary:
             average_first_response_minutes=average_first_response_minutes,
             average_resolution_minutes=average_resolution_minutes,
             csat=csat,
+            first_contact=first_contact,
         )
 
 

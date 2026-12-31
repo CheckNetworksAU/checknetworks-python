@@ -10,22 +10,36 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.list_retail_plan_base_cards_response_200 import ListRetailPlanBaseCardsResponse200
+from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
-    
+    *,
+    brand: UUID | Unset = UNSET,
+
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/retail/plans/base-cards",
+        "params": params,
     }
 
 
@@ -61,6 +75,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_404
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
@@ -101,6 +122,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | ListRetailPlanBaseCardsResponse200]:
     """ List Base Cards
@@ -112,6 +134,9 @@ def sync_detailed(
     as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
+    Args:
+        brand (UUID | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
@@ -122,7 +147,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = client.get_httpx_client().request(
@@ -134,6 +160,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | ListRetailPlanBaseCardsResponse200 | None:
     """ List Base Cards
@@ -144,6 +171,9 @@ def sync(
     They are your own plans and the cards you are billed on. Pass one's `id`
     as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,12 +186,14 @@ def sync(
 
     return sync_detailed(
         client=client,
+brand=brand,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | ListRetailPlanBaseCardsResponse200]:
     """ List Base Cards
@@ -173,6 +205,9 @@ async def asyncio_detailed(
     as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
 
+    Args:
+        brand (UUID | Unset):
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
@@ -183,7 +218,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -195,6 +231,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | ListRetailPlanBaseCardsResponse200 | None:
     """ List Base Cards
@@ -205,6 +242,9 @@ async def asyncio(
     They are your own plans and the cards you are billed on. Pass one's `id`
     as `baseCardId` to
     [Create a Call Plan](#tag/End-User-Call-Plans/operation/create_retail_plan).
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,5 +257,6 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+brand=brand,
 
     )).parsed

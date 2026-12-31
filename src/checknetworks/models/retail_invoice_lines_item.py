@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 
@@ -25,6 +26,7 @@ T = TypeVar("T", bound="RetailInvoiceLinesItem")
 class RetailInvoiceLinesItem:
     """ 
         Attributes:
+            id (UUID | Unset): The line's public id, for a dispute's `invoiceLineId`.
             description (str | Unset):
             service_type (None | str | Unset):
             quantity (float | str | Unset):
@@ -36,6 +38,7 @@ class RetailInvoiceLinesItem:
             service_period_end (datetime.date | None | Unset):
      """
 
+    id: UUID | Unset = UNSET
     description: str | Unset = UNSET
     service_type: None | str | Unset = UNSET
     quantity: float | str | Unset = UNSET
@@ -52,6 +55,10 @@ class RetailInvoiceLinesItem:
 
 
     def to_dict(self) -> dict[str, Any]:
+        id: str | Unset = UNSET
+        if not isinstance(self.id, Unset):
+            id = str(self.id)
+
         description = self.description
 
         service_type: None | str | Unset
@@ -95,6 +102,8 @@ class RetailInvoiceLinesItem:
         field_dict.update(self.additional_properties)
         field_dict.update({
         })
+        if id is not UNSET:
+            field_dict["id"] = id
         if description is not UNSET:
             field_dict["description"] = description
         if service_type is not UNSET:
@@ -121,6 +130,16 @@ class RetailInvoiceLinesItem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        _id = d.pop("id", UNSET)
+        id: UUID | Unset
+        if isinstance(_id,  Unset):
+            id = UNSET
+        else:
+            id = UUID(_id)
+
+
+
+
         description = d.pop("description", UNSET)
 
         def _parse_service_type(data: object) -> None | str | Unset:
@@ -190,6 +209,7 @@ class RetailInvoiceLinesItem:
 
 
         retail_invoice_lines_item = cls(
+            id=id,
             description=description,
             service_type=service_type,
             quantity=quantity,

@@ -145,14 +145,17 @@ def sync_detailed(
       `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
-      the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused with 422.
+      the end user's contacts, a change to `email`, `phone`, `billingEmail` or
+      any `altContact` or `billingContact` field is refused with 422.
     - **Archived** end users are not changed. The call answers 409. Restore
       them first.
     - **Time zone**: we cut their bills on `timezone`, and their portal
       shows times in it. A change applies from their next billing period.
       The period already open keeps the zone it started in. Null is your
       zone.
+    - **Brand**: an end user with no brand can be given their first one,
+      once. Their services and logins go with them, and they get that
+      brand's welcome email. A second brand is refused with 422.
 
     Args:
         end_user (str):
@@ -200,14 +203,17 @@ def sync(
       `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
-      the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused with 422.
+      the end user's contacts, a change to `email`, `phone`, `billingEmail` or
+      any `altContact` or `billingContact` field is refused with 422.
     - **Archived** end users are not changed. The call answers 409. Restore
       them first.
     - **Time zone**: we cut their bills on `timezone`, and their portal
       shows times in it. A change applies from their next billing period.
       The period already open keeps the zone it started in. Null is your
       zone.
+    - **Brand**: an end user with no brand can be given their first one,
+      once. Their services and logins go with them, and they get that
+      brand's welcome email. A second brand is refused with 422.
 
     Args:
         end_user (str):
@@ -250,14 +256,17 @@ async def asyncio_detailed(
       `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
-      the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused with 422.
+      the end user's contacts, a change to `email`, `phone`, `billingEmail` or
+      any `altContact` or `billingContact` field is refused with 422.
     - **Archived** end users are not changed. The call answers 409. Restore
       them first.
     - **Time zone**: we cut their bills on `timezone`, and their portal
       shows times in it. A change applies from their next billing period.
       The period already open keeps the zone it started in. Null is your
       zone.
+    - **Brand**: an end user with no brand can be given their first one,
+      once. Their services and logins go with them, and they get that
+      brand's welcome email. A second brand is refused with 422.
 
     Args:
         end_user (str):
@@ -305,14 +314,17 @@ async def asyncio(
       `PATCH /end-users/{endUser}/addresses`. That call also updates the
       emergency services (IPND) record of their numbers.
     - **Masked contacts**: while a family violence safety record withholds
-      the end user's contacts, a change to `email`, `phone`, `billingEmail`,
-      `altContactName` or `altContactPhone` is refused with 422.
+      the end user's contacts, a change to `email`, `phone`, `billingEmail` or
+      any `altContact` or `billingContact` field is refused with 422.
     - **Archived** end users are not changed. The call answers 409. Restore
       them first.
     - **Time zone**: we cut their bills on `timezone`, and their portal
       shows times in it. A change applies from their next billing period.
       The period already open keeps the zone it started in. Null is your
       zone.
+    - **Brand**: an end user with no brand can be given their first one,
+      once. Their services and logins go with them, and they get that
+      brand's welcome email. A second brand is refused with 422.
 
     Args:
         end_user (str):

@@ -14,6 +14,7 @@ from ..models.retail_credit_note_type import check_retail_credit_note_type
 from ..models.retail_credit_note_type import RetailCreditNoteType
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -42,6 +43,8 @@ class RetailCreditNote:
             total_gst (str):
             total_inc_gst (str):  Example: 10.00.
             currency (str):  Example: AUD.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             reason (None | str | Unset):
             invoice_id (None | str | Unset): The end-user invoice it corrects.
             invoice_number (None | str | Unset):
@@ -58,6 +61,7 @@ class RetailCreditNote:
     total_gst: str
     total_inc_gst: str
     currency: str
+    brand: None | Unset | UUID = UNSET
     reason: None | str | Unset = UNSET
     invoice_id: None | str | Unset = UNSET
     invoice_number: None | str | Unset = UNSET
@@ -88,6 +92,14 @@ class RetailCreditNote:
         total_inc_gst = self.total_inc_gst
 
         currency = self.currency
+
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
 
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
@@ -138,6 +150,8 @@ class RetailCreditNote:
             "totalIncGst": total_inc_gst,
             "currency": currency,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if reason is not UNSET:
             field_dict["reason"] = reason
         if invoice_id is not UNSET:
@@ -180,6 +194,26 @@ class RetailCreditNote:
         total_inc_gst = d.pop("totalIncGst")
 
         currency = d.pop("currency")
+
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
 
         def _parse_reason(data: object) -> None | str | Unset:
             if data is None:
@@ -253,6 +287,7 @@ class RetailCreditNote:
             total_gst=total_gst,
             total_inc_gst=total_inc_gst,
             currency=currency,
+            brand=brand,
             reason=reason,
             invoice_id=invoice_id,
             invoice_number=invoice_number,

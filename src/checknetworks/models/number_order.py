@@ -16,6 +16,7 @@ from ..models.number_order_status import check_number_order_status
 from ..models.number_order_status import NumberOrderStatus
 from ..models.number_order_type import check_number_order_type
 from ..models.number_order_type import NumberOrderType
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
@@ -23,6 +24,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.metadata import Metadata
   from ..models.number_order_numbers_item import NumberOrderNumbersItem
+  from ..models.sms_delivery import SmsDelivery
 
 
 
@@ -50,10 +52,14 @@ class NumberOrder:
                 set their route.
             trunk (None | str): The `sipUsername` of the trunk the numbers go on. Null for a spare order. Example: acme-
                 main.
-            emergency_address_id (None | UUID): The emergency address the numbers are listed at; null for a spare order.
+            emergency_address_id (None | UUID): The emergency address the numbers are listed at; null for a spare order. For
+                a New Zealand 0800 or 0508 number, the service address sent with the order, kept but never given to emergency
+                services, or null.
             route_type (NumberOrderRouteType): Where the order said calls go. `trunk` rings the trunk. `redirect` forwards
                 to `routeTarget`. `sip_address` sends to a SIP URI. A spare order is `disconnected`.
             route_target (None | str): The trunk's `sipUsername`, the forward number or the SIP URI; null when spare.
+            sms_delivery (None | SmsDelivery): Where a `mobile` order said inbound SMS go once the number is live. From then
+                on, `GET /numbers/{number}` has the number's own. Null for any other type.
             bundle (None | UUID): The bundle the order is in, when it was placed in one.
             end_user (None | str): The end user the numbers are for, by its public number: the one the order named in
                 `endUser`, else the trunk's. Null when they are your own. Example: 100042.
@@ -69,6 +75,8 @@ class NumberOrder:
                 Empty until then.
             created_at (datetime.datetime | None):
             updated_at (datetime.datetime | None):
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
      """
 
     id: UUID
@@ -81,6 +89,7 @@ class NumberOrder:
     emergency_address_id: None | UUID
     route_type: NumberOrderRouteType
     route_target: None | str
+    sms_delivery: None | SmsDelivery
     bundle: None | UUID
     end_user: None | str
     external_ref: None | str
@@ -89,6 +98,7 @@ class NumberOrder:
     numbers: list[NumberOrderNumbersItem]
     created_at: datetime.datetime | None
     updated_at: datetime.datetime | None
+    brand: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -98,6 +108,7 @@ class NumberOrder:
     def to_dict(self) -> dict[str, Any]:
         from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.number_order_numbers_item import NumberOrderNumbersItem # noqa: PLC0415
+        from ..models.sms_delivery import SmsDelivery # noqa: PLC0415
         id = str(self.id)
 
         status: str = self.status
@@ -124,6 +135,12 @@ class NumberOrder:
 
         route_target: None | str
         route_target = self.route_target
+
+        sms_delivery: dict[str, Any] | None
+        if isinstance(self.sms_delivery, SmsDelivery):
+            sms_delivery = self.sms_delivery.to_dict()
+        else:
+            sms_delivery = self.sms_delivery
 
         bundle: None | str
         if isinstance(self.bundle, UUID):
@@ -161,6 +178,14 @@ class NumberOrder:
         else:
             updated_at = self.updated_at
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -175,6 +200,7 @@ class NumberOrder:
             "emergencyAddressId": emergency_address_id,
             "routeType": route_type,
             "routeTarget": route_target,
+            "smsDelivery": sms_delivery,
             "bundle": bundle,
             "endUser": end_user,
             "externalRef": external_ref,
@@ -184,6 +210,8 @@ class NumberOrder:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
 
         return field_dict
 
@@ -193,6 +221,7 @@ class NumberOrder:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.metadata import Metadata # noqa: PLC0415
         from ..models.number_order_numbers_item import NumberOrderNumbersItem # noqa: PLC0415
+        from ..models.sms_delivery import SmsDelivery # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -261,6 +290,24 @@ class NumberOrder:
             return cast(None | str, data)
 
         route_target = _parse_route_target(d.pop("routeTarget"))
+
+
+        def _parse_sms_delivery(data: object) -> None | SmsDelivery:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sms_delivery_type_0 = SmsDelivery.from_dict(data)
+
+
+
+                return sms_delivery_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmsDelivery, data)
+
+        sms_delivery = _parse_sms_delivery(d.pop("smsDelivery"))
 
 
         def _parse_bundle(data: object) -> None | UUID:
@@ -356,6 +403,26 @@ class NumberOrder:
         updated_at = _parse_updated_at(d.pop("updatedAt"))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         number_order = cls(
             id=id,
             status=status,
@@ -367,6 +434,7 @@ class NumberOrder:
             emergency_address_id=emergency_address_id,
             route_type=route_type,
             route_target=route_target,
+            sms_delivery=sms_delivery,
             bundle=bundle,
             end_user=end_user,
             external_ref=external_ref,
@@ -375,6 +443,7 @@ class NumberOrder:
             numbers=numbers,
             created_at=created_at,
             updated_at=updated_at,
+            brand=brand,
         )
 
 

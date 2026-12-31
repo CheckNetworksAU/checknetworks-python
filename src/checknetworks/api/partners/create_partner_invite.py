@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreatePartnerInviteBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/partners/invites",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreatePartnerInviteBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePartnerInviteResponse201 | Error]:
@@ -137,7 +146,12 @@ def sync_detailed(
     ids on your retail price book. An unknown one answers `422`. So does an
     email that already has a login on your account, or an open invitation.
 
+    `brands` limits the partner to some of your brands. Leave it out and they
+    have every brand. An end user of a brand the partner does not have answers
+    `422`.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreatePartnerInviteBody):
 
@@ -152,6 +166,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -166,6 +181,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreatePartnerInviteBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePartnerInviteResponse201 | Error | None:
@@ -181,7 +197,12 @@ def sync(
     ids on your retail price book. An unknown one answers `422`. So does an
     email that already has a login on your account, or an open invitation.
 
+    `brands` limits the partner to some of your brands. Leave it out and they
+    have every brand. An end user of a brand the partner does not have answers
+    `422`.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreatePartnerInviteBody):
 
@@ -197,6 +218,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -205,6 +227,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreatePartnerInviteBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePartnerInviteResponse201 | Error]:
@@ -220,7 +243,12 @@ async def asyncio_detailed(
     ids on your retail price book. An unknown one answers `422`. So does an
     email that already has a login on your account, or an open invitation.
 
+    `brands` limits the partner to some of your brands. Leave it out and they
+    have every brand. An end user of a brand the partner does not have answers
+    `422`.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreatePartnerInviteBody):
 
@@ -235,6 +263,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -249,6 +278,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreatePartnerInviteBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePartnerInviteResponse201 | Error | None:
@@ -264,7 +294,12 @@ async def asyncio(
     ids on your retail price book. An unknown one answers `422`. So does an
     email that already has a login on your account, or an open invitation.
 
+    `brands` limits the partner to some of your brands. Leave it out and they
+    have every brand. An end user of a brand the partner does not have answers
+    `422`.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreatePartnerInviteBody):
 
@@ -280,6 +315,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

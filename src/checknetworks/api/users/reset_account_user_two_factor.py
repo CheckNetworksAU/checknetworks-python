@@ -18,6 +18,7 @@ from typing import cast
 def _get_kwargs(
     user_id: str,
     *,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -29,11 +30,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/account/users/{user_id}/two-factor-reset".format(user_id=quote(str(user_id), safe=""),),
+        "params": params,
     }
 
 
@@ -70,6 +78,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_404
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
@@ -111,6 +126,7 @@ def sync_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ResetAccountUserTwoFactorResponse200]:
@@ -126,8 +142,13 @@ def sync_detailed(
     with `owner_protected`. Another Owner resets it in the portal. `reset` is
     `false` when the user had no second factor.
 
+    With `brand`, it resets only someone whose brands are all that one.
+    Someone who works on other brands too answers `422`, as they sign in to
+    all of them with the same second factor.
+
     Args:
         user_id (str):
+        brand (str | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -141,6 +162,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         user_id=user_id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -155,6 +177,7 @@ def sync(
     user_id: str,
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ResetAccountUserTwoFactorResponse200 | None:
@@ -170,8 +193,13 @@ def sync(
     with `owner_protected`. Another Owner resets it in the portal. `reset` is
     `false` when the user had no second factor.
 
+    With `brand`, it resets only someone whose brands are all that one.
+    Someone who works on other brands too answers `422`, as they sign in to
+    all of them with the same second factor.
+
     Args:
         user_id (str):
+        brand (str | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -186,6 +214,7 @@ def sync(
     return sync_detailed(
         user_id=user_id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -194,6 +223,7 @@ async def asyncio_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ResetAccountUserTwoFactorResponse200]:
@@ -209,8 +239,13 @@ async def asyncio_detailed(
     with `owner_protected`. Another Owner resets it in the portal. `reset` is
     `false` when the user had no second factor.
 
+    With `brand`, it resets only someone whose brands are all that one.
+    Someone who works on other brands too answers `422`, as they sign in to
+    all of them with the same second factor.
+
     Args:
         user_id (str):
+        brand (str | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -224,6 +259,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         user_id=user_id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -238,6 +274,7 @@ async def asyncio(
     user_id: str,
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ResetAccountUserTwoFactorResponse200 | None:
@@ -253,8 +290,13 @@ async def asyncio(
     with `owner_protected`. Another Owner resets it in the portal. `reset` is
     `false` when the user had no second factor.
 
+    With `brand`, it resets only someone whose brands are all that one.
+    Someone who works on other brands too answers `422`, as they sign in to
+    all of them with the same second factor.
+
     Args:
         user_id (str):
+        brand (str | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -269,6 +311,7 @@ async def asyncio(
     return (await asyncio_detailed(
         user_id=user_id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

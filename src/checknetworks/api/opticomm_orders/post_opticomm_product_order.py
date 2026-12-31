@@ -20,6 +20,8 @@ from typing import cast
 def _get_kwargs(
     *,
     body: OpticommProductOrderCreate,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +33,20 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/opticomm/productOrders",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -92,6 +103,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_403
+
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
 
     if response.status_code == 422:
         def _parse_response_422(data: object) -> Error | OpticommCarrierError:
@@ -164,6 +182,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
@@ -182,7 +202,8 @@ def sync_detailed(
 
     A Disconnect of a service still in its contract term is charged early
     termination. To see the charge before you place it, GET
-    /data/services/{ref}/disconnect-quote.
+    /data/services/{ref}/disconnect-quote. `endUserRequested` applies to a
+    Disconnect only.
 
     The call returns `200` with the carrier's accepted `ProductOrder`, as
     the carrier does. If the carrier rejects the order, we pass on the
@@ -197,6 +218,8 @@ def sync_detailed(
     Opticomm. An order still without a request after 7 days is cancelled.
 
     Args:
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
             carrier's own API takes it. An integration built against npis-product-order submits the
@@ -217,6 +240,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -231,6 +256,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
@@ -249,7 +276,8 @@ def sync(
 
     A Disconnect of a service still in its contract term is charged early
     termination. To see the charge before you place it, GET
-    /data/services/{ref}/disconnect-quote.
+    /data/services/{ref}/disconnect-quote. `endUserRequested` applies to a
+    Disconnect only.
 
     The call returns `200` with the carrier's accepted `ProductOrder`, as
     the carrier does. If the carrier rejects the order, we pass on the
@@ -264,6 +292,8 @@ def sync(
     Opticomm. An order still without a request after 7 days is cancelled.
 
     Args:
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
             carrier's own API takes it. An integration built against npis-product-order submits the
@@ -285,6 +315,8 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -293,6 +325,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | Error | OpticommCarrierError | OpticommProductOrder]:
@@ -311,7 +345,8 @@ async def asyncio_detailed(
 
     A Disconnect of a service still in its contract term is charged early
     termination. To see the charge before you place it, GET
-    /data/services/{ref}/disconnect-quote.
+    /data/services/{ref}/disconnect-quote. `endUserRequested` applies to a
+    Disconnect only.
 
     The call returns `200` with the carrier's accepted `ProductOrder`, as
     the carrier does. If the carrier rejects the order, we pass on the
@@ -326,6 +361,8 @@ async def asyncio_detailed(
     Opticomm. An order still without a request after 7 days is cancelled.
 
     Args:
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
             carrier's own API takes it. An integration built against npis-product-order submits the
@@ -346,6 +383,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -360,6 +399,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: OpticommProductOrderCreate,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | Error | OpticommCarrierError | OpticommProductOrder | None:
@@ -378,7 +419,8 @@ async def asyncio(
 
     A Disconnect of a service still in its contract term is charged early
     termination. To see the charge before you place it, GET
-    /data/services/{ref}/disconnect-quote.
+    /data/services/{ref}/disconnect-quote. `endUserRequested` applies to a
+    Disconnect only.
 
     The call returns `200` with the carrier's accepted `ProductOrder`, as
     the carrier does. If the carrier rejects the order, we pass on the
@@ -393,6 +435,8 @@ async def asyncio(
     Opticomm. An order still without a request after 7 days is cancelled.
 
     Args:
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (OpticommProductOrderCreate): The Opticomm `ProductOrder` create body, as the
             carrier's own API takes it. An integration built against npis-product-order submits the
@@ -414,6 +458,8 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -12,6 +12,7 @@ from ..models.update_account_user_body_role import check_update_account_user_bod
 from ..models.update_account_user_body_role import UpdateAccountUserBodyRole
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -29,11 +30,15 @@ class UpdateAccountUserBody:
             first_name (str | Unset): The first name of the user to be modified.
             last_name (str | Unset): The last name of the user to be modified.
             role (UpdateAccountUserBodyRole | Unset): The user's new role.
+            brands (list[UUID] | None | Unset): The brands to give the person, by their ids from `GET /brands`. Null is
+                every brand, new ones included. An unknown or closed brand answers `422`. On an account with one brand it
+                changes nothing. Example: ['0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10'].
      """
 
     first_name: str | Unset = UNSET
     last_name: str | Unset = UNSET
     role: UpdateAccountUserBodyRole | Unset = UNSET
+    brands: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -50,6 +55,19 @@ class UpdateAccountUserBody:
             role = self.role
 
 
+        brands: list[str] | None | Unset
+        if isinstance(self.brands, Unset):
+            brands = UNSET
+        elif isinstance(self.brands, list):
+            brands = []
+            for componentsschemas_person_brands_input_type_0_item_data in self.brands:
+                componentsschemas_person_brands_input_type_0_item = str(componentsschemas_person_brands_input_type_0_item_data)
+                brands.append(componentsschemas_person_brands_input_type_0_item)
+
+
+        else:
+            brands = self.brands
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -61,6 +79,8 @@ class UpdateAccountUserBody:
             field_dict["lastName"] = last_name
         if role is not UNSET:
             field_dict["role"] = role
+        if brands is not UNSET:
+            field_dict["brands"] = brands
 
         return field_dict
 
@@ -83,10 +103,36 @@ class UpdateAccountUserBody:
 
 
 
+        def _parse_brands(data: object) -> list[UUID] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_person_brands_input_type_0 = []
+                _componentsschemas_person_brands_input_type_0 = data
+                for componentsschemas_person_brands_input_type_0_item_data in (_componentsschemas_person_brands_input_type_0):
+                    componentsschemas_person_brands_input_type_0_item = UUID(componentsschemas_person_brands_input_type_0_item_data)
+
+
+
+                    componentsschemas_person_brands_input_type_0.append(componentsschemas_person_brands_input_type_0_item)
+
+                return componentsschemas_person_brands_input_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UUID] | None | Unset, data)
+
+        brands = _parse_brands(d.pop("brands", UNSET))
+
+
         update_account_user_body = cls(
             first_name=first_name,
             last_name=last_name,
             role=role,
+            brands=brands,
         )
 
 

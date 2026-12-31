@@ -161,6 +161,17 @@ def sync_detailed(
       service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `ai_agent`: the SIP address of your AI agent, such as `sip:agent@sip.example.com`, with a port if
+    it
+      has one and nothing after a `;`. Private and reserved hosts are rejected. `sipAgent` holds its
+      security and its login. TLS and SRTP are on unless you send them as false. `sipAgent.password` is
+      write-only: leave it out to keep the one the number has for that host.
+    - `application`: the `id` of one of your Voice API applications, as `GET /voice/applications`
+    returns it.
+      A call it may not have, such as one over its `maxCalls`, goes to the number's next route. So does
+    one
+      it has not taken within 10 seconds, by answering `voice.call.initiated` with a `2xx` or sending a
+    command.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
     - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
@@ -275,6 +286,17 @@ def sync(
       service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `ai_agent`: the SIP address of your AI agent, such as `sip:agent@sip.example.com`, with a port if
+    it
+      has one and nothing after a `;`. Private and reserved hosts are rejected. `sipAgent` holds its
+      security and its login. TLS and SRTP are on unless you send them as false. `sipAgent.password` is
+      write-only: leave it out to keep the one the number has for that host.
+    - `application`: the `id` of one of your Voice API applications, as `GET /voice/applications`
+    returns it.
+      A call it may not have, such as one over its `maxCalls`, goes to the number's next route. So does
+    one
+      it has not taken within 10 seconds, by answering `voice.call.initiated` with a `2xx` or sending a
+    command.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
     - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
@@ -384,6 +406,17 @@ async def asyncio_detailed(
       service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `ai_agent`: the SIP address of your AI agent, such as `sip:agent@sip.example.com`, with a port if
+    it
+      has one and nothing after a `;`. Private and reserved hosts are rejected. `sipAgent` holds its
+      security and its login. TLS and SRTP are on unless you send them as false. `sipAgent.password` is
+      write-only: leave it out to keep the one the number has for that host.
+    - `application`: the `id` of one of your Voice API applications, as `GET /voice/applications`
+    returns it.
+      A call it may not have, such as one over its `maxCalls`, goes to the number's next route. So does
+    one
+      it has not taken within 10 seconds, by answering `voice.call.initiated` with a `2xx` or sending a
+    command.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
     - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each
@@ -498,6 +531,17 @@ async def asyncio(
       service's `label`, as `GET /teams-direct-routing` returns it.
     - `redirect`: the destination phone number.
     - `sip_address`: a SIP URI such as `sip:user@host`. Private and reserved hosts are rejected.
+    - `ai_agent`: the SIP address of your AI agent, such as `sip:agent@sip.example.com`, with a port if
+    it
+      has one and nothing after a `;`. Private and reserved hosts are rejected. `sipAgent` holds its
+      security and its login. TLS and SRTP are on unless you send them as false. `sipAgent.password` is
+      write-only: leave it out to keep the one the number has for that host.
+    - `application`: the `id` of one of your Voice API applications, as `GET /voice/applications`
+    returns it.
+      A call it may not have, such as one over its `maxCalls`, goes to the number's next route. So does
+    one
+      it has not taken within 10 seconds, by answering `voice.call.initiated` with a `2xx` or sending a
+    command.
     - `fax2email`: the destination email address. Only a number on one of your fax plans (`faxEnabled`)
       can be routed here. Any other number answers `422` on `routeType`.
     - `voicemail`: no target. The call is answered and recorded to a mailbox on your account, and each

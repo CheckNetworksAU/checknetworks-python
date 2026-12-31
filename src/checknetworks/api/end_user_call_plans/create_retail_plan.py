@@ -13,12 +13,14 @@ from ...models.create_retail_plan_response_201 import CreateRetailPlanResponse20
 from ...models.error import Error
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body: CreateRetailPlanBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +32,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/retail/plans",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +134,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateRetailPlanBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateRetailPlanResponse201 | Error]:
@@ -149,6 +162,7 @@ def sync_detailed(
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (CreateRetailPlanBody):
 
@@ -163,6 +177,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -177,6 +192,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateRetailPlanBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateRetailPlanResponse201 | Error | None:
@@ -204,6 +220,7 @@ def sync(
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (CreateRetailPlanBody):
 
@@ -219,6 +236,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -227,6 +245,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateRetailPlanBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateRetailPlanResponse201 | Error]:
@@ -254,6 +273,7 @@ async def asyncio_detailed(
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (CreateRetailPlanBody):
 
@@ -268,6 +288,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -282,6 +303,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateRetailPlanBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateRetailPlanResponse201 | Error | None:
@@ -309,6 +331,7 @@ async def asyncio(
     [Publish a Call Plan](#tag/End-User-Call-Plans/operation/publish_retail_plan).
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (CreateRetailPlanBody):
 
@@ -324,6 +347,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

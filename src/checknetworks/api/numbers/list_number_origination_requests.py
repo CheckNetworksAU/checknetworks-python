@@ -109,8 +109,10 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Lists the requests made about the number's origination screening, newest
-    first, up to 50. Each is pending until we decide it.
+    Lists the requests made about the number's origination screening and the
+    Do Not Carry List since you were given the number, newest first, up to 50.
+    It includes those your end user made in your portal, and those made for
+    the number's whole block. Each is pending until we decide it.
 
     Args:
         number (str):
@@ -145,8 +147,10 @@ def sync(
 
      >**Required Scope(s):** voice:read
 
-    Lists the requests made about the number's origination screening, newest
-    first, up to 50. Each is pending until we decide it.
+    Lists the requests made about the number's origination screening and the
+    Do Not Carry List since you were given the number, newest first, up to 50.
+    It includes those your end user made in your portal, and those made for
+    the number's whole block. Each is pending until we decide it.
 
     Args:
         number (str):
@@ -176,8 +180,10 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:read
 
-    Lists the requests made about the number's origination screening, newest
-    first, up to 50. Each is pending until we decide it.
+    Lists the requests made about the number's origination screening and the
+    Do Not Carry List since you were given the number, newest first, up to 50.
+    It includes those your end user made in your portal, and those made for
+    the number's whole block. Each is pending until we decide it.
 
     Args:
         number (str):
@@ -212,8 +218,10 @@ async def asyncio(
 
      >**Required Scope(s):** voice:read
 
-    Lists the requests made about the number's origination screening, newest
-    first, up to 50. Each is pending until we decide it.
+    Lists the requests made about the number's origination screening and the
+    Do Not Carry List since you were given the number, newest first, up to 50.
+    It includes those your end user made in your portal, and those made for
+    the number's whole block. Each is pending until we decide it.
 
     Args:
         number (str):

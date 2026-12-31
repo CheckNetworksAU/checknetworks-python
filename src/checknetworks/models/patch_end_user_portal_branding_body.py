@@ -33,6 +33,8 @@ class PatchEndUserPortalBrandingBody:
             support_url (None | str | Unset):
             support_hours (None | str | Unset):
             after_hours_phone (None | str | Unset):
+            billing_call_cost (None | str | Unset):
+            pricing_contact (None | str | Unset):
             tickets_enabled (bool | Unset):
             email_logo_position (PatchEndUserPortalBrandingBodyEmailLogoPosition | Unset):
             status_page_name (None | str | Unset):
@@ -47,6 +49,8 @@ class PatchEndUserPortalBrandingBody:
     support_url: None | str | Unset = UNSET
     support_hours: None | str | Unset = UNSET
     after_hours_phone: None | str | Unset = UNSET
+    billing_call_cost: None | str | Unset = UNSET
+    pricing_contact: None | str | Unset = UNSET
     tickets_enabled: bool | Unset = UNSET
     email_logo_position: PatchEndUserPortalBrandingBodyEmailLogoPosition | Unset = UNSET
     status_page_name: None | str | Unset = UNSET
@@ -97,6 +101,18 @@ class PatchEndUserPortalBrandingBody:
         else:
             after_hours_phone = self.after_hours_phone
 
+        billing_call_cost: None | str | Unset
+        if isinstance(self.billing_call_cost, Unset):
+            billing_call_cost = UNSET
+        else:
+            billing_call_cost = self.billing_call_cost
+
+        pricing_contact: None | str | Unset
+        if isinstance(self.pricing_contact, Unset):
+            pricing_contact = UNSET
+        else:
+            pricing_contact = self.pricing_contact
+
         tickets_enabled = self.tickets_enabled
 
         email_logo_position: str | Unset = UNSET
@@ -141,6 +157,10 @@ class PatchEndUserPortalBrandingBody:
             field_dict["supportHours"] = support_hours
         if after_hours_phone is not UNSET:
             field_dict["afterHoursPhone"] = after_hours_phone
+        if billing_call_cost is not UNSET:
+            field_dict["billingCallCost"] = billing_call_cost
+        if pricing_contact is not UNSET:
+            field_dict["pricingContact"] = pricing_contact
         if tickets_enabled is not UNSET:
             field_dict["ticketsEnabled"] = tickets_enabled
         if email_logo_position is not UNSET:
@@ -221,6 +241,26 @@ class PatchEndUserPortalBrandingBody:
         after_hours_phone = _parse_after_hours_phone(d.pop("afterHoursPhone", UNSET))
 
 
+        def _parse_billing_call_cost(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        billing_call_cost = _parse_billing_call_cost(d.pop("billingCallCost", UNSET))
+
+
+        def _parse_pricing_contact(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pricing_contact = _parse_pricing_contact(d.pop("pricingContact", UNSET))
+
+
         tickets_enabled = d.pop("ticketsEnabled", UNSET)
 
         _email_logo_position = d.pop("emailLogoPosition", UNSET)
@@ -271,6 +311,8 @@ class PatchEndUserPortalBrandingBody:
             support_url=support_url,
             support_hours=support_hours,
             after_hours_phone=after_hours_phone,
+            billing_call_cost=billing_call_cost,
+            pricing_contact=pricing_contact,
             tickets_enabled=tickets_enabled,
             email_logo_position=email_logo_position,
             status_page_name=status_page_name,

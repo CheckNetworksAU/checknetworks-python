@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.close_end_user_safety_record_body import CloseEndUserSafetyRecordBody
 from ...models.close_end_user_safety_record_response_200 import CloseEndUserSafetyRecordResponse200
 from ...models.error import Error
 from ...types import UNSET, Unset
@@ -19,6 +20,7 @@ def _get_kwargs(
     end_user: str,
     record_id: str,
     *,
+    body: CloseEndUserSafetyRecordBody | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -37,6 +39,11 @@ def _get_kwargs(
         "url": "/end-users/{end_user}/safety-records/{record_id}/close".format(end_user=quote(str(end_user), safe=""),record_id=quote(str(record_id), safe=""),),
     }
 
+    
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -79,6 +86,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_409
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -120,6 +134,7 @@ def sync_detailed(
     record_id: str,
     *,
     client: AuthenticatedClient,
+    body: CloseEndUserSafetyRecordBody | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CloseEndUserSafetyRecordResponse200 | Error]:
@@ -134,10 +149,15 @@ def sync_detailed(
     the earliest date it may be disposed of (s31). A record that is already
     closed is not changed, and the call answers 409.
 
+    Closing doesn't end the days you can't suspend, disconnect or archive the
+    end user (`cutOffProtectedUntil`). Send `raisedInError` with a `reason`
+    only when the record should never have been raised. That ends them.
+
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
+        body (CloseEndUserSafetyRecordBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,6 +171,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         end_user=end_user,
 record_id=record_id,
+body=body,
 idempotency_key=idempotency_key,
 
     )
@@ -166,6 +187,7 @@ def sync(
     record_id: str,
     *,
     client: AuthenticatedClient,
+    body: CloseEndUserSafetyRecordBody | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CloseEndUserSafetyRecordResponse200 | Error | None:
@@ -180,10 +202,15 @@ def sync(
     the earliest date it may be disposed of (s31). A record that is already
     closed is not changed, and the call answers 409.
 
+    Closing doesn't end the days you can't suspend, disconnect or archive the
+    end user (`cutOffProtectedUntil`). Send `raisedInError` with a `reason`
+    only when the record should never have been raised. That ends them.
+
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
+        body (CloseEndUserSafetyRecordBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,6 +225,7 @@ def sync(
         end_user=end_user,
 record_id=record_id,
 client=client,
+body=body,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -207,6 +235,7 @@ async def asyncio_detailed(
     record_id: str,
     *,
     client: AuthenticatedClient,
+    body: CloseEndUserSafetyRecordBody | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CloseEndUserSafetyRecordResponse200 | Error]:
@@ -221,10 +250,15 @@ async def asyncio_detailed(
     the earliest date it may be disposed of (s31). A record that is already
     closed is not changed, and the call answers 409.
 
+    Closing doesn't end the days you can't suspend, disconnect or archive the
+    end user (`cutOffProtectedUntil`). Send `raisedInError` with a `reason`
+    only when the record should never have been raised. That ends them.
+
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
+        body (CloseEndUserSafetyRecordBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -238,6 +272,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         end_user=end_user,
 record_id=record_id,
+body=body,
 idempotency_key=idempotency_key,
 
     )
@@ -253,6 +288,7 @@ async def asyncio(
     record_id: str,
     *,
     client: AuthenticatedClient,
+    body: CloseEndUserSafetyRecordBody | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CloseEndUserSafetyRecordResponse200 | Error | None:
@@ -267,10 +303,15 @@ async def asyncio(
     the earliest date it may be disposed of (s31). A record that is already
     closed is not changed, and the call answers 409.
 
+    Closing doesn't end the days you can't suspend, disconnect or archive the
+    end user (`cutOffProtectedUntil`). Send `raisedInError` with a `reason`
+    only when the record should never have been raised. That ends them.
+
     Args:
         end_user (str):
         record_id (str):
         idempotency_key (str | Unset):
+        body (CloseEndUserSafetyRecordBody | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -285,6 +326,7 @@ async def asyncio(
         end_user=end_user,
 record_id=record_id,
 client=client,
+body=body,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -163,6 +163,21 @@ def sync_detailed(
     is a 422. `port.testRoutingStarted` is sent when the numbers start
     routing.
 
+    **A new customer authority:** `authorityOn`, the day the customer
+    authorised the port again, on a port whose authority expired before we
+    lodged it (`authorityRenewBy` is set). The port then goes on. Sent for any
+    other port, it is a 422.
+
+    **Where its calls go**, until the cutover starts: `routeType`,
+    `routeTarget`, `trunk` and `emergencyAddressId`, as `POST /ports` takes
+    them. Send the whole choice: `trunk` is needed unless `routeType` is
+    `disconnected`. An `emergencyAddressId` you leave out stays as it is. A
+    residential line that was made in the portal for this port is cancelled
+    when you move the port off it, and nothing is charged for it.
+
+    **Where a mobile's texts go**, until the port completes: `smsDelivery`. A
+    blank `secret` keeps the one stored.
+
     Args:
         reference (str):
         idempotency_key (str | Unset):
@@ -234,6 +249,21 @@ def sync(
     is a 422. `port.testRoutingStarted` is sent when the numbers start
     routing.
 
+    **A new customer authority:** `authorityOn`, the day the customer
+    authorised the port again, on a port whose authority expired before we
+    lodged it (`authorityRenewBy` is set). The port then goes on. Sent for any
+    other port, it is a 422.
+
+    **Where its calls go**, until the cutover starts: `routeType`,
+    `routeTarget`, `trunk` and `emergencyAddressId`, as `POST /ports` takes
+    them. Send the whole choice: `trunk` is needed unless `routeType` is
+    `disconnected`. An `emergencyAddressId` you leave out stays as it is. A
+    residential line that was made in the portal for this port is cancelled
+    when you move the port off it, and nothing is charged for it.
+
+    **Where a mobile's texts go**, until the port completes: `smsDelivery`. A
+    blank `secret` keeps the one stored.
+
     Args:
         reference (str):
         idempotency_key (str | Unset):
@@ -299,6 +329,21 @@ async def asyncio_detailed(
     A port with no cutover booked, a mobile port, or a time outside the window
     is a 422. `port.testRoutingStarted` is sent when the numbers start
     routing.
+
+    **A new customer authority:** `authorityOn`, the day the customer
+    authorised the port again, on a port whose authority expired before we
+    lodged it (`authorityRenewBy` is set). The port then goes on. Sent for any
+    other port, it is a 422.
+
+    **Where its calls go**, until the cutover starts: `routeType`,
+    `routeTarget`, `trunk` and `emergencyAddressId`, as `POST /ports` takes
+    them. Send the whole choice: `trunk` is needed unless `routeType` is
+    `disconnected`. An `emergencyAddressId` you leave out stays as it is. A
+    residential line that was made in the portal for this port is cancelled
+    when you move the port off it, and nothing is charged for it.
+
+    **Where a mobile's texts go**, until the port completes: `smsDelivery`. A
+    blank `secret` keeps the one stored.
 
     Args:
         reference (str):
@@ -370,6 +415,21 @@ async def asyncio(
     A port with no cutover booked, a mobile port, or a time outside the window
     is a 422. `port.testRoutingStarted` is sent when the numbers start
     routing.
+
+    **A new customer authority:** `authorityOn`, the day the customer
+    authorised the port again, on a port whose authority expired before we
+    lodged it (`authorityRenewBy` is set). The port then goes on. Sent for any
+    other port, it is a 422.
+
+    **Where its calls go**, until the cutover starts: `routeType`,
+    `routeTarget`, `trunk` and `emergencyAddressId`, as `POST /ports` takes
+    them. Send the whole choice: `trunk` is needed unless `routeType` is
+    `disconnected`. An `emergencyAddressId` you leave out stays as it is. A
+    residential line that was made in the portal for this port is cancelled
+    when you move the port off it, and nothing is charged for it.
+
+    **Where a mobile's texts go**, until the port completes: `smsDelivery`. A
+    blank `secret` keeps the one stored.
 
     Args:
         reference (str):

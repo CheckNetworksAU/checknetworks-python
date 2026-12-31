@@ -153,6 +153,11 @@ def sync_detailed(
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
+    A new service address can put an Australian geographic number of the end
+    user's outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`. On their Profile
+    page the end user reads the notice and ticks it themselves.
+
     While a family violence safety record withholds the end user's
     contacts, we make the change but do not return the addresses. An
     archived end user is not changed. The call answers 409.
@@ -160,8 +165,8 @@ def sync_detailed(
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (UpdateEndUserAddressesBody): Send at least one of the three. A field you leave out
-            stays as it is.
+        body (UpdateEndUserAddressesBody): Send at least one of the address fields. A field you
+            leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,6 +217,11 @@ def sync(
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
+    A new service address can put an Australian geographic number of the end
+    user's outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`. On their Profile
+    page the end user reads the notice and ticks it themselves.
+
     While a family violence safety record withholds the end user's
     contacts, we make the change but do not return the addresses. An
     archived end user is not changed. The call answers 409.
@@ -219,8 +229,8 @@ def sync(
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (UpdateEndUserAddressesBody): Send at least one of the three. A field you leave out
-            stays as it is.
+        body (UpdateEndUserAddressesBody): Send at least one of the address fields. A field you
+            leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -266,6 +276,11 @@ async def asyncio_detailed(
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
+    A new service address can put an Australian geographic number of the end
+    user's outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`. On their Profile
+    page the end user reads the notice and ticks it themselves.
+
     While a family violence safety record withholds the end user's
     contacts, we make the change but do not return the addresses. An
     archived end user is not changed. The call answers 409.
@@ -273,8 +288,8 @@ async def asyncio_detailed(
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (UpdateEndUserAddressesBody): Send at least one of the three. A field you leave out
-            stays as it is.
+        body (UpdateEndUserAddressesBody): Send at least one of the address fields. A field you
+            leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -325,6 +340,11 @@ async def asyncio(
     - `unchanged`: the service address did not move. A billing-only change
       never touches the record.
 
+    A new service address can put an Australian geographic number of the end
+    user's outside its area. The call then answers `422` on
+    `outOfAreaAcknowledged` until you send it as `true`. On their Profile
+    page the end user reads the notice and ticks it themselves.
+
     While a family violence safety record withholds the end user's
     contacts, we make the change but do not return the addresses. An
     archived end user is not changed. The call answers 409.
@@ -332,8 +352,8 @@ async def asyncio(
     Args:
         end_user (str):
         idempotency_key (str | Unset):
-        body (UpdateEndUserAddressesBody): Send at least one of the three. A field you leave out
-            stays as it is.
+        body (UpdateEndUserAddressesBody): Send at least one of the address fields. A field you
+            leave out stays as it is.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

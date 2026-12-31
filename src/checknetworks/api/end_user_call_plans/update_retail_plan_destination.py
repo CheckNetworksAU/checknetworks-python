@@ -22,6 +22,7 @@ def _get_kwargs(
     prefix: str,
     *,
     body: UpdateRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -33,11 +34,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/retail/plans/{plan_id}/destinations/{prefix}".format(plan_id=quote(str(plan_id), safe=""),prefix=quote(str(prefix), safe=""),),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -127,6 +138,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateRetailPlanDestinationResponse200]:
@@ -144,6 +156,7 @@ def sync_detailed(
     Args:
         plan_id (UUID):
         prefix (str):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailPlanDestinationBody):
 
@@ -160,6 +173,7 @@ def sync_detailed(
         plan_id=plan_id,
 prefix=prefix,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -176,6 +190,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateRetailPlanDestinationResponse200 | None:
@@ -193,6 +208,7 @@ def sync(
     Args:
         plan_id (UUID):
         prefix (str):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailPlanDestinationBody):
 
@@ -210,6 +226,7 @@ def sync(
 prefix=prefix,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -220,6 +237,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateRetailPlanDestinationResponse200]:
@@ -237,6 +255,7 @@ async def asyncio_detailed(
     Args:
         plan_id (UUID):
         prefix (str):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailPlanDestinationBody):
 
@@ -253,6 +272,7 @@ async def asyncio_detailed(
         plan_id=plan_id,
 prefix=prefix,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -269,6 +289,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: UpdateRetailPlanDestinationBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateRetailPlanDestinationResponse200 | None:
@@ -286,6 +307,7 @@ async def asyncio(
     Args:
         plan_id (UUID):
         prefix (str):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (UpdateRetailPlanDestinationBody):
 
@@ -303,6 +325,7 @@ async def asyncio(
 prefix=prefix,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

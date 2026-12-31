@@ -30,7 +30,7 @@ class PostEndUserLedgerAdjustmentResponse201Result:
             document (PostEndUserLedgerAdjustmentResponse201ResultDocument | Unset): The invoice or credit note the
                 adjustment issued.
             entry (None | PostEndUserLedgerAdjustmentResponse201ResultEntryType0 | Unset): The document's entry on the end
-                user's ledger.
+                user's ledger. Null while we hold the invoice.
             currency (str | Unset):
             balance (str | Unset): What the end user owes now.
      """

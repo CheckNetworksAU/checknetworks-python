@@ -10,22 +10,36 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.get_retail_invoice_settings_response_200 import GetRetailInvoiceSettingsResponse200
+from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
-    
+    *,
+    brand: UUID | Unset = UNSET,
+
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/retail/settings",
+        "params": params,
     }
 
 
@@ -62,6 +76,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -94,6 +115,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | GetRetailInvoiceSettingsResponse200]:
     """ Get Invoice Settings
@@ -101,13 +123,17 @@ def sync_detailed(
      >**Required Scope(s):** retail:read
 
     Returns the settings printed on every invoice to your end users. They are
-    the name and ABN you bill as, default payment terms and delivery, the copy
+    the name you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
     how end users pay you outside a gateway, and whether you are registered
-    for GST.
+    for GST. It also returns the day your new end users are billed on, and
+    when a service added between two bills is charged.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -119,7 +145,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = client.get_httpx_client().request(
@@ -131,6 +158,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | GetRetailInvoiceSettingsResponse200 | None:
     """ Get Invoice Settings
@@ -138,13 +166,17 @@ def sync(
      >**Required Scope(s):** retail:read
 
     Returns the settings printed on every invoice to your end users. They are
-    the name and ABN you bill as, default payment terms and delivery, the copy
+    the name you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
     how end users pay you outside a gateway, and whether you are registered
-    for GST.
+    for GST. It also returns the day your new end users are billed on, and
+    when a service added between two bills is charged.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,12 +189,14 @@ def sync(
 
     return sync_detailed(
         client=client,
+brand=brand,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | GetRetailInvoiceSettingsResponse200]:
     """ Get Invoice Settings
@@ -170,13 +204,17 @@ async def asyncio_detailed(
      >**Required Scope(s):** retail:read
 
     Returns the settings printed on every invoice to your end users. They are
-    the name and ABN you bill as, default payment terms and delivery, the copy
+    the name you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
     how end users pay you outside a gateway, and whether you are registered
-    for GST.
+    for GST. It also returns the day your new end users are billed on, and
+    when a service added between two bills is charged.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,7 +226,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -200,6 +239,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | GetRetailInvoiceSettingsResponse200 | None:
     """ Get Invoice Settings
@@ -207,13 +247,17 @@ async def asyncio(
      >**Required Scope(s):** retail:read
 
     Returns the settings printed on every invoice to your end users. They are
-    the name and ABN you bill as, default payment terms and delivery, the copy
+    the name you bill as, default payment terms and delivery, the copy
     address, summary or detailed format, the number prefix and next number,
     how end users pay you outside a gateway, and whether you are registered
-    for GST.
+    for GST. It also returns the day your new end users are billed on, and
+    when a service added between two bills is charged.
 
     This is only for an account that bills its end users. Otherwise it
     answers 404.
+
+    Args:
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -226,5 +270,6 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+brand=brand,
 
     )).parsed

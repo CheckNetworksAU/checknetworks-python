@@ -39,6 +39,12 @@ class UpdateResidentialLineBody:
             name (None | str | Unset): The line's name. Null clears it, and the line then shows by its handle.
             number (str | Unset): One of your numbers, as E.164 digits, to be the line's number and its caller ID. Example:
                 61755512345.
+            safety_reason (bool | Unset): `true` changes the line's number for a safety reason, with no charge, and releases
+                the number it had. Send `number` to use one of yours, or leave it out to have a new one ordered. Default: False.
+            out_of_area_acknowledged (bool | Unset): `true` confirms that the customer has been given the out of area notice
+                in writing and understands it. Needed with `number`, `safetyReason` or `endUser` when that gives the customer an
+                Australian geographic number from another area than their address, or we could not place the address. Without it
+                the change is a 422 on this field, with the notice in the message. Default: False.
             force_private_cli (bool | Unset): Present every outbound call as Private, whatever the phone sends.
             default_state (None | Unset | UpdateResidentialLineBodyDefaultStateType1 |
                 UpdateResidentialLineBodyDefaultStateType2Type1 | UpdateResidentialLineBodyDefaultStateType3Type1): The line's
@@ -54,10 +60,11 @@ class UpdateResidentialLineBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             end_user (None | str | Unset): The end user to give the line to, by its public number. Null takes the line back
@@ -67,6 +74,8 @@ class UpdateResidentialLineBody:
     plan: UpdateResidentialLineBodyPlan | Unset = UNSET
     name: None | str | Unset = UNSET
     number: str | Unset = UNSET
+    safety_reason: bool | Unset = False
+    out_of_area_acknowledged: bool | Unset = False
     force_private_cli: bool | Unset = UNSET
     default_state: None | Unset | UpdateResidentialLineBodyDefaultStateType1 | UpdateResidentialLineBodyDefaultStateType2Type1 | UpdateResidentialLineBodyDefaultStateType3Type1 = UNSET
     recording_enabled: bool | Unset = UNSET
@@ -94,6 +103,10 @@ class UpdateResidentialLineBody:
             name = self.name
 
         number = self.number
+
+        safety_reason = self.safety_reason
+
+        out_of_area_acknowledged = self.out_of_area_acknowledged
 
         force_private_cli = self.force_private_cli
 
@@ -144,6 +157,10 @@ class UpdateResidentialLineBody:
             field_dict["name"] = name
         if number is not UNSET:
             field_dict["number"] = number
+        if safety_reason is not UNSET:
+            field_dict["safetyReason"] = safety_reason
+        if out_of_area_acknowledged is not UNSET:
+            field_dict["outOfAreaAcknowledged"] = out_of_area_acknowledged
         if force_private_cli is not UNSET:
             field_dict["forcePrivateCli"] = force_private_cli
         if default_state is not UNSET:
@@ -188,6 +205,10 @@ class UpdateResidentialLineBody:
 
 
         number = d.pop("number", UNSET)
+
+        safety_reason = d.pop("safetyReason", UNSET)
+
+        out_of_area_acknowledged = d.pop("outOfAreaAcknowledged", UNSET)
 
         force_private_cli = d.pop("forcePrivateCli", UNSET)
 
@@ -279,6 +300,8 @@ class UpdateResidentialLineBody:
             plan=plan,
             name=name,
             number=number,
+            safety_reason=safety_reason,
+            out_of_area_acknowledged=out_of_area_acknowledged,
             force_private_cli=force_private_cli,
             default_state=default_state,
             recording_enabled=recording_enabled,

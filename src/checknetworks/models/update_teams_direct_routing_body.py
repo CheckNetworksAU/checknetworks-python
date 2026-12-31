@@ -42,10 +42,11 @@ class UpdateTeamsDirectRoutingBody:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | None | Unset): Your own key-value pairs, as `Metadata` describes them. The map you send
                 replaces the one we hold. `{}` or null clears it.
             channels (int | Unset): The channel limit. Each channel is charged monthly. Example: 12.
@@ -73,6 +74,11 @@ class UpdateTeamsDirectRoutingBody:
             daily_spend_cap_ex_gst (None | str | Unset): The most this service's outbound calls may cost in a day, ex GST,
                 as a dollar string. At the cap, its new outbound calls stop until midnight Brisbane time. A cap at or below
                 `spendTodayExGst` holds the service at once. `null` removes the cap. 000 always connects. Example: 50.00.
+            international_daily_spend_cap_ex_gst (None | str | Unset): The most this service's international calls may cost
+                in a day, ex GST, as a dollar string. It works as `dailySpendCapExGst` does, on international calls alone, and
+                both caps apply. At the cap the answer reads `internationalSpendCapHeld: true` and only international calls
+                stop. `null` removes the cap. It needs `International` among the calling permissions, after this request's
+                change; otherwise it is a 422. Removing `International` clears it. Example: 20.00.
             recording_enabled (bool | Unset): `true` orders call recording, for a monthly charge, as on a trunk. `false`
                 cancels it, and recordings already made are kept. Every call is recorded, with no announcement. You are
                 responsible for telling your callers that calls may be recorded. Turning it on needs `acknowledgeRecording:
@@ -100,6 +106,7 @@ class UpdateTeamsDirectRoutingBody:
     max_international: int | None | Unset = UNSET
     allowed_countries: list[str] | None | Unset = UNSET
     daily_spend_cap_ex_gst: None | str | Unset = UNSET
+    international_daily_spend_cap_ex_gst: None | str | Unset = UNSET
     recording_enabled: bool | Unset = UNSET
     acknowledge_recording: bool | Unset = False
     recording_retention: RecordingRetention | Unset = UNSET
@@ -187,6 +194,12 @@ class UpdateTeamsDirectRoutingBody:
         else:
             daily_spend_cap_ex_gst = self.daily_spend_cap_ex_gst
 
+        international_daily_spend_cap_ex_gst: None | str | Unset
+        if isinstance(self.international_daily_spend_cap_ex_gst, Unset):
+            international_daily_spend_cap_ex_gst = UNSET
+        else:
+            international_daily_spend_cap_ex_gst = self.international_daily_spend_cap_ex_gst
+
         recording_enabled = self.recording_enabled
 
         acknowledge_recording = self.acknowledge_recording
@@ -227,6 +240,8 @@ class UpdateTeamsDirectRoutingBody:
             field_dict["allowedCountries"] = allowed_countries
         if daily_spend_cap_ex_gst is not UNSET:
             field_dict["dailySpendCapExGst"] = daily_spend_cap_ex_gst
+        if international_daily_spend_cap_ex_gst is not UNSET:
+            field_dict["internationalDailySpendCapExGst"] = international_daily_spend_cap_ex_gst
         if recording_enabled is not UNSET:
             field_dict["recordingEnabled"] = recording_enabled
         if acknowledge_recording is not UNSET:
@@ -390,6 +405,16 @@ class UpdateTeamsDirectRoutingBody:
         daily_spend_cap_ex_gst = _parse_daily_spend_cap_ex_gst(d.pop("dailySpendCapExGst", UNSET))
 
 
+        def _parse_international_daily_spend_cap_ex_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        international_daily_spend_cap_ex_gst = _parse_international_daily_spend_cap_ex_gst(d.pop("internationalDailySpendCapExGst", UNSET))
+
+
         recording_enabled = d.pop("recordingEnabled", UNSET)
 
         acknowledge_recording = d.pop("acknowledgeRecording", UNSET)
@@ -418,6 +443,7 @@ class UpdateTeamsDirectRoutingBody:
             max_international=max_international,
             allowed_countries=allowed_countries,
             daily_spend_cap_ex_gst=daily_spend_cap_ex_gst,
+            international_daily_spend_cap_ex_gst=international_daily_spend_cap_ex_gst,
             recording_enabled=recording_enabled,
             acknowledge_recording=acknowledge_recording,
             recording_retention=recording_retention,

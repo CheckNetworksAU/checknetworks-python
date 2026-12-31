@@ -27,7 +27,8 @@ T = TypeVar("T", bound="EndUserUsageInput")
 @_attrs_define
 class EndUserUsageInput:
     """ One record of usage you rated yourself. The unit price is in dollars, ex GST, as the portal takes it. A record can
-    come to at most $999,999.99.
+    come to at most $999,999.99. We refuse a `description`, `unit` or `reference` that names the phone number of a
+    listed support service, such as 1800RESPECT.
 
         Attributes:
             usage_date (datetime.date): The day of the usage. It cannot be in the future. It cannot be in a bill period the

@@ -24,8 +24,9 @@ T = TypeVar("T", bound="TicketSummaryRelatedServiceType0")
 @_attrs_define
 class TicketSummaryRelatedServiceType0:
     """ What the ticket is linked to, by the same public reference `POST /tickets` takes. That is a data service's PRI (its
-    AVC when it has none), a trunk's SIP username (its id when it has none), a number in E.164 without the `+`, or an
-    invoice number. Null when the ticket is linked to none of these.
+    AVC when it has none), a trunk's or a Residential Line's SIP username (its id when it has none), a Teams Direct
+    Routing service's label, a number in E.164 without the `+`, an IP transit service's service number, an invoice
+    number, or the id of any other kind of service. Null when the ticket is linked to none of these.
 
         Attributes:
             type_ (TicketSummaryRelatedServiceType0Type):

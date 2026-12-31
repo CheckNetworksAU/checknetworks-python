@@ -20,6 +20,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +32,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/ports",
+        "params": params,
     }
 
     if isinstance(body, PortInRequest):
@@ -127,6 +135,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortResponse201 | Error]:
@@ -141,17 +150,24 @@ def sync_detailed(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number. To port several mobile numbers at once, one port each, use
-      `POST /ports/bulk`.
+      one number. Send one request for each mobile number.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
-      `emergencyAddressId` comes from `GET /emergency-addresses`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`. Send
+      `routeType` to forward the calls or send them to a SIP address instead,
+      with `routeTarget`. Send `routeType: disconnected` and no `trunk` if you
+      do not have a service yet. You can change all of it with `PATCH
+      /ports/{reference}` until the cutover starts.
+    - On a mobile port, `smsDelivery` is where its texts go. Calls and texts
+      are routed separately.
     - Attach the most recent bill from the losing provider as a PDF of up to
       8 MB. Send the request as `multipart/form-data` to attach it. Every
       port needs the bill except a prepaid mobile one. For that, the holder's
       `dateOfBirth` is the proof instead.
-    - A mobile port needs `accountType`. Send `postpaid` with the losing
-      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - Send `accountNumber`, the customer's account number with the losing
+      provider. Every port needs it except a prepaid mobile one.
+    - A mobile port needs `accountType`. Send `postpaid` with
+      `accountNumber`, or `prepaid` with `dateOfBirth`.
     - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
       user knows the number will stop working on the mobile phone it is in
       now. Calls and texts to it come to your service instead, with no SIM.
@@ -161,6 +177,17 @@ def sync_detailed(
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
       record a user.
+    - Send `consents.transferInformation: true` once you have given the end
+      customer the information the TCP Code asks for before their number
+      moves: the move is subject to validation, the service may be
+      interrupted or change, the old provider may charge fees, how they are
+      told it is complete and can check, and how to ask or complain. The port
+      form shows wording to give them. Without it, the port is a 422.
+    - Send `authorityOn`, the day the customer authorised the port. A mobile
+      port is lodged within 60 days of it and any other within 90. If one
+      waits longer, we don't lodge it: `port.actionRequired` is sent and
+      `authorityRenewBy` is set on the port. Send the date of a new authority
+      with `PATCH /ports/{reference}`, or we cancel the port after 14 days.
     - To have the number's holder give the Porting Authority instead, send
       `authorityHolder` with their `name` and `email`. Leave out
       `consents.portingAuthority`. This works for any port but `Mob`. We save
@@ -191,6 +218,7 @@ def sync_detailed(
     account that may not place orders gets a 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
@@ -206,6 +234,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -220,6 +249,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortResponse201 | Error | None:
@@ -234,17 +264,24 @@ def sync(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number. To port several mobile numbers at once, one port each, use
-      `POST /ports/bulk`.
+      one number. Send one request for each mobile number.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
-      `emergencyAddressId` comes from `GET /emergency-addresses`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`. Send
+      `routeType` to forward the calls or send them to a SIP address instead,
+      with `routeTarget`. Send `routeType: disconnected` and no `trunk` if you
+      do not have a service yet. You can change all of it with `PATCH
+      /ports/{reference}` until the cutover starts.
+    - On a mobile port, `smsDelivery` is where its texts go. Calls and texts
+      are routed separately.
     - Attach the most recent bill from the losing provider as a PDF of up to
       8 MB. Send the request as `multipart/form-data` to attach it. Every
       port needs the bill except a prepaid mobile one. For that, the holder's
       `dateOfBirth` is the proof instead.
-    - A mobile port needs `accountType`. Send `postpaid` with the losing
-      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - Send `accountNumber`, the customer's account number with the losing
+      provider. Every port needs it except a prepaid mobile one.
+    - A mobile port needs `accountType`. Send `postpaid` with
+      `accountNumber`, or `prepaid` with `dateOfBirth`.
     - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
       user knows the number will stop working on the mobile phone it is in
       now. Calls and texts to it come to your service instead, with no SIM.
@@ -254,6 +291,17 @@ def sync(
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
       record a user.
+    - Send `consents.transferInformation: true` once you have given the end
+      customer the information the TCP Code asks for before their number
+      moves: the move is subject to validation, the service may be
+      interrupted or change, the old provider may charge fees, how they are
+      told it is complete and can check, and how to ask or complain. The port
+      form shows wording to give them. Without it, the port is a 422.
+    - Send `authorityOn`, the day the customer authorised the port. A mobile
+      port is lodged within 60 days of it and any other within 90. If one
+      waits longer, we don't lodge it: `port.actionRequired` is sent and
+      `authorityRenewBy` is set on the port. Send the date of a new authority
+      with `PATCH /ports/{reference}`, or we cancel the port after 14 days.
     - To have the number's holder give the Porting Authority instead, send
       `authorityHolder` with their `name` and `email`. Leave out
       `consents.portingAuthority`. This works for any port but `Mob`. We save
@@ -284,6 +332,7 @@ def sync(
     account that may not place orders gets a 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
@@ -300,6 +349,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -308,6 +358,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreatePortResponse201 | Error]:
@@ -322,17 +373,24 @@ async def asyncio_detailed(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number. To port several mobile numbers at once, one port each, use
-      `POST /ports/bulk`.
+      one number. Send one request for each mobile number.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
-      `emergencyAddressId` comes from `GET /emergency-addresses`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`. Send
+      `routeType` to forward the calls or send them to a SIP address instead,
+      with `routeTarget`. Send `routeType: disconnected` and no `trunk` if you
+      do not have a service yet. You can change all of it with `PATCH
+      /ports/{reference}` until the cutover starts.
+    - On a mobile port, `smsDelivery` is where its texts go. Calls and texts
+      are routed separately.
     - Attach the most recent bill from the losing provider as a PDF of up to
       8 MB. Send the request as `multipart/form-data` to attach it. Every
       port needs the bill except a prepaid mobile one. For that, the holder's
       `dateOfBirth` is the proof instead.
-    - A mobile port needs `accountType`. Send `postpaid` with the losing
-      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - Send `accountNumber`, the customer's account number with the losing
+      provider. Every port needs it except a prepaid mobile one.
+    - A mobile port needs `accountType`. Send `postpaid` with
+      `accountNumber`, or `prepaid` with `dateOfBirth`.
     - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
       user knows the number will stop working on the mobile phone it is in
       now. Calls and texts to it come to your service instead, with no SIM.
@@ -342,6 +400,17 @@ async def asyncio_detailed(
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
       record a user.
+    - Send `consents.transferInformation: true` once you have given the end
+      customer the information the TCP Code asks for before their number
+      moves: the move is subject to validation, the service may be
+      interrupted or change, the old provider may charge fees, how they are
+      told it is complete and can check, and how to ask or complain. The port
+      form shows wording to give them. Without it, the port is a 422.
+    - Send `authorityOn`, the day the customer authorised the port. A mobile
+      port is lodged within 60 days of it and any other within 90. If one
+      waits longer, we don't lodge it: `port.actionRequired` is sent and
+      `authorityRenewBy` is set on the port. Send the date of a new authority
+      with `PATCH /ports/{reference}`, or we cancel the port after 14 days.
     - To have the number's holder give the Porting Authority instead, send
       `authorityHolder` with their `name` and `email`. Leave out
       `consents.portingAuthority`. This works for any port but `Mob`. We save
@@ -372,6 +441,7 @@ async def asyncio_detailed(
     account that may not place orders gets a 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
@@ -387,6 +457,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -401,6 +472,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body:    PortInRequest  |     CreatePortFilesBody  | Unset = UNSET,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreatePortResponse201 | Error | None:
@@ -415,17 +487,24 @@ async def asyncio(
       `CatC` is a list of fixed-line numbers. An entry ending `#` is a range
       of 10, and `##` is a range of 100. `Mob` is one mobile number.
       `Inbound` is one 13, 1300 or 1800 number. Every type but `CatC` takes
-      one number. To port several mobile numbers at once, one port each, use
-      `POST /ports/bulk`.
+      one number. Send one request for each mobile number.
     - `trunk` and `emergencyAddressId` are where the numbers land when the
       port completes. `trunk` is a `sipUsername` from `GET /trunks`.
-      `emergencyAddressId` comes from `GET /emergency-addresses`.
+      `emergencyAddressId` comes from `GET /emergency-addresses`. Send
+      `routeType` to forward the calls or send them to a SIP address instead,
+      with `routeTarget`. Send `routeType: disconnected` and no `trunk` if you
+      do not have a service yet. You can change all of it with `PATCH
+      /ports/{reference}` until the cutover starts.
+    - On a mobile port, `smsDelivery` is where its texts go. Calls and texts
+      are routed separately.
     - Attach the most recent bill from the losing provider as a PDF of up to
       8 MB. Send the request as `multipart/form-data` to attach it. Every
       port needs the bill except a prepaid mobile one. For that, the holder's
       `dateOfBirth` is the proof instead.
-    - A mobile port needs `accountType`. Send `postpaid` with the losing
-      carrier's `accountNumber`, or `prepaid` with `dateOfBirth`.
+    - Send `accountNumber`, the customer's account number with the losing
+      provider. Every port needs it except a prepaid mobile one.
+    - A mobile port needs `accountType`. Send `postpaid` with
+      `accountNumber`, or `prepaid` with `dateOfBirth`.
     - A mobile port needs `handsetWillStopWorking: true`. It confirms the end
       user knows the number will stop working on the mobile phone it is in
       now. Calls and texts to it come to your service instead, with no SIM.
@@ -435,6 +514,17 @@ async def asyncio(
       `consents.authorisedAgent` is recommended. We record your API key as
       the one who gave the consents, under the name it had then. We do not
       record a user.
+    - Send `consents.transferInformation: true` once you have given the end
+      customer the information the TCP Code asks for before their number
+      moves: the move is subject to validation, the service may be
+      interrupted or change, the old provider may charge fees, how they are
+      told it is complete and can check, and how to ask or complain. The port
+      form shows wording to give them. Without it, the port is a 422.
+    - Send `authorityOn`, the day the customer authorised the port. A mobile
+      port is lodged within 60 days of it and any other within 90. If one
+      waits longer, we don't lodge it: `port.actionRequired` is sent and
+      `authorityRenewBy` is set on the port. Send the date of a new authority
+      with `PATCH /ports/{reference}`, or we cancel the port after 14 days.
     - To have the number's holder give the Porting Authority instead, send
       `authorityHolder` with their `name` and `email`. Leave out
       `consents.portingAuthority`. This works for any port but `Mob`. We save
@@ -465,6 +555,7 @@ async def asyncio(
     account that may not place orders gets a 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PortInRequest): A port-in request, as the portal's port request form takes it.
         body (CreatePortFilesBody):
@@ -481,6 +572,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

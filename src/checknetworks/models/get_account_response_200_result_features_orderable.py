@@ -29,6 +29,8 @@ class GetAccountResponse200ResultFeaturesOrderable:
             numbers (bool | Unset): Numbers and porting.
             pbx (bool | Unset): Hosted PBX.
             residential (bool | Unset): Residential lines.
+            teams (bool | Unset): Teams Direct Routing.
+            voice_api (bool | Unset): Voice API applications.
             data (bool | Unset): Data services and bundles.
             transit (bool | Unset): IP transit.
             vpn (bool | Unset): VPN.
@@ -38,6 +40,8 @@ class GetAccountResponse200ResultFeaturesOrderable:
     numbers: bool | Unset = UNSET
     pbx: bool | Unset = UNSET
     residential: bool | Unset = UNSET
+    teams: bool | Unset = UNSET
+    voice_api: bool | Unset = UNSET
     data: bool | Unset = UNSET
     transit: bool | Unset = UNSET
     vpn: bool | Unset = UNSET
@@ -55,6 +59,10 @@ class GetAccountResponse200ResultFeaturesOrderable:
         pbx = self.pbx
 
         residential = self.residential
+
+        teams = self.teams
+
+        voice_api = self.voice_api
 
         data = self.data
 
@@ -75,6 +83,10 @@ class GetAccountResponse200ResultFeaturesOrderable:
             field_dict["pbx"] = pbx
         if residential is not UNSET:
             field_dict["residential"] = residential
+        if teams is not UNSET:
+            field_dict["teams"] = teams
+        if voice_api is not UNSET:
+            field_dict["voiceApi"] = voice_api
         if data is not UNSET:
             field_dict["data"] = data
         if transit is not UNSET:
@@ -97,6 +109,10 @@ class GetAccountResponse200ResultFeaturesOrderable:
 
         residential = d.pop("residential", UNSET)
 
+        teams = d.pop("teams", UNSET)
+
+        voice_api = d.pop("voiceApi", UNSET)
+
         data = d.pop("data", UNSET)
 
         transit = d.pop("transit", UNSET)
@@ -108,6 +124,8 @@ class GetAccountResponse200ResultFeaturesOrderable:
             numbers=numbers,
             pbx=pbx,
             residential=residential,
+            teams=teams,
+            voice_api=voice_api,
             data=data,
             transit=transit,
             vpn=vpn,

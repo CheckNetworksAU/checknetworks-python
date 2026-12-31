@@ -18,6 +18,8 @@ from ..models.data_provisioning_result_result_ipv_4_type_type_3_type_1 import ch
 from ..models.data_provisioning_result_result_ipv_4_type_type_3_type_1 import DataProvisioningResultResultIpv4TypeType3Type1
 from ..models.data_provisioning_result_result_protocol import check_data_provisioning_result_result_protocol
 from ..models.data_provisioning_result_result_protocol import DataProvisioningResultResultProtocol
+from ..models.data_provisioning_result_result_routed_prefixes_item import check_data_provisioning_result_result_routed_prefixes_item
+from ..models.data_provisioning_result_result_routed_prefixes_item import DataProvisioningResultResultRoutedPrefixesItem
 from ..models.data_provisioning_result_result_status import check_data_provisioning_result_result_status
 from ..models.data_provisioning_result_result_status import DataProvisioningResultResultStatus
 from ..types import UNSET, Unset
@@ -45,15 +47,17 @@ class DataProvisioningResultResult:
             ipv_4_type (DataProvisioningResultResultIpv4TypeType1 | DataProvisioningResultResultIpv4TypeType2Type1 |
                 DataProvisioningResultResultIpv4TypeType3Type1 | None | Unset): The IPv4 type asked for: `cgnat`, `dynamic`
                 (public, once we approve it) or `static`. Null for Layer 2. Example: cgnat.
-            routed_subnet (bool | None | Unset): Whether a routed IPv4 /29 was asked for. It is added once the service is
-                live: the service's `routedSubnet` then names it.
+            routed_prefixes (list[DataProvisioningResultResultRoutedPrefixesItem] | Unset): The routed IPv4 blocks asked
+                for, by prefix length, largest block first. They are added once the service is live, or wait for our approval
+                then where they come to 16 or more addresses: the service's `routedPrefixes` then lists them. Example: [].
             ipv6 (bool | None | Unset): Whether IPv6 will be provisioned. Null for Layer 2.
             pppoe_username (None | str | Unset): PPPoE only. The full login the CPE dials with, once it exists. Null until
                 the carrier accepts the order and the service is built.
             pppoe_realm (None | str | Unset): PPPoE only. Your account's realm.
             s_tag (int | None | Unset): Layer 2 only. The outer VLAN (S-Tag) your service is handed off on.
-            c_tag (int | None | Unset): Layer 2 only. The inner VLAN (C-Tag) for this service. Null until we allocate it,
-                unless you chose one.
+            c_tag (int | None | Unset): Layer 2 only. The inner VLAN (C-Tag) for this service: the one you chose, or the
+                lowest free one we gave you. On a per-POI interconnect it is null until the service is built, then the carrier's
+                inner tag.
             status (DataProvisioningResultResultStatus | Unset): Whether the service is built. Pending while the carrier is
                 still working the order. Complete once it is done and the tags are final.
             interconnect_id (None | Unset | UUID): Layer 2 only. The interconnect you chose, as `GET /data/interconnects`
@@ -72,7 +76,7 @@ class DataProvisioningResultResult:
     protocol: DataProvisioningResultResultProtocol | Unset = UNSET
     static_ip: bool | None | Unset = UNSET
     ipv_4_type: DataProvisioningResultResultIpv4TypeType1 | DataProvisioningResultResultIpv4TypeType2Type1 | DataProvisioningResultResultIpv4TypeType3Type1 | None | Unset = UNSET
-    routed_subnet: bool | None | Unset = UNSET
+    routed_prefixes: list[DataProvisioningResultResultRoutedPrefixesItem] | Unset = UNSET
     ipv6: bool | None | Unset = UNSET
     pppoe_username: None | str | Unset = UNSET
     pppoe_realm: None | str | Unset = UNSET
@@ -125,11 +129,14 @@ class DataProvisioningResultResult:
         else:
             ipv_4_type = self.ipv_4_type
 
-        routed_subnet: bool | None | Unset
-        if isinstance(self.routed_subnet, Unset):
-            routed_subnet = UNSET
-        else:
-            routed_subnet = self.routed_subnet
+        routed_prefixes: list[int] | Unset = UNSET
+        if not isinstance(self.routed_prefixes, Unset):
+            routed_prefixes = []
+            for routed_prefixes_item_data in self.routed_prefixes:
+                routed_prefixes_item: int = routed_prefixes_item_data
+                routed_prefixes.append(routed_prefixes_item)
+
+
 
         ipv6: bool | None | Unset
         if isinstance(self.ipv6, Unset):
@@ -203,8 +210,8 @@ class DataProvisioningResultResult:
             field_dict["staticIp"] = static_ip
         if ipv_4_type is not UNSET:
             field_dict["ipv4Type"] = ipv_4_type
-        if routed_subnet is not UNSET:
-            field_dict["routedSubnet"] = routed_subnet
+        if routed_prefixes is not UNSET:
+            field_dict["routedPrefixes"] = routed_prefixes
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
         if pppoe_username is not UNSET:
@@ -313,14 +320,16 @@ class DataProvisioningResultResult:
         ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
 
 
-        def _parse_routed_subnet(data: object) -> bool | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(bool | None | Unset, data)
+        _routed_prefixes = d.pop("routedPrefixes", UNSET)
+        routed_prefixes: list[DataProvisioningResultResultRoutedPrefixesItem] | Unset = UNSET
+        if _routed_prefixes is not UNSET:
+            routed_prefixes = []
+            for routed_prefixes_item_data in _routed_prefixes:
+                routed_prefixes_item = check_data_provisioning_result_result_routed_prefixes_item(routed_prefixes_item_data)
 
-        routed_subnet = _parse_routed_subnet(d.pop("routedSubnet", UNSET))
+
+
+                routed_prefixes.append(routed_prefixes_item)
 
 
         def _parse_ipv6(data: object) -> bool | None | Unset:
@@ -423,7 +432,7 @@ class DataProvisioningResultResult:
             protocol=protocol,
             static_ip=static_ip,
             ipv_4_type=ipv_4_type,
-            routed_subnet=routed_subnet,
+            routed_prefixes=routed_prefixes,
             ipv6=ipv6,
             pppoe_username=pppoe_username,
             pppoe_realm=pppoe_realm,

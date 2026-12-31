@@ -20,6 +20,8 @@ def _get_kwargs(
     ref: str,
     *,
     body: PostDataServiceDisconnectBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +33,20 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/data/services/{ref}/disconnect".format(ref=quote(str(ref), safe=""),),
+        "params": params,
     }
 
     
@@ -147,6 +158,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDisconnectBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceDisconnectResponse202]:
@@ -180,6 +193,8 @@ def sync_detailed(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceDisconnectBody | Unset):
 
@@ -195,6 +210,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         ref=ref,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -210,6 +227,8 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDisconnectBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceDisconnectResponse202 | None:
@@ -243,6 +262,8 @@ def sync(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceDisconnectBody | Unset):
 
@@ -259,6 +280,8 @@ def sync(
         ref=ref,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -268,6 +291,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDisconnectBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostDataServiceDisconnectResponse202]:
@@ -301,6 +326,8 @@ async def asyncio_detailed(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceDisconnectBody | Unset):
 
@@ -316,6 +343,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         ref=ref,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -331,6 +360,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostDataServiceDisconnectBody | Unset = UNSET,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostDataServiceDisconnectResponse202 | None:
@@ -364,6 +395,8 @@ async def asyncio(
 
     Args:
         ref (str):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
         body (PostDataServiceDisconnectBody | Unset):
 
@@ -380,6 +413,8 @@ async def asyncio(
         ref=ref,
 client=client,
 body=body,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

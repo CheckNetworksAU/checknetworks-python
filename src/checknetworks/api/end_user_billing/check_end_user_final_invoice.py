@@ -117,7 +117,7 @@ def sync_detailed(
     may add new codes.
 
     Sometimes your last invoice to the end user already billed everything
-    through the last end date, because the monthly bill run got there first.
+    through the last end date, because the bill run got there first.
     Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
     reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
@@ -170,7 +170,7 @@ def sync(
     may add new codes.
 
     Sometimes your last invoice to the end user already billed everything
-    through the last end date, because the monthly bill run got there first.
+    through the last end date, because the bill run got there first.
     Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
     reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
@@ -218,7 +218,7 @@ async def asyncio_detailed(
     may add new codes.
 
     Sometimes your last invoice to the end user already billed everything
-    through the last end date, because the monthly bill run got there first.
+    through the last end date, because the bill run got there first.
     Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
     reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.
@@ -271,7 +271,7 @@ async def asyncio(
     may add new codes.
 
     Sometimes your last invoice to the end user already billed everything
-    through the last end date, because the monthly bill run got there first.
+    through the last end date, because the bill run got there first.
     Then `finalInvoiceAllowed` is true and `finalInvoiceReasons` holds one
     reason, `already_billed_through_end`. Issuing makes no new invoice, and
     marks the end user finally invoiced.

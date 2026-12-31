@@ -125,22 +125,40 @@ def sync_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraws a port-in you no longer want, before its cutover is locked in.
-    The port-in terms allow this, and the portal offers it. The port moves to
-    `cancelled`, and `statusReason` says you withdrew it. We send the step as
-    `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, as the portal does. The port moves
+    to `cancelled`, and `statusReason` says you withdrew it. We send the step
+    as `order.statusChanged` like any other.
 
     You can withdraw a port in these states:
 
-    - `requested`, `submitted` and `confirmed` for a fixed line or a
-      13, 1300 or 1800 number.
-    - `ppv_sent` and `ppv_validated` for a mobile number.
+    - `awaiting_authority`, `requested`, `submitted` and `confirmed` for a
+      fixed line or a 13, 1300 or 1800 number, and `scheduled` until 5:00 pm
+      Sydney time two business days before the day of `scheduledFor`.
+      Weekends and national public holidays aren't business days: for a
+      Monday cutover, that is the Thursday before.
+    - `draft`, `ppv_sent` and `ppv_validated` for a mobile number.
 
-    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
-    the cutover is locked in. That is a 409 with the reason. So is a port that
-    is complete, rejected or cancelled by us. A port-out is worked by our team
-    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
-    already withdrew answers 200 with the port.
+    Once the carrier has a port, we cancel it with them by hand. So a port you
+    withdraw while it is `submitted`, `confirmed` or `scheduled` keeps its
+    state, with `withdrawalRequestedAt` set, until that is done, and then
+    moves to `cancelled`. If the carrier can't cancel it, the port goes ahead:
+    we email its contact the reason, and `withdrawalRequestedAt` is null
+    again. A port we haven't sent yet, and a number moving from another Check
+    Networks client, are cancelled at once.
+
+    We send a mobile port to the carrier soon after its code is confirmed, and
+    it completes within about 5 minutes of that. So withdraw it as soon as
+    your customer cancels. Once it is on its way it cannot be stopped, even if
+    it still reads `ppv_validated`. If the customer did not authorise it, ask
+    for a reversal with `POST /ports/{reference}/reversal` once it completes.
+    Otherwise the number moves back by a new port.
+
+    After that time on a booked cutover, contact our support team instead: a
+    withdrawal here is a 409 with the reason. So is a mobile port that has been
+    sent to the carrier, and a port that is complete, rejected or cancelled by us. A port-out is worked
+    by
+    our team and cannot be withdrawn here. That is a 409 too. Withdrawing a
+    port you already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -178,22 +196,40 @@ def sync(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraws a port-in you no longer want, before its cutover is locked in.
-    The port-in terms allow this, and the portal offers it. The port moves to
-    `cancelled`, and `statusReason` says you withdrew it. We send the step as
-    `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, as the portal does. The port moves
+    to `cancelled`, and `statusReason` says you withdrew it. We send the step
+    as `order.statusChanged` like any other.
 
     You can withdraw a port in these states:
 
-    - `requested`, `submitted` and `confirmed` for a fixed line or a
-      13, 1300 or 1800 number.
-    - `ppv_sent` and `ppv_validated` for a mobile number.
+    - `awaiting_authority`, `requested`, `submitted` and `confirmed` for a
+      fixed line or a 13, 1300 or 1800 number, and `scheduled` until 5:00 pm
+      Sydney time two business days before the day of `scheduledFor`.
+      Weekends and national public holidays aren't business days: for a
+      Monday cutover, that is the Thursday before.
+    - `draft`, `ppv_sent` and `ppv_validated` for a mobile number.
 
-    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
-    the cutover is locked in. That is a 409 with the reason. So is a port that
-    is complete, rejected or cancelled by us. A port-out is worked by our team
-    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
-    already withdrew answers 200 with the port.
+    Once the carrier has a port, we cancel it with them by hand. So a port you
+    withdraw while it is `submitted`, `confirmed` or `scheduled` keeps its
+    state, with `withdrawalRequestedAt` set, until that is done, and then
+    moves to `cancelled`. If the carrier can't cancel it, the port goes ahead:
+    we email its contact the reason, and `withdrawalRequestedAt` is null
+    again. A port we haven't sent yet, and a number moving from another Check
+    Networks client, are cancelled at once.
+
+    We send a mobile port to the carrier soon after its code is confirmed, and
+    it completes within about 5 minutes of that. So withdraw it as soon as
+    your customer cancels. Once it is on its way it cannot be stopped, even if
+    it still reads `ppv_validated`. If the customer did not authorise it, ask
+    for a reversal with `POST /ports/{reference}/reversal` once it completes.
+    Otherwise the number moves back by a new port.
+
+    After that time on a booked cutover, contact our support team instead: a
+    withdrawal here is a 409 with the reason. So is a mobile port that has been
+    sent to the carrier, and a port that is complete, rejected or cancelled by us. A port-out is worked
+    by
+    our team and cannot be withdrawn here. That is a 409 too. Withdrawing a
+    port you already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -226,22 +262,40 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraws a port-in you no longer want, before its cutover is locked in.
-    The port-in terms allow this, and the portal offers it. The port moves to
-    `cancelled`, and `statusReason` says you withdrew it. We send the step as
-    `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, as the portal does. The port moves
+    to `cancelled`, and `statusReason` says you withdrew it. We send the step
+    as `order.statusChanged` like any other.
 
     You can withdraw a port in these states:
 
-    - `requested`, `submitted` and `confirmed` for a fixed line or a
-      13, 1300 or 1800 number.
-    - `ppv_sent` and `ppv_validated` for a mobile number.
+    - `awaiting_authority`, `requested`, `submitted` and `confirmed` for a
+      fixed line or a 13, 1300 or 1800 number, and `scheduled` until 5:00 pm
+      Sydney time two business days before the day of `scheduledFor`.
+      Weekends and national public holidays aren't business days: for a
+      Monday cutover, that is the Thursday before.
+    - `draft`, `ppv_sent` and `ppv_validated` for a mobile number.
 
-    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
-    the cutover is locked in. That is a 409 with the reason. So is a port that
-    is complete, rejected or cancelled by us. A port-out is worked by our team
-    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
-    already withdrew answers 200 with the port.
+    Once the carrier has a port, we cancel it with them by hand. So a port you
+    withdraw while it is `submitted`, `confirmed` or `scheduled` keeps its
+    state, with `withdrawalRequestedAt` set, until that is done, and then
+    moves to `cancelled`. If the carrier can't cancel it, the port goes ahead:
+    we email its contact the reason, and `withdrawalRequestedAt` is null
+    again. A port we haven't sent yet, and a number moving from another Check
+    Networks client, are cancelled at once.
+
+    We send a mobile port to the carrier soon after its code is confirmed, and
+    it completes within about 5 minutes of that. So withdraw it as soon as
+    your customer cancels. Once it is on its way it cannot be stopped, even if
+    it still reads `ppv_validated`. If the customer did not authorise it, ask
+    for a reversal with `POST /ports/{reference}/reversal` once it completes.
+    Otherwise the number moves back by a new port.
+
+    After that time on a booked cutover, contact our support team instead: a
+    withdrawal here is a 409 with the reason. So is a mobile port that has been
+    sent to the carrier, and a port that is complete, rejected or cancelled by us. A port-out is worked
+    by
+    our team and cannot be withdrawn here. That is a 409 too. Withdrawing a
+    port you already withdrew answers 200 with the port.
 
     Args:
         reference (str):
@@ -279,22 +333,40 @@ async def asyncio(
 
      >**Required Scope(s):** voice:delete
 
-    Withdraws a port-in you no longer want, before its cutover is locked in.
-    The port-in terms allow this, and the portal offers it. The port moves to
-    `cancelled`, and `statusReason` says you withdrew it. We send the step as
-    `order.statusChanged` like any other.
+    Withdraws a port-in you no longer want, as the portal does. The port moves
+    to `cancelled`, and `statusReason` says you withdrew it. We send the step
+    as `order.statusChanged` like any other.
 
     You can withdraw a port in these states:
 
-    - `requested`, `submitted` and `confirmed` for a fixed line or a
-      13, 1300 or 1800 number.
-    - `ppv_sent` and `ppv_validated` for a mobile number.
+    - `awaiting_authority`, `requested`, `submitted` and `confirmed` for a
+      fixed line or a 13, 1300 or 1800 number, and `scheduled` until 5:00 pm
+      Sydney time two business days before the day of `scheduledFor`.
+      Weekends and national public holidays aren't business days: for a
+      Monday cutover, that is the Thursday before.
+    - `draft`, `ppv_sent` and `ppv_validated` for a mobile number.
 
-    Once the port is `scheduled`, or a mobile port is `submitted_upstream`,
-    the cutover is locked in. That is a 409 with the reason. So is a port that
-    is complete, rejected or cancelled by us. A port-out is worked by our team
-    and cannot be withdrawn here. That is a 409 too. Withdrawing a port you
-    already withdrew answers 200 with the port.
+    Once the carrier has a port, we cancel it with them by hand. So a port you
+    withdraw while it is `submitted`, `confirmed` or `scheduled` keeps its
+    state, with `withdrawalRequestedAt` set, until that is done, and then
+    moves to `cancelled`. If the carrier can't cancel it, the port goes ahead:
+    we email its contact the reason, and `withdrawalRequestedAt` is null
+    again. A port we haven't sent yet, and a number moving from another Check
+    Networks client, are cancelled at once.
+
+    We send a mobile port to the carrier soon after its code is confirmed, and
+    it completes within about 5 minutes of that. So withdraw it as soon as
+    your customer cancels. Once it is on its way it cannot be stopped, even if
+    it still reads `ppv_validated`. If the customer did not authorise it, ask
+    for a reversal with `POST /ports/{reference}/reversal` once it completes.
+    Otherwise the number moves back by a new port.
+
+    After that time on a booked cutover, contact our support team instead: a
+    withdrawal here is a 409 with the reason. So is a mobile port that has been
+    sent to the carrier, and a port that is complete, rejected or cancelled by us. A port-out is worked
+    by
+    our team and cannot be withdrawn here. That is a 409 too. Withdrawing a
+    port you already withdrew answers 200 with the port.
 
     Args:
         reference (str):

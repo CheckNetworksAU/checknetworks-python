@@ -25,8 +25,9 @@ T = TypeVar("T", bound="CreateNumberOriginationRequestResponse201")
 class CreateNumberOriginationRequestResponse201:
     """ 
         Attributes:
-            result (OriginationRequest): A request to us about how calls that present one of your numbers as the caller ID,
-                and arrive from another carrier, are treated. We review each one and decide it.
+            result (OriginationRequest): A request to us about calls that present one of your numbers as the caller ID: how
+                such a call from another carrier is treated, or whether the number is on the Do Not Carry List. We review each
+                one and decide it.
      """
 
     result: OriginationRequest

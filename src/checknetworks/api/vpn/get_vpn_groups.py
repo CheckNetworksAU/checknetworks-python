@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -30,6 +31,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -68,6 +71,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -102,6 +112,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetVpnGroupsResponse200]:
     """ List VPN Groups
@@ -112,6 +123,7 @@ def sync_detailed(
     Args:
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,6 +137,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -139,6 +152,7 @@ def sync(
     client: AuthenticatedClient,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetVpnGroupsResponse200 | None:
     """ List VPN Groups
@@ -149,6 +163,7 @@ def sync(
     Args:
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,6 +178,7 @@ def sync(
         client=client,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -171,6 +187,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetVpnGroupsResponse200]:
     """ List VPN Groups
@@ -181,6 +198,7 @@ async def asyncio_detailed(
     Args:
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,6 +212,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -208,6 +227,7 @@ async def asyncio(
     client: AuthenticatedClient,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetVpnGroupsResponse200 | None:
     """ List VPN Groups
@@ -218,6 +238,7 @@ async def asyncio(
     Args:
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -232,5 +253,6 @@ async def asyncio(
         client=client,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

@@ -134,8 +134,13 @@ def sync_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A case that is
-    already closed answers 409.
+    Closes a case as `completed`, `cancelled` or `declined`. `declined` is
+    for an application or an offer not yet accepted. It needs a `reason`, and
+    we tell the end user. A case that is already closed answers 409.
+
+    `cancelled` needs an `endReason`. An arrangement ended as `not_kept`
+    starts the steps you must take before you restrict, suspend or disconnect
+    the end user. `completed` is refused while an instalment is missed.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -184,8 +189,13 @@ def sync(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A case that is
-    already closed answers 409.
+    Closes a case as `completed`, `cancelled` or `declined`. `declined` is
+    for an application or an offer not yet accepted. It needs a `reason`, and
+    we tell the end user. A case that is already closed answers 409.
+
+    `cancelled` needs an `endReason`. An arrangement ended as `not_kept`
+    starts the steps you must take before you restrict, suspend or disconnect
+    the end user. `completed` is refused while an instalment is missed.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -229,8 +239,13 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A case that is
-    already closed answers 409.
+    Closes a case as `completed`, `cancelled` or `declined`. `declined` is
+    for an application or an offer not yet accepted. It needs a `reason`, and
+    we tell the end user. A case that is already closed answers 409.
+
+    `cancelled` needs an `endReason`. An arrangement ended as `not_kept`
+    starts the steps you must take before you restrict, suspend or disconnect
+    the end user. `completed` is refused while an instalment is missed.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry
@@ -279,8 +294,13 @@ async def asyncio(
 
      >**Required Scope(s):** retail-cases:update
 
-    Closes a case as `completed`, `cancelled` or `declined`. A case that is
-    already closed answers 409.
+    Closes a case as `completed`, `cancelled` or `declined`. `declined` is
+    for an application or an offer not yet accepted. It needs a `reason`, and
+    we tell the end user. A case that is already closed answers 409.
+
+    `cancelled` needs an `endReason`. An arrangement ended as `not_kept`
+    starts the steps you must take before you restrict, suspend or disconnect
+    the end user. `completed` is refused while an instalment is missed.
 
     **Your obligations.** Closing a case through the API carries the same
     obligations under the Telecommunications (Financial Hardship) Industry

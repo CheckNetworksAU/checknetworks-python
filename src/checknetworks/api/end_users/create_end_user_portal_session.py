@@ -126,7 +126,8 @@ def sync_detailed(
 
     Returns a link that signs one of the end user's logins in to your
     end-user portal. The link opens the page you choose. That can be their
-    dashboard, their bills, one bill, one service or their support tickets.
+    dashboard, their bills, one bill, one service, their support tickets,
+    their payment methods or their request for hardship assistance.
     Send the end user to it from your own app. For example, send them there
     to pay by card or direct debit, which only the end-user portal takes.
 
@@ -151,11 +152,24 @@ def sync_detailed(
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
     or has no domain, the portal is not open to end users yet (you have not
-    published both your complaints process and your DFV statement, see
-    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    published both your complaints process and your DFV statement and filled
+    in a support phone and hours, see `endUserAccess` on `GET /compliance/dfv-statement`), the end user
+    is
     archived, or they have no active login. A link made before you
-    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    unpublished either text stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
     theirs
+    answers `422`.
+
+    A `landing` whose page would not open for that login answers `422` on
+    `landing`, and no link is made. `dashboard` opens for every login.
+
+    - `bills`, `bill`, `payment-methods` and `hardship` need the login's
+      Billing permission. All but `hardship` also need you to bill your end
+      users through us, and your PSA not to bill this one.
+    - `service` needs the login's Services permission.
+    - `tickets` needs you to take tickets from your end users.
+
+    A bill still in draft is not the end user's yet, so its `invoiceId`
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -202,7 +216,8 @@ def sync(
 
     Returns a link that signs one of the end user's logins in to your
     end-user portal. The link opens the page you choose. That can be their
-    dashboard, their bills, one bill, one service or their support tickets.
+    dashboard, their bills, one bill, one service, their support tickets,
+    their payment methods or their request for hardship assistance.
     Send the end user to it from your own app. For example, send them there
     to pay by card or direct debit, which only the end-user portal takes.
 
@@ -227,11 +242,24 @@ def sync(
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
     or has no domain, the portal is not open to end users yet (you have not
-    published both your complaints process and your DFV statement, see
-    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    published both your complaints process and your DFV statement and filled
+    in a support phone and hours, see `endUserAccess` on `GET /compliance/dfv-statement`), the end user
+    is
     archived, or they have no active login. A link made before you
-    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    unpublished either text stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
     theirs
+    answers `422`.
+
+    A `landing` whose page would not open for that login answers `422` on
+    `landing`, and no link is made. `dashboard` opens for every login.
+
+    - `bills`, `bill`, `payment-methods` and `hardship` need the login's
+      Billing permission. All but `hardship` also need you to bill your end
+      users through us, and your PSA not to bill this one.
+    - `service` needs the login's Services permission.
+    - `tickets` needs you to take tickets from your end users.
+
+    A bill still in draft is not the end user's yet, so its `invoiceId`
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -273,7 +301,8 @@ async def asyncio_detailed(
 
     Returns a link that signs one of the end user's logins in to your
     end-user portal. The link opens the page you choose. That can be their
-    dashboard, their bills, one bill, one service or their support tickets.
+    dashboard, their bills, one bill, one service, their support tickets,
+    their payment methods or their request for hardship assistance.
     Send the end user to it from your own app. For example, send them there
     to pay by card or direct debit, which only the end-user portal takes.
 
@@ -298,11 +327,24 @@ async def asyncio_detailed(
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
     or has no domain, the portal is not open to end users yet (you have not
-    published both your complaints process and your DFV statement, see
-    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    published both your complaints process and your DFV statement and filled
+    in a support phone and hours, see `endUserAccess` on `GET /compliance/dfv-statement`), the end user
+    is
     archived, or they have no active login. A link made before you
-    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    unpublished either text stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
     theirs
+    answers `422`.
+
+    A `landing` whose page would not open for that login answers `422` on
+    `landing`, and no link is made. `dashboard` opens for every login.
+
+    - `bills`, `bill`, `payment-methods` and `hardship` need the login's
+      Billing permission. All but `hardship` also need you to bill your end
+      users through us, and your PSA not to bill this one.
+    - `service` needs the login's Services permission.
+    - `tickets` needs you to take tickets from your end users.
+
+    A bill still in draft is not the end user's yet, so its `invoiceId`
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and
@@ -349,7 +391,8 @@ async def asyncio(
 
     Returns a link that signs one of the end user's logins in to your
     end-user portal. The link opens the page you choose. That can be their
-    dashboard, their bills, one bill, one service or their support tickets.
+    dashboard, their bills, one bill, one service, their support tickets,
+    their payment methods or their request for hardship assistance.
     Send the end user to it from your own app. For example, send them there
     to pay by card or direct debit, which only the end-user portal takes.
 
@@ -374,11 +417,24 @@ async def asyncio(
     The call answers `403` with the code `no_end_user_portal_access` when
     the end user cannot use the portal. That happens when the portal is off
     or has no domain, the portal is not open to end users yet (you have not
-    published both your complaints process and your DFV statement, see
-    `endUserAccess` on `GET /compliance/dfv-statement`), the end user is
+    published both your complaints process and your DFV statement and filled
+    in a support phone and hours, see `endUserAccess` on `GET /compliance/dfv-statement`), the end user
+    is
     archived, or they have no active login. A link made before you
-    unpublished either one stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
+    unpublished either text stops working too. A `portalUser`, `invoiceId` or `assignmentId` that is not
     theirs
+    answers `422`.
+
+    A `landing` whose page would not open for that login answers `422` on
+    `landing`, and no link is made. `dashboard` opens for every login.
+
+    - `bills`, `bill`, `payment-methods` and `hardship` need the login's
+      Billing permission. All but `hardship` also need you to bill your end
+      users through us, and your PSA not to bill this one.
+    - `service` needs the login's Services permission.
+    - `tickets` needs you to take tickets from your end users.
+
+    A bill still in draft is not the end user's yet, so its `invoiceId`
     answers `422`.
 
     We record each link in the end user's activity, naming the API key and

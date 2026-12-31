@@ -18,6 +18,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.addons_type_0_item import AddonsType0Item
+  from ..models.transfer_authority import TransferAuthority
 
 
 
@@ -52,6 +53,17 @@ class PostDataDelayedOrderBody:
                 which takes over an active service at the property from another provider.
             customer_authority_date (datetime.datetime | Unset): The date you obtained Customer Authority from the end user.
                 Required for Service Transfer orders, and only used by them. It must be less than 45 days old.
+            transfer_information_given (bool | Unset): Must be `true` with `transferType`: you have given the end customer
+                the information about the transfer that the industry codes require. On every network: the request is checked
+                first; their service may be interrupted or change; their current provider may charge them; what happens when the
+                last occupant's service is still at the address, and the proofs of occupancy accepted; how long it takes, and
+                how they will know it is done; and who to contact. On NBN also: their service continues until it moves; a phone
+                service on it is cancelled, and its numbers may be quarantined; open faults are closed; whether anyone needs
+                access to the premises; no battery backup is offered; and not to have an older service disconnected until the
+                NBN service works.
+            transfer_authority (TransferAuthority | Unset): Who authorised a transfer, and how you checked them. The
+                Telecommunications Consumer Protections Code has this record kept for at least two years, so we keep it with the
+                order. It is never sent to the carrier. Do not send ID document numbers.
             planned_completion_date (datetime.date | Unset): Optional. The earliest date the order should complete. When you
                 leave it out, the order completes as soon as possible.
             end_user (None | str | Unset): Optional. The end user the service is for, by its public number. The service, its
@@ -77,6 +89,8 @@ class PostDataDelayedOrderBody:
     appointment_id: str | Unset = UNSET
     transfer_type: DataDelayedOrderCreateTransferType | Unset = UNSET
     customer_authority_date: datetime.datetime | Unset = UNSET
+    transfer_information_given: bool | Unset = UNSET
+    transfer_authority: TransferAuthority | Unset = UNSET
     planned_completion_date: datetime.date | Unset = UNSET
     end_user: None | str | Unset = UNSET
     end_user_type: DataDelayedOrderCreateEndUserType | Unset = UNSET
@@ -90,6 +104,7 @@ class PostDataDelayedOrderBody:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.addons_type_0_item import AddonsType0Item # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         opc_id = self.opc_id
 
         bandwidth_product_sku = self.bandwidth_product_sku
@@ -110,6 +125,12 @@ class PostDataDelayedOrderBody:
         customer_authority_date: str | Unset = UNSET
         if not isinstance(self.customer_authority_date, Unset):
             customer_authority_date = self.customer_authority_date.isoformat()
+
+        transfer_information_given = self.transfer_information_given
+
+        transfer_authority: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.transfer_authority, Unset):
+            transfer_authority = self.transfer_authority.to_dict()
 
         planned_completion_date: str | Unset = UNSET
         if not isinstance(self.planned_completion_date, Unset):
@@ -158,6 +179,10 @@ class PostDataDelayedOrderBody:
             field_dict["transferType"] = transfer_type
         if customer_authority_date is not UNSET:
             field_dict["customerAuthorityDate"] = customer_authority_date
+        if transfer_information_given is not UNSET:
+            field_dict["transferInformationGiven"] = transfer_information_given
+        if transfer_authority is not UNSET:
+            field_dict["transferAuthority"] = transfer_authority
         if planned_completion_date is not UNSET:
             field_dict["plannedCompletionDate"] = planned_completion_date
         if end_user is not UNSET:
@@ -176,6 +201,7 @@ class PostDataDelayedOrderBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.addons_type_0_item import AddonsType0Item # noqa: PLC0415
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         d = dict(src_dict)
         opc_id = d.pop("opcId")
 
@@ -208,6 +234,18 @@ class PostDataDelayedOrderBody:
             customer_authority_date = UNSET
         else:
             customer_authority_date = datetime.datetime.fromisoformat(_customer_authority_date)
+
+
+
+
+        transfer_information_given = d.pop("transferInformationGiven", UNSET)
+
+        _transfer_authority = d.pop("transferAuthority", UNSET)
+        transfer_authority: TransferAuthority | Unset
+        if isinstance(_transfer_authority,  Unset):
+            transfer_authority = UNSET
+        else:
+            transfer_authority = TransferAuthority.from_dict(_transfer_authority)
 
 
 
@@ -278,6 +316,8 @@ class PostDataDelayedOrderBody:
             appointment_id=appointment_id,
             transfer_type=transfer_type,
             customer_authority_date=customer_authority_date,
+            transfer_information_given=transfer_information_given,
+            transfer_authority=transfer_authority,
             planned_completion_date=planned_completion_date,
             end_user=end_user,
             end_user_type=end_user_type,

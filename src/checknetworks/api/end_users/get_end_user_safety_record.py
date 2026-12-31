@@ -115,7 +115,8 @@ def sync_detailed(
     help page before you use it.
 
     Returns one record, with the time and the person of each step. A step
-    taken by API names no person here. The audit log names the key.
+    taken by API names no person here. The audit log names the key. We audit
+    each read, naming this key.
 
     Args:
         end_user (str):
@@ -157,7 +158,8 @@ def sync(
     help page before you use it.
 
     Returns one record, with the time and the person of each step. A step
-    taken by API names no person here. The audit log names the key.
+    taken by API names no person here. The audit log names the key. We audit
+    each read, naming this key.
 
     Args:
         end_user (str):
@@ -194,7 +196,8 @@ async def asyncio_detailed(
     help page before you use it.
 
     Returns one record, with the time and the person of each step. A step
-    taken by API names no person here. The audit log names the key.
+    taken by API names no person here. The audit log names the key. We audit
+    each read, naming this key.
 
     Args:
         end_user (str):
@@ -236,7 +239,8 @@ async def asyncio(
     help page before you use it.
 
     Returns one record, with the time and the person of each step. A step
-    taken by API names no person here. The audit log names the key.
+    taken by API names no person here. The audit log names the key. We audit
+    each read, naming this key.
 
     Args:
         end_user (str):

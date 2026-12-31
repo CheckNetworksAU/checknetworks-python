@@ -23,6 +23,7 @@ def _get_kwargs(
     search: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -38,6 +39,11 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -134,6 +140,7 @@ def sync_detailed(
     search: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | ListRetailPlanDestinationsResponse200]:
     """ List Plan Destinations
@@ -150,6 +157,7 @@ def sync_detailed(
         search (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,6 +174,7 @@ version=version,
 search=search,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -183,6 +192,7 @@ def sync(
     search: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | ListRetailPlanDestinationsResponse200 | None:
     """ List Plan Destinations
@@ -199,6 +209,7 @@ def sync(
         search (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +227,7 @@ version=version,
 search=search,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -227,6 +239,7 @@ async def asyncio_detailed(
     search: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | ListRetailPlanDestinationsResponse200]:
     """ List Plan Destinations
@@ -243,6 +256,7 @@ async def asyncio_detailed(
         search (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,6 +273,7 @@ version=version,
 search=search,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -276,6 +291,7 @@ async def asyncio(
     search: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | ListRetailPlanDestinationsResponse200 | None:
     """ List Plan Destinations
@@ -292,6 +308,7 @@ async def asyncio(
         search (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -309,5 +326,6 @@ version=version,
 search=search,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

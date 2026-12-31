@@ -20,6 +20,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateWatchBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -31,11 +32,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/watch",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -130,6 +138,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateWatchBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]:
@@ -196,6 +205,7 @@ def sync_detailed(
     exactly the outages you can already read, and no others.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateWatchBody):
 
@@ -210,6 +220,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -224,6 +235,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateWatchBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateWatchResponse200 | CreateWatchResponse201 | Error | None:
@@ -290,6 +302,7 @@ def sync(
     exactly the outages you can already read, and no others.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateWatchBody):
 
@@ -305,6 +318,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -313,6 +327,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateWatchBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateWatchResponse200 | CreateWatchResponse201 | Error]:
@@ -379,6 +394,7 @@ async def asyncio_detailed(
     exactly the outages you can already read, and no others.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateWatchBody):
 
@@ -393,6 +409,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -407,6 +424,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateWatchBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateWatchResponse200 | CreateWatchResponse201 | Error | None:
@@ -473,6 +491,7 @@ async def asyncio(
     exactly the outages you can already read, and no others.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateWatchBody):
 
@@ -488,6 +507,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

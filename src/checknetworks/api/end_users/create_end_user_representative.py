@@ -131,9 +131,20 @@ def sync_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them. Give at
-    least one area in `authorities`. `full` covers every area. We audit the
-    call, naming this key.
+    Records someone the end user has authorised to act for them, or an
+    advocate who speaks for them.
+
+    An `authorised_representative` or `power_of_attorney` needs at least one
+    area in `authorities` (`full` covers every area), the `authorityForm`
+    you accepted, what you sighted in `evidenceNote`, and the
+    `circumstances`. To hold the document itself, attach it in the portal.
+
+    An `advocate` holds no authority, so send no `authorities`, and they
+    can't have a login to the end user's portal. An email that already has a
+    login or an open invite is refused.
+
+    We email the end user what the person can do, and `endUserNotice` says
+    what came of it. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -174,9 +185,20 @@ def sync(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them. Give at
-    least one area in `authorities`. `full` covers every area. We audit the
-    call, naming this key.
+    Records someone the end user has authorised to act for them, or an
+    advocate who speaks for them.
+
+    An `authorised_representative` or `power_of_attorney` needs at least one
+    area in `authorities` (`full` covers every area), the `authorityForm`
+    you accepted, what you sighted in `evidenceNote`, and the
+    `circumstances`. To hold the document itself, attach it in the portal.
+
+    An `advocate` holds no authority, so send no `authorities`, and they
+    can't have a login to the end user's portal. An email that already has a
+    login or an open invite is refused.
+
+    We email the end user what the person can do, and `endUserNotice` says
+    what came of it. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -212,9 +234,20 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them. Give at
-    least one area in `authorities`. `full` covers every area. We audit the
-    call, naming this key.
+    Records someone the end user has authorised to act for them, or an
+    advocate who speaks for them.
+
+    An `authorised_representative` or `power_of_attorney` needs at least one
+    area in `authorities` (`full` covers every area), the `authorityForm`
+    you accepted, what you sighted in `evidenceNote`, and the
+    `circumstances`. To hold the document itself, attach it in the portal.
+
+    An `advocate` holds no authority, so send no `authorities`, and they
+    can't have a login to the end user's portal. An email that already has a
+    login or an open invite is refused.
+
+    We email the end user what the person can do, and `endUserNotice` says
+    what came of it. We audit the call, naming this key.
 
     Args:
         end_user (str):
@@ -255,9 +288,20 @@ async def asyncio(
 
      >**Required Scope(s):** end-users:update
 
-    Records someone the end user has authorised to act for them. Give at
-    least one area in `authorities`. `full` covers every area. We audit the
-    call, naming this key.
+    Records someone the end user has authorised to act for them, or an
+    advocate who speaks for them.
+
+    An `authorised_representative` or `power_of_attorney` needs at least one
+    area in `authorities` (`full` covers every area), the `authorityForm`
+    you accepted, what you sighted in `evidenceNote`, and the
+    `circumstances`. To hold the document itself, attach it in the portal.
+
+    An `advocate` holds no authority, so send no `authorities`, and they
+    can't have a login to the end user's portal. An email that already has a
+    login or an open invite is refused.
+
+    We email the end user what the person can do, and `endUserNotice` says
+    what came of it. We audit the call, naming this key.
 
     Args:
         end_user (str):

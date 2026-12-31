@@ -30,6 +30,7 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     format_: ListEndUserInvoicesFormat | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -67,6 +68,8 @@ def _get_kwargs(
         json_format_ = format_
 
     params["format"] = json_format_
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -166,6 +169,7 @@ def sync_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     format_: ListEndUserInvoicesFormat | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserInvoicesResponse200]:
     """ List End-User Invoices
@@ -178,6 +182,9 @@ def sync_detailed(
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
     `/account/invoices`, and never here.
+
+    A billing period can have two invoices or more: its own, and a bill for
+    fees in advance, which has `advanceBill` set.
 
     It answers 404 unless your account bills its end users.
 
@@ -193,6 +200,7 @@ def sync_detailed(
         page (int | Unset):
         per_page (int | Unset):
         format_ (ListEndUserInvoicesFormat | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,6 +220,7 @@ number=number,
 page=page,
 per_page=per_page,
 format_=format_,
+brand=brand,
 
     )
 
@@ -232,6 +241,7 @@ def sync(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     format_: ListEndUserInvoicesFormat | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserInvoicesResponse200 | None:
     """ List End-User Invoices
@@ -244,6 +254,9 @@ def sync(
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
     `/account/invoices`, and never here.
+
+    A billing period can have two invoices or more: its own, and a bill for
+    fees in advance, which has `advanceBill` set.
 
     It answers 404 unless your account bills its end users.
 
@@ -259,6 +272,7 @@ def sync(
         page (int | Unset):
         per_page (int | Unset):
         format_ (ListEndUserInvoicesFormat | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -279,6 +293,7 @@ number=number,
 page=page,
 per_page=per_page,
 format_=format_,
+brand=brand,
 
     ).parsed
 
@@ -293,6 +308,7 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     format_: ListEndUserInvoicesFormat | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListEndUserInvoicesResponse200]:
     """ List End-User Invoices
@@ -305,6 +321,9 @@ async def asyncio_detailed(
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
     `/account/invoices`, and never here.
+
+    A billing period can have two invoices or more: its own, and a bill for
+    fees in advance, which has `advanceBill` set.
 
     It answers 404 unless your account bills its end users.
 
@@ -320,6 +339,7 @@ async def asyncio_detailed(
         page (int | Unset):
         per_page (int | Unset):
         format_ (ListEndUserInvoicesFormat | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -339,6 +359,7 @@ number=number,
 page=page,
 per_page=per_page,
 format_=format_,
+brand=brand,
 
     )
 
@@ -359,6 +380,7 @@ async def asyncio(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     format_: ListEndUserInvoicesFormat | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListEndUserInvoicesResponse200 | None:
     """ List End-User Invoices
@@ -371,6 +393,9 @@ async def asyncio(
     [/end-users/invoice-approvals](#tag/End-User-Billing/operation/list_end_user_invoice_approvals)
     until it is released. The invoices Check Networks issues to you are on
     `/account/invoices`, and never here.
+
+    A billing period can have two invoices or more: its own, and a bill for
+    fees in advance, which has `advanceBill` set.
 
     It answers 404 unless your account bills its end users.
 
@@ -386,6 +411,7 @@ async def asyncio(
         page (int | Unset):
         per_page (int | Unset):
         format_ (ListEndUserInvoicesFormat | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -406,5 +432,6 @@ number=number,
 page=page,
 per_page=per_page,
 format_=format_,
+brand=brand,
 
     )).parsed

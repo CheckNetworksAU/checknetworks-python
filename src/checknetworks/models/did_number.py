@@ -52,8 +52,8 @@ class DidNumber:
                 incoming calls to this number are routed first. It is the first step of `routing`. Null for unrouted numbers.
                 `route_to_server` is not yet generally available.
             route_target (None | str): The target for the first route. It is a trunk's `sipUsername`, a Teams Direct Routing
-                service's `label`, a redirect number, a SIP URI, a fax email or a voicemail mailbox's first address. Null for
-                disconnected, unrouted and composite routes.
+                service's `label`, a Voice API application's `id`, a redirect number, a SIP URI, a fax email or a voicemail
+                mailbox's first address. Null for disconnected, unrouted and composite routes.
             routing_steps (int): How many routes the number's chain has. That counts the first route and its failovers. 0
                 for an unrouted number. Example: 1.
             has_advanced_routing (bool): True when the chain has a failover, or its first route is time of day or
@@ -70,7 +70,8 @@ class DidNumber:
             status (DidNumberStatus): `releasing` while we carry out a release. Once it is done the number is gone.
             emergency_address_id (None | UUID): The `id` of the emergency address this number is listed at (`GET /emergency-
                 addresses`). Null until one is linked. A change to a number in use shows here once the register has been
-                updated, a moment after the call.
+                updated, a moment after the call. For a New Zealand 0800 or 0508 number it is the service address sent with its
+                order, kept with the number and never given to emergency services, or null.
             ipnd (DidNumberIpndType0 | None): The last IPND record we sent for this number and what the IPND said about it.
                 Null when we have sent none. The IPND record is the number's address. We upload it to the national database
                 after the fact. It never changes how a call is routed or connected, and a call to 000 goes through whatever it
@@ -87,10 +88,11 @@ class DidNumber:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -99,6 +101,8 @@ class DidNumber:
                 Unset): On a `trunk` route, where to find `routeTarget`. `trunk` is at `GET /trunks/{username}`.
                 `residentialLine` is at `GET /residential-lines/{username}`. `teamsDirectRouting` is at `GET /teams-direct-
                 routing/{label}`. Null on every other route.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             product_sku (None | str | Unset): The hosting product the number's type bills against. Your price for it is the
                 row with this `productSku` on `GET /account/pricing`. Null when we have no hosting product for the type.
                 Example: HOST_AU_GEOGRAPHIC.
@@ -131,6 +135,7 @@ class DidNumber:
     external_ref: None | str | Unset = UNSET
     metadata: Metadata | Unset = UNSET
     trunk_type: DidNumberTrunkTypeType1 | DidNumberTrunkTypeType2Type1 | DidNumberTrunkTypeType3Type1 | None | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     product_sku: None | str | Unset = UNSET
     monthly_cost_ex_gst: None | str | Unset = UNSET
     monthly_cost_gst: None | str | Unset = UNSET
@@ -240,6 +245,14 @@ class DidNumber:
         else:
             trunk_type = self.trunk_type
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         product_sku: None | str | Unset
         if isinstance(self.product_sku, Unset):
             product_sku = UNSET
@@ -309,6 +322,8 @@ class DidNumber:
             field_dict["metadata"] = metadata
         if trunk_type is not UNSET:
             field_dict["trunkType"] = trunk_type
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if product_sku is not UNSET:
             field_dict["productSku"] = product_sku
         if monthly_cost_ex_gst is not UNSET:
@@ -570,6 +585,26 @@ class DidNumber:
         trunk_type = _parse_trunk_type(d.pop("trunkType", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_product_sku(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -672,6 +707,7 @@ class DidNumber:
             external_ref=external_ref,
             metadata=metadata,
             trunk_type=trunk_type,
+            brand=brand,
             product_sku=product_sku,
             monthly_cost_ex_gst=monthly_cost_ex_gst,
             monthly_cost_gst=monthly_cost_gst,

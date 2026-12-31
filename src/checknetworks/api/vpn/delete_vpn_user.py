@@ -18,6 +18,8 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -29,11 +31,20 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["endUserRequested"] = end_user_requested
+
+    params["forNonPayment"] = for_non_payment
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/vpn/users/{id}".format(id=quote(str(id), safe=""),),
+        "params": params,
     }
 
 
@@ -68,6 +79,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+
+
+        return response_409
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -101,6 +119,8 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -112,6 +132,8 @@ def sync_detailed(
 
     Args:
         id (UUID):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -125,6 +147,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -139,6 +163,8 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -150,6 +176,8 @@ def sync(
 
     Args:
         id (UUID):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -164,6 +192,8 @@ def sync(
     return sync_detailed(
         id=id,
 client=client,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -172,6 +202,8 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -183,6 +215,8 @@ async def asyncio_detailed(
 
     Args:
         id (UUID):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -196,6 +230,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )
@@ -210,6 +246,8 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    end_user_requested: bool | Unset = False,
+    for_non_payment: bool | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -221,6 +259,8 @@ async def asyncio(
 
     Args:
         id (UUID):
+        end_user_requested (bool | Unset):  Default: False.
+        for_non_payment (bool | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -235,6 +275,8 @@ async def asyncio(
     return (await asyncio_detailed(
         id=id,
 client=client,
+end_user_requested=end_user_requested,
+for_non_payment=for_non_payment,
 idempotency_key=idempotency_key,
 
     )).parsed

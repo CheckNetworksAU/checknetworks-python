@@ -23,9 +23,14 @@ class ConfirmPortVerificationCodeBody:
     """ 
         Attributes:
             code (str):  Example: 123456.
+            holder_present (bool): Your confirmation that the holder of this number is with you
+                now and has the phone that received the code. We record it on
+                the port with the API key that sent it. Must be `true`.
+                 Example: True.
      """
 
     code: str
+    holder_present: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -35,11 +40,14 @@ class ConfirmPortVerificationCodeBody:
     def to_dict(self) -> dict[str, Any]:
         code = self.code
 
+        holder_present = self.holder_present
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
             "code": code,
+            "holderPresent": holder_present,
         })
 
         return field_dict
@@ -51,8 +59,11 @@ class ConfirmPortVerificationCodeBody:
         d = dict(src_dict)
         code = d.pop("code")
 
+        holder_present = d.pop("holderPresent")
+
         confirm_port_verification_code_body = cls(
             code=code,
+            holder_present=holder_present,
         )
 
 

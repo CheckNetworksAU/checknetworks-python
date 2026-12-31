@@ -141,8 +141,9 @@ def sync_detailed(
 
     Replaces what a partner may reach. `endUsers` and `products` are both
     required, and each replaces the whole list. Send `[]` to empty it.
-    `permissions`, when sent, replaces the partner's permissions. Leave it
-    out and they stay as they are.
+    `permissions` and `brands`, when sent, replace the partner's. Leave one
+    out and it stays as it is. An end user of a brand the partner does not
+    have answers `422`.
 
     `endUsers` are end-user numbers on your account. `products` are product
     ids on your retail price book. An unknown one answers `422`.
@@ -188,8 +189,9 @@ def sync(
 
     Replaces what a partner may reach. `endUsers` and `products` are both
     required, and each replaces the whole list. Send `[]` to empty it.
-    `permissions`, when sent, replaces the partner's permissions. Leave it
-    out and they stay as they are.
+    `permissions` and `brands`, when sent, replace the partner's. Leave one
+    out and it stays as it is. An end user of a brand the partner does not
+    have answers `422`.
 
     `endUsers` are end-user numbers on your account. `products` are product
     ids on your retail price book. An unknown one answers `422`.
@@ -230,8 +232,9 @@ async def asyncio_detailed(
 
     Replaces what a partner may reach. `endUsers` and `products` are both
     required, and each replaces the whole list. Send `[]` to empty it.
-    `permissions`, when sent, replaces the partner's permissions. Leave it
-    out and they stay as they are.
+    `permissions` and `brands`, when sent, replace the partner's. Leave one
+    out and it stays as it is. An end user of a brand the partner does not
+    have answers `422`.
 
     `endUsers` are end-user numbers on your account. `products` are product
     ids on your retail price book. An unknown one answers `422`.
@@ -277,8 +280,9 @@ async def asyncio(
 
     Replaces what a partner may reach. `endUsers` and `products` are both
     required, and each replaces the whole list. Send `[]` to empty it.
-    `permissions`, when sent, replaces the partner's permissions. Leave it
-    out and they stay as they are.
+    `permissions` and `brands`, when sent, replace the partner's. Leave one
+    out and it stays as it is. An end user of a brand the partner does not
+    have answers `422`.
 
     `endUsers` are end-user numbers on your account. `products` are product
     ids on your retail price book. An unknown one answers `422`.

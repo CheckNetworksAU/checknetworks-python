@@ -125,6 +125,12 @@ def sync_detailed(
     Creates an emergency address. We lodge it with the emergency register when
     you link a number to it.
 
+    For a New Zealand number, send `country` `NZ` with the billing name
+    (`customer.name1`) and the street address. Leave `listing`,
+    `directoryAddress` and the customer's contact fields out: a New Zealand
+    address holds no contact. Every New Zealand address is recorded
+    `nomadic`, so `usage` is not yours to set: a value sent is ignored.
+
     To fill the address from an address search, send the `gnafId` of a
     `GET /addresses/search` result as `serviceAddress.gnafPid`. For a separate
     directory listing, send it as `directoryAddress.gnafPid`. Send no other
@@ -172,6 +178,12 @@ def sync(
     Creates an emergency address. We lodge it with the emergency register when
     you link a number to it.
 
+    For a New Zealand number, send `country` `NZ` with the billing name
+    (`customer.name1`) and the street address. Leave `listing`,
+    `directoryAddress` and the customer's contact fields out: a New Zealand
+    address holds no contact. Every New Zealand address is recorded
+    `nomadic`, so `usage` is not yours to set: a value sent is ignored.
+
     To fill the address from an address search, send the `gnafId` of a
     `GET /addresses/search` result as `serviceAddress.gnafPid`. For a separate
     directory listing, send it as `directoryAddress.gnafPid`. Send no other
@@ -213,6 +225,12 @@ async def asyncio_detailed(
 
     Creates an emergency address. We lodge it with the emergency register when
     you link a number to it.
+
+    For a New Zealand number, send `country` `NZ` with the billing name
+    (`customer.name1`) and the street address. Leave `listing`,
+    `directoryAddress` and the customer's contact fields out: a New Zealand
+    address holds no contact. Every New Zealand address is recorded
+    `nomadic`, so `usage` is not yours to set: a value sent is ignored.
 
     To fill the address from an address search, send the `gnafId` of a
     `GET /addresses/search` result as `serviceAddress.gnafPid`. For a separate
@@ -260,6 +278,12 @@ async def asyncio(
 
     Creates an emergency address. We lodge it with the emergency register when
     you link a number to it.
+
+    For a New Zealand number, send `country` `NZ` with the billing name
+    (`customer.name1`) and the street address. Leave `listing`,
+    `directoryAddress` and the customer's contact fields out: a New Zealand
+    address holds no contact. Every New Zealand address is recorded
+    `nomadic`, so `usage` is not yours to set: a value sent is ignored.
 
     To fill the address from an address search, send the `gnafId` of a
     `GET /addresses/search` result as `serviceAddress.gnafPid`. For a separate

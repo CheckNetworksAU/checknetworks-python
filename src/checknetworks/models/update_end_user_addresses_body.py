@@ -25,17 +25,22 @@ T = TypeVar("T", bound="UpdateEndUserAddressesBody")
 
 @_attrs_define
 class UpdateEndUserAddressesBody:
-    """ Send at least one of the three. A field you leave out stays as it is.
+    """ Send at least one of the address fields. A field you leave out stays as it is.
 
         Attributes:
             service_address (None | Unset | UpdateEndUserAddressesBodyServiceAddressType0):
             billing_same_as_service (bool | Unset): True to send bills to the service address.
             billing_address (EndUserAddress | None | Unset): The billing address. Null is the service address.
+            out_of_area_acknowledged (bool | Unset): `true` confirms that the end user has been given the out of area notice
+                in writing and understands it. Needed when the service address changes and the new one is outside the area of an
+                Australian geographic number they hold, or we could not place it. Without it the change is a 422 on this field,
+                with the notice in the message, and nothing is saved. Numbers you ported in never need it. Default: False.
      """
 
     service_address: None | Unset | UpdateEndUserAddressesBodyServiceAddressType0 = UNSET
     billing_same_as_service: bool | Unset = UNSET
     billing_address: EndUserAddress | None | Unset = UNSET
+    out_of_area_acknowledged: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -63,6 +68,8 @@ class UpdateEndUserAddressesBody:
         else:
             billing_address = self.billing_address
 
+        out_of_area_acknowledged = self.out_of_area_acknowledged
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,6 +81,8 @@ class UpdateEndUserAddressesBody:
             field_dict["billingSameAsService"] = billing_same_as_service
         if billing_address is not UNSET:
             field_dict["billingAddress"] = billing_address
+        if out_of_area_acknowledged is not UNSET:
+            field_dict["outOfAreaAcknowledged"] = out_of_area_acknowledged
 
         return field_dict
 
@@ -126,10 +135,13 @@ class UpdateEndUserAddressesBody:
         billing_address = _parse_billing_address(d.pop("billingAddress", UNSET))
 
 
+        out_of_area_acknowledged = d.pop("outOfAreaAcknowledged", UNSET)
+
         update_end_user_addresses_body = cls(
             service_address=service_address,
             billing_same_as_service=billing_same_as_service,
             billing_address=billing_address,
+            out_of_area_acknowledged=out_of_area_acknowledged,
         )
 
 

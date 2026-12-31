@@ -19,6 +19,7 @@ from uuid import UUID
 def _get_kwargs(
     product_id: UUID,
     *,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/retail/price-book/unpriced/{product_id}/accept".format(product_id=quote(str(product_id), safe=""),),
+        "params": params,
     }
 
 
@@ -119,6 +130,7 @@ def sync_detailed(
     product_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AcceptRetailProposedPriceResponse201 | Error]:
@@ -133,6 +145,7 @@ def sync_detailed(
 
     Args:
         product_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -146,6 +159,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         product_id=product_id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -160,6 +174,7 @@ def sync(
     product_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> AcceptRetailProposedPriceResponse201 | Error | None:
@@ -174,6 +189,7 @@ def sync(
 
     Args:
         product_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -188,6 +204,7 @@ def sync(
     return sync_detailed(
         product_id=product_id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -196,6 +213,7 @@ async def asyncio_detailed(
     product_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[AcceptRetailProposedPriceResponse201 | Error]:
@@ -210,6 +228,7 @@ async def asyncio_detailed(
 
     Args:
         product_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -223,6 +242,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         product_id=product_id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -237,6 +257,7 @@ async def asyncio(
     product_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> AcceptRetailProposedPriceResponse201 | Error | None:
@@ -251,6 +272,7 @@ async def asyncio(
 
     Args:
         product_id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -265,6 +287,7 @@ async def asyncio(
     return (await asyncio_detailed(
         product_id=product_id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

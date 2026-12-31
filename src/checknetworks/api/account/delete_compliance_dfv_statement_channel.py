@@ -18,6 +18,7 @@ from uuid import UUID
 def _get_kwargs(
     id: UUID,
     *,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -29,11 +30,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/compliance/dfv-statement/channels/{id}".format(id=quote(str(id), safe=""),),
+        "params": params,
     }
 
 
@@ -68,6 +79,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_404
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -101,6 +119,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -108,11 +127,14 @@ def sync_detailed(
 
      >**Required Scope(s):** account:update
 
-    Removes a support channel. Answers `404` when your statement has no such
-    channel, or while the end-user portal is off on your account.
+    Removes a support channel. On a published statement it stays live until
+    the change is approved and published in the portal. Answers `404` when
+    your statement has no such channel, or while the end-user portal is off
+    on your account.
 
     Args:
         id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -126,6 +148,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -140,6 +163,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -147,11 +171,14 @@ def sync(
 
      >**Required Scope(s):** account:update
 
-    Removes a support channel. Answers `404` when your statement has no such
-    channel, or while the end-user portal is off on your account.
+    Removes a support channel. On a published statement it stays live until
+    the change is approved and published in the portal. Answers `404` when
+    your statement has no such channel, or while the end-user portal is off
+    on your account.
 
     Args:
         id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -166,6 +193,7 @@ def sync(
     return sync_detailed(
         id=id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -174,6 +202,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Any | Error]:
@@ -181,11 +210,14 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** account:update
 
-    Removes a support channel. Answers `404` when your statement has no such
-    channel, or while the end-user portal is off on your account.
+    Removes a support channel. On a published statement it stays live until
+    the change is approved and published in the portal. Answers `404` when
+    your statement has no such channel, or while the end-user portal is off
+    on your account.
 
     Args:
         id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -199,6 +231,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -213,6 +246,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Any | Error | None:
@@ -220,11 +254,14 @@ async def asyncio(
 
      >**Required Scope(s):** account:update
 
-    Removes a support channel. Answers `404` when your statement has no such
-    channel, or while the end-user portal is off on your account.
+    Removes a support channel. On a published statement it stays live until
+    the change is approved and published in the portal. Answers `404` when
+    your statement has no such channel, or while the end-user portal is off
+    on your account.
 
     Args:
         id (UUID):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
 
     Raises:
@@ -239,6 +276,7 @@ async def asyncio(
     return (await asyncio_detailed(
         id=id,
 client=client,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

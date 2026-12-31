@@ -14,6 +14,8 @@ from ..models.post_data_provisioning_pppoe_body_ipv_4_type_type_2_type_1 import 
 from ..models.post_data_provisioning_pppoe_body_ipv_4_type_type_2_type_1 import PostDataProvisioningPppoeBodyIpv4TypeType2Type1
 from ..models.post_data_provisioning_pppoe_body_ipv_4_type_type_3_type_1 import check_post_data_provisioning_pppoe_body_ipv_4_type_type_3_type_1
 from ..models.post_data_provisioning_pppoe_body_ipv_4_type_type_3_type_1 import PostDataProvisioningPppoeBodyIpv4TypeType3Type1
+from ..models.post_data_provisioning_pppoe_body_routed_prefixes_item import check_post_data_provisioning_pppoe_body_routed_prefixes_item
+from ..models.post_data_provisioning_pppoe_body_routed_prefixes_item import PostDataProvisioningPppoeBodyRoutedPrefixesItem
 from ..types import UNSET, Unset
 from typing import cast
 
@@ -39,9 +41,12 @@ class PostDataProvisioningPppoeBody:
                 a free public address of its own that can change on reconnect; we approve it first, and the service is built on
                 CGNAT until we do. `static` is a public address that stays, with a monthly charge. With `staticIp`, the two must
                 agree.
-            routed_subnet (bool | Unset): Add a routed IPv4 /29, routed to the static address, so send `staticIp: true` with
-                it. It is added once the service is live, and a monthly charge applies from then. Refused with `422`
-                `routed_subnet_not_offered` without a static address, or where the carrier holds the address. Default: False.
+            routed_prefixes (list[PostDataProvisioningPppoeBodyRoutedPrefixesItem] | Unset): Routed IPv4 blocks by prefix
+                length (`32`, `30`, `29`, `28` or `27`), routed to the static address, so send `staticIp: true` with them. They
+                are added once the service is live, and a monthly charge applies to each from then. Up to 64 addresses in all;
+                16 or more need `routedPrefixJustification` and wait for our approval once the service is live. Refused with
+                `422` `routed_prefix_not_offered` without a static address, or where the carrier holds the address.
+            routed_prefix_justification (None | str | Unset): What the routed IPv4 is for. Needed for 16 or more addresses.
             ipv6 (bool | Unset): Provision IPv6, which is a /64 on-link prefix and a delegated prefix. The delegated prefix
                 size depends on the plan. It is /56 by default, or /48 where your plan or service is configured for it. Send
                 false for an IPv4-only service. Default: True.
@@ -59,7 +64,8 @@ class PostDataProvisioningPppoeBody:
     order_number: str
     static_ip: bool | Unset = False
     ipv_4_type: None | PostDataProvisioningPppoeBodyIpv4TypeType1 | PostDataProvisioningPppoeBodyIpv4TypeType2Type1 | PostDataProvisioningPppoeBodyIpv4TypeType3Type1 | Unset = UNSET
-    routed_subnet: bool | Unset = False
+    routed_prefixes: list[PostDataProvisioningPppoeBodyRoutedPrefixesItem] | Unset = UNSET
+    routed_prefix_justification: None | str | Unset = UNSET
     ipv6: bool | Unset = True
     username: str | Unset = UNSET
     password: str | Unset = UNSET
@@ -86,7 +92,20 @@ class PostDataProvisioningPppoeBody:
         else:
             ipv_4_type = self.ipv_4_type
 
-        routed_subnet = self.routed_subnet
+        routed_prefixes: list[int] | Unset = UNSET
+        if not isinstance(self.routed_prefixes, Unset):
+            routed_prefixes = []
+            for routed_prefixes_item_data in self.routed_prefixes:
+                routed_prefixes_item: int = routed_prefixes_item_data
+                routed_prefixes.append(routed_prefixes_item)
+
+
+
+        routed_prefix_justification: None | str | Unset
+        if isinstance(self.routed_prefix_justification, Unset):
+            routed_prefix_justification = UNSET
+        else:
+            routed_prefix_justification = self.routed_prefix_justification
 
         ipv6 = self.ipv6
 
@@ -104,8 +123,10 @@ class PostDataProvisioningPppoeBody:
             field_dict["staticIp"] = static_ip
         if ipv_4_type is not UNSET:
             field_dict["ipv4Type"] = ipv_4_type
-        if routed_subnet is not UNSET:
-            field_dict["routedSubnet"] = routed_subnet
+        if routed_prefixes is not UNSET:
+            field_dict["routedPrefixes"] = routed_prefixes
+        if routed_prefix_justification is not UNSET:
+            field_dict["routedPrefixJustification"] = routed_prefix_justification
         if ipv6 is not UNSET:
             field_dict["ipv6"] = ipv6
         if username is not UNSET:
@@ -164,7 +185,27 @@ class PostDataProvisioningPppoeBody:
         ipv_4_type = _parse_ipv_4_type(d.pop("ipv4Type", UNSET))
 
 
-        routed_subnet = d.pop("routedSubnet", UNSET)
+        _routed_prefixes = d.pop("routedPrefixes", UNSET)
+        routed_prefixes: list[PostDataProvisioningPppoeBodyRoutedPrefixesItem] | Unset = UNSET
+        if _routed_prefixes is not UNSET:
+            routed_prefixes = []
+            for routed_prefixes_item_data in _routed_prefixes:
+                routed_prefixes_item = check_post_data_provisioning_pppoe_body_routed_prefixes_item(routed_prefixes_item_data)
+
+
+
+                routed_prefixes.append(routed_prefixes_item)
+
+
+        def _parse_routed_prefix_justification(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        routed_prefix_justification = _parse_routed_prefix_justification(d.pop("routedPrefixJustification", UNSET))
+
 
         ipv6 = d.pop("ipv6", UNSET)
 
@@ -176,7 +217,8 @@ class PostDataProvisioningPppoeBody:
             order_number=order_number,
             static_ip=static_ip,
             ipv_4_type=ipv_4_type,
-            routed_subnet=routed_subnet,
+            routed_prefixes=routed_prefixes,
+            routed_prefix_justification=routed_prefix_justification,
             ipv6=ipv6,
             username=username,
             password=password,

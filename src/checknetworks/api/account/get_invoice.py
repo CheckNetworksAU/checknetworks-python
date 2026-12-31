@@ -145,7 +145,8 @@ def sync_detailed(
     still processing. It lists every line, with the service, end user and
     period it bills and the rows behind it.
 
-    `amountDue` is what is still owed now. While `amountInFlight` is more than
+    `amountDue` is what is still owed now for this invoice's own charges. An
+    older unpaid invoice is not in it. While `amountInFlight` is more than
     zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
@@ -199,7 +200,8 @@ def sync(
     still processing. It lists every line, with the service, end user and
     period it bills and the rows behind it.
 
-    `amountDue` is what is still owed now. While `amountInFlight` is more than
+    `amountDue` is what is still owed now for this invoice's own charges. An
+    older unpaid invoice is not in it. While `amountInFlight` is more than
     zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
@@ -248,7 +250,8 @@ async def asyncio_detailed(
     still processing. It lists every line, with the service, end user and
     period it bills and the rows behind it.
 
-    `amountDue` is what is still owed now. While `amountInFlight` is more than
+    `amountDue` is what is still owed now for this invoice's own charges. An
+    older unpaid invoice is not in it. While `amountInFlight` is more than
     zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 
@@ -302,7 +305,8 @@ async def asyncio(
     still processing. It lists every line, with the service, end user and
     period it bills and the rows behind it.
 
-    `amountDue` is what is still owed now. While `amountInFlight` is more than
+    `amountDue` is what is still owed now for this invoice's own charges. An
+    older unpaid invoice is not in it. While `amountInFlight` is more than
     zero, a charge is already under way. Do not pay the same invoice again in
     the portal.
 

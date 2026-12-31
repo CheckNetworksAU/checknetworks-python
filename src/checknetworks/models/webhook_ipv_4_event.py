@@ -49,6 +49,9 @@ class WebhookIpv4Event:
             account_id (None | str | Unset): The account the event belongs to, as `clientNumber` on `GET /account`. A
                 delivery to an endpoint that a key limited to one end user registered leaves it out, tests, redeliveries and
                 replays included. Example: 840100.
+            brand (None | Unset | UUID): The brand the event is about, by its id from `GET /brands`. Null when it is about
+                no brand, such as our own invoice to you, or about several. A delivery to an endpoint that a key limited to one
+                end user registered leaves it out. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             resource_url (None | str | Unset): Where to read the current state of what the event is about. Events can arrive
                 late or out of order. Re-read it rather than trusting the event alone. Null when there is no single resource to
                 read, and on a test. Example: https://api.checknetworks.tools/v2/data/services/AVC000123456789.
@@ -63,6 +66,7 @@ class WebhookIpv4Event:
     livemode: bool | Unset = UNSET
     test: bool | Unset = UNSET
     account_id: None | str | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     resource_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -94,6 +98,14 @@ class WebhookIpv4Event:
         else:
             account_id = self.account_id
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         resource_url: None | str | Unset
         if isinstance(self.resource_url, Unset):
             resource_url = UNSET
@@ -118,6 +130,8 @@ class WebhookIpv4Event:
             field_dict["test"] = test
         if account_id is not UNSET:
             field_dict["accountId"] = account_id
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if resource_url is not UNSET:
             field_dict["resourceUrl"] = resource_url
 
@@ -167,6 +181,26 @@ class WebhookIpv4Event:
         account_id = _parse_account_id(d.pop("accountId", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_event_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_event_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_resource_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -187,6 +221,7 @@ class WebhookIpv4Event:
             livemode=livemode,
             test=test,
             account_id=account_id,
+            brand=brand,
             resource_url=resource_url,
         )
 

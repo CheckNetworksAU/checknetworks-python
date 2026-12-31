@@ -134,11 +134,14 @@ def sync_detailed(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 6 months for an
+      does. Billing stops, except for a 13, 1300 or 1800 number we keep for
+      the holder of its enhanced rights of use. The number cools off for 6 months for an
       Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
-      suspended, one a trunk presents as its default caller ID, and one whose
-      release is already asked for. Its result gives the reason. Each release
+      suspended, one porting out to another provider, one a trunk presents as
+      its default caller ID, one whose release is already asked for, and one
+      whose end user has a financial hardship case open. Release that one on
+      its own, with `endUserRequested`. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
     - `route` sends every number straight to `trunk`, a `sipUsername`. Each
       number gets its own routing, so the rest of its block is untouched. This
@@ -198,11 +201,14 @@ def sync(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 6 months for an
+      does. Billing stops, except for a 13, 1300 or 1800 number we keep for
+      the holder of its enhanced rights of use. The number cools off for 6 months for an
       Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
-      suspended, one a trunk presents as its default caller ID, and one whose
-      release is already asked for. Its result gives the reason. Each release
+      suspended, one porting out to another provider, one a trunk presents as
+      its default caller ID, one whose release is already asked for, and one
+      whose end user has a financial hardship case open. Release that one on
+      its own, with `endUserRequested`. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
     - `route` sends every number straight to `trunk`, a `sipUsername`. Each
       number gets its own routing, so the rest of its block is untouched. This
@@ -257,11 +263,14 @@ async def asyncio_detailed(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 6 months for an
+      does. Billing stops, except for a 13, 1300 or 1800 number we keep for
+      the holder of its enhanced rights of use. The number cools off for 6 months for an
       Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
-      suspended, one a trunk presents as its default caller ID, and one whose
-      release is already asked for. Its result gives the reason. Each release
+      suspended, one porting out to another provider, one a trunk presents as
+      its default caller ID, one whose release is already asked for, and one
+      whose end user has a financial hardship case open. Release that one on
+      its own, with `endUserRequested`. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
     - `route` sends every number straight to `trunk`, a `sipUsername`. Each
       number gets its own routing, so the rest of its block is untouched. This
@@ -321,11 +330,14 @@ async def asyncio(
     One refused number never stops the rest.
 
     - `release` works as `DELETE /numbers/{number}`, which says what a release
-      does. Billing stops. The number cools off for 6 months for an
+      does. Billing stops, except for a 13, 1300 or 1800 number we keep for
+      the holder of its enhanced rights of use. The number cools off for 6 months for an
       Australian number and 3 months for a New Zealand number before anyone
       can order it. The API has no undo. We skip a number Check Networks has
-      suspended, one a trunk presents as its default caller ID, and one whose
-      release is already asked for. Its result gives the reason. Each release
+      suspended, one porting out to another provider, one a trunk presents as
+      its default caller ID, one whose release is already asked for, and one
+      whose end user has a financial hardship case open. Release that one on
+      its own, with `endUserRequested`. Its result gives the reason. Each release
       then runs shortly after, as a single one does.
     - `route` sends every number straight to `trunk`, a `sipUsername`. Each
       number gets its own routing, so the rest of its block is untouched. This

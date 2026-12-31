@@ -122,8 +122,9 @@ def sync_detailed(
     calls then connect again now, rather than at midnight Brisbane time. The
     trunk runs for the rest of the day at the same cap. Changing the cap arms
     it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
-    the hold. A trunk that is not held is a 422. The hold never stopped 000
-    or inbound calls.
+    the hold. A trunk held at its international daily spend cap is released
+    the same way, and one held at both caps is released from both. A trunk
+    that is not held is a 422. The hold never stopped 000 or inbound calls.
 
     Args:
         username (str):
@@ -165,8 +166,9 @@ def sync(
     calls then connect again now, rather than at midnight Brisbane time. The
     trunk runs for the rest of the day at the same cap. Changing the cap arms
     it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
-    the hold. A trunk that is not held is a 422. The hold never stopped 000
-    or inbound calls.
+    the hold. A trunk held at its international daily spend cap is released
+    the same way, and one held at both caps is released from both. A trunk
+    that is not held is a 422. The hold never stopped 000 or inbound calls.
 
     Args:
         username (str):
@@ -203,8 +205,9 @@ async def asyncio_detailed(
     calls then connect again now, rather than at midnight Brisbane time. The
     trunk runs for the rest of the day at the same cap. Changing the cap arms
     it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
-    the hold. A trunk that is not held is a 422. The hold never stopped 000
-    or inbound calls.
+    the hold. A trunk held at its international daily spend cap is released
+    the same way, and one held at both caps is released from both. A trunk
+    that is not held is a 422. The hold never stopped 000 or inbound calls.
 
     Args:
         username (str):
@@ -246,8 +249,9 @@ async def asyncio(
     calls then connect again now, rather than at midnight Brisbane time. The
     trunk runs for the rest of the day at the same cap. Changing the cap arms
     it again. Raising `dailySpendCapExGst` above `spendTodayExGst` also lifts
-    the hold. A trunk that is not held is a 422. The hold never stopped 000
-    or inbound calls.
+    the hold. A trunk held at its international daily spend cap is released
+    the same way, and one held at both caps is released from both. A trunk
+    that is not held is a 422. The hold never stopped 000 or inbound calls.
 
     Args:
         username (str):

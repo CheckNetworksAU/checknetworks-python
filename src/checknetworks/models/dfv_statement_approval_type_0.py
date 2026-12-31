@@ -22,7 +22,8 @@ T = TypeVar("T", bound="DfvStatementApprovalType0")
 
 @_attrs_define
 class DfvStatementApprovalType0:
-    """ Null until approved, and again after a wording change.
+    """ The approval of this text. Null until approved, and again after a
+    change to the wording or the channels.
 
         Attributes:
             name (None | str):

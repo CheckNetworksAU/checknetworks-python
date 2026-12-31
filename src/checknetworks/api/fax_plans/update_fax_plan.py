@@ -128,21 +128,22 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateFaxPlanResponse200]:
-    """ Change a Fax Plan's Reference
+    """ Change a Fax Plan's Name or Reference
 
      >**Required Scope(s):** fax:update
 
-    Sets your own `externalRef` and `metadata` on the plan, open or closed.
-    Nothing else about the plan changes. A reference another of your fax
-    plans holds is a 422. So is a request that sends neither field. A field
-    you leave out is left as it is. Send null to clear one.
+    Sets your own `name`, `externalRef` and `metadata` on the plan, open or
+    closed. Nothing else about the plan changes. A reference another of your
+    fax plans holds is a 422, and then nothing changes. So is a request that
+    sends none of the three fields. A field you leave out is left as it is.
+    Send null to clear one. An empty `name` clears it too.
 
     A key for one end user cannot call this.
 
     Args:
         plan_id (UUID):
         idempotency_key (str | Unset):
-        body (UpdateFaxPlanBody): Send `externalRef`, `metadata` or both.
+        body (UpdateFaxPlanBody): Send `name`, `externalRef`, `metadata`, or any of them together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,21 +175,22 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateFaxPlanResponse200 | None:
-    """ Change a Fax Plan's Reference
+    """ Change a Fax Plan's Name or Reference
 
      >**Required Scope(s):** fax:update
 
-    Sets your own `externalRef` and `metadata` on the plan, open or closed.
-    Nothing else about the plan changes. A reference another of your fax
-    plans holds is a 422. So is a request that sends neither field. A field
-    you leave out is left as it is. Send null to clear one.
+    Sets your own `name`, `externalRef` and `metadata` on the plan, open or
+    closed. Nothing else about the plan changes. A reference another of your
+    fax plans holds is a 422, and then nothing changes. So is a request that
+    sends none of the three fields. A field you leave out is left as it is.
+    Send null to clear one. An empty `name` clears it too.
 
     A key for one end user cannot call this.
 
     Args:
         plan_id (UUID):
         idempotency_key (str | Unset):
-        body (UpdateFaxPlanBody): Send `externalRef`, `metadata` or both.
+        body (UpdateFaxPlanBody): Send `name`, `externalRef`, `metadata`, or any of them together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,21 +217,22 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateFaxPlanResponse200]:
-    """ Change a Fax Plan's Reference
+    """ Change a Fax Plan's Name or Reference
 
      >**Required Scope(s):** fax:update
 
-    Sets your own `externalRef` and `metadata` on the plan, open or closed.
-    Nothing else about the plan changes. A reference another of your fax
-    plans holds is a 422. So is a request that sends neither field. A field
-    you leave out is left as it is. Send null to clear one.
+    Sets your own `name`, `externalRef` and `metadata` on the plan, open or
+    closed. Nothing else about the plan changes. A reference another of your
+    fax plans holds is a 422, and then nothing changes. So is a request that
+    sends none of the three fields. A field you leave out is left as it is.
+    Send null to clear one. An empty `name` clears it too.
 
     A key for one end user cannot call this.
 
     Args:
         plan_id (UUID):
         idempotency_key (str | Unset):
-        body (UpdateFaxPlanBody): Send `externalRef`, `metadata` or both.
+        body (UpdateFaxPlanBody): Send `name`, `externalRef`, `metadata`, or any of them together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -261,21 +264,22 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateFaxPlanResponse200 | None:
-    """ Change a Fax Plan's Reference
+    """ Change a Fax Plan's Name or Reference
 
      >**Required Scope(s):** fax:update
 
-    Sets your own `externalRef` and `metadata` on the plan, open or closed.
-    Nothing else about the plan changes. A reference another of your fax
-    plans holds is a 422. So is a request that sends neither field. A field
-    you leave out is left as it is. Send null to clear one.
+    Sets your own `name`, `externalRef` and `metadata` on the plan, open or
+    closed. Nothing else about the plan changes. A reference another of your
+    fax plans holds is a 422, and then nothing changes. So is a request that
+    sends none of the three fields. A field you leave out is left as it is.
+    Send null to clear one. An empty `name` clears it too.
 
     A key for one end user cannot call this.
 
     Args:
         plan_id (UUID):
         idempotency_key (str | Unset):
-        body (UpdateFaxPlanBody): Send `externalRef`, `metadata` or both.
+        body (UpdateFaxPlanBody): Send `name`, `externalRef`, `metadata`, or any of them together.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

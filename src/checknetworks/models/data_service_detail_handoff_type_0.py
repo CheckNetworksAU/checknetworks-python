@@ -59,9 +59,8 @@ class DataServiceDetailHandoffType0:
                 minutes, since `lastSeenAt`. `cut`: the service is suspended and its path is cut until it resumes. `pathFailed`:
                 we could not apply its path; it is tried again every 15 minutes.
             path_applied_at (datetime.datetime | None): When its path was applied; null until then.
-            billing_starts_on (datetime.date | None): The day billing starts, or started: the day a device is first seen on
-                it, or 10 business days after the path was applied, whichever is first. Null until the path is applied. Example:
-                2026-12-14.
+            billing_starts_on (datetime.date | None): The day the service bills from: the day the carrier activated it,
+                whatever its path status. Null while it is not billing. Example: 2026-12-14.
             billing_started (bool): True once the service is billing.
             last_seen_at (datetime.datetime | None): When a device was last seen on your side of the service.
      """

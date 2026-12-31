@@ -22,6 +22,7 @@ def _get_kwargs(
     cadence: SetCdrExportCadence,
     *,
     body: SetCdrExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -33,11 +34,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/voice/cdrs/exports/{cadence}".format(cadence=quote(str(cadence), safe=""),),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -119,6 +127,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SetCdrExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SetCdrExportResponse200]:
@@ -130,8 +139,11 @@ def sync_detailed(
     card does. We audit the change with the API key that made it. You manage
     the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
+    Send `brand` for the export of one brand's calls, in its own folder.
+
     Args:
         cadence (SetCdrExportCadence):
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SetCdrExportBody):
 
@@ -147,6 +159,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         cadence=cadence,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -162,6 +175,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SetCdrExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SetCdrExportResponse200 | None:
@@ -173,8 +187,11 @@ def sync(
     card does. We audit the change with the API key that made it. You manage
     the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
+    Send `brand` for the export of one brand's calls, in its own folder.
+
     Args:
         cadence (SetCdrExportCadence):
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SetCdrExportBody):
 
@@ -191,6 +208,7 @@ def sync(
         cadence=cadence,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -200,6 +218,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SetCdrExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | SetCdrExportResponse200]:
@@ -211,8 +230,11 @@ async def asyncio_detailed(
     card does. We audit the change with the API key that made it. You manage
     the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
+    Send `brand` for the export of one brand's calls, in its own folder.
+
     Args:
         cadence (SetCdrExportCadence):
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SetCdrExportBody):
 
@@ -228,6 +250,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         cadence=cadence,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -243,6 +266,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SetCdrExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | SetCdrExportResponse200 | None:
@@ -254,8 +278,11 @@ async def asyncio(
     card does. We audit the change with the API key that made it. You manage
     the SFTP login itself in the portal only. An unknown cadence is a `404`.
 
+    Send `brand` for the export of one brand's calls, in its own folder.
+
     Args:
         cadence (SetCdrExportCadence):
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (SetCdrExportBody):
 
@@ -272,6 +299,7 @@ async def asyncio(
         cadence=cadence,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

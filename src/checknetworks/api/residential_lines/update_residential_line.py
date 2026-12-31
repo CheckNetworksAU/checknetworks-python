@@ -165,6 +165,22 @@ def sync_detailed(
     Disconnected. It is still yours and still billed, with its emergency
     address. Release it when you no longer need it.
 
+    `safetyReason: true` changes the line's number for a safety reason:
+    domestic or family violence, or life-threatening or unwelcome
+    communications. No charge is raised for the change, and you must not
+    charge your end user for it. With `number`, that number takes over now.
+    Without it, we order a new one of the same type and area, at the same
+    emergency address, and it takes over once it is allocated. A 13, 1300 or
+    1800 is replaced by a geographic number in the area of its emergency
+    address. So is a geographic number when we have no other in its own area.
+    When we have none ready, we get one, at no charge. If we can't, the order
+    fails, the line keeps its number and our team is asked to find one. The
+    number the line had is released once the new one takes over: its billing
+    stops, and it is held for 12 months. This cannot be undone. The answer's `safetyNumberChange`
+    says how far it has got, and names the order to read when there is one. A
+    line with no number is a 422, and so is one with a new number already on
+    order this way.
+
     `recordingEnabled` orders or cancels call recording on the line, as on a
     trunk: the same monthly charge and the same acknowledgement.
 
@@ -247,6 +263,22 @@ def sync(
     Disconnected. It is still yours and still billed, with its emergency
     address. Release it when you no longer need it.
 
+    `safetyReason: true` changes the line's number for a safety reason:
+    domestic or family violence, or life-threatening or unwelcome
+    communications. No charge is raised for the change, and you must not
+    charge your end user for it. With `number`, that number takes over now.
+    Without it, we order a new one of the same type and area, at the same
+    emergency address, and it takes over once it is allocated. A 13, 1300 or
+    1800 is replaced by a geographic number in the area of its emergency
+    address. So is a geographic number when we have no other in its own area.
+    When we have none ready, we get one, at no charge. If we can't, the order
+    fails, the line keeps its number and our team is asked to find one. The
+    number the line had is released once the new one takes over: its billing
+    stops, and it is held for 12 months. This cannot be undone. The answer's `safetyNumberChange`
+    says how far it has got, and names the order to read when there is one. A
+    line with no number is a 422, and so is one with a new number already on
+    order this way.
+
     `recordingEnabled` orders or cancels call recording on the line, as on a
     trunk: the same monthly charge and the same acknowledgement.
 
@@ -323,6 +355,22 @@ async def asyncio_detailed(
     the same change. It goes back to your spare numbers, routed to
     Disconnected. It is still yours and still billed, with its emergency
     address. Release it when you no longer need it.
+
+    `safetyReason: true` changes the line's number for a safety reason:
+    domestic or family violence, or life-threatening or unwelcome
+    communications. No charge is raised for the change, and you must not
+    charge your end user for it. With `number`, that number takes over now.
+    Without it, we order a new one of the same type and area, at the same
+    emergency address, and it takes over once it is allocated. A 13, 1300 or
+    1800 is replaced by a geographic number in the area of its emergency
+    address. So is a geographic number when we have no other in its own area.
+    When we have none ready, we get one, at no charge. If we can't, the order
+    fails, the line keeps its number and our team is asked to find one. The
+    number the line had is released once the new one takes over: its billing
+    stops, and it is held for 12 months. This cannot be undone. The answer's `safetyNumberChange`
+    says how far it has got, and names the order to read when there is one. A
+    line with no number is a 422, and so is one with a new number already on
+    order this way.
 
     `recordingEnabled` orders or cancels call recording on the line, as on a
     trunk: the same monthly charge and the same acknowledgement.
@@ -405,6 +453,22 @@ async def asyncio(
     the same change. It goes back to your spare numbers, routed to
     Disconnected. It is still yours and still billed, with its emergency
     address. Release it when you no longer need it.
+
+    `safetyReason: true` changes the line's number for a safety reason:
+    domestic or family violence, or life-threatening or unwelcome
+    communications. No charge is raised for the change, and you must not
+    charge your end user for it. With `number`, that number takes over now.
+    Without it, we order a new one of the same type and area, at the same
+    emergency address, and it takes over once it is allocated. A 13, 1300 or
+    1800 is replaced by a geographic number in the area of its emergency
+    address. So is a geographic number when we have no other in its own area.
+    When we have none ready, we get one, at no charge. If we can't, the order
+    fails, the line keeps its number and our team is asked to find one. The
+    number the line had is released once the new one takes over: its billing
+    stops, and it is held for 12 months. This cannot be undone. The answer's `safetyNumberChange`
+    says how far it has got, and names the order to read when there is one. A
+    line with no number is a 422, and so is one with a new number already on
+    order this way.
 
     `recordingEnabled` orders or cancels call recording on the line, as on a
     trunk: the same monthly charge and the same acknowledgement.

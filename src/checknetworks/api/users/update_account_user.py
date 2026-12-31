@@ -140,7 +140,8 @@ def sync_detailed(
 
     Changes the name or role of a user on your wholesale account.
 
-    Send the new name or role. A request that changes nothing is rejected.
+    Send the new name, role or `brands`. A request that changes nothing is
+    rejected.
 
     A key acts as an Admin. It may give a user the Admin, Billing or Read
     Only role. It may never give Owner or Partner, and it cannot change an
@@ -195,7 +196,8 @@ def sync(
 
     Changes the name or role of a user on your wholesale account.
 
-    Send the new name or role. A request that changes nothing is rejected.
+    Send the new name, role or `brands`. A request that changes nothing is
+    rejected.
 
     A key acts as an Admin. It may give a user the Admin, Billing or Read
     Only role. It may never give Owner or Partner, and it cannot change an
@@ -245,7 +247,8 @@ async def asyncio_detailed(
 
     Changes the name or role of a user on your wholesale account.
 
-    Send the new name or role. A request that changes nothing is rejected.
+    Send the new name, role or `brands`. A request that changes nothing is
+    rejected.
 
     A key acts as an Admin. It may give a user the Admin, Billing or Read
     Only role. It may never give Owner or Partner, and it cannot change an
@@ -300,7 +303,8 @@ async def asyncio(
 
     Changes the name or role of a user on your wholesale account.
 
-    Send the new name or role. A request that changes nothing is rejected.
+    Send the new name, role or `brands`. A request that changes nothing is
+    rejected.
 
     A key acts as an Admin. It may give a user the Admin, Billing or Read
     Only role. It may never give Owner or Partner, and it cannot change an

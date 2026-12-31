@@ -44,8 +44,9 @@ class OneOffCharge:
                 `early_termination` ends a service inside its term. `port` is a number port's fee. `appointment` and
                 `missed_appointment` are a technician's visit, and a visit missed. `ticket` is work done on a support ticket.
                 `dishonour` is a failed direct debit's fee. `correction` is a rating correction to calls already invoiced.
-                `late_usage` is usage that arrived after its invoice. `adjustment` is one our staff added. `other` is anything
-                else. New values may be added, so treat an unknown one as `other`. Example: early_termination.
+                `late_usage` is usage that arrived after its invoice. `hardware` is equipment you bought from us. `adjustment`
+                is any other charge our staff added. `other` is anything else. New values may be added, so treat an unknown one
+                as `other`. Example: early_termination.
             description (str): The charge as the invoice line will describe it. Example: Early termination charge.
             status (OneOffChargeStatus): `pending` until an issued invoice carries it. A draft invoice does not count, and a
                 charge on a voided invoice is pending again. `invoiced` once an issued invoice carries it. `cancelled` when it

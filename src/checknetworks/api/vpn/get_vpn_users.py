@@ -23,6 +23,7 @@ def _get_kwargs(
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -43,6 +44,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -125,6 +128,7 @@ def sync_detailed(
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetVpnUsersResponse200]:
     """ List VPN Users
@@ -138,6 +142,7 @@ def sync_detailed(
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,6 +159,7 @@ group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -171,6 +177,7 @@ def sync(
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetVpnUsersResponse200 | None:
     """ List VPN Users
@@ -184,6 +191,7 @@ def sync(
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -201,6 +209,7 @@ group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -212,6 +221,7 @@ async def asyncio_detailed(
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetVpnUsersResponse200]:
     """ List VPN Users
@@ -225,6 +235,7 @@ async def asyncio_detailed(
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -241,6 +252,7 @@ group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -258,6 +270,7 @@ async def asyncio(
     end_user: str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetVpnUsersResponse200 | None:
     """ List VPN Users
@@ -271,6 +284,7 @@ async def asyncio(
         end_user (str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -288,5 +302,6 @@ group=group,
 end_user=end_user,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

@@ -28,6 +28,7 @@ def _get_kwargs(
     q: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -71,6 +72,8 @@ def _get_kwargs(
     params["cursor"] = cursor
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -156,6 +159,7 @@ def sync_detailed(
     q: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCallRecordingsResponse200]:
     """ List Call Recordings
@@ -176,6 +180,7 @@ def sync_detailed(
         q (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,6 +200,7 @@ trigger=trigger,
 q=q,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -215,6 +221,7 @@ def sync(
     q: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCallRecordingsResponse200 | None:
     """ List Call Recordings
@@ -235,6 +242,7 @@ def sync(
         q (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -255,6 +263,7 @@ trigger=trigger,
 q=q,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -269,6 +278,7 @@ async def asyncio_detailed(
     q: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCallRecordingsResponse200]:
     """ List Call Recordings
@@ -289,6 +299,7 @@ async def asyncio_detailed(
         q (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -308,6 +319,7 @@ trigger=trigger,
 q=q,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -328,6 +340,7 @@ async def asyncio(
     q: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCallRecordingsResponse200 | None:
     """ List Call Recordings
@@ -348,6 +361,7 @@ async def asyncio(
         q (str | Unset):
         cursor (str | Unset):
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -368,5 +382,6 @@ trigger=trigger,
 q=q,
 cursor=cursor,
 per_page=per_page,
+brand=brand,
 
     )).parsed

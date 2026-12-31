@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.get_retail_plan_response_200 import GetRetailPlanResponse200
+from ...types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 
@@ -17,17 +18,29 @@ from uuid import UUID
 
 def _get_kwargs(
     plan_id: UUID,
+    *,
+    brand: UUID | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/retail/plans/{plan_id}".format(plan_id=quote(str(plan_id), safe=""),),
+        "params": params,
     }
 
 
@@ -63,6 +76,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_404
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
@@ -104,6 +124,7 @@ def sync_detailed(
     plan_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | GetRetailPlanResponse200]:
     """ Get a Call Plan
@@ -119,6 +140,7 @@ def sync_detailed(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,6 +153,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         plan_id=plan_id,
+brand=brand,
 
     )
 
@@ -144,6 +167,7 @@ def sync(
     plan_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | GetRetailPlanResponse200 | None:
     """ Get a Call Plan
@@ -159,6 +183,7 @@ def sync(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,6 +197,7 @@ def sync(
     return sync_detailed(
         plan_id=plan_id,
 client=client,
+brand=brand,
 
     ).parsed
 
@@ -179,6 +205,7 @@ async def asyncio_detailed(
     plan_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Response[Error | GetRetailPlanResponse200]:
     """ Get a Call Plan
@@ -194,6 +221,7 @@ async def asyncio_detailed(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -206,6 +234,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         plan_id=plan_id,
+brand=brand,
 
     )
 
@@ -219,6 +248,7 @@ async def asyncio(
     plan_id: UUID,
     *,
     client: AuthenticatedClient,
+    brand: UUID | Unset = UNSET,
 
 ) -> Error | GetRetailPlanResponse200 | None:
     """ Get a Call Plan
@@ -234,6 +264,7 @@ async def asyncio(
 
     Args:
         plan_id (UUID):
+        brand (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -247,5 +278,6 @@ async def asyncio(
     return (await asyncio_detailed(
         plan_id=plan_id,
 client=client,
+brand=brand,
 
     )).parsed

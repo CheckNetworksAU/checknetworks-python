@@ -59,6 +59,13 @@ class PsaPush:
             remote_ids (list[str] | Unset): Your PSA's own IDs for what it made.
             sent_at (datetime.datetime | None | Unset):
             updated_at (datetime.datetime | None | Unset):
+            total_inc_gst (None | str | Unset): The document's total with GST, as the document has it: the charges' or
+                the invoice's new charges, or the credit note's total. Null for a push
+                made before this was kept and whose document is gone.
+                 Example: 110.00.
+            last_attempted_at (datetime.datetime | None | Unset): When it was last sent to your PSA, whether it went or
+                failed. Null until the first try.
+            remote_url (None | str | Unset): A link to the document in your PSA, where your PSA gives one. Null otherwise.
      """
 
     id: UUID | Unset = UNSET
@@ -73,6 +80,9 @@ class PsaPush:
     remote_ids: list[str] | Unset = UNSET
     sent_at: datetime.datetime | None | Unset = UNSET
     updated_at: datetime.datetime | None | Unset = UNSET
+    total_inc_gst: None | str | Unset = UNSET
+    last_attempted_at: datetime.datetime | None | Unset = UNSET
+    remote_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -143,6 +153,26 @@ class PsaPush:
         else:
             updated_at = self.updated_at
 
+        total_inc_gst: None | str | Unset
+        if isinstance(self.total_inc_gst, Unset):
+            total_inc_gst = UNSET
+        else:
+            total_inc_gst = self.total_inc_gst
+
+        last_attempted_at: None | str | Unset
+        if isinstance(self.last_attempted_at, Unset):
+            last_attempted_at = UNSET
+        elif isinstance(self.last_attempted_at, datetime.datetime):
+            last_attempted_at = self.last_attempted_at.isoformat()
+        else:
+            last_attempted_at = self.last_attempted_at
+
+        remote_url: None | str | Unset
+        if isinstance(self.remote_url, Unset):
+            remote_url = UNSET
+        else:
+            remote_url = self.remote_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -172,6 +202,12 @@ class PsaPush:
             field_dict["sentAt"] = sent_at
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if total_inc_gst is not UNSET:
+            field_dict["totalIncGst"] = total_inc_gst
+        if last_attempted_at is not UNSET:
+            field_dict["lastAttemptedAt"] = last_attempted_at
+        if remote_url is not UNSET:
+            field_dict["remoteUrl"] = remote_url
 
         return field_dict
 
@@ -297,6 +333,46 @@ class PsaPush:
         updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
 
+        def _parse_total_inc_gst(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_inc_gst = _parse_total_inc_gst(d.pop("totalIncGst", UNSET))
+
+
+        def _parse_last_attempted_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                last_attempted_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return last_attempted_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        last_attempted_at = _parse_last_attempted_at(d.pop("lastAttemptedAt", UNSET))
+
+
+        def _parse_remote_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        remote_url = _parse_remote_url(d.pop("remoteUrl", UNSET))
+
+
         psa_push = cls(
             id=id,
             end_user=end_user,
@@ -310,6 +386,9 @@ class PsaPush:
             remote_ids=remote_ids,
             sent_at=sent_at,
             updated_at=updated_at,
+            total_inc_gst=total_inc_gst,
+            last_attempted_at=last_attempted_at,
+            remote_url=remote_url,
         )
 
 

@@ -31,21 +31,29 @@ T = TypeVar("T", bound="EmergencyAddress")
 
 @_attrs_define
 class EmergencyAddress:
-    """ The address emergency services get for a number, with the customer it is listed under. In Australia this is the
-    number's IPND (Integrated Public Number Database) listing. Every Australian number needs one linked before it can be
-    routed. Link a number to an address with `emergencyAddressId` on `PATCH /numbers/{number}`. The fields and their
-    lengths are the IPND's own.
+    """ The address emergency services get for a number, with the customer it is listed under. In Australia (`country` `AU`)
+    this is the number's IPND (Integrated Public Number Database) listing. Every Australian number needs one linked
+    before it can be routed; the fields and their lengths are the IPND's own. In New Zealand (`country` `NZ`) it is the
+    address where the service is used, which we send to New Zealand's emergency location register. Every New Zealand
+    landline or mobile number needs one before it goes into service; an 0800 or 0508 number takes none. A number takes
+    an address in its own country only. Link a number to an address with `emergencyAddressId` on `PATCH
+    /numbers/{number}`.
 
         Attributes:
             id (UUID | Unset): The address's identifier, as `emergencyAddressId` on a number names it. Example:
                 9b2f4c1e-6a7d-4e0b-9c3a-2d5e8f1a7b64.
-            country (EmergencyAddressCountry | Unset): The country whose emergency register lists the address. `AU` is the
-                only value today. You can leave it out when you create an address. Example: AU.
+            country (EmergencyAddressCountry | Unset): The country whose emergency register lists the address. Leave it out
+                for `AU`. It cannot change: an edit that sends another country answers `422` on this field. On an `NZ` address,
+                `listing` and `directoryAddress` are ours to fill (unlisted, business), and the Australian-only service address
+                fields (`gnafPid`, `building*`, `floor*`, `streetType`, `streetSuffix` and `state`) are null. Default: 'AU'.
+                Example: AU.
             label (str | Unset): Your name for the address. Unique on your account. Example: Head Office.
             listing (EmergencyAddressListing | Unset):
             customer (EmergencyAddressCustomer | Unset):
             service_address (EmergencyAddressServiceAddress | Unset): Where the service is used. This is the address
-                emergency services are sent to. Give a `streetName` or a `buildingProperty`.
+                emergency services are sent to. On an `AU` address, give a `streetName` or a `buildingProperty`. On an `NZ`
+                address, give `houseNumber`, `streetName`, `locality` (the town or city), `postcode` and `usage`; a PO Box or
+                private bag answers `422`.
             directory_address (EmergencyAddressDirectoryAddress | Unset): The address printed in directories. On an `LE` or
                 `SA` listing that does not use the service address, `locality`, `state`, `postcode` and a `streetName` or
                 `buildingProperty` are required.
@@ -56,7 +64,7 @@ class EmergencyAddress:
      """
 
     id: UUID | Unset = UNSET
-    country: EmergencyAddressCountry | Unset = UNSET
+    country: EmergencyAddressCountry | Unset = 'AU'
     label: str | Unset = UNSET
     listing: EmergencyAddressListing | Unset = UNSET
     customer: EmergencyAddressCustomer | Unset = UNSET

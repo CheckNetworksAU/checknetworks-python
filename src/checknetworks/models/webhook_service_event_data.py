@@ -8,6 +8,12 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.webhook_service_event_data_disconnect_kind_type_1 import check_webhook_service_event_data_disconnect_kind_type_1
+from ..models.webhook_service_event_data_disconnect_kind_type_1 import WebhookServiceEventDataDisconnectKindType1
+from ..models.webhook_service_event_data_disconnect_kind_type_2_type_1 import check_webhook_service_event_data_disconnect_kind_type_2_type_1
+from ..models.webhook_service_event_data_disconnect_kind_type_2_type_1 import WebhookServiceEventDataDisconnectKindType2Type1
+from ..models.webhook_service_event_data_disconnect_kind_type_3_type_1 import check_webhook_service_event_data_disconnect_kind_type_3_type_1
+from ..models.webhook_service_event_data_disconnect_kind_type_3_type_1 import WebhookServiceEventDataDisconnectKindType3Type1
 from ..models.webhook_service_event_data_reason import check_webhook_service_event_data_reason
 from ..models.webhook_service_event_data_reason import WebhookServiceEventDataReason
 from ..models.webhook_service_event_data_service_type import check_webhook_service_event_data_service_type
@@ -48,10 +54,11 @@ class WebhookServiceEventData:
             external_ref (None | str | Unset): Your own reference for this object, such as your customer or job id. It saves
                 you keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on
                 your account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a
-                trunk and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk
-                and a line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                trunk and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count
+                as one kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The
+                list's `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or
+                on an SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata | Unset): Your own key-value pairs on this object. You can set at most 20 keys. Each key can
                 be up to 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send
                 them back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or
@@ -72,7 +79,17 @@ class WebhookServiceEventData:
             source (WebhookServiceEventDataSource | Unset): Who made the change. `staff` is our staff. `wholesaler` is you,
                 in the portal or this API. `carrier` is the carrier. `system` is the platform itself, such as the payment
                 reminder ladder. Example: system.
-            effective_at (datetime.datetime | Unset): When the change took effect.
+            effective_at (datetime.datetime | Unset): When the change took effect. On `service.disconnected` for a data
+                service, it is the carrier's own time when the carrier gave one.
+            disconnect_kind (None | Unset | WebhookServiceEventDataDisconnectKindType1 |
+                WebhookServiceEventDataDisconnectKindType2Type1 | WebhookServiceEventDataDisconnectKindType3Type1): On
+                `service.disconnected` for a `data` service only: what the disconnection was. `transfer` means the service moved
+                to another provider. We never say which provider. `transferReversal` means the transfer that brought you the
+                service was reversed, so it went back to its previous provider. `other` is any other disconnection the carrier
+                made. Null when the carrier did not say, or when you asked for the disconnect. Example: transfer.
+            reversal_request_by (datetime.date | None | Unset): On `service.disconnected` for a `data` service only: the
+                last day to ask for a transfer your end user did not authorise to be reversed. It is 20 business days after the
+                transfer, ending at midnight in Sydney. Null unless `disconnectKind` is `transfer`. Example: 2026-02-03.
      """
 
     service_type: WebhookServiceEventDataServiceType | Unset = UNSET
@@ -87,6 +104,8 @@ class WebhookServiceEventData:
     reason: WebhookServiceEventDataReason | Unset = UNSET
     source: WebhookServiceEventDataSource | Unset = UNSET
     effective_at: datetime.datetime | Unset = UNSET
+    disconnect_kind: None | Unset | WebhookServiceEventDataDisconnectKindType1 | WebhookServiceEventDataDisconnectKindType2Type1 | WebhookServiceEventDataDisconnectKindType3Type1 = UNSET
+    reversal_request_by: datetime.date | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -149,6 +168,26 @@ class WebhookServiceEventData:
         if not isinstance(self.effective_at, Unset):
             effective_at = self.effective_at.isoformat()
 
+        disconnect_kind: None | str | Unset
+        if isinstance(self.disconnect_kind, Unset):
+            disconnect_kind = UNSET
+        elif isinstance(self.disconnect_kind, str):
+            disconnect_kind = self.disconnect_kind
+        elif isinstance(self.disconnect_kind, str):
+            disconnect_kind = self.disconnect_kind
+        elif isinstance(self.disconnect_kind, str):
+            disconnect_kind = self.disconnect_kind
+        else:
+            disconnect_kind = self.disconnect_kind
+
+        reversal_request_by: None | str | Unset
+        if isinstance(self.reversal_request_by, Unset):
+            reversal_request_by = UNSET
+        elif isinstance(self.reversal_request_by, datetime.date):
+            reversal_request_by = self.reversal_request_by.isoformat()
+        else:
+            reversal_request_by = self.reversal_request_by
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -178,6 +217,10 @@ class WebhookServiceEventData:
             field_dict["source"] = source
         if effective_at is not UNSET:
             field_dict["effectiveAt"] = effective_at
+        if disconnect_kind is not UNSET:
+            field_dict["disconnectKind"] = disconnect_kind
+        if reversal_request_by is not UNSET:
+            field_dict["reversalRequestBy"] = reversal_request_by
 
         return field_dict
 
@@ -291,6 +334,66 @@ class WebhookServiceEventData:
 
 
 
+        def _parse_disconnect_kind(data: object) -> None | Unset | WebhookServiceEventDataDisconnectKindType1 | WebhookServiceEventDataDisconnectKindType2Type1 | WebhookServiceEventDataDisconnectKindType3Type1:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_kind_type_1 = check_webhook_service_event_data_disconnect_kind_type_1(data)
+
+
+
+                return disconnect_kind_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_kind_type_2_type_1 = check_webhook_service_event_data_disconnect_kind_type_2_type_1(data)
+
+
+
+                return disconnect_kind_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disconnect_kind_type_3_type_1 = check_webhook_service_event_data_disconnect_kind_type_3_type_1(data)
+
+
+
+                return disconnect_kind_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WebhookServiceEventDataDisconnectKindType1 | WebhookServiceEventDataDisconnectKindType2Type1 | WebhookServiceEventDataDisconnectKindType3Type1, data)
+
+        disconnect_kind = _parse_disconnect_kind(d.pop("disconnectKind", UNSET))
+
+
+        def _parse_reversal_request_by(data: object) -> datetime.date | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                reversal_request_by_type_0 = datetime.date.fromisoformat(data)
+
+
+
+                return reversal_request_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.date | None | Unset, data)
+
+        reversal_request_by = _parse_reversal_request_by(d.pop("reversalRequestBy", UNSET))
+
+
         webhook_service_event_data = cls(
             service_type=service_type,
             service_id=service_id,
@@ -304,6 +407,8 @@ class WebhookServiceEventData:
             reason=reason,
             source=source,
             effective_at=effective_at,
+            disconnect_kind=disconnect_kind,
+            reversal_request_by=reversal_request_by,
         )
 
 

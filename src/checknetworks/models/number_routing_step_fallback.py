@@ -26,6 +26,7 @@ from ..types import UNSET, Unset
 from typing import cast
 
 if TYPE_CHECKING:
+  from ..models.sip_agent_type_0 import SipAgentType0
   from ..models.voicemail_box_type_0 import VoicemailBoxType0
 
 
@@ -55,6 +56,9 @@ class NumberRoutingStepFallback:
                 with the number as `serviceId`. Null on every other route type. Sent with a route that already records to a
                 mailbox, it changes that mailbox: leave `emails` out to keep the addresses, and `pin` out to keep the PIN. A new
                 mailbox needs `emails`.
+            sip_agent (None | SipAgentType0 | Unset): How an `ai_agent` route reaches your AI agent. `routeTarget` is the
+                agent's SIP address. TLS and SRTP are on unless you send them as false, and transfers are off unless you send
+                `allowTransfers` as true. The login is only for an agent that asks for one. Null on every other route type.
      """
 
     route_type: NumberRoutingStepFallbackRouteType
@@ -63,6 +67,7 @@ class NumberRoutingStepFallback:
     redirect_caller_id: None | NumberRoutingStepFallbackRedirectCallerIdType1 | NumberRoutingStepFallbackRedirectCallerIdType2Type1 | NumberRoutingStepFallbackRedirectCallerIdType3Type1 | Unset = UNSET
     label: None | str | Unset = UNSET
     voicemail_box: None | Unset | VoicemailBoxType0 = UNSET
+    sip_agent: None | SipAgentType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -70,6 +75,7 @@ class NumberRoutingStepFallback:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.sip_agent_type_0 import SipAgentType0 # noqa: PLC0415
         from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         route_type: str = self.route_type
 
@@ -117,6 +123,14 @@ class NumberRoutingStepFallback:
         else:
             voicemail_box = self.voicemail_box
 
+        sip_agent: dict[str, Any] | None | Unset
+        if isinstance(self.sip_agent, Unset):
+            sip_agent = UNSET
+        elif isinstance(self.sip_agent, SipAgentType0):
+            sip_agent = self.sip_agent.to_dict()
+        else:
+            sip_agent = self.sip_agent
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -133,6 +147,8 @@ class NumberRoutingStepFallback:
             field_dict["label"] = label
         if voicemail_box is not UNSET:
             field_dict["voicemailBox"] = voicemail_box
+        if sip_agent is not UNSET:
+            field_dict["sipAgent"] = sip_agent
 
         return field_dict
 
@@ -140,6 +156,7 @@ class NumberRoutingStepFallback:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.sip_agent_type_0 import SipAgentType0 # noqa: PLC0415
         from ..models.voicemail_box_type_0 import VoicemailBoxType0 # noqa: PLC0415
         d = dict(src_dict)
         route_type = check_number_routing_step_fallback_route_type(d.pop("routeType"))
@@ -267,6 +284,26 @@ class NumberRoutingStepFallback:
         voicemail_box = _parse_voicemail_box(d.pop("voicemailBox", UNSET))
 
 
+        def _parse_sip_agent(data: object) -> None | SipAgentType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_sip_agent_type_0 = SipAgentType0.from_dict(data)
+
+
+
+                return componentsschemas_sip_agent_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SipAgentType0 | Unset, data)
+
+        sip_agent = _parse_sip_agent(d.pop("sipAgent", UNSET))
+
+
         number_routing_step_fallback = cls(
             route_type=route_type,
             route_target=route_target,
@@ -274,6 +311,7 @@ class NumberRoutingStepFallback:
             redirect_caller_id=redirect_caller_id,
             label=label,
             voicemail_box=voicemail_box,
+            sip_agent=sip_agent,
         )
 
 

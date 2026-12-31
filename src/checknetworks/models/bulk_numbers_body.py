@@ -32,12 +32,22 @@ class BulkNumbersBody:
             trunk (str | Unset): The trunk's `sipUsername`. Required for `route`, and only for `route`.
             emergency_address_id (UUID | Unset): One of your emergency addresses. Required for `emergencyAddress`, and only
                 for `emergencyAddress`.
+            unwelcome_calls (bool | Unset): Only for `release`. Send `true` when every number in the call is released
+                because of unwelcome or threatening calls. Each then cools off for 12 months, whatever its type. Default: False.
+            out_of_area_acknowledged (bool | Unset): Only for `emergencyAddress`. `true` confirms that each customer has
+                been given the out of area notice in writing and understands it. Needed when the call gives an Australian
+                geographic number its first address, or another one, and the address is outside the number's area, or we could
+                not place it. We do not ask again for a number whose customer acknowledged the notice at the same address.
+                Without it the whole call is a 422 on this field, with the notice in the message, and no number changes.
+                Default: False.
      """
 
     action: BulkNumbersBodyAction
     numbers: list[str]
     trunk: str | Unset = UNSET
     emergency_address_id: UUID | Unset = UNSET
+    unwelcome_calls: bool | Unset = False
+    out_of_area_acknowledged: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -57,6 +67,10 @@ class BulkNumbersBody:
         if not isinstance(self.emergency_address_id, Unset):
             emergency_address_id = str(self.emergency_address_id)
 
+        unwelcome_calls = self.unwelcome_calls
+
+        out_of_area_acknowledged = self.out_of_area_acknowledged
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -68,6 +82,10 @@ class BulkNumbersBody:
             field_dict["trunk"] = trunk
         if emergency_address_id is not UNSET:
             field_dict["emergencyAddressId"] = emergency_address_id
+        if unwelcome_calls is not UNSET:
+            field_dict["unwelcomeCalls"] = unwelcome_calls
+        if out_of_area_acknowledged is not UNSET:
+            field_dict["outOfAreaAcknowledged"] = out_of_area_acknowledged
 
         return field_dict
 
@@ -96,11 +114,17 @@ class BulkNumbersBody:
 
 
 
+        unwelcome_calls = d.pop("unwelcomeCalls", UNSET)
+
+        out_of_area_acknowledged = d.pop("outOfAreaAcknowledged", UNSET)
+
         bulk_numbers_body = cls(
             action=action,
             numbers=numbers,
             trunk=trunk,
             emergency_address_id=emergency_address_id,
+            unwelcome_calls=unwelcome_calls,
+            out_of_area_acknowledged=out_of_area_acknowledged,
         )
 
 

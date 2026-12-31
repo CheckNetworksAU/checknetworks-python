@@ -129,14 +129,19 @@ def sync_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateEndUserLoginResponse200]:
-    """ Change an End User Login's Role
+    """ Change an End User Login's Name or Permissions
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so you
-    need `end-users:sign-in` as well as `end-users:update`. Their portal
-    keeps an Owner while it has other logins. Taking the role from their
-    only Owner answers 422.
+    Changes what the login can do, its name, or both. Send at least one of
+    `permissions`, `role`, `firstName` and `lastName`, and not both
+    `permissions` and `role`. `permissions` replaces the whole list. What you
+    leave out stays as it is.
+
+    A permission can widen a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. Taking `logins` from
+    the only login that has it answers 422, and the name is not changed
+    either.
 
     Args:
         end_user (str):
@@ -176,14 +181,19 @@ def sync(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateEndUserLoginResponse200 | None:
-    """ Change an End User Login's Role
+    """ Change an End User Login's Name or Permissions
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so you
-    need `end-users:sign-in` as well as `end-users:update`. Their portal
-    keeps an Owner while it has other logins. Taking the role from their
-    only Owner answers 422.
+    Changes what the login can do, its name, or both. Send at least one of
+    `permissions`, `role`, `firstName` and `lastName`, and not both
+    `permissions` and `role`. `permissions` replaces the whole list. What you
+    leave out stays as it is.
+
+    A permission can widen a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. Taking `logins` from
+    the only login that has it answers 422, and the name is not changed
+    either.
 
     Args:
         end_user (str):
@@ -218,14 +228,19 @@ async def asyncio_detailed(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | UpdateEndUserLoginResponse200]:
-    """ Change an End User Login's Role
+    """ Change an End User Login's Name or Permissions
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so you
-    need `end-users:sign-in` as well as `end-users:update`. Their portal
-    keeps an Owner while it has other logins. Taking the role from their
-    only Owner answers 422.
+    Changes what the login can do, its name, or both. Send at least one of
+    `permissions`, `role`, `firstName` and `lastName`, and not both
+    `permissions` and `role`. `permissions` replaces the whole list. What you
+    leave out stays as it is.
+
+    A permission can widen a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. Taking `logins` from
+    the only login that has it answers 422, and the name is not changed
+    either.
 
     Args:
         end_user (str):
@@ -265,14 +280,19 @@ async def asyncio(
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | UpdateEndUserLoginResponse200 | None:
-    """ Change an End User Login's Role
+    """ Change an End User Login's Name or Permissions
 
      >**Required Scope(s):** end-users:update, end-users:sign-in
 
-    Changes the login's role. A role can widen a way into the portal, so you
-    need `end-users:sign-in` as well as `end-users:update`. Their portal
-    keeps an Owner while it has other logins. Taking the role from their
-    only Owner answers 422.
+    Changes what the login can do, its name, or both. Send at least one of
+    `permissions`, `role`, `firstName` and `lastName`, and not both
+    `permissions` and `role`. `permissions` replaces the whole list. What you
+    leave out stays as it is.
+
+    A permission can widen a way into the portal, so you need
+    `end-users:sign-in` as well as `end-users:update`. Taking `logins` from
+    the only login that has it answers 422, and the name is not changed
+    either.
 
     Args:
         end_user (str):

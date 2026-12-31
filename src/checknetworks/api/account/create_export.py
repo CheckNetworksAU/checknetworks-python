@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/exports",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateExportResponse202 | Error]:
@@ -158,6 +167,7 @@ def sync_detailed(
     while 3 are queued or running, answers `409`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateExportBody):
 
@@ -172,6 +182,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -186,6 +197,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateExportResponse202 | Error | None:
@@ -222,6 +234,7 @@ def sync(
     while 3 are queued or running, answers `409`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateExportBody):
 
@@ -237,6 +250,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -245,6 +259,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateExportResponse202 | Error]:
@@ -281,6 +296,7 @@ async def asyncio_detailed(
     while 3 are queued or running, answers `409`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateExportBody):
 
@@ -295,6 +311,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -309,6 +326,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateExportBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateExportResponse202 | Error | None:
@@ -345,6 +363,7 @@ async def asyncio(
     while 3 are queued or running, answers `409`.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateExportBody):
 
@@ -360,6 +379,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

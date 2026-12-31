@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     q: str,
     types: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -30,6 +31,8 @@ def _get_kwargs(
     params["q"] = q
 
     params["types"] = types
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -109,6 +112,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     q: str,
     types: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | SearchResponse200]:
     """ Search Your Records
@@ -147,6 +151,7 @@ def sync_detailed(
     Args:
         q (str):
         types (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,6 +165,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         q=q,
 types=types,
+brand=brand,
 
     )
 
@@ -174,6 +180,7 @@ def sync(
     client: AuthenticatedClient,
     q: str,
     types: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | SearchResponse200 | None:
     """ Search Your Records
@@ -212,6 +219,7 @@ def sync(
     Args:
         q (str):
         types (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -226,6 +234,7 @@ def sync(
         client=client,
 q=q,
 types=types,
+brand=brand,
 
     ).parsed
 
@@ -234,6 +243,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     q: str,
     types: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | SearchResponse200]:
     """ Search Your Records
@@ -272,6 +282,7 @@ async def asyncio_detailed(
     Args:
         q (str):
         types (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -285,6 +296,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         q=q,
 types=types,
+brand=brand,
 
     )
 
@@ -299,6 +311,7 @@ async def asyncio(
     client: AuthenticatedClient,
     q: str,
     types: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | SearchResponse200 | None:
     """ Search Your Records
@@ -337,6 +350,7 @@ async def asyncio(
     Args:
         q (str):
         types (str | Unset):
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -351,5 +365,6 @@ async def asyncio(
         client=client,
 q=q,
 types=types,
+brand=brand,
 
     )).parsed

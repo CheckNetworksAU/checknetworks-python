@@ -1,8 +1,8 @@
 from typing import Literal
 
-HardshipCaseStatus = Literal['active', 'cancelled', 'completed', 'declined', 'proposed']
+HardshipCaseStatus = Literal['active', 'cancelled', 'completed', 'declined', 'offered', 'proposed']
 
-HARDSHIP_CASE_STATUS_VALUES: set[HardshipCaseStatus] = { 'active', 'cancelled', 'completed', 'declined', 'proposed',  }
+HARDSHIP_CASE_STATUS_VALUES: set[HardshipCaseStatus] = { 'active', 'cancelled', 'completed', 'declined', 'offered', 'proposed',  }
 
 def check_hardship_case_status(value: str) -> HardshipCaseStatus:
     if value in HARDSHIP_CASE_STATUS_VALUES:

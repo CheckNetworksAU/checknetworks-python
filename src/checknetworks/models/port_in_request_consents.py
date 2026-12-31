@@ -23,11 +23,15 @@ T = TypeVar("T", bound="PortInRequestConsents")
 class PortInRequestConsents:
     """ 
         Attributes:
+            transfer_information (bool): Must be `true`: you have given the end customer the information the TCP Code asks
+                for before their number moves. The port form shows the wording to give them, in your name, and we keep it with
+                the port.
             terms (bool): Must be `true`.
             porting_authority (bool | Unset): Must be `true`, unless `authorityHolder` is sent.
             authorised_agent (bool | Unset): Recommended.
      """
 
+    transfer_information: bool
     terms: bool
     porting_authority: bool | Unset = UNSET
     authorised_agent: bool | Unset = UNSET
@@ -38,6 +42,8 @@ class PortInRequestConsents:
 
 
     def to_dict(self) -> dict[str, Any]:
+        transfer_information = self.transfer_information
+
         terms = self.terms
 
         porting_authority = self.porting_authority
@@ -48,6 +54,7 @@ class PortInRequestConsents:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({
+            "transferInformation": transfer_information,
             "terms": terms,
         })
         if porting_authority is not UNSET:
@@ -62,6 +69,8 @@ class PortInRequestConsents:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        transfer_information = d.pop("transferInformation")
+
         terms = d.pop("terms")
 
         porting_authority = d.pop("portingAuthority", UNSET)
@@ -69,6 +78,7 @@ class PortInRequestConsents:
         authorised_agent = d.pop("authorisedAgent", UNSET)
 
         port_in_request_consents = cls(
+            transfer_information=transfer_information,
             terms=terms,
             porting_authority=porting_authority,
             authorised_agent=authorised_agent,

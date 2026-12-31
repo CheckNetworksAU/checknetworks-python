@@ -38,6 +38,7 @@ def _get_kwargs(
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -87,6 +88,8 @@ def _get_kwargs(
     params["page"] = page
 
     params["perPage"] = per_page
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -182,6 +185,7 @@ def sync_detailed(
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListPortsResponse200]:
     """ List Number Ports
@@ -206,8 +210,7 @@ def sync_detailed(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
-    - `portGroup`, which is the ports one bulk mobile port-in made
-      (`POST /ports/bulk`).
+    - `portGroup`, which is the older mobile ports lodged together as a list.
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -229,6 +232,9 @@ def sync_detailed(
 
             | State | Track | `waitingOn` |
             |---|---|---|
+            | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams
+            service the port goes to; the port is submitted and its code texted once you do. A port
+            you request by API is never a draft |
             | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the
             number's holder confirms the Porting Authority by the emailed link; resend it if they need
             a new one. Cancelled after 14 days without |
@@ -251,6 +257,9 @@ def sync_detailed(
             | `ported_away` | port-out, finished | null: the number has left |
             | `rejected` | finished | null: refused; `statusReason` says why |
             | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+            A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+            `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
@@ -260,6 +269,7 @@ def sync_detailed(
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -282,6 +292,7 @@ end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -305,6 +316,7 @@ def sync(
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListPortsResponse200 | None:
     """ List Number Ports
@@ -329,8 +341,7 @@ def sync(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
-    - `portGroup`, which is the ports one bulk mobile port-in made
-      (`POST /ports/bulk`).
+    - `portGroup`, which is the older mobile ports lodged together as a list.
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -352,6 +363,9 @@ def sync(
 
             | State | Track | `waitingOn` |
             |---|---|---|
+            | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams
+            service the port goes to; the port is submitted and its code texted once you do. A port
+            you request by API is never a draft |
             | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the
             number's holder confirms the Porting Authority by the emailed link; resend it if they need
             a new one. Cancelled after 14 days without |
@@ -374,6 +388,9 @@ def sync(
             | `ported_away` | port-out, finished | null: the number has left |
             | `rejected` | finished | null: refused; `statusReason` says why |
             | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+            A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+            `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
@@ -383,6 +400,7 @@ def sync(
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -406,6 +424,7 @@ end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
+brand=brand,
 
     ).parsed
 
@@ -423,6 +442,7 @@ async def asyncio_detailed(
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListPortsResponse200]:
     """ List Number Ports
@@ -447,8 +467,7 @@ async def asyncio_detailed(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
-    - `portGroup`, which is the ports one bulk mobile port-in made
-      (`POST /ports/bulk`).
+    - `portGroup`, which is the older mobile ports lodged together as a list.
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -470,6 +489,9 @@ async def asyncio_detailed(
 
             | State | Track | `waitingOn` |
             |---|---|---|
+            | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams
+            service the port goes to; the port is submitted and its code texted once you do. A port
+            you request by API is never a draft |
             | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the
             number's holder confirms the Porting Authority by the emailed link; resend it if they need
             a new one. Cancelled after 14 days without |
@@ -492,6 +514,9 @@ async def asyncio_detailed(
             | `ported_away` | port-out, finished | null: the number has left |
             | `rejected` | finished | null: refused; `statusReason` says why |
             | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+            A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+            `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
@@ -501,6 +526,7 @@ async def asyncio_detailed(
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -523,6 +549,7 @@ end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )
 
@@ -546,6 +573,7 @@ async def asyncio(
     format_: ListPortsFormat | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListPortsResponse200 | None:
     """ List Number Ports
@@ -570,8 +598,7 @@ async def asyncio(
       time, or past a date they carry. That is a cutover that passed or a
       verification code that lapsed.
     - `externalRef`, which is the reference you gave the port.
-    - `portGroup`, which is the ports one bulk mobile port-in made
-      (`POST /ports/bulk`).
+    - `portGroup`, which is the older mobile ports lodged together as a list.
     - `endUser`, which is the end user the port is for, or the end user of
       its trunk or Residential Line.
 
@@ -593,6 +620,9 @@ async def asyncio(
 
             | State | Track | `waitingOn` |
             |---|---|---|
+            | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams
+            service the port goes to; the port is submitted and its code texted once you do. A port
+            you request by API is never a draft |
             | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the
             number's holder confirms the Porting Authority by the emailed link; resend it if they need
             a new one. Cancelled after 14 days without |
@@ -615,6 +645,9 @@ async def asyncio(
             | `ported_away` | port-out, finished | null: the number has left |
             | `rejected` | finished | null: refused; `statusReason` says why |
             | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+            A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+            `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
              Example: ppv_sent.
         number (str | Unset):
         needs_attention (ListPortsNeedsAttention | Unset):
@@ -624,6 +657,7 @@ async def asyncio(
         format_ (ListPortsFormat | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -647,5 +681,6 @@ end_user=end_user,
 format_=format_,
 page=page,
 per_page=per_page,
+brand=brand,
 
     )).parsed

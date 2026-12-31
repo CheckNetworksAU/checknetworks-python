@@ -33,7 +33,8 @@ class NoticeRecipientsUpdate:
                 `connectionProblems` and `webhookEndpointDisabled` are account only; `smsDeliveryFailing` is set on the account
                 and an end user, not a service; `emergencyCall` is not set on a data or transit service; the data types are not
                 set on a trunk, line or transit service; `transitDown` is set on a transit service, not a data service or a
-                voice one. Any other is `422`.
+                voice one; the `hostedPbx` types are set on the account, an end user and a hosted PBX, which sets no other. Any
+                other is `422`.
             emails (list[str]):
      """
 

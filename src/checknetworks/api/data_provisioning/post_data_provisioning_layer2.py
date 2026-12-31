@@ -145,10 +145,9 @@ def sync_detailed(
 
     The simplified provisioning step for a Layer 2 pass-through service.
 
-    Billing does not start when we build the service. It starts once the
-    path to your interconnect is applied. It starts on the day the service
-    is first seen live, or 10 business days after the path is applied,
-    whichever comes first.
+    The service bills from the day the carrier activates it, as any other
+    data service does. It does not wait for the path to your interconnect,
+    or for a device to be seen on it. There is no fee for the handoff itself.
 
     The optional `interconnectId` names one of your interconnects, as
     `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
@@ -204,10 +203,9 @@ def sync(
 
     The simplified provisioning step for a Layer 2 pass-through service.
 
-    Billing does not start when we build the service. It starts once the
-    path to your interconnect is applied. It starts on the day the service
-    is first seen live, or 10 business days after the path is applied,
-    whichever comes first.
+    The service bills from the day the carrier activates it, as any other
+    data service does. It does not wait for the path to your interconnect,
+    or for a device to be seen on it. There is no fee for the handoff itself.
 
     The optional `interconnectId` names one of your interconnects, as
     `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
@@ -258,10 +256,9 @@ async def asyncio_detailed(
 
     The simplified provisioning step for a Layer 2 pass-through service.
 
-    Billing does not start when we build the service. It starts once the
-    path to your interconnect is applied. It starts on the day the service
-    is first seen live, or 10 business days after the path is applied,
-    whichever comes first.
+    The service bills from the day the carrier activates it, as any other
+    data service does. It does not wait for the path to your interconnect,
+    or for a device to be seen on it. There is no fee for the handoff itself.
 
     The optional `interconnectId` names one of your interconnects, as
     `GET /data/interconnects` and `GET /data/layer2/destinations` list them.
@@ -317,10 +314,9 @@ async def asyncio(
 
     The simplified provisioning step for a Layer 2 pass-through service.
 
-    Billing does not start when we build the service. It starts once the
-    path to your interconnect is applied. It starts on the day the service
-    is first seen live, or 10 business days after the path is applied,
-    whichever comes first.
+    The service bills from the day the carrier activates it, as any other
+    data service does. It does not wait for the path to your interconnect,
+    or for a device to be seen on it. There is no fee for the handoff itself.
 
     The optional `interconnectId` names one of your interconnects, as
     `GET /data/interconnects` and `GET /data/layer2/destinations` list them.

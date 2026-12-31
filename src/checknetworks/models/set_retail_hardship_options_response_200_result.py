@@ -26,10 +26,20 @@ class SetRetailHardshipOptionsResponse200Result:
         Attributes:
             options (list[str] | Unset):
             minimum (int | Unset): How many must be offered. Example: 6.
+            contact_phone (None | str | Unset): The number your payment reminders give an end user who can't pay. While it
+                is null, they give your support number.
+            contact_email (None | str | Unset): The email address your payment reminders give an end user who can't pay.
+                While it is null, they give your support address. Example: hardship@example.com.
+            policy_url (None | str | Unset): Your own website's page for your payment assistance policy. Your bills and
+                payment reminders give it while you have no payment assistance policy published on your portal. Example:
+                https://example.com/payment-assistance.
      """
 
     options: list[str] | Unset = UNSET
     minimum: int | Unset = UNSET
+    contact_phone: None | str | Unset = UNSET
+    contact_email: None | str | Unset = UNSET
+    policy_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -45,6 +55,24 @@ class SetRetailHardshipOptionsResponse200Result:
 
         minimum = self.minimum
 
+        contact_phone: None | str | Unset
+        if isinstance(self.contact_phone, Unset):
+            contact_phone = UNSET
+        else:
+            contact_phone = self.contact_phone
+
+        contact_email: None | str | Unset
+        if isinstance(self.contact_email, Unset):
+            contact_email = UNSET
+        else:
+            contact_email = self.contact_email
+
+        policy_url: None | str | Unset
+        if isinstance(self.policy_url, Unset):
+            policy_url = UNSET
+        else:
+            policy_url = self.policy_url
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,6 +82,12 @@ class SetRetailHardshipOptionsResponse200Result:
             field_dict["options"] = options
         if minimum is not UNSET:
             field_dict["minimum"] = minimum
+        if contact_phone is not UNSET:
+            field_dict["contactPhone"] = contact_phone
+        if contact_email is not UNSET:
+            field_dict["contactEmail"] = contact_email
+        if policy_url is not UNSET:
+            field_dict["policyUrl"] = policy_url
 
         return field_dict
 
@@ -67,9 +101,42 @@ class SetRetailHardshipOptionsResponse200Result:
 
         minimum = d.pop("minimum", UNSET)
 
+        def _parse_contact_phone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_phone = _parse_contact_phone(d.pop("contactPhone", UNSET))
+
+
+        def _parse_contact_email(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        contact_email = _parse_contact_email(d.pop("contactEmail", UNSET))
+
+
+        def _parse_policy_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        policy_url = _parse_policy_url(d.pop("policyUrl", UNSET))
+
+
         set_retail_hardship_options_response_200_result = cls(
             options=options,
             minimum=minimum,
+            contact_phone=contact_phone,
+            contact_email=contact_email,
+            policy_url=policy_url,
         )
 
 

@@ -29,6 +29,8 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.transfer_authority import TransferAuthority
 
 
 
@@ -97,10 +99,14 @@ class NwasProductOrderRequest:
                  - "Service Transfer Reversal" - recover an existing service that was incorrectly transferred away from you.
                  - "Connect Outstanding" - connect a new service over a line that still has an existing active service not
                 controlled by the End User.  This needs time to legally cancel the existing service.
-            occupancy_document_id (UUID | Unset): (Optional, ours) On a Connect Outstanding, the `id` of a proof of
-                occupancy you uploaded with `POST /data/occupancy-documents`. It is evidence that the End User occupies the
-                premises. We keep it with the order, and only that order may use it. A retry with the same `orderReference` may
-                name it again. A document from another account, or one another order used, is a 422.
+            occupancy_document_id (UUID | Unset): (Conditional, ours) Required on a Connect Outstanding: the `id` of a proof
+                of occupancy you uploaded with `POST /data/occupancy-documents`. An order without one is a 422. It is evidence
+                that the End User occupies the premises. We keep it with the order, and only that order may use it. A retry with
+                the same `orderReference` may name it again. A document from another account, or one another order used, is a
+                422. So is an order that would connect before the document's `occupancyDate`: the day is your booked
+                appointment's, else today.
+            occupancy_confirmed (bool | Unset): (Conditional, ours) Required with `occupancyDocumentId`, and must be true:
+                you confirm that the name and address on the document match this order.
             service_ref (str | Unset): (Conditional) The Service ID (AVC #) for a Service Transfer. It applies to Service
                 Transfers only, and they must send it.
                 Check the AVC # against the CPI # or NTD + UNI Port first, with the SQ Single Site API.
@@ -109,6 +115,16 @@ class NwasProductOrderRequest:
                 days.
                 It applies to Service Transfers only. Send it when `transferType` is "Service Transfer" or "Connect
                 Outstanding".
+            transfer_information_given (bool | Unset): (Conditional, ours) Must be `true` with `transferType`: you have
+                given the end customer the information about the transfer that the industry codes require: the request is
+                checked first; their service continues until it moves, and may be interrupted or change; a phone service on it
+                is cancelled, and its numbers may be quarantined; open faults are closed; whether anyone needs access to the
+                premises; no battery backup is offered; not to have an older service disconnected until the NBN service works;
+                their current provider may charge them; what happens when the last occupant's service is still at the address,
+                and the proofs of occupancy accepted; how long it takes, and how they will know it is done; and who to contact.
+            transfer_authority (TransferAuthority | Unset): Who authorised a transfer, and how you checked them. The
+                Telecommunications Consumer Protections Code has this record kept for at least two years, so we keep it with the
+                order. It is never sent to the carrier. Do not send ID document numbers.
             overlap_period (NwasProductOrderRequestOverlapPeriod | Unset): (Optional) The overlap period for Service
                 Transfers.
                 Use it when you move a service to a new UNI-D Port. It is the number of hours after Order Completion during
@@ -147,8 +163,11 @@ class NwasProductOrderRequest:
     unid_port_id: None | NwasProductOrderRequestUnidPortIdType1 | NwasProductOrderRequestUnidPortIdType2Type1 | NwasProductOrderRequestUnidPortIdType3Type1 | Unset = UNSET
     transfer_type: NwasProductOrderRequestTransferType | Unset = UNSET
     occupancy_document_id: UUID | Unset = UNSET
+    occupancy_confirmed: bool | Unset = UNSET
     service_ref: str | Unset = UNSET
     customer_authority_date: datetime.date | datetime.datetime | Unset = UNSET
+    transfer_information_given: bool | Unset = UNSET
+    transfer_authority: TransferAuthority | Unset = UNSET
     overlap_period: NwasProductOrderRequestOverlapPeriod | Unset = UNSET
     from_port_id: NwasProductOrderRequestFromPortId | Unset = UNSET
     installation_workforce: NwasProductOrderRequestInstallationWorkforce | Unset = UNSET
@@ -161,6 +180,7 @@ class NwasProductOrderRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         loc_id = self.loc_id
 
         bandwidth_product_sku = self.bandwidth_product_sku
@@ -202,6 +222,8 @@ class NwasProductOrderRequest:
         if not isinstance(self.occupancy_document_id, Unset):
             occupancy_document_id = str(self.occupancy_document_id)
 
+        occupancy_confirmed = self.occupancy_confirmed
+
         service_ref = self.service_ref
 
         customer_authority_date: str | Unset
@@ -212,6 +234,12 @@ class NwasProductOrderRequest:
         else:
             customer_authority_date = self.customer_authority_date.isoformat()
 
+
+        transfer_information_given = self.transfer_information_given
+
+        transfer_authority: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.transfer_authority, Unset):
+            transfer_authority = self.transfer_authority.to_dict()
 
         overlap_period: str | Unset = UNSET
         if not isinstance(self.overlap_period, Unset):
@@ -261,10 +289,16 @@ class NwasProductOrderRequest:
             field_dict["transferType"] = transfer_type
         if occupancy_document_id is not UNSET:
             field_dict["occupancyDocumentId"] = occupancy_document_id
+        if occupancy_confirmed is not UNSET:
+            field_dict["occupancyConfirmed"] = occupancy_confirmed
         if service_ref is not UNSET:
             field_dict["serviceRef"] = service_ref
         if customer_authority_date is not UNSET:
             field_dict["customerAuthorityDate"] = customer_authority_date
+        if transfer_information_given is not UNSET:
+            field_dict["transferInformationGiven"] = transfer_information_given
+        if transfer_authority is not UNSET:
+            field_dict["transferAuthority"] = transfer_authority
         if overlap_period is not UNSET:
             field_dict["overlapPeriod"] = overlap_period
         if from_port_id is not UNSET:
@@ -282,6 +316,7 @@ class NwasProductOrderRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.transfer_authority import TransferAuthority # noqa: PLC0415
         d = dict(src_dict)
         loc_id = d.pop("locId")
 
@@ -363,6 +398,8 @@ class NwasProductOrderRequest:
 
 
 
+        occupancy_confirmed = d.pop("occupancyConfirmed", UNSET)
+
         service_ref = d.pop("serviceRef", UNSET)
 
         def _parse_customer_authority_date(data: object) -> datetime.date | datetime.datetime | Unset:
@@ -387,6 +424,18 @@ class NwasProductOrderRequest:
             return customer_authority_date_type_1
 
         customer_authority_date = _parse_customer_authority_date(d.pop("customerAuthorityDate", UNSET))
+
+
+        transfer_information_given = d.pop("transferInformationGiven", UNSET)
+
+        _transfer_authority = d.pop("transferAuthority", UNSET)
+        transfer_authority: TransferAuthority | Unset
+        if isinstance(_transfer_authority,  Unset):
+            transfer_authority = UNSET
+        else:
+            transfer_authority = TransferAuthority.from_dict(_transfer_authority)
+
+
 
 
         _overlap_period = d.pop("overlapPeriod", UNSET)
@@ -445,8 +494,11 @@ class NwasProductOrderRequest:
             unid_port_id=unid_port_id,
             transfer_type=transfer_type,
             occupancy_document_id=occupancy_document_id,
+            occupancy_confirmed=occupancy_confirmed,
             service_ref=service_ref,
             customer_authority_date=customer_authority_date,
+            transfer_information_given=transfer_information_given,
+            transfer_authority=transfer_authority,
             overlap_period=overlap_period,
             from_port_id=from_port_id,
             installation_workforce=installation_workforce,

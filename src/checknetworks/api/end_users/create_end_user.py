@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateEndUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/end-users",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -115,6 +123,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateEndUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateEndUserResponse201 | Error]:
@@ -126,7 +135,11 @@ def sync_detailed(
     form in the portal. We send them a welcome email in your branding, as we
     do when you add one in the portal.
 
+    Send `firstName` and `lastName`, or one `name`, which we split at its last
+    space.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEndUserBody):
 
@@ -141,6 +154,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -155,6 +169,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateEndUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateEndUserResponse201 | Error | None:
@@ -166,7 +181,11 @@ def sync(
     form in the portal. We send them a welcome email in your branding, as we
     do when you add one in the portal.
 
+    Send `firstName` and `lastName`, or one `name`, which we split at its last
+    space.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEndUserBody):
 
@@ -182,6 +201,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -190,6 +210,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateEndUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateEndUserResponse201 | Error]:
@@ -201,7 +222,11 @@ async def asyncio_detailed(
     form in the portal. We send them a welcome email in your branding, as we
     do when you add one in the portal.
 
+    Send `firstName` and `lastName`, or one `name`, which we split at its last
+    space.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEndUserBody):
 
@@ -216,6 +241,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -230,6 +256,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateEndUserBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateEndUserResponse201 | Error | None:
@@ -241,7 +268,11 @@ async def asyncio(
     form in the portal. We send them a welcome email in your branding, as we
     do when you add one in the portal.
 
+    Send `firstName` and `lastName`, or one `name`, which we split at its last
+    space.
+
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateEndUserBody):
 
@@ -257,6 +288,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

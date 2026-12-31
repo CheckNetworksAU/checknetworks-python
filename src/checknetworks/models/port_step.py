@@ -32,6 +32,8 @@ class PortStep:
 
                 | State | Track | `waitingOn` |
                 |---|---|---|
+                | `draft` | mobile, asked for in the portal | `wholesaler`: make the new trunk or Teams service the port goes
+                to; the port is submitted and its code texted once you do. A port you request by API is never a draft |
                 | `awaiting_authority` | fixed line, 13/1300/1800, sent to the holder | `wholesaler`: the number's holder
                 confirms the Porting Authority by the emailed link; resend it if they need a new one. Cancelled after 14 days
                 without |
@@ -49,6 +51,9 @@ class PortStep:
                 | `ported_away` | port-out, finished | null: the number has left |
                 | `rejected` | finished | null: refused; `statusReason` says why |
                 | `cancelled` | finished | null: withdrawn or cancelled; `statusReason` says why |
+
+                A `submitted`, `confirmed` or `scheduled` port waits on `us` while its
+                `withdrawalRequestedAt` is set: we are cancelling it with the carrier.
                  Example: ppv_sent.
             name (str): The state's name, as the portal shows it. Example: PPV Sent.
      """

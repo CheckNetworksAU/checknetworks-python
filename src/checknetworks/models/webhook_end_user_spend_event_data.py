@@ -30,20 +30,23 @@ class WebhookEndUserSpendEventData:
     """ 
         Attributes:
             end_user (str): The end user's number. Example: SA123456.
-            month (str): The calendar month, in the billing time zone (Australia/Brisbane). Example: 2026-11.
+            month (str): The month `periodStart` is in. Example: 2026-11.
             limit (str): The monthly spend limit, in dollars, GST-inclusive. Example: 100.00.
-            spent_ex_gst (str): Spent so far this month without GST, in dollars. Example: 77.27.
+            spent_ex_gst (str): Spent so far this period without GST, in dollars. Example: 77.27.
             spent_gst (str):  Example: 7.73.
             spent_inc_gst (str): Spent so far with GST. We compare this figure with `limit`. Example: 85.00.
             currency (str):  Example: AUD.
             percent (int): Whole per cent of the limit spent, rounded down. Example: 85.
             tiers_reached (list[EndUserSpendTiersReachedItem]): The alert tiers (50, 85 and 100 per cent) reached this
-                month. Example: [50, 85].
-            usage_excluded (bool): Call usage is not in `spent` yet, as on the end user's Next Bill Estimate. The figure is
-                their services and charges only.
-            tier (WebhookEndUserSpendEventDataTier): The tier this event is for. Each is sent once a month.
-            period_start (datetime.date | Unset):  Example: 2026-11-01.
-            period_end (datetime.date | Unset):  Example: 2026-11-30.
+                period. Example: [50, 85].
+            usage_excluded (bool): Some usage has no price yet, such as a call to a number your prices don't cover, and is
+                not in the amount spent.
+            worked_out_at (datetime.datetime): When we worked out the amount spent. We do it every hour. Example:
+                2026-11-20T09:10:00+10:00.
+            tier (WebhookEndUserSpendEventDataTier): The tier this event is for. Each is sent once a billing period.
+            period_start (datetime.date | Unset): The first day of their billing period, in the time zone they are billed
+                in. Example: 2026-11-01.
+            period_end (datetime.date | Unset): The last day of their billing period. Example: 2026-11-30.
             end_user_name (str | Unset):  Example: Jane Citizen.
      """
 
@@ -57,6 +60,7 @@ class WebhookEndUserSpendEventData:
     percent: int
     tiers_reached: list[EndUserSpendTiersReachedItem]
     usage_excluded: bool
+    worked_out_at: datetime.datetime
     tier: WebhookEndUserSpendEventDataTier
     period_start: datetime.date | Unset = UNSET
     period_end: datetime.date | Unset = UNSET
@@ -93,6 +97,8 @@ class WebhookEndUserSpendEventData:
 
         usage_excluded = self.usage_excluded
 
+        worked_out_at = self.worked_out_at.isoformat()
+
         tier: int = self.tier
 
         period_start: str | Unset = UNSET
@@ -119,6 +125,7 @@ class WebhookEndUserSpendEventData:
             "percent": percent,
             "tiersReached": tiers_reached,
             "usageExcluded": usage_excluded,
+            "workedOutAt": worked_out_at,
             "tier": tier,
         })
         if period_start is not UNSET:
@@ -163,6 +170,11 @@ class WebhookEndUserSpendEventData:
 
         usage_excluded = d.pop("usageExcluded")
 
+        worked_out_at = datetime.datetime.fromisoformat(d.pop("workedOutAt"))
+
+
+
+
         tier = check_webhook_end_user_spend_event_data_tier(d.pop("tier"))
 
 
@@ -201,6 +213,7 @@ class WebhookEndUserSpendEventData:
             percent=percent,
             tiers_reached=tiers_reached,
             usage_excluded=usage_excluded,
+            worked_out_at=worked_out_at,
             tier=tier,
             period_start=period_start,
             period_end=period_end,

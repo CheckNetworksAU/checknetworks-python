@@ -50,6 +50,7 @@ def _get_kwargs(
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
     online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
     
@@ -144,6 +145,8 @@ def _get_kwargs(
     params["online"] = json_online
 
     params["endUser"] = end_user
+
+    params["brand"] = brand
 
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
@@ -240,6 +243,7 @@ def sync_detailed(
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
     online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataServicesResponse200]:
     """ List Your Services
@@ -291,6 +295,7 @@ def sync_detailed(
         needs_attention (GetDataServicesNeedsAttention | Unset):
         online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -321,6 +326,7 @@ created_to=created_to,
 needs_attention=needs_attention,
 online=online,
 end_user=end_user,
+brand=brand,
 
     )
 
@@ -352,6 +358,7 @@ def sync(
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
     online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetDataServicesResponse200 | None:
     """ List Your Services
@@ -403,6 +410,7 @@ def sync(
         needs_attention (GetDataServicesNeedsAttention | Unset):
         online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -434,6 +442,7 @@ created_to=created_to,
 needs_attention=needs_attention,
 online=online,
 end_user=end_user,
+brand=brand,
 
     ).parsed
 
@@ -459,6 +468,7 @@ async def asyncio_detailed(
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
     online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | GetDataServicesResponse200]:
     """ List Your Services
@@ -510,6 +520,7 @@ async def asyncio_detailed(
         needs_attention (GetDataServicesNeedsAttention | Unset):
         online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -540,6 +551,7 @@ created_to=created_to,
 needs_attention=needs_attention,
 online=online,
 end_user=end_user,
+brand=brand,
 
     )
 
@@ -571,6 +583,7 @@ async def asyncio(
     needs_attention: GetDataServicesNeedsAttention | Unset = UNSET,
     online: GetDataServicesOnline | Unset = UNSET,
     end_user: str | Unset = UNSET,
+    brand: str | Unset = UNSET,
 
 ) -> Error | GetDataServicesResponse200 | None:
     """ List Your Services
@@ -622,6 +635,7 @@ async def asyncio(
         needs_attention (GetDataServicesNeedsAttention | Unset):
         online (GetDataServicesOnline | Unset):
         end_user (str | Unset):  Example: 100042.
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -653,5 +667,6 @@ created_to=created_to,
 needs_attention=needs_attention,
 online=online,
 end_user=end_user,
+brand=brand,
 
     )).parsed

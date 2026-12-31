@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.bundle_status import BundleStatus
 from ..models.bundle_status import check_bundle_status
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
@@ -56,6 +57,8 @@ class Bundle:
             items (list[BundleItem]):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
      """
 
     id: UUID
@@ -73,6 +76,7 @@ class Bundle:
     items: list[BundleItem]
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    brand: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -137,6 +141,14 @@ class Bundle:
 
         updated_at = self.updated_at.isoformat()
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -157,6 +169,8 @@ class Bundle:
             "createdAt": created_at,
             "updatedAt": updated_at,
         })
+        if brand is not UNSET:
+            field_dict["brand"] = brand
 
         return field_dict
 
@@ -300,6 +314,26 @@ class Bundle:
 
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         bundle = cls(
             id=id,
             href=href,
@@ -316,6 +350,7 @@ class Bundle:
             items=items,
             created_at=created_at,
             updated_at=updated_at,
+            brand=brand,
         )
 
 

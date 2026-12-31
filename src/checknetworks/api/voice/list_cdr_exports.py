@@ -10,22 +10,32 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.list_cdr_exports_response_200 import ListCdrExportsResponse200
+from ...types import UNSET, Unset
 from typing import cast
 
 
 
 def _get_kwargs(
-    
+    *,
+    brand: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
     
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/voice/cdrs/exports",
+        "params": params,
     }
 
 
@@ -54,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
 
         return response_403
+
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
 
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
@@ -87,6 +104,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCdrExportsResponse200]:
     """ List Scheduled Call Record Exports
@@ -97,10 +115,17 @@ def sync_detailed(
     off, as the portal's SFTP Access card shows them. Exports land on our
     SFTP server under your SFTP login.
 
+    Each brand can have its own two exports as well. Send `brand` to list
+    them. They hold only that brand's calls, in a `folder` of its own under
+    the same login. Without `brand` you get the two that cover every brand.
+
     `sftpLogin` says whether you have a login and gives its username. You
     create, rotate and withdraw the login in the portal only. The password is
     never returned. When we cannot read the login's state right now, `exists`
     and `username` are `null`.
+
+    Args:
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,7 +137,8 @@ def sync_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = client.get_httpx_client().request(
@@ -124,6 +150,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCdrExportsResponse200 | None:
     """ List Scheduled Call Record Exports
@@ -134,10 +161,17 @@ def sync(
     off, as the portal's SFTP Access card shows them. Exports land on our
     SFTP server under your SFTP login.
 
+    Each brand can have its own two exports as well. Send `brand` to list
+    them. They hold only that brand's calls, in a `folder` of its own under
+    the same login. Without `brand` you get the two that cover every brand.
+
     `sftpLogin` says whether you have a login and gives its username. You
     create, rotate and withdraw the login in the portal only. The password is
     never returned. When we cannot read the login's state right now, `exists`
     and `username` are `null`.
+
+    Args:
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,12 +184,14 @@ def sync(
 
     return sync_detailed(
         client=client,
+brand=brand,
 
     ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
 
 ) -> Response[Error | ListCdrExportsResponse200]:
     """ List Scheduled Call Record Exports
@@ -166,10 +202,17 @@ async def asyncio_detailed(
     off, as the portal's SFTP Access card shows them. Exports land on our
     SFTP server under your SFTP login.
 
+    Each brand can have its own two exports as well. Send `brand` to list
+    them. They hold only that brand's calls, in a `folder` of its own under
+    the same login. Without `brand` you get the two that cover every brand.
+
     `sftpLogin` says whether you have a login and gives its username. You
     create, rotate and withdraw the login in the portal only. The password is
     never returned. When we cannot read the login's state right now, `exists`
     and `username` are `null`.
+
+    Args:
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -181,7 +224,8 @@ async def asyncio_detailed(
 
 
     kwargs = _get_kwargs(
-        
+        brand=brand,
+
     )
 
     response = await client.get_async_httpx_client().request(
@@ -193,6 +237,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    brand: str | Unset = UNSET,
 
 ) -> Error | ListCdrExportsResponse200 | None:
     """ List Scheduled Call Record Exports
@@ -203,10 +248,17 @@ async def asyncio(
     off, as the portal's SFTP Access card shows them. Exports land on our
     SFTP server under your SFTP login.
 
+    Each brand can have its own two exports as well. Send `brand` to list
+    them. They hold only that brand's calls, in a `folder` of its own under
+    the same login. Without `brand` you get the two that cover every brand.
+
     `sftpLogin` says whether you have a login and gives its username. You
     create, rotate and withdraw the login in the portal only. The password is
     never returned. When we cannot read the login's state right now, `exists`
     and `username` are `null`.
+
+    Args:
+        brand (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -219,5 +271,6 @@ async def asyncio(
 
     return (await asyncio_detailed(
         client=client,
+brand=brand,
 
     )).parsed

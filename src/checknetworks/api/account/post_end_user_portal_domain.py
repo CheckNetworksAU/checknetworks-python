@@ -13,12 +13,14 @@ from ...models.post_end_user_portal_domain_body import PostEndUserPortalDomainBo
 from ...models.post_end_user_portal_domain_response_201 import PostEndUserPortalDomainResponse201
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body: PostEndUserPortalDomainBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +32,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/end-user-portal/domain",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -108,6 +120,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostEndUserPortalDomainBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostEndUserPortalDomainResponse201]:
@@ -122,6 +135,7 @@ def sync_detailed(
     holds the hostname for seven days.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PostEndUserPortalDomainBody):
 
@@ -136,6 +150,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -150,6 +165,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostEndUserPortalDomainBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostEndUserPortalDomainResponse201 | None:
@@ -164,6 +180,7 @@ def sync(
     holds the hostname for seven days.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PostEndUserPortalDomainBody):
 
@@ -179,6 +196,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -187,6 +205,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostEndUserPortalDomainBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostEndUserPortalDomainResponse201]:
@@ -201,6 +220,7 @@ async def asyncio_detailed(
     holds the hostname for seven days.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PostEndUserPortalDomainBody):
 
@@ -215,6 +235,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -229,6 +250,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostEndUserPortalDomainBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostEndUserPortalDomainResponse201 | None:
@@ -243,6 +265,7 @@ async def asyncio(
     holds the hostname for seven days.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PostEndUserPortalDomainBody):
 
@@ -258,6 +281,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

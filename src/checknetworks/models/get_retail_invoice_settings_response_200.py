@@ -26,8 +26,9 @@ T = TypeVar("T", bound="GetRetailInvoiceSettingsResponse200")
 class GetRetailInvoiceSettingsResponse200:
     """ 
         Attributes:
-            result (RetailInvoiceSettings | Unset): The settings printed on every invoice to your end users, as Retail
-                Settings sets them in the portal. The logo is set under the portal's branding and domain settings, not here.
+            result (RetailInvoiceSettings | Unset): The settings printed on every invoice to your end users, and the day new
+                end users are billed on, as Retail Settings sets them in the portal. The logo is set under the portal's branding
+                and domain settings, not here.
      """
 
     result: RetailInvoiceSettings | Unset = UNSET

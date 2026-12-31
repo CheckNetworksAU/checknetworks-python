@@ -20,6 +20,8 @@ from ..models.webhook_ticket_event_data_status import check_webhook_ticket_event
 from ..models.webhook_ticket_event_data_status import WebhookTicketEventDataStatus
 from ..models.webhook_ticket_event_data_to import check_webhook_ticket_event_data_to
 from ..models.webhook_ticket_event_data_to import WebhookTicketEventDataTo
+from ..models.webhook_ticket_event_data_update import check_webhook_ticket_event_data_update
+from ..models.webhook_ticket_event_data_update import WebhookTicketEventDataUpdate
 from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
@@ -66,16 +68,23 @@ class WebhookTicketEventData:
                 or a complaint about us. The category does not by itself make the ticket a
                 complaint: we flag one that is. `site_visit` is a colocation site visit you
                 asked for with `POST /colocation/services/{id}/visits`; we approve or
-                decline it on the ticket.
+                decline it on the ticket. `life_threatening` is a communication that
+                threatens someone's life. It is always `urgent` and pages our on-call person
+                at any hour. Report one with `POST /life-threatening-reports`.
             created_at (datetime.datetime):
             last_activity_at (datetime.datetime | None): The ticket's last message or change.
+            end_user (None | str): The end user the ticket is about, by its number. Null when the ticket is your own.
+                Example: 100245.
+            end_user_external_ref (None | str): Your own reference for that end user, as its `externalRef` reads. Null when
+                you have set none. Example: CRM-CUST-7781.
             external_ref (None | str): Your own reference for this object, such as your customer or job id. It saves you
                 keeping a map from our ids to yours. It can be up to 64 letters, digits, `_`, `.` or `-`. It is unique on your
                 account for each kind of object. Two trunks cannot share one, but a trunk and a ticket can, and so can a trunk
-                and a VPN user. Trunks, residential lines and Teams Direct Routing services count as one kind, so a trunk and a
-                line cannot share one either. A port in takes one too, kept for the port. The list's `externalRef` filter
-                matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an SMS sender request
-                when you ask for the sender. Send null to clear it. Null when none is set. Example: CUST-1042.
+                and a VPN user. Trunks, residential lines, Teams Direct Routing services and Voice API applications count as one
+                kind, so a trunk and a line cannot share one either. A port in takes one too, kept for the port. The list's
+                `externalRef` filter matches it exactly. Set it on create or with PATCH, on create only for a port in, or on an
+                SMS sender request when you ask for the sender. Send null to clear it. Null when none is set. Example:
+                CUST-1042.
             metadata (Metadata): Your own key-value pairs on this object. You can set at most 20 keys. Each key can be up to
                 40 letters, digits, `_`, `.` or `-`. Each value is text of up to 255 characters. We store them and send them
                 back on reads and webhooks. We never act on them. A map you send replaces the one we hold. Send `{}` or null to
@@ -91,6 +100,12 @@ class WebhookTicketEventData:
                 Accept it and we go ahead; we bill no more than the amount you accepted. A remote-hands request sent with
                 `acceptCharge: true` carries one already accepted, at your listed rate.
             reason (str | Unset): Why you passed your end user's ticket to us. On `ticket.passedToPlatform` only.
+            update (WebhookTicketEventDataUpdate | Unset): What we just answered. On `ticket.complaintAssistanceUpdated`
+                only.
+            acknowledged_at (datetime.datetime | None | Unset): When we acknowledged your request. On
+                `ticket.complaintAssistanceUpdated` only.
+            timeframe (None | str | Unset): When we expect to have an answer. On `ticket.complaintAssistanceUpdated` only.
+            proposed_resolution (None | str | Unset): What we propose. On `ticket.complaintAssistanceUpdated` only.
      """
 
     reference: str
@@ -100,6 +115,8 @@ class WebhookTicketEventData:
     category: TicketCategory
     created_at: datetime.datetime
     last_activity_at: datetime.datetime | None
+    end_user: None | str
+    end_user_external_ref: None | str
     external_ref: None | str
     metadata: Metadata
     message_id: UUID | Unset = UNSET
@@ -109,6 +126,10 @@ class WebhookTicketEventData:
     rating: int | Unset = UNSET
     quote: ChargeQuote | Unset = UNSET
     reason: str | Unset = UNSET
+    update: WebhookTicketEventDataUpdate | Unset = UNSET
+    acknowledged_at: datetime.datetime | None | Unset = UNSET
+    timeframe: None | str | Unset = UNSET
+    proposed_resolution: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -135,6 +156,12 @@ class WebhookTicketEventData:
             last_activity_at = self.last_activity_at.isoformat()
         else:
             last_activity_at = self.last_activity_at
+
+        end_user: None | str
+        end_user = self.end_user
+
+        end_user_external_ref: None | str
+        end_user_external_ref = self.end_user_external_ref
 
         external_ref: None | str
         external_ref = self.external_ref
@@ -168,6 +195,31 @@ class WebhookTicketEventData:
 
         reason = self.reason
 
+        update: str | Unset = UNSET
+        if not isinstance(self.update, Unset):
+            update = self.update
+
+
+        acknowledged_at: None | str | Unset
+        if isinstance(self.acknowledged_at, Unset):
+            acknowledged_at = UNSET
+        elif isinstance(self.acknowledged_at, datetime.datetime):
+            acknowledged_at = self.acknowledged_at.isoformat()
+        else:
+            acknowledged_at = self.acknowledged_at
+
+        timeframe: None | str | Unset
+        if isinstance(self.timeframe, Unset):
+            timeframe = UNSET
+        else:
+            timeframe = self.timeframe
+
+        proposed_resolution: None | str | Unset
+        if isinstance(self.proposed_resolution, Unset):
+            proposed_resolution = UNSET
+        else:
+            proposed_resolution = self.proposed_resolution
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -179,6 +231,8 @@ class WebhookTicketEventData:
             "category": category,
             "createdAt": created_at,
             "lastActivityAt": last_activity_at,
+            "endUser": end_user,
+            "endUserExternalRef": end_user_external_ref,
             "externalRef": external_ref,
             "metadata": metadata,
         })
@@ -196,6 +250,14 @@ class WebhookTicketEventData:
             field_dict["quote"] = quote
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if update is not UNSET:
+            field_dict["update"] = update
+        if acknowledged_at is not UNSET:
+            field_dict["acknowledgedAt"] = acknowledged_at
+        if timeframe is not UNSET:
+            field_dict["timeframe"] = timeframe
+        if proposed_resolution is not UNSET:
+            field_dict["proposedResolution"] = proposed_resolution
 
         return field_dict
 
@@ -246,6 +308,22 @@ class WebhookTicketEventData:
             return cast(datetime.datetime | None, data)
 
         last_activity_at = _parse_last_activity_at(d.pop("lastActivityAt"))
+
+
+        def _parse_end_user(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        end_user = _parse_end_user(d.pop("endUser"))
+
+
+        def _parse_end_user_external_ref(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        end_user_external_ref = _parse_end_user_external_ref(d.pop("endUserExternalRef"))
 
 
         def _parse_external_ref(data: object) -> None | str:
@@ -315,6 +393,56 @@ class WebhookTicketEventData:
 
         reason = d.pop("reason", UNSET)
 
+        _update = d.pop("update", UNSET)
+        update: WebhookTicketEventDataUpdate | Unset
+        if isinstance(_update,  Unset):
+            update = UNSET
+        else:
+            update = check_webhook_ticket_event_data_update(_update)
+
+
+
+
+        def _parse_acknowledged_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                acknowledged_at_type_0 = datetime.datetime.fromisoformat(data)
+
+
+
+                return acknowledged_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        acknowledged_at = _parse_acknowledged_at(d.pop("acknowledgedAt", UNSET))
+
+
+        def _parse_timeframe(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        timeframe = _parse_timeframe(d.pop("timeframe", UNSET))
+
+
+        def _parse_proposed_resolution(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        proposed_resolution = _parse_proposed_resolution(d.pop("proposedResolution", UNSET))
+
+
         webhook_ticket_event_data = cls(
             reference=reference,
             subject=subject,
@@ -323,6 +451,8 @@ class WebhookTicketEventData:
             category=category,
             created_at=created_at,
             last_activity_at=last_activity_at,
+            end_user=end_user,
+            end_user_external_ref=end_user_external_ref,
             external_ref=external_ref,
             metadata=metadata,
             message_id=message_id,
@@ -332,6 +462,10 @@ class WebhookTicketEventData:
             rating=rating,
             quote=quote,
             reason=reason,
+            update=update,
+            acknowledged_at=acknowledged_at,
+            timeframe=timeframe,
+            proposed_resolution=proposed_resolution,
         )
 
 

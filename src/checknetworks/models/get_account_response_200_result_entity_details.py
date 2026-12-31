@@ -29,7 +29,8 @@ class GetAccountResponse200ResultEntityDetails:
             business_name (None | str | Unset): Your entity's trading name. Null when you trade under your legal name.
             abn (None | str | Unset): Your entity's ABN. Only valid for AU clients. Null when we hold none.
             acn (None | str | Unset): Your entity's ACN. Only valid for AU clients. Null when we hold none.
-            entity_type (None | str | Unset): Your entity type. Null when it is not recorded.
+            entity_type (None | str | Unset): Your entity type, such as `company`, `sole_trader`, `partnership`, `trust`,
+                `government` or `other`. Null when it is not recorded.
      """
 
     legal_name: str | Unset = UNSET

@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.delete_ticket_complaint_body import DeleteTicketComplaintBody
 from ...models.delete_ticket_complaint_response_200 import DeleteTicketComplaintResponse200
 from ...models.error import Error
 from ...types import UNSET, Unset
@@ -18,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     ticket_ref: str,
     *,
+    body: DeleteTicketComplaintBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -36,6 +38,9 @@ def _get_kwargs(
         "url": "/tickets/{ticket_ref}/complaint".format(ticket_ref=quote(str(ticket_ref), safe=""),),
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
@@ -85,6 +90,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_409
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -125,6 +137,7 @@ def sync_detailed(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
+    body: DeleteTicketComplaintBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteTicketComplaintResponse200 | Error]:
@@ -132,11 +145,14 @@ def sync_detailed(
 
      Use this when the ticket was not a complaint after all. It removes the
     complaint, its deadlines and any TIO case logged on it. The ticket itself
-    stays. A ticket that is not a complaint is `409`.
+    stays. Say why in `reason`. We keep what was recorded, with the reason and
+    the API key's name, on the ticket in the portal and in the complaint
+    register. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
+        body (DeleteTicketComplaintBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,6 +165,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         ticket_ref=ticket_ref,
+body=body,
 idempotency_key=idempotency_key,
 
     )
@@ -163,6 +180,7 @@ def sync(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
+    body: DeleteTicketComplaintBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteTicketComplaintResponse200 | Error | None:
@@ -170,11 +188,14 @@ def sync(
 
      Use this when the ticket was not a complaint after all. It removes the
     complaint, its deadlines and any TIO case logged on it. The ticket itself
-    stays. A ticket that is not a complaint is `409`.
+    stays. Say why in `reason`. We keep what was recorded, with the reason and
+    the API key's name, on the ticket in the portal and in the complaint
+    register. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
+        body (DeleteTicketComplaintBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,6 +209,7 @@ def sync(
     return sync_detailed(
         ticket_ref=ticket_ref,
 client=client,
+body=body,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -196,6 +218,7 @@ async def asyncio_detailed(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
+    body: DeleteTicketComplaintBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[DeleteTicketComplaintResponse200 | Error]:
@@ -203,11 +226,14 @@ async def asyncio_detailed(
 
      Use this when the ticket was not a complaint after all. It removes the
     complaint, its deadlines and any TIO case logged on it. The ticket itself
-    stays. A ticket that is not a complaint is `409`.
+    stays. Say why in `reason`. We keep what was recorded, with the reason and
+    the API key's name, on the ticket in the portal and in the complaint
+    register. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
+        body (DeleteTicketComplaintBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -220,6 +246,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         ticket_ref=ticket_ref,
+body=body,
 idempotency_key=idempotency_key,
 
     )
@@ -234,6 +261,7 @@ async def asyncio(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
+    body: DeleteTicketComplaintBody,
     idempotency_key: str | Unset = UNSET,
 
 ) -> DeleteTicketComplaintResponse200 | Error | None:
@@ -241,11 +269,14 @@ async def asyncio(
 
      Use this when the ticket was not a complaint after all. It removes the
     complaint, its deadlines and any TIO case logged on it. The ticket itself
-    stays. A ticket that is not a complaint is `409`.
+    stays. Say why in `reason`. We keep what was recorded, with the reason and
+    the API key's name, on the ticket in the portal and in the complaint
+    register. A ticket that is not a complaint is `409`.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
+        body (DeleteTicketComplaintBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,6 +290,7 @@ async def asyncio(
     return (await asyncio_detailed(
         ticket_ref=ticket_ref,
 client=client,
+body=body,
 idempotency_key=idempotency_key,
 
     )).parsed

@@ -168,10 +168,13 @@ def sync_detailed(
     - A self-install where nbn delivers the NTD: Service Class 23 with
       `installationWorkforce` "NBN Co Install End User", and the delivery
       fields.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     We check the order against the Service Qualification for the Location
     before we send it to nbn. A mistake comes straight back as a 422 with the
@@ -185,8 +188,7 @@ def sync_detailed(
      - `unknown_ntd` no such NTD at this Location
      - `appointment_required` a new NTD needs a "Standard Install" appointment
      - `appointment_not_allowed` an installed NTD needs no technician
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
      - `avc_mismatch` nbn does not report that AVC at this Location — check the AVC
@@ -276,10 +278,13 @@ def sync(
     - A self-install where nbn delivers the NTD: Service Class 23 with
       `installationWorkforce` "NBN Co Install End User", and the delivery
       fields.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     We check the order against the Service Qualification for the Location
     before we send it to nbn. A mistake comes straight back as a 422 with the
@@ -293,8 +298,7 @@ def sync(
      - `unknown_ntd` no such NTD at this Location
      - `appointment_required` a new NTD needs a "Standard Install" appointment
      - `appointment_not_allowed` an installed NTD needs no technician
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
      - `avc_mismatch` nbn does not report that AVC at this Location — check the AVC
@@ -379,10 +383,13 @@ async def asyncio_detailed(
     - A self-install where nbn delivers the NTD: Service Class 23 with
       `installationWorkforce` "NBN Co Install End User", and the delivery
       fields.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     We check the order against the Service Qualification for the Location
     before we send it to nbn. A mistake comes straight back as a 422 with the
@@ -396,8 +403,7 @@ async def asyncio_detailed(
      - `unknown_ntd` no such NTD at this Location
      - `appointment_required` a new NTD needs a "Standard Install" appointment
      - `appointment_not_allowed` an installed NTD needs no technician
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
      - `avc_mismatch` nbn does not report that AVC at this Location — check the AVC
@@ -487,10 +493,13 @@ async def asyncio(
     - A self-install where nbn delivers the NTD: Service Class 23 with
       `installationWorkforce` "NBN Co Install End User", and the delivery
       fields.
-    - A Service Transfer: add `transferType`, `serviceRef` and
-      `customerAuthorityDate`.
+    - A Service Transfer: add `transferType`, `serviceRef`,
+      `customerAuthorityDate`, `transferInformationGiven` and
+      `transferAuthority`.
     - A Connect Outstanding: as a transfer, but without `serviceRef`, as the
-      previous occupant's AVC is unknown.
+      previous occupant's AVC is unknown. It needs `occupancyDocumentId`, the
+      proof that your end user occupies the premises, and
+      `occupancyConfirmed`.
 
     We check the order against the Service Qualification for the Location
     before we send it to nbn. A mistake comes straight back as a 422 with the
@@ -504,8 +513,7 @@ async def asyncio(
      - `unknown_ntd` no such NTD at this Location
      - `appointment_required` a new NTD needs a "Standard Install" appointment
      - `appointment_not_allowed` an installed NTD needs no technician
-     - `transfer_type_invalid` / `transfer_type_unsupported` see the `transferType` field for the
-    accepted values
+     - `transfer_type_invalid` see the `transferType` field for the accepted values
      - `service_ref_required` / `service_ref_not_allowed` only a Service Transfer names the AVC being
     taken over
      - `avc_mismatch` nbn does not report that AVC at this Location — check the AVC

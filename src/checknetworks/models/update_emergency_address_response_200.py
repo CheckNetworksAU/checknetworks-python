@@ -27,9 +27,12 @@ class UpdateEmergencyAddressResponse200:
     """ 
         Attributes:
             result (EmergencyAddress | Unset): The address emergency services get for a number, with the customer it is
-                listed under. In Australia this is the number's IPND (Integrated Public Number Database) listing. Every
-                Australian number needs one linked before it can be routed. Link a number to an address with
-                `emergencyAddressId` on `PATCH /numbers/{number}`. The fields and their lengths are the IPND's own.
+                listed under. In Australia (`country` `AU`) this is the number's IPND (Integrated Public Number Database)
+                listing. Every Australian number needs one linked before it can be routed; the fields and their lengths are the
+                IPND's own. In New Zealand (`country` `NZ`) it is the address where the service is used, which we send to New
+                Zealand's emergency location register. Every New Zealand landline or mobile number needs one before it goes into
+                service; an 0800 or 0508 number takes none. A number takes an address in its own country only. Link a number to
+                an address with `emergencyAddressId` on `PATCH /numbers/{number}`.
      """
 
     result: EmergencyAddress | Unset = UNSET

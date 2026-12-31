@@ -16,12 +16,14 @@ from ...models.import_end_users_response_201 import ImportEndUsersResponse201
 from ...models.import_end_users_response_202 import ImportEndUsersResponse202
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
 def _get_kwargs(
     *,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -33,11 +35,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/end-users/imports",
+        "params": params,
     }
 
     if isinstance(body, ImportEndUsersFilesBody):
@@ -136,6 +148,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202]:
@@ -148,12 +161,27 @@ def sync_detailed(
     portal's CSV file as `file` (multipart), or the same columns as JSON
     `rows`, up to 2,000 rows.
 
-    The columns are `name` (required), `type`, `business_name`, `email`,
-    `phone`, `external_ref` and `invite`. `type` is `residential` (the
-    default) or `business`. `business_name` is required for a business.
-    `external_ref` is your own reference. `invite` set to `yes` sends a
-    login invite to the end-user portal at `email`. In `rows` you can also
-    use the API's camelCase names, `businessName` and `externalRef`.
+    The columns are `type`, `salutation`, `first_name` and `last_name`
+    (required), `email`, `phone`, `abn`, `business_name`, `trading_name`,
+    `entity_type`, `billing_contact_salutation`, `billing_contact_first_name`,
+    `billing_contact_last_name`, `billing_email`, `billing_contact_phone`,
+    `billing_address_1`, `billing_address_2`, `billing_suburb`,
+    `billing_state`, `billing_postcode`, `external_ref` and `invite`. In
+    `rows` you can also use the API's camelCase names, such as `firstName`
+    and `billingAddress1`.
+
+    - `type` is `residential` (the default) or `business`. `business_name` is
+      required for a business.
+    - One `name` column is accepted in place of `first_name` and `last_name`.
+      We split it at its last space.
+    - The billing contact is who the invoices go to, when not the person in
+      the row. A row with any of its columns needs `billing_contact_first_name`
+      and `billing_contact_last_name`.
+    - A row with `billing_address_1` needs `billing_suburb`, `billing_state`
+      and `billing_postcode`.
+    - `external_ref` is your own reference.
+    - `invite` set to `yes` sends a login invite to the end-user portal at
+      `email`.
 
     We skip a row (`skipped`) when an end user with its email is already
     there. When the row has no email, we skip it when an end user has the
@@ -174,6 +202,7 @@ def sync_detailed(
     first import and never imports the rows twice.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
@@ -189,6 +218,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -203,6 +233,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202 | None:
@@ -215,12 +246,27 @@ def sync(
     portal's CSV file as `file` (multipart), or the same columns as JSON
     `rows`, up to 2,000 rows.
 
-    The columns are `name` (required), `type`, `business_name`, `email`,
-    `phone`, `external_ref` and `invite`. `type` is `residential` (the
-    default) or `business`. `business_name` is required for a business.
-    `external_ref` is your own reference. `invite` set to `yes` sends a
-    login invite to the end-user portal at `email`. In `rows` you can also
-    use the API's camelCase names, `businessName` and `externalRef`.
+    The columns are `type`, `salutation`, `first_name` and `last_name`
+    (required), `email`, `phone`, `abn`, `business_name`, `trading_name`,
+    `entity_type`, `billing_contact_salutation`, `billing_contact_first_name`,
+    `billing_contact_last_name`, `billing_email`, `billing_contact_phone`,
+    `billing_address_1`, `billing_address_2`, `billing_suburb`,
+    `billing_state`, `billing_postcode`, `external_ref` and `invite`. In
+    `rows` you can also use the API's camelCase names, such as `firstName`
+    and `billingAddress1`.
+
+    - `type` is `residential` (the default) or `business`. `business_name` is
+      required for a business.
+    - One `name` column is accepted in place of `first_name` and `last_name`.
+      We split it at its last space.
+    - The billing contact is who the invoices go to, when not the person in
+      the row. A row with any of its columns needs `billing_contact_first_name`
+      and `billing_contact_last_name`.
+    - A row with `billing_address_1` needs `billing_suburb`, `billing_state`
+      and `billing_postcode`.
+    - `external_ref` is your own reference.
+    - `invite` set to `yes` sends a login invite to the end-user portal at
+      `email`.
 
     We skip a row (`skipped`) when an end user with its email is already
     there. When the row has no email, we skip it when an end user has the
@@ -241,6 +287,7 @@ def sync(
     first import and never imports the rows twice.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
@@ -257,6 +304,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -265,6 +313,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202]:
@@ -277,12 +326,27 @@ async def asyncio_detailed(
     portal's CSV file as `file` (multipart), or the same columns as JSON
     `rows`, up to 2,000 rows.
 
-    The columns are `name` (required), `type`, `business_name`, `email`,
-    `phone`, `external_ref` and `invite`. `type` is `residential` (the
-    default) or `business`. `business_name` is required for a business.
-    `external_ref` is your own reference. `invite` set to `yes` sends a
-    login invite to the end-user portal at `email`. In `rows` you can also
-    use the API's camelCase names, `businessName` and `externalRef`.
+    The columns are `type`, `salutation`, `first_name` and `last_name`
+    (required), `email`, `phone`, `abn`, `business_name`, `trading_name`,
+    `entity_type`, `billing_contact_salutation`, `billing_contact_first_name`,
+    `billing_contact_last_name`, `billing_email`, `billing_contact_phone`,
+    `billing_address_1`, `billing_address_2`, `billing_suburb`,
+    `billing_state`, `billing_postcode`, `external_ref` and `invite`. In
+    `rows` you can also use the API's camelCase names, such as `firstName`
+    and `billingAddress1`.
+
+    - `type` is `residential` (the default) or `business`. `business_name` is
+      required for a business.
+    - One `name` column is accepted in place of `first_name` and `last_name`.
+      We split it at its last space.
+    - The billing contact is who the invoices go to, when not the person in
+      the row. A row with any of its columns needs `billing_contact_first_name`
+      and `billing_contact_last_name`.
+    - A row with `billing_address_1` needs `billing_suburb`, `billing_state`
+      and `billing_postcode`.
+    - `external_ref` is your own reference.
+    - `invite` set to `yes` sends a login invite to the end-user portal at
+      `email`.
 
     We skip a row (`skipped`) when an end user with its email is already
     there. When the row has no email, we skip it when an end user has the
@@ -303,6 +367,7 @@ async def asyncio_detailed(
     first import and never imports the rows twice.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
@@ -318,6 +383,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -332,6 +398,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body:    ImportEndUsersFilesBody  |     ImportEndUsersJsonBody  | Unset = UNSET,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | ImportEndUsersResponse200 | ImportEndUsersResponse201 | ImportEndUsersResponse202 | None:
@@ -344,12 +411,27 @@ async def asyncio(
     portal's CSV file as `file` (multipart), or the same columns as JSON
     `rows`, up to 2,000 rows.
 
-    The columns are `name` (required), `type`, `business_name`, `email`,
-    `phone`, `external_ref` and `invite`. `type` is `residential` (the
-    default) or `business`. `business_name` is required for a business.
-    `external_ref` is your own reference. `invite` set to `yes` sends a
-    login invite to the end-user portal at `email`. In `rows` you can also
-    use the API's camelCase names, `businessName` and `externalRef`.
+    The columns are `type`, `salutation`, `first_name` and `last_name`
+    (required), `email`, `phone`, `abn`, `business_name`, `trading_name`,
+    `entity_type`, `billing_contact_salutation`, `billing_contact_first_name`,
+    `billing_contact_last_name`, `billing_email`, `billing_contact_phone`,
+    `billing_address_1`, `billing_address_2`, `billing_suburb`,
+    `billing_state`, `billing_postcode`, `external_ref` and `invite`. In
+    `rows` you can also use the API's camelCase names, such as `firstName`
+    and `billingAddress1`.
+
+    - `type` is `residential` (the default) or `business`. `business_name` is
+      required for a business.
+    - One `name` column is accepted in place of `first_name` and `last_name`.
+      We split it at its last space.
+    - The billing contact is who the invoices go to, when not the person in
+      the row. A row with any of its columns needs `billing_contact_first_name`
+      and `billing_contact_last_name`.
+    - A row with `billing_address_1` needs `billing_suburb`, `billing_state`
+      and `billing_postcode`.
+    - `external_ref` is your own reference.
+    - `invite` set to `yes` sends a login invite to the end-user portal at
+      `email`.
 
     We skip a row (`skipped`) when an end user with its email is already
     there. When the row has no email, we skip it when an end user has the
@@ -370,6 +452,7 @@ async def asyncio(
     first import and never imports the rows twice.
 
     Args:
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (ImportEndUsersFilesBody):
         body (ImportEndUsersJsonBody):
@@ -386,6 +469,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

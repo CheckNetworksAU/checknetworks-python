@@ -124,9 +124,17 @@ def sync_detailed(
 
     Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
     sender is a number you control, such as one ported elsewhere, or a sender
-    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
-    once our team approves it. Sending again for your own pending or rejected
-    request updates it.
+    ID of 3 to 11 letters and digits. A sender ID lands as `pending`. You can
+    use it once our team approves it. Sending again for your own undecided or
+    rejected request updates it.
+
+    A number you do not hold with us lands as `awaiting_code`, and we text it
+    a 6-digit code. Enter the code with `POST /sms/senders/{id}/verify` within
+    30 minutes, and the request becomes `pending`. Our team does not see it
+    before then. `codeExpiresAt` is null when the code could not be sent: send
+    another with `POST /sms/senders/{id}/verification-code`. Asking again
+    while a code is active sends no other. A number that was declined,
+    withdrawn or revoked needs a new code.
 
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
@@ -184,9 +192,17 @@ def sync(
 
     Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
     sender is a number you control, such as one ported elsewhere, or a sender
-    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
-    once our team approves it. Sending again for your own pending or rejected
-    request updates it.
+    ID of 3 to 11 letters and digits. A sender ID lands as `pending`. You can
+    use it once our team approves it. Sending again for your own undecided or
+    rejected request updates it.
+
+    A number you do not hold with us lands as `awaiting_code`, and we text it
+    a 6-digit code. Enter the code with `POST /sms/senders/{id}/verify` within
+    30 minutes, and the request becomes `pending`. Our team does not see it
+    before then. `codeExpiresAt` is null when the code could not be sent: send
+    another with `POST /sms/senders/{id}/verification-code`. Asking again
+    while a code is active sends no other. A number that was declined,
+    withdrawn or revoked needs a new code.
 
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
@@ -239,9 +255,17 @@ async def asyncio_detailed(
 
     Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
     sender is a number you control, such as one ported elsewhere, or a sender
-    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
-    once our team approves it. Sending again for your own pending or rejected
-    request updates it.
+    ID of 3 to 11 letters and digits. A sender ID lands as `pending`. You can
+    use it once our team approves it. Sending again for your own undecided or
+    rejected request updates it.
+
+    A number you do not hold with us lands as `awaiting_code`, and we text it
+    a 6-digit code. Enter the code with `POST /sms/senders/{id}/verify` within
+    30 minutes, and the request becomes `pending`. Our team does not see it
+    before then. `codeExpiresAt` is null when the code could not be sent: send
+    another with `POST /sms/senders/{id}/verification-code`. Asking again
+    while a code is active sends no other. A number that was declined,
+    withdrawn or revoked needs a new code.
 
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.
@@ -299,9 +323,17 @@ async def asyncio(
 
     Asks for a sender that `POST /sms` refused with `sender_not_approved`. The
     sender is a number you control, such as one ported elsewhere, or a sender
-    ID of 3 to 11 letters and digits. It lands as `pending`. You can use it
-    once our team approves it. Sending again for your own pending or rejected
-    request updates it.
+    ID of 3 to 11 letters and digits. A sender ID lands as `pending`. You can
+    use it once our team approves it. Sending again for your own undecided or
+    rejected request updates it.
+
+    A number you do not hold with us lands as `awaiting_code`, and we text it
+    a 6-digit code. Enter the code with `POST /sms/senders/{id}/verify` within
+    30 minutes, and the request becomes `pending`. Our team does not see it
+    before then. `codeExpiresAt` is null when the code could not be sent: send
+    another with `POST /sms/senders/{id}/verification-code`. Asking again
+    while a code is active sends no other. A number that was declined,
+    withdrawn or revoked needs a new code.
 
     The call answers `422` when the sender is malformed, already approved, or
     held by one of your end users.

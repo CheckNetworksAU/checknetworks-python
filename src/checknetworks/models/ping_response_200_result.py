@@ -13,6 +13,8 @@ from ..models.ping_response_200_result_environment import PingResponse200ResultE
 from typing import cast
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.ping_response_200_result_build_type_0 import PingResponse200ResultBuildType0
 
 
 
@@ -39,6 +41,9 @@ class PingResponse200Result:
             environment (PingResponse200ResultEnvironment): Which environment answered. A production secret starts
                 `cn_live_` and a sandbox one `cn_test_`.
             token_expires_at (datetime.datetime | None): When this token expires. Request a new one before then.
+            build (None | PingResponse200ResultBuildType0): The release this environment is running. When we tell you a
+                fault is fixed in a version, compare it with `version` here before you check again. Null if the environment does
+                not run a numbered release.
      """
 
     key_id: str
@@ -49,6 +54,7 @@ class PingResponse200Result:
     ip_allowlist_active: bool
     environment: PingResponse200ResultEnvironment
     token_expires_at: datetime.datetime | None
+    build: None | PingResponse200ResultBuildType0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -56,6 +62,7 @@ class PingResponse200Result:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.ping_response_200_result_build_type_0 import PingResponse200ResultBuildType0 # noqa: PLC0415
         key_id = self.key_id
 
         name: None | str
@@ -79,6 +86,12 @@ class PingResponse200Result:
         else:
             token_expires_at = self.token_expires_at
 
+        build: dict[str, Any] | None
+        if isinstance(self.build, PingResponse200ResultBuildType0):
+            build = self.build.to_dict()
+        else:
+            build = self.build
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,6 +104,7 @@ class PingResponse200Result:
             "ipAllowlistActive": ip_allowlist_active,
             "environment": environment,
             "tokenExpiresAt": token_expires_at,
+            "build": build,
         })
 
         return field_dict
@@ -99,6 +113,7 @@ class PingResponse200Result:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.ping_response_200_result_build_type_0 import PingResponse200ResultBuildType0 # noqa: PLC0415
         d = dict(src_dict)
         key_id = d.pop("keyId")
 
@@ -142,6 +157,24 @@ class PingResponse200Result:
         token_expires_at = _parse_token_expires_at(d.pop("tokenExpiresAt"))
 
 
+        def _parse_build(data: object) -> None | PingResponse200ResultBuildType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                build_type_0 = PingResponse200ResultBuildType0.from_dict(data)
+
+
+
+                return build_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PingResponse200ResultBuildType0, data)
+
+        build = _parse_build(d.pop("build"))
+
+
         ping_response_200_result = cls(
             key_id=key_id,
             name=name,
@@ -151,6 +184,7 @@ class PingResponse200Result:
             ip_allowlist_active=ip_allowlist_active,
             environment=environment,
             token_expires_at=token_expires_at,
+            build=build,
         )
 
 

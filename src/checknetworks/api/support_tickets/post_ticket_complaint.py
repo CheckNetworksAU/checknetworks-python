@@ -8,8 +8,8 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.complaint_intake import ComplaintIntake
 from ...models.error import Error
-from ...models.post_ticket_complaint_body import PostTicketComplaintBody
 from ...models.post_ticket_complaint_response_200 import PostTicketComplaintResponse200
 from ...types import UNSET, Unset
 from typing import cast
@@ -19,7 +19,7 @@ from typing import cast
 def _get_kwargs(
     ticket_ref: str,
     *,
-    body: PostTicketComplaintBody | Unset = UNSET,
+    body: ComplaintIntake | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -139,24 +139,27 @@ def sync_detailed(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
-    body: PostTicketComplaintBody | Unset = UNSET,
+    body: ComplaintIntake | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostTicketComplaintResponse200]:
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message arrived.
+    complaint's deadlines start from when the ticket's first message arrived,
+    or from `receivedAt`, which can't be before the ticket was opened.
     They show on the ticket's `complaint`. We send the acknowledgement to the
     consumer. Marking a complaint again changes nothing and answers the
-    ticket as it stands. A network outage complaint is `409`, because our
-    staff handle it on its own track. A safety-sensitive complaint is `404`,
-    as on every ticket call. The audit log names the API key.
+    ticket as it stands. If your end user's service isn't working, use
+    `POST /tickets/{ticketRef}/outage-complaint` instead. A network outage
+    complaint is `409` here. An end user's safety complaint is yours
+    to handle like any other. A safety complaint about your own account is
+    `404`, as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PostTicketComplaintBody | Unset):
+        body (ComplaintIntake | Unset): What you record when you take a complaint.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,24 +187,27 @@ def sync(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
-    body: PostTicketComplaintBody | Unset = UNSET,
+    body: ComplaintIntake | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostTicketComplaintResponse200 | None:
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message arrived.
+    complaint's deadlines start from when the ticket's first message arrived,
+    or from `receivedAt`, which can't be before the ticket was opened.
     They show on the ticket's `complaint`. We send the acknowledgement to the
     consumer. Marking a complaint again changes nothing and answers the
-    ticket as it stands. A network outage complaint is `409`, because our
-    staff handle it on its own track. A safety-sensitive complaint is `404`,
-    as on every ticket call. The audit log names the API key.
+    ticket as it stands. If your end user's service isn't working, use
+    `POST /tickets/{ticketRef}/outage-complaint` instead. A network outage
+    complaint is `409` here. An end user's safety complaint is yours
+    to handle like any other. A safety complaint about your own account is
+    `404`, as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PostTicketComplaintBody | Unset):
+        body (ComplaintIntake | Unset): What you record when you take a complaint.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -224,24 +230,27 @@ async def asyncio_detailed(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
-    body: PostTicketComplaintBody | Unset = UNSET,
+    body: ComplaintIntake | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostTicketComplaintResponse200]:
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message arrived.
+    complaint's deadlines start from when the ticket's first message arrived,
+    or from `receivedAt`, which can't be before the ticket was opened.
     They show on the ticket's `complaint`. We send the acknowledgement to the
     consumer. Marking a complaint again changes nothing and answers the
-    ticket as it stands. A network outage complaint is `409`, because our
-    staff handle it on its own track. A safety-sensitive complaint is `404`,
-    as on every ticket call. The audit log names the API key.
+    ticket as it stands. If your end user's service isn't working, use
+    `POST /tickets/{ticketRef}/outage-complaint` instead. A network outage
+    complaint is `409` here. An end user's safety complaint is yours
+    to handle like any other. A safety complaint about your own account is
+    `404`, as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PostTicketComplaintBody | Unset):
+        body (ComplaintIntake | Unset): What you record when you take a complaint.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -269,24 +278,27 @@ async def asyncio(
     ticket_ref: str,
     *,
     client: AuthenticatedClient,
-    body: PostTicketComplaintBody | Unset = UNSET,
+    body: ComplaintIntake | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostTicketComplaintResponse200 | None:
     """ Mark a Ticket as a Complaint
 
      Marks the ticket a complaint, as the portal's ticket page does. The
-    complaint's deadlines start from when the ticket's first message arrived.
+    complaint's deadlines start from when the ticket's first message arrived,
+    or from `receivedAt`, which can't be before the ticket was opened.
     They show on the ticket's `complaint`. We send the acknowledgement to the
     consumer. Marking a complaint again changes nothing and answers the
-    ticket as it stands. A network outage complaint is `409`, because our
-    staff handle it on its own track. A safety-sensitive complaint is `404`,
-    as on every ticket call. The audit log names the API key.
+    ticket as it stands. If your end user's service isn't working, use
+    `POST /tickets/{ticketRef}/outage-complaint` instead. A network outage
+    complaint is `409` here. An end user's safety complaint is yours
+    to handle like any other. A safety complaint about your own account is
+    `404`, as on every ticket call. The audit log names the API key.
 
     Args:
         ticket_ref (str):
         idempotency_key (str | Unset):
-        body (PostTicketComplaintBody | Unset):
+        body (ComplaintIntake | Unset): What you record when you take a complaint.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

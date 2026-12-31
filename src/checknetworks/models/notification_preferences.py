@@ -23,11 +23,11 @@ T = TypeVar("T", bound="NotificationPreferences")
 
 @_attrs_define
 class NotificationPreferences:
-    """ A staff user's notice choices, as on their Notifications page: for each notice they can receive, the channels it can
-    use and the one they chose. Read only: each user sets their own in the portal.
+    """ One user's notice choices, as on their own profile page: for each notice they can receive, the channels it can use
+    and the one they chose.
 
         Attributes:
-            user_id (str):
+            user_id (str): The staff user's `id`, or the end user's login's `id`.
             preferences (list[NotificationPreferencesPreferencesItem]):
      """
 

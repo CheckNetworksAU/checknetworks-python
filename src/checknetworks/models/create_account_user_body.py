@@ -10,7 +10,9 @@ from ..types import UNSET, Unset
 
 from ..models.create_account_user_body_role import check_create_account_user_body_role
 from ..models.create_account_user_body_role import CreateAccountUserBodyRole
+from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -30,12 +32,16 @@ class CreateAccountUserBody:
             email (str): The email address to invite. It must not already be in use by another login.
             role (CreateAccountUserBodyRole): What the user may do. `admin` manages the account, its services, users and API
                 keys. `billing` sees invoices and payments. `readonly` reads only.
+            brands (list[UUID] | None | Unset): The brands to give the person, by their ids from `GET /brands`. Null is
+                every brand, new ones included. An unknown or closed brand answers `422`. On an account with one brand it
+                changes nothing. Example: ['0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10'].
      """
 
     first_name: str
     last_name: str
     email: str
     role: CreateAccountUserBodyRole
+    brands: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -51,6 +57,19 @@ class CreateAccountUserBody:
 
         role: str = self.role
 
+        brands: list[str] | None | Unset
+        if isinstance(self.brands, Unset):
+            brands = UNSET
+        elif isinstance(self.brands, list):
+            brands = []
+            for componentsschemas_person_brands_input_type_0_item_data in self.brands:
+                componentsschemas_person_brands_input_type_0_item = str(componentsschemas_person_brands_input_type_0_item_data)
+                brands.append(componentsschemas_person_brands_input_type_0_item)
+
+
+        else:
+            brands = self.brands
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,6 +79,8 @@ class CreateAccountUserBody:
             "email": email,
             "role": role,
         })
+        if brands is not UNSET:
+            field_dict["brands"] = brands
 
         return field_dict
 
@@ -79,11 +100,37 @@ class CreateAccountUserBody:
 
 
 
+        def _parse_brands(data: object) -> list[UUID] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                componentsschemas_person_brands_input_type_0 = []
+                _componentsschemas_person_brands_input_type_0 = data
+                for componentsschemas_person_brands_input_type_0_item_data in (_componentsschemas_person_brands_input_type_0):
+                    componentsschemas_person_brands_input_type_0_item = UUID(componentsschemas_person_brands_input_type_0_item_data)
+
+
+
+                    componentsschemas_person_brands_input_type_0.append(componentsschemas_person_brands_input_type_0_item)
+
+                return componentsschemas_person_brands_input_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UUID] | None | Unset, data)
+
+        brands = _parse_brands(d.pop("brands", UNSET))
+
+
         create_account_user_body = cls(
             first_name=first_name,
             last_name=last_name,
             email=email,
             role=role,
+            brands=brands,
         )
 
 

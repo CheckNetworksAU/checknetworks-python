@@ -140,10 +140,18 @@ def sync_detailed(
     - `block`: the number is being spoofed, or never makes calls (an
       inbound-only 1300 number, for example). Approved, such a call is
       refused. Calls you make from it through us are not affected.
+    - `doNotCarryAdd`: put the number on the Do Not Carry List. Approved, no
+      one can call or text from it, you and your end users included.
+    - `doNotCarryRemove`: take it off that list.
 
-    Send a `note` saying why. One request per number waits at a time. Asking
-    for what the number already has, or while a request for it waits,
-    answers `422`.
+    Send a `note` saying why. The two Do Not Carry types also need
+    `requesterName` and `authority`. We check your right to use the number,
+    act within 2 business days of confirming it, and email your technical
+    contact when we receive the request and when we decide it.
+
+    One request per number waits at a time. Asking for what the number already
+    has, or while a request for it waits, answers `422`. So does asking for
+    `externalOrigination` while the number is on the Do Not Carry List.
 
     Args:
         number (str):
@@ -193,10 +201,18 @@ def sync(
     - `block`: the number is being spoofed, or never makes calls (an
       inbound-only 1300 number, for example). Approved, such a call is
       refused. Calls you make from it through us are not affected.
+    - `doNotCarryAdd`: put the number on the Do Not Carry List. Approved, no
+      one can call or text from it, you and your end users included.
+    - `doNotCarryRemove`: take it off that list.
 
-    Send a `note` saying why. One request per number waits at a time. Asking
-    for what the number already has, or while a request for it waits,
-    answers `422`.
+    Send a `note` saying why. The two Do Not Carry types also need
+    `requesterName` and `authority`. We check your right to use the number,
+    act within 2 business days of confirming it, and email your technical
+    contact when we receive the request and when we decide it.
+
+    One request per number waits at a time. Asking for what the number already
+    has, or while a request for it waits, answers `422`. So does asking for
+    `externalOrigination` while the number is on the Do Not Carry List.
 
     Args:
         number (str):
@@ -241,10 +257,18 @@ async def asyncio_detailed(
     - `block`: the number is being spoofed, or never makes calls (an
       inbound-only 1300 number, for example). Approved, such a call is
       refused. Calls you make from it through us are not affected.
+    - `doNotCarryAdd`: put the number on the Do Not Carry List. Approved, no
+      one can call or text from it, you and your end users included.
+    - `doNotCarryRemove`: take it off that list.
 
-    Send a `note` saying why. One request per number waits at a time. Asking
-    for what the number already has, or while a request for it waits,
-    answers `422`.
+    Send a `note` saying why. The two Do Not Carry types also need
+    `requesterName` and `authority`. We check your right to use the number,
+    act within 2 business days of confirming it, and email your technical
+    contact when we receive the request and when we decide it.
+
+    One request per number waits at a time. Asking for what the number already
+    has, or while a request for it waits, answers `422`. So does asking for
+    `externalOrigination` while the number is on the Do Not Carry List.
 
     Args:
         number (str):
@@ -294,10 +318,18 @@ async def asyncio(
     - `block`: the number is being spoofed, or never makes calls (an
       inbound-only 1300 number, for example). Approved, such a call is
       refused. Calls you make from it through us are not affected.
+    - `doNotCarryAdd`: put the number on the Do Not Carry List. Approved, no
+      one can call or text from it, you and your end users included.
+    - `doNotCarryRemove`: take it off that list.
 
-    Send a `note` saying why. One request per number waits at a time. Asking
-    for what the number already has, or while a request for it waits,
-    answers `422`.
+    Send a `note` saying why. The two Do Not Carry types also need
+    `requesterName` and `authority`. We check your right to use the number,
+    act within 2 business days of confirming it, and email your technical
+    contact when we receive the request and when we decide it.
+
+    One request per number waits at a time. Asking for what the number already
+    has, or while a request for it waits, answers `422`. So does asking for
+    `externalOrigination` while the number is on the Do Not Carry List.
 
     Args:
         number (str):

@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: CreateTeamsDirectRoutingBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/teams-direct-routing",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -122,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTeamsDirectRoutingBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTeamsDirectRoutingResponse201 | Error]:
@@ -153,6 +162,7 @@ def sync_detailed(
     An account that may not order Teams Direct Routing answers 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTeamsDirectRoutingBody):
 
@@ -167,6 +177,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -181,6 +192,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CreateTeamsDirectRoutingBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTeamsDirectRoutingResponse201 | Error | None:
@@ -212,6 +224,7 @@ def sync(
     An account that may not order Teams Direct Routing answers 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTeamsDirectRoutingBody):
 
@@ -227,6 +240,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -235,6 +249,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CreateTeamsDirectRoutingBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[CreateTeamsDirectRoutingResponse201 | Error]:
@@ -266,6 +281,7 @@ async def asyncio_detailed(
     An account that may not order Teams Direct Routing answers 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTeamsDirectRoutingBody):
 
@@ -280,6 +296,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -294,6 +311,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CreateTeamsDirectRoutingBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> CreateTeamsDirectRoutingResponse201 | Error | None:
@@ -325,6 +343,7 @@ async def asyncio(
     An account that may not order Teams Direct Routing answers 403.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (CreateTeamsDirectRoutingBody):
 
@@ -340,6 +359,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

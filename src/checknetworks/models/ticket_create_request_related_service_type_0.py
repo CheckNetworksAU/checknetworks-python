@@ -24,14 +24,20 @@ T = TypeVar("T", bound="TicketCreateRequestRelatedServiceType0")
 @_attrs_define
 class TicketCreateRequestRelatedServiceType0:
     """ Optionally link the ticket to one of your services, or to one of your invoices for a billing question. We check the
-    reference against your account.
+    reference against your account. A service being set up or suspended can be named. One that has ended is a 422 on
+    `relatedService.ref`. Beside `complaint`, a service must be one of that end user's own. Any other is a 422 on
+    `relatedService.ref`.
 
         Attributes:
-            type_ (TicketCreateRequestRelatedServiceType0Type):
-            ref (str): The record's public identifier. For `data` it is an NBN service reference (AVC/PRI). For `trunk` it
-                is the trunk digest username. For `number` it is the phone number. For `invoice` it is the invoice number. An
-                invoice must be one of yours that has been issued, which means issued, paid or void. A draft is a 422. Example:
-                AVC000012345678.
+            type_ (TicketCreateRequestRelatedServiceType0Type): What the ticket is about. `hosted_pbx` and `private_network`
+                are not available yet: until those products are on sale, each is a 422.
+            ref (str): The record's public identifier. For `data` it is an NBN service reference (AVC/PRI). For `trunk` and
+                `residential_line` it is the SIP username, and `trunk` takes a Residential Line's too. For
+                `teams_direct_routing` it is the service's label. For `number` it is the phone number. For `transit_service` it
+                is the service number. For `voice_application`, `hosted_pbx`, `fax_plan`, `vpn_user`, `vpn_group`,
+                `colocation_service`, `private_network` and `interconnect` it is the id. For `invoice` it is the invoice number.
+                An invoice must be one of yours that has been issued, which means issued, paid or void. A draft is a 422.
+                Example: AVC000012345678.
      """
 
     type_: TicketCreateRequestRelatedServiceType0Type

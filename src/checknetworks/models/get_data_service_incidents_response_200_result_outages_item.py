@@ -43,7 +43,8 @@ class GetDataServiceIncidentsResponse200ResultOutagesItem:
         Attributes:
             updates (list[GetDataServiceIncidentsResponse200ResultOutagesItemUpdatesItem]): Each update we posted on the
                 outage, with its time, oldest first, so the newest is last. The list starts with the update that was current
-                when we published the outage, and includes every one since. The newest is the outage's `additionalInfo`.
+                when we published the outage, and includes every one since. One given on time with nothing new to tell reads
+                "There has been no material change to the outage." The newest of the others is the outage's `additionalInfo`.
             service_counts (GetDataServiceIncidentsResponse200ResultOutagesItemServiceCounts): The count of services the
                 outage hit, by each of its `affectedServiceTypes`. It is null for a type we have no count of. Example:
                 {'fixed_broadband': 40, 'fttp': None}.

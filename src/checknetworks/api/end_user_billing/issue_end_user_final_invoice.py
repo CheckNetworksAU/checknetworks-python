@@ -135,7 +135,7 @@ def sync_detailed(
 
     Bills the end user for everything since their last invoice, up to the
     end of their last service or charge. It issues the invoice and emails
-    it now. The monthly bill run skips them from then on. You cannot undo
+    it now. The bill run skips them from then on. You cannot undo
     it. Correct it with a credit note.
 
     It answers 201 with the invoice. The invoice `status` is `held` when
@@ -195,7 +195,7 @@ def sync(
 
     Bills the end user for everything since their last invoice, up to the
     end of their last service or charge. It issues the invoice and emails
-    it now. The monthly bill run skips them from then on. You cannot undo
+    it now. The bill run skips them from then on. You cannot undo
     it. Correct it with a credit note.
 
     It answers 201 with the invoice. The invoice `status` is `held` when
@@ -250,7 +250,7 @@ async def asyncio_detailed(
 
     Bills the end user for everything since their last invoice, up to the
     end of their last service or charge. It issues the invoice and emails
-    it now. The monthly bill run skips them from then on. You cannot undo
+    it now. The bill run skips them from then on. You cannot undo
     it. Correct it with a credit note.
 
     It answers 201 with the invoice. The invoice `status` is `held` when
@@ -310,7 +310,7 @@ async def asyncio(
 
     Bills the end user for everything since their last invoice, up to the
     end of their last service or charge. It issues the invoice and emails
-    it now. The monthly bill run skips them from then on. You cannot undo
+    it now. The bill run skips them from then on. You cannot undo
     it. Correct it with a credit note.
 
     It answers 201 with the invoice. The invoice `status` is `held` when

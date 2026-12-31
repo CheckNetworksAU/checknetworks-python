@@ -15,6 +15,7 @@ from ...models.put_end_user_portal_logo_variant import check_put_end_user_portal
 from ...models.put_end_user_portal_logo_variant import PutEndUserPortalLogoVariant
 from ...types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 
 
 
@@ -22,6 +23,7 @@ def _get_kwargs(
     variant: PutEndUserPortalLogoVariant,
     *,
     body: PutEndUserPortalLogoBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -33,11 +35,21 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    json_brand: str | Unset = UNSET
+    if not isinstance(brand, Unset):
+        json_brand = str(brand)
+    params["brand"] = json_brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/end-user-portal/logos/{variant}".format(variant=quote(str(variant), safe=""),),
+        "params": params,
     }
 
     _kwargs["files"] = body.to_multipart()
@@ -118,6 +130,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PutEndUserPortalLogoBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PutEndUserPortalLogoResponse200]:
@@ -133,6 +146,7 @@ def sync_detailed(
 
     Args:
         variant (PutEndUserPortalLogoVariant):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutEndUserPortalLogoBody):
 
@@ -148,6 +162,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         variant=variant,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -163,6 +178,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PutEndUserPortalLogoBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PutEndUserPortalLogoResponse200 | None:
@@ -178,6 +194,7 @@ def sync(
 
     Args:
         variant (PutEndUserPortalLogoVariant):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutEndUserPortalLogoBody):
 
@@ -194,6 +211,7 @@ def sync(
         variant=variant,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -203,6 +221,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PutEndUserPortalLogoBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PutEndUserPortalLogoResponse200]:
@@ -218,6 +237,7 @@ async def asyncio_detailed(
 
     Args:
         variant (PutEndUserPortalLogoVariant):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutEndUserPortalLogoBody):
 
@@ -233,6 +253,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         variant=variant,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -248,6 +269,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PutEndUserPortalLogoBody,
+    brand: UUID | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PutEndUserPortalLogoResponse200 | None:
@@ -263,6 +285,7 @@ async def asyncio(
 
     Args:
         variant (PutEndUserPortalLogoVariant):
+        brand (UUID | Unset):
         idempotency_key (str | Unset):
         body (PutEndUserPortalLogoBody):
 
@@ -279,6 +302,7 @@ async def asyncio(
         variant=variant,
 client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

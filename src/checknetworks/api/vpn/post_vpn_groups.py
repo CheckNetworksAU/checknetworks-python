@@ -19,6 +19,7 @@ from typing import cast
 def _get_kwargs(
     *,
     body: PostVpnGroupsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -30,11 +31,18 @@ def _get_kwargs(
 
     
 
-    
+    params: dict[str, Any] = {}
+
+    params["brand"] = brand
+
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/vpn/groups",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -108,6 +116,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: PostVpnGroupsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostVpnGroupsResponse201]:
@@ -119,6 +128,7 @@ def sync_detailed(
     destinations.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostVpnGroupsBody):
 
@@ -133,6 +143,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -147,6 +158,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: PostVpnGroupsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostVpnGroupsResponse201 | None:
@@ -158,6 +170,7 @@ def sync(
     destinations.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostVpnGroupsBody):
 
@@ -173,6 +186,7 @@ def sync(
     return sync_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     ).parsed
@@ -181,6 +195,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: PostVpnGroupsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Response[Error | PostVpnGroupsResponse201]:
@@ -192,6 +207,7 @@ async def asyncio_detailed(
     destinations.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostVpnGroupsBody):
 
@@ -206,6 +222,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )
@@ -220,6 +237,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: PostVpnGroupsBody,
+    brand: str | Unset = UNSET,
     idempotency_key: str | Unset = UNSET,
 
 ) -> Error | PostVpnGroupsResponse201 | None:
@@ -231,6 +249,7 @@ async def asyncio(
     destinations.
 
     Args:
+        brand (str | Unset):
         idempotency_key (str | Unset):
         body (PostVpnGroupsBody):
 
@@ -246,6 +265,7 @@ async def asyncio(
     return (await asyncio_detailed(
         client=client,
 body=body,
+brand=brand,
 idempotency_key=idempotency_key,
 
     )).parsed

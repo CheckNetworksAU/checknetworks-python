@@ -1,8 +1,8 @@
 from typing import Literal
 
-OriginationRequestType = Literal['block', 'externalOrigination']
+OriginationRequestType = Literal['block', 'doNotCarryAdd', 'doNotCarryRemove', 'externalOrigination']
 
-ORIGINATION_REQUEST_TYPE_VALUES: set[OriginationRequestType] = { 'block', 'externalOrigination',  }
+ORIGINATION_REQUEST_TYPE_VALUES: set[OriginationRequestType] = { 'block', 'doNotCarryAdd', 'doNotCarryRemove', 'externalOrigination',  }
 
 def check_origination_request_type(value: str) -> OriginationRequestType:
     if value in ORIGINATION_REQUEST_TYPE_VALUES:

@@ -13,6 +13,7 @@ from typing import cast
 if TYPE_CHECKING:
   from ..models.get_account_summary_response_200_result_data_services import GetAccountSummaryResponse200ResultDataServices
   from ..models.get_account_summary_response_200_result_needs_attention_item import GetAccountSummaryResponse200ResultNeedsAttentionItem
+  from ..models.get_account_summary_response_200_result_sms import GetAccountSummaryResponse200ResultSms
 
 
 
@@ -33,6 +34,8 @@ class GetAccountSummaryResponse200Result:
             open_tickets (int): Open and pending support tickets.
             open_outages (int): Outages affecting your services that are not yet resolved.
             needs_attention (list[GetAccountSummaryResponse200ResultNeedsAttentionItem]):
+            sms (GetAccountSummaryResponse200ResultSms): Whether your account may send SMS, and its latest request to
+                activate SMS. See `POST /sms/activation-requests`.
      """
 
     trunks: int
@@ -42,6 +45,7 @@ class GetAccountSummaryResponse200Result:
     open_tickets: int
     open_outages: int
     needs_attention: list[GetAccountSummaryResponse200ResultNeedsAttentionItem]
+    sms: GetAccountSummaryResponse200ResultSms
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -51,6 +55,7 @@ class GetAccountSummaryResponse200Result:
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_account_summary_response_200_result_data_services import GetAccountSummaryResponse200ResultDataServices # noqa: PLC0415
         from ..models.get_account_summary_response_200_result_needs_attention_item import GetAccountSummaryResponse200ResultNeedsAttentionItem # noqa: PLC0415
+        from ..models.get_account_summary_response_200_result_sms import GetAccountSummaryResponse200ResultSms # noqa: PLC0415
         trunks = self.trunks
 
         numbers = self.numbers
@@ -70,6 +75,8 @@ class GetAccountSummaryResponse200Result:
 
 
 
+        sms = self.sms.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -81,6 +88,7 @@ class GetAccountSummaryResponse200Result:
             "openTickets": open_tickets,
             "openOutages": open_outages,
             "needsAttention": needs_attention,
+            "sms": sms,
         })
 
         return field_dict
@@ -91,6 +99,7 @@ class GetAccountSummaryResponse200Result:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_account_summary_response_200_result_data_services import GetAccountSummaryResponse200ResultDataServices # noqa: PLC0415
         from ..models.get_account_summary_response_200_result_needs_attention_item import GetAccountSummaryResponse200ResultNeedsAttentionItem # noqa: PLC0415
+        from ..models.get_account_summary_response_200_result_sms import GetAccountSummaryResponse200ResultSms # noqa: PLC0415
         d = dict(src_dict)
         trunks = d.pop("trunks")
 
@@ -117,6 +126,11 @@ class GetAccountSummaryResponse200Result:
             needs_attention.append(needs_attention_item)
 
 
+        sms = GetAccountSummaryResponse200ResultSms.from_dict(d.pop("sms"))
+
+
+
+
         get_account_summary_response_200_result = cls(
             trunks=trunks,
             numbers=numbers,
@@ -125,6 +139,7 @@ class GetAccountSummaryResponse200Result:
             open_tickets=open_tickets,
             open_outages=open_outages,
             needs_attention=needs_attention,
+            sms=sms,
         )
 
 

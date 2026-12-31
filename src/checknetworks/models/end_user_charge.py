@@ -48,7 +48,7 @@ class EndUserCharge:
             bill_from (datetime.date | None): The first day a recurring charge bills from. Null for a once-off charge.
             invoiced (bool): True once a held or issued invoice carries the charge. A once-off
                 charge can then no longer change or be removed. A recurring charge can
-                change only its description, its amount for months not yet charged, and
+                change only its description, its amount for periods not yet charged, and
                 its end date. You end it rather than remove it.
             status (EndUserChargeStatus):
      """

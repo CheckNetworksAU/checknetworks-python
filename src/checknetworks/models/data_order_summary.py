@@ -22,6 +22,7 @@ from ..models.data_order_summary_type import check_data_order_summary_type
 from ..models.data_order_summary_type import DataOrderSummaryType
 from ..types import UNSET, Unset
 from typing import cast
+from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
@@ -62,6 +63,8 @@ class DataOrderSummary:
             ordered_at (datetime.datetime): When the order was placed.
             updated_at (datetime.datetime | None): When the order last changed.
             sales_reference (None | str | Unset): The same value as `orderReference`, the order's sales reference.
+            brand (None | Unset | UUID): The brand it belongs to, by its id from `GET /brands`. Null when it belongs to no
+                brand. Example: 0b8f6c1e-52a4-4a7f-9b1d-3c2e7d5f9a10.
             service (DataService | None | Unset): Present only with `expand=service`, the order's service in the shape of
                 the service list, or null before there is one.
      """
@@ -82,6 +85,7 @@ class DataOrderSummary:
     ordered_at: datetime.datetime
     updated_at: datetime.datetime | None
     sales_reference: None | str | Unset = UNSET
+    brand: None | Unset | UUID = UNSET
     service: DataService | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -146,6 +150,14 @@ class DataOrderSummary:
         else:
             sales_reference = self.sales_reference
 
+        brand: None | str | Unset
+        if isinstance(self.brand, Unset):
+            brand = UNSET
+        elif isinstance(self.brand, UUID):
+            brand = str(self.brand)
+        else:
+            brand = self.brand
+
         service: dict[str, Any] | None | Unset
         if isinstance(self.service, Unset):
             service = UNSET
@@ -176,6 +188,8 @@ class DataOrderSummary:
         })
         if sales_reference is not UNSET:
             field_dict["salesReference"] = sales_reference
+        if brand is not UNSET:
+            field_dict["brand"] = brand
         if service is not UNSET:
             field_dict["service"] = service
 
@@ -322,6 +336,26 @@ class DataOrderSummary:
         sales_reference = _parse_sales_reference(d.pop("salesReference", UNSET))
 
 
+        def _parse_brand(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_brand_id_type_0 = UUID(data)
+
+
+
+                return componentsschemas_brand_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        brand = _parse_brand(d.pop("brand", UNSET))
+
+
         def _parse_service(data: object) -> DataService | None | Unset:
             if data is None:
                 return data
@@ -359,6 +393,7 @@ class DataOrderSummary:
             ordered_at=ordered_at,
             updated_at=updated_at,
             sales_reference=sales_reference,
+            brand=brand,
             service=service,
         )
 

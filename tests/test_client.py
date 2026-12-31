@@ -89,6 +89,7 @@ class FakeApi(BaseHTTPRequestHandler):
                         "ipAllowlistActive": False,
                         "environment": "sandbox",
                         "tokenExpiresAt": "2030-01-01T00:00:00Z",
+                        "build": {"version": "0.9.60", "committedAt": "2026-12-28T03:00:20Z"},
                     }
                 },
             )

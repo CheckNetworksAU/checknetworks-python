@@ -38,7 +38,8 @@ class GetAccountResponse200Result:
             client_number (str | Unset): Your client number with Check Networks.
             status (GetAccountResponse200ResultStatus | Unset): Your account status.
             is_suspended (bool | Unset): True while the account is suspended. A suspended account can read but not change
-                anything. Every write answers 403 with code `account_suspended` until we restore it.
+                anything. Every write answers 403 with code `account_suspended` until we restore it, except `POST /end-
+                users/{endUser}/safety-reversals`.
             entity_details (GetAccountResponse200ResultEntityDetails | Unset): Your legal entity details as recorded with
                 Check Networks.
             address (GetAccountResponse200ResultAddress | Unset): Your primary address as we have it on file.

@@ -102,14 +102,16 @@ def sync_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Shows what the bill run would put on this month's invoice if it ran now.
-    It is built from the bill run's own lines, and it saves nothing. Usage
+    Shows what the bill run would put on the invoice for the end user's
+    current billing period if it ran now. `periodStart` and `periodEnd` are
+    its dates: the calendar month, or from their billing day when that is
+    not the 1st. It is built from the bill run's own lines, and it saves nothing. Usage
     runs to `usageTo`, so the figures can change before the invoice issues.
     `held` says the bill run would hold the invoice for approval, with what
     is `unpriced`.
 
     A `status` other than `preview` says why there is nothing to show. The
-    month is already invoiced, there is nothing to bill, or their final
+    period is already invoiced, there is nothing to bill, or their final
     invoice has issued. A suspended end user is invoiced as usual, so is
     previewed as usual.
 
@@ -146,14 +148,16 @@ def sync(
 
      >**Required Scope(s):** retail:read
 
-    Shows what the bill run would put on this month's invoice if it ran now.
-    It is built from the bill run's own lines, and it saves nothing. Usage
+    Shows what the bill run would put on the invoice for the end user's
+    current billing period if it ran now. `periodStart` and `periodEnd` are
+    its dates: the calendar month, or from their billing day when that is
+    not the 1st. It is built from the bill run's own lines, and it saves nothing. Usage
     runs to `usageTo`, so the figures can change before the invoice issues.
     `held` says the bill run would hold the invoice for approval, with what
     is `unpriced`.
 
     A `status` other than `preview` says why there is nothing to show. The
-    month is already invoiced, there is nothing to bill, or their final
+    period is already invoiced, there is nothing to bill, or their final
     invoice has issued. A suspended end user is invoiced as usual, so is
     previewed as usual.
 
@@ -185,14 +189,16 @@ async def asyncio_detailed(
 
      >**Required Scope(s):** retail:read
 
-    Shows what the bill run would put on this month's invoice if it ran now.
-    It is built from the bill run's own lines, and it saves nothing. Usage
+    Shows what the bill run would put on the invoice for the end user's
+    current billing period if it ran now. `periodStart` and `periodEnd` are
+    its dates: the calendar month, or from their billing day when that is
+    not the 1st. It is built from the bill run's own lines, and it saves nothing. Usage
     runs to `usageTo`, so the figures can change before the invoice issues.
     `held` says the bill run would hold the invoice for approval, with what
     is `unpriced`.
 
     A `status` other than `preview` says why there is nothing to show. The
-    month is already invoiced, there is nothing to bill, or their final
+    period is already invoiced, there is nothing to bill, or their final
     invoice has issued. A suspended end user is invoiced as usual, so is
     previewed as usual.
 
@@ -229,14 +235,16 @@ async def asyncio(
 
      >**Required Scope(s):** retail:read
 
-    Shows what the bill run would put on this month's invoice if it ran now.
-    It is built from the bill run's own lines, and it saves nothing. Usage
+    Shows what the bill run would put on the invoice for the end user's
+    current billing period if it ran now. `periodStart` and `periodEnd` are
+    its dates: the calendar month, or from their billing day when that is
+    not the 1st. It is built from the bill run's own lines, and it saves nothing. Usage
     runs to `usageTo`, so the figures can change before the invoice issues.
     `held` says the bill run would hold the invoice for approval, with what
     is `unpriced`.
 
     A `status` other than `preview` says why there is nothing to show. The
-    month is already invoiced, there is nothing to bill, or their final
+    period is already invoiced, there is nothing to bill, or their final
     invoice has issued. A suspended end user is invoiced as usual, so is
     previewed as usual.
 

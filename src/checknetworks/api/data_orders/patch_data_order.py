@@ -166,7 +166,8 @@ def sync_detailed(
       reserved from the order's timeslots.
     - **NTD full:** send `appointmentId` for a technician to install another
       NTD, or `resourceId` for the port to take over. With `resourceId`, also
-      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
+      send `serviceId` (the AVC on NBN), `customerAuthorityDate`,
+      `transferInformationGiven: true` and `transferAuthority`.
 
     We check the order again as when it was placed. A mistake comes back as
     a 422 with the reason, and the order keeps waiting.
@@ -225,7 +226,8 @@ def sync(
       reserved from the order's timeslots.
     - **NTD full:** send `appointmentId` for a technician to install another
       NTD, or `resourceId` for the port to take over. With `resourceId`, also
-      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
+      send `serviceId` (the AVC on NBN), `customerAuthorityDate`,
+      `transferInformationGiven: true` and `transferAuthority`.
 
     We check the order again as when it was placed. A mistake comes back as
     a 422 with the reason, and the order keeps waiting.
@@ -279,7 +281,8 @@ async def asyncio_detailed(
       reserved from the order's timeslots.
     - **NTD full:** send `appointmentId` for a technician to install another
       NTD, or `resourceId` for the port to take over. With `resourceId`, also
-      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
+      send `serviceId` (the AVC on NBN), `customerAuthorityDate`,
+      `transferInformationGiven: true` and `transferAuthority`.
 
     We check the order again as when it was placed. A mistake comes back as
     a 422 with the reason, and the order keeps waiting.
@@ -338,7 +341,8 @@ async def asyncio(
       reserved from the order's timeslots.
     - **NTD full:** send `appointmentId` for a technician to install another
       NTD, or `resourceId` for the port to take over. With `resourceId`, also
-      send `serviceId` (the AVC on NBN) and `customerAuthorityDate`.
+      send `serviceId` (the AVC on NBN), `customerAuthorityDate`,
+      `transferInformationGiven: true` and `transferAuthority`.
 
     We check the order again as when it was placed. A mistake comes back as
     a 422 with the reason, and the order keeps waiting.

@@ -8,11 +8,15 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.dfv_statement_missing_commitments_item import check_dfv_statement_missing_commitments_item
+from ..models.dfv_statement_missing_commitments_item import DfvStatementMissingCommitmentsItem
 from typing import cast
 import datetime
 
 if TYPE_CHECKING:
   from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0
+  from ..models.dfv_statement_commitments_item import DfvStatementCommitmentsItem
+  from ..models.dfv_statement_live_type_0 import DfvStatementLiveType0
   from ..models.dfv_support_channel import DfvSupportChannel
   from ..models.end_user_portal_access import EndUserPortalAccess
 
@@ -35,20 +39,36 @@ class PutComplianceDfvStatementResponse200Result:
             support_organisations (None | str): Your own wording, shown beside the six statutory support services.
             accessibility_note (None | str):
             interim_notice (None | str): A holding notice, kept with the statement. Your end users do not see
-                it: your portal opens only once the statement is published. Changing
-                it keeps approval.
+                it: until the statement is published, your family violence page shows
+                the statutory support services. Changing it keeps approval.
             support_available_from (datetime.date | None):
             channels (list[DfvSupportChannel]):
-            approval (DfvStatementApprovalType0 | None): Null until approved, and again after a wording change.
-            published_at (datetime.datetime | None):
+            approval (DfvStatementApprovalType0 | None): The approval of this text. Null until approved, and again after a
+                change to the wording or the channels.
+            published_at (datetime.datetime | None): When the version your end users see went live. Null while none is.
+            changes_pending (bool): Changes are waiting to be approved and published. The version before
+                them stays as it was.
+            live (DfvStatementLiveType0 | None): What your end users see now. Null while nothing is published.
+            commitments (list[DfvStatementCommitmentsItem]): The three commitments the statement must state (s17(2)(b)),
+                each with
+                our fixed text and whether you have confirmed it. Confirm them in the
+                portal. One you confirm shows on a published statement at once, needs
+                no new approval and never waits in `changesPending`.
+            missing_commitments (list[DfvStatementMissingCommitmentsItem]): The `key` of each commitment not confirmed.
+                While any is here the
+                statement can't be published. One that is already published stays up.
             ready_to_publish (bool): Approved, with nothing outstanding.
             outstanding (list[str]): What stands between the statement and publishing.
-            portal_url (str): The portal page where the statement is approved and published.
+            portal_url (str): The portal page where the statement is confirmed, approved and published.
             end_user_access (EndUserPortalAccess): Whether your end-user portal is open to your end users. It opens once you
-                have published both your complaints process and your DFV statement. Until
-                then your end users cannot sign in, and every page of the portal shows
-                that it is not available yet, with your name and support details.
-            approval_revoked (bool): This change revoked an approval and unpublished the statement.
+                have published both your complaints process and your DFV statement, and
+                filled in your support phone and hours in Portal Branding. Until then your
+                end users cannot sign in, and every page of the portal shows that it is not
+                available yet, with your name and support details. A portal that has opened
+                once stays open without a support phone or hours. `missingContacts` says
+                which to fill in.
+            approval_revoked (bool): The text was approved, and this change needs a new approval. A published version stays
+                live.
      """
 
     safety_commitment: None | str
@@ -62,6 +82,10 @@ class PutComplianceDfvStatementResponse200Result:
     channels: list[DfvSupportChannel]
     approval: DfvStatementApprovalType0 | None
     published_at: datetime.datetime | None
+    changes_pending: bool
+    live: DfvStatementLiveType0 | None
+    commitments: list[DfvStatementCommitmentsItem]
+    missing_commitments: list[DfvStatementMissingCommitmentsItem]
     ready_to_publish: bool
     outstanding: list[str]
     portal_url: str
@@ -75,6 +99,8 @@ class PutComplianceDfvStatementResponse200Result:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
+        from ..models.dfv_statement_commitments_item import DfvStatementCommitmentsItem # noqa: PLC0415
+        from ..models.dfv_statement_live_type_0 import DfvStatementLiveType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
         from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         safety_commitment: None | str
@@ -123,6 +149,28 @@ class PutComplianceDfvStatementResponse200Result:
         else:
             published_at = self.published_at
 
+        changes_pending = self.changes_pending
+
+        live: dict[str, Any] | None
+        if isinstance(self.live, DfvStatementLiveType0):
+            live = self.live.to_dict()
+        else:
+            live = self.live
+
+        commitments = []
+        for commitments_item_data in self.commitments:
+            commitments_item = commitments_item_data.to_dict()
+            commitments.append(commitments_item)
+
+
+
+        missing_commitments = []
+        for missing_commitments_item_data in self.missing_commitments:
+            missing_commitments_item: str = missing_commitments_item_data
+            missing_commitments.append(missing_commitments_item)
+
+
+
         ready_to_publish = self.ready_to_publish
 
         outstanding = self.outstanding
@@ -150,6 +198,10 @@ class PutComplianceDfvStatementResponse200Result:
             "channels": channels,
             "approval": approval,
             "publishedAt": published_at,
+            "changesPending": changes_pending,
+            "live": live,
+            "commitments": commitments,
+            "missingCommitments": missing_commitments,
             "readyToPublish": ready_to_publish,
             "outstanding": outstanding,
             "portalUrl": portal_url,
@@ -164,6 +216,8 @@ class PutComplianceDfvStatementResponse200Result:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dfv_statement_approval_type_0 import DfvStatementApprovalType0 # noqa: PLC0415
+        from ..models.dfv_statement_commitments_item import DfvStatementCommitmentsItem # noqa: PLC0415
+        from ..models.dfv_statement_live_type_0 import DfvStatementLiveType0 # noqa: PLC0415
         from ..models.dfv_support_channel import DfvSupportChannel # noqa: PLC0415
         from ..models.end_user_portal_access import EndUserPortalAccess # noqa: PLC0415
         d = dict(src_dict)
@@ -287,6 +341,46 @@ class PutComplianceDfvStatementResponse200Result:
         published_at = _parse_published_at(d.pop("publishedAt"))
 
 
+        changes_pending = d.pop("changesPending")
+
+        def _parse_live(data: object) -> DfvStatementLiveType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                live_type_0 = DfvStatementLiveType0.from_dict(data)
+
+
+
+                return live_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DfvStatementLiveType0 | None, data)
+
+        live = _parse_live(d.pop("live"))
+
+
+        commitments = []
+        _commitments = d.pop("commitments")
+        for commitments_item_data in (_commitments):
+            commitments_item = DfvStatementCommitmentsItem.from_dict(commitments_item_data)
+
+
+
+            commitments.append(commitments_item)
+
+
+        missing_commitments = []
+        _missing_commitments = d.pop("missingCommitments")
+        for missing_commitments_item_data in (_missing_commitments):
+            missing_commitments_item = check_dfv_statement_missing_commitments_item(missing_commitments_item_data)
+
+
+
+            missing_commitments.append(missing_commitments_item)
+
+
         ready_to_publish = d.pop("readyToPublish")
 
         outstanding = cast(list[str], d.pop("outstanding"))
@@ -313,6 +407,10 @@ class PutComplianceDfvStatementResponse200Result:
             channels=channels,
             approval=approval,
             published_at=published_at,
+            changes_pending=changes_pending,
+            live=live,
+            commitments=commitments,
+            missing_commitments=missing_commitments,
             ready_to_publish=ready_to_publish,
             outstanding=outstanding,
             portal_url=portal_url,
